@@ -1,1 +1,18 @@
-{"schema":1,"owner":null,"owner_generation":0,"lease_until":0,"acquired_at":null,"updated_at":null,"handed_off_by":null,"dispatches":{},"rounds":0,"generation":0,"last_run_id":null,"handed_off_at":null,"last_llm_sync":0,"last_upstream_sync":null,"last_round":null,"resumed":false}
+{
+  "schema": 1,
+  "owner": "47304063567",
+  "owner_generation": 0,
+  "lease_until": 1796377545706,
+  "acquired_at": "2026-12-04T09:10:45.706Z",
+  "updated_at": "2026-12-04T09:10:45.706Z",
+  "handed_off_by": null,
+  "dispatches": {},
+  "rounds": 0,
+  "generation": 0,
+  "last_run_id": null,
+  "handed_off_at": null,
+  "last_llm_sync": 0,
+  "last_upstream_sync": null,
+  "last_round": null,
+  "resumed": false
+}
