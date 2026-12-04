@@ -1,0 +1,229 @@
+name: Sync code to locale repositories
+
+# 语种仓的**代码**只有一个来源：`templates/locale-repo/` + `locales.json`。
+# bootstrap 只发一次初版；本 workflow 负责之后每次改动都推下去。
+#
+# 同步什么、绝不同步什么，全部在 `tools/content/render-locale-tree.mjs` 的白名单里
+# （`i18n/`、`state/`、`docs/`、`config/glossary/`、`locales.json` 永远不碰）。
+#
+# 触发：
+#   * push 到 main 且命中 `templates/locale-repo/**` 或 `tools/**`（内容提交不触发）
+#   * 手动 dispatch（`dry_run`、`locales` 过滤）
+#   * `repository_dispatch: locale-code-sync`（心跳自愈用）
+#   * schedule 备份
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '只报告差异，不写目标仓、不提交'
+        required: false
+        type: boolean
+        default: false
+      locales:
+        description: '可选：只同步这些语种（逗号分隔，如 zh-Hans,zh-Hant）'
+        required: false
+        type: string
+        default: ''
+  push:
+    branches: [main]
+    paths:
+      - 'templates/locale-repo/**'
+      - 'tools/**'
+  repository_dispatch:
+    types: [locale-code-sync]
+  schedule:
+    - cron: '23 4 * * *'
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: sync-locale-code
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout hub
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Resolve the target locales
+        id: targets
+        env:
+          LOCALES_FILTER: ${{ inputs.locales }}
+        run: |
+          set -euo pipefail
+          node - <<'NODE'
+          const fs = require('fs');
+          const registry = JSON.parse(fs.readFileSync('locales.json', 'utf8'));
+          const filter = String(process.env.LOCALES_FILTER || '').split(',').map((s) => s.trim()).filter(Boolean);
+          const defaultLocale = registry.default || 'en';
+          const targets = Object.entries(registry.locales)
+            .filter(([slug, entry]) => slug !== defaultLocale && entry.available !== false && entry.repo)
+            .filter(([slug]) => !filter.length || filter.includes(slug))
+            .map(([slug, entry]) => ({locale: slug, repo: entry.repo}));
+          if (filter.length && targets.length !== filter.length) {
+            const known = targets.map((t) => t.locale);
+            const missing = filter.filter((f) => !known.includes(f));
+            if (missing.length) console.error(`::warning title=未知或未上线语种::${missing.join(', ')}`);
+          }
+          fs.writeFileSync(process.env.GITHUB_OUTPUT, `targets=${JSON.stringify(targets)}\n`, {flag: 'a'});
+          console.log('[code-sync] targets: ' + (targets.map((t) => `${t.locale}=${t.repo}`).join(', ') || '(none)'));
+          NODE
+
+      - name: Render and push per locale (best effort)
+        id: sync
+        if: ${{ steps.targets.outputs.targets != '[]' }}
+        env:
+          CROSS_REPO_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
+          TARGETS: ${{ steps.targets.outputs.targets }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          HUB_SHA: ${{ github.sha }}
+        run: |
+          set -uo pipefail
+          RUNNER_TEMP="${RUNNER_TEMP:-${TMPDIR:-/tmp}}"
+          table="$RUNNER_TEMP/code-sync-table.md"
+          printf '| 语种 | 变更文件 | 结果 | 错误摘要 |\n|---|---|---|---|\n' > "$table"
+          results='{}'
+          failed_total=0
+          short_sha=$(printf '%s' "$HUB_SHA" | cut -c1-8)
+
+          if [ -z "${CROSS_REPO_TOKEN:-}" ]; then
+            echo "::error title=CROSS_REPO_TOKEN 未设置::无法推送到语种仓"
+            exit 1
+          fi
+
+          echo "$TARGETS" | node -e '
+            let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{
+              const list=JSON.parse(s||"[]");
+              process.stdout.write(list.map(t=>t.locale+" "+t.repo).join("\n") + (list.length ? "\n" : ""));
+            })' > "$RUNNER_TEMP/code-targets.txt"
+
+          while read -r locale repo; do
+            [ -z "${locale:-}" ] && continue
+            work="$RUNNER_TEMP/clone-$locale"
+            rm -rf "$work"
+            changes=0
+            outcome='ok'
+            summary=''
+
+            if ! git clone --depth 1 --quiet "https://x-access-token:${CROSS_REPO_TOKEN}@github.com/${repo}.git" "$work" 2>"$RUNNER_TEMP/clone.err"; then
+              outcome='failed'; summary="clone: $(tr '\n' ' ' < "$RUNNER_TEMP/clone.err" | cut -c1-200)"
+              echo "::warning title=${repo} clone failed::${summary}"
+              failed_total=$((failed_total + 1))
+              printf '| %s | 0 | failed | %s |\n' "$locale" "$summary" >> "$table"
+              results=$(node -e 'const p=JSON.parse(process.argv[1]);p[process.argv[2]]={changed:0,result:"failed"};process.stdout.write(JSON.stringify(p))' "$results" "$repo")
+              continue
+            fi
+
+            args=(--locale "$locale" --target "$work" --json)
+            [ "${DRY_RUN:-false}" = 'true' ] && args+=(--dry-run)
+            if ! node tools/content/sync-locale-code.mjs "${args[@]}" > "$RUNNER_TEMP/sync-$locale.json" 2>"$RUNNER_TEMP/sync-$locale.err"; then
+              outcome='failed'; summary="render: $(tr '\n' ' ' < "$RUNNER_TEMP/sync-$locale.err" | cut -c1-200)"
+              echo "::warning title=${repo} render failed::${summary}"
+            fi
+
+            changes=$(node -e 'try{process.stdout.write(String(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).changed.length))}catch{process.stdout.write("0")}' "$RUNNER_TEMP/sync-$locale.json")
+            orphans=$(node -e 'try{process.stdout.write(String(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).orphans.length))}catch{process.stdout.write("0")}' "$RUNNER_TEMP/sync-$locale.json")
+
+            if [ "${DRY_RUN:-false}" = 'true' ]; then
+              outcome='dry-run'
+            elif [ "$changes" -gt 0 ]; then
+              if git -C "$work" add -A >/dev/null 2>&1 && \
+                 git -C "$work" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                   commit -q -m "chore(code): sync from hub ${short_sha} [skip ci]" >/dev/null 2>&1; then
+                if git -C "$work" push -q origin HEAD:main >/dev/null 2>"$RUNNER_TEMP/push.err"; then
+                  outcome='pushed'
+                else
+                  outcome='failed'; summary="push: $(tr '\n' ' ' < "$RUNNER_TEMP/push.err" | cut -c1-200)"
+                  echo "::warning title=${repo} push failed::${summary}"
+                fi
+              else
+                outcome='failed'; summary='commit failed'
+                echo "::warning title=${repo} commit failed::nothing committed"
+              fi
+            else
+              outcome='unchanged'
+            fi
+
+            [ "$outcome" = 'failed' ] && failed_total=$((failed_total + 1))
+            [ "$orphans" -gt 0 ] && summary="${summary:+$summary; }${orphans} 个受管文件已不在模板中（未删除）"
+            printf '| %s | %s | %s | %s |\n' "$locale" "$changes" "$outcome" "${summary:-—}" >> "$table"
+            results=$(node -e '
+              const p=JSON.parse(process.argv[1]);
+              p[process.argv[2]]={changed:Number(process.argv[3]),orphans:Number(process.argv[4]),result:process.argv[5]};
+              process.stdout.write(JSON.stringify(p));' "$results" "$repo" "$changes" "$orphans" "$outcome")
+            echo "[code-sync] $locale ($repo): $changes changed, $orphans orphan(s) -> $outcome"
+          done < "$RUNNER_TEMP/code-targets.txt"
+
+          {
+            echo "### 代码同步（hub → 语种仓）"
+            echo ""
+            echo "> 模板 \`templates/locale-repo/\` + \`locales.json\` 渲染，hub 提交 \`${short_sha}\`。"
+            echo "> 白名单见 \`tools/content/render-locale-tree.mjs\`：\`i18n/\`、\`state/\`、\`docs/\`、\`glossary\`、\`locales.json\` 永不同步。"
+            echo ""
+            cat "$table"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          echo "results=$results" >> "$GITHUB_OUTPUT"
+          echo "failed=$failed_total" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Record the run in state
+        if: ${{ inputs.dry_run != true }}
+        env:
+          RESULTS: ${{ steps.sync.outputs.results }}
+          FAILED: ${{ steps.sync.outputs.failed }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          HUB_SHA: ${{ github.sha }}
+        run: |
+          set -uo pipefail
+          node - <<'NODE'
+          const fs = require('fs');
+          const file = 'state/locale-code.json';
+          const results = JSON.parse(process.env.RESULTS || '{}');
+          const failed = Number(process.env.FAILED || 0);
+          const nowIso = new Date().toISOString();
+          let previous = null;
+          try { previous = JSON.parse(fs.readFileSync(file, 'utf8')); } catch {}
+
+          const next = failed > 0
+            ? {
+                hub_sha: previous && previous.hub_sha ? previous.hub_sha : null,
+                updated_at: previous && previous.updated_at ? previous.updated_at : null,
+                repos: results,
+                last_failure: {at: nowIso, hub_sha: process.env.HUB_SHA, repos: results},
+              }
+            : {
+                hub_sha: process.env.HUB_SHA,
+                updated_at: nowIso,
+                repos: results,
+                last_failure: null,
+              };
+
+          const unchanged = previous && JSON.stringify(previous) === JSON.stringify(next);
+          if (unchanged) { console.log('[code-sync] state unchanged'); process.exit(0); }
+          fs.mkdirSync('state', {recursive: true});
+          fs.writeFileSync(file, JSON.stringify(next, null, 2) + '\n');
+          NODE
+          if git diff --quiet -- state/locale-code.json 2>/dev/null; then echo '[code-sync] nothing to commit'; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/locale-code.json
+          if git diff --cached --quiet; then echo '[code-sync] nothing staged'; exit 0; fi
+          git commit -q -m "chore(code): record sync state $(date -u +%FT%TZ) [skip ci]"
+          git fetch -q origin main || true
+          git rebase -q origin/main || { git rebase --abort || true; }
+          git push -q origin HEAD:main && echo '[code-sync] state pushed' || echo "::warning::state push failed"
+          exit 0

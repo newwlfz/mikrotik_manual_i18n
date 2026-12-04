@@ -1,0 +1,106 @@
+name: Mirror fidelity sample
+
+# 每日抽 20 个页面，把官方与本站的结构指标（标题/图片/表格/代码块/链接/卡片）对
+# 一遍。component-parity 只能发现"组件被剥掉"，这里看的是**结果**：官方改版、
+# 抓取漏页、转换丢结构都会落到这份报告里。
+#
+# GitHub 的 `schedule` 在本仓库从不可靠（实测 0/15 触发），所以真正每天跑它的是
+# `heartbeat.yml` 的每日派发；cron 只作为兜底保留。
+
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: '抽样页面数'
+        type: number
+        default: 20
+      strict:
+        description: '有差异即失败'
+        type: boolean
+        default: false
+  schedule:
+    - cron: '41 5 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fidelity-sample
+  cancel-in-progress: false
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Sample official and local pages
+        run: |
+          set -eu
+          node tools/verify/fidelity-sample.mjs \
+            --count '${{ inputs.count || 20 }}' \
+            ${{ inputs.strict && '--strict' || '' }}
+
+      - name: Commit the report
+        run: |
+          set -eu
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git diff --quiet -- state/fidelity.json; then
+            echo "[fidelity] no change in state/fidelity.json"
+            exit 0
+          fi
+          git add state/fidelity.json
+          git commit -m "chore(fidelity): sample $(date -u +%F) [skip ci]"
+          # 心跳每 30 分钟就会往 main 提交一次续租，checkout 之后远端几乎必然前进：
+          # 直接 push 会被 `! [rejected] (fetch first)` 拒绝，随后 `state/fidelity.json`
+          # 永远停在重置态，心跳就会以为"从未抽样"而每轮重新派发 —— 形成每 30 分钟
+          # 失败一次、且不会自愈的循环。所以先 rebase 再 push，并带退避重试。
+          branch="main"
+          attempt=0
+          while :; do
+            attempt=$((attempt + 1))
+            git fetch origin "$branch"
+            if ! git rebase --autostash "origin/$branch"; then
+              echo "::warning title=fidelity rebase 失败::第 $attempt 次 rebase 冲突，强制中止并保留远端状态。"
+              git rebase --abort || true
+              break
+            fi
+            if git push origin "HEAD:$branch"; then
+              echo "[fidelity] pushed to $branch (attempt $attempt)"
+              exit 0
+            fi
+            if [ "$attempt" -ge 3 ]; then
+              break
+            fi
+            backoff=$((attempt * 5))
+            [ "$attempt" -ge 2 ] && backoff=15
+            [ "$attempt" -ge 3 ] && backoff=45
+            echo "::warning title=push 被拒::第 $attempt 次被拒（远端又有新提交），${backoff}s 后重试。"
+            sleep "$backoff"
+          done
+          # 采样本身没失败，只是报告没能提交：不判红，下一轮继续。
+          echo "::warning title=fidelity 报告未提交::连续 3 次 push 被拒；state/fidelity.json 未更新，下一轮会重试。" 
+
+      - name: Write the run summary
+        if: always()
+        run: |
+          {
+            echo '### Mirror fidelity sample'
+            echo ''
+            if [ -f state/fidelity.json ]; then
+              node -e "
+                const s = require('./state/fidelity.json');
+                console.log('sampled: ' + s.sampled + ' | differing: ' + s.differing + ' | seed: ' + s.seed);
+              "
+            else
+              echo 'no report written'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
