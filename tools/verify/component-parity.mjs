@@ -20,6 +20,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {pathToFileURL} from 'node:url';
+import {isSyncedPath, explainPath} from '../content/render-locale-tree.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '../..');
@@ -71,22 +72,52 @@ const BUILTIN = new Set([
 ]);
 
 /** `src/theme/MDXComponents.tsx` 里注册的名字 + `src/components/*` 的目录名。 */
+/**
+ * 组件名 -> 实现文件（仓库相对路径）的集合。
+ *
+ * 只有"名字"是不够的：组件可能实现于 `src/pages/` 或其它**不会同步到语种仓**的
+ * 目录，那样 hub 构建正常、语种仓却会因"组件未定义"直接失败。所以这里记录路径，
+ * 交给 `isSyncedPath()` 判断是否随代码下发。
+ */
 function localComponents() {
-  const names = new Set();
+  const impl = new Map();
+  const add = (name, file) => {
+    if (!impl.has(name)) impl.set(name, new Set());
+    if (file) impl.get(name).add(file);
+  };
   const mdx = path.join(REPO, 'src/theme/MDXComponents.tsx');
   if (fs.existsSync(mdx)) {
     const text = fs.readFileSync(mdx, 'utf8');
-    // 导出对象里的裸 key（`  ArgTable,`）和 import 的默认名
-    for (const match of text.matchAll(/^\s{2}([A-Z][A-Za-z0-9]*),$/gm)) names.add(match[1]);
-    for (const match of text.matchAll(/^import\s+([A-Z][A-Za-z0-9]*)\s+from/gm)) names.add(match[1]);
+    const mdxRel = 'src/theme/MDXComponents.tsx';
+    // `import X from '<specifier>'` —— 这才是**实现**所在
+    const imported = new Set();
+    for (const match of text.matchAll(/^import\s+([A-Z][A-Za-z0-9]*)\s+from\s+['"]([^'"]+)['"]/gm)) {
+      add(match[1], resolveSpecifier(match[2]));
+      imported.add(match[1]);
+    }
+    // 导出对象里的裸 key（`  ArgTable,`）：没有 import 说明就定义在 MDXComponents 里
+    for (const match of text.matchAll(/^\s{2}([A-Z][A-Za-z0-9]*),$/gm)) {
+      if (!imported.has(match[1])) add(match[1], mdxRel);
+    }
   }
   const componentsDir = path.join(REPO, 'src/components');
   if (fs.existsSync(componentsDir)) {
     for (const entry of fs.readdirSync(componentsDir, {withFileTypes: true})) {
-      if (entry.isDirectory()) names.add(entry.name);
+      if (entry.isDirectory()) add(entry.name, `src/components/${entry.name}/index.tsx`);
     }
   }
-  return names;
+  return impl;
+}
+
+/** 把 `@site/src/...`／`../components/...` 归一成 `src/...` 形式的仓库相对路径。 */
+function resolveSpecifier(spec) {
+  let rel = String(spec).trim();
+  if (rel.startsWith('@site/')) rel = rel.slice('@site/'.length);
+  rel = rel.replace(/^\.\//, '');
+  if (rel.startsWith('../')) rel = `src/${rel.replace(/^(\.\.\/)+/, '')}`;
+  if (!rel.startsWith('src/')) rel = `src/${rel.replace(/^\.\//, '')}`;
+  if (!/\.(tsx?|jsx?|css)$/.test(rel)) rel = `${rel}/index.tsx`;
+  return rel;
 }
 
 function walkMarkdown(dir, out = []) {
@@ -151,7 +182,16 @@ function classify(name) {
     return {status: 'FAIL', why: '被剥离且没有替代实现（视觉会丢失）'};
   }
   if (BUILTIN.has(name)) return {status: 'OK', why: 'Docusaurus/MDX 内置'};
-  if (local.has(name)) return {status: 'OK', why: '本仓有实现'};
+  if (local.has(name)) {
+    const paths = [...local.get(name)];
+    const synced = paths.filter((rel) => isSyncedPath(rel));
+    if (synced.length) return {status: 'OK', why: `本仓有实现（随代码下发：${synced[0]}）`};
+    const why = paths.map((rel) => `${rel}（${explainPath(rel).reason}）`).join('、');
+    return {
+      status: 'FAIL',
+      why: `实现位于不会同步到语种仓的路径：${why}；内容引用它会让语种仓构建失败（组件未定义）`,
+    };
+  }
   if (ALLOW.has(name)) return {status: 'OK', why: '--allow 放行'};
   return {status: STRICT ? 'FAIL' : 'WARN', why: '未知组件：本仓没有实现'};
 }

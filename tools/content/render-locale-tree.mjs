@@ -61,7 +61,7 @@ const IGNORED_AT_ROOT = new Set(['build', '.docusaurus']);
  *                          站点代码；
  *   - `package.json`        只合并 dependencies/scripts（见 `mergePackageJson`）。
  */
-const INCLUDE_RULES = [
+export const INCLUDE_RULES = [
   {test: (rel) => rel.startsWith('tools/'), reason: 'toolchain'},
   {test: (rel) => rel === '.github/workflows/pages.yml', reason: 'pipeline'},
   {test: (rel) => rel === '.github/workflows/kick.yml', reason: 'pipeline'},
@@ -81,6 +81,11 @@ const INCLUDE_RULES = [
       ].includes(rel),
     reason: 'shared config',
   },
+  // 组件与主题是**渲染能力**，不是本地化定制：内容里出现 `<SectionCardList />`
+  // 而语种仓没有这份实现时，语种仓构建会直接失败（组件未定义）。所以它们必须
+  // 随代码同步下发，而不是留在 hub。
+  {test: (rel) => rel.startsWith('src/components/'), reason: 'site code (renders content)'},
+  {test: (rel) => rel.startsWith('src/theme/'), reason: 'site code (renders content)'},
   {test: (rel) => rel.startsWith('src/lib/'), reason: 'site code'},
   {test: (rel) => rel.startsWith('src/clientModules/'), reason: 'site code'},
   {test: (rel) => rel === 'docusaurus.config.ts', reason: 'site config'},
@@ -92,7 +97,7 @@ const INCLUDE_RULES = [
  * **绝不同步**：命中即跳过，即使它在模板里存在、即使上面某条规则也命中。
  * 这些路径要么是语种仓自己的数据，要么是本地产物。
  */
-const EXCLUDE_RULES = [
+export const EXCLUDE_RULES = [
   {test: (rel) => rel.startsWith('i18n/'), reason: '翻译产物归语种仓'},
   {test: (rel) => rel.startsWith('state/'), reason: '运行期状态归语种仓'},
   {test: (rel) => rel.startsWith('docs/'), reason: '内容是语种仓的产出'},
@@ -103,18 +108,27 @@ const EXCLUDE_RULES = [
   {test: (rel) => rel === 'README.md' || rel === 'TRANSLATION.md', reason: '本地化文档'},
   {test: (rel) => rel === 'sidebars.ts' || rel === 'sidebars-hardware.ts', reason: '站点结构由语种仓决定'},
   {test: (rel) => rel === 'versions.json', reason: '版本由内容同步决定'},
-  {test: (rel) => rel.startsWith('src/pages/') || rel.startsWith('src/components/'), reason: '页面与组件含本地文案'},
-  {test: (rel) => rel.startsWith('src/css/') || rel.startsWith('src/theme/'), reason: '样式与主题含本地文案'},
+  {test: (rel) => rel.startsWith('src/pages/'), reason: '页面含本地文案'},
+  {test: (rel) => rel.startsWith('src/css/'), reason: '样式含本地化字体与配色'},
   {test: (rel) => rel.startsWith('src/remark/') || rel.startsWith('src/prism/'), reason: '插件随内容走'},
   {test: (rel) => rel.startsWith('work/'), reason: '本地工作目录'},
 ];
 
-/** `true` 表示这个 hub 相对路径应当同步。 */
+/**
+ * `true` 表示这个 hub 相对路径应当同步。
+ *
+ * 导出规则本身（`INCLUDE_RULES`/`EXCLUDE_RULES`）与 `isSyncedPath`，是为了让
+ * `tools/verify/component-parity.mjs` 复用**同一份**白名单，而不是各自维护一套
+ * 正则：组件实现只要不在同步范围内，就必须在验证阶段被拦下。
+ */
 export function shouldSync(rel) {
   const normalized = String(rel).replace(/\\/g, '/');
   for (const rule of EXCLUDE_RULES) if (rule.test(normalized)) return false;
   return INCLUDE_RULES.some((rule) => rule.test(normalized));
 }
+
+/** `shouldSync` 的同义函数名：判断某路径是否会下发到语种仓。 */
+export const isSyncedPath = shouldSync;
 
 /** 解释某条路径的去留，用于 fixture 与 summary。 */
 export function explainPath(rel) {
