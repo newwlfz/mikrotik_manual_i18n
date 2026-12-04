@@ -1,0 +1,873 @@
+name: Bootstrap locale repositories from the skeleton Release
+
+# **LLM 配置的单一真源是 hub**：`vars.LLM_BASE_URL` / `vars.LLM_MODEL` /
+# `vars.LLM_TIMEOUT_MS` 与 `secrets.LLM_API_KEY` 配在 hub 一次，bootstrap 负责
+# 把它们继承给每个新建的语种仓（`copy_llm_key` 默认 true）。dispatch 上的
+# `llm_*` 输入只是**可选兜底**，用于 hub 尚未配置时临时指定；优先级
+# hub-var > input > missing，summary 表里逐项标注来源。
+# key 永远只走 secret，绝不出现在输入或日志里。
+#
+# 完全在线新增语种的核心缺口：用户删掉简繁仓后，两仓是**空仓**，本地无从 push。
+# 本 job 在 CI 里：
+#   1. 复用 tools/content/release-skeleton.mjs 从 hub 的 templates/locale-repo
+#      工作树生成一份 Release 骨架（tar.gz + manifest）到 $RUNNER_TEMP；
+#   2. 用模板自带的 templates/locale-repo/tools/bootstrap/from-release.mjs
+#      --asset-dir 离线渲染每个语种（先 --dry-run 校验，再实跑）；它校验
+#      archive.sha256 与每个文件 SHA-256、展开 11 个占位符并复核 0 残留；
+#   3. 对每个空仓 git init -b main → 首提交 → push（绝不 force push；目标分支
+#      非空即 fail-closed）；
+#   4. 全部成功后才在 hub 的 locales.json 注册这些语种（available: true，
+#      7 字段）并 push，然后显式 dispatch hub pages.yml（publish_only）把内容
+#      推到两语种仓，等待该 run 成功后用 PAT dispatch 两仓的 pages.yml 触发翻译。
+#
+# 顺序约束：bootstrap 必须先于 publish / fanout —— 空仓上 publish.mjs 的
+# `git rev-parse HEAD` 会 exit 128，dispatch 给没有 workflow 的仓也会失败。
+#
+# 权限前提（用户预先配好，文档尚未覆盖）：CROSS_REPO_TOKEN 除 Contents: R/W、
+# Actions: R/W 外，还需 **Workflows: R/W** —— 骨架首提交包含
+# `.github/workflows/pages.yml`。令牌只从 secrets 注入；跨仓 push 用隔离的
+# git config（GIT_CONFIG_GLOBAL=/dev/null + GIT_CONFIG_COUNT），remote URL
+# 保持明文 `https://github.com/<owner>/<repo>.git`，日志里不打印令牌。
+# dry_run 只写 $RUNNER_TEMP：不提交、不 push、不改 locales.json、不 dispatch。
+'on':
+  workflow_dispatch:
+    inputs:
+      locales:
+        description: '逗号分隔的 BCP 47 语种（内置映射 20 个：zh-Hans/zh-Hant 已开启，其余 18 个见 MAP 且 available: false）'
+        required: true
+        type: string
+        default: 'zh-Hans,zh-Hant'
+      dry_run:
+        description: '只校验与渲染：不提交、不 push、不改 locales.json、不 dispatch'
+        required: false
+        type: boolean
+        default: false
+      version:
+        description: '骨架版本 / Release tag'
+        required: false
+        type: string
+        default: 'skeleton-v0.1.0'
+      copy_llm_key:
+        description: '把 hub 的 LLM_API_KEY 复制到新建的语种仓（hub 是 LLM 配置的单一真源；默认开启，置 false 可关闭）'
+        required: false
+        type: boolean
+        default: true
+      # 下面三项都是**非敏感**配置：英文站不需要 LLM，让 hub 长期存这些变量只为
+      # "转交"是反模式，所以允许在 dispatch 时直接给出。**API key 不在输入里**，
+      # 只能走 secret（`copy_llm_key` 或事后手工填）。
+      llm_base_url:
+        description: '可选兜底：仅当 hub 未配置 vars.LLM_BASE_URL 时使用。key 不在输入中传递'
+        required: false
+        type: string
+        default: ''
+      llm_model:
+        description: '可选兜底：仅当 hub 未配置 vars.LLM_MODEL 时使用。key 不在输入中传递'
+        required: false
+        type: string
+        default: ''
+      llm_timeout_ms:
+        description: '可选兜底：仅当 hub 未配置 vars.LLM_TIMEOUT_MS 时使用；正整数毫秒。key 不在输入中传递'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: write # 注册 locales.json 后 commit + push 回 hub
+  actions: write # 显式 dispatch hub 的 pages.yml（GITHUB_TOKEN push 不触发 workflow）
+
+# 两次 bootstrap 会写同一个 locales.json / 同一批空仓；排队，不取消。
+concurrency:
+  group: bootstrap-locales
+  cancel-in-progress: false
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      DRY_RUN: ${{ inputs.dry_run }}
+      HUB_REF: ${{ github.ref_name }}
+      SKELETON_VERSION: ${{ inputs.version || 'skeleton-v0.1.0' }}
+    steps:
+      - name: Checkout hub (worktree skeleton + git history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Prepare npm cache directory
+        env:
+          BOOTSTRAP_DIR: ${{ runner.temp }}/bootstrap-locales
+          NPM_CONFIG_CACHE: ${{ runner.temp }}/npm-cache
+        run: mkdir -p "$NPM_CONFIG_CACHE" "$BOOTSTRAP_DIR/assets"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        env:
+          NPM_CONFIG_CACHE: ${{ runner.temp }}/npm-cache
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      # release-skeleton.mjs 依赖 yaml；from-release.mjs 零第三方依赖。
+      - name: Install dependencies
+        env:
+          NPM_CONFIG_CACHE: ${{ runner.temp }}/npm-cache
+        run: npm ci
+
+      - name: Resolve locale plan and check secrets
+        id: plan
+        env:
+          BOOTSTRAP_DIR: ${{ runner.temp }}/bootstrap-locales
+          LOCALES_INPUT: ${{ inputs.locales }}
+          LOCALE_PLAN: ${{ runner.temp }}/bootstrap-locales/locale-plan.json
+          LOCALE_TSV: ${{ runner.temp }}/bootstrap-locales/locale-plan.tsv
+          CROSS_REPO_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
+        run: |
+          set -euo pipefail
+          node - <<'NODE'
+          const fs = require('fs');
+
+          // 内置映射：只有这四个值是本地参数；baseUrl/site/assetOrigin/REPO
+          // 全部由 from-release.mjs 从 manifest.hub 取，不在这里重复。
+          const MAP = {
+            'zh-Hans': {
+              locale: 'zh-Hans', repo: 'newwlfz/mikrotik_manual_zh_hans',
+              slug: 'zh_hans', label: '简体中文',
+              siteTitle: 'RouterOS 手册',
+              tagline: 'MikroTik RouterOS 文档、硬件指南、新闻与 CLI 参考',
+            },
+            'zh-Hant': {
+              locale: 'zh-Hant', repo: 'newwlfz/mikrotik_manual_zh_hant',
+              slug: 'zh_hant', label: '繁體中文',
+              siteTitle: 'RouterOS 手冊',
+              tagline: 'MikroTik RouterOS 文檔、硬體指南、新聞與 CLI 參考',
+            },
+            // 已定义但未开启（available: false）：bootstrap 认得这些标签，但它们不会
+            // 出现在 locales.json 里，也不会被 fanout / publish 选中。
+            // 开启方式：dispatch 本 workflow，locales=<tag>，dry_run=false。
+            'ja-JP': {
+              locale: 'ja-JP', repo: 'newwlfz/mikrotik_manual_ja_jp',
+              slug: 'ja_jp', label: '日本語',
+              siteTitle: 'RouterOS マニュアル',
+              tagline: 'MikroTik RouterOS のドキュメント、ハードウェアガイド、ニュース、CLI リファレンス',
+              available: false,
+            },
+            'ko-KR': {
+              locale: 'ko-KR', repo: 'newwlfz/mikrotik_manual_ko_kr',
+              slug: 'ko_kr', label: '한국어',
+              siteTitle: 'RouterOS 매뉴얼',
+              tagline: 'MikroTik RouterOS 문서, 하드웨어 가이드, 뉴스 및 CLI 레퍼런스',
+              available: false,
+            },
+            'de-DE': {
+              locale: 'de-DE', repo: 'newwlfz/mikrotik_manual_de_de',
+              slug: 'de_de', label: 'Deutsch',
+              siteTitle: 'RouterOS-Handbuch',
+              tagline: 'MikroTik-RouterOS-Dokumentation, Hardware-Anleitungen, Neuigkeiten und CLI-Referenz',
+              available: false,
+            },
+            'fr-FR': {
+              locale: 'fr-FR', repo: 'newwlfz/mikrotik_manual_fr_fr',
+              slug: 'fr_fr', label: 'Français',
+              siteTitle: 'Manuel RouterOS',
+              tagline: 'Documentation MikroTik RouterOS, guides matériels, actualités et référence CLI',
+              available: false,
+            },
+            'es-ES': {
+              locale: 'es-ES', repo: 'newwlfz/mikrotik_manual_es_es',
+              slug: 'es_es', label: 'Español',
+              siteTitle: 'Manual de RouterOS',
+              tagline: 'Documentación de MikroTik RouterOS, guías de hardware, noticias y referencia de CLI',
+              available: false,
+            },
+            'ru-RU': {
+              locale: 'ru-RU', repo: 'newwlfz/mikrotik_manual_ru_ru',
+              slug: 'ru_ru', label: 'Русский',
+              siteTitle: 'Руководство RouterOS',
+              tagline: 'Документация MikroTik RouterOS, руководства по оборудованию, новости и справка по CLI',
+              available: false,
+            },
+            'pt-BR': {
+              locale: 'pt-BR', repo: 'newwlfz/mikrotik_manual_pt_br',
+              slug: 'pt_br', label: 'Português (Brasil)',
+              siteTitle: 'Manual do RouterOS',
+              tagline: 'Documentação do MikroTik RouterOS, guias de hardware, notícias e referência de CLI',
+              available: false,
+            },
+            'it-IT': {
+              locale: 'it-IT', repo: 'newwlfz/mikrotik_manual_it_it',
+              slug: 'it_it', label: 'Italiano',
+              siteTitle: 'Manuale RouterOS',
+              tagline: 'Documentazione di MikroTik RouterOS, guide hardware, notizie e riferimento CLI',
+              available: false,
+            },
+            'vi-VN': {
+              locale: 'vi-VN', repo: 'newwlfz/mikrotik_manual_vi_vn',
+              slug: 'vi_vn', label: 'Tiếng Việt',
+              siteTitle: 'Hướng dẫn RouterOS',
+              tagline: 'Tài liệu MikroTik RouterOS, hướng dẫn phần cứng, tin tức và tham chiếu CLI',
+              available: false,
+            },
+            'th-TH': {
+              locale: 'th-TH', repo: 'newwlfz/mikrotik_manual_th_th',
+              slug: 'th_th', label: 'ไทย',
+              siteTitle: 'คู่มือ RouterOS',
+              tagline: 'เอกสาร MikroTik RouterOS คู่มือฮาร์ดแวร์ ข่าวสาร และเอกสารอ้างอิง CLI',
+              available: false,
+            },
+            'id-ID': {
+              locale: 'id-ID', repo: 'newwlfz/mikrotik_manual_id_id',
+              slug: 'id_id', label: 'Bahasa Indonesia',
+              siteTitle: 'Panduan RouterOS',
+              tagline: 'Dokumentasi MikroTik RouterOS, panduan perangkat keras, berita, dan referensi CLI',
+              available: false,
+            },
+            'tr-TR': {
+              locale: 'tr-TR', repo: 'newwlfz/mikrotik_manual_tr_tr',
+              slug: 'tr_tr', label: 'Türkçe',
+              siteTitle: 'RouterOS El Kitabı',
+              tagline: 'MikroTik RouterOS belgeleri, donanım kılavuzları, haberler ve CLI başvurusu',
+              available: false,
+            },
+            'pl-PL': {
+              locale: 'pl-PL', repo: 'newwlfz/mikrotik_manual_pl_pl',
+              slug: 'pl_pl', label: 'Polski',
+              siteTitle: 'Podręcznik RouterOS',
+              tagline: 'Dokumentacja MikroTik RouterOS, przewodniki sprzętowe, aktualności i dokumentacja CLI',
+              available: false,
+            },
+            'uk-UA': {
+              locale: 'uk-UA', repo: 'newwlfz/mikrotik_manual_uk_ua',
+              slug: 'uk_ua', label: 'Українська',
+              siteTitle: 'Посібник RouterOS',
+              tagline: 'Документація MikroTik RouterOS, посібники з обладнання, новини та довідка CLI',
+              available: false,
+            },
+            'ar-SA': {
+              locale: 'ar-SA', repo: 'newwlfz/mikrotik_manual_ar_sa',
+              slug: 'ar_sa', label: 'العربية',
+              siteTitle: 'دليل RouterOS',
+              tagline: 'وثائق MikroTik RouterOS، وأدلة الأجهزة، والأخبار، ومرجع CLI',
+              available: false,
+            },
+            'hi-IN': {
+              locale: 'hi-IN', repo: 'newwlfz/mikrotik_manual_hi_in',
+              slug: 'hi_in', label: 'हिन्दी',
+              siteTitle: 'RouterOS मैनुअल',
+              tagline: 'MikroTik RouterOS दस्तावेज़, हार्डवेयर गाइड, समाचार और CLI संदर्भ',
+              available: false,
+            },
+            'nl-NL': {
+              locale: 'nl-NL', repo: 'newwlfz/mikrotik_manual_nl_nl',
+              slug: 'nl_nl', label: 'Nederlands',
+              siteTitle: 'RouterOS-handleiding',
+              tagline: 'MikroTik RouterOS-documentatie, hardwarehandleidingen, nieuws en CLI-referentie',
+              available: false,
+            },
+            'sv-SE': {
+              locale: 'sv-SE', repo: 'newwlfz/mikrotik_manual_sv_se',
+              slug: 'sv_se', label: 'Svenska',
+              siteTitle: 'RouterOS-handbok',
+              tagline: 'MikroTik RouterOS-dokumentation, hårdvaruguider, nyheter och CLI-referens',
+              available: false,
+            },
+          };
+          const raw = String(process.env.LOCALES_INPUT || '').trim();
+          if (!raw) throw new Error('[plan] locales input is empty');
+          const seen = new Set();
+          const locales = [];
+          for (const token of raw.split(',')) {
+            const code = token.trim();
+            if (!code) continue;
+            if (seen.has(code)) throw new Error(`[plan] duplicate locale: ${code}`);
+            seen.add(code);
+            if (!Object.prototype.hasOwnProperty.call(MAP, code)) {
+              throw new Error(`[plan] unsupported locale "${code}"; built-in map has: ${Object.keys(MAP).join(', ')}`);
+            }
+            try { new Intl.Locale(code); } catch { throw new Error(`[plan] invalid BCP 47 tag: ${code}`); }
+            locales.push(MAP[code]);
+          }
+          if (!locales.length) throw new Error('[plan] no locales selected');
+          fs.writeFileSync(process.env.LOCALE_PLAN, JSON.stringify({locales}, null, 2) + '\n');
+          fs.writeFileSync(
+            process.env.LOCALE_TSV,
+            locales.map((x) => [x.locale, x.repo, x.slug, x.label].join('\t')).join('\n') + '\n',
+          );
+          console.log('[plan] ' + locales.map((x) => `${x.locale} -> ${x.repo} (${x.slug}, ${x.label})`).join('; '));
+          NODE
+          if [ "$DRY_RUN" != "true" ] && [ -z "${CROSS_REPO_TOKEN:-}" ]; then
+            echo "::error title=CROSS_REPO_TOKEN is not set::在 hub 的 Settings → Secrets and variables → Actions 添加 fine-grained PAT（目标仓 Contents: R/W、Actions: R/W、Workflows: R/W；骨架含 .github/workflows/pages.yml）。dry_run 不需要它。"
+            exit 1
+          fi
+          {
+            echo "### Bootstrap locales"
+            echo ''
+            echo "- dry_run: \`$DRY_RUN\`"
+            echo "- version: \`$SKELETON_VERSION\`"
+            echo "- locales: \`$LOCALES_INPUT\`"
+            echo ''
+          } > "$BOOTSTRAP_DIR/summary.md"
+
+      # 缺 profile 会静默回退到 Latin 模板，产出错误文字系统（阿拉伯语/泰语/天城文/
+      # 日韩全角全错）。所以这里是 fail-closed：宁可整个 bootstrap 失败，也不要
+      # 生成一个"能跑但文字错"的语种仓。
+      - name: Verify every selected locale has a profile
+        id: profiles
+        env:
+          LOCALE_PLAN: ${{ runner.temp }}/bootstrap-locales/locale-plan.json
+        run: |
+          set -euo pipefail
+          node - <<'NODE'
+          const fs = require('fs');
+          const path = require('path');
+
+          const plan = JSON.parse(fs.readFileSync(process.env.LOCALE_PLAN, 'utf8'));
+          // 模板里的 profile 才是会被渲染进新仓的那份；hub 根目录只是历史副本。
+          const dirs = [
+            path.join('templates', 'locale-repo', 'config', 'locale-profiles'),
+            path.join('config', 'locale-profiles'),
+          ];
+          const dir = dirs.find((candidate) => fs.existsSync(candidate));
+          if (!dir) {
+            console.error(`::error title=locale profiles missing::找不到 config/locale-profiles（试过 ${dirs.join(' / ')}）`);
+            process.exit(1);
+          }
+
+          const found = [];
+          const missing = [];
+          for (const item of plan.locales) {
+            const file = path.join(dir, `${item.locale}.md`);
+            if (fs.existsSync(file)) found.push(`${item.locale} -> ${file}`);
+            else missing.push({tag: item.locale, file});
+          }
+
+          console.log(`[profiles] ${dir}: ${found.length}/${plan.locales.length} locales have a profile`);
+          for (const line of found) console.log(`  ok ${line}`);
+          if (missing.length) {
+            for (const entry of missing) {
+              console.error(`::error title=missing locale profile::${entry.tag} 需要 ${entry.file}（否则会回退到 Latin 模板）`);
+            }
+            console.error(`[profiles] 缺少 ${missing.length} 个 profile: ${missing.map((m) => m.tag).join(', ')}`);
+            process.exit(1);
+          }
+          fs.writeFileSync(process.env.GITHUB_STEP_SUMMARY, '', {flag: 'a'});
+          NODE
+          {
+            echo "### locale profile 前置校验"
+            echo ""
+            echo "- 目录：\`config/locale-profiles\`（模板内）"
+            echo "- 结果：全部就绪"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Generate local Release skeleton (tar.gz + manifest)
+        id: skeleton
+        env:
+          BOOTSTRAP_DIR: ${{ runner.temp }}/bootstrap-locales
+        # release-skeleton.mjs 写 $GITHUB_OUTPUT: asset / manifest / version。
+        # 也可以改成下载已发布 Release 资产：from-release.mjs --asset-dir 同样
+        # 校验 archive.sha256 与逐文件 SHA-256，语义不变。
+        run: |
+          set -euo pipefail
+          node tools/content/release-skeleton.mjs \
+            --version "$SKELETON_VERSION" \
+            --out-dir "$BOOTSTRAP_DIR/assets"
+
+      - name: Verify skeleton archive and manifest
+        id: verify
+        env:
+          BOOTSTRAP_DIR: ${{ runner.temp }}/bootstrap-locales
+          SKELETON_ASSET: ${{ steps.skeleton.outputs.asset }}
+          SKELETON_MANIFEST: ${{ steps.skeleton.outputs.manifest }}
+        run: |
+          set -euo pipefail
+          actual=$(sha256sum "$SKELETON_ASSET" | awk '{print $1}')
+          node - "$SKELETON_MANIFEST" "$actual" <<'NODE'
+          const fs = require('fs');
+          const [file, actual] = process.argv.slice(2);
+          const m = JSON.parse(fs.readFileSync(file, 'utf8'));
+          const problems = [];
+          if (!m.checks || m.checks.required.status !== 'pass') problems.push('required files != pass');
+          if (!m.checks || m.checks.sensitive.status !== 'pass') problems.push('sensitive guard != pass');
+          if (!m.checks || m.checks.tar_readback.status !== 'pass') problems.push('tar readback != pass');
+          // 文件数不写死：以 manifest 自身为准，校验 archive.file_count 与逐文件清单一致。
+          // from-release.mjs 还会把 archive.file_count 与 tar 实际解包文件数再核一遍。
+          if (!Array.isArray(m.files) || !m.files.length) {
+            problems.push('manifest.files missing or empty');
+          } else if (!Number.isInteger(m.archive.file_count) || m.archive.file_count !== m.files.length) {
+            problems.push(`archive.file_count ${m.archive.file_count} != manifest.files ${m.files.length}`);
+          }
+          if (String(m.archive.sha256).toLowerCase() !== actual.toLowerCase()) problems.push('archive.sha256 mismatch');
+          if (!m.checks || m.checks.placeholders.names !== 11) problems.push('placeholder names != 11');
+          for (const key of ['repo', 'base_url', 'site', 'asset_origin']) {
+            if (!m.hub || !m.hub[key]) problems.push(`manifest.hub.${key} missing`);
+          }
+          if (problems.length) {
+            console.error('[verify] FAIL: ' + problems.join('; '));
+            process.exit(1);
+          }
+          console.log(`[verify] ${m.skeleton_version}: ${m.archive.file_count} files, sha256=${actual}, hub=${m.hub.repo}, assetOrigin=${m.hub.asset_origin}`);
+          NODE
+          echo "asset_sha=$actual" >> "$GITHUB_OUTPUT"
+          {
+            echo "- skeleton: \`$SKELETON_VERSION\` — sha256 \`$actual\` — 文件数以 manifest 为准, required/sensitive/readback pass"
+            echo ''
+          } >> "$BOOTSTRAP_DIR/summary.md"
+
+      - name: Render each locale (dry-run first, then real)
+        env:
+          ASSET_DIR: ${{ runner.temp }}/bootstrap-locales/assets
+          LOCALE_TSV: ${{ runner.temp }}/bootstrap-locales/locale-plan.tsv
+          SKELETON_MANIFEST: ${{ steps.skeleton.outputs.manifest }}
+        run: |
+          set -euo pipefail
+          tool="templates/locale-repo/tools/bootstrap/from-release.mjs"
+          while IFS=$'\t' read -r code repo slug label; do
+            [ -n "$code" ] || continue
+            render_dir="$RUNNER_TEMP/render-$code"
+            rm -rf "$render_dir"
+            common=(--asset-dir "$ASSET_DIR" --version "$SKELETON_VERSION"
+                    --locale "$code" --label "$label" --repo "$repo" --slug "$slug"
+                    --dir "$render_dir")
+
+            # 先 dry-run：下载/校验/展开的计划全跑一遍，目标目录不写。
+            echo "[render] $code: dry run"
+            node "$tool" "${common[@]}" --dry-run
+
+            if [ "$DRY_RUN" != "true" ]; then
+              echo "[render] $code: real render"
+              node "$tool" "${common[@]}"
+
+              # 渲染后独立复核：0 占位符、文件数与 manifest 一致、无 build/VCS 产物混入。
+              # from-release.mjs 内部已做同样断言，这里再独立核一遍。
+              node - "$render_dir" "$SKELETON_MANIFEST" "$code" <<'NODE'
+              const fs = require('fs');
+              const path = require('path');
+              const [root, manifestPath, locale] = process.argv.slice(2);
+              const names = ['LOCALE', 'LOCALE_LABEL', 'SLUG', 'REPO', 'BASE_URL', 'SITE',
+                'SITE_ORIGIN', 'HUB_REPO', 'HUB_BASE_URL', 'ASSET_ORIGIN', 'LOCALE_ENV'];
+              const re = new RegExp('\\{\\{(?:' + names.join('|') + ')\\}\\}');
+              const expected = JSON.parse(fs.readFileSync(manifestPath, 'utf8')).archive.file_count;
+              const walk = (dir, out = []) => {
+                for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
+                  const full = path.join(dir, entry.name);
+                  if (entry.isDirectory()) walk(full, out);
+                  else if (entry.isFile()) out.push(full);
+                  else throw new Error(`non-regular entry: ${full}`);
+                }
+                return out;
+              };
+              const files = walk(root);
+              const bad = [];
+              for (const full of files) {
+                const rel = path.relative(root, full).split(path.sep).join('/');
+                if (re.test(rel)) bad.push(`${rel} (path placeholder)`);
+                // 与 from-release.mjs 的 FORBIDDEN_PATH_RE 同源：build/.docusaurus
+                // 只看仓库根（tools/build/ 是合法源码目录），.git/node_modules 任意层。
+                if (/(?:^|\/)(?:\.git|node_modules)(?:\/|$)/.test(rel) || /^(?:build|\.docusaurus)(?:\/|$)/.test(rel)) bad.push(`${rel} (artifact)`);
+                const buf = fs.readFileSync(full);
+                if (!buf.includes(0) && re.test(buf.toString('utf8'))) bad.push(`${rel} (content placeholder)`);
+              }
+              // expected 来自 JSON.parse(manifest).archive.file_count，不写死数字。
+              if (!Number.isInteger(expected)) {
+                bad.push(`manifest archive.file_count is not an integer: ${expected}`);
+              } else if (files.length !== expected) {
+                bad.push(`file count ${files.length} != manifest archive.file_count ${expected}`);
+              }
+              if (!files.includes(path.join(root, 'i18n', locale, '.gitkeep'))) {
+                bad.push(`missing i18n/${locale}/.gitkeep`);
+              }
+              if (bad.length) throw new Error(`${root}: ` + bad.slice(0, 6).join('; '));
+              console.log(`[verify-render] ${files.length} files, 0 placeholders, no artifacts`);
+          NODE
+            else
+              echo "[render] $code: dry run only — target untouched, nothing committed"
+            fi
+          done < "$LOCALE_TSV"
+
+      - name: Commit and push skeleton to empty locale repos
+        if: ${{ inputs.dry_run != true }}
+        env:
+          BOOTSTRAP_DIR: ${{ runner.temp }}/bootstrap-locales
+          CROSS_REPO_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
+          LOCALE_TSV: ${{ runner.temp }}/bootstrap-locales/locale-plan.tsv
+        run: |
+          set -euo pipefail
+          # 令牌只经 env → GIT_CONFIG_VALUE_0，不进命令行、不进 remote URL、不 echo。
+          # 隔离 checkout 的 GITHUB_TOKEN 凭据，避免把它发到其它仓。
+          export GIT_CONFIG_GLOBAL=/dev/null
+          export GIT_CONFIG_SYSTEM=/dev/null
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$CROSS_REPO_TOKEN" | base64 -w0)"
+
+          while IFS=$'\t' read -r code repo slug label; do
+            [ -n "$code" ] || continue
+            render_dir="$RUNNER_TEMP/render-$code"
+            cd "$render_dir"
+            git init -b main
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -q -m "init: locale skeleton"
+            sha=$(git rev-parse HEAD)
+            # remote URL 不含令牌；日志里即使出现也可读。
+            git remote add origin "https://github.com/${repo}.git"
+
+            # fail-closed：目标分支已有提交就拒绝（不覆盖、不 force push）。
+            set +e
+            git ls-remote --exit-code --heads origin refs/heads/main \
+              > /dev/null 2> "$RUNNER_TEMP/lsremote-$code.err"
+            lscode=$?
+            set -e
+            case "$lscode" in
+              0)
+                echo "::error title=$repo 非空仓::$repo 的 main 已有提交，拒绝覆盖"
+                exit 1
+                ;;
+              2)
+                echo "[push] $repo: main is empty, proceeding"
+                ;;
+              *)
+                echo "::error title=$repo ls-remote 失败::exit $lscode; $(cat "$RUNNER_TEMP/lsremote-$code.err")"
+                exit 1
+                ;;
+            esac
+
+            if ! git push -u origin main; then
+              echo "::error title=$repo 首次推送失败::检查 CROSS_REPO_TOKEN 是否覆盖 $repo 且含 Contents: R/W 与 Workflows: R/W（骨架带 .github/workflows/pages.yml）"
+              exit 1
+            fi
+            echo "[push] $repo main $sha"
+            echo "- \`$repo\` (\`$code\`): commit \`$sha\` pushed to \`main\`" >> "$BOOTSTRAP_DIR/summary.md"
+          done < "$LOCALE_TSV"
+
+      # 新建的语种仓默认什么都没有：没有 CROSS_REPO_TOKEN 就永远拉不起 hub 心跳，
+      # 没有 LLM_* 变量翻译链跑不起来，没开 Pages 站点永远是 404。
+      # 这一步尽力而为：缺权限只 warning，绝不因为"配不上"而让 bootstrap 失败。
+      - name: Configure the new locale repositories (best effort)
+        id: autoconfig
+        if: ${{ inputs.dry_run != true }}
+        env:
+          CROSS_REPO_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          INPUT_LLM_BASE_URL: ${{ inputs.llm_base_url }}
+          INPUT_LLM_MODEL: ${{ inputs.llm_model }}
+          INPUT_LLM_TIMEOUT_MS: ${{ inputs.llm_timeout_ms }}
+          HUB_LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          HUB_LLM_MODEL: ${{ vars.LLM_MODEL }}
+          HUB_LLM_TIMEOUT_MS: ${{ vars.LLM_TIMEOUT_MS }}
+          COPY_LLM_KEY: ${{ inputs.copy_llm_key || vars.BOOTSTRAP_COPY_LLM_KEY }}
+          LOCALE_PLAN: ${{ runner.temp }}/bootstrap-locales/locale-plan.json
+          GH_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
+        run: |
+          set -uo pipefail
+          RUNNER_TEMP="${RUNNER_TEMP:-${TMPDIR:-/tmp}}"
+          plan="$LOCALE_PLAN"
+          table="$RUNNER_TEMP/autoconfig-table.md"
+          printf '| 语种 | secret | variables | Pages | 需人工 | 取值来源 |\n|---|---|---|---|---|---|\n' > "$table"
+          manual_total=0
+
+          # ---- LLM 非敏感配置：inputs（非空）> hub vars > 缺失 --------------
+          # 英文站不需要 LLM，hub 长期存 vars 只为"转交"是反模式；但 key 不能走
+          # inputs（会进日志），所以只有这三项可以从 dispatch 直接给。
+          # 分隔符必须是**非空白**字符：IFS 里的 tab 会被当空白折叠，空值那一栏
+          # 就会塌掉（`<TAB>missing` 会变成 value=missing）。用 `|`。
+          # hub 是单一真源：hub-var 优先，inputs 只在 hub 未配置时兜底。
+          resolve_value() { # $1=hub-var $2=input -> "value|source"
+            if [ -n "${1:-}" ]; then printf '%s|hub-var' "$1"; return 0; fi
+            if [ -n "${2:-}" ]; then printf '%s|input' "$2"; return 0; fi
+            printf '|missing'
+          }
+
+          IFS='|' read -r LLM_BASE_URL base_source <<< "$(resolve_value "${HUB_LLM_BASE_URL:-}" "${INPUT_LLM_BASE_URL:-}")"
+          IFS='|' read -r LLM_MODEL model_source <<< "$(resolve_value "${HUB_LLM_MODEL:-}" "${INPUT_LLM_MODEL:-}")"
+          IFS='|' read -r LLM_TIMEOUT_MS timeout_source <<< "$(resolve_value "${HUB_LLM_TIMEOUT_MS:-}" "${INPUT_LLM_TIMEOUT_MS:-}")"
+          sources="base=${base_source} model=${model_source} timeout=${timeout_source}"
+
+          # 写坏一个变量比不写更糟：格式不对就整体失败，让人改输入。
+          if [ -n "${LLM_BASE_URL:-}" ] && ! printf '%s' "$LLM_BASE_URL" | grep -Eq '^https?://'; then
+            echo "::error title=llm_base_url 非法::必须 http(s):// 开头，实际值已拒绝写入"
+            exit 1
+          fi
+          if [ -n "${LLM_TIMEOUT_MS:-}" ] && ! printf '%s' "$LLM_TIMEOUT_MS" | grep -Eq '^[1-9][0-9]*$'; then
+            echo "::error title=llm_timeout_ms 非法::必须是正整数（毫秒）"
+            exit 1
+          fi
+          [ "$base_source" = 'missing' ] && echo "::warning title=LLM_BASE_URL 缺失::hub 的 vars.LLM_BASE_URL 未配置（dispatch 输入也为空），语种仓需要手工配置"
+          [ "$model_source" = 'missing' ] && echo "::warning title=LLM_MODEL 缺失::hub 的 vars.LLM_MODEL 未配置（dispatch 输入也为空），语种仓需要手工配置"
+          echo "[autoconfig] llm config: $sources"
+
+          repos=$(node -e 'const p=require(process.argv[1]);process.stdout.write(p.locales.map(x=>x.locale+" "+x.repo).join("\n"))' "$plan")
+
+          while read -r tag repo; do
+            [ -z "${tag:-}" ] && continue
+            secret_state='skipped'
+            vars_state='skipped'
+            pages_state='skipped'
+            manual=''
+
+            # 1) CROSS_REPO_TOKEN（互保与跨仓 dispatch 的前提）
+            if gh secret set CROSS_REPO_TOKEN --repo "$repo" --body "$CROSS_REPO_TOKEN" >/dev/null 2>&1; then
+              secret_state='ok'
+            else
+              secret_state='failed'
+              manual="${manual}CROSS_REPO_TOKEN; "
+              echo "::warning title=secret 配置失败::${repo} 的 CROSS_REPO_TOKEN 未能写入（PAT 缺 Secrets: write 或仓库不可写），请手动配置"
+            fi
+
+            # 2) LLM_API_KEY：默认不复制，只有显式要求才做
+            if [ "${COPY_LLM_KEY:-false}" = 'true' ] && [ -n "${LLM_API_KEY:-}" ]; then
+              if gh secret set LLM_API_KEY --repo "$repo" --body "$LLM_API_KEY" >/dev/null 2>&1; then
+                secret_state="${secret_state}+LLM_API_KEY"
+              else
+                manual="${manual}LLM_API_KEY; "
+                echo "::warning title=secret 配置失败::${repo} 的 LLM_API_KEY 未能写入，请手动配置"
+              fi
+            elif [ "${COPY_LLM_KEY:-false}" = 'true' ]; then
+              manual="${manual}LLM_API_KEY(hub 无该 secret); "
+            else
+              manual="${manual}LLM_API_KEY(未启用复制); "
+            fi
+
+            # 3) variables：input 优先，其次 hub vars，缺失就跳过
+            vars_ok=0
+            vars_fail=0
+            for pair in "LLM_BASE_URL:${LLM_BASE_URL:-}" "LLM_MODEL:${LLM_MODEL:-}" "LLM_TIMEOUT_MS:${LLM_TIMEOUT_MS:-}"; do
+              name=${pair%%:*}
+              value=${pair#*:}
+              [ -z "$value" ] && continue
+              if gh variable set "$name" --repo "$repo" --body "$value" >/dev/null 2>&1; then
+                vars_ok=$((vars_ok + 1))
+              else
+                vars_fail=$((vars_fail + 1))
+              fi
+            done
+            if [ "$vars_ok" -gt 0 ] && [ "$vars_fail" -eq 0 ]; then vars_state="ok(${vars_ok})";
+            elif [ "$vars_ok" -gt 0 ]; then vars_state="partial(${vars_ok}/$((vars_ok + vars_fail)))";
+            elif [ "$vars_fail" -gt 0 ]; then vars_state='failed';
+            else vars_state='skipped'; fi
+            [ "$vars_fail" -gt 0 ] && { manual="${manual}variables; "; echo "::warning title=variables 配置失败::${repo} 的 LLM_* 变量未能写入，请手动配置"; }
+
+            # 4) Pages：必须是 `build_type=workflow`。
+            # 只 `POST` 是不够的：仓库第一次 push 时 GitHub 常已用 legacy 建好 Pages，
+            # 此时 POST 返回 403/409，而 legacy 构建器会一直 `Page build failed.`
+            # （站点 404，Actions 里还多出"pages build and deployment"红叉）。
+            # 所以：GET → 不是 workflow 就 PUT 纠正；只有真的不存在才 POST。
+            pages_get=$(gh api "/repos/${repo}/pages" </dev/null 2>/dev/null || true)
+            if printf '%s' "$pages_get" | grep -q '"build_type"[[:space:]]*:[[:space:]]*"workflow"'; then
+              pages_state='exists'
+            elif [ -n "$pages_get" ]; then
+              if gh api -X PUT "/repos/${repo}/pages" -f build_type=workflow </dev/null >/dev/null 2>&1; then
+                pages_state='fixed'
+                echo "[autoconfig] ${repo}: Pages was legacy, switched to workflow"
+              else
+                pages_state='failed'
+                manual="${manual}Pages; "
+                echo "::warning title=Pages 切换失败::${repo} 的 Pages 已启用但不是 workflow 构建，且 PUT 失败（PAT 需 Pages: write）；请在 Settings → Pages 选择 GitHub Actions"
+              fi
+            elif gh api -X POST "/repos/${repo}/pages" -f build_type=workflow </dev/null >/dev/null 2>&1; then
+              pages_state='created'
+            else
+              pages_state='failed'
+              manual="${manual}Pages; "
+              echo "::warning title=Pages 配置失败::${repo} 未能开启 Pages（PAT 缺 Pages/Administration: write），请在 Settings → Pages 选择 GitHub Actions"
+            fi
+
+            if [ -n "$manual" ]; then manual_total=$((manual_total + 1)); fi
+            printf '| %s | %s | %s | %s | %s | %s |\n' "$tag" "$secret_state" "$vars_state" "$pages_state" "${manual:-—}" "$sources" >> "$table"
+            echo "[autoconfig] $tag ($repo): secret=$secret_state vars=$vars_state pages=$pages_state manual=${manual:-none}"
+          done <<< "$repos"
+
+          {
+            echo "### 新建语种仓的自动配置"
+            echo ""
+            echo "> **hub 是 LLM 配置的单一真源**：`vars.LLM_BASE_URL` / `vars.LLM_MODEL` / `vars.LLM_TIMEOUT_MS` 与 `secrets.LLM_API_KEY` 配在 hub 一次，语种仓由 bootstrap 自动继承；未配置的项会出现在下表的「需人工」列。"
+            echo ""
+            cat "$table"
+            echo ""
+            echo "取值来源：\`$sources\`（input = dispatch 输入，hub-var = hub 仓库变量，missing = 都没有）"
+            echo ""
+            if [ "$manual_total" -gt 0 ]; then
+              echo "> ${manual_total} 个仓库仍有需人工完成项：PAT 权限不足时请按上表补齐。"
+            else
+              echo "> 全部自动配置完成，无需人工。"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$manual_total" -eq 0 ]; then
+            echo "::notice title=autoconfig::所有新建语种仓已自动配置 secret / variables / Pages"
+          fi
+          exit 0
+
+      - name: Register locales in hub locales.json
+        id: register
+        if: ${{ inputs.dry_run != true }}
+        env:
+          BOOTSTRAP_DIR: ${{ runner.temp }}/bootstrap-locales
+          LOCALE_PLAN: ${{ runner.temp }}/bootstrap-locales/locale-plan.json
+          SKELETON_MANIFEST: ${{ steps.skeleton.outputs.manifest }}
+          REGISTER_RESULT: ${{ runner.temp }}/bootstrap-locales/register.json
+        run: |
+          set -euo pipefail
+          node - <<'NODE'
+          const fs = require('fs');
+          const plan = JSON.parse(fs.readFileSync(process.env.LOCALE_PLAN, 'utf8'));
+          const manifest = JSON.parse(fs.readFileSync(process.env.SKELETON_MANIFEST, 'utf8'));
+          const registry = JSON.parse(fs.readFileSync('locales.json', 'utf8'));
+          const hub = manifest.hub || {};
+          const registered = (hub.locales || []).find((e) => e && e.repo && e.repo !== hub.repo) || null;
+          const origin = hub.site_origin || new URL(hub.site).origin;
+          registry.locales = registry.locales || {};
+          let changed = false;
+          for (const item of plan.locales) {
+            // 与 from-release.mjs buildValues() 同源：优先 manifest.hub.locales，
+            // 否则按仓库名派生（与 locales.json 现有简繁条目一致）。
+            const fromHub = (hub.locales || []).find((e) => e && (e.code === item.locale || e.repo === item.repo));
+            const repoName = item.repo.split('/')[1];
+            const baseUrl = fromHub && fromHub.base_url ? fromHub.base_url : `/${repoName}/`;
+            const site = fromHub && fromHub.site ? fromHub.site : `${origin}${baseUrl}`;
+            const entry = {
+              label: item.label,
+              available: true,
+              repo: item.repo,
+              baseUrl,
+              site,
+              siteTitle: item.siteTitle,
+              tagline: item.tagline,
+            };
+            if (JSON.stringify(registry.locales[item.locale]) !== JSON.stringify(entry)) {
+              registry.locales[item.locale] = entry;
+              changed = true;
+            }
+          }
+          if (changed) fs.writeFileSync('locales.json', `${JSON.stringify(registry, null, 2)}\n`);
+          fs.writeFileSync(process.env.REGISTER_RESULT, JSON.stringify({changed, locales: plan.locales.map((x) => x.locale)}, null, 2) + '\n');
+          console.log(`[register] locales.json ${changed ? 'updated' : 'already up to date'}: ${plan.locales.map((x) => x.locale).join(', ')}`);
+          NODE
+          if [ "$(node -p "String(JSON.parse(require('fs').readFileSync(process.env.REGISTER_RESULT,'utf8')).changed)")" = "true" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add locales.json
+            git commit -q -m "chore(i18n): register bootstrapped locales"
+            if ! git push origin "HEAD:$HUB_REF"; then
+              echo "[register] push rejected; rebase on origin/$HUB_REF and retry once (no force push)"
+              git fetch origin "$HUB_REF"
+              git rebase "origin/$HUB_REF"
+              git push origin "HEAD:$HUB_REF"
+            fi
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+          {
+            echo "- locales.json registration: \`available: true\` for $(node -p "JSON.parse(require('fs').readFileSync(process.env.REGISTER_RESULT,'utf8')).locales.join(', ')") (changed: \`$(node -p "String(JSON.parse(require('fs').readFileSync(process.env.REGISTER_RESULT,'utf8')).changed)")\`)"
+            echo ''
+          } >> "$BOOTSTRAP_DIR/summary.md"
+
+      - name: Dispatch hub pages.yml (publish_only)
+        id: hub_dispatch
+        if: ${{ inputs.dry_run != true }}
+        uses: actions/github-script@v7
+        env:
+          HUB_REF: ${{ github.ref_name }}
+          SUMMARY_FILE: ${{ runner.temp }}/bootstrap-locales/summary.md
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const fs = require('fs');
+            const dispatchedAt = new Date(Date.now() - 5000).toISOString();
+            await github.rest.actions.createWorkflowDispatch({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              workflow_id: 'pages.yml',
+              ref: process.env.HUB_REF,
+              inputs: {publish_only: 'true'},
+            });
+            core.info(`dispatched hub pages.yml on ${process.env.HUB_REF} (publish_only=true)`);
+            core.setOutput('dispatched_at', dispatchedAt);
+            fs.appendFileSync(process.env.SUMMARY_FILE, '- hub `pages.yml`: dispatched (`publish_only=true`, GITHUB_TOKEN)\n');
+
+      # GITHUB_TOKEN 的 push 不触发 workflow；上一步的 dispatch 负责把内容 +
+      # locales.json 推到两语种仓。等它成功后再 dispatch 两仓的 pages.yml，
+      # 否则 translate job 会因内容根缺失而直接失败。
+      - name: Wait for hub publish run to succeed
+        if: ${{ inputs.dry_run != true }}
+        uses: actions/github-script@v7
+        env:
+          DISPATCHED_AT: ${{ steps.hub_dispatch.outputs.dispatched_at }}
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const since = new Date(process.env.DISPATCHED_AT || 0);
+            const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+            let run = null;
+            for (let attempt = 0; attempt < 40; attempt += 1) {
+              const {data} = await github.rest.actions.listWorkflowRuns({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                workflow_id: 'pages.yml',
+                per_page: 30,
+              });
+              run = (data.workflow_runs || []).find((item) =>
+                item.event === 'workflow_dispatch' && new Date(item.created_at) >= since);
+              if (run && run.status === 'completed') break;
+              await sleep(15000);
+            }
+            if (!run || run.status !== 'completed') {
+              core.setFailed('hub pages.yml dispatch run did not complete within 10 minutes; locale dispatch skipped');
+              return;
+            }
+            if (run.conclusion !== 'success') {
+              core.setFailed(`hub pages.yml run ${run.id} concluded "${run.conclusion}"; locale dispatch skipped`);
+              return;
+            }
+            core.info(`hub pages.yml run ${run.id}: ${run.conclusion}`);
+
+      - name: Dispatch locale repositories' pages.yml (PAT)
+        if: ${{ inputs.dry_run != true }}
+        uses: actions/github-script@v7
+        env:
+          LOCALE_PLAN: ${{ runner.temp }}/bootstrap-locales/locale-plan.json
+          SUMMARY_FILE: ${{ runner.temp }}/bootstrap-locales/summary.md
+        with:
+          github-token: ${{ secrets.CROSS_REPO_TOKEN }}
+          script: |
+            const fs = require('fs');
+            const plan = JSON.parse(fs.readFileSync(process.env.LOCALE_PLAN, 'utf8'));
+            let failed = 0;
+            for (const item of plan.locales) {
+              const [owner, repo] = item.repo.split('/');
+              try {
+                await github.rest.actions.createWorkflowDispatch({
+                  owner,
+                  repo,
+                  workflow_id: 'pages.yml',
+                  ref: 'main',
+                  inputs: {},
+                });
+                core.info(`pages.yml dispatched -> ${item.repo}`);
+                fs.appendFileSync(process.env.SUMMARY_FILE, `- \`${item.repo}\`: \`pages.yml\` dispatched (PAT, trigger translation)\n`);
+              } catch (error) {
+                failed += 1;
+                core.error(`pages.yml dispatch -> ${item.repo} failed: ${error.message}`);
+                fs.appendFileSync(process.env.SUMMARY_FILE, `- FAILED dispatch \`${item.repo}\`: ${error.message}\n`);
+              }
+            }
+            if (failed) core.setFailed(`${failed} locale dispatch(es) failed`);
+
+      - name: Write run summary
+        if: always()
+        env:
+          BOOTSTRAP_DIR: ${{ runner.temp }}/bootstrap-locales
+        run: |
+          {
+            echo ""
+            echo "Trigger: \`${{ github.event_name }}\` — run [\`${{ github.run_id }}\`](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"
+            echo ""
+            echo "> dry_run=\`$DRY_RUN\`: dry-run 只写 \$RUNNER_TEMP；不 push、不改 locales.json、不 dispatch。"
+            echo ""
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ -f "$BOOTSTRAP_DIR/summary.md" ]; then
+            cat "$BOOTSTRAP_DIR/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          fi

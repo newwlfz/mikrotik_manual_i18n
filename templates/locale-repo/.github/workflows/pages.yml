@@ -1,0 +1,1120 @@
+name: Translate, build and deploy
+
+# 中文站流水线：**先分批翻译，全部译完才构建发布**。
+#
+#   1. `translate` job：先跑**预检**（一个 `max_tokens=8` 的请求），再跑一批翻译
+#      （有时间预算、可中断），把进度提交回仓库。输出 `pending`（还剩多少待译
+#      单位）、`llm_error`（LLM 失败时的 HTTP 状态）。
+#   2. `build` job：`pending == 0`（或 `skip_translate`、或 LLM 失败且放行）才跑。
+#      构建 → 部署门禁 → 上传制品。
+#   3. `deploy` job：`build` 成功才部署；否则线上保持上一个成功版本。
+#
+# 预检的意义：402/429 这类「没额度」的错误会在**开始批量翻译之前**暴露，而不是
+# 花钱跑了 20 分钟才失败。预检失败时不启动批量翻译、不提交任何东西。
+#
+# 手动开关 `skip_translate`（默认 false）：勾选后跳过 `translate` job，直接用已提交
+# 的覆盖层构建。它**不会**跳过校验：build 仍断言全部内容根，并跑
+# `npm run translate:verify`（覆盖层结构校验），所以结构损坏的站不会被发布。
+# 用途与风险见 `guides/CI.md`「跳过翻译（skip_translate）」。
+#
+# 手动开关 `publish_on_llm_error`（默认 false）：LLM 额度/鉴权/限流失败（401/402/
+# 403/429）时是否仍然用**已提交的覆盖层**构建发布。默认不放行 —— job 失败、线上
+# 保持旧版。勾选后 job 成功并继续 `build`，但**未译内容会以英文上线**；build 仍跑
+# `translate:verify` 与全部部署门禁。适用场景与风险见 `guides/CI.md`「LLM 额度/失效」。
+#
+# 为什么进度要提交：翻译是**可续跑**的。每次批次结束把 `i18n/`、`work/translate/`
+# 的小状态（含显式 `work/translate/checkpoint.json`）和 `state/translation-state.json`
+# 提交回 `main`，下一批从断点继续，不重复翻译已完成的块。提交信息带 `[skip ci]`，
+# 避免自己再触发一轮翻译；真正驱动多轮的是下面的 `on.schedule`（每 2 小时），
+# 手动 `workflow_dispatch` 与内容 push 仍可随时插入一轮。轮与轮之间靠 checkpoint
+# 的 `previous_run` 与 TM 计数审计，而不是靠 cursor 精确跳转。
+#
+# **内容从哪来：总管仓 git 推送**。`newwlfz/mikrotik_manual_i18n` 的
+# `publish-content` job 把它的 `CONTENT_ROOTS`（`docs/`、`versioned_docs/`、
+# `hardware/`、`blog/`、`changelog/`、`data/`、`sidebars.ts`、
+# `sidebars-hardware.ts`、`versioned_sidebars/`、`versions.json`）与
+# `locales.json` 直接提交进本仓库（跨仓 PAT）。本 workflow 不再下载 content
+# release，也**不要**在 `.gitignore` 里忽略任何内容根：忽略会让每次构建都基于空
+# 内容、翻译计划少算待译块，总管仓的 publish 也会直接失败。见 `guides/CI.md` 与
+# 总管仓的 `guides/ARCHITECTURE-MULTISITE.md`。
+#
+# **`static/` 不下载、不发布。** 图片/PDF/视频等资源由英文站（资源宿主）提供，
+# 构建时把站内资源引用改写到 `ASSET_ORIGIN`。
+#
+# 部署到 {{SITE}} ；
+# 英文站由 `mikrotik_manual_i18n` 用同一份（`locales.json` 驱动的）
+# `docusaurus.config.ts` 构建。
+#
+# ---------------------------------------------------------------------------
+# SOURCE OF TRUTH. 这一份是语种仓 `.github/workflows/pages.yml` 的唯一来源：
+# `npm run locale:add` / `tools/content/from-release.mjs` 只替换 `{{…}}` 令牌，
+# 其余逐字节照搬。语种仓里**不要**直接改逻辑——改这里，再重新渲染。
+# 判定漂移用「归一化后的结构」（YAML 语义），不用注释，所以注释可以落后于一次
+# 重渲染，逻辑不可以。
+# ---------------------------------------------------------------------------
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'versioned_docs/**'
+      - 'hardware/**'
+      - 'blog/**'
+      - 'changelog/**'
+      - 'data/**'
+      - 'sidebars.ts'
+      - 'sidebars-hardware.ts'
+      - 'versioned_sidebars/**'
+      - 'versions.json'
+      - 'locales.json'
+      - 'config/**'
+      - 'i18n/**'
+      - 'work/translate/**'
+      # 翻译器自己变了也要跑一批：否则改完 `tools/translate` 只能等下一次内容更新
+      # 才生效，而那时候很难判断是内容变化还是代码变化。
+      - 'tools/translate/**'
+      # 同一条流水线的 CI 门禁脚本（读摘要、算放行、写 summary）。
+      - 'tools/ci/**'
+      - 'docusaurus.config.ts'
+      - 'package.json'
+      - 'package-lock.json'
+  # 定时驱动多轮翻译。批次提交带 `[skip ci]`，不会自触发下一轮；push 只在内容
+  # 或工具变化时到达一轮，所以需要 schedule 按节奏把「下一批」真正跑起来。
+  # 选 `17 */2 * * *`（每 2 小时一次，UTC 偶数小时 17 分错峰避开整点拥塞）而不是更密的频率：单次预算 45 分钟，
+  # 加上预检/落盘/提交与 build，两小时间隔留出约 30 分钟余量，既不会与
+  # `cancel-in-progress: false` 下被排队的上一条长时间重叠，也不会空跑烧钱。
+  # 每次触发都从分支最新提交 checkout（见 translate job），因此天然按
+  # `work/translate/checkpoint.json` + 已提交覆盖层/TM shards 的断点续跑，
+  # planner 每次重算，不依赖上一轮 cursor 的精确性；`previous_run` 仅作审计。
+  # 03:23 / 05:23 / … (+08) — off the hour (GitHub documents :00 as a high-load
+  # minute) and a new value: a commit that changes cron is the documented way to
+  # reactivate a scheduled workflow that never fired.
+  schedule:
+    - cron: '23 */2 * * *'
+  workflow_dispatch:
+    inputs:
+      budget-minutes:
+        description: '本次翻译的时间预算（分钟）；45 分钟一批，落盘更频繁、限流暴露更快'
+        required: false
+        default: '45'
+      max-blocks:
+        description: '本次最多处理的翻译单位数（留空 = 不限，调试用）'
+        required: false
+        default: ''
+      skip_translate:
+        description: '跳过本轮翻译，直接用已提交的覆盖层构建（内容根断言与 translate:verify 仍会跑）'
+        required: false
+        type: boolean
+        default: false
+      publish_on_llm_error:
+        description: 'LLM 额度/鉴权/限流失败（401/402/403/429）时仍用已提交的覆盖层构建发布（未译内容保持英文，默认不放行）'
+        required: false
+        type: boolean
+        default: false
+      # 链内自驱动参数：由 translate job 末尾的 dispatch step 自动填写，手动触发
+      # 请都留默认（prev-pending='' 表示不做跨批下降比较，chain-depth=0 重新起链）。
+      prev-pending:
+        description: '上一批的权威 pending（链内自驱动用；手动触发请留空）'
+        required: false
+        type: string
+        default: ''
+      force:
+        description: '忽略 state/chain.json 的 halted / next_attempt（手动强制跑一轮）'
+        required: false
+        type: boolean
+        default: false
+      chain-depth:
+        description: '已连续自驱动的批次数（达到 24 硬停；手动触发请留 0）'
+        required: false
+        type: string
+        default: '0'
+      retry-count:
+        description: '连续 429 限流续链计数（链内自驱动用；达到 12 即停止续链，手动触发请留 0）'
+        required: false
+        type: string
+        default: '0'
+  # 层4：hub 的 publish-content 推完内容根 + locales.json 后发 content-fanout。
+  # 注册表漂移 / 结构变化必须让本仓重建（默认 GITHUB_TOKEN 的 push 不会触发
+  # 目标仓 workflow），与 push / workflow_dispatch 并存；schedule（每 2 小时）
+  # 继续驱动多轮翻译。
+  repository_dispatch:
+    types: [content-fanout]
+
+permissions:
+  # 翻译 job 要提交进度；`contents: write` 也是 checkout 之后 push 的前提。
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  # 同一时间只跑一条中文站流水线，且**不取消**正在跑的那条：翻译花了钱，
+  # 被打断的一批白跑。
+  group: pages-{{SLUG}}
+  cancel-in-progress: false
+
+# 站点身份以仓库根的 `locales.json` 为准（`docusaurus.config.ts` 由它生成
+# `localeConfigs`）；这里显式写出来，让本仓的部署地址一眼可见，也方便 fork。
+# 注：`${{ runner.temp }}` 只在 job/step 级 env 可用，workflow 级 env 用了会
+# 让整个 workflow 变成 invalid（run 直接失败且没有 job）。npm 缓存目录在
+# 各 step 里注入 NPM_CONFIG_CACHE。
+env:
+  # 脚手架占位符加引号：保证模板本身也是合法 YAML（locale:add 的字符串替换
+  # 会把 {{...}} 换成具体值，引号原样保留，渲染结果仍是合法 YAML）。
+  SITE_LOCALE: "{{LOCALE}}"
+  SITE_URL: "{{SITE_ORIGIN}}"
+  BASE_URL: "{{BASE_URL}}"
+  LOCALE_EN_URL: "{{SITE_ORIGIN}}"
+  LOCALE_EN_BASE_URL: "{{HUB_BASE_URL}}"
+  # 其它语种站点的地址全部来自 `locales.json`。`LOCALE_<X>_*` 只按主语言子标签
+  # 匹配（`zh-Hans`、`zh-Hant` 都命中 `ZH`），在这里写 `LOCALE_ZH_BASE_URL` 会让
+  # 简体、繁体的语言下拉和 `hreflang` 都指向简体站；要覆盖中文站地址请用本地预览，
+  # 不要写进工作流。
+  # 共享资源源站 = 英文站的基址（不带尾斜杠）。改英文站域名/前缀时必须同步改这里，
+  # 否则所有语种站的图片、PDF、视频都会 404。见 guides/CI.md「共享资源」。
+  ASSET_ORIGIN: "{{ASSET_ORIGIN}}"
+  # 静态渲染是峰值；6 GiB 堆在 16 GiB 的 runner 上留足余量。
+  BUILD_HEAP_MB: '6144'
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # 1) 预检 + 一批翻译
+  # ---------------------------------------------------------------------------
+  translate:
+    # 手动触发勾选 `skip_translate` 时整块跳过；push 触发时 `inputs` 为空，
+    # `!inputs.skip_translate` 为 true，照常翻译。
+    if: ${{ !inputs.skip_translate }}
+    runs-on: ubuntu-latest
+    # 45 分钟预算 + 计划/落盘/提交余量（timeout 仍留足余量）。`--budget-minutes` 到点会优雅停止并落盘，
+    # 这个 timeout 只是兜底：真被杀掉时，已经写盘的批次仍然在磁盘上。
+    timeout-minutes: 120
+    # 末尾自驱动下一批需要 `actions: write` 才能 createWorkflowDispatch；
+    # job 级 permissions 会覆盖 workflow 级，故提交进度所需的 `contents: write`
+    # 必须一并保留。其余权限（pages / id-token）本 job 不需要。
+    permissions:
+      contents: write
+      actions: write
+    outputs:
+      # 权威 pending 取「清单重算值」（pending.json，与 release gate 同源），
+      # 不用批次摘要：批次进程里的 TM/keep-English 快照是批次开始时的旧值，
+      # 刚写入的 shards/locks 没刷新，会让摘要虚高（zh-Hans 曾报 24、实为 2）。
+      # 门禁口径只有这一个：build.if 与 release gate 读同一个数。
+      pending: ${{ steps.pending_manifest.outputs.pending }}
+      stopped: ${{ steps.summary.outputs.stopped }}
+      # LLM 失败的 HTTP 状态（401/402/403/429），空表示不是额度/鉴权类失败。
+      # build 的 `if` 与「部分英文发布」的告警都读它。
+      llm_error: ${{ steps.gate.outputs.llm_error }}
+      # 层4：统一发布门禁结论，build.if 用它收紧「翻译未完成不构建」。
+      release: ${{ steps.release_gate.outputs.release }}
+    steps:
+      # `ref: github.ref_name` 而不是默认的触发 SHA：排队/重跑时从本分支最新
+      # 进度继续，而不是从触发那一刻的旧状态重翻一遍。
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      # 内容契约的第一道断言：内容根由总管仓 git 推送，必须被 git 跟踪。
+      # 任一内容根被 `.gitignore` 忽略时，翻译计划会少算待译块并让 `pending`
+      # 提前归零 —— 那种“成功”比失败更贵。
+      # P1：先尊重状态机。halted / next_attempt 未到 → 0.1 分钟退出，不烧配额。
+      # `force=true`（手动触发）可绕过；hub 心跳派发时保持 force=false。
+      - name: Chain preflight (halted / next_attempt)
+        id: chain_preflight
+        if: always()
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          set -eu
+          skip=false
+          reason=''
+          force="${FORCE:-false}"
+          if [ -f state/chain.json ]; then
+            read -r halted due < <(node -e '
+              const fs=require("fs");
+              try{
+                const s=JSON.parse(fs.readFileSync("state/chain.json","utf8"));
+                const due=Number(s.next_attempt)||0;
+                console.log((s.halted===true?"true":"false")+" "+due);
+              }catch{console.log("false 0");}
+            ')
+          else
+            halted=false; due=0
+          fi
+          now=$(date +%s%3N)
+          if [ "$force" != 'true' ]; then
+            if [ "$halted" = 'true' ]; then skip=true; reason=halted
+            elif [ "$now" -lt "${due:-0}" ]; then skip=true; reason=not_due; fi
+          fi
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
+          echo "reason=$reason" >> "$GITHUB_OUTPUT"
+          if [ "$skip" = 'true' ]; then
+            echo "::notice title=链状态跳过::skip=$reason（force=$force；now=$now due=$due）"
+            echo "- 链状态跳过：$reason（force=$force）" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit 0
+
+      - name: Verify published content is tracked
+        run: |
+          set -euo pipefail
+          content_roots=(docs versioned_docs hardware blog changelog data versioned_sidebars)
+          content_files=(locales.json sidebars.ts sidebars-hardware.ts versions.json)
+          ignored=0
+          for root in "${content_roots[@]}"; do
+            if git check-ignore -q "$root/"; then
+              echo "::error title=$root/ 被本仓 .gitignore 忽略::总管仓的 publish 推送该内容根；被忽略时它进不了仓库。请删除对应的 .gitignore 规则。"
+              ignored=1
+            fi
+          done
+          for file in "${content_files[@]}"; do
+            if git check-ignore -q "$file"; then
+              echo "::error title=$file 被本仓 .gitignore 忽略::总管仓的 publish 推送该文件；请删除对应的 .gitignore 规则。"
+              ignored=1
+            fi
+          done
+          test "$ignored" -eq 0
+          # 缺根时只告警：翻译仍能处理已到达的板块；build 的硬断言会拦住半站发布。
+          for root in docs locales.json versioned_docs hardware blog changelog data sidebars.ts sidebars-hardware.ts versioned_sidebars versions.json; do
+            if [ ! -e "$root" ]; then
+              echo "::warning title=缺少 $root::缺少 $root；应由总管 publish 推送。"
+            fi
+          done
+          test -d docs || { echo "::error title=缺少 docs/::缺少 docs/；应由总管 publish 推送。"; exit 1; }
+          test -f locales.json || { echo "::error title=缺少 locales.json::缺少 locales.json；应由总管 publish 推送。"; exit 1; }
+      - name: Prepare npm cache directory
+        env:
+          NPM_CONFIG_CACHE: ${{ runner.temp }}/npm-cache
+        run: mkdir -p "$NPM_CONFIG_CACHE"
+      - uses: actions/setup-node@v4
+        env:
+          NPM_CONFIG_CACHE: ${{ runner.temp }}/npm-cache
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+        env:
+          NPM_CONFIG_CACHE: ${{ runner.temp }}/npm-cache
+      # 预检：一个 `max_tokens=8` 的请求（约 1-2 秒），只为在**批量翻译之前**发现
+      # 401/402/403/429（没额度、key 失效、被限流），而不是跑了 20 分钟才失败。
+      # 输出 `ok` 与 `llm_error=<code>`；步骤本身**永远 exit 0** —— 是否放行由下面
+      # 的 gate 决定（`publish_on_llm_error` 允许时 job 要成功，不能在这里失败）。
+      - name: Preflight LLM check (fail fast on 401/402/403/429)
+        id: preflight
+        env:
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+        run: |
+          set -euo pipefail
+          log="$RUNNER_TEMP/preflight.log"
+          status=0
+          npm run --silent verify:llm -- --quick > "$log" 2>&1 || status=$?
+          cat "$log"
+          # `verify:llm --quick` 在 401/402/403/429 时打印一行 `llm_error=<code>`；
+          # 其他失败（404、5xx、网络、配置缺失）没有这一行，门禁也就不会放行。
+          code=$(sed -n 's/^llm_error=\([0-9][0-9][0-9]\)$/\1/p' "$log" | tail -1)
+          if [ "$status" -eq 0 ]; then
+            {
+              echo "ok=true"
+              echo "llm_error="
+            } >> "$GITHUB_OUTPUT"
+            echo "LLM preflight passed; starting the batch."
+            exit 0
+          fi
+          {
+            echo "ok=false"
+            echo "llm_error=$code"
+          } >> "$GITHUB_OUTPUT"
+          if [ -n "$code" ]; then
+            hint="额度/鉴权/限流（HTTP $code）"
+          else
+            hint="非额度类错误（见上方日志）"
+          fi
+          echo "::error title=LLM 预检失败：$hint::批量翻译未启动，未提交任何内容。"
+          if [ "${{ inputs.publish_on_llm_error }}" = "true" ] && [ -n "$code" ]; then
+            echo "publish_on_llm_error=true：gate 放行，继续 build（未译内容保持英文）。"
+          else
+            echo "默认不放行：gate 会让本次 job 失败，线上保持旧版。"
+          fi
+          exit 0
+      # 一批翻译：到 45 分钟（或 `--max-blocks`）就停，落盘后用 `--json` 报告
+      # `{"translated":N,"pending":M,"stopped":"budget|done|error"}`。
+      # 用 `|| status=$?` 接住退出码：翻译失败（401/402/429）时**也要**把已完成
+      # 的块提交回去，然后由 gate 决定 job 成败（见 `publish_on_llm_error`）。
+      - name: Translate one batch
+        id: run
+        # 预检失败就不启动：不翻译、不写盘、不提交。链状态跳过同理。
+        if: steps.chain_preflight.outputs.skip != 'true' && steps.preflight.outputs.ok == 'true'
+        env:
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+        run: |
+          set -o pipefail
+          status=0
+          args=(--apply --budget-minutes="${{ inputs.budget-minutes || '45' }}" --json)
+          if [ -n "${{ inputs.max-blocks }}" ]; then
+            args+=(--max-blocks="${{ inputs.max-blocks }}")
+          fi
+          npm run translate:batch -- "${args[@]}" | tee "$RUNNER_TEMP/translate.json" || status=$?
+          echo "exit_code=$status" >> "$GITHUB_OUTPUT"
+          exit 0
+      # 读回 JSON 摘要（npm 的 banner 行会被跳过），给 build job 的门禁和
+      # step summary 用。JSON 缺失时 pending 置空 —— build 的 `== '0'` 不成立。
+      # 只在这一批**真的跑了**时读：预检失败时没有摘要，也不该写「批次」summary。
+      - name: Read batch summary
+        id: summary
+        if: always() && steps.run.outputs.exit_code != ''
+        run: |
+          node tools/ci/read-translate-summary.mjs --file "$RUNNER_TEMP/translate.json" >> "$GITHUB_OUTPUT"
+      # 提交翻译进度：i18n 覆盖层 + 小型翻译状态 + 状态文件。大块 TM 是**入库
+      # 基线**（work/translate/{translation-memory,model-memory}.json），批次只追加
+      # shards/，不重写基线；见 guides/CI.md 与 work/translate/README.md。
+      # 预检失败时这一批根本没跑，**不提交任何东西**。
+      - name: Commit translation progress
+        id: commit_progress
+        if: always() && steps.run.outputs.exit_code != ''
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for target in i18n work/translate state; do
+            if [ -e "$target" ]; then git add -A "$target"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "no translation progress to commit"
+            exit 0
+          fi
+          pending="${{ steps.summary.outputs.pending }}"
+          git commit -m "translate: batch (pending ${pending}) [skip ci]"
+          # 远端可能在 checkout 之后被 hub content sync / 另一轮提交推进：先 fetch，
+          # 再把本地翻译提交 rebase 到 origin/<branch> 顶端，最后普通 push（不 force、
+          # 不覆盖他人提交）。幂等：没有新提交时 rebase/push 都是 no-op。
+          branch="${{ github.ref_name }}"
+          attempt=0
+          while :; do
+            attempt=$((attempt + 1))
+            git fetch origin "$branch"
+            if ! git rebase "origin/$branch"; then
+              conflicted="$(git diff --name-only --diff-filter=U | sort -u | tr '\n' ' ')"
+              git rebase --abort
+              # 显式冲突策略，不静默覆盖：rebase 中 "theirs" 是正在重放的本地翻译
+              # 提交，冲突块取翻译内容；未冲突的他人改动照常保留，并留 warning。
+              echo "::warning title=翻译提交 rebase 冲突::冲突文件：${conflicted:-未知}；显式策略：保留本地翻译内容，未冲突的远端改动保留。"
+              if ! git rebase -X theirs "origin/$branch"; then
+                echo "::error title=翻译提交 rebase 重试仍失败::冲突文件：${conflicted:-未知}；已 git rebase --abort，未 push，需人工处理。"
+                git rebase --abort || true
+                exit 1
+              fi
+            fi
+            if git push origin "HEAD:$branch"; then
+              echo "pushed to $branch (attempt $attempt)"
+              break
+            fi
+            if [ "$attempt" -ge 3 ]; then
+              echo "::error title=推送失败::连续 3 次 push 被拒；未 force push，需人工重跑。"
+              exit 1
+            fi
+            echo "::warning title=push 被拒::第 $attempt 次被拒（远端又有新提交），重新 fetch+rebase 后重试。"
+            sleep "$((attempt * 3))"
+          done
+      # 站点外壳的文案（navbar / 页脚 / 侧栏分类标签 / 主题按钮）不在内容里，而在
+      # `i18n/<locale>/**.json`：这些文件缺失、或值仍是英文时，构建出来的站就是
+      # “中文页面 + 英文导航”（繁体站曾经 9 个文件全缺）。`translate:ui` 补这一层：
+      #   - 缺文件时才跑 `docusaurus write-translations`（不覆盖已有译文）；
+      #   - 只翻仍是英文的键，幂等：没有待译键时秒过，不请求任何接口；
+      #   - 小批量走同一个 Client（语种 profile + 术语表 + temperature 0）。
+      # 预检失败时不启动，和批量翻译一致；这一层失败即 job 失败，不发布半英文的壳。
+      - name: Translate UI strings (navbar, footer, sidebar labels)
+        id: ui
+        if: steps.chain_preflight.outputs.skip != 'true' && steps.preflight.outputs.ok == 'true'
+        env:
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+        run: |
+          set -euo pipefail
+          status=0
+          # Invoke each script directly: npm appends `-- ...` args to the end of
+          # the whole `&&` script, i.e. only to build-cli-labels, which rejects
+          # --json (exit 2). ui-strings accepts --locale/--json; build-cli-labels
+          # accepts --locale only. Keep them as separate commands with the right
+          # flags, preserving the tee'd JSON report and the fail-closed status.
+          node tools/translate/ui-strings.mjs --locale="$SITE_LOCALE" --json | tee "$RUNNER_TEMP/ui.json" || status=$?
+          if [ "$status" -eq 0 ]; then
+            node tools/translate/build-cli-labels.mjs --locale="$SITE_LOCALE" || status=$?
+          fi
+          echo "exit_code=$status" >> "$GITHUB_OUTPUT"
+          exit "$status"
+      # 仓库根 README.md 也是翻译产物，但源就是**本仓自己的 README.md**：bootstrap 从
+      # `templates/locale-repo/README.md` 渲染出英文版（站点身份、本仓拥有什么、怎么改
+      # 措辞、翻译怎么跑），translate:readme 再把它就地译成 SITE_LOCALE 写回同一文件。
+      # 它不再读 hub 推来的 hub-docs/README.md（那是 hub 的运维文档，不是给语种仓看的）。
+      # 幂等键是 state/readme-translate.json；失败只告警、不阻塞主翻译链，也不改变
+      # build/deploy 门禁。
+      - name: Localize repository README
+        id: readme
+        if: steps.chain_preflight.outputs.skip != 'true' && steps.preflight.outputs.ok == 'true'
+        env:
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+        run: |
+          set +e
+          npm run --silent translate:readme -- --locale="$SITE_LOCALE" --json > "$RUNNER_TEMP/readme.json" 2> "$RUNNER_TEMP/readme.err"
+          status=$?
+          cat "$RUNNER_TEMP/readme.err"
+          cat "$RUNNER_TEMP/readme.json"
+          echo "exit_code=$status" >> "$GITHUB_OUTPUT"
+          node -e '
+            const fs=require("fs");
+            let d={};
+            try { d=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); } catch {}
+            const row=(k,v)=>console.log(`| \`${k}\` | \`${v}\` |`);
+            console.log("### Repository README localization");
+            console.log("");
+            console.log("| item | value |");
+            console.log("| --- | --- |");
+            row("status", d.status || "unknown");
+            row("sourceSha", d.sourceSha || "n/a");
+            row("translatedSha", d.translatedSha || "n/a");
+            row("llm calls", String(d.calls ?? 0));
+            if (d.reason) row("reason", String(d.reason).split("\n")[0]);
+            console.log("");
+          ' "$RUNNER_TEMP/readme.json" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$status" -ne 0 ]; then
+            echo "::warning title=README 本地化步骤异常::exit $status；README 保持原样，不阻塞翻译链。"
+          fi
+          exit 0
+      # 外壳目录有变化才提交；`[skip ci]` 避免再触发一轮。单独提交，job summary
+      # 里才能分辨“内容翻译”与“外壳文案”。README.md 与它的幂等状态一并提交。
+      - name: Commit UI strings
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A i18n README.md
+          if [ -f state/readme-translate.json ]; then git add state/readme-translate.json; fi
+          if git diff --cached --quiet; then
+            echo "no UI strings or README to commit"
+            exit 0
+          fi
+          git commit -m "translate: UI strings and README [skip ci]"
+          # 远端可能在 checkout 之后被 hub content sync / 另一轮提交推进：先 fetch，
+          # 再把本地翻译提交 rebase 到 origin/<branch> 顶端，最后普通 push（不 force、
+          # 不覆盖他人提交）。幂等：没有新提交时 rebase/push 都是 no-op。
+          branch="${{ github.ref_name }}"
+          attempt=0
+          while :; do
+            attempt=$((attempt + 1))
+            git fetch origin "$branch"
+            if ! git rebase "origin/$branch"; then
+              conflicted="$(git diff --name-only --diff-filter=U | sort -u | tr '\n' ' ')"
+              git rebase --abort
+              # 显式冲突策略，不静默覆盖：rebase 中 "theirs" 是正在重放的本地翻译
+              # 提交，冲突块取翻译内容；未冲突的他人改动照常保留，并留 warning。
+              echo "::warning title=翻译提交 rebase 冲突::冲突文件：${conflicted:-未知}；显式策略：保留本地翻译内容，未冲突的远端改动保留。"
+              if ! git rebase -X theirs "origin/$branch"; then
+                echo "::error title=翻译提交 rebase 重试仍失败::冲突文件：${conflicted:-未知}；已 git rebase --abort，未 push，需人工处理。"
+                git rebase --abort || true
+                exit 1
+              fi
+            fi
+            if git push origin "HEAD:$branch"; then
+              echo "pushed to $branch (attempt $attempt)"
+              break
+            fi
+            if [ "$attempt" -ge 3 ]; then
+              echo "::error title=推送失败::连续 3 次 push 被拒；未 force push，需人工重跑。"
+              exit 1
+            fi
+            echo "::warning title=push 被拒::第 $attempt 次被拒（远端又有新提交），重新 fetch+rebase 后重试。"
+            sleep "$((attempt * 3))"
+          done
+      # 「哪些页面仍是英文」的清单，来自**部署门禁用的同一个计划**
+      # （`translate:pending`），而不是 `state/translation-state.json`：后者的
+      # `pendingBlocks` 还包含「有意保留英文」的块，永远不会归零。
+      # 失败只告警：清单缺失不影响放行判断，summary 会写明「未读取到」。
+      - name: List pages that are still English
+        id: pending_manifest
+        if: always() && steps.chain_preflight.outputs.skip != 'true'
+        run: |
+          set +e
+          node tools/translate/index.mjs pending --json --pages > "$RUNNER_TEMP/pending.json" 2> "$RUNNER_TEMP/pending.err"
+          status=$?
+          if [ "$status" -ne 0 ]; then
+            echo "::warning title=待译页面清单生成失败::exit $status；job summary 不会列出仍为英文的页面。"
+            cat "$RUNNER_TEMP/pending.err"
+            rm -f "$RUNNER_TEMP/pending.json"
+            # 空值让 build 的 `== '0'` 不成立：fail-closed，不放行。
+            echo "pending=" >> "$GITHUB_OUTPUT"
+          else
+            head -c 600 "$RUNNER_TEMP/pending.json"; echo
+            # 清单重算值是权威 pending：release gate 也读这份 pending.json。
+            # 批次摘要只留作 job summary 展示，不再决定是否构建。
+            manifest_pending=$(node -e '
+              const fs=require("fs");
+              try {
+                const d=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));
+                process.stdout.write(Number.isInteger(d.pending) ? String(d.pending) : "");
+              } catch { process.stdout.write(""); }
+            ' "$RUNNER_TEMP/pending.json")
+            echo "pending=$manifest_pending" >> "$GITHUB_OUTPUT"
+          fi
+          exit 0
+      # 放行判断（唯一一处）：预检/批次是否失败、`llm_error` 是多少、
+      # `publish_on_llm_error` 是否允许继续。同时写 job summary（pending、
+      # llm_error、是否放行、仍为英文的页面）。
+      - name: Decide whether this run may publish
+        id: gate
+        if: always() && steps.chain_preflight.outputs.skip != 'true'
+        env:
+          PREFLIGHT_OK: ${{ steps.preflight.outputs.ok }}
+          PREFLIGHT_LLM_ERROR: ${{ steps.preflight.outputs.llm_error }}
+          BATCH_EXIT: ${{ steps.run.outputs.exit_code }}
+          BATCH_PENDING: ${{ steps.summary.outputs.pending }}
+          BATCH_STOPPED: ${{ steps.summary.outputs.stopped }}
+          BATCH_LLM_ERROR: ${{ steps.summary.outputs.llm_error }}
+          PUBLISH_ON_ERROR: ${{ inputs.publish_on_llm_error }}
+        run: |
+          set -euo pipefail
+          node tools/ci/gate-translate.mjs \
+            --preflight-ok "$PREFLIGHT_OK" \
+            --preflight-llm-error "$PREFLIGHT_LLM_ERROR" \
+            --batch-exit "$BATCH_EXIT" \
+            --pending "$BATCH_PENDING" \
+            --stopped "$BATCH_STOPPED" \
+            --llm-error "$BATCH_LLM_ERROR" \
+            --publish-on-error "$PUBLISH_ON_ERROR" \
+            --pending-json "$RUNNER_TEMP/pending.json" \
+            >> "$GITHUB_OUTPUT"
+      # 层4 / 层2：统一发布门禁（pre-build）。复用本 job 已生成的 pending.json，
+      # translate:verify 在这里再跑一次拿退出码与欠账日志；verify:deploy 依赖
+      # build/，构建前无法取得真实值，这里传 0 只是「尚未执行」的参数占位，
+      # 不是放宽阈值 —— 真实结果由 build job 的 verify:deploy 与紧随其后的
+      # Final release gate 复核，任一失败都不会发布。
+      - name: Release gate
+        id: release_gate
+        if: ${{ always() && steps.gate.outputs.gate == 'pass' && steps.gate.outputs.publish_allowed != 'true' }}
+        run: |
+          set -uo pipefail
+          verify=0
+          npm run --silent translate:verify > "$RUNNER_TEMP/translate-verify.log" 2>&1 || verify=$?
+          cat "$RUNNER_TEMP/translate-verify.log"
+
+          stopped=$(node -e '
+          const fs=require("fs");
+          const p="work/translate/checkpoint.json";
+          if(!fs.existsSync(p)){process.stdout.write("not_applicable");process.exit(0);}
+          try{const d=JSON.parse(fs.readFileSync(p,"utf8"));process.stdout.write(String(d.stopped||"unknown"));}catch{process.stdout.write("unknown");}
+          ')
+          checkpoint=0
+          if [ -f tools/verify/checkpoint.mjs ]; then
+            node tools/verify/checkpoint.mjs || checkpoint=$?
+          fi
+
+          gate_exit=0
+          node tools/ci/release-gate.mjs \
+            --pending-json="$RUNNER_TEMP/pending.json" \
+            --translate-verify-exit="$verify" \
+            --verify-log="$RUNNER_TEMP/translate-verify.log" \
+            --verify-deploy-exit=0 \
+            --pre-build-check \
+            --checkpoint-stopped="$stopped" \
+            --checkpoint-exit="$checkpoint" \
+            --json > "$RUNNER_TEMP/release-gate.json" || gate_exit=$?
+          cat "$RUNNER_TEMP/release-gate.json" || true
+          release=$(node -e "try{const d=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'));process.stdout.write(String(d.release||''));}catch{process.stdout.write('');}" "$RUNNER_TEMP/release-gate.json")
+          reasons=$(node -e "try{const d=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'));process.stdout.write((d.reasons||[]).join(' | '));}catch{process.stdout.write('');}" "$RUNNER_TEMP/release-gate.json")
+          if [ -z "$release" ]; then
+            echo "::error title=Release gate produced no decision::build will be skipped (fail-closed)"
+            echo "release=" >> "$GITHUB_OUTPUT"
+            echo "- release gate (pre-build): produced no decision (exit=$gate_exit)${reasons:+; $reasons}" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "release=$release" >> "$GITHUB_OUTPUT"
+          if [ "$release" = pass ]; then
+            echo "- release gate (pre-build): 前置检查通过；deploy 门禁待 build 复核" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- release gate (pre-build): 前置检查未通过 ($release, exit=$gate_exit)${reasons:+; $reasons}" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+      # 方案 A：批次末尾自驱动下一批（背靠背）。批间等待从 cron 的平均 60 分钟
+      # 降到 1–3 分钟，单仓收敛约 29h → 18.5h。
+      # 429 是**可重试的限流**，不是内容/配置错误：它必须能续链，否则配额恢复后
+      # 没有任何人再拉起下一批（2026-12-02 就是这样断链 6 小时以上）。只有 429 走
+      # 这条路；401/402/403（鉴权/欠费）与内容类失败（MDX 语法、门禁不过）照旧
+      # fail-closed，不续链、不静默降级。
+      - name: Classify the failure (retryable rate limit vs content)
+        id: classify
+        if: always()
+        env:
+          GATE: ${{ steps.gate.outputs.gate }}
+          LLM_ERROR: ${{ steps.gate.outputs.llm_error }}
+          PENDING: ${{ steps.pending_manifest.outputs.pending }}
+          PREV_PENDING: ${{ inputs['prev-pending'] }}
+        run: |
+          set -eu
+          retryable=false
+          if [ "${GATE}" != 'pass' ] && [ "${LLM_ERROR}" = '429' ]; then retryable=true; fi
+          # 配额耗尽判据：429 且 pending 与上一批完全相同 —— 得到配额也没翻译出东西。
+          # 临时抖动通常 <1h，空转两轮（≈4.4h）仍然无进展就停，等下一次定时续跑。
+          stalled=false
+          if [ "$retryable" = 'true' ] && [ -n "${PREV_PENDING}" ] && [ "${PENDING}" = "${PREV_PENDING}" ]; then
+            stalled=true
+          fi
+          if [ "$stalled" = 'true' ]; then retry_limit=2; else retry_limit=12; fi
+          echo "stalled=${stalled}" >> "$GITHUB_OUTPUT"
+          echo "retry_limit=${retry_limit}" >> "$GITHUB_OUTPUT"
+          echo "next_attempt=$(TZ=Asia/Shanghai date -d '+1 day 03:23' '+%F %H:%M %Z' 2>/dev/null || echo '明日 03:23 (+08)')" >> "$GITHUB_OUTPUT"
+          # 连续限流计数：只有 429 累加；成功或内容类失败一律清零（下一批重新起算）。
+          prev_retry="${{ inputs['retry-count'] }}"
+          case "$prev_retry" in ''|*[!0-9]*) prev_retry=0 ;; esac
+          if [ "$retryable" = 'true' ]; then next_retry=$((prev_retry + 1)); else next_retry=0; fi
+          echo "retryable=${retryable}" >> "$GITHUB_OUTPUT"
+          echo "next_retry=${next_retry}" >> "$GITHUB_OUTPUT"
+          if [ "$retryable" = 'true' ]; then
+            echo "::warning title=429 限流::本批因限流停止：不发布（build 仍被 pending>0 拦住）；连续限流 ${next_retry}/${retry_limit}（stalled=${stalled}）。"
+            echo "- 429 限流：本轮不发布（连续 ${next_retry}/${retry_limit}，stalled=${stalled}）" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      # 限流后的退避：链深越大等得越久（120 s × depth，封顶 15 min），避免在配额
+      # 窗口内空转把下一批也打满。content 类失败不会走到这里（retryable=false）。
+      - name: Back off before chaining a rate-limited batch
+        if: ${{ always() && steps.classify.outputs.retryable == 'true' }}
+        run: |
+          set -eu
+          depth="${{ inputs['chain-depth'] }}"
+          case "$depth" in ''|*[!0-9]*) depth=0 ;; esac
+          delay=$(( 120 * (depth + 1) ))
+          [ "$delay" -gt 900 ] && delay=900
+          echo "rate limited: waiting ${delay}s before dispatching the next batch (chain-depth ${depth})"
+          sleep "$delay"
+
+      # 前置用 `always()` 而不是 `success()`：本步排在 pre-build Release gate 之后，
+      # 而 Release gate 对 pending>0 按设计必然 fail-closed（translate:verify 退出
+      # 非 0 → job 失败 → `success()=false`）；用 `success()` 会让第一批之后的每一轮
+      # 都被跳过，链断在第一批。`always()` 下由下面的显式前序成功判定兜底——前序
+      # step 被 skip 时其 outcome/outputs 为空，条件自然不成立：
+      #   1) steps.run.outcome == 'success' && steps.commit_progress.outcome == 'success'
+      #      —— 批次真的跑了、进度真的提交了；批次/提交失败都不续；
+      #   2) gate == 'pass' **或** 429 限流（classify.retryable）——门禁没过不续，
+      #      除非失败原因可重试（429）；
+      #   3) publish_allowed != 'true' —— 放行发布（不再翻译）的路径不续；
+      #   4) pending != '' 且 != '0' —— 译完即停；
+      #   5) 权威 pending 跨批下降 —— translated>0 但 pending 不降的顽固块不空转；
+      # 另加 chain-depth < 24 硬停（约 36h），防止异常链无限跑。cron 17 */2 保留
+      # 作兜底；concurrency(queue:single) 保证同时只有一条流水线；批次提交带
+      # `[skip ci]`，不会自触发，只有这里显式 dispatch 才续链。
+      - name: Dispatch next translation batch
+        id: chain_dispatch
+        if: ${{ always() && !inputs.skip_translate && ((steps.run.outcome == 'success' && steps.commit_progress.outcome == 'success') || steps.classify.outputs.retryable == 'true') && (steps.gate.outputs.gate == 'pass' || steps.classify.outputs.retryable == 'true') && steps.gate.outputs.publish_allowed != 'true' && steps.pending_manifest.outputs.pending != '' && steps.pending_manifest.outputs.pending != '0' && (steps.classify.outputs.retryable == 'true' || inputs['prev-pending'] == '' || fromJSON(steps.pending_manifest.outputs.pending || '0') < fromJSON(inputs['prev-pending'] || '2147483647')) && (steps.classify.outputs.retryable != 'true' || fromJSON(steps.classify.outputs.next_retry || '0') <= fromJSON(steps.classify.outputs.retry_limit || '12')) && fromJSON(inputs['chain-depth'] || '0') < 24 }}
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ github.token }}
+          script: |
+            const pending = Number(process.env.PENDING || '0');
+            const prev = process.env.PREV_PENDING || '';
+            const depth = Number(process.env.CHAIN_DEPTH || '0');
+            const retryable = process.env.RETRYABLE === 'true';
+            const nextRetry = Number(process.env.NEXT_RETRY || '0');
+            const ranOk =
+              process.env.RUN_OUTCOME === 'success' && process.env.COMMIT_OUTCOME === 'success';
+            // 12 consecutive 429 chains is ~2h11m of backoff (120…900s), and the
+            // chain depth only reaches 12 of its own < 24 limit, so the two caps
+            // cannot fight each other.
+            const RETRY_LIMIT = Number(process.env.RETRY_LIMIT || '12');
+            // 与 step if 同口径再校验一次：即使 if 表达式被误改，pending 未下降 /
+            // 门禁未通过 / 限流续链超限 / 链深超限也不会误触发下一批。
+            const skipReason = (() => {
+              if (!Number.isSafeInteger(pending) || pending <= 0) return 'pending not positive';
+              if (process.env.SKIP_TRANSLATE === 'true') return 'skip_translate';
+              if (process.env.GATE !== 'pass' && !retryable) return 'gate not pass';
+              if (process.env.PUBLISH_ALLOWED === 'true') return 'publish allowed';
+              if (!retryable && !ranOk) return 'batch or commit did not succeed';
+              if (!retryable && prev !== '' && pending >= Number(prev)) return 'pending did not drop';
+              if (retryable && nextRetry > RETRY_LIMIT) return `${nextRetry} consecutive rate limits`;
+              if (depth >= 24) return 'chain depth';
+              return '';
+            })();
+            if (skipReason) {
+              core.info(`chain dispatch skipped by safety re-check: ${skipReason}`);
+              core.setOutput('dispatched', 'false');
+              return;
+            }
+            await github.rest.actions.createWorkflowDispatch({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              workflow_id: 'pages.yml',
+              ref: context.ref,
+              inputs: {
+                'budget-minutes': process.env.BUDGET_MINUTES || '45',
+                'prev-pending': String(pending),
+                'chain-depth': String(depth + 1),
+                'retry-count': String(retryable ? nextRetry : 0),
+              },
+            });
+            core.setOutput('dispatched', 'true');
+            core.notice(
+              `chain dispatch: pending ${pending} (prev ${prev || 'none'}), depth ${depth} -> ${depth + 1}, retry ${retryable ? nextRetry : 0}/${RETRY_LIMIT}`,
+            );
+        env:
+          PENDING: ${{ steps.pending_manifest.outputs.pending }}
+          PREV_PENDING: ${{ inputs['prev-pending'] }}
+          CHAIN_DEPTH: ${{ inputs['chain-depth'] }}
+          BUDGET_MINUTES: ${{ inputs.budget-minutes }}
+          GATE: ${{ steps.gate.outputs.gate }}
+          RETRYABLE: ${{ steps.classify.outputs.retryable }}
+          NEXT_RETRY: ${{ steps.classify.outputs.next_retry }}
+          RETRY_LIMIT: ${{ steps.classify.outputs.retry_limit }}
+          RUN_OUTCOME: ${{ steps.run.outcome }}
+          COMMIT_OUTCOME: ${{ steps.commit_progress.outcome }}
+          PUBLISH_ALLOWED: ${{ steps.gate.outputs.publish_allowed }}
+          SKIP_TRANSLATE: ${{ inputs.skip_translate }}
+
+      # 失败必须落在「真正失败」上：`gate != 'pass'` 而不是 `gate == 'fail'`，
+      # 这样 gate 自己崩掉（输出为空）也会失败，而不是被动放行。
+      - name: Fail when the run is not allowed to publish
+        # 429 例外：限流是可重试的，若把 job 判红，run 结论会让链看起来像"失败"，
+        # 也让下一次人工排查误判为内容问题；build/deploy 仍被 `pending > 0` 拦住，
+        # 不会发布半成品。其余失败（gate 崩掉、内容错误、鉴权）照旧 exit 1。
+        if: always() && steps.chain_preflight.outputs.skip != 'true' && steps.gate.outputs.gate != 'pass' && steps.classify.outputs.retryable != 'true'
+        run: |
+          echo "::error::translate job did not finish and publish_on_llm_error did not allow publishing; build skipped, site unchanged"
+          exit 1
+
+      - name: Record a rate-limited stop (run stays green)
+        if: always() && steps.gate.outputs.gate != 'pass' && steps.classify.outputs.retryable == 'true'
+        env:
+          DISPATCHED: ${{ steps.chain_dispatch.outputs.dispatched }}
+          NEXT_RETRY: ${{ steps.classify.outputs.next_retry }}
+          RETRY_LIMIT: ${{ steps.classify.outputs.retry_limit }}
+          NEXT_ATTEMPT: ${{ steps.classify.outputs.next_attempt }}
+        run: |
+          set -eu
+          limit="${RETRY_LIMIT:-12}"
+          next_attempt="${NEXT_ATTEMPT:-明日 03:23 (+08)}"
+          # 恢复指引里的仓库名必须是本仓：模板保留 {{REPO}}，locale 仓渲染成 owner/name。
+          resume_repo="{{REPO}}"
+          # 文案必须与事实一致：只有 dispatch step 真的成功，才算续上了链。
+          if [ "${DISPATCHED}" = 'true' ]; then
+            echo "::notice::429 限流：本轮未发布，已带退避续跑下一批（连续限流 ${NEXT_RETRY}/${limit}）；build/deploy 仍被 pending>0 拦住。"
+            echo "- 429 限流：未发布，已续链（连续 ${NEXT_RETRY}/${limit}）" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::error title=429 连续限流无进展::连续 ${NEXT_RETRY} 次 429 无进展（续链上限 ${limit}），链已停止：未续链、未发布，站点保持旧版。%0A下次尝试：${next_attempt}（或配额恢复后手动 dispatch）。%0A进度已提交，配额恢复后手动触发即可续跑。%0A命令：gh workflow run \"Translate, build and deploy\" --repo ${resume_repo}"
+            {
+              echo "- **429 连续限流无进展**：连续 ${NEXT_RETRY} 次（续链上限 ${limit}），链停止"
+              echo "- 下次尝试：${next_attempt}（或配额恢复后手动 dispatch）"
+              echo "- 进度已提交，配额恢复后手动触发即可续跑"
+              echo "- 命令：\`gh workflow run \"Translate, build and deploy\" --repo ${resume_repo}\`"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit 0
+
+      # P1：把本批结局写成状态机（配额精确对齐 + 计数器），供下一次 run 与 hub 心跳读。
+      # 任何结局都要跑：没有它，下一批就不知道"该等到什么时候"。
+      - name: Record chain state
+        id: chain_state
+        if: always() && steps.chain_preflight.outputs.skip != 'true'
+        env:
+          PENDING: ${{ steps.pending_manifest.outputs.pending }}
+          PREV_PENDING: ${{ inputs['prev-pending'] }}
+          LLM_ERROR: ${{ steps.gate.outputs.llm_error }}
+          GATE: ${{ steps.gate.outputs.gate }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -u
+          node - <<'NODE'
+          const fs = require('fs');
+          const now = Date.now();
+          // `Number(null)` is 0 and `Number('')` is 0, so an absent `next_attempt`
+          // or an absent quota header would read as "retry now" instead of
+          // "unknown". Keep `null` for absent values; callers decide the default.
+          const num = (v) => {
+            if (v === null || v === undefined || v === '') return null;
+            const n = Number(v);
+            return Number.isFinite(n) ? n : null;
+          };
+          const read = (p) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return null; } };
+          const raw = read('state/chain.json');
+          const quota = read('state/llm-quota.json');
+          const recovered = raw === null || typeof raw !== 'object';
+          const state = recovered ? {} : raw;
+          const pending = num(process.env.PENDING);
+          const prev = num(process.env.PREV_PENDING);
+          const llm = String(process.env.LLM_ERROR || '').trim();
+          const gate = String(process.env.GATE || '').trim();
+          const HOUR = 3600 * 1000;
+          let consecutive429 = num(state.consecutive_429) || 0;
+          let stalls = num(state.consecutive_stalls) || 0;
+          let nextAttempt = 0;
+          let halted = false;
+          if (gate === 'pass' && llm === '') {
+            consecutive429 = 0;
+            stalls = 0;
+            nextAttempt = 0;
+          } else if (llm === '429') {
+            consecutive429 += 1;
+            stalls = pending !== null && prev !== null && pending === prev ? stalls + 1 : 0;
+            const reset = quota ? num(quota.reset_epoch) : null;
+            const retryAfter = quota ? num(quota.retry_after_ms) : null;
+            const jitter = Math.floor(Math.random() * 60000);
+            let target;
+            if (reset) target = reset * 1000 + 30000 + jitter;
+            else if (retryAfter !== null) target = now + retryAfter + 30000 + jitter;
+            else target = now + Math.min(30 * 60 * 1000 * Math.pow(2, Math.max(0, consecutive429 - 1)), 6 * HOUR) + jitter;
+            nextAttempt = Math.min(Math.max(target, now + 60000), now + 6 * HOUR);
+            halted = stalls >= 3;
+          } else if (pending === null || pending === '') {
+            // 内容还没就绪（例如 publish 还没把 docs/ 推过来）：这不是"翻译失败"，
+            // 不能停摆 6 小时 —— bootstrap 竞态里这样写会把整个链锁死，后续每轮都
+            // `skip=halted`，一篇都不译。短退避 10 分钟，等内容到达后自然继续。
+            nextAttempt = now + 10 * 60 * 1000;
+            halted = false;
+          } else {
+            nextAttempt = now + 6 * HOUR;
+            halted = true;
+          }
+          const history = (Array.isArray(state.history) ? state.history : []).slice(-19);
+          history.push({at: new Date(now).toISOString(), pending: pending, llm_error: llm || null, next_attempt: nextAttempt});
+          const out = {
+            schema: 1,
+            next_attempt: nextAttempt,
+            pending: pending,
+            halted: halted,
+            consecutive_429: consecutive429,
+            consecutive_stalls: stalls,
+            last_dispatch: num(state.last_dispatch) || 0,
+            updated_at: new Date(now).toISOString(),
+            state_recovered: recovered,
+            llm_error: llm || null,
+            // The quota window survives the run: the raw file lives in the job
+            // workspace only, so its essentials are copied into the tracked state.
+            quota: quota
+              ? {
+                  observed_at: quota.observed_at || null,
+                  reset_epoch: num(quota.reset_epoch),
+                  retry_after_ms: num(quota.retry_after_ms),
+                  status: num(quota.status),
+                }
+              : null,
+            history: history,
+          };
+          fs.writeFileSync('state/chain.json', JSON.stringify(out, null, 2) + '\n');
+          const quotaSource = quota
+            ? num(quota.reset_epoch) !== null
+              ? 'reset_epoch'
+              : num(quota.retry_after_ms) !== null
+                ? 'retry_after'
+                : 'headers_without_reset'
+            : 'missing';
+          console.log(JSON.stringify({next_attempt: out.next_attempt, halted: out.halted, consecutive_429: consecutive429, consecutive_stalls: stalls, state_recovered: recovered, quota_source: quotaSource}));
+          NODE
+          if [ ! -f state/chain.json ]; then echo "::warning::state/chain.json missing after record"; exit 0; fi
+          git add state/chain.json
+          # 配额原始头也一并入库：run 结束后仍可复核是哪个 header 决定了 next_attempt。
+          if [ -f state/llm-quota.json ]; then git add state/llm-quota.json; fi
+          if git diff --cached --quiet; then echo "chain state unchanged"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "chore(chain): record next_attempt $(date -u +%FT%TZ) [skip ci]" || exit 0
+          branch="${{ github.ref_name }}"
+          git fetch -q origin "$branch" || true
+          git rebase -q "origin/$branch" || { git rebase --abort || true; }
+          if git push -q origin "HEAD:$branch"; then echo "chain state pushed"; else echo "::warning::chain state push failed; the next run recomputes it"; fi
+          exit 0
+
+      # P1 互保的另一半：语种仓跑完顺手确认 hub 心跳还活着；死了就拉起它。
+      # 幂等：已经有活跃 heartbeat run 时只 notice，不重复派发。
+      - name: Kick hub heartbeat
+        id: kick_hub
+        if: always()
+        env:
+          CROSS_REPO_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
+          SELF_RUN: ${{ github.run_id }}
+        run: |
+          set -u
+          hub="newwlfz/mikrotik_manual_i18n"
+          if [ -z "${CROSS_REPO_TOKEN:-}" ]; then
+            echo "::warning title=hub kick skipped::CROSS_REPO_TOKEN 未设置，无法拉起 hub 心跳（本地互保仍成立）"
+            exit 0
+          fi
+          active=$(curl -sS -H "Authorization: Bearer $CROSS_REPO_TOKEN" \
+            "https://api.github.com/repos/$hub/actions/workflows/heartbeat.yml/runs?per_page=5" \
+            | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const j=JSON.parse(s);const a=(j.workflow_runs||[]).filter(r=>["queued","in_progress","waiting","pending","requested"].includes(r.status));process.stdout.write(String(a.length));}catch(e){process.stdout.write("0");}})')
+          if [ "${active:-0}" -gt 0 ]; then
+            echo "::notice::hub heartbeat already alive ($active run(s)); not kicking"
+            exit 0
+          fi
+          code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $CROSS_REPO_TOKEN" -H 'Accept: application/vnd.github+json' \
+            "https://api.github.com/repos/$hub/actions/workflows/heartbeat.yml/dispatches" \
+            -d "{\"ref\":\"main\",\"inputs\":{\"generation\":\"0\",\"lease_owner\":\"$SELF_RUN\"}}")
+          if [ "$code" = '204' ]; then
+            echo "::notice::kicked hub heartbeat (no active run)"
+          else
+            echo "::warning title=hub kick failed::HTTP $code"
+          fi
+          exit 0
+
+  # ---------------------------------------------------------------------------
+  # 2) 发布门禁通过时才构建（pending==0 / skip_translate / 放行）
+  # ---------------------------------------------------------------------------
+  build:
+    needs: translate
+    # 发布门禁：
+    #   - translate 正常跑完且 `pending == 0`；或
+    #   - 手动勾选 `skip_translate` 让 translate 被跳过（result == 'skipped'）；或
+    #   - LLM 失败（`llm_error` 非空：401/402/403/429）且手动勾选了
+    #     `publish_on_llm_error` —— 用已提交的覆盖层发布，未译内容保持英文。
+    # 翻译失败（result == 'failure'）永不构建 —— 线上保持旧版，而不是发布一个
+    # 半翻译/坏掉的站。`llm_error` 只在 gate 真正放行时才有值，其余 LLM 失败
+    # （超时、5xx、配置缺失）不带状态码，因此也不会走到这一支。
+    #
+    # `!cancelled()` 不能省：GitHub 在 `if` 里没有状态函数时会隐式套一个
+    # `success()`，而 `success()` 对**被跳过**的依赖 job 为 false，那样
+    # `skip_translate` 分支永远进不来。
+    # 层4：正常路径在 pending == '0' 之外还要求 release gate = pass；
+    # skip_translate / publish_on_llm_error 两条既有放行分支的语义保持不变。
+    if: ${{ !cancelled() && needs.translate.result != 'failure' && (needs.translate.result == 'skipped' || (needs.translate.outputs.llm_error != '' && inputs.publish_on_llm_error == true) || (needs.translate.outputs.pending == '0' && needs.translate.outputs.release == 'pass')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      # 取分支最新提交：翻译 job 可能刚 push 了新的一批覆盖层。
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      # 构建前的硬断言：内容根一个都不能少。少了 `versioned_docs/` 就没有归档
+      # 版本，少了 `hardware/` 就少一整个板块——这些页面不会报错，只会消失。
+      # 内容根由总管仓的 `publish-content` 推送，所以缺失只有一个含义：publish
+      # 没跑或失败了。`static/` 不在名单里：资源来自 `ASSET_ORIGIN`。
+      - name: Verify content roots
+        run: |
+          set -euo pipefail
+          content_roots=(docs versioned_docs hardware blog changelog data versioned_sidebars)
+          content_files=(locales.json sidebars.ts sidebars-hardware.ts versions.json)
+          missing=0
+          for root in "${content_roots[@]}"; do
+            if git check-ignore -q "$root/"; then
+              echo "::error title=$root/ 被本仓 .gitignore 忽略::请删除对应的 .gitignore 规则；总管仓的 publish 也会因此失败。"
+              missing=1
+            fi
+          done
+          for file in "${content_files[@]}"; do
+            if git check-ignore -q "$file"; then
+              echo "::error title=$file 被本仓 .gitignore 忽略::请删除对应的 .gitignore 规则；总管仓的 publish 也会因此失败。"
+              missing=1
+            fi
+          done
+          for root in docs locales.json versioned_docs hardware blog changelog data sidebars.ts sidebars-hardware.ts versioned_sidebars versions.json; do
+            if [ ! -e "$root" ]; then
+              echo "::error title=缺少 $root::缺少 $root；应由总管 publish 推送。"
+              missing=1
+            fi
+          done
+          test "$missing" -eq 0
+          test ! -e static || { echo "::error title=static/ 不该存在::语种仓的资源来自 ASSET_ORIGIN（英文站），static/ 会被构建忽略并推高体积。"; exit 1; }
+          echo "content roots present: docs locales.json versioned_docs hardware blog changelog data sidebars.ts sidebars-hardware.ts versioned_sidebars versions.json"
+      - name: Prepare npm cache directory
+        env:
+          NPM_CONFIG_CACHE: ${{ runner.temp }}/npm-cache
+        run: mkdir -p "$NPM_CONFIG_CACHE"
+      - uses: actions/setup-node@v4
+        env:
+          NPM_CONFIG_CACHE: ${{ runner.temp }}/npm-cache
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+        env:
+          NPM_CONFIG_CACHE: ${{ runner.temp }}/npm-cache
+      # 人工补丁：`config/known-translations.yml` 与
+      # `config/translation-patches/<locale>/**` 的 `replace` 只改覆盖层，不进 TM。
+      # 构建前应用一次，把结果提交回仓库；否则下一批 `derive` 会把补丁覆盖掉。
+      # 先 `--check` 打印会改多少处（只读），再写入。脚本非 0 退出时 job 直接失败
+      # （`set -e`），不会带着半套补丁构建。
+      - name: Apply reviewed translation patches
+        run: |
+          set -euo pipefail
+          node tools/translate/apply-known-translations.mjs --locale="$SITE_LOCALE" --check
+          node tools/translate/apply-known-translations.mjs --locale="$SITE_LOCALE"
+      # 补丁确实改了 `i18n/` 才提交；没有差异时只打印一行并不产生提交。`[skip ci]`
+      # 保证这次 push 不会再触发一轮流水线。
+      - name: Commit applied translation patches
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- i18n; then
+            echo "no translation patches to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A i18n
+          git commit -m "chore($SITE_LOCALE): apply translation patches [skip ci]"
+          # 远端可能在 checkout 之后被 hub content sync / 另一轮提交推进：先 fetch，
+          # 再把本地翻译提交 rebase 到 origin/<branch> 顶端，最后普通 push（不 force、
+          # 不覆盖他人提交）。幂等：没有新提交时 rebase/push 都是 no-op。
+          branch="${{ github.ref_name }}"
+          attempt=0
+          while :; do
+            attempt=$((attempt + 1))
+            git fetch origin "$branch"
+            if ! git rebase "origin/$branch"; then
+              conflicted="$(git diff --name-only --diff-filter=U | sort -u | tr '\n' ' ')"
+              git rebase --abort
+              # 显式冲突策略，不静默覆盖：rebase 中 "theirs" 是正在重放的本地翻译
+              # 提交，冲突块取翻译内容；未冲突的他人改动照常保留，并留 warning。
+              echo "::warning title=翻译提交 rebase 冲突::冲突文件：${conflicted:-未知}；显式策略：保留本地翻译内容，未冲突的远端改动保留。"
+              if ! git rebase -X theirs "origin/$branch"; then
+                echo "::error title=翻译提交 rebase 重试仍失败::冲突文件：${conflicted:-未知}；已 git rebase --abort，未 push，需人工处理。"
+                git rebase --abort || true
+                exit 1
+              fi
+            fi
+            if git push origin "HEAD:$branch"; then
+              echo "pushed to $branch (attempt $attempt)"
+              break
+            fi
+            if [ "$attempt" -ge 3 ]; then
+              echo "::error title=推送失败::连续 3 次 push 被拒；未 force push，需人工重跑。"
+              exit 1
+            fi
+            echo "::warning title=push 被拒::第 $attempt 次被拒（远端又有新提交），重新 fetch+rebase 后重试。"
+            sleep "$((attempt * 3))"
+          done
+
+      # 覆盖层的**结构校验**，发布前永远要跑：文件对齐、代码围栏、图片、front
+      # matter、MDX 任一项坏了都不发布。三条路径都依赖它 ——
+      #   - `skip_translate`：没有翻译 job 兜底；
+      #   - `publish_on_llm_error` 放行：覆盖层只译了一部分，可能正好停在一页中间；
+      #   - 正常 `pending == 0`：`--apply` 落盘时已校验过本批，这里是额外的兜底
+      #     （约 50 秒，换「半翻译的站不会被发布」）。
+      - name: Verify translation overlays
+        run: npm run translate:verify
+      # 放行发布时把「有英文内容」写在 build 的 summary 里：部署页面上看到的
+      # 英文不再是意外。
+      - name: Note the untranslated content being published
+        if: ${{ needs.translate.outputs.llm_error != '' }}
+        run: |
+          pending="${{ needs.translate.outputs.pending }}"
+          {
+            echo "### ⚠️ 本次为放行发布：仍有英文内容"
+            echo ""
+            echo "| 项目 | 值 |"
+            echo "| --- | --- |"
+            echo "| \`llm_error\` | \`${{ needs.translate.outputs.llm_error }}\` |"
+            echo "| \`pending\` | \`${pending:-未知}\` |"
+            echo ""
+            echo "翻译因 LLM 额度/鉴权/限流失败而提前停止，本次用**已提交的覆盖层**发布；"
+            echo "构建已通过 \`translate:verify\` 与全部部署门禁，但**未译内容以英文上线**。"
+            echo "额度恢复后重跑一次翻译并重新部署即可补齐。"
+            echo ""
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::warning title=放行发布（部分内容仍为英文）::llm_error=${{ needs.translate.outputs.llm_error }}，未译内容以英文上线。"
+      # 单语种构建：i18n/{{LOCALE}} 覆盖层 + 已提交的内容 → Docusaurus
+      # （--locale {{LOCALE}}）→ Pagefind → llms.txt。
+      - name: Verify content components have a local implementation
+        run: npm run verify:components
+      - name: Build site
+        run: npm run build
