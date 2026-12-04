@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.24",
+  "local_path": "cli-reference/system/leds.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/system/leds.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/system/leds",
+  "md_sha256": "c459b505f99d62790d8950cfca5de2df0c08aac60533206319fd6fe16f83d064",
+  "html_sha256": "158b05b0858fc208cbf43f36244dc6e81b6c6407f61b144ff5d3ca30d2fb2270",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

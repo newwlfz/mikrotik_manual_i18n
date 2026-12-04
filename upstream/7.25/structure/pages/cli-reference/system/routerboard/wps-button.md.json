@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/system/routerboard/wps-button.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/system/routerboard/wps-button.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/system/routerboard/wps-button",
+  "md_sha256": "5f6afa4f8aa345754e2a54605cb3ec95631e0773e2107a55eade134b96550a6a",
+  "html_sha256": "53865308a67ec3507db82fbbd6eb5e15ec8875d4a9b90e64f5f863767cb0385a",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

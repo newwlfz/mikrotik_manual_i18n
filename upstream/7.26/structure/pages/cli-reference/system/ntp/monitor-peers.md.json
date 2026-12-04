@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/system/ntp/monitor-peers.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/ntp/monitor-peers.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/system/ntp/monitor-peers",
+  "md_sha256": "3c69aabce05afabd920e937fb10e7a48d792962e5dc1d96594f6eb89bdd268c4",
+  "html_sha256": "da14daae981aa7db785bd24001ba2b3ffb4d2a2f5fefab9eb490901ebfcb4739",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

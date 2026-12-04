@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/interface/wireguard.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/interface/wireguard.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/interface/wireguard",
+  "md_sha256": "c3cc370f4d1de78702b86e6445ac7f77aadc5306c3322821ec783a340cc92232",
+  "html_sha256": "da7d7526c45a80ac797beb8ffc6e4bf58606f6241462fcb8821c65ea018e8461",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

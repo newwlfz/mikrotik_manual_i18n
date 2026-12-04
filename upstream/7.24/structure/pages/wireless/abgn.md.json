@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.24",
+  "local_path": "wireless/abgn.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.24/wireless/abgn.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.24/wireless/abgn",
+  "md_sha256": "55038d31cf53c6001a44cfc64923e5172ec5fef2a65f266a40b96f563c65b1c3",
+  "html_sha256": "5ce6e8de26b7f8748edb0d2e0db54cade0de60d673d9d9078a53fb8e3ea8bab8",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 9,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

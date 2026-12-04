@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/rpki/rpki-query.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/rpki/rpki-query.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/rpki/rpki-query",
+  "md_sha256": "b98d70d0f7e2b8b733ed238f4666de3a77c60ee7e88aa15383cdb62df5c8a9e9",
+  "html_sha256": "3f8c5dfd1b17f33911366f29b6d8fb9165c944a6e7918fb3cb0de12b3df8e1a3",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

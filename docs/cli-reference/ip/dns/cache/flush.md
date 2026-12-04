@@ -1,0 +1,14 @@
+---
+sidebar_key: "cli-reference/ip/dns/cache/flush"
+sidebar_position: 2
+title: "flush"
+source: https://manual.mikrotik.com/docs/cli-reference/ip/dns/cache/flush
+captured_at: '2026-12-04T05:11:57.020Z'
+---
+
+-----------
+
+## ip/dns/cache/flush 
+**Type:** Command
+
+Empties the DNS cache. Static entries from [`/ip/dns/static`](/docs/cli-reference/ip/dns/static) stay available. For an overview, see [DNS](../../../../../network-management/dns/).

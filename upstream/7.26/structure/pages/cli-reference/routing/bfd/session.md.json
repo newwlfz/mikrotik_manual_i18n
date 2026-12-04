@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/bfd/session.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/bfd/session.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/bfd/session",
+  "md_sha256": "381a6e49391d3ec42b4bc6d0ed6e1eabe156f963a33efb0e7cddab9aa190dbb9",
+  "html_sha256": "8e7c89733d1eedbef5a51663733e69540cc643554961ac67ea2a581b1da1703d",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 4,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 4,
+      "listItems": 4,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 4,
+      "listItems": 4,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

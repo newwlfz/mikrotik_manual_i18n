@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/zerotier/controller.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/zerotier/controller.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/zerotier/controller",
+  "md_sha256": "10980b0af23e7ff059f315fc47d9a0e22234d9d0c731c02560acfe8d0a641b71",
+  "html_sha256": "fc54ad453aef437bde79ba1cb496d5e4e648debae64585a537db858e97c81b95",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

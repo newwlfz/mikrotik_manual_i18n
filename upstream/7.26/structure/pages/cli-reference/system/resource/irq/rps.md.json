@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/system/resource/irq/rps.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/resource/irq/rps.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/system/resource/irq/rps",
+  "md_sha256": "ca389e2125545f9a15896af9f188090b840f4b4bf7a872991bc1d03c9d164eef",
+  "html_sha256": "ea17503dde33716adb2a5ec59ab7fa1f9894088c927ce61f4abf1df8b7742d75",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/cloud/advanced.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/cloud/advanced.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/cloud/advanced",
+  "md_sha256": "b04fa83c1aedf056daac886ab31e13994dcdb1ee4178e7fd4de65aae4bd507c4",
+  "html_sha256": "e0aa55df7ac556da34408e1c78cffe1b129dfc57a5f262dec241813e75295e6a",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

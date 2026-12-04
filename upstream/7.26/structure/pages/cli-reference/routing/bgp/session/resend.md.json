@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/bgp/session/resend.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/bgp/session/resend.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/bgp/session/resend",
+  "md_sha256": "d3b3b48d8c49529b743fc62ea7432edc1f5589a1715ed96ea80a4ca3e4ab5380",
+  "html_sha256": "3832df60b97158af30d380d054232e9a528ce8ce2a8db712100312c45ba37319",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

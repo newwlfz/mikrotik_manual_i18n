@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/mpls/settings.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/mpls/settings.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/mpls/settings",
+  "md_sha256": "86054583cb49838861ca629b0b1abb6549946fc99e04e51269a6bfb4d9564aac",
+  "html_sha256": "02ad98f521f9e5b337feb07db7ec0786d65cbc15c7bdc2d264db4e6a9ccbe6a2",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

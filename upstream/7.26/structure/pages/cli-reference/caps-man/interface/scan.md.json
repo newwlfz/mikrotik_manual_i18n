@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/caps-man/interface/scan.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/caps-man/interface/scan.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/caps-man/interface/scan",
+  "md_sha256": "66e657e6021c92386c0bd6efb222b90ef2b7cc784732ae329c4c0b6e12da24c1",
+  "html_sha256": "6a8e274950b524a365da40fa145aa142b65fab8d4c17abb89793fb3bb82e3592",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "network-management/proxy/reverse-proxy.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/network-management/proxy/reverse-proxy.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/network-management/proxy/reverse-proxy",
+  "md_sha256": "ca669a667990550a0fb4bac089a718cc0f9ac1fa7592cce73d0ed3faf0437813",
+  "html_sha256": "ad3accb2f24c3de598965ef407eb35bacfd9f040137e6382833a7c2244de359d",
+  "body": {
+    "html": {
+      "lists": 3,
+      "listItems": 9,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 42,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 9,
+      "listItems": 9,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 9,
+      "listItems": 9,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/tool/sniffer/start.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/start.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/start",
+  "md_sha256": "d977b78f690871305f700d9405d6bb072074b0da54ca6f19820ac942a5d3d5ed",
+  "html_sha256": "c8726d3d11902d483b8aecefa3b1edb8f692916b5aca5eff44de4a11e491f0a3",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 14,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 5,
+      "listItems": 5,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 5,
+      "listItems": 5,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

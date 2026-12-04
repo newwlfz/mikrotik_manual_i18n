@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "getting-started/configuration-management/routeros-configuration-reset.md",
+  "source_url": "https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset.md",
+  "html_url": "https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset",
+  "md_sha256": "5838f2eda81d2a55f5abbdc091ed746d0f97dd826e994091cbf35db2e33308b7",
+  "html_sha256": "274e8f19774ea6bdb50ab93d32b2fdd572700cece58cf24c0f68bd4e4669c331",
+  "body": {
+    "html": {
+      "lists": 2,
+      "listItems": 7,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 5,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 7,
+      "listItems": 7,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 7,
+      "listItems": 7,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

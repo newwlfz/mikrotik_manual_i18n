@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "wireless/abgn/capsman/capsman-with-vlans.md",
+  "source_url": "https://manual.mikrotik.com/docs/wireless/abgn/capsman/capsman-with-vlans.md",
+  "html_url": "https://manual.mikrotik.com/docs/wireless/abgn/capsman/capsman-with-vlans",
+  "md_sha256": "f2aa31a7f55675ec0663dc4fdf62c35a2652e6b512949c0d5060f7bf63f943b9",
+  "html_sha256": "311153a6020cfb52bda40e1884c80921e4d5a965b416f126f8e96df37ad93463",
+  "body": {
+    "html": {
+      "lists": 4,
+      "listItems": 14,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 59,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 14,
+      "listItems": 14,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 14,
+      "listItems": 14,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

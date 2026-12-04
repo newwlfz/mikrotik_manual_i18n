@@ -1,0 +1,54 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "system-information-and-utilities/device-mode.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/device-mode.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/device-mode",
+  "md_sha256": "12da17066f30835bc1b369d917715869c3ce731274c6e6c1dae219fac4b2ebe0",
+  "html_sha256": "dd8173a2794a6514d836c6510e5b80e48bf5b554351bb59ce5e9c88f302d2053",
+  "body": {
+    "html": {
+      "lists": 2,
+      "listItems": 4,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 19,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 4,
+      "listItems": 4,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 4,
+      "listItems": 4,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 20,
+      "cols": 6,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

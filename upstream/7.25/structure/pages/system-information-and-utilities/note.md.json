@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "system-information-and-utilities/note.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/note.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/note",
+  "md_sha256": "69660eede5849294b2f03c1960176d5855f97318baed95332c7749fdfd8cc421",
+  "html_sha256": "17992257733aed587273935618f302010ad94d7f4aa53f263d56e1a928e6e262",
+  "body": {
+    "html": {
+      "lists": 1,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 11,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

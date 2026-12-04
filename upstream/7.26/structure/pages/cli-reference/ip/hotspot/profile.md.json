@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/hotspot/profile.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/profile.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/profile",
+  "md_sha256": "4a05c6c1906fb433b02f53e7486cded55dc88183a09d18037c8e7c61346ad71a",
+  "html_sha256": "34530de28aa1a987b099861e901676ede75ac7dfd004641e4e5241099c5ad4e3",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 7,
+      "listItems": 7,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 7,
+      "listItems": 7,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.24",
+  "local_path": "cli-reference/user-manager/user/group.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/user-manager/user/group.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/user-manager/user/group",
+  "md_sha256": "6e6a32bd727fc9e08240625264fbab3db0da6d8c555ee010f88f6cf13ee577a2",
+  "html_sha256": "7dda9ae9b293943f4eab86921ecc1fa647c6245c28385b36f7b3ec3576cfbed3",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

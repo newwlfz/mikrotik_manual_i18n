@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ipv6/dhcp-relay/option.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-relay/option.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-relay/option",
+  "md_sha256": "f8c1ddb4857b3634724b42cb5c4b848ca7fa9398c1019cc13fb2b4c5de4d2e55",
+  "html_sha256": "b6cd6fa60e6538048214ae280d520a25352ffef2c49eb0c2a425b05e840ba98c",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/caps-man/rates.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/caps-man/rates.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/caps-man/rates",
+  "md_sha256": "33358566db71248397c53697a668473f5ca148b8d40ff606fe362ed49da8aa93",
+  "html_sha256": "4ff747091c09aff3e0f6a1b6f6b64b79b55c1949ac937984a9b606c0cb86b3ea",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

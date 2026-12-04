@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "bridging-and-switching/macvlan.md",
+  "source_url": "https://manual.mikrotik.com/docs/bridging-and-switching/macvlan.md",
+  "html_url": "https://manual.mikrotik.com/docs/bridging-and-switching/macvlan",
+  "md_sha256": "94b68a84a2eee8c99bdc30ac4042f6c20559c3c9116cf2748c39cea61681e2ee",
+  "html_sha256": "0c0ea956942304e6d55d65370bae329eac255cbdd48e582e0b576cb2126e9fca",
+  "body": {
+    "html": {
+      "lists": 4,
+      "listItems": 9,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 33,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 9,
+      "listItems": 9,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 9,
+      "listItems": 9,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

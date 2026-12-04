@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/service/webserver.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/service/webserver.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/service/webserver",
+  "md_sha256": "701072087c619f93a8215c8e4e5293996ba595358953b6707d004a84f54d1757",
+  "html_sha256": "5751a4541c0fa455e33843faceafc6853a63e5e7c99836de2f783c8455ddf644",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 6,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

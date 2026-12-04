@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/kid-control.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/kid-control.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/kid-control",
+  "md_sha256": "9c473a9715269a237a3a85e79c42bd354b7c7db8d92c9dc938583a10abbe8a06",
+  "html_sha256": "2e31298ab4f9d75f082f436c1ca5f490f33b78bb20ffe51d9065b591058cbf2f",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

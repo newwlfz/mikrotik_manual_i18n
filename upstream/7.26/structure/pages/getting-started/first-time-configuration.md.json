@@ -1,0 +1,50 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "getting-started/first-time-configuration.md",
+  "source_url": "https://manual.mikrotik.com/docs/getting-started/first-time-configuration.md",
+  "html_url": "https://manual.mikrotik.com/docs/getting-started/first-time-configuration",
+  "md_sha256": "6eacd6d3da0e5bc93187a9b89b6bca3022a9c4aee869e102249ff69b09a48ea7",
+  "html_sha256": "eddeec3f1fddb8bb1734cce9a06b5b2bf18397b9d914e0ea33b3590b7c95909b",
+  "body": {
+    "html": {
+      "lists": 22,
+      "listItems": 68,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 49,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 64,
+      "listItems": 64,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 64,
+      "listItems": 64,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {
+      "listItems": [
+        68,
+        64
+      ]
+    }
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/bridge/port.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port",
+  "md_sha256": "6a22878fed511525a22cd9563bcb56cc7adc3a9eecc29facad51eafcfa054444",
+  "html_sha256": "60b2118eab55e4c8122ccb72b4a2e4ce479a9dc241c023c0ef358908c3948d32",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 23,
+      "listItems": 23,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 23,
+      "listItems": 23,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

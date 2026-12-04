@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/tool/e-mail.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/tool/e-mail.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/tool/e-mail",
+  "md_sha256": "298f1038062e22165a8a3590e7c472239728a3e8ff11ca8507b6c3f8e146f9be",
+  "html_sha256": "a8bb57fff405c485aa20ac8ed0f4f98358cf6038422f79fe3d555a99a82772d0",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 6,
+      "listItems": 6,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 6,
+      "listItems": 6,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

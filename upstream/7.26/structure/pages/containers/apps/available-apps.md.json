@@ -1,0 +1,54 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "containers/apps/available-apps.md",
+  "source_url": "https://manual.mikrotik.com/docs/containers/apps/available-apps.md",
+  "html_url": "https://manual.mikrotik.com/docs/containers/apps/available-apps",
+  "md_sha256": "2d0b62c387c519db25735504a75fe1f988eeb4c64052269903a8ccc436d42f8d",
+  "html_sha256": "d50fa4667963664af5cbb72a3ea674dd9f9cea7a1bd0a529ffb2def7ea3d6daf",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 110,
+      "cols": 2,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

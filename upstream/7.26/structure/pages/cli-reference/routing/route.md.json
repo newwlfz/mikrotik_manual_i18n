@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/route.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/route.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/route",
+  "md_sha256": "dea18272a4ba43842a56d3df53a7198a93001ba63ee20499a39523eb48bf05b6",
+  "html_sha256": "0866753da4d49f53e6065fb2cbe06a498299d580587f66fa67db8a2d56edc951",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

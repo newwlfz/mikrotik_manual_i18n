@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/tool/romon/ssh.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/tool/romon/ssh.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/tool/romon/ssh",
+  "md_sha256": "51e874da04899d9efefb71ebb8442b10df3956102b657912e58805920be97a71",
+  "html_sha256": "e474deb3c55923d48a7896e79208339916e3d42de0741f10b683ad80d90b9674",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

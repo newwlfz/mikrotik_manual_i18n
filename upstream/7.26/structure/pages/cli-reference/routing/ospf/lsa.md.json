@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/ospf/lsa.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/ospf/lsa.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/ospf/lsa",
+  "md_sha256": "b304934dd0bd90231c6d5e2dd6b957b29f6e0456fadd478645f7dbf68293af2d",
+  "html_sha256": "0c613a98c4a15d1049a89373fb59acc582065f2316a50e394f26b8b6e9cbb3c5",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 9,
+      "listItems": 9,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 9,
+      "listItems": 9,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/rip/interface-template.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/rip/interface-template.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/rip/interface-template",
+  "md_sha256": "ea3473bdb49b4190fd9efad56b06a9b6049d77a650db927d7419ca61ae1e69c5",
+  "html_sha256": "69f3aa1c730ae99b1b7b2288752df533f1d652428e3a3d22716a1373c77e2161",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

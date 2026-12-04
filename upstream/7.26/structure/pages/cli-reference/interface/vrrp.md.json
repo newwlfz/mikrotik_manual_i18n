@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/vrrp.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/vrrp.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/vrrp",
+  "md_sha256": "4dff4e0ca5b457fafde8961b05475ea06e37eb38fe0a4c007b6b1949123a59d7",
+  "html_sha256": "5c71bf35e0c312bcff7222062965d7f0aed31a816178991060e7ac5f72471e97",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 13,
+      "listItems": 13,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 13,
+      "listItems": 13,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

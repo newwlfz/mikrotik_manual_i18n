@@ -1,0 +1,18 @@
+---
+sidebar_key: "cli-reference/disk/smart-info"
+sidebar_position: 15
+title: "smart-info"
+source: https://manual.mikrotik.com/docs/cli-reference/disk/smart-info
+captured_at: '2026-12-04T05:11:57.020Z'
+---
+
+-----------
+
+## disk/smart-info 
+**Conditions:** !smips
+**Syscap:** storage
+**Type:** Command
+
+<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTableRow arg="output" typ="string">The full smartctl output for the disk.</ArgTableRow>
+</ArgTable>

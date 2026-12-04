@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "network-management/dhcp/dhcpv6-server.md",
+  "source_url": "https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-server.md",
+  "html_url": "https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-server",
+  "md_sha256": "eb98e1612f776bd19892744f9f9871ee33d59d39b5bf3ff6ecd363d596bf1c64",
+  "html_sha256": "132c8964cc9e8ce76485b55b7289d088907f3252881c66486ce8607ebe56bb1d",
+  "body": {
+    "html": {
+      "lists": 2,
+      "listItems": 7,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 47,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 7,
+      "listItems": 7,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 7,
+      "listItems": 7,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

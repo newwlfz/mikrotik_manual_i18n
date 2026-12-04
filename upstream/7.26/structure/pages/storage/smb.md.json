@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "storage/smb.md",
+  "source_url": "https://manual.mikrotik.com/docs/storage/smb.md",
+  "html_url": "https://manual.mikrotik.com/docs/storage/smb",
+  "md_sha256": "e67e0b1946393137ffb634dfda83e2e43a3d8c11f0d0ac6c9c65fc67371f61a1",
+  "html_sha256": "257a5a969b8b82d52c967ce683b8676296500dacf97740e4b54d216b8a5991ec",
+  "body": {
+    "html": {
+      "lists": 1,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 28,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

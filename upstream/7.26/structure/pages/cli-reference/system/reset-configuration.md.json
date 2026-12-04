@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/system/reset-configuration.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/reset-configuration.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/system/reset-configuration",
+  "md_sha256": "d8e90d2a0a6ab4ba502138de82e2b7f0048934244b37e9ee1566b6e7176cd240",
+  "html_sha256": "84bb6cd489380027cdd9b87b5e294cd4d3f4e7391001143241b164fd0b6c6e8e",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

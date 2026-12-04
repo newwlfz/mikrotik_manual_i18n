@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/tool/dns-update.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/tool/dns-update.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/tool/dns-update",
+  "md_sha256": "0fbe7ce1426714b069a3c9f18a1f51687fad3826ba7b840b21fce316e9ab2d7f",
+  "html_sha256": "8ec5a60ac4896f415bbeaa7b3ff189bde7bc5d852c00b7ae0d98a7c830575813",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

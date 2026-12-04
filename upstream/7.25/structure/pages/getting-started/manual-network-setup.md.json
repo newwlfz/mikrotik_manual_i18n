@@ -1,0 +1,50 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "getting-started/manual-network-setup.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/getting-started/manual-network-setup.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/getting-started/manual-network-setup",
+  "md_sha256": "f7b1e9e7a556ea0a95ad7ceaf054e5ee712c78512a2e3fb62dab54f47b145feb",
+  "html_sha256": "fe6ddf7aecde380c86b18f7669fc8a2f19377fd654bdfeb6dd52405fcc8bfe6d",
+  "body": {
+    "html": {
+      "lists": 9,
+      "listItems": 24,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 20,
+      "listItems": 20,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 20,
+      "listItems": 20,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {
+      "listItems": [
+        24,
+        20
+      ]
+    }
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

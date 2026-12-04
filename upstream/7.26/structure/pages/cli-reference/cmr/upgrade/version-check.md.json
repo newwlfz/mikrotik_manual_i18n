@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/cmr/upgrade/version-check.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/cmr/upgrade/version-check.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/cmr/upgrade/version-check",
+  "md_sha256": "508c18e1e607abdd52a6899dfc92dc75ef8f3cee2143db12400ca90c048aa7dc",
+  "html_sha256": "12a51bfb12a2083860f749d9bf51dc39958f0190661ca52dccf93dddf1217631",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

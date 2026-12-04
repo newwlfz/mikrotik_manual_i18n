@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/ip/dns/forwarders.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ip/dns/forwarders.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ip/dns/forwarders",
+  "md_sha256": "10fb3cbbeccc9fa96f324c2e28d8ecb972ae97ac704225bb3a668c6d600f047e",
+  "html_sha256": "918e26aa3006025c38884bdc0d8b0d2f647b76a053450622b1cca9ae602912a3",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 6,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

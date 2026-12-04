@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.24",
+  "local_path": "cli-reference/tool/romon/port.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/tool/romon/port.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/tool/romon/port",
+  "md_sha256": "066d3d6df59c0bd9bcd716bc6dbad8d1dc349e0c87b13e5f6c003f6bb256f7b1",
+  "html_sha256": "dfea5082436a038d73fff3a5fbc6126fe5aca9771ec7f96358534a244a541a1f",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

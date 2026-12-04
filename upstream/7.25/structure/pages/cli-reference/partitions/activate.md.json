@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/partitions/activate.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/partitions/activate.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/partitions/activate",
+  "md_sha256": "d4259e383ff40c38f239a30d1f322b3a3b449974e939dd2040cd7262ecfe8bfc",
+  "html_sha256": "c3b4ffc9d000e6f8dc5630b2d39516bf180be7ca6fa86f80c3eb7e7883d5e4dd",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 3,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

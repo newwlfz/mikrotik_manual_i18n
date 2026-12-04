@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/caps-man/registration-table.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/caps-man/registration-table.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/caps-man/registration-table",
+  "md_sha256": "b85f2ded367eae3fb87a8adea2a557e235380e6b73821767e0dbd49f35486521",
+  "html_sha256": "8ec76e96534f77501620f7f0b1131825d3efb4516ce7ffeb9e5f1fd1b3f42dbf",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/tool/netwatch.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/tool/netwatch.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/tool/netwatch",
+  "md_sha256": "10c042b7572e68e9eb98dedd330805bf309df4bc1733462a17f580194a00a6d1",
+  "html_sha256": "64cd495f42aba4e7814b77bb483a072327da61b221b3c24971f4fe84b501b553",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 6,
+      "listItems": 6,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 6,
+      "listItems": 6,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

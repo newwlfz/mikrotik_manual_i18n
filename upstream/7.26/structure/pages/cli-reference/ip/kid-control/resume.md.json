@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/kid-control/resume.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/kid-control/resume.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/kid-control/resume",
+  "md_sha256": "08fe55f4a2f4f6dc1a2787cd7ba30c1b0901231a3c394397392cc44394b63a62",
+  "html_sha256": "f05a2c5579eaf200d23bff13ff0deffc03f6a66f21342b5b0787b2a0c4e02ec7",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

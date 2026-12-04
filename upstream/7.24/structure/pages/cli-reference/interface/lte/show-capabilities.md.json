@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.24",
+  "local_path": "cli-reference/interface/lte/show-capabilities.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/interface/lte/show-capabilities.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/interface/lte/show-capabilities",
+  "md_sha256": "cbe3f03f82ce32418832dfa5125f42bc547326639f06636139378aa1231c2146",
+  "html_sha256": "cad66469cc5c8f32a7ccb01b2ef2806fbbf33c3b9d7105366226f6149d0f9af7",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

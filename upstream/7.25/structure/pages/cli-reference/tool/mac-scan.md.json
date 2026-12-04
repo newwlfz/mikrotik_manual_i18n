@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/tool/mac-scan.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/tool/mac-scan.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/tool/mac-scan",
+  "md_sha256": "1eab27b2d014be8dee18e7ccc9b8efa9e30d184132cd8a074e0a552d6e66e1c8",
+  "html_sha256": "7765aaf6dc44e909636f9ff427cd87c349dc4fcdf69c1bc55a112f32243faada",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

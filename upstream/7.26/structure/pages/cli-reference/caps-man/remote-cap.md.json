@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/caps-man/remote-cap.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/caps-man/remote-cap.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/caps-man/remote-cap",
+  "md_sha256": "5ca3d25fefe01513ef144c996a1d5edd14bd6ae08d5cd2e8de10bce203b823ec",
+  "html_sha256": "ba2db5eb3e90068d70af1d2ce98a8abce1d94e50831e26f91515e16974a06268",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

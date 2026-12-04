@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.24",
+  "local_path": "hardware/disks/smart.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.24/hardware/disks/smart.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.24/hardware/disks/smart",
+  "md_sha256": "050203b5e050ba9fc5a26589637ed4ae097ffee1be35a28d5987bd86bf1bfc11",
+  "html_sha256": "324b86269dfd4d013483d32a7d8ab929c5b062206cc3243159c479b210140a8f",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

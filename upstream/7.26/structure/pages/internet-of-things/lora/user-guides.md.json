@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "internet-of-things/lora/user-guides.md",
+  "source_url": "https://manual.mikrotik.com/docs/internet-of-things/lora/user-guides.md",
+  "html_url": "https://manual.mikrotik.com/docs/internet-of-things/lora/user-guides",
+  "md_sha256": "b18203b5809dea17a51a37ec22dc8eba2960ca1757f30fd20f49167916454ff4",
+  "html_sha256": "76c17b95f277884a653c0c06f150d2ac611ec88980dce4c0bf852e2429b4038a",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

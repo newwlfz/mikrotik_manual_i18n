@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/pimsm/bsr/rp-set.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/pimsm/bsr/rp-set.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/pimsm/bsr/rp-set",
+  "md_sha256": "51a36984f8e3f0b90d27269084125c735dd0ed2849aef8ee03b19f8080eef749",
+  "html_sha256": "e887f203fafd0b4a6a31cf4788ac1710ad2d94045ebcdb303c3e020d41042500",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

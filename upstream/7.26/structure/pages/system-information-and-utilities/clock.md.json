@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "system-information-and-utilities/clock.md",
+  "source_url": "https://manual.mikrotik.com/docs/system-information-and-utilities/clock.md",
+  "html_url": "https://manual.mikrotik.com/docs/system-information-and-utilities/clock",
+  "md_sha256": "ad39e51057baed81bb77de6b657448caa8c9ec9171cf6fb2dca46cfe3b23ff90",
+  "html_sha256": "e2d8ea43c16e669164d2b9f900fd42589f296c268dc8b0cdc923a340c2b1860a",
+  "body": {
+    "html": {
+      "lists": 4,
+      "listItems": 15,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 58,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 15,
+      "listItems": 15,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 15,
+      "listItems": 15,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,70 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "network-management/cloud/back-to-home.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/network-management/cloud/back-to-home.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/network-management/cloud/back-to-home",
+  "md_sha256": "5528e070c437084e839b1fcd4b0f8d4b6ab7bd382616a857400a1576725229ac",
+  "html_sha256": "b4d85c210f7adaadc7b26653271122fcafae0aa2a6f74c17ffbada02cdc2fb28",
+  "body": {
+    "html": {
+      "lists": 5,
+      "listItems": 27,
+      "br": 0,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 54,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 27,
+      "listItems": 27,
+      "br": 0,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 27,
+      "listItems": 27,
+      "br": 0,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 2,
+      "cols": 5,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    },
+    {
+      "index": 1,
+      "rows": 2,
+      "cols": 6,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    },
+    {
+      "index": 2,
+      "rows": 2,
+      "cols": 6,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

@@ -1,0 +1,15 @@
+---
+title: "enable"
+source: https://manual.mikrotik.com/docs/7.25/cli-reference/iot/wiliot/enable
+captured_at: '2026-12-04T05:15:04.604Z'
+---
+
+-----------
+
+## iot/wiliot/enable 
+**Package:** iot
+**Type:** Command
+
+<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTableRow arg="status" typ="string"></ArgTableRow>
+</ArgTable>

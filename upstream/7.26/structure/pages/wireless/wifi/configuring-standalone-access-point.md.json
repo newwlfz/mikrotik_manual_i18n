@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "wireless/wifi/configuring-standalone-access-point.md",
+  "source_url": "https://manual.mikrotik.com/docs/wireless/wifi/configuring-standalone-access-point.md",
+  "html_url": "https://manual.mikrotik.com/docs/wireless/wifi/configuring-standalone-access-point",
+  "md_sha256": "5c104dfab334ee5f2245b5b95d72c46dde64fab86410fd2955416d79f2738537",
+  "html_sha256": "a09d371c02398f8e2910493e90957934684418a55034aaf1fc781e02cb509d8b",
+  "body": {
+    "html": {
+      "lists": 3,
+      "listItems": 16,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 33,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 16,
+      "listItems": 16,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 16,
+      "listItems": 16,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

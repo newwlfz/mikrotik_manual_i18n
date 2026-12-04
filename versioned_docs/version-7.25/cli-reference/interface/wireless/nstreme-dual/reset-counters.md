@@ -1,0 +1,11 @@
+---
+title: "reset-counters"
+source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/wireless/nstreme-dual/reset-counters
+captured_at: '2026-12-04T05:15:04.604Z'
+---
+
+-----------
+
+## interface/wireless/nstreme-dual/reset-counters 
+**Package:** wireless-rep
+**Type:** Command

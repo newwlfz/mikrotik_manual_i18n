@@ -1,0 +1,62 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "system-information-and-utilities/e-mail.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/e-mail.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/e-mail",
+  "md_sha256": "1ec54c66469d9724978d6b42d8a6e4764bedd2b52658c0c6a316c01352d35ca2",
+  "html_sha256": "6ed409c5ccdff1db51dd2fa7a9b6ef69419b511f9924fd4d4c9ccde59d2368e7",
+  "body": {
+    "html": {
+      "lists": 4,
+      "listItems": 12,
+      "br": 0,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 49,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 12,
+      "listItems": 12,
+      "br": 0,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 12,
+      "listItems": 12,
+      "br": 0,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 4,
+      "cols": 3,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    },
+    {
+      "index": 1,
+      "rows": 8,
+      "cols": 2,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

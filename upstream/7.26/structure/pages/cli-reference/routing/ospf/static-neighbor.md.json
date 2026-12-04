@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/ospf/static-neighbor.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/ospf/static-neighbor.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/ospf/static-neighbor",
+  "md_sha256": "328740cbb582f83e85463d8d0d4863ae41fcddb43c10271ed7be0798f199b025",
+  "html_sha256": "9692e688e7d2d3a75e9f37c7f11f48530811ab9349e7f396ffb948855b091ed1",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

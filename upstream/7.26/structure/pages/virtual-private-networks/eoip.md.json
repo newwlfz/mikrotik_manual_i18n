@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "virtual-private-networks/eoip.md",
+  "source_url": "https://manual.mikrotik.com/docs/virtual-private-networks/eoip.md",
+  "html_url": "https://manual.mikrotik.com/docs/virtual-private-networks/eoip",
+  "md_sha256": "cf5513e4cc92544318468153294c49405cde10cc8c20c45abced46d62c32e11f",
+  "html_sha256": "88cbf080c39edb405c68af97d86d9ea8d66046711c01fd1c4c34ae9261ee281a",
+  "body": {
+    "html": {
+      "lists": 1,
+      "listItems": 5,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 64,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 5,
+      "listItems": 5,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 5,
+      "listItems": 5,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

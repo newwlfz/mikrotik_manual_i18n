@@ -1,0 +1,50 @@
+{
+  "schema": 2,
+  "version": "7.24",
+  "local_path": "wireless/w60g/fail-over-ptmp-cli-example.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.24/wireless/w60g/fail-over-ptmp-cli-example.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.24/wireless/w60g/fail-over-ptmp-cli-example",
+  "md_sha256": "c0de9bce807ceda4d297fe1921450670fb1116ef3439fb320a8bacab44e65692",
+  "html_sha256": "9ace2915bd2582711da3d3360e27b5aa71d04200c82f093735385496c151bd87",
+  "body": {
+    "html": {
+      "lists": 11,
+      "listItems": 17,
+      "br": 2,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 6,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 17,
+      "listItems": 17,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 17,
+      "listItems": 17,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {
+      "br": [
+        2,
+        5
+      ]
+    }
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

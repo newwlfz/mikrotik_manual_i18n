@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/certificate.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/certificate.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/certificate",
+  "md_sha256": "7e24d5ce2fbb6a81a1fbe18ee2e86fce6225c3e2ed599f9faabb451d3d1ca3b3",
+  "html_sha256": "e395b95e803f58387eaac28ee01260feef672488e9b50bc7ce051cc0c27ba978",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

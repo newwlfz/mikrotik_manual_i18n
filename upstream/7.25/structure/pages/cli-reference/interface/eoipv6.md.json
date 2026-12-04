@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/interface/eoipv6.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/interface/eoipv6.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/interface/eoipv6",
+  "md_sha256": "4e49d71b9b75a9c70330afa1d6067ffd209d195c05c22171062d90a7f7c33ab5",
+  "html_sha256": "eaab6422441c4efbcf3802bc5dcbfc998409f144f8d0d5d12e8606671f3071ca",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 5,
+      "listItems": 5,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 5,
+      "listItems": 5,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

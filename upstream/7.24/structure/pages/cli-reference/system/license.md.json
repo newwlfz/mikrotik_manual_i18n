@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.24",
+  "local_path": "cli-reference/system/license.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/system/license.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/system/license",
+  "md_sha256": "9ff09af262d92651f895017e7773bedaeb2676dc2186e5994ef804f7a63b338f",
+  "html_sha256": "ffcc5c9e9a09fd8ee2c25754eb97950bd63762e96f4ef6067af33a16f11959d6",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

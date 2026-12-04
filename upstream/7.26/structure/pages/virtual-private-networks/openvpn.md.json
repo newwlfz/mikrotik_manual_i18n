@@ -1,0 +1,54 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "virtual-private-networks/openvpn.md",
+  "source_url": "https://manual.mikrotik.com/docs/virtual-private-networks/openvpn.md",
+  "html_url": "https://manual.mikrotik.com/docs/virtual-private-networks/openvpn",
+  "md_sha256": "6e422ab18e684e6a3b34ae20b2281bad19ae0df089d96f3281bd8f0be14cfd15",
+  "html_sha256": "b6001573693819020f1dd9e074c4530d11163571262e98300192519d21c164f3",
+  "body": {
+    "html": {
+      "lists": 7,
+      "listItems": 21,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 65,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 21,
+      "listItems": 21,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 21,
+      "listItems": 21,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 5,
+      "cols": 2,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

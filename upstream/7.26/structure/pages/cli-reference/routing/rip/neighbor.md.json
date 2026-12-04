@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/rip/neighbor.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/rip/neighbor.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/rip/neighbor",
+  "md_sha256": "5815fa128f744f1d7340002e4b0a6e989180c80a7dd7f3e0d34194009df93476",
+  "html_sha256": "036d4f6ad2c079d9611508668f65e40e3bd041e6b21603d52a5b47be1d47285f",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

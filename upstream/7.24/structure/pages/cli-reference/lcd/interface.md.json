@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.24",
+  "local_path": "cli-reference/lcd/interface.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/lcd/interface.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/lcd/interface",
+  "md_sha256": "c87dd9854f0e8b3012c63e7908bb5877bf48d812793df494157ac31e75a9605a",
+  "html_sha256": "6116c39e1cb9380832b011951c008ddc1a212bba55fa6485407c30e1ef8d1c36",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 3,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

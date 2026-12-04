@@ -1,0 +1,54 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "containers/user-guides/container-matrix-synapse.md",
+  "source_url": "https://manual.mikrotik.com/docs/containers/user-guides/container-matrix-synapse.md",
+  "html_url": "https://manual.mikrotik.com/docs/containers/user-guides/container-matrix-synapse",
+  "md_sha256": "268d8c3c0e8495f273cc240f9392c7015a465141c7b75aab43e75853456c405d",
+  "html_sha256": "732cc39837a5eccea3796db90a70d6a7b5aeecb32d3241545808c2210469118c",
+  "body": {
+    "html": {
+      "lists": 3,
+      "listItems": 7,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 55,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 7,
+      "listItems": 7,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 7,
+      "listItems": 7,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 5,
+      "cols": 2,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

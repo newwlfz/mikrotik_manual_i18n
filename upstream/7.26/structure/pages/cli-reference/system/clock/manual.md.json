@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/system/clock/manual.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/clock/manual.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/system/clock/manual",
+  "md_sha256": "a82028bbd9d19e487321673012a465ce4b0d2f4307ce6ff07f4566e855da1ec4",
+  "html_sha256": "deda96658abc19573e79c30402c28d067ca9aa63c441df243e0019b37240c030",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 3,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

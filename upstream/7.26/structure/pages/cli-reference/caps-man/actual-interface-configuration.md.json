@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/caps-man/actual-interface-configuration.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/caps-man/actual-interface-configuration.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/caps-man/actual-interface-configuration",
+  "md_sha256": "029c37bbb38581cfb982bd71bcf9be015beba3509ea45c8ad46a70174a0b60f2",
+  "html_sha256": "0f47db2c0180e4b1898ab357a7f558be5ed41174baeabeb713c502498c0fe92d",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/system/resource/hardware/power-cycle.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/resource/hardware/power-cycle.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/system/resource/hardware/power-cycle",
+  "md_sha256": "3784c323043f64c6bdd15fed2946bb6ace851953fd8e827c89f643d97400e59f",
+  "html_sha256": "3abae71f53f70d5a6a9d4c17d68e38a07cdb09f7421d52fd1bd98437b7e8e2cd",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 3,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/cmr/device.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/cmr/device.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/cmr/device",
+  "md_sha256": "2fd92bfac8c5219ab396f31d4c65ed2b6324953e734ed1d91572325a336ad7a1",
+  "html_sha256": "736e85f86d1d2782caadbc1e744d01937daee28aca0acfabe8862fb1ce2b2ac5",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 4,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/interface/veth.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/interface/veth.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/interface/veth",
+  "md_sha256": "94ea2353641143bc7759ba14458a268ea1473c4dff481e9526d73f76fa379718",
+  "html_sha256": "09d0d85d9816919be86c56c10fd5ee3545bb97ff6962613becc3262e953b0b15",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 3,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

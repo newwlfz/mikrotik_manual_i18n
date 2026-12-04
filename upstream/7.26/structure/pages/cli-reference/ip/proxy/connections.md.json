@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/proxy/connections.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/proxy/connections.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/proxy/connections",
+  "md_sha256": "4570b41f575d8fd975dbcf4c84020fedda12e8d8e75aef61bfd03ed16562eaed",
+  "html_sha256": "c31541abd2dc166570160b4db92776fc0512181478e8239979eb4e932ddf512d",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

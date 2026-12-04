@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/ip/socks.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ip/socks.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ip/socks",
+  "md_sha256": "a112131e4c17f87e3e140e9b10e1c3d18f2148528ddb5322c12896769a228879",
+  "html_sha256": "de5ae9620919fc14cf86af21df27c1957766787c35fc22fea4f7fdecd0a0e003",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 4,
+      "listItems": 4,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 4,
+      "listItems": 4,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "mobile-networking.md",
+  "source_url": "https://manual.mikrotik.com/docs/mobile-networking.md",
+  "html_url": "https://manual.mikrotik.com/docs/mobile-networking",
+  "md_sha256": "5d1d2fadf84b2366a579633f9cbe22fa429078448d0944f92c7e1eb0a8cc5df9",
+  "html_sha256": "ec3e71f17d9dd56bbdbb7465264a510a53a58bff8f548fef5063ad99c0a052e2",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

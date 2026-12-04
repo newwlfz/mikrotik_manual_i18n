@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/partitions/repartition.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/partitions/repartition.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/partitions/repartition",
+  "md_sha256": "6165dd05d218e1216e6b15a1a46eda10a4856fc5b2f9db8f4bb89a8a8d73c654",
+  "html_sha256": "e7854903fb3ba843911109edfd31fd34b423b5b17f0c31b976a6b107dc73364b",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 3,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

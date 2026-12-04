@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/system/package/local-update/update-package-source.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/package/local-update/update-package-source.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/system/package/local-update/update-package-source",
+  "md_sha256": "730b1b1555cacedb00fb8efa45d8fbbc794aa1ac159ece8653849c767f2b7c0a",
+  "html_sha256": "f6e4f4e6ea028a72283d96e6a93ff98e8aa03d98175704ac013d13fe7048b25c",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

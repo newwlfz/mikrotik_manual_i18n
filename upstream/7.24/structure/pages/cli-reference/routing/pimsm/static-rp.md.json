@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.24",
+  "local_path": "cli-reference/routing/pimsm/static-rp.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/routing/pimsm/static-rp.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/routing/pimsm/static-rp",
+  "md_sha256": "16b3e405813cf6b7ccc0eac6cc960a9644539c9aab75cf2ab035f481392983d9",
+  "html_sha256": "b8fe11d6ab7a691e8ece7322411724ddc81b52779e06ffaf2913c9d771c7f6ce",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

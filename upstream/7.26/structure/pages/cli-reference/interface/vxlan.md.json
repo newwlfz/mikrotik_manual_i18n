@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/vxlan.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/vxlan.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/vxlan",
+  "md_sha256": "91f4a1bfc40669961f13e889e91f2ed287200f23e19550ae9c5a68273d2f32bc",
+  "html_sha256": "6561ff0b62a490fb51dbdd65bc2a70b7bff17e11ba4376ee27e22e349f686116",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 25,
+      "listItems": 25,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 25,
+      "listItems": 25,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

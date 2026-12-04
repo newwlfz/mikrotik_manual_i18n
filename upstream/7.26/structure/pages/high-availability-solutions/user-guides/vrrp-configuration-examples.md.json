@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "high-availability-solutions/user-guides/vrrp-configuration-examples.md",
+  "source_url": "https://manual.mikrotik.com/docs/high-availability-solutions/user-guides/vrrp-configuration-examples.md",
+  "html_url": "https://manual.mikrotik.com/docs/high-availability-solutions/user-guides/vrrp-configuration-examples",
+  "md_sha256": "57f23893b6d5c1ae193fcf31e49860d9c54bbc1eb9b4caafc6f789b27d835f62",
+  "html_sha256": "6bf7be9531721d40d3e97c8ae4915160ea13e5bf4841a0865aaa94094a9d36f6",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 7,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

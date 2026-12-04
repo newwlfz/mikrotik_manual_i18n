@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/system/logging/action.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/logging/action.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/system/logging/action",
+  "md_sha256": "0be77ffbc0accdb563697c3c78055ea32250dcd7d2cda851ab5a5caa64433607",
+  "html_sha256": "8c251e6558b5a9c3aea3d5296365b6186eac8136c06f92842910401797b13bc8",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 8,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 37,
+      "listItems": 37,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 37,
+      "listItems": 37,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

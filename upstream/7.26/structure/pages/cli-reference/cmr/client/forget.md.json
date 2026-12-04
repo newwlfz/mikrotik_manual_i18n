@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/cmr/client/forget.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/cmr/client/forget.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/cmr/client/forget",
+  "md_sha256": "f0304c5c050f859f9148c57e04d4930aa3f8136671df36d9ec449febfd7d02c3",
+  "html_sha256": "546ea762d932f70ee14356135d2e91a75336710557b1ab03a74f56d7a428f2de",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/container/stop.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/container/stop.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/container/stop",
+  "md_sha256": "8370ee86f26532932109af5ee2be526323737bfce54137fc43e7d9ea9e4f66dc",
+  "html_sha256": "e535ba652b788cffde867c0e5a9caef6412e16d9c4c99ce71f0a86108e2fb1d1",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

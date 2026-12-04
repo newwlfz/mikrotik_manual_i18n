@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/iot/lora/radios.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/lora/radios.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/iot/lora/radios",
+  "md_sha256": "b7c862f65899afcc11cd79752918ffb533677bbf3b66bfde05b612ccea75a535",
+  "html_sha256": "5d5846019af9ba91875b8fde6dd46649d2b25f6fdd2511e4e99bfd7f8f2b550c",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

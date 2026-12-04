@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "storage/self-encrypting-drives.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/storage/self-encrypting-drives.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/storage/self-encrypting-drives",
+  "md_sha256": "20267643ecfe63d3a2b446660e393da786b92d384046f5d806ed55c906d47018",
+  "html_sha256": "a980213dd726c463662ca35442e0fa4a9f16dbd8504a605e0f181296755992be",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 3,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

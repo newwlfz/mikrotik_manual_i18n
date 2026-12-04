@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/firewall/connection.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/firewall/connection.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/firewall/connection",
+  "md_sha256": "8d60a08ec4f31fb0d856d77ec780ead6892980cb676906da060bc367c0832ae5",
+  "html_sha256": "5d43a4851ca1217173174d49c72013301a7c533d5e4c276c81168ca39859a51f",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "storage/nvme-over-tcp.md",
+  "source_url": "https://manual.mikrotik.com/docs/storage/nvme-over-tcp.md",
+  "html_url": "https://manual.mikrotik.com/docs/storage/nvme-over-tcp",
+  "md_sha256": "7464973b2d64288ca9b2129732a8b6943211caf6f93d9feda0702669f4b53f75",
+  "html_sha256": "214d145e4c8ff72b1c43c6c1fbed62f46b37db0604e70045cb165a43c883fe7b",
+  "body": {
+    "html": {
+      "lists": 4,
+      "listItems": 14,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 26,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 14,
+      "listItems": 14,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 14,
+      "listItems": 14,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

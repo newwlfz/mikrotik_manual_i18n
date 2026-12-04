@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "getting-started/routeros-licensing.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/getting-started/routeros-licensing.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/getting-started/routeros-licensing",
+  "md_sha256": "ad4dc6c54aac42f9beffa0c1ea6ffec90e12eb200063fa59f2080eaaccaf32a3",
+  "html_sha256": "271cd2c5bb4b773ca51c13d193f4bec467448dcebffd0807c2f44bb7bfd1af43",
+  "body": {
+    "html": {
+      "lists": 1,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

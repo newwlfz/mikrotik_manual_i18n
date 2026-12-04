@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "hardware/disks.md",
+  "source_url": "https://manual.mikrotik.com/docs/hardware/disks.md",
+  "html_url": "https://manual.mikrotik.com/docs/hardware/disks",
+  "md_sha256": "a5ec966232142076337cc0ad23b92154d6c7fd97ee66bbfa758e53dee45ad09c",
+  "html_sha256": "0c11ca5f0d8d8c13521a498efff9edb5ef1edaaef86f9c337cd237df0e81009c",
+  "body": {
+    "html": {
+      "lists": 6,
+      "listItems": 27,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 85,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 27,
+      "listItems": 27,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 27,
+      "listItems": 27,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

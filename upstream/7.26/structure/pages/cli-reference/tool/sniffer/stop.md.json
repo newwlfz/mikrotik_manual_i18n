@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/tool/sniffer/stop.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/stop.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/stop",
+  "md_sha256": "0eff0c4c055c419fdce35158d158d1bf3caea59a68edcc927332c2e6a53d781e",
+  "html_sha256": "663116ce821b2d53709d596b1a2ed9f331b055c965eec0f136c6466fbfb3ccdf",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 6,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

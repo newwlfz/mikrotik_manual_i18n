@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "user-guides.md",
+  "source_url": "https://manual.mikrotik.com/docs/user-guides.md",
+  "html_url": "https://manual.mikrotik.com/docs/user-guides",
+  "md_sha256": "6d7e6fe926d4572a5fbffb4dbbd3a254459443a49f3c140fba476748f8d5a1e8",
+  "html_sha256": "0bcde2baa86b53b55cb1a3d713e121ed61562b10447b058ce58752ad3a5005df",
+  "body": {
+    "html": {
+      "lists": 1,
+      "listItems": 1,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 1,
+      "listItems": 1,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 1,
+      "listItems": 1,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

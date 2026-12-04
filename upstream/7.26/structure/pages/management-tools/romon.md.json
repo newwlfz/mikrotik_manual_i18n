@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "management-tools/romon.md",
+  "source_url": "https://manual.mikrotik.com/docs/management-tools/romon.md",
+  "html_url": "https://manual.mikrotik.com/docs/management-tools/romon",
+  "md_sha256": "638f3e32960cecbbd0cc2cb60d2faecce6f9da2553ed910b4269daf79ab61afa",
+  "html_sha256": "17e71ef10a378a270d6ae2749631b180a5b3f0952124499794b78328b1104fd9",
+  "body": {
+    "html": {
+      "lists": 1,
+      "listItems": 4,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 32,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 4,
+      "listItems": 4,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 4,
+      "listItems": 4,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}
