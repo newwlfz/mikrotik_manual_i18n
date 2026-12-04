@@ -167,18 +167,43 @@ jobs:
               return {value, sha: res.data.sha};
             }
 
+            // Write this repository's own state (needs the blob sha to write).
+            // 并发提交（sync / fidelity / force-push）会让手里的 STATE_SHA 过期；
+            // 首次实现只在非 200/201 时 warning，于是撞一次车就再也写不进去，
+            // 租约永远停在旧值。这里在 sha 冲突时重新读取并重试（最多 4 次）。
             async function writeOwnState(value, message) {
               const body = {
                 message,
                 content: Buffer.from(JSON.stringify(value, null, 2) + '\n').toString('base64'),
               };
-              if (STATE_SHA) body.sha = STATE_SHA;
-              const res = await api('/repos/' + SELF + '/contents/' + STATE_PATH, {method: 'PUT', body});
-              if (res.status === 200 || res.status === 201) {
-                STATE_SHA = (res.data && res.data.content && res.data.content.sha) || STATE_SHA;
-                return true;
+              let status = 0;
+              for (let attempt = 0; attempt < 4; attempt++) {
+                if (STATE_SHA) body.sha = STATE_SHA;
+                const res = await api('/repos/' + SELF + '/contents/' + STATE_PATH, {method: 'PUT', body});
+                status = res.status;
+                if (status === 200 || status === 201) {
+                  STATE_SHA = (res.data && res.data.content && res.data.content.sha) || STATE_SHA;
+                  return true;
+                }
+                // api() 内部已对 409/5xx 重试过，耗尽后折叠成 status 0，所以 0 也按
+                // sha 冲突处理：重新读一次当前 sha，再写。
+                if (status !== 409 && status !== 422 && status !== 0) break;
+                const fresh = await readOwnState();
+                const freshValue = fresh.value && fresh.value !== 'corrupt' ? fresh.value : {};
+                const holder = freshValue.owner === undefined ? null : freshValue.owner;
+                const holderLease = toMs(freshValue.lease_until) || 0;
+                // 别人刚拿到有效租约：绝不覆盖，交回主循环按原语义退出。
+                if (holder !== null && String(holder) !== RUN_ID && holderLease > Date.now()) {
+                  core.warning(
+                    '[heartbeat] state write aborted: lease held by ' + holder + ' until ' + iso(holderLease),
+                  );
+                  return false;
+                }
+                // 没有新 sha 就没有可重试的凭据，继续用旧 sha 只会再失败一次。
+                if (!fresh.sha) break;
+                STATE_SHA = fresh.sha;
               }
-              core.warning('[heartbeat] state write failed: ' + res.status);
+              core.warning('[heartbeat] state write failed: ' + status);
               return false;
             }
 

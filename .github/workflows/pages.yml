@@ -287,19 +287,47 @@ jobs:
             const owner = context.repo.owner;
             const repo = context.repo.repo;
             const active = ['queued', 'in_progress', 'waiting', 'pending', 'requested'];
+            // 存活判定看租约，不看 run 状态：一个卡死在 queued/in_progress 的僵尸 run
+            // 曾经让自愈永远失效。state/heartbeat.json 才是唯一事实来源。
+            let leaseUntil = 0;
+            let leaseOwner = null;
+            try {
+              const res = await github.rest.repos.getContent({
+                owner, repo, path: 'state/heartbeat.json', ref: 'main',
+              });
+              const content = Buffer.from(res.data.content || '', 'base64').toString('utf8');
+              const state = JSON.parse(content);
+              leaseUntil = Number(state && state.lease_until) || 0;
+              leaseOwner = state && state.owner !== undefined ? state.owner : null;
+            } catch (error) {
+              // 文件缺失/无法解析：当作没有租约，靠下面的启动宽限兜底。
+              leaseUntil = 0;
+            }
+            const leaseValid = leaseUntil > Date.now() + 60_000;
             try {
               const runs = await github.rest.actions.listWorkflowRuns({
                 owner, repo, workflow_id: 'heartbeat.yml', per_page: 10,
               });
               const live = (runs.data.workflow_runs || []).filter((run) => active.includes(run.status));
-              if (live.length) {
-                core.notice(`heartbeat 已在运行（run ${live[0].id}, ${live[0].status}），跳过派发`);
+              // 刚启动的 run 可能还没来得及写租约：10 分钟内视为启动宽限。
+              const freshRun = live.find((run) => {
+                const created = Date.parse(run.created_at || '');
+                return !Number.isNaN(created) && Date.now() - created < 10 * 60 * 1000;
+              });
+              if (leaseValid) {
+                core.notice(
+                  `heartbeat 租约由 ${leaseOwner} 持有，有效至 ${new Date(leaseUntil).toISOString()}，跳过派发`,
+                );
+                return;
+              }
+              if (freshRun) {
+                core.notice(`heartbeat 刚启动（run ${freshRun.id}），等待其写入租约；跳过派发`);
                 return;
               }
               await github.rest.actions.createWorkflowDispatch({
                 owner, repo, workflow_id: 'heartbeat.yml', ref: 'main', inputs: {},
               });
-              core.notice('heartbeat 未运行，已派发一次');
+              core.notice('heartbeat 没有有效租约，也没有近期 run，已派发一次');
             } catch (error) {
               // 权限不足或接口抖动都不该让一次成功的部署变红。
               core.warning(`ensure-heartbeat 失败（不影响部署）：${error.message}`);
