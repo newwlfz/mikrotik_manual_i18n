@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-04T06:41:25.405Z",
+  "checked_at": "2026-12-04T14:05:44.170Z",
   "seed": "2026-12-04",
   "origin": "https://newwlfz.github.io/mikrotik_manual_i18n",
   "sampled": 20,
@@ -410,9 +410,9 @@
         "tables": 0,
         "tablesAll": 0,
         "codeBlocks": 10,
-        "links": 98,
+        "links": 96,
         "cards": 0,
-        "textLength": 12216
+        "textLength": 12198
       },
       "ours": {
         "headings": 10,
@@ -545,14 +545,14 @@
       "officialStatus": 200,
       "ourStatus": 200,
       "official": {
-        "headings": 8,
+        "headings": 7,
         "images": 2,
         "tables": 0,
         "tablesAll": 0,
-        "codeBlocks": 9,
-        "links": 97,
+        "codeBlocks": 10,
+        "links": 88,
         "cards": 0,
-        "textLength": 14067
+        "textLength": 9407
       },
       "ours": {
         "headings": 8,
