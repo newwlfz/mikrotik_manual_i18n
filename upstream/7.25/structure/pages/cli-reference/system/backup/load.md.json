@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/system/backup/load.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/system/backup/load.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/system/backup/load",
+  "md_sha256": "e3c545172b4e650f190b1e8f3eebfe134d88c5f51300041f73a0570a469bb703",
+  "html_sha256": "0a12e1f270b7a1928c6d6d677e7dbee180836fb7c14e71c4cca3cdee841155e0",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

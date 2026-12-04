@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions.md",
+  "source_url": "https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions.md",
+  "html_url": "https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions",
+  "md_sha256": "ab51289d0d2e56db4c3853b85a74adef7a83adcfb8d9eef91e052582709cee42",
+  "html_sha256": "2c247201c3c185bd4457ec02d669e6db5a9b6118a051e5b9eb7bb6b98fb89d35",
+  "body": {
+    "html": {
+      "lists": 2,
+      "listItems": 73,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 42,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 73,
+      "listItems": 73,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 73,
+      "listItems": 73,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

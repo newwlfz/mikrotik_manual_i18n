@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/ip/nat-pmp.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ip/nat-pmp.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ip/nat-pmp",
+  "md_sha256": "69e623e0b0ed3c6ae17c9ef4937c602bf12826c89b45b5c06011c3199f29c879",
+  "html_sha256": "cbc9b8141366a3558548d7173ead46294287eb9194bf5743c6f8c6ba76bb42e1",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

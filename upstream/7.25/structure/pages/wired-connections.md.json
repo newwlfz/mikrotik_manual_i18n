@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "wired-connections.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/wired-connections.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/wired-connections",
+  "md_sha256": "d05a9175141067ef1df20816f189ad4050d3be255649eb3027836e622268694a",
+  "html_sha256": "19792eb45f0546bf9eb9413c1ccd3f67a72db5f69f492534ce57dd40d6cec1d7",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

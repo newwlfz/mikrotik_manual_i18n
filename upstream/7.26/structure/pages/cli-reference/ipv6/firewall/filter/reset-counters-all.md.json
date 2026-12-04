@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ipv6/firewall/filter/reset-counters-all.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ipv6/firewall/filter/reset-counters-all.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ipv6/firewall/filter/reset-counters-all",
+  "md_sha256": "20b8539cf575928f7149184c0d25a0ae098871f1a84d62ee3f6e6b5ada3b7fa1",
+  "html_sha256": "7a916e0df3f67103dae480bdf6941c7bc7b6dad2921c64860a52d85e0c033b17",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "wireless/wifi/first-steps-hap-be3-media.md",
+  "source_url": "https://manual.mikrotik.com/docs/wireless/wifi/first-steps-hap-be3-media.md",
+  "html_url": "https://manual.mikrotik.com/docs/wireless/wifi/first-steps-hap-be3-media",
+  "md_sha256": "5426afaeabc216528e856a14062b7fb8a13b114eb16fb372079642e4c8b63b58",
+  "html_sha256": "57196328bb68764082ac3b740c91e0d1e9b9ecc258b57fb40b7611f6c483c2cf",
+  "body": {
+    "html": {
+      "lists": 4,
+      "listItems": 15,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 51,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 15,
+      "listItems": 15,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 15,
+      "listItems": 15,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

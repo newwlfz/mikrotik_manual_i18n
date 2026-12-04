@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/interface/xfrm.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/interface/xfrm.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/interface/xfrm",
+  "md_sha256": "48302de4a22b2986a643aa61924078f6f11a8f9fbd4bf6e8a33ad78d46870b93",
+  "html_sha256": "25b4f01505f123b3d89e945a1b725b7632b3231b0db87ebe328da835b36c22d1",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

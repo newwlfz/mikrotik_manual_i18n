@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "system-information-and-utilities/fetch.md",
+  "source_url": "https://manual.mikrotik.com/docs/system-information-and-utilities/fetch.md",
+  "html_url": "https://manual.mikrotik.com/docs/system-information-and-utilities/fetch",
+  "md_sha256": "9d2857ab9ff4093ba2cd683a2821a3a0f206257efb3242abb61275309478e3bf",
+  "html_sha256": "7c42ba39ba6c352e74068b492166bd2794ccc8da8db80306b707e96225817231",
+  "body": {
+    "html": {
+      "lists": 2,
+      "listItems": 8,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 98,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 8,
+      "listItems": 8,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 8,
+      "listItems": 8,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

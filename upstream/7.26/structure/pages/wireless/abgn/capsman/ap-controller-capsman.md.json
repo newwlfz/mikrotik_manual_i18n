@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "wireless/abgn/capsman/ap-controller-capsman.md",
+  "source_url": "https://manual.mikrotik.com/docs/wireless/abgn/capsman/ap-controller-capsman.md",
+  "html_url": "https://manual.mikrotik.com/docs/wireless/abgn/capsman/ap-controller-capsman",
+  "md_sha256": "1e1b2036f760ed838054435f3efb12d74054d509f02cc4e023115e5582ef8b5f",
+  "html_sha256": "3b31cb54691b6ab368d19bb9a1d5990ca1cddbc5c59432c02cac35d76dd6812c",
+  "body": {
+    "html": {
+      "lists": 10,
+      "listItems": 32,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 141,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 32,
+      "listItems": 32,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 32,
+      "listItems": 32,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "high-availability-solutions/bonding.md",
+  "source_url": "https://manual.mikrotik.com/docs/high-availability-solutions/bonding.md",
+  "html_url": "https://manual.mikrotik.com/docs/high-availability-solutions/bonding",
+  "md_sha256": "ea7d056f8f6666cfc8b43125f7d7d99f6aab1bd806731adc237b6ff54030a389",
+  "html_sha256": "a6ee509fd0148f52bae38c19887965585f2c9a8405ef7c5906c06265e2851e46",
+  "body": {
+    "html": {
+      "lists": 4,
+      "listItems": 16,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 40,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 16,
+      "listItems": 16,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 16,
+      "listItems": 16,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

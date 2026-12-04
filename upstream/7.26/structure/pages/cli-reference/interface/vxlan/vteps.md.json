@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/vxlan/vteps.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/vxlan/vteps.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/vxlan/vteps",
+  "md_sha256": "bf8f8ebe15bcd948c23222f622d7a0a21d5f668b67766b0fdc677504d792041d",
+  "html_sha256": "f03500d3d1b7c4c37cc48c942de212f5491939fd652bb01eba054bc1925f8e30",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

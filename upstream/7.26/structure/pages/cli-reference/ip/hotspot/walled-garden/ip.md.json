@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/hotspot/walled-garden/ip.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/walled-garden/ip.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/walled-garden/ip",
+  "md_sha256": "0e3955df94e5b6e52fde30c828e244660eccac9a4baca541d8b79ddfa162cf1c",
+  "html_sha256": "4cdad81023c4ccd3a89b871ccf54a6e1f7371cde740a85a46fca3066d92c77e4",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

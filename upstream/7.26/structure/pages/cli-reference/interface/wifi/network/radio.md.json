@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/wifi/network/radio.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/network/radio.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/network/radio",
+  "md_sha256": "a0bd37dbbe7843bcffd08f995ef148b13fb745857961a876ee6365f06a769da5",
+  "html_sha256": "a7c667684d603987f99c4ab33e3d414d46416f38c3437b8fdae19f76c9cc7010",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/neighbor/lldp.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/neighbor/lldp.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/neighbor/lldp",
+  "md_sha256": "fba22b34e342598180167fcc3c8119e5496baec1917dc5ab5c34a1f18c4499f3",
+  "html_sha256": "85b7fa2714743eaaf0f1583af57ad7cfaf837357cbe38ff38f3cc1fbf6a78dab",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "management-tools/flashfig.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/management-tools/flashfig.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/management-tools/flashfig",
+  "md_sha256": "9c71a1908ea0e3a3097c9de782d68ee8cd98f73171bc7ca0689e8ce4925866e3",
+  "html_sha256": "28ccdd99ce0cb009ae983fced74ccb63d6e754378528e6a9ec7b60ef8bd6acc3",
+  "body": {
+    "html": {
+      "lists": 10,
+      "listItems": 18,
+      "br": 1,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 4,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 18,
+      "listItems": 18,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 18,
+      "listItems": 18,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

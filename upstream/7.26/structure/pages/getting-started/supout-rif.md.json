@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "getting-started/supout-rif.md",
+  "source_url": "https://manual.mikrotik.com/docs/getting-started/supout-rif.md",
+  "html_url": "https://manual.mikrotik.com/docs/getting-started/supout-rif",
+  "md_sha256": "a5f6e50e144b8b1f40c27cd5f07e344bd18011218685a8eb232c12db4769a03e",
+  "html_sha256": "b435a1c42734e821ac0ceac985528b8b3c05e77b4ebc5dcb6f0fd4e7b169eded",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 26,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

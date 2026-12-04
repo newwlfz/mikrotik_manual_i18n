@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/disk/format.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/disk/format.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/disk/format",
+  "md_sha256": "a6152c34df10871bbceb713fdc811b74a1f9d55d7a3435cd9c150059a0708a37",
+  "html_sha256": "06e957dd0674242ec5133138a032f621dd1f01b5b43a28f1f87fe4a72d1b03f8",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 9,
+      "listItems": 9,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 9,
+      "listItems": 9,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/system/ups/monitor.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/ups/monitor.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/system/ups/monitor",
+  "md_sha256": "407bea63c56ba04b6169b7675e0cede3d254c2c37b23f950028a88915b07efa2",
+  "html_sha256": "e9aa2f989a34257f8451683aa8bc1caa43f9b794bf21da481a74f028295e9121",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

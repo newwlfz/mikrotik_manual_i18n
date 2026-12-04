@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/wifi/cap.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/cap.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/cap",
+  "md_sha256": "2188c737a6b49616d0d4a743785516e91c2b363825747f962ade4e8e2191e83a",
+  "html_sha256": "7f1477373881b2d9893cbd0974c6645779fdb79b899cdea047fe01e84f33100d",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

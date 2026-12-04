@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/system/ptp.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/ptp.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/system/ptp",
+  "md_sha256": "a1aaafa74eb2eb40fb4c41c4038736d654bc39bc3e8590f5c3fb02b70757c596",
+  "html_sha256": "8f7d62d8b9386651d26cee751314ec7e15a3654270459074f56c535332299b74",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 3,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

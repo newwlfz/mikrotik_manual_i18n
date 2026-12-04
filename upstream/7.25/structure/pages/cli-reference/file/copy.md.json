@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/file/copy.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/file/copy.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/file/copy",
+  "md_sha256": "19b39738f454a14320c51ec64dcc2b7d97baa5c642436489e52978c8c1edea32",
+  "html_sha256": "8eaf11a7547ea38da783e4cc31cda6b6a3d5712f7f6d14b9fca1212627cb449b",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

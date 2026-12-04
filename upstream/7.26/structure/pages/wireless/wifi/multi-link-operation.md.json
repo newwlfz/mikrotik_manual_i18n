@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "wireless/wifi/multi-link-operation.md",
+  "source_url": "https://manual.mikrotik.com/docs/wireless/wifi/multi-link-operation.md",
+  "html_url": "https://manual.mikrotik.com/docs/wireless/wifi/multi-link-operation",
+  "md_sha256": "745ecbe99ef3ea7f55608914f0b2b222fb0bf845f104a3c94a0ed330dbd50050",
+  "html_sha256": "a93caa5f37cfe1788ab4f701b89147f5494445943e36791ea8e55717d6272b1b",
+  "body": {
+    "html": {
+      "lists": 3,
+      "listItems": 10,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 49,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 10,
+      "listItems": 10,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 10,
+      "listItems": 10,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

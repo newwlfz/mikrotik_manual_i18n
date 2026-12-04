@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "virtual-private-networks/ipsec/site-to-site.md",
+  "source_url": "https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site.md",
+  "html_url": "https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site",
+  "md_sha256": "daab4ddecca8927a8108c2845d4d256ccac50c83353f53563cf297dab4f1c48d",
+  "html_sha256": "59233b81d94fdc86f8dd218bf9ed571fab336771ca8ec0b58870eef3cc92f525",
+  "body": {
+    "html": {
+      "lists": 2,
+      "listItems": 7,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 27,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 7,
+      "listItems": 7,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 7,
+      "listItems": 7,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

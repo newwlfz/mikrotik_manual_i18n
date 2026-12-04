@@ -1,0 +1,59 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "getting-started/routeros-licensing/mikrotik-hardware.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/getting-started/routeros-licensing/mikrotik-hardware.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/getting-started/routeros-licensing/mikrotik-hardware",
+  "md_sha256": "d458375c6eb08fc6e72b6b4aef35fb678df23b0b790e32bed08d08af91622861",
+  "html_sha256": "fc767d201c7db9fa192d763dab34a43aa19fba63944616c7e55f982d863c5bf3",
+  "body": {
+    "html": {
+      "lists": 11,
+      "listItems": 29,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 1
+    },
+    "md": {
+      "lists": 29,
+      "listItems": 29,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 1
+    },
+    "local": {
+      "lists": 29,
+      "listItems": 29,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 1
+    },
+    "flags": {
+      "br": [
+        2,
+        0
+      ]
+    }
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 10,
+      "cols": 7,
+      "official_wide": true,
+      "md_wide": true,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

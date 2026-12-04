@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/bridge/vlan/mvrp.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/bridge/vlan/mvrp.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/bridge/vlan/mvrp",
+  "md_sha256": "090c63e6a67773da2f74ed302cb741faf14646f7349ada1b9d7a3ef05abb65ac",
+  "html_sha256": "b7c9edf618ec9b895eca891458ce608c7cc9ba4acb41bd298ad504531ab01851",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 11,
+      "listItems": 11,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 11,
+      "listItems": 11,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

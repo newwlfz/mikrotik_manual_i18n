@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/isis/interface.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/isis/interface.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/isis/interface",
+  "md_sha256": "99f846aed2f916a1f9b21d7ba1c4aa953b6e73f9893d3fa5dfab14469b3ab3b1",
+  "html_sha256": "201282675bcb53df9b60947a6e02f7df3a03227207918d55c6bb918b91f4cd86",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

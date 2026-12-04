@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/queue/type.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/queue/type.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/queue/type",
+  "md_sha256": "5d50fc193ab5bd617c2dcae2d50613acd5803f857879a6c8edfb1f9d7378cdad",
+  "html_sha256": "1d59cc786b2db7e27dfefc3c095c6f5a31ecd13baf05e75054b3e1e47e04e610",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

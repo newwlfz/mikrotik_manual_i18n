@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/system/health/settings/detect-fans.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/health/settings/detect-fans.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/system/health/settings/detect-fans",
+  "md_sha256": "23e3c8bbc3f1b99cfb402b0d70a9a4865af1ad63e1047bda4b06a56a17f9743a",
+  "html_sha256": "48983f90fb79f7becf32d511ff90edeae9d3de29989e52e390d28c77998f8ba0",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 3,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

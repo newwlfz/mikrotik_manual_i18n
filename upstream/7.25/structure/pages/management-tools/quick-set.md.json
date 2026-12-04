@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "management-tools/quick-set.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/management-tools/quick-set.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/management-tools/quick-set",
+  "md_sha256": "18fbeeaae225cc7f308bae3a65bb9fa538adc108f56004b728da6ddb4c5b4e93",
+  "html_sha256": "ffce4c29dacee75a159069c79e721260a0ba0f20c78a99c45925da4b13a529a8",
+  "body": {
+    "html": {
+      "lists": 8,
+      "listItems": 42,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 4,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 42,
+      "listItems": 42,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 42,
+      "listItems": 42,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

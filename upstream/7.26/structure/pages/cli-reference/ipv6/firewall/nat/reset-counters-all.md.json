@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ipv6/firewall/nat/reset-counters-all.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ipv6/firewall/nat/reset-counters-all.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ipv6/firewall/nat/reset-counters-all",
+  "md_sha256": "d2ecb4299a0087adada0924966ca4ff8321d4ac5293af641779578a47d30037c",
+  "html_sha256": "fe3ec0178c95f48215aab5ef788721f09c9d32df1eb52aba4418e131365d5f51",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

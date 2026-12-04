@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/gre.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/gre.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/gre",
+  "md_sha256": "efa3099339fac7fe42f56816a8dc11e6a392b2e63e2aee5de2a05265bc965986",
+  "html_sha256": "5a5a3f548123d7058ee4d7d8139be9d8bd86c272c3ad931407d73fe8de76f319",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

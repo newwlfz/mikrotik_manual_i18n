@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/macsec.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/macsec.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/macsec",
+  "md_sha256": "79e1acb2b5ad3f1c45f5c2ac401f57c717682bf3163740d27f554bbb118466c0",
+  "html_sha256": "3e7e0a09cb0b0a58726e8651c659bb4d2eda51050dffbed2fcf14308e5c5fb41",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 5,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 5,
+      "listItems": 5,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 5,
+      "listItems": 5,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

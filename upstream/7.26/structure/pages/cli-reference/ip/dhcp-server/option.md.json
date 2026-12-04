@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/dhcp-server/option.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/option.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/option",
+  "md_sha256": "e1cdf63c475234bc4cdf6910e88fd954379302ae05c752f8f3b1225ac512239d",
+  "html_sha256": "2c838f2089fdfcbd87163e33afe5f0d2b9ccbb8984d34c0505086ffa4bd8cbc4",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 9,
+      "listItems": 9,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 9,
+      "listItems": 9,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

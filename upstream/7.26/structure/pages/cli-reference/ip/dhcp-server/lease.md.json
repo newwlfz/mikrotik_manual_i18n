@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/dhcp-server/lease.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/lease.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/lease",
+  "md_sha256": "3524746124bb3e52ab61d8e2386f47fc5f78f60b81b8fee98b0de3471e70c708",
+  "html_sha256": "a0a746da60abe6b399f0092f66adf876bba799e153d3fc0e06a5753a4590d1a5",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 7,
+      "listItems": 7,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 7,
+      "listItems": 7,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

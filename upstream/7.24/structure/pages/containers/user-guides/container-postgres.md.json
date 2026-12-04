@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.24",
+  "local_path": "containers/user-guides/container-postgres.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.24/containers/user-guides/container-postgres.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.24/containers/user-guides/container-postgres",
+  "md_sha256": "7ce6049ce3b4811e030b78b9d9b23cd926e4e3cf173d0eb26750549982211dc9",
+  "html_sha256": "83be31a6ffca10b1979cd1a263db6a8c9284d18ff928454b147643d465b0edf4",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 15,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

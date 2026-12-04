@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/ipv6/nd/prefix/default.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ipv6/nd/prefix/default.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ipv6/nd/prefix/default",
+  "md_sha256": "fd9f81783cc2ec6355b81f255b8b0918b0b9865b5d6c6c65339036faae0e7008",
+  "html_sha256": "beef0dc125a8bb3123ef659a823e1e18545c4cae721694f989c76bbec655e5e1",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

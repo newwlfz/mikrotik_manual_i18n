@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/container/save.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/container/save.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/container/save",
+  "md_sha256": "cffb9d6a33e9e0e399d90daf7acab60357b130e3818bf9e2e381fa53481184fd",
+  "html_sha256": "7378f0bcba77065e8cc4b1b90b84ce991918c08d5d64f398cbc646d011a99cdb",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

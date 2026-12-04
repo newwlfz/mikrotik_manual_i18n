@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "virtual-private-networks/pppoe/ipv6-pd-over-ppp.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/virtual-private-networks/pppoe/ipv6-pd-over-ppp.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/virtual-private-networks/pppoe/ipv6-pd-over-ppp",
+  "md_sha256": "31c7f71b79dcc650381249f218d0ddb81e2843f613fcb04faffb251ccbb861c8",
+  "html_sha256": "41c34fcaa3e6d46655e0611372f0e150ffe80c3eb25b0fb579f9c856b89a7ffa",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 6,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

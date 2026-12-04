@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/pptp-client.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/pptp-client.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/pptp-client",
+  "md_sha256": "fc4da9fc18753c1b76634aebae50f17fdff78111e6c4474d7e60f79298e86a71",
+  "html_sha256": "7c7030a1b242b737fef4bc38d0317006ae71fdb6ef302d696ba4d3a279a9d7d8",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

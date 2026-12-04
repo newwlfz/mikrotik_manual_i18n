@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "network-management/dhcp/relay.md",
+  "source_url": "https://manual.mikrotik.com/docs/network-management/dhcp/relay.md",
+  "html_url": "https://manual.mikrotik.com/docs/network-management/dhcp/relay",
+  "md_sha256": "ea7e44c4de026a6038d2246a1db06ca49bed783599deb580fef2780d88ac876f",
+  "html_sha256": "da085d61a0ef65b2bf9268e11092d4b585fa3afaaa9dece8610c5d3b8c7d7b4c",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 33,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

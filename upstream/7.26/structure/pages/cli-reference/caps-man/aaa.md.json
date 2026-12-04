@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/caps-man/aaa.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/caps-man/aaa.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/caps-man/aaa",
+  "md_sha256": "90e142f9e4e5ad16ba0ee208303ee1dcb83723c36c00e46bb37261fd1bd6d33c",
+  "html_sha256": "43517d3ee1df5f3f038452ea5e527c956d41c8d9dbc6d4e6cd6c6d34a99b9096",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

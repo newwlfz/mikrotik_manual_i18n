@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "management-tools/ssh.md",
+  "source_url": "https://manual.mikrotik.com/docs/management-tools/ssh.md",
+  "html_url": "https://manual.mikrotik.com/docs/management-tools/ssh",
+  "md_sha256": "2c783244329b913bd038cae38b2e318b7ffff22e8325830ad6f2ef9b7b9434a8",
+  "html_sha256": "da20dcd02a89f121b5c3450554d3d4081884140daf89f55988939c421ff11381",
+  "body": {
+    "html": {
+      "lists": 1,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 70,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

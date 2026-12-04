@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/proxy/reset-html.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/proxy/reset-html.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/proxy/reset-html",
+  "md_sha256": "1cbac8117c1ec6944630045062228a66795153be4cd88a2a3b62ffb041834607",
+  "html_sha256": "f4d6f3c07c073b6e3052425c72af2dd80e1ae67dd76a604959890753971944f0",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 10,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

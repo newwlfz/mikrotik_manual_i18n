@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/tool/traceroute.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/tool/traceroute.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/tool/traceroute",
+  "md_sha256": "15f1a67c6ed1d6fb54adbf65e0652286eb8f2d6ff9a09ab140a60ca4e191926f",
+  "html_sha256": "e29bd43242aedc1df154f774b06f4856718dc795f13900e7e752410a45dc5297",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/tool/traffic-generator/inject-pcap.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/tool/traffic-generator/inject-pcap.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/tool/traffic-generator/inject-pcap",
+  "md_sha256": "37206dc8f65b79e9a340cb4eb08201325d10669d0750650d7a8583b970afb683",
+  "html_sha256": "9c85a519fe9492abb406dd964ad4794fc3d8a10fd55ee824d57bcb28865bfe03",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

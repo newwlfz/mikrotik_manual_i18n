@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/tool/ping.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/tool/ping.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/tool/ping",
+  "md_sha256": "36d8530bc66f00c9aca85e06cedd4dd8dab1418a25698f1c34f16b5e9c6e6a3e",
+  "html_sha256": "467e2ef252145b2bcf65de86a397810fe5e5a87155c4c05e69f84dbbde1abb73",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 5,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 9,
+      "listItems": 9,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 9,
+      "listItems": 9,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

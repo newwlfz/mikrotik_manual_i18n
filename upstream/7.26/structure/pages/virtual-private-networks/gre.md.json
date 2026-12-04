@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "virtual-private-networks/gre.md",
+  "source_url": "https://manual.mikrotik.com/docs/virtual-private-networks/gre.md",
+  "html_url": "https://manual.mikrotik.com/docs/virtual-private-networks/gre",
+  "md_sha256": "f7fc98e45f8e4090b83968fe425ac6e56b37b38a3bf4fcb9ee5db5d50dc464f2",
+  "html_sha256": "cad415c9fc1d947ab29b24852a5e8ace23c7090c209376ae0e63c9ddcbab8bfd",
+  "body": {
+    "html": {
+      "lists": 1,
+      "listItems": 5,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 30,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 5,
+      "listItems": 5,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 5,
+      "listItems": 5,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

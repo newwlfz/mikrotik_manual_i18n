@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "containers/user-guides/container-mosquitto-mqtt-server.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/containers/user-guides/container-mosquitto-mqtt-server.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/containers/user-guides/container-mosquitto-mqtt-server",
+  "md_sha256": "2d79981e80fd62f6918a78412936ede08e1528b9a4c7122d532d70f65ce1d35c",
+  "html_sha256": "7f4a68262a7667caf91815b3177ba00fc1c07156172d61d94612ae7e236909ad",
+  "body": {
+    "html": {
+      "lists": 4,
+      "listItems": 11,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 17,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 11,
+      "listItems": 11,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 11,
+      "listItems": 11,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

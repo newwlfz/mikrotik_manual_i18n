@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/radius/monitor.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/radius/monitor.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/radius/monitor",
+  "md_sha256": "395ece914efba6037879123bdc5c5392e34eb9b197e10978775b3eac2b9948df",
+  "html_sha256": "d17c7db043f0a45150c7d95ca0f8c4cfb716fbadd49d2e07a9424a79c9399164",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

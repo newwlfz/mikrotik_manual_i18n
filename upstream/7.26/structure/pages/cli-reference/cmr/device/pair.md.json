@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/cmr/device/pair.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/cmr/device/pair.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/cmr/device/pair",
+  "md_sha256": "5428a853b8e58ed89696384fb3e2bd79c68ef8cae840b1e65014c92ea0239670",
+  "html_sha256": "195a276dac719059a367ad557511843b9edde0960f105291e3c00d609a71ebaa",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

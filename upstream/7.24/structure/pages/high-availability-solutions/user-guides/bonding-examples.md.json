@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.24",
+  "local_path": "high-availability-solutions/user-guides/bonding-examples.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.24/high-availability-solutions/user-guides/bonding-examples.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.24/high-availability-solutions/user-guides/bonding-examples",
+  "md_sha256": "6e4deb1bad1c1791d1b071c18892f6f06956edbe73dd95fc6e93fdafbc114741",
+  "html_sha256": "6fb6cc2b5e410e32b406df3d273e828c27cb794acca92d4028d37b2c46bd18b2",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 3,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

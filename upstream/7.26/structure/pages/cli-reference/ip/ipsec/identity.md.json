@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/ipsec/identity.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/ipsec/identity.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/ipsec/identity",
+  "md_sha256": "5db748cdd3a6fbcb727917d595c070fe94061841fd987ae4d4fe87b53970fdc3",
+  "html_sha256": "fa08b6cabda4c23e88fba045f5db17485ef5add102dc34fe342068bd532ccfb4",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 29,
+      "listItems": 29,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 29,
+      "listItems": 29,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

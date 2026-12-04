@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/ip/service.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ip/service.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ip/service",
+  "md_sha256": "1f86e6c4eee59a59cdb7f24609c08278fb955f7c9c8233789fde435c80facb4e",
+  "html_sha256": "bb5523a1ef851792e30fedc75dad6ae2f6b1ceb083daa399a393e3b89d88cffc",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 5,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

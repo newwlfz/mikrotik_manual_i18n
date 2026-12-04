@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/caps-man/access-list.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/caps-man/access-list.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/caps-man/access-list",
+  "md_sha256": "0a17f404acd62fcd431812b527fd780643bd6d9941e1a5d3ed713b5d26434fb4",
+  "html_sha256": "06c50330250f74676d35e2f50dc5d90b5ad0197267911cc408be5596515aab17",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

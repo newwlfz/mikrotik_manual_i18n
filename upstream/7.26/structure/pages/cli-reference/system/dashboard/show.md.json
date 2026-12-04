@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/system/dashboard/show.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/dashboard/show.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/system/dashboard/show",
+  "md_sha256": "095be78f7a40cd9a3410da9b08e63b73173280041a973386ccd29a712314cb07",
+  "html_sha256": "304bd8970316e881a7bd5a8c39a979f8ae39f947adc1f523a464b1cc24ae7d9e",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

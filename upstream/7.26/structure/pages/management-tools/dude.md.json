@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "management-tools/dude.md",
+  "source_url": "https://manual.mikrotik.com/docs/management-tools/dude.md",
+  "html_url": "https://manual.mikrotik.com/docs/management-tools/dude",
+  "md_sha256": "4f68a690929b950b32d907e5e690d2f4d7683208a7d385251a5c86bdc53e06f9",
+  "html_sha256": "205eaaae9154ed4a25f76e130680326a3926c557bca32647e2b5490ea24eb2f2",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 7,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

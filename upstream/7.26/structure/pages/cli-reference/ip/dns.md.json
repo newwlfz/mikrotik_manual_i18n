@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/dns.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/dns.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/dns",
+  "md_sha256": "4ff7846771cab652b8ffc878cdbaff0b02c28ca5cd066af6baf21aacf3a41809",
+  "html_sha256": "97044fb030ded37b31e6dc5b5005e13717bad608ac8b1558913d321fa724ed56",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

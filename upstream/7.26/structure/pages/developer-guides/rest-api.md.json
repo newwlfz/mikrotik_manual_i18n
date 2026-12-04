@@ -1,0 +1,62 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "developer-guides/rest-api.md",
+  "source_url": "https://manual.mikrotik.com/docs/developer-guides/rest-api.md",
+  "html_url": "https://manual.mikrotik.com/docs/developer-guides/rest-api",
+  "md_sha256": "ffb5287cb561674a74c20cd9fa6b20ccd17f7c6f3d2e30c9eb714012be873ec7",
+  "html_sha256": "8f0765743f68468c4391a649a7270c2bd4b79ae4d23fc5c8e6aa616679f56970",
+  "body": {
+    "html": {
+      "lists": 9,
+      "listItems": 35,
+      "br": 0,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 273,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 35,
+      "listItems": 35,
+      "br": 0,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 35,
+      "listItems": 35,
+      "br": 0,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 6,
+      "cols": 3,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    },
+    {
+      "index": 1,
+      "rows": 16,
+      "cols": 2,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

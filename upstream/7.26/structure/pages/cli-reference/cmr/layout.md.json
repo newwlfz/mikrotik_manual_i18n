@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/cmr/layout.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/cmr/layout.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/cmr/layout",
+  "md_sha256": "aedf1b07fcadc3cfd823feebc3eb061c648f90bbbb4f5b4117133f9f32b14972",
+  "html_sha256": "f79290407c35ef65deed1aba7ed5c4d54c092047bda8c15db03b7553e8ef2366",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

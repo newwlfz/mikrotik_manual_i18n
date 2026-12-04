@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "system-information-and-utilities/ip-packing.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/ip-packing.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/ip-packing",
+  "md_sha256": "423db2557719a7f5cb8cd49519286f4da1fc476307c51e092440beb7c76f7cf0",
+  "html_sha256": "4751178bb0a0802deb4a908e6c012934b51e1d6ca421d8a08fd466df449a4c10",
+  "body": {
+    "html": {
+      "lists": 2,
+      "listItems": 5,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 31,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 5,
+      "listItems": 5,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 5,
+      "listItems": 5,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

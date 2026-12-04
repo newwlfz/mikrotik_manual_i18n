@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.24",
+  "local_path": "getting-started.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.24/getting-started.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.24/getting-started",
+  "md_sha256": "f7884c813b02f61de088690b0f255d6b2277769374798f664c63a1b9f414c34b",
+  "html_sha256": "c7b2e70aababd92a335404090762a3b53b4820caaf6d8e10e6fe6a63dc5962e9",
+  "body": {
+    "html": {
+      "lists": 2,
+      "listItems": 7,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 3,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 7,
+      "listItems": 7,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 7,
+      "listItems": 7,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

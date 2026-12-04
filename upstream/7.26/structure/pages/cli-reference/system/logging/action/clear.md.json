@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/system/logging/action/clear.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/logging/action/clear.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/system/logging/action/clear",
+  "md_sha256": "5ee8beb98c4e07d9d4cf05c4079f5b12e1d11923ee9339eeb8f29d4032d120e3",
+  "html_sha256": "835c009ce42ae912ccdb8a2e55f45f56a424d1b76a76e21a34c4c5dc052ba5c4",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 4,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

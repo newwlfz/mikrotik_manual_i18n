@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/bridge/nat.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/bridge/nat.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/bridge/nat",
+  "md_sha256": "78469cf909e8538f75b2da825accbfc067b8ee88119c4f0fa5bb3543165ec7fe",
+  "html_sha256": "cd26b8c471aac210835009a8988d4d065033e8305ec96922147dd13e199efd2a",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 90,
+      "listItems": 90,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 90,
+      "listItems": 90,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

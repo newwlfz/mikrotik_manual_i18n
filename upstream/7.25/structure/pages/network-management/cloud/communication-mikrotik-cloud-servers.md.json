@@ -1,0 +1,54 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "network-management/cloud/communication-mikrotik-cloud-servers.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/network-management/cloud/communication-mikrotik-cloud-servers.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/network-management/cloud/communication-mikrotik-cloud-servers",
+  "md_sha256": "e0e01e02d3411146406d45c501061855b6ff24f8253f9bdfef7ed02d8cf762a0",
+  "html_sha256": "4ef4b0a85862b64cf21bb16155b44f57622180a78d7f20f33657184edd7c1a85",
+  "body": {
+    "html": {
+      "lists": 1,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 6,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 12,
+      "cols": 4,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

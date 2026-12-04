@@ -1,0 +1,50 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "wireless/w60g/ptp-cli-example.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/wireless/w60g/ptp-cli-example.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/wireless/w60g/ptp-cli-example",
+  "md_sha256": "c8cf229a147ba41fe87d76f43ce0e2c03ab4e019f66e9b55bdd4c3bf34133a8d",
+  "html_sha256": "5e65cceddf7d0ee3a3880c92bf0213fc183f942ee4414ee2a46bd8cefb21fca2",
+  "body": {
+    "html": {
+      "lists": 7,
+      "listItems": 9,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 4,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 9,
+      "listItems": 9,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 9,
+      "listItems": 9,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {
+      "br": [
+        0,
+        2
+      ]
+    }
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

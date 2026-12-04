@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/mpls/forwarding-table.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/mpls/forwarding-table.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/mpls/forwarding-table",
+  "md_sha256": "b8a100db3e55dac43377ef0d15478b2df6ce02eaf444448d769d7529fa9b8dde",
+  "html_sha256": "aa33bafc4e9faf7593c38526ade05b1e25e1269236abb5942131f5323811bd7b",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

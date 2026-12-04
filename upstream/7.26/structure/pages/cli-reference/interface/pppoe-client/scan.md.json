@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/pppoe-client/scan.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/pppoe-client/scan.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/pppoe-client/scan",
+  "md_sha256": "5e7b14a86e018d0d96b497c5a2eec7a355a52f1a1026dfb27bebffc5d8c712c6",
+  "html_sha256": "7a95e6416793d8e255edef47dbc06255ea4ae049a6ec4945f9a72971c45ea30e",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

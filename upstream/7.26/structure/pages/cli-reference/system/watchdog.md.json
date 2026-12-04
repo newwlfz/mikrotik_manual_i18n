@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/system/watchdog.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/watchdog.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/system/watchdog",
+  "md_sha256": "63892660ede0e57463406435f0b3b42d5d1fc085039f2d11a769f868f096002a",
+  "html_sha256": "2a4dd9c56bf9a663f2a243148b3761ad0e7a2b869173442ee760a36bcc256899",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

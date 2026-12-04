@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.24",
+  "local_path": "cli-reference/ip/socksify.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/ip/socksify.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/ip/socksify",
+  "md_sha256": "fb5d2e7c145a87f6ed38512da757d374da2067901171e22711cd86f3f6bcadd6",
+  "html_sha256": "c27d02ebb9aa1427845a51bab30064e469034738dc367eb81b360defb6ec0a8f",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

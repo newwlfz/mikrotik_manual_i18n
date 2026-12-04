@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/tool/bandwidth-server/session.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/tool/bandwidth-server/session.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/tool/bandwidth-server/session",
+  "md_sha256": "92c1a0be14c35739571f26b3a09f13f116cdc746fcd4a7dace1c1eac429ef82b",
+  "html_sha256": "383265f9d453da9483441446f583daf0efd5bb857d1d47adb5807e019035245b",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/ip/smb/shares.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ip/smb/shares.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ip/smb/shares",
+  "md_sha256": "4b231b7b5d2e24dd10815506b14f0cb3c153c4e0640fca46c8eca7a7b603c086",
+  "html_sha256": "d22c5492c6ef86309aaa3607a37385f4b7558e7d8c6e4cefb5ceabf724b8a070",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

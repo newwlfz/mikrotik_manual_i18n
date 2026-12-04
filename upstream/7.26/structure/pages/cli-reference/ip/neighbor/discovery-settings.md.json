@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/neighbor/discovery-settings.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/neighbor/discovery-settings.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/neighbor/discovery-settings",
+  "md_sha256": "de7e3b384592bd191c44d0bd75eebcdfb5d07d71b268eb83f9ab23ea60cbaad3",
+  "html_sha256": "cf8bbaf8775bb992364c38a16292ff745594f73c3d18cb473a65a6adc5ba1fde",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

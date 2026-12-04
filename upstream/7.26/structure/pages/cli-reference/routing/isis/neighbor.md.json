@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/isis/neighbor.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/isis/neighbor.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/isis/neighbor",
+  "md_sha256": "59da413ea52d160d23eca47f5a3afeea06cce440ed19d500381cc2d5cef1cc1b",
+  "html_sha256": "6f388c443f935b95b229b64093e3376ab4e3c80d60ee6d98dce46ce066a2fd71",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

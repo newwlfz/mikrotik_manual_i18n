@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "getting-started/configuration-management/backup.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/getting-started/configuration-management/backup.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/getting-started/configuration-management/backup",
+  "md_sha256": "0b4183089e791e3ff6c015b272ee892d49ac282cdc1a311efb8db139875d6068",
+  "html_sha256": "437c24cdaa35867648857fe207a407631efe5742d7ade62c970a124f444ebde0",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 5,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "containers/user-guides/container-haproxy.md",
+  "source_url": "https://manual.mikrotik.com/docs/containers/user-guides/container-haproxy.md",
+  "html_url": "https://manual.mikrotik.com/docs/containers/user-guides/container-haproxy",
+  "md_sha256": "51097f093031512c9ccdfbc6bf365f9abc4647b058905d122132340c9246c3dc",
+  "html_sha256": "375445ee621ff0c20d09835fbd7145072996101f9686eaee42f4477c0c0ab926",
+  "body": {
+    "html": {
+      "lists": 6,
+      "listItems": 22,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 39,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 22,
+      "listItems": 22,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 22,
+      "listItems": 22,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

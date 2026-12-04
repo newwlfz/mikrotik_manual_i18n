@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/tool/mac-server/mac-winbox.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/tool/mac-server/mac-winbox.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/tool/mac-server/mac-winbox",
+  "md_sha256": "03fdb645bb97ddffcc8c62155c2fb3345c08ab9f13adc47f49e1e9404d73e1e1",
+  "html_sha256": "47672e1622b9eb0066e171da092f08935b6f8636b97750d6e2b194c9d5dbcfc4",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

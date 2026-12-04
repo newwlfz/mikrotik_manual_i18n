@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/snmp/community.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/snmp/community.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/snmp/community",
+  "md_sha256": "dc46ea623b86536eb24d36e74067c20e849563d8d82464d32231ddd804044ba8",
+  "html_sha256": "60e0cc3a0d4a4e4d351353ecc0f22d49f753add799429f045421eb5bcd1f5070",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 11,
+      "listItems": 11,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 11,
+      "listItems": 11,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

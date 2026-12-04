@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "firewall-and-quality-of-service/connection-tracking.md",
+  "source_url": "https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking.md",
+  "html_url": "https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking",
+  "md_sha256": "c0e16c5d2e198818025e8d88f1b43494a020b76205230d2dca8979bec20c1b47",
+  "html_sha256": "cfb4fe8a6ef9249c819187d793f1ea4961aadb97d64acd446f200e4192f9b8c6",
+  "body": {
+    "html": {
+      "lists": 9,
+      "listItems": 36,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 83,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 36,
+      "listItems": 36,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 36,
+      "listItems": 36,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

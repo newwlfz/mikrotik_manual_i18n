@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "system-information-and-utilities/neighbor-discovery.md",
+  "source_url": "https://manual.mikrotik.com/docs/system-information-and-utilities/neighbor-discovery.md",
+  "html_url": "https://manual.mikrotik.com/docs/system-information-and-utilities/neighbor-discovery",
+  "md_sha256": "1338f31333de29bf1b5d7eb686a6e361ad701c4fee664b5f902650cd8861e54a",
+  "html_sha256": "89b8b9e2c7235876f81833057598180d06e0bb8e20d805c838e6812fa2e1ae59",
+  "body": {
+    "html": {
+      "lists": 5,
+      "listItems": 30,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 37,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 30,
+      "listItems": 30,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 30,
+      "listItems": 30,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

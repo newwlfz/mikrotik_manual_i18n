@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/wifi/capsman/remote-cap/set-identity.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/capsman/remote-cap/set-identity.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/capsman/remote-cap/set-identity",
+  "md_sha256": "9bb082fea9efafc161cda80ea38a7d716f7764aab0f2269b495525c40e5984aa",
+  "html_sha256": "fda1c14a7b67139dbe2ed3668ac92cfd1330c9506ac2578e46584ed6d687da74",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

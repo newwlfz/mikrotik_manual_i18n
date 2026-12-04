@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/file/rsync-daemon.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/file/rsync-daemon.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/file/rsync-daemon",
+  "md_sha256": "b2646f81ed6042585749c8e6b90a2a330a29749f0aabc1957d508a9e24a08a89",
+  "html_sha256": "fc2124517147f82e639b750b5cb84a8a6a89cdaf702828a9588dcec31b485073",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

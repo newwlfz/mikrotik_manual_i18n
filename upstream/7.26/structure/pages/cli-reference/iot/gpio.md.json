@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/iot/gpio.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/gpio.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/iot/gpio",
+  "md_sha256": "890f17023b5315c8a9cdf8e26ffd3eead7b4a16e0013b30be474f4e166ad0141",
+  "html_sha256": "aa2171865805ee6e693a1be5fb32ca27b5594b27b99d2f2877af1d6ce6494238",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 3,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/ospf/instance.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/ospf/instance.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/ospf/instance",
+  "md_sha256": "9d83fee8f492de1ccababf80921928b88888ddfd3e13f4a93ce1d046a8306d6d",
+  "html_sha256": "efa68392a1e48e5de1c89f21fda40f7570c454aafa6cb54ff487619f199363a3",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

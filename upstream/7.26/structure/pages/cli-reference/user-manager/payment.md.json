@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/user-manager/payment.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/user-manager/payment.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/user-manager/payment",
+  "md_sha256": "6b2ae3062397aac70483b464c507982c30b222632d67023835606c1c3d4b8dbf",
+  "html_sha256": "796d5b6b3f774cfabc5c92c04ddc455928e1b01d16f3f7071f14aee7ef667af8",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

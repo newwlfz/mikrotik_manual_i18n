@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "hardware/routerboard.md",
+  "source_url": "https://manual.mikrotik.com/docs/hardware/routerboard.md",
+  "html_url": "https://manual.mikrotik.com/docs/hardware/routerboard",
+  "md_sha256": "47942d871c67188780b689514fd7dba8b22b43f9b4420deaa6faa8e90e1af3e3",
+  "html_sha256": "4f5228cd2eedd4220b3ad8617676e6634854d286675f7198687a6cd7b184b322",
+  "body": {
+    "html": {
+      "lists": 8,
+      "listItems": 50,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 22,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 50,
+      "listItems": 50,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 50,
+      "listItems": 50,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

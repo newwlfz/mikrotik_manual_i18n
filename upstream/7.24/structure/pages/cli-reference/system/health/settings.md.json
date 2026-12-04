@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.24",
+  "local_path": "cli-reference/system/health/settings.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/system/health/settings.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/system/health/settings",
+  "md_sha256": "545e29f09bc505d516305ef540044c657dbc9fab8d98bf25522af1f81d67198c",
+  "html_sha256": "d0b50d0e2d29c9f6bba9d8579503aeb6b2c00c5f3598ed8f5479d89b48883094",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 3,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

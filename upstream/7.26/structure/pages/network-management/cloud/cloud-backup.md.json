@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "network-management/cloud/cloud-backup.md",
+  "source_url": "https://manual.mikrotik.com/docs/network-management/cloud/cloud-backup.md",
+  "html_url": "https://manual.mikrotik.com/docs/network-management/cloud/cloud-backup",
+  "md_sha256": "7fe252cbb82caf69a815de1d371f2de02eba08d85e1e12b2fc3ad0046545bbb3",
+  "html_sha256": "40bad71364f03cdb993f85aebaa97f147ff8c750ada7395f0e0c3815792cbb5e",
+  "body": {
+    "html": {
+      "lists": 1,
+      "listItems": 4,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 22,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 4,
+      "listItems": 4,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 4,
+      "listItems": 4,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

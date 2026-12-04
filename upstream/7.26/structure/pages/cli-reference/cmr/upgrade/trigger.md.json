@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/cmr/upgrade/trigger.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/cmr/upgrade/trigger.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/cmr/upgrade/trigger",
+  "md_sha256": "0f2eb672d38ada59d6b934e274017381afac244fbbea56f6673147a9f077ac2d",
+  "html_sha256": "67c511cd1951e26433dd555a8277255a0b65648a5ea3c3c94ac995dd92802980",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

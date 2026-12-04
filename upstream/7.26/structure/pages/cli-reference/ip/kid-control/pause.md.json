@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/kid-control/pause.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/kid-control/pause.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/kid-control/pause",
+  "md_sha256": "bd27a3786adedf5946a581ae1f4df81d574ac0e38668bc3c9994920cd2e9ab8f",
+  "html_sha256": "a17ea7cdc2d82a202c37c632d015104eb7f2accd9e967a76b054d83078e38ea9",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

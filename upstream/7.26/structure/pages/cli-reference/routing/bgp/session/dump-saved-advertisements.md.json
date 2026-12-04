@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/bgp/session/dump-saved-advertisements.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/bgp/session/dump-saved-advertisements.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/bgp/session/dump-saved-advertisements",
+  "md_sha256": "ac37e6ac1a2622cfcfcf56efc618e7814a9458d0fe584e665d00a205cd79c7ba",
+  "html_sha256": "2a63cde3788ff8401e0db4973495ea6eaccfe5b5b5f6a7f13065cb3d34eafcc8",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}
