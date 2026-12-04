@@ -2,17 +2,17 @@
   "schema": 1,
   "owner": "47277588535",
   "owner_generation": 0,
-  "lease_until": 1796365929567,
+  "lease_until": 1796365935916,
   "acquired_at": "2026-12-04T05:57:09.567Z",
-  "updated_at": "2026-12-04T05:57:09.567Z",
+  "updated_at": "2026-12-04T05:57:15.916Z",
   "resumed": false,
   "handed_off_by": null,
   "dispatches": {},
-  "rounds": 0,
+  "rounds": 1,
   "generation": 0,
   "last_run_id": null,
   "handed_off_at": null,
-  "last_llm_sync": null,
+  "last_llm_sync": 1796363830886,
   "last_upstream_sync": null,
-  "last_round": null
+  "last_round": "newwlfz/mikrotik_manual_zh_hans: dispatch FAILED (state_missing) | newwlfz/mikrotik_manual_zh_hant: dispatch FAILED (state_missing) | llm-config: dispatched (no-state) | fidelity: dispatched (daily) | upstream-sync: fresh"
 }
