@@ -1,10 +1,13 @@
 name: Bootstrap locale repositories from the skeleton Release
 
-# **LLM 配置的单一真源是 hub**：`vars.LLM_BASE_URL` / `vars.LLM_MODEL` /
-# `vars.LLM_TIMEOUT_MS` 与 `secrets.LLM_API_KEY` 配在 hub 一次，bootstrap 负责
-# 把它们继承给每个新建的语种仓（`copy_llm_key` 默认 true）。dispatch 上的
-# `llm_*` 输入只是**可选兜底**，用于 hub 尚未配置时临时指定；优先级
-# hub-var > input > missing，summary 表里逐项标注来源。
+# **LLM 配置的唯一真源是 hub**：`vars.LLM_BASE_URL` / `vars.LLM_MODEL` /
+# `vars.LLM_TIMEOUT_MS` 与 `secrets.LLM_API_KEY` 只在 hub 配一次，bootstrap 负责
+# 把它们继承给每个新建的语种仓（`copy_llm_key` 默认 true）。
+#
+# bootstrap 面板**不提供任何 LLM 覆盖**：key 只能来自 hub 的 secret，若输入里再放
+# 一份 base_url/model 就变成两处配置，反而让人以为可以绕过 hub。缺失项只会
+# `::warning` 并写进 summary 的「需人工」列，不会让 bootstrap 失败。
+# summary 的「取值来源」只可能是 hub-var 或 missing。
 # key 永远只走 secret，绝不出现在输入或日志里。
 #
 # 完全在线新增语种的核心缺口：用户删掉简繁仓后，两仓是**空仓**，本地无从 push。
@@ -52,24 +55,6 @@ name: Bootstrap locale repositories from the skeleton Release
         required: false
         type: boolean
         default: true
-      # 下面三项都是**非敏感**配置：英文站不需要 LLM，让 hub 长期存这些变量只为
-      # "转交"是反模式，所以允许在 dispatch 时直接给出。**API key 不在输入里**，
-      # 只能走 secret（`copy_llm_key` 或事后手工填）。
-      llm_base_url:
-        description: '可选兜底：仅当 hub 未配置 vars.LLM_BASE_URL 时使用。key 不在输入中传递'
-        required: false
-        type: string
-        default: ''
-      llm_model:
-        description: '可选兜底：仅当 hub 未配置 vars.LLM_MODEL 时使用。key 不在输入中传递'
-        required: false
-        type: string
-        default: ''
-      llm_timeout_ms:
-        description: '可选兜底：仅当 hub 未配置 vars.LLM_TIMEOUT_MS 时使用；正整数毫秒。key 不在输入中传递'
-        required: false
-        type: string
-        default: ''
 
 permissions:
   contents: write # 注册 locales.json 后 commit + push 回 hub
@@ -551,9 +536,6 @@ jobs:
         env:
           CROSS_REPO_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-          INPUT_LLM_BASE_URL: ${{ inputs.llm_base_url }}
-          INPUT_LLM_MODEL: ${{ inputs.llm_model }}
-          INPUT_LLM_TIMEOUT_MS: ${{ inputs.llm_timeout_ms }}
           HUB_LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
           HUB_LLM_MODEL: ${{ vars.LLM_MODEL }}
           HUB_LLM_TIMEOUT_MS: ${{ vars.LLM_TIMEOUT_MS }}
@@ -568,34 +550,32 @@ jobs:
           printf '| 语种 | secret | variables | Pages | 需人工 | 取值来源 |\n|---|---|---|---|---|---|\n' > "$table"
           manual_total=0
 
-          # ---- LLM 非敏感配置：inputs（非空）> hub vars > 缺失 --------------
-          # 英文站不需要 LLM，hub 长期存 vars 只为"转交"是反模式；但 key 不能走
-          # inputs（会进日志），所以只有这三项可以从 dispatch 直接给。
+          # ---- LLM 非敏感配置：只有 hub vars，没有别的来源 -------------------
+          # 面板上不再有 llm_* 输入：key 只能来自 hub secret，允许在输入里另给
+          # base_url/model 只会造成"两处配置"的错觉。缺失就 warning + summary。
           # 分隔符必须是**非空白**字符：IFS 里的 tab 会被当空白折叠，空值那一栏
           # 就会塌掉（`<TAB>missing` 会变成 value=missing）。用 `|`。
-          # hub 是单一真源：hub-var 优先，inputs 只在 hub 未配置时兜底。
-          resolve_value() { # $1=hub-var $2=input -> "value|source"
+          resolve_value() { # $1=hub-var -> "value|source"
             if [ -n "${1:-}" ]; then printf '%s|hub-var' "$1"; return 0; fi
-            if [ -n "${2:-}" ]; then printf '%s|input' "$2"; return 0; fi
             printf '|missing'
           }
 
-          IFS='|' read -r LLM_BASE_URL base_source <<< "$(resolve_value "${HUB_LLM_BASE_URL:-}" "${INPUT_LLM_BASE_URL:-}")"
-          IFS='|' read -r LLM_MODEL model_source <<< "$(resolve_value "${HUB_LLM_MODEL:-}" "${INPUT_LLM_MODEL:-}")"
-          IFS='|' read -r LLM_TIMEOUT_MS timeout_source <<< "$(resolve_value "${HUB_LLM_TIMEOUT_MS:-}" "${INPUT_LLM_TIMEOUT_MS:-}")"
+          IFS='|' read -r LLM_BASE_URL base_source <<< "$(resolve_value "${HUB_LLM_BASE_URL:-}")"
+          IFS='|' read -r LLM_MODEL model_source <<< "$(resolve_value "${HUB_LLM_MODEL:-}")"
+          IFS='|' read -r LLM_TIMEOUT_MS timeout_source <<< "$(resolve_value "${HUB_LLM_TIMEOUT_MS:-}")"
           sources="base=${base_source} model=${model_source} timeout=${timeout_source}"
 
-          # 写坏一个变量比不写更糟：格式不对就整体失败，让人改输入。
+          # 写坏一个变量比不写更糟：hub 的值格式不对就整体失败，让人改 hub 配置。
           if [ -n "${LLM_BASE_URL:-}" ] && ! printf '%s' "$LLM_BASE_URL" | grep -Eq '^https?://'; then
-            echo "::error title=llm_base_url 非法::必须 http(s):// 开头，实际值已拒绝写入"
+            echo "::error title=LLM_BASE_URL 非法::hub 的 vars.LLM_BASE_URL 必须以 http(s):// 开头，实际值已拒绝写入"
             exit 1
           fi
           if [ -n "${LLM_TIMEOUT_MS:-}" ] && ! printf '%s' "$LLM_TIMEOUT_MS" | grep -Eq '^[1-9][0-9]*$'; then
-            echo "::error title=llm_timeout_ms 非法::必须是正整数（毫秒）"
+            echo "::error title=LLM_TIMEOUT_MS 非法::hub 的 vars.LLM_TIMEOUT_MS 必须是正整数（毫秒）"
             exit 1
           fi
-          [ "$base_source" = 'missing' ] && echo "::warning title=LLM_BASE_URL 缺失::hub 的 vars.LLM_BASE_URL 未配置（dispatch 输入也为空），语种仓需要手工配置"
-          [ "$model_source" = 'missing' ] && echo "::warning title=LLM_MODEL 缺失::hub 的 vars.LLM_MODEL 未配置（dispatch 输入也为空），语种仓需要手工配置"
+          [ "$base_source" = 'missing' ] && echo "::warning title=LLM_BASE_URL 缺失::hub 未配置 vars.LLM_BASE_URL，新建语种仓需要手工配置"
+          [ "$model_source" = 'missing' ] && echo "::warning title=LLM_MODEL 缺失::hub 未配置 vars.LLM_MODEL，新建语种仓需要手工配置"
           echo "[autoconfig] llm config: $sources"
 
           repos=$(node -e 'const p=require(process.argv[1]);process.stdout.write(p.locales.map(x=>x.locale+" "+x.repo).join("\n"))' "$plan")
@@ -630,7 +610,7 @@ jobs:
               manual="${manual}LLM_API_KEY(未启用复制); "
             fi
 
-            # 3) variables：input 优先，其次 hub vars，缺失就跳过
+            # 3) variables：只写 hub vars，缺失就跳过（面板不再有覆盖入口）
             vars_ok=0
             vars_fail=0
             for pair in "LLM_BASE_URL:${LLM_BASE_URL:-}" "LLM_MODEL:${LLM_MODEL:-}" "LLM_TIMEOUT_MS:${LLM_TIMEOUT_MS:-}"; do
@@ -686,7 +666,7 @@ jobs:
             echo ""
             cat "$table"
             echo ""
-            echo "取值来源：\`$sources\`（input = dispatch 输入，hub-var = hub 仓库变量，missing = 都没有）"
+            echo "取值来源：\`$sources\`（hub-var = hub 仓库变量，missing = hub 未配置）"
             echo ""
             if [ "$manual_total" -gt 0 ]; then
               echo "> ${manual_total} 个仓库仍有需人工完成项：PAT 权限不足时请按上表补齐。"
