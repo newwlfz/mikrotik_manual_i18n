@@ -32,14 +32,40 @@ name: Bootstrap locale repositories from the skeleton Release
 # git config（GIT_CONFIG_GLOBAL=/dev/null + GIT_CONFIG_COUNT），remote URL
 # 保持明文 `https://github.com/<owner>/<repo>.git`，日志里不打印令牌。
 # dry_run 只写 $RUNNER_TEMP：不提交、不 push、不改 locales.json、不 dispatch。
+#
+# ── 如何新增一个语种（纯数据/输入，不改本文件）──────────────────────────────
+# 1. 建一个**完全空**的仓（不加 README/.gitignore/LICENSE），默认名
+#    `<owner>/mikrotik_manual_<slug>`：slug = 标签小写、非字母数字压成 `_`
+#    （zh-Hans -> zh_hans，ja-JP -> ja_jp）。仓名不同见第 4 步的 repos 输入。
+# 2. （可选但推荐）先在 hub 的 locales.json 登记该语种：label / siteTitle /
+#    tagline 会被写进新仓，`available: false` 即可 —— available 只约束
+#    publish/fanout，不影响 bootstrap。不登记也能跑：label 回退为标签本身，
+#    siteTitle/tagline 回退为 en 条目。
+# 3. 确认模板数据里有该语种的 profile：
+#    templates/locale-repo/config/locale-profiles/<tag>.md（缺失即 fail-closed，
+#    因为静默回退 Latin 模板会产出错误文字系统）。
+# 4. Actions -> 本 workflow -> Run workflow：
+#      locales = ja-JP                     # 必填，逗号分隔，无默认值
+#      repos   = ja-JP=owner/name,...      # 可选，仅命名约定不适用时填
+#
+# 每个 key 的仓库解析顺序（先命中者胜，逐条打印在日志与 summary 里）：
+#   ① 输入 `repos` 的显式映射；
+#   ② locales.json 里该 key 已有的合法 `repo`；
+#   ③ 命名约定 `<github.repository_owner>/mikrotik_manual_<slug>`。
+# 空/非法 locales 输入、非法 owner/name、repos 里出现未请求的 key 均直接失败；
+# 同一 slug 或同一仓库被两个 key 命中也会失败。
 'on':
   workflow_dispatch:
     inputs:
       locales:
-        description: '逗号分隔的 BCP 47 语种（内置映射 20 个：zh-Hans/zh-Hant 已开启，其余 18 个见 MAP 且 available: false）'
+        description: '必填，逗号分隔的 BCP 47 语种（例：ja-JP,ko-KR）。无默认值、无内置清单；每个语种的仓库按 repos 输入 -> locales.json -> <owner>/mikrotik_manual_<slug> 解析'
         required: true
         type: string
-        default: 'zh-Hans,zh-Hant'
+      repos:
+        description: '可选，语种->仓库的例外映射：<tag>=<owner>/<name>，逗号分隔（例：ja-JP=acme/ros-ja）。未列出的语种走 locales.json 或命名约定'
+        required: false
+        type: string
+        default: ''
       dry_run:
         description: '只校验与渲染：不提交、不 push、不改 locales.json、不 dispatch'
         required: false
@@ -105,181 +131,151 @@ jobs:
         env:
           BOOTSTRAP_DIR: ${{ runner.temp }}/bootstrap-locales
           LOCALES_INPUT: ${{ inputs.locales }}
+          REPOS_INPUT: ${{ inputs.repos }}
+          HUB_OWNER: ${{ github.repository_owner }}
           LOCALE_PLAN: ${{ runner.temp }}/bootstrap-locales/locale-plan.json
           LOCALE_TSV: ${{ runner.temp }}/bootstrap-locales/locale-plan.tsv
+          LOCALE_PLAN_MD: ${{ runner.temp }}/bootstrap-locales/locale-plan.md
           CROSS_REPO_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
         run: |
           set -euo pipefail
           node - <<'NODE'
           const fs = require('fs');
 
-          // 内置映射：只有这四个值是本地参数；baseUrl/site/assetOrigin/REPO
-          // 全部由 from-release.mjs 从 manifest.hub 取，不在这里重复。
-          const MAP = {
-            'zh-Hans': {
-              locale: 'zh-Hans', repo: 'newwlfz/mikrotik_manual_zh_hans',
-              slug: 'zh_hans', label: '简体中文',
-              siteTitle: 'RouterOS 手册',
-              tagline: 'MikroTik RouterOS 文档、硬件指南、新闻与 CLI 参考',
-            },
-            'zh-Hant': {
-              locale: 'zh-Hant', repo: 'newwlfz/mikrotik_manual_zh_hant',
-              slug: 'zh_hant', label: '繁體中文',
-              siteTitle: 'RouterOS 手冊',
-              tagline: 'MikroTik RouterOS 文檔、硬體指南、新聞與 CLI 參考',
-            },
-            // 已定义但未开启（available: false）：bootstrap 认得这些标签，但它们不会
-            // 出现在 locales.json 里，也不会被 fanout / publish 选中。
-            // 开启方式：dispatch 本 workflow，locales=<tag>，dry_run=false。
-            'ja-JP': {
-              locale: 'ja-JP', repo: 'newwlfz/mikrotik_manual_ja_jp',
-              slug: 'ja_jp', label: '日本語',
-              siteTitle: 'RouterOS マニュアル',
-              tagline: 'MikroTik RouterOS のドキュメント、ハードウェアガイド、ニュース、CLI リファレンス',
-              available: false,
-            },
-            'ko-KR': {
-              locale: 'ko-KR', repo: 'newwlfz/mikrotik_manual_ko_kr',
-              slug: 'ko_kr', label: '한국어',
-              siteTitle: 'RouterOS 매뉴얼',
-              tagline: 'MikroTik RouterOS 문서, 하드웨어 가이드, 뉴스 및 CLI 레퍼런스',
-              available: false,
-            },
-            'de-DE': {
-              locale: 'de-DE', repo: 'newwlfz/mikrotik_manual_de_de',
-              slug: 'de_de', label: 'Deutsch',
-              siteTitle: 'RouterOS-Handbuch',
-              tagline: 'MikroTik-RouterOS-Dokumentation, Hardware-Anleitungen, Neuigkeiten und CLI-Referenz',
-              available: false,
-            },
-            'fr-FR': {
-              locale: 'fr-FR', repo: 'newwlfz/mikrotik_manual_fr_fr',
-              slug: 'fr_fr', label: 'Français',
-              siteTitle: 'Manuel RouterOS',
-              tagline: 'Documentation MikroTik RouterOS, guides matériels, actualités et référence CLI',
-              available: false,
-            },
-            'es-ES': {
-              locale: 'es-ES', repo: 'newwlfz/mikrotik_manual_es_es',
-              slug: 'es_es', label: 'Español',
-              siteTitle: 'Manual de RouterOS',
-              tagline: 'Documentación de MikroTik RouterOS, guías de hardware, noticias y referencia de CLI',
-              available: false,
-            },
-            'ru-RU': {
-              locale: 'ru-RU', repo: 'newwlfz/mikrotik_manual_ru_ru',
-              slug: 'ru_ru', label: 'Русский',
-              siteTitle: 'Руководство RouterOS',
-              tagline: 'Документация MikroTik RouterOS, руководства по оборудованию, новости и справка по CLI',
-              available: false,
-            },
-            'pt-BR': {
-              locale: 'pt-BR', repo: 'newwlfz/mikrotik_manual_pt_br',
-              slug: 'pt_br', label: 'Português (Brasil)',
-              siteTitle: 'Manual do RouterOS',
-              tagline: 'Documentação do MikroTik RouterOS, guias de hardware, notícias e referência de CLI',
-              available: false,
-            },
-            'it-IT': {
-              locale: 'it-IT', repo: 'newwlfz/mikrotik_manual_it_it',
-              slug: 'it_it', label: 'Italiano',
-              siteTitle: 'Manuale RouterOS',
-              tagline: 'Documentazione di MikroTik RouterOS, guide hardware, notizie e riferimento CLI',
-              available: false,
-            },
-            'vi-VN': {
-              locale: 'vi-VN', repo: 'newwlfz/mikrotik_manual_vi_vn',
-              slug: 'vi_vn', label: 'Tiếng Việt',
-              siteTitle: 'Hướng dẫn RouterOS',
-              tagline: 'Tài liệu MikroTik RouterOS, hướng dẫn phần cứng, tin tức và tham chiếu CLI',
-              available: false,
-            },
-            'th-TH': {
-              locale: 'th-TH', repo: 'newwlfz/mikrotik_manual_th_th',
-              slug: 'th_th', label: 'ไทย',
-              siteTitle: 'คู่มือ RouterOS',
-              tagline: 'เอกสาร MikroTik RouterOS คู่มือฮาร์ดแวร์ ข่าวสาร และเอกสารอ้างอิง CLI',
-              available: false,
-            },
-            'id-ID': {
-              locale: 'id-ID', repo: 'newwlfz/mikrotik_manual_id_id',
-              slug: 'id_id', label: 'Bahasa Indonesia',
-              siteTitle: 'Panduan RouterOS',
-              tagline: 'Dokumentasi MikroTik RouterOS, panduan perangkat keras, berita, dan referensi CLI',
-              available: false,
-            },
-            'tr-TR': {
-              locale: 'tr-TR', repo: 'newwlfz/mikrotik_manual_tr_tr',
-              slug: 'tr_tr', label: 'Türkçe',
-              siteTitle: 'RouterOS El Kitabı',
-              tagline: 'MikroTik RouterOS belgeleri, donanım kılavuzları, haberler ve CLI başvurusu',
-              available: false,
-            },
-            'pl-PL': {
-              locale: 'pl-PL', repo: 'newwlfz/mikrotik_manual_pl_pl',
-              slug: 'pl_pl', label: 'Polski',
-              siteTitle: 'Podręcznik RouterOS',
-              tagline: 'Dokumentacja MikroTik RouterOS, przewodniki sprzętowe, aktualności i dokumentacja CLI',
-              available: false,
-            },
-            'uk-UA': {
-              locale: 'uk-UA', repo: 'newwlfz/mikrotik_manual_uk_ua',
-              slug: 'uk_ua', label: 'Українська',
-              siteTitle: 'Посібник RouterOS',
-              tagline: 'Документація MikroTik RouterOS, посібники з обладнання, новини та довідка CLI',
-              available: false,
-            },
-            'ar-SA': {
-              locale: 'ar-SA', repo: 'newwlfz/mikrotik_manual_ar_sa',
-              slug: 'ar_sa', label: 'العربية',
-              siteTitle: 'دليل RouterOS',
-              tagline: 'وثائق MikroTik RouterOS، وأدلة الأجهزة، والأخبار، ومرجع CLI',
-              available: false,
-            },
-            'hi-IN': {
-              locale: 'hi-IN', repo: 'newwlfz/mikrotik_manual_hi_in',
-              slug: 'hi_in', label: 'हिन्दी',
-              siteTitle: 'RouterOS मैनुअल',
-              tagline: 'MikroTik RouterOS दस्तावेज़, हार्डवेयर गाइड, समाचार और CLI संदर्भ',
-              available: false,
-            },
-            'nl-NL': {
-              locale: 'nl-NL', repo: 'newwlfz/mikrotik_manual_nl_nl',
-              slug: 'nl_nl', label: 'Nederlands',
-              siteTitle: 'RouterOS-handleiding',
-              tagline: 'MikroTik RouterOS-documentatie, hardwarehandleidingen, nieuws en CLI-referentie',
-              available: false,
-            },
-            'sv-SE': {
-              locale: 'sv-SE', repo: 'newwlfz/mikrotik_manual_sv_se',
-              slug: 'sv_se', label: 'Svenska',
-              siteTitle: 'RouterOS-handbok',
-              tagline: 'MikroTik RouterOS-dokumentation, hårdvaruguider, nyheter och CLI-referens',
-              available: false,
-            },
-          };
-          const raw = String(process.env.LOCALES_INPUT || '').trim();
-          if (!raw) throw new Error('[plan] locales input is empty');
+          // 本文件不再内置语种表：仓库名只有三个来源——输入 repos、locales.json、
+          // 命名约定 <owner>/mikrotik_manual_<slug>。展示文案（label/siteTitle/
+          // tagline）同样来自 locales.json，缺省回退到 hub 的 en 条目。新增语种
+          // 只需要建空仓 + 跑一次本 workflow，不改这里。
+          const TAG_RE = /^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/;
+          const REPO_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+          const fail = (msg) => { throw new Error(`[plan] ${msg}`); };
+          const note = (msg) => console.log(`::warning title=locale plan::${msg}`);
+
+          const requestedRaw = String(process.env.LOCALES_INPUT || '').trim();
+          // fail-closed：空输入绝不等于“全部语种”。
+          if (!requestedRaw) {
+            fail('locales 输入为空：请填逗号分隔的 BCP 47 标签（例如 ja-JP,ko-KR）。本 workflow 没有“全部语种”默认值。');
+          }
+
+          // 1) 语种列表：去空白、大小写不敏感去重（保留首次出现的写法）。
           const seen = new Set();
-          const locales = [];
-          for (const token of raw.split(',')) {
+          const keys = [];
+          for (const token of requestedRaw.split(',')) {
             const code = token.trim();
             if (!code) continue;
-            if (seen.has(code)) throw new Error(`[plan] duplicate locale: ${code}`);
-            seen.add(code);
-            if (!Object.prototype.hasOwnProperty.call(MAP, code)) {
-              throw new Error(`[plan] unsupported locale "${code}"; built-in map has: ${Object.keys(MAP).join(', ')}`);
+            if (!TAG_RE.test(code)) fail(`非法 BCP 47 标签 ${JSON.stringify(code)}（形如 zh-Hans、ja-JP）`);
+            try { new Intl.Locale(code); } catch { fail(`Intl.Locale 无法解析 ${JSON.stringify(code)}`); }
+            if (seen.has(code.toLowerCase())) {
+              note(`重复语种 ${code} 已忽略（去重后 ${seen.size} 个）`);
+              continue;
             }
-            try { new Intl.Locale(code); } catch { throw new Error(`[plan] invalid BCP 47 tag: ${code}`); }
-            locales.push(MAP[code]);
+            seen.add(code.toLowerCase());
+            keys.push(code);
           }
-          if (!locales.length) throw new Error('[plan] no locales selected');
+          if (!keys.length) fail('locales 输入里没有有效语种（只有逗号/空白）');
+
+          // 2) repos 例外映射：`<tag>=<owner>/<name>`，逗号分隔。校验从紧：格式错、
+          //    重复、或指向本次没请求的语种都直接失败（防手滑串仓）。
+          const explicit = new Map(); // lower-case tag -> owner/name
+          const explicitTags = new Map(); // lower-case tag -> as typed (for messages)
+          for (const pair of String(process.env.REPOS_INPUT || '').split(',')) {
+            const item = pair.trim();
+            if (!item) continue;
+            const eq = item.indexOf('=');
+            if (eq <= 0 || eq === item.length - 1) fail(`repos 项 ${JSON.stringify(item)} 不是 <tag>=<owner>/<name>`);
+            const tag = item.slice(0, eq).trim();
+            const repo = item.slice(eq + 1).trim();
+            if (!TAG_RE.test(tag)) fail(`repos 项 ${JSON.stringify(item)} 的语种标签非法`);
+            if (!REPO_RE.test(repo)) fail(`repos 项 ${item} 的仓库 ${JSON.stringify(repo)} 不是 owner/name（不允许空格、URL、.git 后缀）`);
+            if (explicit.has(tag.toLowerCase())) fail(`repos 里重复出现 ${explicitTags.get(tag.toLowerCase())}`);
+            explicit.set(tag.toLowerCase(), repo);
+            explicitTags.set(tag.toLowerCase(), tag);
+          }
+          const requested = new Set(keys.map((key) => key.toLowerCase()));
+          for (const [tag, asTyped] of explicitTags) {
+            if (!requested.has(tag)) fail(`repos 里有 ${asTyped}，但它不在 locales 输入（${keys.join(', ')}）里`);
+          }
+
+          // 3) registry：仓库与展示文案优先从 locales.json 读；en 条目给出新语种的
+          //    英文回退标题/摘要（品牌文案是数据，不写进本文件）。
+          let registry;
+          try { registry = JSON.parse(fs.readFileSync('locales.json', 'utf8')); }
+          catch (error) { fail(`读不到 locales.json：${error.message}`); }
+          registry.locales = registry.locales || {};
+          const hubEntry = registry.locales.en;
+          if (!hubEntry || !REPO_RE.test(String(hubEntry.repo || ''))) fail('locales.json 缺少合法的 en 条目（hub 自身仓库）');
+          const owner = String(process.env.HUB_OWNER || String(hubEntry.repo).split('/')[0]).trim();
+          if (!owner) fail('无法确定仓库 owner（github.repository_owner 为空）');
+          if (!hubEntry.siteTitle || !hubEntry.tagline) {
+            fail('locales.json 的 en 条目需要 siteTitle 与 tagline（新语种的默认展示文案）');
+          }
+
+          // zh-Hans -> zh_hans、ja-JP -> ja_jp（与 add-locale.mjs 的 slug 规则一致）。
+          const slugOf = (code) => code.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+          const entryOf = (code) => registry.locales[code]
+            || Object.entries(registry.locales).find(([key]) => key.toLowerCase() === code.toLowerCase())?.[1]
+            || null;
+
+          // 4) 逐 key 解析仓库：输入映射 -> registry 合法 repo -> 命名约定。
+          const locales = [];
+          const usedSlugs = new Map();
+          const usedRepos = new Map();
+          for (const code of keys) {
+            const entry = entryOf(code);
+            const slug = slugOf(code);
+            if (!slug) fail(`${code} 无法派生 slug`);
+            let repo;
+            let repoSource;
+            if (explicit.has(code.toLowerCase())) {
+              repo = explicit.get(code.toLowerCase());
+              repoSource = 'repos 输入';
+            } else if (entry && REPO_RE.test(String(entry.repo || '').trim())) {
+              repo = String(entry.repo).trim();
+              repoSource = 'locales.json';
+            } else {
+              repo = `${owner}/mikrotik_manual_${slug}`;
+              repoSource = '命名约定';
+              if (entry && entry.repo) {
+                note(`${code}: locales.json 的 repo ${JSON.stringify(entry.repo)} 不是合法 owner/name，改用 ${repo}`);
+              }
+            }
+
+            // 同一 slug/仓库被两个 key 命中一定是输入错误：第二次会覆盖第一次的 push。
+            const repoKey = repo.toLowerCase();
+            if (usedSlugs.has(slug)) fail(`${code} 与 ${usedSlugs.get(slug)} 的 slug 都是 ${slug}`);
+            if (usedRepos.has(repoKey)) fail(`${code} 与 ${usedRepos.get(repoKey)} 解析到同一个仓库 ${repo}`);
+            usedSlugs.set(slug, code);
+            usedRepos.set(repoKey, code);
+
+            const label = (entry && entry.label) || code;
+            const siteTitle = (entry && entry.siteTitle) || hubEntry.siteTitle;
+            const tagline = (entry && entry.tagline) || hubEntry.tagline;
+            if (!entry) {
+              note(`${code} 尚未在 locales.json 登记：label 暂用标签本身、siteTitle/tagline 暂用英文条目；先登记（available: false 即可）就能带上本地化文案`);
+            } else if (!entry.label) {
+              note(`${code} 在 locales.json 里没有 label，暂用标签本身`);
+            }
+            // available 只约束 publish/fanout；bootstrap 是置备，不看它。
+            if (entry && entry.available === false) {
+              console.log(`[plan] ${code}: locales.json available=false 不影响 bootstrap（只约束 publish/fanout），继续置备`);
+            }
+            locales.push({locale: code, repo, slug, label, siteTitle, tagline, repoSource, registered: Boolean(entry)});
+          }
+
           fs.writeFileSync(process.env.LOCALE_PLAN, JSON.stringify({locales}, null, 2) + '\n');
+          // TSV 必须仍是 4 列：渲染/推送两步用 `read -r code repo slug label` 读它，
+          // 多一列会被并进 label。
           fs.writeFileSync(
             process.env.LOCALE_TSV,
             locales.map((x) => [x.locale, x.repo, x.slug, x.label].join('\t')).join('\n') + '\n',
           );
-          console.log('[plan] ' + locales.map((x) => `${x.locale} -> ${x.repo} (${x.slug}, ${x.label})`).join('; '));
+          fs.writeFileSync(process.env.LOCALE_PLAN_MD, [
+            '| locale | repo | slug | label | repo 来源 |',
+            '|---|---|---|---|---|',
+            ...locales.map((x) => `| \`${x.locale}\` | \`${x.repo}\` | \`${x.slug}\` | ${x.label} | ${x.repoSource} |`),
+            '',
+          ].join('\n'));
+          console.log('[plan] ' + locales.map((x) => `${x.locale} -> ${x.repo} (${x.slug}, ${x.label}, ${x.repoSource})`).join('; '));
           NODE
           if [ "$DRY_RUN" != "true" ] && [ -z "${CROSS_REPO_TOKEN:-}" ]; then
             echo "::error title=CROSS_REPO_TOKEN is not set::在 hub 的 Settings → Secrets and variables → Actions 添加 fine-grained PAT（目标仓 Contents: R/W、Actions: R/W、Workflows: R/W；骨架含 .github/workflows/pages.yml）。dry_run 不需要它。"
@@ -291,6 +287,9 @@ jobs:
             echo "- dry_run: \`$DRY_RUN\`"
             echo "- version: \`$SKELETON_VERSION\`"
             echo "- locales: \`$LOCALES_INPUT\`"
+            echo "- repos input: \`${REPOS_INPUT:-—}\`"
+            echo ''
+            cat "$BOOTSTRAP_DIR/locale-plan.md"
             echo ''
           } > "$BOOTSTRAP_DIR/summary.md"
 
