@@ -123,14 +123,32 @@ async function fetchHtml(url) {
 }
 
 /** DOM 统计（正则版，避免为一次巡检拉浏览器；数量级足够暴露结构丢失）。 */
+/**
+ * 只统计**数据表**：含 `<thead>` 或 `<th` 的 `<table>`。
+ *
+ * 官方文档大量用 `<table border=0>` 做图文分栏（netmetal 那页 36 个表里有 29 个
+ * 布局表，`<td>` 里塞 `<p>/<img>`，没有表头）。我们的内容取自官方 **markdown**，
+ * 布局表本来就会还原成普通段落，于是"渲染页 `<table>` 数量"这个口径必然误报。
+ * 数据表才是内容，布局表不是 —— 所以比较用 `tables`，`tablesAll` 只记录不比较。
+ */
+function countTables(body) {
+  const tables = [...body.matchAll(/<table\b[\s\S]*?<\/table>/gi)].map((match) => match[0]);
+  const total = (body.match(/<table[\s>]/gi) || []).length;
+  // 未闭合的 `<table>`（被截断的 HTML）只计入总数，不算数据表
+  const data = tables.filter((table) => /<thead[\s>]|<th[\s>]/i.test(table)).length;
+  return {total: Math.max(total, tables.length), data};
+}
+
 function metrics(html) {
   if (!html) return null;
   const body = html.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '');
   const count = (re) => (body.match(re) || []).length;
+  const tables = countTables(body);
   return {
     headings: count(/<h[1-3][\s>]/gi),
     images: count(/<img[\s>]/gi),
-    tables: count(/<table[\s>]/gi),
+    tables: tables.data,
+    tablesAll: tables.total,
     codeBlocks: count(/<pre[\s>]/gi),
     links: count(/<a\s[^>]*href=/gi),
     cards: count(/class="[^"]*\bcard\b[^"]*"/gi),
@@ -143,6 +161,7 @@ function diff(official, ours) {
   if (!official || !ours) return ['missing'];
   const out = [];
   if (official.cards !== ours.cards) out.push(`cards ${ours.cards} != ${official.cards}`);
+  // `tables` 是数据表口径（含 thead/th）；`tablesAll` 只写进报告用于诊断，不参与比较。
   for (const key of ['headings', 'images', 'tables', 'codeBlocks', 'links']) {
     const base = official[key];
     const value = ours[key];
