@@ -37,10 +37,9 @@ name: Bootstrap locale repositories from the skeleton Release
 # 1. 建一个**完全空**的仓（不加 README/.gitignore/LICENSE），默认名
 #    `<owner>/mikrotik_manual_<slug>`：slug = 标签小写、非字母数字压成 `_`
 #    （zh-Hans -> zh_hans，ja-JP -> ja_jp）。仓名不同见第 4 步的 repos 输入。
-# 2. （可选但推荐）先在 hub 的 locales.json 登记该语种：label / siteTitle /
-#    tagline 会被写进新仓，`available: false` 即可 —— available 只约束
-#    publish/fanout，不影响 bootstrap。不登记也能跑：label 回退为标签本身，
-#    siteTitle/tagline 回退为 en 条目。
+# 2. 在 `config/locales/catalog.yml` 加一条 canonical 条目（repo / slug / label /
+#    siteTitle / tagline）。已登记进 locales.json 的语种以 locales.json 为准；
+#    catalog 是"已规划、尚未登记"语种的预设值。
 # 3. 确认模板数据里有该语种的 profile：
 #    templates/locale-repo/config/locale-profiles/<tag>.md（缺失即 fail-closed，
 #    因为静默回退 Latin 模板会产出错误文字系统）。
@@ -48,21 +47,28 @@ name: Bootstrap locale repositories from the skeleton Release
 #      locales = ja-JP                     # 必填，逗号分隔，无默认值
 #      repos   = ja-JP=owner/name,...      # 可选，仅命名约定不适用时填
 #
-# 每个 key 的仓库解析顺序（先命中者胜，逐条打印在日志与 summary 里）：
-#   ① 输入 `repos` 的显式映射；
+# 输入先按 `config/locales/aliases.yml` **规范化到 canonical**，再去重：
+#   zh-HK / zh-TW / zh-MO -> zh-Hant、de-AT/CH/LI/LU -> de-DE、en-GB/US/... -> en。
+# 变体表是唯一真源，本文件不复制它；解析到默认语种 en 的输入直接失败（hub 自己
+# 构建默认语种，en-* 只做客户端重定向），未知标签先列出 supported canonical 再失败。
+#
+# 每个 canonical 的仓库解析顺序（先命中者胜，逐条打印在日志与 summary 里）：
+#   ① 输入 `repos` 的显式映射（key 可写用户输入的变体，也可写 canonical）；
 #   ② locales.json 里该 key 已有的合法 `repo`；
-#   ③ 命名约定 `<github.repository_owner>/mikrotik_manual_<slug>`。
-# 空/非法 locales 输入、非法 owner/name、repos 里出现未请求的 key 均直接失败；
-# 同一 slug 或同一仓库被两个 key 命中也会失败。
+#   ③ `config/locales/catalog.yml` 里该 canonical 的 `repo`；
+#   ④ 命名约定 `<github.repository_owner>/mikrotik_manual_<slug>`。
+# 空/非法 locales 输入、无法规范化到 canonical 的标签、非法 owner/name、repos 里
+# 出现未请求的 key、同一 canonical 在 repos 里给了两个仓库、同一 slug 或同一仓库
+# 被两个 key 命中，均直接失败。
 'on':
   workflow_dispatch:
     inputs:
       locales:
-        description: '必填，逗号分隔的 BCP 47 语种（例：ja-JP,ko-KR）。无默认值、无内置清单；每个语种的仓库按 repos 输入 -> locales.json -> <owner>/mikrotik_manual_<slug> 解析'
+        description: '必填，逗号分隔的 BCP 47 语种（例：ja-JP,ko-KR）。变体按 config/locales/aliases.yml 规范到 canonical（zh-HK -> zh-Hant）；解析到默认语种 en 的一律拒绝。无默认值、无内置清单'
         required: true
         type: string
       repos:
-        description: '可选，语种->仓库的例外映射：<tag>=<owner>/<name>，逗号分隔（例：ja-JP=acme/ros-ja）。未列出的语种走 locales.json 或命名约定'
+        description: '可选，语种->仓库的例外映射：<tag>=<owner>/<name>，逗号分隔（例：zh-Hant=acme/ros-zh）。key 可写变体或 canonical；未列出的语种走 locales.json -> config/locales/catalog.yml -> 命名约定'
         required: false
         type: string
         default: ''
@@ -142,42 +148,160 @@ jobs:
           node - <<'NODE'
           const fs = require('fs');
 
-          // 本文件不再内置语种表：仓库名只有三个来源——输入 repos、locales.json、
-          // 命名约定 <owner>/mikrotik_manual_<slug>。展示文案（label/siteTitle/
-          // tagline）同样来自 locales.json，缺省回退到 hub 的 en 条目。新增语种
-          // 只需要建空仓 + 跑一次本 workflow，不改这里。
+          // 本文件不内置语种表，也不内置变体表：三份数据各有唯一真源——
+          //   ① locales.json            已登记语种（仓库名 + 展示文案优先）；
+          //   ② config/locales/aliases.yml  canonical 列表 + 浏览器变体（唯一真源）；
+          //   ③ config/locales/catalog.yml  bootstrap 预设（仓库/slug/本地化文案）。
+          // 新增语种 = 加 catalog 条目 + 加 profile + 跑一次本 workflow，不改代码。
           const TAG_RE = /^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/;
           const REPO_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
           const fail = (msg) => { throw new Error(`[plan] ${msg}`); };
           const note = (msg) => console.log(`::warning title=locale plan::${msg}`);
 
-          const requestedRaw = String(process.env.LOCALES_INPUT || '').trim();
-          // fail-closed：空输入绝不等于“全部语种”。
-          if (!requestedRaw) {
-            fail('locales 输入为空：请填逗号分隔的 BCP 47 标签（例如 ja-JP,ko-KR）。本 workflow 没有“全部语种”默认值。');
+          // yaml 是 package.json 的运行时依赖，plan 步骤之前的 "Install dependencies"
+          // 已经 npm ci；这里用真解析器，不手写 YAML 子集、不新增 tools/ 文件。
+          let YAML;
+          try {
+            YAML = require('yaml');
+          } catch (error) {
+            fail(`加载 yaml 解析器失败（node_modules 是否已安装？）：${error.message}`);
+          }
+          const readYaml = (file) => {
+            let text;
+            try {
+              text = fs.readFileSync(file, 'utf8');
+            } catch (error) {
+              fail(`读不到 ${file}：${error.message}`);
+            }
+            try {
+              return YAML.parse(text);
+            } catch (error) {
+              fail(`${file} 不是合法 YAML：${error.message}`);
+            }
+          };
+
+          // ── 事实源①：locales.json（已登记语种 + 默认语种 + en 兜底文案） ─────
+          let registry;
+          try { registry = JSON.parse(fs.readFileSync('locales.json', 'utf8')); }
+          catch (error) { fail(`读不到 locales.json：${error.message}`); }
+          registry.locales = registry.locales || {};
+          const hubEntry = registry.locales.en;
+          if (!hubEntry || !REPO_RE.test(String(hubEntry.repo || ''))) fail('locales.json 缺少合法的 en 条目（hub 自身仓库）');
+          if (!hubEntry.siteTitle || !hubEntry.tagline) {
+            fail('locales.json 的 en 条目需要 siteTitle 与 tagline（新语种的默认展示文案）');
+          }
+          const owner = String(process.env.HUB_OWNER || String(hubEntry.repo).split('/')[0]).trim();
+          if (!owner) fail('无法确定仓库 owner（github.repository_owner 为空）');
+          const defaultTag = String(registry.default || 'en').trim();
+          const defaultLower = defaultTag.toLowerCase();
+          if (!defaultLower) fail('locales.json 的 default 为空');
+
+          // ── 事实源②：config/locales/aliases.yml（canonical + 变体，唯一真源） ──
+          const ALIASES_FILE = 'config/locales/aliases.yml';
+          const aliasTable = readYaml(ALIASES_FILE) || {};
+          const canonicalList = Array.isArray(aliasTable.canonical) ? aliasTable.canonical.map(String) : [];
+          if (!canonicalList.length) fail(`${ALIASES_FILE} 没有 canonical 列表`);
+          const canonicalByLower = new Map(); // lower -> canonical（保留原始大小写）
+          for (const tag of canonicalList) {
+            const lower = String(tag).toLowerCase();
+            if (canonicalByLower.has(lower)) fail(`${ALIASES_FILE}: canonical 里重复出现 ${tag}`);
+            canonicalByLower.set(lower, String(tag));
+          }
+          if (!canonicalByLower.has(defaultLower)) {
+            fail(`${ALIASES_FILE}: 默认语种 ${defaultTag} 不在 canonical 列表里`);
+          }
+          const aliasByLower = new Map(); // lower 变体 -> canonical
+          for (const entry of Array.isArray(aliasTable.aliases) ? aliasTable.aliases : []) {
+            const from = String((entry && entry.from) || '').trim();
+            const to = String((entry && entry.to) || '').trim();
+            if (!from || !to) fail(`${ALIASES_FILE}: 别名条目 ${JSON.stringify(entry)} 缺少 from/to`);
+            const target = canonicalByLower.get(to.toLowerCase());
+            if (!target) fail(`${ALIASES_FILE}: ${from} -> ${to}，但 ${to} 不是 canonical`);
+            const fromLower = from.toLowerCase();
+            if (aliasByLower.has(fromLower) && aliasByLower.get(fromLower) !== target) {
+              fail(`${ALIASES_FILE}: 变体 ${from} 同时指向 ${aliasByLower.get(fromLower)} 与 ${target}`);
+            }
+            aliasByLower.set(fromLower, target);
+          }
+          console.log(`[plan] ${ALIASES_FILE}: canonical ${canonicalList.length} 个，别名 ${aliasByLower.size} 条`);
+
+          // ── 事实源③：config/locales/catalog.yml（bootstrap 预设元数据） ─────
+          const CATALOG_FILE = 'config/locales/catalog.yml';
+          const catalogByLower = new Map(); // canonical lower -> entry
+          if (fs.existsSync(CATALOG_FILE)) {
+            const catalog = readYaml(CATALOG_FILE) || {};
+            const entries = catalog.locales || {};
+            if (typeof entries !== 'object' || Array.isArray(entries)) fail(`${CATALOG_FILE}: locales 必须是映射`);
+            for (const [tag, entry] of Object.entries(entries)) {
+              const canonical = canonicalByLower.get(String(tag).toLowerCase());
+              if (!canonical) {
+                note(`${CATALOG_FILE}: ${tag} 不是 canonical 标签（变体写进 ${ALIASES_FILE}），本条被忽略`);
+                continue;
+              }
+              if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+                note(`${CATALOG_FILE}: ${tag} 的条目不是映射，本条被忽略`);
+                continue;
+              }
+              if (entry.locale && String(entry.locale) !== canonical) {
+                note(`${CATALOG_FILE}: ${tag} 的 locale 字段是 ${entry.locale}，与 key 不一致，以 key 为准`);
+              }
+              // available 只是"是否已上线"的标记，不参与 bootstrap 门槛。
+              catalogByLower.set(canonical.toLowerCase(), entry);
+            }
+            console.log(`[plan] ${CATALOG_FILE}: ${catalogByLower.size} 个 canonical 条目`);
+          } else {
+            note(`${CATALOG_FILE} 不存在：仓库名只走 locales.json / 命名约定，文案走 en 回退`);
           }
 
-          // 1) 语种列表：去空白、大小写不敏感去重（保留首次出现的写法）。
-          const seen = new Set();
-          const keys = [];
+          const requestedRaw = String(process.env.LOCALES_INPUT || '').trim();
+          // fail-closed：空输入绝不等于"全部语种"。
+          if (!requestedRaw) {
+            fail('locales 输入为空：请填逗号分隔的 BCP 47 标签（例如 ja-JP,ko-KR）。本 workflow 没有"全部语种"默认值。');
+          }
+
+          // 1) 先把每个输入**规范化到 canonical**（zh-HK -> zh-Hant），再去重：
+          //    顺序是"先解析后去重"，所以 zh-TW,zh-HK,zh-Hant 只 bootstrap 一次。
+          const selected = [];                    // canonical 顺序表
+          const requestedByCanonical = new Map(); // canonical lower -> [用户输入的写法]
+          const seenCanonical = new Map();        // canonical lower -> 首次命中的写法
           for (const token of requestedRaw.split(',')) {
             const code = token.trim();
             if (!code) continue;
             if (!TAG_RE.test(code)) fail(`非法 BCP 47 标签 ${JSON.stringify(code)}（形如 zh-Hans、ja-JP）`);
             try { new Intl.Locale(code); } catch { fail(`Intl.Locale 无法解析 ${JSON.stringify(code)}`); }
-            if (seen.has(code.toLowerCase())) {
-              note(`重复语种 ${code} 已忽略（去重后 ${seen.size} 个）`);
+            const lower = code.toLowerCase();
+            let canonical = canonicalByLower.get(lower) || null;
+            let viaAlias = false;
+            if (!canonical) {
+              canonical = aliasByLower.get(lower) || null;
+              viaAlias = Boolean(canonical);
+              if (!canonical) {
+                // fail-closed：未知标签不猜、不建仓，直接把 supported 清单报出来。
+                fail(`不支持的语种标签 ${JSON.stringify(code)}：既不是 canonical 也没有别名。支持（canonical）：${canonicalList.join(', ')}`);
+              }
+              console.log(`[plan] ${code} -> ${canonical} (alias)`);
+            }
+            const canonicalLower = canonical.toLowerCase();
+            // 默认语种由 hub 自己构建；bootstrap 会把它当成新语种建仓，所以必须拒绝。
+            if (canonicalLower === defaultLower) {
+              fail(`${code} 解析到默认语种 ${canonicalByLower.get(defaultLower)}：hub 的默认语种不能 bootstrap（它由 hub 自己构建，${code} 这类变体只做客户端重定向）`);
+            }
+            if (!requestedByCanonical.has(canonicalLower)) requestedByCanonical.set(canonicalLower, []);
+            requestedByCanonical.get(canonicalLower).push(code);
+            if (seenCanonical.has(canonicalLower)) {
+              note(`${code} 与 ${seenCanonical.get(canonicalLower)} 都规范到 ${canonical}，去重后只 bootstrap 一次`);
               continue;
             }
-            seen.add(code.toLowerCase());
-            keys.push(code);
+            seenCanonical.set(canonicalLower, code);
+            selected.push({locale: canonical, requested: code, viaAlias});
           }
-          if (!keys.length) fail('locales 输入里没有有效语种（只有逗号/空白）');
+          if (!selected.length) fail('locales 输入里没有有效语种（只有逗号/空白）');
 
-          // 2) repos 例外映射：`<tag>=<owner>/<name>`，逗号分隔。校验从紧：格式错、
-          //    重复、或指向本次没请求的语种都直接失败（防手滑串仓）。
-          const explicit = new Map(); // lower-case tag -> owner/name
-          const explicitTags = new Map(); // lower-case tag -> as typed (for messages)
+          // 2) repos 例外映射：`<tag>=<owner>/<name>`，逗号分隔。key 可以写用户输入的
+          //    变体（zh-HK=...）也可以写 canonical（zh-Hant=...）；两者落到同一个
+          //    canonical 却给了不同仓库就 fail-closed，防手滑串仓。
+          const explicit = new Map(); // lower key -> owner/name
+          const explicitTags = new Map(); // lower key -> as typed
           for (const pair of String(process.env.REPOS_INPUT || '').split(',')) {
             const item = pair.trim();
             if (!item) continue;
@@ -187,27 +311,30 @@ jobs:
             const repo = item.slice(eq + 1).trim();
             if (!TAG_RE.test(tag)) fail(`repos 项 ${JSON.stringify(item)} 的语种标签非法`);
             if (!REPO_RE.test(repo)) fail(`repos 项 ${item} 的仓库 ${JSON.stringify(repo)} 不是 owner/name（不允许空格、URL、.git 后缀）`);
-            if (explicit.has(tag.toLowerCase())) fail(`repos 里重复出现 ${explicitTags.get(tag.toLowerCase())}`);
-            explicit.set(tag.toLowerCase(), repo);
-            explicitTags.set(tag.toLowerCase(), tag);
+            const lower = tag.toLowerCase();
+            if (explicit.has(lower)) fail(`repos 里重复出现 ${explicitTags.get(lower)}`);
+            explicit.set(lower, repo);
+            explicitTags.set(lower, tag);
           }
-          const requested = new Set(keys.map((key) => key.toLowerCase()));
-          for (const [tag, asTyped] of explicitTags) {
-            if (!requested.has(tag)) fail(`repos 里有 ${asTyped}，但它不在 locales 输入（${keys.join(', ')}）里`);
-          }
-
-          // 3) registry：仓库与展示文案优先从 locales.json 读；en 条目给出新语种的
-          //    英文回退标题/摘要（品牌文案是数据，不写进本文件）。
-          let registry;
-          try { registry = JSON.parse(fs.readFileSync('locales.json', 'utf8')); }
-          catch (error) { fail(`读不到 locales.json：${error.message}`); }
-          registry.locales = registry.locales || {};
-          const hubEntry = registry.locales.en;
-          if (!hubEntry || !REPO_RE.test(String(hubEntry.repo || ''))) fail('locales.json 缺少合法的 en 条目（hub 自身仓库）');
-          const owner = String(process.env.HUB_OWNER || String(hubEntry.repo).split('/')[0]).trim();
-          if (!owner) fail('无法确定仓库 owner（github.repository_owner 为空）');
-          if (!hubEntry.siteTitle || !hubEntry.tagline) {
-            fail('locales.json 的 en 条目需要 siteTitle 与 tagline（新语种的默认展示文案）');
+          const explicitRepoByCanonical = new Map(); // canonical lower -> [repo, as typed]
+          for (const [lower, repo] of explicit) {
+            const asTyped = explicitTags.get(lower);
+            const canonical = canonicalByLower.get(lower) || aliasByLower.get(lower) || null;
+            if (!canonical) {
+              fail(`repos 里有 ${asTyped}，但它在 ${ALIASES_FILE} 里既不是 canonical 也没有别名`);
+            }
+            const canonicalLower = canonical.toLowerCase();
+            if (!requestedByCanonical.has(canonicalLower)) {
+              fail(`repos 里有 ${asTyped}（规范到 ${canonical}），但它不在 locales 输入（${selected.map((item) => item.requested).join(', ')}）里`);
+            }
+            if (explicitRepoByCanonical.has(canonicalLower)) {
+              const [previousRepo, previousTag] = explicitRepoByCanonical.get(canonicalLower);
+              if (previousRepo !== repo) {
+                fail(`repos 里 ${previousTag} 与 ${asTyped} 都规范到 ${canonical}，但仓库不同（${previousRepo} / ${repo}）`);
+              }
+              continue;
+            }
+            explicitRepoByCanonical.set(canonicalLower, [repo, asTyped]);
           }
 
           // zh-Hans -> zh_hans、ja-JP -> ja_jp（与 add-locale.mjs 的 slug 规则一致）。
@@ -215,28 +342,47 @@ jobs:
           const entryOf = (code) => registry.locales[code]
             || Object.entries(registry.locales).find(([key]) => key.toLowerCase() === code.toLowerCase())?.[1]
             || null;
+          const textOf = (value) => (typeof value === 'string' && value.trim() ? value : '');
 
-          // 4) 逐 key 解析仓库：输入映射 -> registry 合法 repo -> 命名约定。
+          // 3) 逐 canonical 解析：仓库（repos -> locales.json -> catalog -> 约定）
+          //    与展示文案（locales.json -> catalog -> en 兜底）。
           const locales = [];
           const usedSlugs = new Map();
           const usedRepos = new Map();
-          for (const code of keys) {
+          for (const item of selected) {
+            const code = item.locale;
+            const canonicalLower = code.toLowerCase();
             const entry = entryOf(code);
+            const catalogEntry = catalogByLower.get(canonicalLower) || null;
             const slug = slugOf(code);
             if (!slug) fail(`${code} 无法派生 slug`);
+            // catalog 里的 slug 是同一份预设数据；渲染用的 slug 必须与仓库名一致，
+            // 所以派生值是权威，catalog 写歪了只报警告（不悄悄改仓库名）。
+            const catalogSlug = catalogEntry ? textOf(catalogEntry.slug) : '';
+            if (catalogSlug && catalogSlug !== slug) {
+              note(`${code}: ${CATALOG_FILE} 的 slug ${JSON.stringify(catalogSlug)} 与标签派生的 ${slug} 不一致，以派生值 ${slug} 为准`);
+            }
+
             let repo;
             let repoSource;
-            if (explicit.has(code.toLowerCase())) {
-              repo = explicit.get(code.toLowerCase());
-              repoSource = 'repos 输入';
+            const explicitRepo = explicitRepoByCanonical.get(canonicalLower);
+            if (explicitRepo) {
+              repo = explicitRepo[0];
+              repoSource = `repos 输入（key=${explicitRepo[1]}）`;
             } else if (entry && REPO_RE.test(String(entry.repo || '').trim())) {
               repo = String(entry.repo).trim();
               repoSource = 'locales.json';
+            } else if (catalogEntry && REPO_RE.test(String(catalogEntry.repo || '').trim())) {
+              repo = String(catalogEntry.repo).trim();
+              repoSource = CATALOG_FILE;
             } else {
               repo = `${owner}/mikrotik_manual_${slug}`;
               repoSource = '命名约定';
               if (entry && entry.repo) {
-                note(`${code}: locales.json 的 repo ${JSON.stringify(entry.repo)} 不是合法 owner/name，改用 ${repo}`);
+                note(`${code}: locales.json 的 repo ${JSON.stringify(entry.repo)} 不是合法 owner/name，继续看 catalog.yml / 命名约定`);
+              }
+              if (catalogEntry && catalogEntry.repo) {
+                note(`${code}: ${CATALOG_FILE} 的 repo ${JSON.stringify(catalogEntry.repo)} 不是合法 owner/name，改用 ${repo}`);
               }
             }
 
@@ -247,19 +393,52 @@ jobs:
             usedSlugs.set(slug, code);
             usedRepos.set(repoKey, code);
 
-            const label = (entry && entry.label) || code;
-            const siteTitle = (entry && entry.siteTitle) || hubEntry.siteTitle;
-            const tagline = (entry && entry.tagline) || hubEntry.tagline;
-            if (!entry) {
-              note(`${code} 尚未在 locales.json 登记：label 暂用标签本身、siteTitle/tagline 暂用英文条目；先登记（available: false 即可）就能带上本地化文案`);
-            } else if (!entry.label) {
-              note(`${code} 在 locales.json 里没有 label，暂用标签本身`);
+            // 展示文案：locales.json 优先（已登记语种），其次 catalog.yml（已规划），
+            // 最后回退 en 条目；每一次回退都点名缺的是哪个来源的哪个字段。
+            const textSources = new Map(); // source -> [field]
+            const pick = (field) => {
+              const fromRegistry = entry ? textOf(entry[field]) : '';
+              if (fromRegistry) {
+                if (!textSources.has('locales.json')) textSources.set('locales.json', []);
+                textSources.get('locales.json').push(field);
+                return fromRegistry;
+              }
+              const fromCatalog = catalogEntry ? textOf(catalogEntry[field]) : '';
+              if (fromCatalog) {
+                if (!textSources.has(CATALOG_FILE)) textSources.set(CATALOG_FILE, []);
+                textSources.get(CATALOG_FILE).push(field);
+                return fromCatalog;
+              }
+              if (!textSources.has('en 回退')) textSources.set('en 回退', []);
+              textSources.get('en 回退').push(field);
+              return hubEntry[field];
+            };
+            const label = pick('label');
+            const siteTitle = pick('siteTitle');
+            const tagline = pick('tagline');
+            const textSource = [...textSources.entries()].map(([source, fields]) => `${source}(${fields.join('/')})`).join(' + ');
+            if (textSources.has('en 回退')) {
+              const checked = `locales.json${entry ? '' : '（该语种未登记）'} 与 ${CATALOG_FILE}${catalogEntry ? ' 的该条目' : '（无该语种条目）'}`;
+              note(`${code}: ${checked} 都没有 ${textSources.get('en 回退').join('/')}，已回退 en 条目（英文文案）；在 ${CATALOG_FILE} 加一条即可带上本地化文案`);
             }
             // available 只约束 publish/fanout；bootstrap 是置备，不看它。
-            if (entry && entry.available === false) {
-              console.log(`[plan] ${code}: locales.json available=false 不影响 bootstrap（只约束 publish/fanout），继续置备`);
+            if ((entry && entry.available === false) || (catalogEntry && catalogEntry.available === false)) {
+              console.log(`[plan] ${code}: available=false 只约束 publish/fanout，不影响 bootstrap（置备），继续`);
             }
-            locales.push({locale: code, repo, slug, label, siteTitle, tagline, repoSource, registered: Boolean(entry)});
+
+            locales.push({
+              locale: code,
+              requested: item.requested,
+              aliasOf: item.viaAlias ? item.requested : null,
+              repo,
+              slug,
+              label,
+              siteTitle,
+              tagline,
+              repoSource,
+              textSource,
+              registered: Boolean(entry),
+            });
           }
 
           fs.writeFileSync(process.env.LOCALE_PLAN, JSON.stringify({locales}, null, 2) + '\n');
@@ -270,12 +449,12 @@ jobs:
             locales.map((x) => [x.locale, x.repo, x.slug, x.label].join('\t')).join('\n') + '\n',
           );
           fs.writeFileSync(process.env.LOCALE_PLAN_MD, [
-            '| locale | repo | slug | label | repo 来源 |',
-            '|---|---|---|---|---|',
-            ...locales.map((x) => `| \`${x.locale}\` | \`${x.repo}\` | \`${x.slug}\` | ${x.label} | ${x.repoSource} |`),
+            '| locale | 请求标签 | repo | slug | label | repo 来源 | 文案来源 |',
+            '|---|---|---|---|---|---|---|',
+            ...locales.map((x) => `| \`${x.locale}\` | ${x.aliasOf ? `${x.requested} (alias)` : x.requested} | \`${x.repo}\` | \`${x.slug}\` | ${x.label} | ${x.repoSource} | ${x.textSource} |`),
             '',
           ].join('\n'));
-          console.log('[plan] ' + locales.map((x) => `${x.locale} -> ${x.repo} (${x.slug}, ${x.label}, ${x.repoSource})`).join('; '));
+          console.log('[plan] ' + locales.map((x) => `${x.requested} -> ${x.locale} -> ${x.repo} (${x.slug}, ${x.label}, repo=${x.repoSource}, text=${x.textSource})`).join('; '));
           NODE
           if [ "$DRY_RUN" != "true" ] && [ -z "${CROSS_REPO_TOKEN:-}" ]; then
             echo "::error title=CROSS_REPO_TOKEN is not set::在 hub 的 Settings → Secrets and variables → Actions 添加 fine-grained PAT（目标仓 Contents: R/W、Actions: R/W、Workflows: R/W；骨架含 .github/workflows/pages.yml）。dry_run 不需要它。"
