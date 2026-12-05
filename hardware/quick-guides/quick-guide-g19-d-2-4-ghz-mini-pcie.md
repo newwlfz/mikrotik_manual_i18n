@@ -2,7 +2,7 @@
 title: "Quick Guide G19-d - 2.4 GHz mini PCIe card series"
 slug: /quick-guide-g19-d-2-4-ghz-mini-pcie
 source: https://manual.mikrotik.com/hardware/quick-guide-g19-d-2-4-ghz-mini-pcie
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g19-d-2-4-ghz-mini-pcie-37709773895315d09112f3231bedc2fc.pdf" target="_blank" rel="noopener">PDF file</a>.

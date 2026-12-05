@@ -7,7 +7,7 @@ tags:
   - 'sfp'
   - 'ethernet'
 source: https://manual.mikrotik.com/docs/wired-connections/mikrotik-wired-interface-compatibility
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 ## MikroTik SFP/SFP+/SFP28/QSFP+/QSFP28/QSFP56-DD compatibility

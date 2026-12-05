@@ -8,7 +8,7 @@ tags:
   - 'synapse'
   - 'matrix'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-matrix-synapse
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 ## Introduction
@@ -22,9 +22,9 @@ This guide sets up [Synapse](https://element-hq.github.io/synapse/latest/), one 
 
 ## Summary
 
-Read the [container](/docs/user-guides) guide first, especially the [disclaimer](/docs/user-guides#disclaimer) and the [requirements](/docs/user-guides#requirements): the `container` package must be installed and containers enabled in device-mode.
+Read the [container](/docs/user-guides/) guide first, especially the [disclaimer](/docs/user-guides/#disclaimer) and the [requirements](/docs/user-guides/#requirements): the `container` package must be installed and containers enabled in device-mode.
 
-All containers in this guide use the veth interface `veth1` (`172.17.0.2/24`) with NAT from the container guide's [Bridge with NAT](/docs/user-guides#bridge-with-nat) example; create it first. Containers on the same veth interface share its address, so each service listens on its own port:
+All containers in this guide use the veth interface `veth1` (`172.17.0.2/24`) with NAT from the container guide's [Bridge with NAT](/docs/user-guides/#bridge-with-nat) example; create it first. Containers on the same veth interface share its address, so each service listens on its own port:
 
 | Container | Port |
 | --- | --- |
@@ -33,7 +33,7 @@ All containers in this guide use the veth interface `veth1` (`172.17.0.2/24`) wi
 | `postgresql_discord` | 5434 |
 | `synapse_discord` | 29334 |
 
-The images are downloaded from their registries (see [Registry](/docs/user-guides#registry)) and extracted to an external disk, `disk1`; set the directory for the downloads:
+The images are downloaded from their registries (see [Registry](/docs/user-guides/#registry)) and extracted to an external disk, `disk1`; set the directory for the downloads:
 
 ```routeros
 /container/config/set tmpdir=disk1/pull

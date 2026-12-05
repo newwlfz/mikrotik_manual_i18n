@@ -2,8 +2,10 @@
 title: "RB2011iLS-IN"
 slug: /rb2011ils-in
 source: https://manual.mikrotik.com/hardware/rb2011ils-in
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
+
+This guide can be downloaded as a <a href="/assets/files/rb2011ils-in-72843abd687e1e79b3680b3d58e04626.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 ![](/img/5321b7f102d95a00.webp)
 
@@ -69,7 +71,7 @@ Grounding screw is located on the backside of the device case, please connect it
 ![](/img/89a51fc3d8a42270.webp)
 
 When mounting on the wall, please ensure that cable feed is pointing downwards.
-The IPX rating scale of this device is IPX0. We recommend using Cat6 shielded cables.
+The IP rating of this device is IPX0. Use Cat6 shielded cables.
 
 ## Extension slots and ports
 

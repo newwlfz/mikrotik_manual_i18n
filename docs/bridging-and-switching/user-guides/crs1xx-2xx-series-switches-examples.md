@@ -8,7 +8,7 @@ tags:
   - 'bridge-hardware-offloading'
   - 'management-access'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 The Cloud Router Switch series is highly integrated switches with a high-performance MIPS CPU and feature-rich packet processors. The CRS switches can be designed into various Ethernet applications including unmanaged switch, Layer 2 managed switch, carrier switch, and wireless/wired unified packet processing.
@@ -73,7 +73,7 @@ Drop precedence - an internal CRS switch QoS attribute used for packet enqueuing
 
 ---
 
-To set up port switching on CRS1xx/2xx series switches, check the [Bridge Hardware Offloading](/docs/user-guides#bridge-hardware-offloading) page.
+To set up port switching on CRS1xx/2xx series switches, check the [Bridge Hardware Offloading](/docs/user-guides/#bridge-hardware-offloading) page.
 
 :::warning
 Dynamic reserved VLAN entries (VLAN4091; VLAN4090; VLAN4089; etc.) are created in the CRS switch when switched port groups are added when a hardware offloaded bridge is created. These VLANs are necessary for internal operation and have lower precedence than user-configured VLANs.
@@ -1085,9 +1085,9 @@ add port=ether5 rate=5k meter-unit=packet packet-types=broadcast,arp-or-nd,unreg
 ---
 
 - [Basic VLAN switching](/docs/bridging-and-switching/user-guides/basic-vlan-switching)
-- [Bridge Hardware Offloading](/docs/user-guides#bridge-hardware-offloading)
+- [Bridge Hardware Offloading](/docs/user-guides/#bridge-hardware-offloading)
 - [Spanning Tree Protocol](/docs/bridging-and-switching/user-guides/spanning-tree-protocol)
 - [IGMP Snooping](/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping)
-- [DHCP Snooping and Option 82](/docs/user-guides#dhcp-snooping-and-dhcp-option-82)
+- [DHCP Snooping and Option 82](/docs/user-guides/#dhcp-snooping-and-dhcp-option-82)
 - [MTU on RouterBOARD](/docs/hardware/mtu-in-routeros)
 - [Layer2 misconfiguration](/docs/bridging-and-switching/user-guides/layer2-misconfiguration)

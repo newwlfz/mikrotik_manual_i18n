@@ -4,22 +4,22 @@
   "local_path": "getting-started/installation-and-upgrade/install/x86-installation.md",
   "source_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/x86-installation.md",
   "html_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/x86-installation",
-  "md_sha256": "4226ef1dc060646321c701ba6f7a6e2b85b133366527dec145bc74019a1021e3",
-  "html_sha256": "08b744685745f0657fafc3c2cb44e1397830b6ebf54e06773e7b3c2d6bc1762b",
+  "md_sha256": "f15456acb01432e4b6fcf89005aba6362ae0342123f984d9e55cc2d2b5038f4d",
+  "html_sha256": "8a8e19b7b9fbf7c3e9a70e24691af0354099313371a2f58d489b843ff94c5612",
   "body": {
     "html": {
-      "lists": 5,
-      "listItems": 13,
+      "lists": 7,
+      "listItems": 24,
       "br": 0,
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 3,
+      "code": 11,
       "wideTables": 0
     },
     "md": {
-      "lists": 13,
-      "listItems": 13,
+      "lists": 24,
+      "listItems": 24,
       "br": 0,
       "details": 0,
       "tables": 0,
@@ -37,7 +37,12 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        24,
+        13
+      ]
+    }
   },
   "kind": "page",
   "tables": [],

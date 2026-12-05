@@ -2,7 +2,7 @@
 title: "Quick Guide - CRS310-8G+2S+IN"
 slug: /quick-guide-crs310-8g-plus-2s-plus-in
 source: https://manual.mikrotik.com/hardware/quick-guide-crs310-8g-plus-2s-plus-in
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-crs310-8g-plus-2s-plus-in-d84c992996fbe07a7fc51e13475273d0.pdf" target="_blank" rel="noopener">PDF file</a>.

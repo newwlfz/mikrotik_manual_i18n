@@ -4,8 +4,8 @@
   "local_path": "bridging-and-switching/l3-hardware-offloading.md",
   "source_url": "https://manual.mikrotik.com/docs/bridging-and-switching/l3-hardware-offloading.md",
   "html_url": "https://manual.mikrotik.com/docs/bridging-and-switching/l3-hardware-offloading",
-  "md_sha256": "d027c7669c026d0a90c86528eebbb0a55d7346ecf9d17e4097d269a3bb78470e",
-  "html_sha256": "44b084497832aa8590662472195a9fceedc794c2c00627e7a1d9b968a4d609a6",
+  "md_sha256": "2a7bddee89446b6f2df3f71107c228ae34015d17e5cc1b865c52432e2470aca2",
+  "html_sha256": "61a1d8c83e6fe6f2d2e4f86510a5a6da4ce5acb88451b8743ed627a74542af01",
   "body": {
     "html": {
       "lists": 10,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 4,
       "sup": 11,
-      "code": 55,
+      "code": 58,
       "wideTables": 2
     },
     "md": {

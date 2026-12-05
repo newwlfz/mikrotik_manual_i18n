@@ -7,7 +7,7 @@ tags:
   - 'htb'
   - 'qos'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 This section covers RouterOS queueing and bandwidth management. Use it to configure HTB, PCQ, burst behavior, [queue sizes](/docs/firewall-and-quality-of-service/queues/queue-size), and queue types for traffic shaping.

@@ -7,7 +7,7 @@ tags:
   - 'system-backup'
   - 'safe-mode'
 source: https://manual.mikrotik.com/docs/getting-started/configuration-management
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 RouterOS records every configuration change, so you can undo it, and offers safe mode, which
@@ -129,6 +129,8 @@ By default, the export contains only settings that differ from the defaults. Arg
 - `terse` writes every command on one line with its full menu path.
 - `show-sensitive` includes passwords, keys and other secrets, which are left out by default (see
   [List of menus with sensitive parameters](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)).
+- `hide-sensitive` leaves the secrets out. This is the default, so the output is the same as a plain
+  `export`.
 - `path` exports only the listed menus. A menu with `!` in front is left out.
 - `where` exports only the items that match a condition.
 - `compact` is the default and gives the same output as a plain `export`.

@@ -2,8 +2,10 @@
 title: "CCR1009-7G-1C-1S+PC"
 slug: /ccr1009-7g-1c-1s-plus-pc
 source: https://manual.mikrotik.com/hardware/ccr1009-7g-1c-1s-plus-pc
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
+
+This guide can be downloaded as a <a href="/assets/files/ccr1009-7g-1c-1s-plus-pc-ed98937b23077d285692bac9871f89e7.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 ![](/img/e9685d2eef55d87f.webp)
 
@@ -70,7 +72,8 @@ The device supports RouterOS v7 and above. The specific factory-installed versio
 
 ![](/img/9451b2eb2e7bf01c.webp)
 
- Safety Notice
+## Safety notice
+
 Electric shock hazard. This equipment is to be serviced by trained personnel only.
 
 To avoid pollution of the environment, please separate the device from household waste and dispose of it in a safe manner, such as in designated waste disposal sites. Familiarize yourself with the procedures for the proper transportation of the equipment to the designated disposal sites in your area.

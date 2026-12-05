@@ -8,7 +8,7 @@ tags:
   - 'thingsboard'
   - 'mqtt'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-thingsboard-mqtt-http-server
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 ## Introduction
@@ -30,14 +30,14 @@ This guide uses **tb-postgres**, a single instance of ThingsBoard with a Postgre
 
 ## Summary
 
-Read the [container](/docs/user-guides) guide first, especially the [disclaimer](/docs/user-guides#disclaimer) and the [requirements](/docs/user-guides#requirements): the `container` package must be installed and containers enabled in device-mode. The MQTT test needs the `iot` package.
+Read the [container](/docs/user-guides/) guide first, especially the [disclaimer](/docs/user-guides/#disclaimer) and the [requirements](/docs/user-guides/#requirements): the `container` package must be installed and containers enabled in device-mode. The MQTT test needs the `iot` package.
 
 The tb-postgres image is available for ARM64 and AMD64 (CHR and x86) only; check its [tags](https://hub.docker.com/r/thingsboard/tb-postgres/tags) for the current list.
 
 ThingsBoard is a server that needs more resources than most containers:
 
 - **Disk** - the image takes about 1 GB to download and about 1.1 GB after extraction, and the database grows with the data that you store. This example uses an external disk, `disk1`; plan a reserve, especially if you run more containers.
-- **RAM** - the ThingsBoard documentation recommends at least 1 GB of RAM for a single instance with PostgreSQL and a light load (a few messages per second), and 2-4 GB for more. ThingsBoard alone, without load, uses about 750 MB; on a router with 1 GB of RAM, little memory is left for RouterOS and other services, so use a device with more RAM. See [Memory](/docs/user-guides#memory) for how to limit the memory that a container uses.
+- **RAM** - the ThingsBoard documentation recommends at least 1 GB of RAM for a single instance with PostgreSQL and a light load (a few messages per second), and 2-4 GB for more. ThingsBoard alone, without load, uses about 750 MB; on a router with 1 GB of RAM, little memory is left for RouterOS and other services, so use a device with more RAM. See [Memory](/docs/user-guides/#memory) for how to limit the memory that a container uses.
 
 ## Configuration
 
@@ -105,7 +105,7 @@ Mount folders for the data (including the database) and for the logs:
 
 ### Image
 
-This example downloads the image from Docker Hub (see [Registry](/docs/user-guides#registry)); you can also import it from a [.tar](/docs/user-guides#option-b-import-image-from-pc) file. Set the directory where the downloaded image is extracted:
+This example downloads the image from Docker Hub (see [Registry](/docs/user-guides/#registry)); you can also import it from a [.tar](/docs/user-guides/#option-b-import-image-from-pc) file. Set the directory where the downloaded image is extracted:
 
 ```routeros
 /container/config/set tmpdir=disk1/pull

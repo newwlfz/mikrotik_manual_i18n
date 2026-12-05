@@ -7,7 +7,7 @@ tags:
   - 'l3hw'
   - 'switching'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/l3-hardware-offloading
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 **Layer 3 Hardware Offloading** (**L3HW**, otherwise known as IP switching or HW routing) allows offloading some router features onto the switch chip. This allows reaching wire speeds when routing packets, which would simply not be possible with the CPU.
@@ -70,6 +70,8 @@ The existing connections may be unaffected by the `l3-hw-offloading` setting cha
 ### L3HW Settings
 
 Settings menu [`/interface/ethernet/switch/l3hw-settings`](/docs/cli-reference/interface/ethernet/switch/l3hw-settings) can be used to tweak L3HW behavior according to setup needs.
+
+The `fasttrack-hw` setting controls whether FastTrack connections are programmed into the switch chip. With `fasttrack-hw=no` the connections keep the "F" flag and stay FastTracked in software, so they still bypass the firewall, but they no longer occupy the hardware connection and NAT tables, leaving that memory for [switch rules](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#switch-rules-acl). The read-only `hw-supports-fasttrack` shows whether the switch chip supports it at all.
 
 ### Interface Lists
 

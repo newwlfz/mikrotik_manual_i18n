@@ -2,7 +2,7 @@
 title: "L009UiGS-2HaxD-IN"
 slug: /l009uigs-2haxd-in
 source: https://manual.mikrotik.com/hardware/l009uigs-2haxd-in
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 ![](/img/30c72d3372d79f11.jpg)

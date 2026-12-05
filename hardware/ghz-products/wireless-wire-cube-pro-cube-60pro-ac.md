@@ -2,7 +2,7 @@
 title: "Wireless Wire Cube Pro, Cube 60Pro ac"
 slug: /wireless-wire-cube-pro-cube-60pro-ac
 source: https://manual.mikrotik.com/hardware/wireless-wire-cube-pro-cube-60pro-ac
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/wireless-wire-cube-pro-cube-60pro-ac-a657d8a471bc9a7bb7b1391f23f9879a.pdf" target="_blank" rel="noopener">PDF file</a>.

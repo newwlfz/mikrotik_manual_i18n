@@ -2,7 +2,7 @@
 title: "Chateau 5G R17 ax"
 slug: /chateau-5g-r17-ax
 source: https://manual.mikrotik.com/hardware/chateau-5g-r17-ax
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 ![](/img/58927a682e31d536.jpg)

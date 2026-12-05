@@ -7,7 +7,7 @@ tags:
   - 'packages'
   - 'system-packages'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 RouterOS features come in packages, files with the `.npk` extension. Most features are in the
@@ -108,7 +108,7 @@ package, **Enable**, **Apply Changes**.
 
 | Package list | After loading the list with "Check for updates" | Enabling a package | Selecting "Apply Changes" |
 | :--- | :--- | :--- | :--- |
-| [![WinBox Packages window with only the routeros package installed](/img/b95da4ed5d88ccd8.webp)](img/packages1.webp) | [![WinBox Packages window listing the available packages with the X and A flags](/img/4db09ef87bfae2e4.webp)](img/packages2.webp) | [![WinBox Packages window with the iot package scheduled for install](/img/bb2e978c2e27f7aa.webp)](img/packages3.webp) | [![WinBox asking Apply scheduled changes and reboot device?](/img/ef164cb468901d5e.webp)](img/packages4.webp) |
+| [![WinBox Packages window with only the routeros package installed](/img/b95da4ed5d88ccd8.webp)](/img/b95da4ed5d88ccd8.webp) | [![WinBox Packages window listing the available packages with the X and A flags](/img/4db09ef87bfae2e4.webp)](/img/4db09ef87bfae2e4.webp) | [![WinBox Packages window with the iot package scheduled for install](/img/bb2e978c2e27f7aa.webp)](/img/bb2e978c2e27f7aa.webp) | [![WinBox asking Apply scheduled changes and reboot device?](/img/ef164cb468901d5e.webp)](/img/ef164cb468901d5e.webp) |
 
 ## Install a package from a file
 

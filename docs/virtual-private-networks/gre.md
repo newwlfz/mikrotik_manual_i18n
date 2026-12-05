@@ -6,7 +6,7 @@ description: 'Generic Routing Encapsulation (GRE) is a tunneling protocol that e
 tags:
   - 'gre'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/gre
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 Generic Routing Encapsulation (GRE) is a tunneling protocol originally developed by Cisco to encapsulate a wide variety of network layer protocols over an IP network. It creates a virtual point-to-point link between tunnel endpoints, allowing different protocol traffic to be carried across routed infrastructure.

@@ -2,7 +2,7 @@
 title: "cAP XL ac"
 slug: /cap-xl-ac
 source: https://manual.mikrotik.com/hardware/cap-xl-ac
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 ![](/img/21e1d856fbf13621.jpg)

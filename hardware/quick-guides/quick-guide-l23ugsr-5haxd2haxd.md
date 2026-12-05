@@ -2,7 +2,7 @@
 title: "Quick Guide - L23UGSR-5HaxD2HaxD"
 slug: /quick-guide-l23ugsr-5haxd2haxd
 source: https://manual.mikrotik.com/hardware/quick-guide-l23ugsr-5haxd2haxd
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-l23ugsr-5haxd2haxd-656e173e300990e9d139d0cc8067ea3e.pdf" target="_blank" rel="noopener">PDF file</a>.

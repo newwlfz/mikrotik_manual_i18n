@@ -2,8 +2,10 @@
 title: "CCR2004-16G-2S+"
 slug: /ccr2004-16g-2s-plus
 source: https://manual.mikrotik.com/hardware/ccr2004-16g-2s-plus
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
+
+This guide can be downloaded as a <a href="/assets/files/ccr2004-16g-2s-plus-fce68c6ade96560cfd56c14f1ca2bc70.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 ![](/img/f7b1b7928d52fd10.jpg)
 
@@ -76,7 +78,7 @@ The device is designed to use indoors and it can be mounted in a rackmount enclo
 - Attach rack ears to both sides of the device and tighten four screws to secure them in place, as shown on the picture to the right;
 - Place the device in rackmount enclosure and align with the holes so that the device fits conveniently;
 - Tighten screws to secure it in place.
-The device has no protection from water contamination, please ensure the placement of the device in a dry and ventilated environment. We recommend Cat6 cables for our devices.
+The device has no protection from water contamination. Install it in a dry and ventilated environment. Use Cat6 cables.
 
 ## Included Parts
 
@@ -89,3 +91,7 @@ The device has no protection from water contamination, please ensure the placeme
 ## Operating system support
 
 The device supports RouterOS v7 and above. The specific factory-installed version is listed in `/system resource`. Other operating systems have not been tested.
+
+## Safety notice
+
+To avoid pollution of the environment, please separate the device from household waste and dispose of it in a safe manner, such as in designated waste disposal sites. Familiarize yourself with the procedures for the proper transportation of the equipment to the designated disposal sites in your area.

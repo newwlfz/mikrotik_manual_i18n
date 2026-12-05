@@ -4,22 +4,22 @@
   "local_path": "getting-started/installation-and-upgrade/routerboot.md",
   "source_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/routerboot.md",
   "html_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/routerboot",
-  "md_sha256": "a1a394f45a380f41405144d23206ff7a896adca666368e1651f1037c25178c2f",
-  "html_sha256": "bafbe2f014f61278bf02316477c2202dad5859c694c848d9616cd69220d2e805",
+  "md_sha256": "e70f9d748791bc064bce376b95727a708a172a93bfb111154d8bd0e0d63b767e",
+  "html_sha256": "064f9e66bb120027d90cc54ada5a48090ff13c9ff400d4e4ae9c670897ba4029",
   "body": {
     "html": {
-      "lists": 2,
-      "listItems": 5,
+      "lists": 3,
+      "listItems": 7,
       "br": 0,
       "details": 0,
       "tables": 1,
       "sup": 0,
-      "code": 5,
+      "code": 19,
       "wideTables": 0
     },
     "md": {
-      "lists": 5,
-      "listItems": 5,
+      "lists": 7,
+      "listItems": 7,
       "br": 0,
       "details": 0,
       "tables": 1,
@@ -37,7 +37,12 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        7,
+        5
+      ]
+    }
   },
   "kind": "page",
   "tables": [

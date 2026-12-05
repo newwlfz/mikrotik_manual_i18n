@@ -1,27 +1,26 @@
 ---
 sidebar_key: "getting-started"
 title: "Getting Started"
-description: 'Getting Started provides essential instructions for initial RouterOS setup including connection methods, admin interface access, and basic security tasks to bring a MikroTik router into service.'
+description: 'Getting Started: connect to a new MikroTik router, set up internet access, the local network and Wi-Fi, secure the router, install and upgrade RouterOS, manage the configuration and licences, and learn the networking basics.'
 tags:
   - 'first-time-configuration'
 source: https://manual.mikrotik.com/docs/getting-started
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
-Getting Started covers initial RouterOS setup, configuration management, installation, licensing, upgrades, backups, and first-time security tasks. Use this section to bring a router into service and maintain the base system.
+These pages bring a new router into service and keep the base system maintained. If you have a new MikroTik router, start with [First Time Configuration](/docs/getting-started/first-time-configuration): it shows how to connect to the router and log in, then how to set up internet access.
 
-## Quickstart: connect to your router
-
-If you just unboxed a MikroTik device and want to reach its admin interface:
-
-1. Connect an Ethernet cable from your computer to any port **except** `ether1` on the router.
-2. Plug in the power. Wait about a minute for the device to finish booting.
-3. Reach the admin interface using any of:
-   - A browser at **`http://192.168.88.1`** (WebFig)
-   - **[WinBox](https://mikrotik.com/download)** — a desktop GUI for Windows, macOS, and Linux
-   - The **MikroTik mobile app** (iOS / Android)
-4. Log in as user **`admin`** with the device-specific password printed on the **sticker on the router** (also on the box it came in).
-
-You're in. When you're ready to actually configure internet access, Wi-Fi, firewall rules, and so on, follow the full [First Time Configuration](/docs/getting-started/first-time-configuration) guide.
+| Task | Page | Menu |
+| :-- | :-- | :-- |
+| Connect to a new router, set up internet access, NAT and Wi-Fi | [First Time Configuration](/docs/getting-started/first-time-configuration) | `/ip/dhcp-client`, `/ip/firewall/nat` |
+| Set up the local network on a router with no default configuration | [Manual Network Setup](/docs/getting-started/manual-network-setup) | `/interface/bridge`, `/ip/dhcp-server` |
+| Protect the router against unwanted access | [Securing your router](/docs/getting-started/securing-your-router) | `/user`, `/ip/service` |
+| Learn the basics: layers, Ethernet, IPv4, ARP, TCP and IPv6 | [Networking Fundamentals](/docs/getting-started/networking-fundamentals) | `/ip/address`, `/ip/arp`, `/ipv6/address` |
+| Install RouterOS, add packages and upgrade | [Installation and Upgrade](/docs/getting-started/installation-and-upgrade) | `/system/package` |
+| Back up, export, import and reset the configuration | [Configuration Management](/docs/getting-started/configuration-management) | `/system/backup`, `/export` |
+| Find out how RouterOS is licensed on MikroTik hardware, CHR and x86 | [RouterOS Licensing](/docs/getting-started/routeros-licensing) | `/system/license` |
+| Check which features each architecture supports | [Software Specifications](/docs/getting-started/software-specifications) | |
+| Upgrade a router from RouterOS v6 to v7 | [Upgrading to v7](/docs/getting-started/upgrading-to-v7) | `/system/package/update` |
+| Create a diagnostic file for MikroTik support | [Supout.rif](/docs/getting-started/supout-rif) | `/system/sup-output` |
 
 <DocCardList />

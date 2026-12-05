@@ -2,7 +2,7 @@
 title: "Quick Guide - LtAP LR8 LTE kit"
 slug: /quick-guide-ltap-lr8-lte-kit
 source: https://manual.mikrotik.com/hardware/quick-guide-ltap-lr8-lte-kit
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-ltap-lr8-lte-kit-1ae35bafe9b99f9a1c974c0169aef963.pdf" target="_blank" rel="noopener">PDF file</a>.

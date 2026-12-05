@@ -8,7 +8,7 @@ tags:
   - 'vlan-priority'
   - 'qos'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 ## How WMM works
@@ -172,4 +172,4 @@ Complex networks and different situations can be handled by combining different 
 
 - [Packet Flow in RouterOS](/docs/firewall-and-quality-of-service/packet-flow-in-routeros)
 - [IP mangle](/docs/firewall-and-quality-of-service/firewall/mangle)
-- [Bridge firewall](/docs/user-guides#bridge-firewall)
+- [Bridge firewall](/docs/user-guides/#bridge-firewall)

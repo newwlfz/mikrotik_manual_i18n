@@ -2,7 +2,7 @@
 title: "Quick Guide - CRS518-16XS-2XQ-RM"
 slug: /quick-guide-crs518-16xs-2xq-rm
 source: https://manual.mikrotik.com/hardware/quick-guide-crs518-16xs-2xq-rm
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-crs518-16xs-2xq-rm-b266bc33e3761b5ed883a6af86345aa5.pdf" target="_blank" rel="noopener">PDF file</a>.

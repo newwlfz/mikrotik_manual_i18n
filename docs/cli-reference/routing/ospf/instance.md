@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/ospf/instance"
 sidebar_position: 2
 title: "instance"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/ospf/instance
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 -----------

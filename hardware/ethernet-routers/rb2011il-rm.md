@@ -2,8 +2,10 @@
 title: "RB2011iL-RM"
 slug: /rb2011il-rm
 source: https://manual.mikrotik.com/hardware/rb2011il-rm
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
+
+This guide can be downloaded as a <a href="/assets/files/rb2011il-rm-28a4081be856eb022f2a8a315a7be465.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 ![](/img/13d1762380486a3a.webp)
 
@@ -68,11 +70,11 @@ The device is designed to use indoors and can be placed on the desktop, or you c
 - Place the device in rackmount enclosure and align with the holes so that the device fits conveniently;
 - Tighten screws to secure it in place.
 
-The device has no protection from water contamination, please ensure the placement of the device in a dry and ventilated environment.
+The device has no protection from water contamination. Install it in a dry and ventilated environment.
 *The mounting and configuration of this device should be done by a qualified person.*
 The grounding screw is located on the backside of the device case, please connect it accordingly to efficient ground.
  When mounting on the wall, please ensure that the cable feed is pointing downwards.
-The IPX rating scale of this device is IPX0. We recommend using Cat6 shielded cables.
+The IP rating of this device is IPX0. Use Cat6 shielded cables.
 
 ## Extension slots and ports
 

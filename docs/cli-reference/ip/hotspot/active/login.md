@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/hotspot/active/login"
 sidebar_position: 1
 title: "login"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/active/login
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 -----------

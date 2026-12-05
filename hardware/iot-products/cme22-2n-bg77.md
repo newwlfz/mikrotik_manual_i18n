@@ -2,7 +2,7 @@
 title: "CME22-2n-BG77"
 slug: /cme22-2n-bg77
 source: https://manual.mikrotik.com/hardware/cme22-2n-bg77
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/cme22-2n-bg77-d526c6030e99db740f8481f8d47777e7.pdf" target="_blank" rel="noopener">PDF file</a>.

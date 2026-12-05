@@ -7,7 +7,7 @@ tags:
   - 'supout-rif'
   - 'debugging'
 source: https://manual.mikrotik.com/docs/getting-started/supout-rif
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 A support output file (`supout.rif`) is a diagnostic snapshot of the router for MikroTik support. It holds the router's configuration, its logs, the state of its processes, the output of monitor commands such as the status of the interfaces and, when RouterOS has crashed, the crash data. Create it while the problem is present, so that it shows the router in that state, and send it with your request through the [MikroTik support](https://mikrotik.com/support) page.

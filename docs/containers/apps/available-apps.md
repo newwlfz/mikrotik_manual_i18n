@@ -4,7 +4,7 @@ sidebar_position: 1
 title: "List of available Apps"
 description: 'Reference list of container apps that run on RouterOS, with a short description of each and the MikroTik hardware it suits.'
 source: https://manual.mikrotik.com/docs/containers/apps/available-apps
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 | App                   | Description                                                                                                                                                                                                                                                                                                                                                       |

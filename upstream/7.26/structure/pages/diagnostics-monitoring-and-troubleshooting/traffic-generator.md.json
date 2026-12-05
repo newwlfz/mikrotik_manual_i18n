@@ -4,8 +4,8 @@
   "local_path": "diagnostics-monitoring-and-troubleshooting/traffic-generator.md",
   "source_url": "https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-generator.md",
   "html_url": "https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-generator",
-  "md_sha256": "2721726e7f889a85f93076d7b15a63a3135de7b84f8f6e9b63eef814fd75df88",
-  "html_sha256": "621c78c15314f2992bc0b618db45c8ae841f0d5231ba9af55355d442d312fd8b",
+  "md_sha256": "3e21a44aa6d1cea2f7348f482e9f68c02948baa4cf3aabeee6f7d19f9cb6a7e5",
+  "html_sha256": "c2dc230a90a5fd3bc26c2047020d1b2a24af9024d6cfb54950bd29462421d21b",
   "body": {
     "html": {
       "lists": 1,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 1,
       "sup": 0,
-      "code": 61,
+      "code": 68,
       "wideTables": 0
     },
     "md": {

@@ -4,22 +4,22 @@
   "local_path": "getting-started/configuration-management/default-configurations.md",
   "source_url": "https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations.md",
   "html_url": "https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations",
-  "md_sha256": "d72ec7b25f7f7e9aab9e5f898eaaa297aa419da986db5f1e03964da25e49c8d1",
-  "html_sha256": "f09da8eb4cef0d001834e738b2b002b9bd4c69f552b460ea59bb4b29a0f18174",
+  "md_sha256": "fe478e95c2afb66cb2b67d576e335e32905ec9035e1504d2c859cb13a25e7f63",
+  "html_sha256": "775a8c75b47e221b183e5e84319ee2c29355117c9a8eecb1c9af0e6cc8e66747",
   "body": {
     "html": {
-      "lists": 24,
-      "listItems": 68,
+      "lists": 25,
+      "listItems": 71,
       "br": 8,
       "details": 0,
       "tables": 13,
       "sup": 0,
-      "code": 3,
+      "code": 20,
       "wideTables": 0
     },
     "md": {
-      "lists": 68,
-      "listItems": 68,
+      "lists": 71,
+      "listItems": 71,
       "br": 0,
       "details": 0,
       "tables": 13,
@@ -37,7 +37,12 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        71,
+        68
+      ]
+    }
   },
   "kind": "page",
   "tables": [

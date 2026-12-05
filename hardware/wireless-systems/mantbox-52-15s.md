@@ -2,7 +2,7 @@
 title: "MANTBox 52 15s"
 slug: /mantbox-52-15s
 source: https://manual.mikrotik.com/hardware/mantbox-52-15s
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 ![](/img/21d1564b6a37c38a.webp)

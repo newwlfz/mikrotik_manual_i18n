@@ -2,7 +2,7 @@
 title: "hAP lite TC"
 slug: /hap-lite-tc
 source: https://manual.mikrotik.com/hardware/hap-lite-tc
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 ![](/img/774474343643aa41.jpg)

@@ -7,7 +7,7 @@ tags:
   - 'switching'
   - 'vlan'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 These case studies show common RouterOS bridging and switching designs, including VLAN switching, IGMP and MLD snooping, spanning tree, loop protection, and switch-chip behavior. Use them as practical examples for Layer 2 deployments and troubleshooting.

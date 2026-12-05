@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-04T08:42:21.843Z",
+ "generated_at": "2026-12-05T08:37:22.630Z",
  "pages": {
   "https://manual.mikrotik.com/hardware/apa-1": {
    "apa-1.pdf": "https://manual.mikrotik.com/assets/files/apa-1-46b4045123399ec6545e14f1fd6ce9a0.pdf"
@@ -49,6 +49,124 @@
   },
   "https://manual.mikrotik.com/hardware/mant-series": {
    "mant-series.pdf": "https://manual.mikrotik.com/assets/files/mant-series-df9ad6870463f468b62db035d32bdc35.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/pwr-line-ap": {
+   "pwr-line-ap.pdf": "https://manual.mikrotik.com/assets/files/pwr-line-ap-3c17670e0eecf1811a8a7dd456e572ca.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/pwr-line-pro": {
+   "pwr-line-pro.pdf": "https://manual.mikrotik.com/assets/files/pwr-line-pro-b39d52dd4aa1401f19356f246ce9479e.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/pwr-line": {
+   "pwr-line.pdf": "https://manual.mikrotik.com/assets/files/pwr-line-26e90d94e90ff534db30648ef364a446.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/ccr1009-7g-1c-1s-plus-pc": {
+   "ccr1009-7g-1c-1s-plus-pc.pdf": "https://manual.mikrotik.com/assets/files/ccr1009-7g-1c-1s-plus-pc-ed98937b23077d285692bac9871f89e7.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/ccr1009-7g-1c-1s-plus": {
+   "ccr1009-7g-1c-1s-plus.pdf": "https://manual.mikrotik.com/assets/files/ccr1009-7g-1c-1s-plus-3bf1aecfa3a87edff1392ee44ed0b07d.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/ccr1009-7g-1c-pc": {
+   "ccr1009-7g-1c-pc.pdf": "https://manual.mikrotik.com/assets/files/ccr1009-7g-1c-pc-5b137581ef7d392564895a38a9be069f.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/ccr1016-12g": {
+   "ccr1016-12g.pdf": "https://manual.mikrotik.com/assets/files/ccr1016-12g-bcffd7a44ca5bd1943d8de36cf180957.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/ccr1016-12s-1s-plus": {
+   "ccr1016-12s-1s-plus.pdf": "https://manual.mikrotik.com/assets/files/ccr1016-12s-1s-plus-7f486b315dad255ab381823498c71164.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/ccr1036-12g-4s-series": {
+   "ccr1036-12g-4s-series.pdf": "https://manual.mikrotik.com/assets/files/ccr1036-12g-4s-series-45294314584f5b1c636144d26416bd5c.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/ccr1036-8g-2s-plus-series": {
+   "ccr1036-8g-2s-plus-series.pdf": "https://manual.mikrotik.com/assets/files/ccr1036-8g-2s-plus-series-4701cd8b8267413df831e91ecc941851.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/ccr1072-1g-8s-plus": {
+   "ccr1072-1g-8s-plus.pdf": "https://manual.mikrotik.com/assets/files/ccr1072-1g-8s-plus-5e1d10c5dc34b805a51c42004d4d9f6d.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/ccr2004-16g-2s-plus-pc": {
+   "ccr2004-16g-2s-plus-pc.pdf": "https://manual.mikrotik.com/assets/files/ccr2004-16g-2s-plus-pc-75eac26336ba8bfb5005e18c1c3fd33f.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/ccr2004-16g-2s-plus": {
+   "ccr2004-16g-2s-plus.pdf": "https://manual.mikrotik.com/assets/files/ccr2004-16g-2s-plus-fce68c6ade96560cfd56c14f1ca2bc70.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/ccr2004-1g-12s-plus-2xs": {
+   "ccr2004-1g-12s-plus-2xs.pdf": "https://manual.mikrotik.com/assets/files/ccr2004-1g-12s-plus-2xs-36704d1a98cc36a878dee14427dc2b2c.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/ccr2004-1g-2xs-pcie": {
+   "ccr2004-1g-2xs-pcie.pdf": "https://manual.mikrotik.com/assets/files/ccr2004-1g-2xs-pcie-a17f56c03d56c6d54f791c4f10dc0f0a.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/ccr2116-12g-4s-plus": {
+   "ccr2116-12g-4s-plus.pdf": "https://manual.mikrotik.com/assets/files/ccr2116-12g-4s-plus-9337c4bd7a3dbde6f2a1f6c9281191c0.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/ccr2216-1g-12xs-2xq": {
+   "ccr2216-1g-12xs-2xq.pdf": "https://manual.mikrotik.com/assets/files/ccr2216-1g-12xs-2xq-68796b73a262ef5ca18320f57eb20d3e.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/hex-lite": {
+   "hex-lite.pdf": "https://manual.mikrotik.com/assets/files/hex-lite-0de03d28029f185dcf59c4d1c977ae94.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/hex-poe-lite": {
+   "hex-poe-lite.pdf": "https://manual.mikrotik.com/assets/files/hex-poe-lite-a525a9215b01e949faac10f3072e1c89.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/hex-poe": {
+   "hex-poe.pdf": "https://manual.mikrotik.com/assets/files/hex-poe-2f5edcc9b1722016007068f3a6317967.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/hex-refresh": {
+   "hex-refresh.pdf": "https://manual.mikrotik.com/assets/files/hex-refresh-3278fe73169cfa45fcf76cf226a46b8b.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/hex-s-2025": {
+   "hex-s-2025.pdf": "https://manual.mikrotik.com/assets/files/hex-s-2025-98b9f31a0a48f9a98985db5886053014.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/hex-s": {
+   "hex-s.pdf": "https://manual.mikrotik.com/assets/files/hex-s-dba12f5dc574053224161edaf266f7f9.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/hex": {
+   "hex.pdf": "https://manual.mikrotik.com/assets/files/hex-5ce47cc07e4ed55188b488ead943dbb2.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/l009uigs-rm": {
+   "l009uigs-rm.pdf": "https://manual.mikrotik.com/assets/files/l009uigs-rm-3b1258237c3b33f182907e8a159863fa.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/powerbox-pro": {
+   "powerbox-pro.pdf": "https://manual.mikrotik.com/assets/files/powerbox-pro-f8099e0e5cd4fa2f6db25099bfe81051.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/powerbox": {
+   "powerbox.pdf": "https://manual.mikrotik.com/assets/files/powerbox-482000eb90347bc76c3c2f41f1130514.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/rb1100-series": {
+   "rb1100-series.pdf": "https://manual.mikrotik.com/assets/files/rb1100-series-95b337d8967f96ee048bb44c67fe375b.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/rb2011il-in": {
+   "rb2011il-in.pdf": "https://manual.mikrotik.com/assets/files/rb2011il-in-50e89ef096a0c917d7fff3a94e44078c.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/rb2011il-rm": {
+   "rb2011il-rm.pdf": "https://manual.mikrotik.com/assets/files/rb2011il-rm-28a4081be856eb022f2a8a315a7be465.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/rb2011ils-in": {
+   "rb2011ils-in.pdf": "https://manual.mikrotik.com/assets/files/rb2011ils-in-72843abd687e1e79b3680b3d58e04626.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/rb2011uias-in": {
+   "rb2011uias-in.pdf": "https://manual.mikrotik.com/assets/files/rb2011uias-in-d970b19c179e2c9fa4aee3593ac8d188.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/rb2011uias-rm": {
+   "rb2011uias-rm.pdf": "https://manual.mikrotik.com/assets/files/rb2011uias-rm-18cd0c183ddf7576ce1765eeba36f87c.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/rb3011uias-rm": {
+   "rb3011uias-rm.pdf": "https://manual.mikrotik.com/assets/files/rb3011uias-rm-3552713c3adc44e39488b4b929de7427.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/rb4011igs-plus-rm": {
+   "rb4011igs-plus-rm.pdf": "https://manual.mikrotik.com/assets/files/rb4011igs-plus-rm-dc6d54426d19387266a22ea717f6244e.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/rb5009ug-plus-s-plus-in": {
+   "rb5009ug-plus-s-plus-in.pdf": "https://manual.mikrotik.com/assets/files/rb5009ug-plus-s-plus-in-f34911ea866813291420e303794aeb64.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/rb5009upr-plus-s-plus-in": {
+   "rb5009upr-plus-s-plus-in.pdf": "https://manual.mikrotik.com/assets/files/rb5009upr-plus-s-plus-in-2913317389d1fc5ef2e476a22d3b52b3.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/rb5009upr-plus-s-plus-out": {
+   "rb5009upr-plus-s-plus-out.pdf": "https://manual.mikrotik.com/assets/files/rb5009upr-plus-s-plus-out-fd77ee39d2cc5e218039daaab3a7cb8c.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/rose-data-server": {
+   "rose-data-server.pdf": "https://manual.mikrotik.com/assets/files/rose-data-server-cfc3682039f5697828ed466251ecc33f.pdf",
+   "rds-tray-sticker-set.pdf": "https://manual.mikrotik.com/assets/files/rds-tray-sticker-set-321bec8e5d4d6671e9f982018c3e5e4d.pdf"
   },
   "https://manual.mikrotik.com/hardware/cube-60g-ac": {
    "cube-60g-ac.pdf": "https://manual.mikrotik.com/assets/files/cube-60g-ac-0575326476d89f7f1ddf08a17bccceb7.pdf"

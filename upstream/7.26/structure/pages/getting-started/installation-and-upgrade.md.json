@@ -4,15 +4,15 @@
   "local_path": "getting-started/installation-and-upgrade.md",
   "source_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade.md",
   "html_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade",
-  "md_sha256": "69bedea2fa1bf4e37448705c562015ef956999e59b1b8996cd14dcd6a6b1ddb1",
-  "html_sha256": "d703af9666157b494641b61a254660d46ea4e3e7c91f581d25c9d1fb5e70ef92",
+  "md_sha256": "b7ae94a7a7eaf1ff3f5b26b2d535efef377f8400a2407c83819d0a6cce74c72a",
+  "html_sha256": "0e10657d2feb0a3251ee1772d094c7091a0047e2593828d4af02e37d954bd7ce",
   "body": {
     "html": {
       "lists": 0,
       "listItems": 0,
       "br": 0,
       "details": 0,
-      "tables": 0,
+      "tables": 1,
       "sup": 0,
       "code": 0,
       "wideTables": 0
@@ -22,7 +22,7 @@
       "listItems": 0,
       "br": 0,
       "details": 0,
-      "tables": 0,
+      "tables": 1,
       "sup": 0,
       "code": 0,
       "wideTables": 0
@@ -40,6 +40,15 @@
     "flags": {}
   },
   "kind": "page",
-  "tables": [],
+  "tables": [
+    {
+      "index": 0,
+      "rows": 7,
+      "cols": 3,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
   "unaligned": []
 }

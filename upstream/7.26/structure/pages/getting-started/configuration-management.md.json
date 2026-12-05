@@ -4,22 +4,22 @@
   "local_path": "getting-started/configuration-management.md",
   "source_url": "https://manual.mikrotik.com/docs/getting-started/configuration-management.md",
   "html_url": "https://manual.mikrotik.com/docs/getting-started/configuration-management",
-  "md_sha256": "940c338e3875950abcfc8801f0f9b76596be41ba3be1529a66b45b44f7080251",
-  "html_sha256": "ff3cd134afebbae773cdbe0991584048751174fd3880d8cbd23fd26b9dac8de3",
+  "md_sha256": "e0900d74001230dca5797518775919a0de22891c713e2c284719c1fec304cd91",
+  "html_sha256": "08ef40b1f8c22059e60e27fae5358450e93ec87c3fe9c562e8657893322ea55c",
   "body": {
     "html": {
       "lists": 7,
-      "listItems": 28,
+      "listItems": 29,
       "br": 0,
       "details": 0,
       "tables": 2,
       "sup": 0,
-      "code": 77,
+      "code": 79,
       "wideTables": 0
     },
     "md": {
-      "lists": 28,
-      "listItems": 28,
+      "lists": 29,
+      "listItems": 29,
       "br": 0,
       "details": 0,
       "tables": 2,
@@ -37,7 +37,12 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        29,
+        28
+      ]
+    }
   },
   "kind": "page",
   "tables": [

@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/wifi/network.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/network.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/network",
-  "md_sha256": "feaf2ae3c97376ad6ce6657e44753e81865a5d973b41da5586a896735b6cb55f",
-  "html_sha256": "e1621c197e357ba2c59b2e9e81612441f4ad37eaa8630922375d56803b8bc6c8",
+  "md_sha256": "4d209b255af228ca83fe8bbb00a766cc9a236611a0f1f4b7cc7895df93eb9cf9",
+  "html_sha256": "f85d0fc965f3c0c76ca42b9312766a469f59b13b9a732ecb386980aab958d906",
   "body": {
     "html": {
       "lists": 0,
@@ -14,12 +14,12 @@
       "details": 0,
       "tables": 2,
       "sup": 0,
-      "code": 0,
+      "code": 1,
       "wideTables": 0
     },
     "md": {
-      "lists": 0,
-      "listItems": 0,
+      "lists": 13,
+      "listItems": 13,
       "br": 0,
       "details": 0,
       "tables": 0,

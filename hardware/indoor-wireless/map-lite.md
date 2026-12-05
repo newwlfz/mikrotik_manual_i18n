@@ -2,7 +2,7 @@
 title: "mAP lite"
 slug: /map-lite
 source: https://manual.mikrotik.com/hardware/map-lite
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 ![](/img/6658174a5e9f471e.jpg)

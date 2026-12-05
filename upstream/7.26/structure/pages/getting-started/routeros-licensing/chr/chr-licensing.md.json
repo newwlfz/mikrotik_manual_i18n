@@ -4,22 +4,22 @@
   "local_path": "getting-started/routeros-licensing/chr/chr-licensing.md",
   "source_url": "https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing.md",
   "html_url": "https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing",
-  "md_sha256": "7ed3cdfb250e0856a6bb8f39b5c3cec9cd746499713366e1ceb1d988b809d40b",
-  "html_sha256": "74a0962a5c0e307e82c5789ed4a5b3bee2a9d8fb7be6798629fccc73f372a6d1",
+  "md_sha256": "0e7f6afc3b81289e09876ad8b0f924b8ce466c6b5ae47703cd11ca6344ce29ec",
+  "html_sha256": "5204e7be9e3a1120d98d0980bd8649722b41cc90f9a6fa937e27869aeb52aa54",
   "body": {
     "html": {
-      "lists": 20,
-      "listItems": 65,
+      "lists": 15,
+      "listItems": 62,
       "br": 0,
       "details": 0,
       "tables": 2,
       "sup": 0,
-      "code": 7,
+      "code": 18,
       "wideTables": 0
     },
     "md": {
-      "lists": 65,
-      "listItems": 65,
+      "lists": 62,
+      "listItems": 62,
       "br": 0,
       "details": 0,
       "tables": 2,
@@ -37,23 +37,22 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        62,
+        65
+      ]
+    }
   },
   "kind": "page",
   "tables": [
     {
       "index": 0,
       "rows": 6,
-      "cols": 4,
+      "cols": 3,
       "official_wide": false,
       "md_wide": false,
-      "cells": [
-        {
-          "row": 5,
-          "col": 3,
-          "html": "You can evaluate higher performance levels (P1, P10, or P-Unlimited) by using a 60-day trial. <br/>A registered <a href=\"https://mikrotik.com\" target=\"_blank\" rel=\"noopener noreferrer\">MikroTik.com</a> account is required. From the CHR instance, you can request a trial license. This associates the instance System ID with your MikroTik account and enables license management and purchases.<br/>All paid license levels are available for trial. The trial period is valid for 60 days from activation.<br/>After expiration, the license status changes to <strong>\"Limited upgrades\"</strong>, meaning RouterOS cannot be upgraded.<br/>If you intend to purchase the license, complete the purchase before the trial expires. If no purchase is made within 2 months after expiration, the CHR instance is removed from your MikroTik account. In that case, a new CHR installation is required.<br/>To request a trial license, run the following command on the CHR instance: <a href=\"/docs/cli-reference/system/license/renew/\"><code>/system/license/renew</code></a>. You are prompted to enter your MikroTik.com account username and password. (<em><a href=\"/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters/\">sensitive</a></em>)."
-        }
-      ]
+      "cells": []
     },
     {
       "index": 1,

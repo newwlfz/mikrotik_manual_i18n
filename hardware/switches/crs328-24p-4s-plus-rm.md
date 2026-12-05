@@ -2,7 +2,7 @@
 title: "CRS328-24P-4S+RM"
 slug: /crs328-24p-4s-plus-rm
 source: https://manual.mikrotik.com/hardware/crs328-24p-4s-plus-rm
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 ![](/img/7e3f0e1ac8101182.jpg)

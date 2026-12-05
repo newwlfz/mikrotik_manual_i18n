@@ -2,7 +2,7 @@
 title: "cAP ac"
 slug: /cap-ac
 source: https://manual.mikrotik.com/hardware/cap-ac
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 ![](/img/66e65ebbae205af4.jpg)

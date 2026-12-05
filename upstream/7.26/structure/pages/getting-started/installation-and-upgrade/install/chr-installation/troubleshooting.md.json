@@ -4,22 +4,22 @@
   "local_path": "getting-started/installation-and-upgrade/install/chr-installation/troubleshooting.md",
   "source_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/troubleshooting.md",
   "html_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/troubleshooting",
-  "md_sha256": "02f904ff932924c4a49ac60b7ee7ba31539eb730186e06722219e5fb84fac34d",
-  "html_sha256": "2cdd10481c05f3203e8d46c1b459b01a80a87cd9ccade9a3fd317d7d6b8af7bb",
+  "md_sha256": "8e1952aa864f26e57d1479cb8a0484e7a3e14b5f8f87d597a7b443b1b17173dc",
+  "html_sha256": "f89ad989c19454fc1a66e6a3a994d93e5cc8f01983982640495a53add91fc221",
   "body": {
     "html": {
-      "lists": 4,
-      "listItems": 6,
+      "lists": 2,
+      "listItems": 4,
       "br": 0,
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 0,
+      "code": 1,
       "wideTables": 0
     },
     "md": {
-      "lists": 6,
-      "listItems": 6,
+      "lists": 4,
+      "listItems": 4,
       "br": 0,
       "details": 0,
       "tables": 0,
@@ -37,7 +37,12 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        4,
+        6
+      ]
+    }
   },
   "kind": "page",
   "tables": [],

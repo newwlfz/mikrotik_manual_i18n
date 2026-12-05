@@ -3,7 +3,7 @@ title: "Documentation updates - August 20, 2026"
 date: 2026-08-20T00:00:00.000Z
 slug: /changelog-2026-08-20
 source: https://manual.mikrotik.com/changelog/changelog-2026-08-20
-captured_at: '2026-12-04T08:16:13.267Z'
+captured_at: '2026-12-05T08:28:45.282Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog

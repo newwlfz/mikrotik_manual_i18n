@@ -2,7 +2,7 @@
 title: "RBFTC11"
 slug: /rbftc11
 source: https://manual.mikrotik.com/hardware/rbftc11
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/rbftc11-ad396a5d1d70477c9ab34c45be74f70b.pdf" target="_blank" rel="noopener">PDF file</a>.

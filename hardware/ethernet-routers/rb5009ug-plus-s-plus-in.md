@@ -2,8 +2,10 @@
 title: "RB5009UG+S+IN"
 slug: /rb5009ug-plus-s-plus-in
 source: https://manual.mikrotik.com/hardware/rb5009ug-plus-s-plus-in
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
+
+This guide can be downloaded as a <a href="/assets/files/rb5009ug-plus-s-plus-in-f34911ea866813291420e303794aeb64.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 ![](/img/de416873eea75cb9.jpg)
 
@@ -67,8 +69,8 @@ The device is designed to use indoors and it can be mounted on the wall, or it c
 - Use provided screws to secure the device to the wall;
 - Based on the wall material you can use a drill bit and provided dowels.
 
-The device has no protection from water contamination, please ensure the placement of the device in a dry and ventilated environment.
-We recommend Cat6 cables for our devices.
+The device has no protection from water contamination. Install it in a dry and ventilated environment.
+Use Cat6 cables.
 *The mounting and configuration of this device should be done by a qualified person.*
 
 ## Rackmount

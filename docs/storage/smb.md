@@ -6,7 +6,7 @@ description: 'RouterOS includes a built-in SMB server for file sharing over SMB/
 tags:
   - 'smb'
 source: https://manual.mikrotik.com/docs/storage/smb
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 RouterOS includes an **SMB server** for sharing folders of the router with network clients, and an **SMB client** that mounts remote SMB shares as disks. Both are part of the base system; the [Storage package](/docs) is not needed.

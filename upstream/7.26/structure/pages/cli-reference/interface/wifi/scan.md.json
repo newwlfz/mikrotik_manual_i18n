@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/wifi/scan.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/scan.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/scan",
-  "md_sha256": "1f2f079c6556e7108da3bad1e3956bc3362e4ea86f04fae24c3a81aa77050f85",
-  "html_sha256": "b11ed1a3cada210d522f9facee0a87abbb1de7a55429c52588ee47c663a04093",
+  "md_sha256": "2622a107d6d2c85134a3d75807859635a40e65a09f8a13bc9cc2d00af01afb71",
+  "html_sha256": "f0c72d07e818186a0dcf8f0f108822f46728e5eb713f3bb867ba8cf4274fca97",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 3,
       "sup": 0,
-      "code": 0,
+      "code": 3,
       "wideTables": 0
     },
     "md": {

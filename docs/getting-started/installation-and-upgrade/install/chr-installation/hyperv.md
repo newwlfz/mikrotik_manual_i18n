@@ -2,29 +2,36 @@
 sidebar_key: "getting-started/installation-and-upgrade/install/chr-installation/hyperv"
 sidebar_position: 4
 title: "CHR: Hyper-V Installation"
-description: 'This page documents the installation of MikroTik RouterOS CHR on Microsoft Hyper-V, detailing supported network adapters (synthetic and legacy) and disk controllers (IDE for system disks, SCSI for secondary ones), with a link to Hyper-V documentation.'
+description: 'Run MikroTik CHR on Microsoft Hyper-V: use a Generation 1 virtual machine with the VHDX image on an IDE controller, the supported network adapters (synthetic and legacy) and disk controllers, and VLAN configuration.'
+tags:
+  - 'chr'
+  - 'hyper-v'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/hyperv
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
-## Supported Network and Disk Interfaces
+Create the virtual machine as described in [CHR: Installation](/docs/cli-reference/system/package/update/install), with the VHDX image from the
+download page. Only Generation 1 virtual machines are supported.
 
-### Microsoft Hyper-V
+## Supported network adapters and disk controllers
 
-**Network adapter:**
+Network adapters:
 
 - Network adapter (synthetic)
-- Legacy Network adapter
+- Legacy network adapter
 
-**Disk controller:**
+Disk controllers:
 
 - IDE
 - SCSI
 
-> **Note:** On Hyper-V, SCSI controllers types are supported only for secondary disks. The system disk image must be attached to an IDE controller.
+Attach the system disk image to an IDE controller. Hyper-V SCSI controllers are supported only for
+additional disks.
 
-#### Hyper-V
+## Virtual networks
 
-**Hyper-V documentation:**
-
-- https://technet.microsoft.com/en-us/library/cc816585(v=ws.10).aspx#Anchor_2
+- Microsoft: [Create and configure a virtual switch with Hyper-V](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines),
+  and for older hosts
+  [Configuring Virtual Networks](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc816585(v=ws.10))
+  (Windows Server 2008 R2).
+- For VLANs on the CHR, see [CHR: Troubleshooting](/docs/getting-started/installation-and-upgrade/install/chr-installation/troubleshooting).

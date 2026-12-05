@@ -2,7 +2,7 @@
 title: "Quick Guide - RBFTC11"
 slug: /quick-guide-rbftc11
 source: https://manual.mikrotik.com/hardware/quick-guide-rbftc11
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-rbftc11-73e7727f88ebe9d756b103cc058b1167.pdf" target="_blank" rel="noopener">PDF file</a>.

@@ -8,7 +8,7 @@ tags:
   - 'container'
   - 'https'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-haproxy
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 [HAProxy](https://www.haproxy.org/) is a reverse proxy and load balancer. In a container, it sits between users and the services that other containers run, so that those services are not exposed to the network directly. HAProxy can also terminate HTTPS for them.
@@ -17,9 +17,9 @@ This guide first runs HAProxy with a minimal HTTP configuration, then adds HTTPS
 
 ## Summary
 
-Read the [container](/docs/user-guides) guide first, especially the [disclaimer](/docs/user-guides#disclaimer) and the [requirements](/docs/user-guides#requirements): the `container` package must be installed and containers enabled in device-mode.
+Read the [container](/docs/user-guides/) guide first, especially the [disclaimer](/docs/user-guides/#disclaimer) and the [requirements](/docs/user-guides/#requirements): the `container` package must be installed and containers enabled in device-mode.
 
-The examples use the [container network](/docs/user-guides#bridge-with-nat) of the container guide: the veth interface `veth1` with the address `172.17.0.2`, and a disk named `disk1`. Containers that use the same veth interface share its address, so HAProxy reaches a backend on `veth1` at `172.17.0.2` and the backend's port.
+The examples use the [container network](/docs/user-guides/#bridge-with-nat) of the container guide: the veth interface `veth1` with the address `172.17.0.2`, and a disk named `disk1`. Containers that use the same veth interface share its address, so HAProxy reaches a backend on `veth1` at `172.17.0.2` and the backend's port.
 
 The examples upload files to the router with SFTP; the SSH [service](/docs/system-information-and-utilities/services) must be enabled.
 
@@ -73,7 +73,7 @@ The examples upload files to the router with SFTP; the SSH [service](/docs/syste
    /container/start [find where name=haproxy]
    ```
 
-To reach HAProxy from the LAN or the internet, forward ports 80 and 443 to `172.17.0.2`, as the [Bridge with NAT](/docs/user-guides#bridge-with-nat) example does for another port.
+To reach HAProxy from the LAN or the internet, forward ports 80 and 443 to `172.17.0.2`, as the [Bridge with NAT](/docs/user-guides/#bridge-with-nat) example does for another port.
 
 ## HTTPS with Certbot
 

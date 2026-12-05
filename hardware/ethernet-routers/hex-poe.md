@@ -2,8 +2,10 @@
 title: "hEX PoE"
 slug: /hex-poe
 source: https://manual.mikrotik.com/hardware/hex-poe
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
+
+This guide can be downloaded as a <a href="/assets/files/hex-poe-2f5edcc9b1722016007068f3a6317967.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 ![](/img/5aab95e63cc4bcf0.jpg)
 
@@ -42,7 +44,7 @@ This device is designed for use indoors by placing it on the flat surface or mou
 
 ![](/img/fe1d555e6cb0e6db.webp)
 
-When mounting on the wall, please ensure that the cable feed is pointing downwards. We recommend using Cat6 cable for our devices. The IP rating scale for this device is IPX0.
+When mounting on the wall, ensure that the cable feed is pointing downwards. Use Cat6 cable. The IP rating of this device is IPX0.
 
 Warning! This equipment should be installed and operated with a minimum distance of 20 cm between the device and your body. The operation of this equipment in the residential environment could cause radio interference.
 

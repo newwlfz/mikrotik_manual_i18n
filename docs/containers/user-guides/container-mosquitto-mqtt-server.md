@@ -7,7 +7,7 @@ tags:
   - 'mqtt'
   - 'container'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-mosquitto-mqtt-server
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 ## Introduction
@@ -22,7 +22,7 @@ The image is [eclipse-mosquitto on Docker Hub](https://hub.docker.com/_/eclipse-
 
 ## Summary
 
-Read the [container](/docs/user-guides) guide first, especially the [disclaimer](/docs/user-guides#disclaimer) and the [requirements](/docs/user-guides#requirements): the `container` package must be installed and containers enabled in device-mode.
+Read the [container](/docs/user-guides/) guide first, especially the [disclaimer](/docs/user-guides/#disclaimer) and the [requirements](/docs/user-guides/#requirements): the `container` package must be installed and containers enabled in device-mode.
 
 The example uses the router's own storage. The mosquitto image is small, so a device with 128 MB of storage, such as the [RB1100AHx4](https://mikrotik.com/product/rb1100ahx4), has room for it.
 
@@ -73,7 +73,7 @@ The broker reads its configuration from `/mosquitto/config/mosquitto.conf`. Moun
 
 ### Image
 
-This example downloads the image from Docker Hub (see [Registry](/docs/user-guides#registry)); you can also import it from a [.tar](/docs/user-guides#option-b-import-image-from-pc) file. Set the directory where the downloaded image is extracted:
+This example downloads the image from Docker Hub (see [Registry](/docs/user-guides/#registry)); you can also import it from a [.tar](/docs/user-guides/#option-b-import-image-from-pc) file. Set the directory where the downloaded image is extracted:
 
 ```routeros
 /container/config/set tmpdir=pull

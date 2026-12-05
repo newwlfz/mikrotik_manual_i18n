@@ -4,8 +4,8 @@
   "local_path": "wireless/wifi-ac.md",
   "source_url": "https://manual.mikrotik.com/docs/wireless/wifi-ac.md",
   "html_url": "https://manual.mikrotik.com/docs/wireless/wifi-ac",
-  "md_sha256": "12b78f8db190dafd9c18249fe16eaf42dd7178f8467e5aa6c2e1f92ffd78ca2f",
-  "html_sha256": "a8870f5be3220c8349b5f40e153eefd0e784e4822e5151b8fbc98eec7c36decc",
+  "md_sha256": "9fefbe583909a2045c6f0c1e6fa5f1e940d02421af331c35f1934632c883e42a",
+  "html_sha256": "e909f37503310e358cd07958d7d2061861120e850b488742a1fe2ea06f9e8f43",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 1,
       "sup": 0,
-      "code": 14,
+      "code": 13,
       "wideTables": 0
     },
     "md": {

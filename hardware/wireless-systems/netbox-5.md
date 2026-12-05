@@ -2,7 +2,7 @@
 title: "NetBox 5"
 slug: /netbox-5
 source: https://manual.mikrotik.com/hardware/netbox-5
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 ## [NetBox 5](https://mikrotik.com/product/RB911G-5HPacD-NB) (RB911G-5HPacD-NB)

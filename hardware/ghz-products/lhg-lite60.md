@@ -2,7 +2,7 @@
 title: "LHG Lite60"
 slug: /lhg-lite60
 source: https://manual.mikrotik.com/hardware/lhg-lite60
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/lhg-lite60-78d98dce5497554c58a20e9c0f69791e.pdf" target="_blank" rel="noopener">PDF file</a>.

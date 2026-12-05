@@ -2,7 +2,7 @@
 title: "RB4011iGS+5HacQ2HnD-IN"
 slug: /rb4011igs-plus-5hacq2hnd-in
 source: https://manual.mikrotik.com/hardware/rb4011igs-plus-5hacq2hnd-in
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 ![](/img/de2251b3df2b7d46.jpg)

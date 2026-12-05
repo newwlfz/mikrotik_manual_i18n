@@ -2,7 +2,7 @@
 title: "RBM11G"
 slug: /rbm11g
 source: https://manual.mikrotik.com/hardware/rbm11g
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 ![](/img/90ba1c400fce0f3e.webp)

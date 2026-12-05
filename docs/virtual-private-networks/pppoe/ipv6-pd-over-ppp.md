@@ -8,7 +8,7 @@ tags:
   - 'dhcpv6'
   - 'ppp'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/ipv6-pd-over-ppp
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 A PPP server can give each user an IPv6 prefix for the network behind the user's router. This is DHCPv6 prefix delegation (PD) over the PPP link: when a user connects, the server adds a dynamic [DHCPv6 server](../../../network-management/dhcp/dhcpv6-server/) on the interface of the user, and the router of the user asks it for a prefix with a DHCPv6 client.

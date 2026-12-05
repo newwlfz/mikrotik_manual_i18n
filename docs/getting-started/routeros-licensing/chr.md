@@ -1,25 +1,21 @@
 ---
 sidebar_key: "getting-started/routeros-licensing/chr"
 title: "Cloud Hosted Router, CHR"
-description: 'Cloud Hosted Router (CHR) is a virtualized RouterOS edition for x86_64 environments, offering core routing, firewall, VPN, and management features with guides for installation and licensing.'
+description: 'Cloud Hosted Router (CHR) is RouterOS for virtual machines and cloud instances on x86_64 and ARM64 hosts. This section links the CHR licensing and installation guides.'
 tags:
   - 'licensing'
 source: https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
-Cloud Hosted Router (CHR) is a virtualized edition of RouterOS designed to run on x86_64 virtual environments. It provides the same core routing, firewall, VPN, and management features available on MikroTik hardware devices.
+Cloud Hosted Router (CHR) is the edition of RouterOS that runs as a virtual machine or a cloud
+instance. It provides the same core routing, firewall, VPN and management features as RouterOS on
+MikroTik hardware. Its license is bound to the CHR System ID, and the free license level limits the
+speed at which each interface sends.
 
-This section covers CHR installation, deployment, and licensing.
+## Guides
 
-### CHR Licensing
-
-Explains System ID based licensing, CHR activation, and licensing options for virtual environments.
-
-[CHR Licensing Guide](/docs/getting-started/routeros-licensing/chr/chr-licensing)
-
-### CHR Installation
-
-Covers CHR deployment and installation on supported virtualization platforms.
-
-[CHR Installation Guide](/docs/getting-started/installation-and-upgrade/install/chr-installation)
+- [CHR licensing](/docs/getting-started/routeros-licensing/chr/chr-licensing): license levels, the free trial, renewal, upgrades and license
+  transfer.
+- [CHR installation](/docs/getting-started/installation-and-upgrade/install/chr-installation): deployment on the
+  supported virtualization and cloud platforms.

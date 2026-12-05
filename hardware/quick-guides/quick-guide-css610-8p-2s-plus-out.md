@@ -2,7 +2,7 @@
 title: "Quick Guide - CSS610-8P-2S+OUT"
 slug: /quick-guide-css610-8p-2s-plus-out
 source: https://manual.mikrotik.com/hardware/quick-guide-css610-8p-2s-plus-out
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-css610-8p-2s-plus-out-95a2917af34a67ed063146681eacd908.pdf" target="_blank" rel="noopener">PDF file</a>.

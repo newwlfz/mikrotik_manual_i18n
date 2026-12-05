@@ -4150,6 +4150,10 @@
       {
         "href": "/docs/cli-reference/interface/wifi/",
         "command": "/interface/wifi"
+      },
+      {
+        "href": "/docs/cli-reference/certificate/",
+        "command": "/certificate"
       }
     ],
     "wireless/user-guides/wireless-station-modes": [
@@ -4510,6 +4514,10 @@
       {
         "href": "/docs/cli-reference/interface/bridge/",
         "command": "/interface/bridge"
+      },
+      {
+        "href": "/docs/cli-reference/interface/list/member/",
+        "command": "/interface/list/member"
       },
       {
         "href": "/docs/cli-reference/ip/dhcp-client/",

@@ -131,7 +131,7 @@ To better understand the underlying principles of Controlling Bridge and Port Ex
 
 |  |  |
 | :-- | :-- |
-| <img decoding="async" loading="lazy" alt="CB Unicast 3" src="/assets/images/controller-bridge-and-port-extender-02-c9b2dd45ed582b2c8780f52805fd11bc.webp" width="822" height="613"/><br/> |  |
+| <img decoding="async" loading="lazy" alt="CB Unicast 3" src="/img/0b036b8c3624374c.webp" width="822" height="613"/><br/> |  |
 
 ![CB Broadcast 2](/img/c463f4757394bb7b.webp) 
 

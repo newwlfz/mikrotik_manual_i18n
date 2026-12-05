@@ -4,25 +4,25 @@
   "local_path": "wireless/abgn/nv2.md",
   "source_url": "https://manual.mikrotik.com/docs/wireless/abgn/nv2.md",
   "html_url": "https://manual.mikrotik.com/docs/wireless/abgn/nv2",
-  "md_sha256": "e472f67ea0d1d585f63b3f5acf7e3ec9d405a0c3f26cecec266764d1c8f06f17",
-  "html_sha256": "7b26353f4ce7dc7621bff32eaa6de3616db1b8230c8f1dc3294d3ae6ac40c8ad",
+  "md_sha256": "4f36da652a5c721a8350e6a8353a09ec92ffbc8cfba819c5bd7d39796553e8e8",
+  "html_sha256": "438c6db11352ee4f274058a03ff62cce1e893a4126b7ef9540bf9bfc81f6de0c",
   "body": {
     "html": {
       "lists": 15,
-      "listItems": 61,
+      "listItems": 67,
       "br": 0,
       "details": 0,
-      "tables": 2,
+      "tables": 1,
       "sup": 0,
-      "code": 1,
+      "code": 47,
       "wideTables": 0
     },
     "md": {
-      "lists": 61,
-      "listItems": 61,
+      "lists": 67,
+      "listItems": 67,
       "br": 0,
       "details": 0,
-      "tables": 2,
+      "tables": 1,
       "sup": 0,
       "code": 0,
       "wideTables": 0
@@ -37,20 +37,21 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        67,
+        61
+      ],
+      "tables": [
+        1,
+        2
+      ]
+    }
   },
   "kind": "page",
   "tables": [
     {
       "index": 0,
-      "rows": 10,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": []
-    },
-    {
-      "index": 1,
       "rows": 8,
       "cols": 3,
       "official_wide": false,

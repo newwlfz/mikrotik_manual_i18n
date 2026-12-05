@@ -2,7 +2,7 @@
 title: "R11e series"
 slug: /r11e-series
 source: https://manual.mikrotik.com/hardware/r11e-series
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 ![](/img/12c9810b3d1b4f4a.webp) ![](/img/87aa80d03beafd23.webp)

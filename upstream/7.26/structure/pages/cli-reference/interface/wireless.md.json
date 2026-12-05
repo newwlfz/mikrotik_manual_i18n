@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/wireless.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wireless.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wireless",
-  "md_sha256": "3af0f37ec4ec2f3100e091daa396c8a6375f544f8540da3424269c970d9589ba",
-  "html_sha256": "8bf5aff20eecec9e7902f18c70bff2dc38dfa9620980f03a98a771bdb51497bf",
+  "md_sha256": "6f05664e1d93b152bd6da099b46c7b22377750f75274df67f8496b4607ec6a9f",
+  "html_sha256": "5736d0202b82f9983db7ea7817a5f9622e3e34c384f709d527defe2316b0c7d0",
   "body": {
     "html": {
       "lists": 0,
@@ -14,12 +14,12 @@
       "details": 0,
       "tables": 3,
       "sup": 0,
-      "code": 0,
+      "code": 2,
       "wideTables": 0
     },
     "md": {
-      "lists": 0,
-      "listItems": 0,
+      "lists": 68,
+      "listItems": 68,
       "br": 0,
       "details": 0,
       "tables": 0,

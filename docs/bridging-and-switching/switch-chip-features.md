@@ -8,7 +8,7 @@ tags:
   - 'port-mirroring'
   - 'vlan'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/switch-chip-features
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 ---

@@ -2,7 +2,7 @@
 title: "hAP be³ Media"
 slug: /hap-be-media
 source: https://manual.mikrotik.com/hardware/hap-be-media
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 ![hAP be³ Media](/img/8d968a1e825ffb76.webp)

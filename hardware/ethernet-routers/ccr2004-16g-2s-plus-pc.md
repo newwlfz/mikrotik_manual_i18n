@@ -2,8 +2,10 @@
 title: "CCR2004-16G-2S+PC"
 slug: /ccr2004-16g-2s-plus-pc
 source: https://manual.mikrotik.com/hardware/ccr2004-16g-2s-plus-pc
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
+
+This guide can be downloaded as a <a href="/assets/files/ccr2004-16g-2s-plus-pc-75eac26336ba8bfb5005e18c1c3fd33f.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 ![](/img/ea609dae5237f4bc.jpg)
 
@@ -86,7 +88,7 @@ The device is designed to use indoors and it can be mounted in a rackmount enclo
 - Attach rack ears to both sides of the device and tighten four screws to secure them in place, as shown in the picture to the right;
 - Place the device in rackmount enclosure and align with the holes so that the device fits conveniently;
 - Tighten screws to secure it in place.
-The device has no protection from water contamination, please ensure the placement of the device in a dry and ventilated environment. We recommend Cat6 cables for our devices.
+The device has no protection from water contamination. Install it in a dry and ventilated environment. Use Cat6 cables.
 
 ## Included Parts
 
@@ -135,3 +137,7 @@ CAN ICES-003 (B) / NMB-003 (B)
 | (EN) Product Power Input Options (DE) Produkt Stromquellen Optionen (FR) Options d'entrée d'alimentation du produit (IT) Opzioni di ingresso alimentazione del prodotto (ES) Opciones de entrada de energía del producto (RU) Варианты входной мощности продукта | (EN) DC Adapter Output Specification, (V/A) (DE) Ausgangsspezifikationen des Gleichstromadapters, (V/A) (FR) Spécifications de sortie de l'adaptateur de courant continu, (V/A) (IT) Specifiche di uscita dell'adattatore di corrente continua, (V/A) (ES) Especificaciones de salida del adaptador de corriente continua, (V/A) (RU) Выходные характеристики адаптера постоянного тока, (В/А) | (EN) IP class of the enclosure (DE) IP-Klasse des Gehäuses (FR) Classe IP du boîtier (IT) Classe IP della custodia (ES) Clase de IP del recinto (RU) Класс защиты корпуса IP | (EN) Operating Temperature (DE)Betriebstemperatur (FR) température de fonctionnement (IT) temperatura di esercizio (ES) Temperatura de funcionamiento (RU) Рабочая Температура | |
 | Voltage, V | Current, A | | | |
 | DC Jack (36 - 57 V DC) 2-pin terminal (36 - 57 V DC) | 48 | 0.9 | IP20 | ±0°..+60°C |
+
+## Safety notice
+
+To avoid pollution of the environment, please separate the device from household waste and dispose of it in a safe manner, such as in designated waste disposal sites. Familiarize yourself with the procedures for the proper transportation of the equipment to the designated disposal sites in your area.

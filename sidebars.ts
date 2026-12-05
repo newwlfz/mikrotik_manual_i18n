@@ -86,7 +86,7 @@ const sidebars: SidebarsConfig = {
                     {
                       "type": "doc",
                       "id": "getting-started/installation-and-upgrade/install/chr-installation/esxi",
-                      "label": "CHR: VMWare ESXi Installation",
+                      "label": "CHR: VMware ESXi Installation",
                       "key": "getting-started/installation-and-upgrade/install/chr-installation/esxi"
                     },
                     {
@@ -204,7 +204,7 @@ const sidebars: SidebarsConfig = {
             {
               "type": "doc",
               "id": "getting-started/configuration-management/default-configuration-passwords",
-              "label": "Default Configuration Passwords",
+              "label": "Default configuration passwords",
               "key": "getting-started/configuration-management/default-configuration-passwords"
             },
             {
@@ -967,13 +967,13 @@ const sidebars: SidebarsConfig = {
             {
               "type": "doc",
               "id": "wireless/abgn/hwmpplus-mesh",
-              "label": "HWMPplus mesh",
+              "label": "HWMP+ mesh",
               "key": "wireless/abgn/hwmpplus-mesh"
             },
             {
               "type": "doc",
               "id": "wireless/abgn/interworking-profiles",
-              "label": "Interworking Profiles",
+              "label": "Interworking profiles",
               "key": "wireless/abgn/interworking-profiles"
             },
             {
@@ -991,19 +991,19 @@ const sidebars: SidebarsConfig = {
             {
               "type": "doc",
               "id": "wireless/abgn/vlans-on-wireless",
-              "label": "VLANs on Wireless",
+              "label": "VLANs on wireless",
               "key": "wireless/abgn/vlans-on-wireless"
             },
             {
               "type": "doc",
               "id": "wireless/abgn/wireless-interface",
-              "label": "Wireless Interface",
+              "label": "wireless-interface",
               "key": "wireless/abgn/wireless-interface"
             },
             {
               "type": "doc",
               "id": "wireless/abgn/wireless-troubleshooting",
-              "label": "Wireless Troubleshooting",
+              "label": "Wireless troubleshooting",
               "key": "wireless/abgn/wireless-troubleshooting"
             }
           ],
@@ -1067,7 +1067,7 @@ const sidebars: SidebarsConfig = {
             {
               "type": "doc",
               "id": "wireless/user-guides/enterprise-wireless-security-user",
-              "label": "Enterprise wireless security with User Manager v5",
+              "label": "Enterprise wireless security with User Manager",
               "key": "wireless/user-guides/enterprise-wireless-security-user"
             },
             {

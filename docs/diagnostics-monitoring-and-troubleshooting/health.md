@@ -8,7 +8,7 @@ tags:
   - 'fan-control'
   - 'temperature'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/health
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 Hardware that supports monitoring displays information about hardware status, such as temperature, voltage, current, fan speed, power supply state and power consumption. The same readings are also available in Winbox, on the **System → Health** tab. Devices without hardware sensors show no readings. On x86 and CHR installations the menu has only the `state` and `state-after-reboot` settings, and boards without sensors, for example the hAP ax², print nothing.

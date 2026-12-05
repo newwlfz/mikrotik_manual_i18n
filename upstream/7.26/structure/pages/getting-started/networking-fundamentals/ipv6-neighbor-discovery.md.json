@@ -4,8 +4,8 @@
   "local_path": "getting-started/networking-fundamentals/ipv6-neighbor-discovery.md",
   "source_url": "https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery.md",
   "html_url": "https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery",
-  "md_sha256": "c953e0f034e411600fbc9665b0806ef8622978e9a9df22c694a10f95927e2a05",
-  "html_sha256": "608f8fc6446f1f3836f7ed5542890eea8114a0dc68fd399b0b8f40941918167c",
+  "md_sha256": "9ab893b569c5b5cc4e839a10b0a36603e14f68766211f8c78ce9ddc1f1c3a0b1",
+  "html_sha256": "8c36167e6d3e091edcd3c83bc33245e1844ea5b8c15f6f0038e27b6a27310458",
   "body": {
     "html": {
       "lists": 9,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 24,
+      "code": 35,
       "wideTables": 0
     },
     "md": {

@@ -7,7 +7,7 @@ tags:
   - 'container'
   - 'homeassistant'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-homeassistant
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 ## Introduction
@@ -20,7 +20,7 @@ The image is [homeassistant/home-assistant on Docker Hub](https://hub.docker.com
 
 ## Summary
 
-Read the [container](/docs/user-guides) guide first, especially the [disclaimer](/docs/user-guides#disclaimer) and the [requirements](/docs/user-guides#requirements): the `container` package must be installed and containers enabled in device-mode.
+Read the [container](/docs/user-guides/) guide first, especially the [disclaimer](/docs/user-guides/#disclaimer) and the [requirements](/docs/user-guides/#requirements): the `container` package must be installed and containers enabled in device-mode.
 
 Home Assistant needs more resources than most containers. The image takes about 650 MiB to download and about 2.3 GiB after extraction; keep about 3 GB free on the disk for the installation. This example extracts it to an external disk, `disk1`. When it runs without integrations, it uses about 500 MB of RAM (see [Resources](#resources)).
 
@@ -66,7 +66,7 @@ Set the time zone with the `TZ` environment variable; use your own [time zone na
 
 ### Image
 
-This example downloads the image from Docker Hub (see [Registry](/docs/user-guides#registry)); you can also import it from a [.tar](/docs/user-guides#option-b-import-image-from-pc) file. Set the directory where the downloaded image is extracted:
+This example downloads the image from Docker Hub (see [Registry](/docs/user-guides/#registry)); you can also import it from a [.tar](/docs/user-guides/#option-b-import-image-from-pc) file. Set the directory where the downloaded image is extracted:
 
 ```routeros
 /container/config/set tmpdir=disk1/pull
@@ -124,6 +124,6 @@ Columns: NAME, MEMORY-CURRENT, CONTAINER-SIZE
 0 R homeassistant  478.2MiB        2318.3MiB     
 ```
 
-To limit the container's memory, set `memory-high` or `memory-max` (see [Memory](/docs/user-guides#memory)).
+To limit the container's memory, set `memory-high` or `memory-max` (see [Memory](/docs/user-guides/#memory)).
 
 For the commands used in this guide, see [`/container`](/docs/cli-reference/container), [`/container/config`](../../../cli-reference/container/config/), [`/container/mounts`](../../../cli-reference/container/mounts/) and [`/container/envs`](../../../cli-reference/container/envs/).

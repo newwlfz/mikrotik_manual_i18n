@@ -4,8 +4,8 @@
   "local_path": "getting-started/manual-network-setup.md",
   "source_url": "https://manual.mikrotik.com/docs/getting-started/manual-network-setup.md",
   "html_url": "https://manual.mikrotik.com/docs/getting-started/manual-network-setup",
-  "md_sha256": "f7b1e9e7a556ea0a95ad7ceaf054e5ee712c78512a2e3fb62dab54f47b145feb",
-  "html_sha256": "6cb2e992478de073b60250fb7438303457ef73f8ad357a9f635d46dc3c95a118",
+  "md_sha256": "226e347f10ed2a5e4b28899ca0e7ff814350f06c51069c5e5cbcfd8e7e3f367f",
+  "html_sha256": "ea7dc589d0989b45faa2e6c017c0b7cfb66323ad9e6c7786ba1192b5bc26319c",
   "body": {
     "html": {
       "lists": 9,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 2,
+      "code": 13,
       "wideTables": 0
     },
     "md": {

@@ -4,8 +4,8 @@
   "local_path": "getting-started/installation-and-upgrade/netinstall/netinstall-windows.md",
   "source_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/netinstall/netinstall-windows.md",
   "html_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/netinstall/netinstall-windows",
-  "md_sha256": "0e7b49818c5d1acde4f9815ec0c05efd90122179f346530eb550ce1e51ac6b3b",
-  "html_sha256": "2f4ff7b6ec0914c6ff3edde51b0b4b1b768774120eccc5e178405f51c44e1553",
+  "md_sha256": "6c4d8dab3737f75ae32c5364dea7f36bfd1592ad0ca8494336b878c1f02a90d0",
+  "html_sha256": "6c74a0f128c627774df6191ce2f912354e882d7fa3807d3bca70da0ce66d8580",
   "body": {
     "html": {
       "lists": 11,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 2,
       "sup": 0,
-      "code": 5,
+      "code": 8,
       "wideTables": 0
     },
     "md": {

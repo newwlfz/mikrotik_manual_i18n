@@ -4,8 +4,8 @@
   "local_path": "wireless/abgn/wireless-troubleshooting.md",
   "source_url": "https://manual.mikrotik.com/docs/wireless/abgn/wireless-troubleshooting.md",
   "html_url": "https://manual.mikrotik.com/docs/wireless/abgn/wireless-troubleshooting",
-  "md_sha256": "ea2ad0931bbee7935a7138b122981e667cf856e6d54ddd77ef3c22ff132b7580",
-  "html_sha256": "d233b1764db165c85b68783a8229bf0d8dcaab3b682c75f8aa7cc7cc2e53cd25",
+  "md_sha256": "9398a147f1ab78d0f3ff46ab218d76268d4a70bb0ce9218a8d9ac259b752e8b5",
+  "html_sha256": "5e7c4a06491e43d08ef44c37714a8298d9d2c6684239f9c46eb9982e9bed8fe8",
   "body": {
     "html": {
       "lists": 4,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 2,
+      "code": 14,
       "wideTables": 0
     },
     "md": {

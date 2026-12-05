@@ -42,7 +42,7 @@ You can download and install extra packages directly from the router by using th
 
 | Package list | After loading the list with "Check for updates" | Enabling a package | Selecting "Apply Changes" |
 | :--- | :--- | :--- | :--- |
-| [![](/img/56103c4552609cc3.png)](img/packages1.png) | [![](/img/3b65fadd6caf7a14.png)](img/packages2.png) | [![](/img/b3db506cdc92e62e.png)](img/packages3.png) | [![](/img/99456de9dc22c996.png)](img/packages4.png) |
+| [![](/img/56103c4552609cc3.png)](/img/56103c4552609cc3.png) | [![](/img/3b65fadd6caf7a14.png)](/img/3b65fadd6caf7a14.png) | [![](/img/b3db506cdc92e62e.png)](/img/b3db506cdc92e62e.png) | [![](/img/99456de9dc22c996.png)](/img/99456de9dc22c996.png) |
 
 ### Verification of install
 

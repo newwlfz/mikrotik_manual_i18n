@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/wifi/sniffer.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/sniffer.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/sniffer",
-  "md_sha256": "93c754b11855cf835a298f7d508879487f1ddfb9334ca30ea0bfd422200f9be1",
-  "html_sha256": "2f96de358a070fa2d2a6ebabe0573be445d6148e4f50c32db7f88d65c36121e6",
+  "md_sha256": "f050cda02c6468dec0fa7aa761a9d62c98505c131c913707491a7b89d5b9daa0",
+  "html_sha256": "a019eaecc80439492328e4a1271c42ebd392249daefb9e20cdc0e0870ec14afa",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 2,
       "sup": 0,
-      "code": 0,
+      "code": 2,
       "wideTables": 0
     },
     "md": {

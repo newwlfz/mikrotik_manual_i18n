@@ -2,7 +2,7 @@
 title: "LtAP LR8 LTE6 kit"
 slug: /ltap-lr8-lte6-kit
 source: https://manual.mikrotik.com/hardware/ltap-lr8-lte6-kit
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/ltap-lr8-lte6-kit-71d41280de7103b44c39d02f829e279a.pdf" target="_blank" rel="noopener">PDF file</a>.

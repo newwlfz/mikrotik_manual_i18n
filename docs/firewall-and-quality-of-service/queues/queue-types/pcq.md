@@ -8,7 +8,7 @@ tags:
   - 'queues'
   - 'queue-types'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/pcq
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 Per Connection Queue (PCQ) sorts traffic into sub-streams and gives each sub-stream its own FIFO queue. One queue with a PCQ type replaces a separate queue for each device.

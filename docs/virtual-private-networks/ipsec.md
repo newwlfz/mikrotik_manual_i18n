@@ -7,7 +7,7 @@ tags:
   - 'ike'
   - 'diffie-hellman'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 Internet Protocol Security (IPsec) is a set of protocols of the Internet Engineering Task Force (IETF) that protect IP packets on networks that are not trusted, such as the internet. It encrypts and authenticates the traffic between two routers, or between a router and a remote device, and it works with the devices of most vendors.

@@ -2,7 +2,7 @@
 title: "LtAP kit-series"
 slug: /ltap-kit-series
 source: https://manual.mikrotik.com/hardware/ltap-kit-series
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 :::info[This article covers]

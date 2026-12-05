@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/one2one-vlan-switching"
 sidebar_position: 12
 title: "one2one-vlan-switching"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/one2one-vlan-switching
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 -----------

@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/wifi/wps-client.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/wps-client.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/wps-client",
-  "md_sha256": "9f254fc1ab31245e46215c96c0d6c9d204212c33746a7d8759fb43baf4f062c7",
-  "html_sha256": "5542efc7a5d8ecada76049cd8bea5bd9cabb1264b8717107929efd1956f8cbae",
+  "md_sha256": "3711994b1cb3473d72b1dc036a89b85b8ed269a408d9f56dd0d86455d463e443",
+  "html_sha256": "e296e5aeea9ae32131037fa4e9bacde4292d2dcd470f85b48aa355b2f517f11e",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 2,
       "sup": 0,
-      "code": 0,
+      "code": 2,
       "wideTables": 0
     },
     "md": {

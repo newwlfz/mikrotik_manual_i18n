@@ -2,7 +2,7 @@
 title: "Quick Guide - CSS610-8G-2S+IN"
 slug: /quick-guide-css610-8g-2s-plus-in
 source: https://manual.mikrotik.com/hardware/quick-guide-css610-8g-2s-plus-in
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-css610-8g-2s-plus-in-cb69ee4e065bd5ac8976cb27575f63a0.pdf" target="_blank" rel="noopener">PDF file</a>.

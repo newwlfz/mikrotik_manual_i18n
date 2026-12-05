@@ -8,7 +8,7 @@ tags:
   - 'hardware-offloading'
   - 'mac-learning'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/layer2-misconfiguration
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 ---
@@ -87,7 +87,7 @@ add bridge=bridge1 hw=yes interface=ether2 learn=yes
 
 ### Problem
 
-When running [Sniffer](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer) or [Torch](/docs/diagnostics-monitoring-and-troubleshooting/torch) tools to capture packets, you might notice that barely any packets are visible, only some unicast packets, but mostly broadcast/multicast packets are captured, while the interfaces report that much larger traffic is flowing through certain interfaces than the traffic that was captured. If you add two or more Ethernet interfaces to a bridge and enable [Hardware Offloading](/docs/user-guides#bridge-hardware-offloading), then the switch chip will be used to forward packets between ports. To understand why only some packets are captured, we must first examine how the switch chip is interconnected with the CPU. In this example, we can use a block diagram from a generic 5-Port Ethernet router:
+When running [Sniffer](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer) or [Torch](/docs/diagnostics-monitoring-and-troubleshooting/torch) tools to capture packets, you might notice that barely any packets are visible, only some unicast packets, but mostly broadcast/multicast packets are captured, while the interfaces report that much larger traffic is flowing through certain interfaces than the traffic that was captured. If you add two or more Ethernet interfaces to a bridge and enable [Hardware Offloading](/docs/user-guides/#bridge-hardware-offloading), then the switch chip will be used to forward packets between ports. To understand why only some packets are captured, we must first examine how the switch chip is interconnected with the CPU. In this example, we can use a block diagram from a generic 5-Port Ethernet router:
 
 ![Switch Chip Block Diagram](/img/ec5a5a402792668a.webp)
 
@@ -274,7 +274,7 @@ add bridge=bridge1 tagged=ether1,ether2 untagged=ether3 vlan-ids=99
 ```
 
 :::danger
-By enabling `vlan-filtering` you will be filtering out traffic destined for the CPU, before enabling VLAN filtering you should make sure that you set up a [Management port](/docs/user-guides#management-access-configuration).
+By enabling `vlan-filtering` you will be filtering out traffic destined for the CPU, before enabling VLAN filtering you should make sure that you set up a [Management port](/docs/user-guides/#management-access-configuration).
 :::
 
 ## VLAN in a bridge with a physical interface
@@ -324,7 +324,7 @@ add bridge=bridge1 tagged=ether1 untagged=ether2 vlan-ids=99
 ```
 
 :::danger
-By enabling `vlan-filtering` you will be filtering out traffic destined to the CPU. Before enabling VLAN filtering you should make sure that you set up a [Management port](/docs/user-guides#management-access-configuration).
+By enabling `vlan-filtering` you will be filtering out traffic destined to the CPU. Before enabling VLAN filtering you should make sure that you set up a [Management port](/docs/user-guides/#management-access-configuration).
 :::
 
 ## Bridged VLAN on physical interfaces
@@ -402,7 +402,7 @@ add name=vlan20 interface=bridge vlan-id=20
 ```
 
 :::danger
-By enabling `vlan-filtering` you will be filtering out traffic destined to the CPU. Before enabling VLAN filtering you should make sure that you set up a [Management port](/docs/user-guides#management-access-configuration).
+By enabling `vlan-filtering` you will be filtering out traffic destined to the CPU. Before enabling VLAN filtering you should make sure that you set up a [Management port](/docs/user-guides/#management-access-configuration).
 :::
 
 ## Bridged VLAN
@@ -458,7 +458,7 @@ add bridge=bridge1 tagged=ether1,ether2 vlan-ids=10
 ```
 
 :::danger
-By enabling `vlan-filtering` you will be filtering out traffic destined to the CPU. Before enabling VLAN filtering you should make sure that you set up a [Management port](/docs/user-guides#management-access-configuration).
+By enabling `vlan-filtering` you will be filtering out traffic destined to the CPU. Before enabling VLAN filtering you should make sure that you set up a [Management port](/docs/user-guides/#management-access-configuration).
 :::
 
 ## Bridge VLAN filtering without hardware offloading
@@ -497,7 +497,7 @@ Below is a list of possible symptoms that might be a result of this kind of misc
 
 ### Solution
 
-Before using bridge VLAN filtering, check if your device supports it at the hardware level. A table with compatibility can be found at the [Bridge Hardware Offloading](/docs/user-guides#bridge-hardware-offloading) section. Each type of device currently requires a different configuration method. Below is a list of which configuration should be used on a device in order to use the benefits of hardware offloading:
+Before using bridge VLAN filtering, check if your device supports it at the hardware level. A table with compatibility can be found at the [Bridge Hardware Offloading](/docs/user-guides/#bridge-hardware-offloading) section. Each type of device currently requires a different configuration method. Below is a list of which configuration should be used on a device in order to use the benefits of hardware offloading:
 
 - [MikroTik devices with Marvell Prestera switch](/docs/bridging-and-switching#bridge-vlan-filtering)
 - [CRS1xx/CRS2xx series devices](/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples#vlan)

@@ -8,7 +8,7 @@ tags:
   - 'arp'
   - 'mac-address'
 source: https://manual.mikrotik.com/docs/wired-connections/pwr-line
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 The PWR-Line series devices allow Ethernet-like connectivity between supported devices over regular power lines. When plugged into the same electrical circuit, the PWR-Line devices will establish connectivity by using the HomePlug AV standard.

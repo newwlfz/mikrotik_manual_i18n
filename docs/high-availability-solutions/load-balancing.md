@@ -7,7 +7,7 @@ tags:
   - 'firewall-mangle'
   - 'bonding'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 Load balancing spreads traffic over two or more links. A router with two internet links can use both at the same time, and keep working when one of them fails.

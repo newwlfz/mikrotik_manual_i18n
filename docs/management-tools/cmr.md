@@ -6,7 +6,7 @@ tags:
   - 'cmr'
   - 'management'
 source: https://manual.mikrotik.com/docs/management-tools/cmr
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 CMR is a centralized monitoring platform for fleets of RouterOS devices, allowing updates, monitoring, and alert management across the whole fleet.

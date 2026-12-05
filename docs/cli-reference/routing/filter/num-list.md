@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/filter/num-list"
 sidebar_position: 6
 title: "num-list"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/filter/num-list
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 -----------

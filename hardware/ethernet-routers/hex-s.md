@@ -2,8 +2,10 @@
 title: "hEX S"
 slug: /hex-s
 source: https://manual.mikrotik.com/hardware/hex-s
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
+
+This guide can be downloaded as a <a href="/assets/files/hex-s-dba12f5dc574053224161edaf266f7f9.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 ![](/img/fb8d9c844c5d465f.jpg)
 
@@ -42,7 +44,7 @@ hEX S is a six-port wired Gigabit router with SFP port and PoE output. See the [
 
 This device is designed for use indoors by placing it on the flat surface or mounting on the wall, mounting points are located on the bottom side of the device, screws are not included in the package. Screws with size 4x25 mm fit nicely, depending on your wall structure you can use dowels 6x30 mm and 6 mm drill bit if needed.
 
-When mounting on the wall, please ensure that cable feed is pointing downwards. We recommend using Cat6 shielded cable for our devices. The IP rating scale for this device is IPX0.
+When mounting on the wall, ensure that the cable feed is pointing downwards. Use Cat6 shielded cable. The IP rating of this device is IPX0.
 
 ## Configuration
 

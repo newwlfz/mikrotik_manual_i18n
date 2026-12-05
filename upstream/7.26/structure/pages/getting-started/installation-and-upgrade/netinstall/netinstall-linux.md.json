@@ -4,22 +4,22 @@
   "local_path": "getting-started/installation-and-upgrade/netinstall/netinstall-linux.md",
   "source_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/netinstall/netinstall-linux.md",
   "html_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/netinstall/netinstall-linux",
-  "md_sha256": "fd7eaea9c15c8da3f3dd87eecf8a42dba210e3d003161f479db54882360bc90b",
-  "html_sha256": "1f9e154485cb3c8a3fab1d8a531815a20d5954520740b12ee2200a85eb7a3f27",
+  "md_sha256": "ee416b28f08c6cb2426b75c1c5e1f49ece7bdf18e382124826f9ac98a7e1ffec",
+  "html_sha256": "3720fbffab9678c56ecca1da51270b5c7155ea9d0e3c4f2e72b48e913e9d17f0",
   "body": {
     "html": {
       "lists": 1,
-      "listItems": 4,
+      "listItems": 5,
       "br": 0,
       "details": 0,
       "tables": 5,
       "sup": 0,
-      "code": 11,
+      "code": 15,
       "wideTables": 0
     },
     "md": {
-      "lists": 4,
-      "listItems": 4,
+      "lists": 5,
+      "listItems": 5,
       "br": 0,
       "details": 0,
       "tables": 5,
@@ -37,13 +37,18 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        5,
+        4
+      ]
+    }
   },
   "kind": "page",
   "tables": [
     {
       "index": 0,
-      "rows": 7,
+      "rows": 5,
       "cols": 2,
       "official_wide": false,
       "md_wide": false,
@@ -51,7 +56,7 @@
     },
     {
       "index": 1,
-      "rows": 3,
+      "rows": 4,
       "cols": 2,
       "official_wide": false,
       "md_wide": false,
@@ -59,7 +64,7 @@
     },
     {
       "index": 2,
-      "rows": 6,
+      "rows": 4,
       "cols": 2,
       "official_wide": false,
       "md_wide": false,
@@ -75,7 +80,7 @@
     },
     {
       "index": 4,
-      "rows": 2,
+      "rows": 6,
       "cols": 2,
       "official_wide": false,
       "md_wide": false,

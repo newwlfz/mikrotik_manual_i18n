@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/wifi/configuration.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/configuration.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/configuration",
-  "md_sha256": "27e21252de3b5790af2d65a2829d60aae1eb3c4ed76a1cb64f54dda54b2959f2",
-  "html_sha256": "712d25cd7ed9b786714e060fb89b2daf8513f5e21a4bd8c1dc127a7d3dfc7876",
+  "md_sha256": "52bde82db6fa1674ad08926a96a57853e67e7165580485c03bfb5c35aff8ab66",
+  "html_sha256": "780dc92e5292c9de9192440c03a1dfb0a129de0c97090a02b37b7d29685679a8",
   "body": {
     "html": {
       "lists": 0,
@@ -14,12 +14,12 @@
       "details": 0,
       "tables": 2,
       "sup": 0,
-      "code": 0,
+      "code": 1,
       "wideTables": 0
     },
     "md": {
-      "lists": 0,
-      "listItems": 0,
+      "lists": 15,
+      "listItems": 15,
       "br": 0,
       "details": 0,
       "tables": 0,

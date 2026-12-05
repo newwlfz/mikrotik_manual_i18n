@@ -2,7 +2,7 @@
 title: "hAP ax lite"
 slug: /hap-ax-lite
 source: https://manual.mikrotik.com/hardware/hap-ax-lite
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 ![](/img/570befc167b9f654.jpg)

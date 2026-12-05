@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/graphing/queue"
 sidebar_position: 2
 title: "queue"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/graphing/queue
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 -----------

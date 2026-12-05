@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/wifi/security/multi-passphrase.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/security/multi-passphrase.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/security/multi-passphrase",
-  "md_sha256": "8183a8e187ccc5f2d34c84c5195ca8a5ac3a93b3f638be83667cd9406d0613ce",
-  "html_sha256": "406bacda97bfda48c6b339071146a0acae677d416122734992a87009c22ed834",
+  "md_sha256": "350c6316ecb7ea200e6642d876e6fc67b64ce0dcf5f6c97f88318f019604cad8",
+  "html_sha256": "a6cf2bec546bfe30dbd3fb63bf7d346b46a3002c544b1972e44d18e5cc782041",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 2,
       "sup": 0,
-      "code": 0,
+      "code": 1,
       "wideTables": 0
     },
     "md": {

@@ -2,8 +2,10 @@
 title: "hEX lite"
 slug: /hex-lite
 source: https://manual.mikrotik.com/hardware/hex-lite
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
+
+This guide can be downloaded as a <a href="/assets/files/hex-lite-0de03d28029f185dcf59c4d1c977ae94.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 ![](/img/82be4fc253534ed3.jpg)
 
@@ -44,7 +46,7 @@ This device is designed for use indoors by placing it on the flat surface or mou
 
 ![](/img/e8c99734ffbc0e6b.webp)
 
-When mounting on the wall, please ensure that the cable feed is pointing downwards. We recommend using Cat5/6 cable for our devices. The IP rating scale for this device is IPX0.
+When mounting on the wall, ensure that the cable feed is pointing downwards. Use Cat5/6 cable. The IP rating of this device is IPX0.
 
 ## Powering
 

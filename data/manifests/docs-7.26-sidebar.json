@@ -77,7 +77,7 @@
                     {
                       "type": "doc",
                       "id": "getting-started/installation-and-upgrade/install/chr-installation/esxi/index",
-                      "label": "CHR: VMWare ESXi Installation"
+                      "label": "CHR: VMware ESXi Installation"
                     },
                     {
                       "type": "doc",
@@ -176,7 +176,7 @@
             {
               "type": "doc",
               "id": "getting-started/configuration-management/default-configuration-passwords/index",
-              "label": "Default Configuration Passwords"
+              "label": "Default configuration passwords"
             },
             {
               "type": "doc",
@@ -826,12 +826,12 @@
             {
               "type": "doc",
               "id": "wireless/abgn/hwmpplus-mesh/index",
-              "label": "HWMPplus mesh"
+              "label": "HWMP+ mesh"
             },
             {
               "type": "doc",
               "id": "wireless/abgn/interworking-profiles/index",
-              "label": "Interworking Profiles"
+              "label": "Interworking profiles"
             },
             {
               "type": "doc",
@@ -846,17 +846,17 @@
             {
               "type": "doc",
               "id": "wireless/abgn/vlans-on-wireless/index",
-              "label": "VLANs on Wireless"
+              "label": "VLANs on wireless"
             },
             {
               "type": "doc",
               "id": "wireless/abgn/wireless-interface/index",
-              "label": "Wireless Interface"
+              "label": "wireless-interface"
             },
             {
               "type": "doc",
               "id": "wireless/abgn/wireless-troubleshooting/index",
-              "label": "Wireless Troubleshooting"
+              "label": "Wireless troubleshooting"
             }
           ]
         },
@@ -911,7 +911,7 @@
             {
               "type": "doc",
               "id": "wireless/user-guides/enterprise-wireless-security-user/index",
-              "label": "Enterprise wireless security with User Manager v5"
+              "label": "Enterprise wireless security with User Manager"
             },
             {
               "type": "doc",

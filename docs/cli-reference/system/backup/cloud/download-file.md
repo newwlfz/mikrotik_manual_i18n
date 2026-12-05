@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/backup/cloud/download-file"
 sidebar_position: 1
 title: "download-file"
 source: https://manual.mikrotik.com/docs/cli-reference/system/backup/cloud/download-file
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 -----------

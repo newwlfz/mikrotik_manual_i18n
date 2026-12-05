@@ -4,17 +4,17 @@
   "local_path": "wireless/user-guides/enterprise-wireless-security-user.md",
   "source_url": "https://manual.mikrotik.com/docs/wireless/user-guides/enterprise-wireless-security-user.md",
   "html_url": "https://manual.mikrotik.com/docs/wireless/user-guides/enterprise-wireless-security-user",
-  "md_sha256": "27ea4b82f338b13886f9a8a99426ade0e2552043a2773d3ecab5acb1f8e9ae1b",
-  "html_sha256": "a42730e3dc39754e084749af8afc3ad2c0adba7783a243dc973445e1724f19f8",
+  "md_sha256": "046889fa61ebbae6f390b186d65f19b8819f09b499d847f328c5ccb61fc6d4d8",
+  "html_sha256": "895beaa3a0576d5e6fd5c5ab4d4bae4fce1a75d6ba7259a8dc1f43a00514eb8e",
   "body": {
     "html": {
       "lists": 3,
       "listItems": 8,
-      "br": 2,
+      "br": 0,
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 5,
+      "code": 31,
       "wideTables": 0
     },
     "md": {
@@ -37,7 +37,12 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "br": [
+        0,
+        2
+      ]
+    }
   },
   "kind": "page",
   "tables": [],

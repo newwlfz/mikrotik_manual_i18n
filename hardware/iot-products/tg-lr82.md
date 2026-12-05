@@ -2,7 +2,7 @@
 title: "TG-LR82"
 slug: /tg-lr82
 source: https://manual.mikrotik.com/hardware/tg-lr82
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/tg-lr82-69720aecca1b4446c1872862e03183cb.pdf" target="_blank" rel="noopener">PDF file</a>.

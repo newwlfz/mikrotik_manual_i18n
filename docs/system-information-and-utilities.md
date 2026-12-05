@@ -6,7 +6,7 @@ tags:
   - 'ntp'
   - 'fetch'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 System information and utilities documentation covers RouterOS device identity, files, clock, NTP, scheduler, services, fetch, email, neighbor discovery, interface lists, and related system tools. Use this section to manage device-level settings and utilities.

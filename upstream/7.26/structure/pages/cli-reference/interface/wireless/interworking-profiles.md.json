@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/wireless/interworking-profiles.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wireless/interworking-profiles.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wireless/interworking-profiles",
-  "md_sha256": "cc87d4a295254d169c6ab2a0c22ef209f393e56758189cb98efb73a120e8789f",
-  "html_sha256": "727bea571ae36eed3ce327e57c1b4d9dfdc9573988d1da71f99543ce7e54c69f",
+  "md_sha256": "49eea5f0766d7b670360a10fcacdb58e2af0d704f16cb8ebfc6d41518fdca634",
+  "html_sha256": "6b0064dde1b88faff12415e6a72e38c6f62e26334b7e0e6ec003f5076fef219c",
   "body": {
     "html": {
       "lists": 0,
@@ -18,8 +18,8 @@
       "wideTables": 0
     },
     "md": {
-      "lists": 0,
-      "listItems": 0,
+      "lists": 33,
+      "listItems": 33,
       "br": 0,
       "details": 0,
       "tables": 0,

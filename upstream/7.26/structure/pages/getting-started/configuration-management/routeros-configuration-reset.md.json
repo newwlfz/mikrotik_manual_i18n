@@ -4,22 +4,22 @@
   "local_path": "getting-started/configuration-management/routeros-configuration-reset.md",
   "source_url": "https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset.md",
   "html_url": "https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset",
-  "md_sha256": "5838f2eda81d2a55f5abbdc091ed746d0f97dd826e994091cbf35db2e33308b7",
-  "html_sha256": "274e8f19774ea6bdb50ab93d32b2fdd572700cece58cf24c0f68bd4e4669c331",
+  "md_sha256": "8c361c9aebffda42824168836a29d424f990fac9f4bd33c902b1c90b450fc91c",
+  "html_sha256": "af009baa33812afa2a5ef235c34a20f1400f3fd9736588f78b13093d85db36bc",
   "body": {
     "html": {
-      "lists": 2,
-      "listItems": 7,
+      "lists": 3,
+      "listItems": 9,
       "br": 0,
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 5,
+      "code": 8,
       "wideTables": 0
     },
     "md": {
-      "lists": 7,
-      "listItems": 7,
+      "lists": 9,
+      "listItems": 9,
       "br": 0,
       "details": 0,
       "tables": 0,
@@ -37,7 +37,12 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        9,
+        7
+      ]
+    }
   },
   "kind": "page",
   "tables": [],

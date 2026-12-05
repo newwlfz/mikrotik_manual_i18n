@@ -4,25 +4,25 @@
   "local_path": "getting-started/installation-and-upgrade/install/chr-installation.md",
   "source_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation.md",
   "html_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation",
-  "md_sha256": "bb5f8dc3842177bc517e22741241e8793a6f1505d895a9ed38d0c4bd523b01fd",
-  "html_sha256": "08af721eb21b5c49921b30640d7126d9e4190da1c7802f6a6eb3f16c8cab57b5",
+  "md_sha256": "73beeb73b0a9d1af68e735de961509df4ece0c9f12e5b5b185719b21ad945bc0",
+  "html_sha256": "e5fafcc5250ca014eab4bcdea42f6adc7d4f6b486f0a9ca9b83c259ddfa0fefb",
   "body": {
     "html": {
-      "lists": 12,
-      "listItems": 35,
+      "lists": 4,
+      "listItems": 13,
       "br": 0,
       "details": 0,
-      "tables": 0,
+      "tables": 1,
       "sup": 0,
       "code": 13,
       "wideTables": 0
     },
     "md": {
-      "lists": 35,
-      "listItems": 35,
+      "lists": 13,
+      "listItems": 13,
       "br": 0,
       "details": 0,
-      "tables": 0,
+      "tables": 1,
       "sup": 0,
       "code": 0,
       "wideTables": 0
@@ -38,6 +38,10 @@
       "wideTables": 0
     },
     "flags": {
+      "listItems": [
+        13,
+        35
+      ],
       "br": [
         0,
         2
@@ -45,6 +49,15 @@
     }
   },
   "kind": "page",
-  "tables": [],
+  "tables": [
+    {
+      "index": 0,
+      "rows": 7,
+      "cols": 3,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
   "unaligned": []
 }

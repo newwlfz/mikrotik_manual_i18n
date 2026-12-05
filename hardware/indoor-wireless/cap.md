@@ -2,7 +2,7 @@
 title: "cAP"
 slug: /cap
 source: https://manual.mikrotik.com/hardware/cap
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 ![](/img/64fa735a50b61e30.jpg)

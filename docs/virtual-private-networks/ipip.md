@@ -7,7 +7,7 @@ tags:
   - 'ip'
   - 'tunnel'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipip
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 IPIP (IP-in-IP) places an IPv4 packet inside another IP header and sends it between two tunnel

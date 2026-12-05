@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/wifi/network/radio.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/network/radio.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/network/radio",
-  "md_sha256": "a0bd37dbbe7843bcffd08f995ef148b13fb745857961a876ee6365f06a769da5",
-  "html_sha256": "a7c667684d603987f99c4ab33e3d414d46416f38c3437b8fdae19f76c9cc7010",
+  "md_sha256": "9401b3e7df9b3e5b3b43b72dea2fc9d023000618f216967229aef1a02876c5ea",
+  "html_sha256": "4e8ce01da9c14d4ad60ad9fb179ab23e60383d5d55cbfd638949d9da2b8141c8",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 2,
       "sup": 0,
-      "code": 0,
+      "code": 1,
       "wideTables": 0
     },
     "md": {

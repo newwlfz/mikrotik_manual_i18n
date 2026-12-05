@@ -2,8 +2,10 @@
 title: "CCR2004-1G-12S+2XS"
 slug: /ccr2004-1g-12s-plus-2xs
 source: https://manual.mikrotik.com/hardware/ccr2004-1g-12s-plus-2xs
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
+
+This guide can be downloaded as a <a href="/assets/files/ccr2004-1g-12s-plus-2xs-36704d1a98cc36a878dee14427dc2b2c.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 ![](/img/bead24a85a32f96a.jpg)
 
@@ -67,7 +69,7 @@ The device is designed to use indoors and it can be mounted in a rackmount enclo
 - Attach rack ears to both sides of the device and tighten four screws to secure them in place, as shown on the picture to the right;
 - Place the device in rackmount enclosure and align with the holes so that the device fits conveniently;
 - Tighten screws to secure it in place.
-The device has no protection from water contamination, please ensure the placement of the device in a dry and ventilated environment. We recommend Cat6 cables for our devices.
+The device has no protection from water contamination. Install it in a dry and ventilated environment. Use Cat6 cables.
 
 ## Included Parts
 
@@ -79,7 +81,8 @@ The device supports RouterOS v7 and above. The specific factory-installed versio
 
 ![](/img/9451b2eb2e7bf01c.webp)
 
- Safety Notice
+## Safety notice
+
 Electric shock hazard. This equipment is to be serviced by trained personnel only.
 
 To avoid pollution of the environment, please separate the device from household waste and dispose of it in a safe manner, such as in designated waste disposal sites. Familiarize yourself with the procedures for the proper transportation of the equipment to the designated disposal sites in your area.

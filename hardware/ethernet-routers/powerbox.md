@@ -2,8 +2,10 @@
 title: "PowerBox"
 slug: /powerbox
 source: https://manual.mikrotik.com/hardware/powerbox
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
+
+This guide can be downloaded as a <a href="/assets/files/powerbox-482000eb90347bc76c3c2f41f1130514.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 ![](/img/cb28f515f533d0a4.webp)
 

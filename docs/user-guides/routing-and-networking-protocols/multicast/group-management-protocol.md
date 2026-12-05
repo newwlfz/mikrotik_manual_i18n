@@ -8,7 +8,7 @@ tags:
   - 'mld'
   - 'multicast'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/multicast/group-management-protocol
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 The Group Management Protocol (GMP) menu, `/routing/gmp`, makes a RouterOS interface a multicast receiver. For each

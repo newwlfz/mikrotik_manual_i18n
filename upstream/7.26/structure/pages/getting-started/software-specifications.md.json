@@ -4,22 +4,22 @@
   "local_path": "getting-started/software-specifications.md",
   "source_url": "https://manual.mikrotik.com/docs/getting-started/software-specifications.md",
   "html_url": "https://manual.mikrotik.com/docs/getting-started/software-specifications",
-  "md_sha256": "f56c02727a2cb8be2db6e223337db62f9797e007b45ad7c8c6427739636cde83",
-  "html_sha256": "db0d3689355a6de8cfbf1ebf98769c4de559a59f5cca44cdd838751608e04ac7",
+  "md_sha256": "ae21295a14a72e32ebc7d2154de0fbd29273a69516e693078a15324d7d534711",
+  "html_sha256": "b0a58e415dd4d51185d623aae062b75d69f2c8864ca18b3da938c31bed01a5f4",
   "body": {
     "html": {
-      "lists": 17,
-      "listItems": 114,
+      "lists": 16,
+      "listItems": 110,
       "br": 0,
       "details": 0,
       "tables": 1,
       "sup": 0,
-      "code": 0,
+      "code": 1,
       "wideTables": 0
     },
     "md": {
-      "lists": 114,
-      "listItems": 114,
+      "lists": 110,
+      "listItems": 110,
       "br": 0,
       "details": 0,
       "tables": 1,
@@ -37,23 +37,22 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        110,
+        114
+      ]
+    }
   },
   "kind": "page",
   "tables": [
     {
       "index": 0,
-      "rows": 24,
+      "rows": 25,
       "cols": 3,
       "official_wide": false,
       "md_wide": false,
-      "cells": [
-        {
-          "row": 1,
-          "col": 0,
-          "html": "<br/> IPSec"
-        }
-      ]
+      "cells": []
     }
   ],
   "unaligned": []

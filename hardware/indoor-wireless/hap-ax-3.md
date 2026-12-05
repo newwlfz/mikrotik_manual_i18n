@@ -2,7 +2,7 @@
 title: "hAP ax³"
 slug: /hap-ax-3
 source: https://manual.mikrotik.com/hardware/hap-ax-3
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 ![](/img/561579768b8027f5.jpg)

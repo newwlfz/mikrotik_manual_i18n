@@ -2,8 +2,10 @@
 title: "hEX"
 slug: /hex
 source: https://manual.mikrotik.com/hardware/hex
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
+
+This guide can be downloaded as a <a href="/assets/files/hex-5ce47cc07e4ed55188b488ead943dbb2.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 ![](/img/186198cd3481b9f9.jpg)
 
@@ -42,7 +44,7 @@ captured_at: '2026-12-04T08:14:48.255Z'
 ## Mounting
 
 This device is designed for use indoors by placing it on the flat surface or mounting on the wall, mounting points are shown in the picture below, screws are not included in the package. Screws with size 4x25 mm fit nicely, depending on your wall structure you can use dowels 6x30 mm and 6 mm drill bit if needed.
-When mounting on the wall, please ensure that the cable feed is pointing downwards. We recommend using Cat6 cable for our devices. The IP rating scale for this device is IPX0.
+When mounting on the wall, ensure that the cable feed is pointing downwards. Use Cat6 cable. The IP rating of this device is IPX0.
 
 ![](/img/e8c99734ffbc0e6b.webp)
 

@@ -6,7 +6,7 @@ description: 'Kid Control limits the internet access of the devices of a child: 
 tags:
   - 'kid-control'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/kid-control
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 Kid Control is a parental control feature that limits the internet access of devices in the local network. You create a profile for each child with the hours of each day in which internet access is allowed, add the devices of the child to it, and the router blocks or limits these devices according to the profile.

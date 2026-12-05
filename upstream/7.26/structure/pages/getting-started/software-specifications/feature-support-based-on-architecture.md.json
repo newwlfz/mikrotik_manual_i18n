@@ -4,8 +4,8 @@
   "local_path": "getting-started/software-specifications/feature-support-based-on-architecture.md",
   "source_url": "https://manual.mikrotik.com/docs/getting-started/software-specifications/feature-support-based-on-architecture.md",
   "html_url": "https://manual.mikrotik.com/docs/getting-started/software-specifications/feature-support-based-on-architecture",
-  "md_sha256": "62ad2a0d7a26de29ada836f475f06a2969d3e19f91d4abd97acf9646ebccef40",
-  "html_sha256": "0249d0e727316222d0a4c767338f1f9143af34033ef91719782c1cbc2431e182",
+  "md_sha256": "1a8805e9138297fdad400288cb9a994c303314122740ae0113d8fe5b6f595d41",
+  "html_sha256": "0df75210dfa3bc3aa88d4ff729c7968e35f39fd776ee9f8f3cc0637f62f8e5cb",
   "body": {
     "html": {
       "lists": 1,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 1,
       "sup": 0,
-      "code": 0,
+      "code": 5,
       "wideTables": 0
     },
     "md": {

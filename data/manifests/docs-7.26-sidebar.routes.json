@@ -6261,7 +6261,7 @@
   },
   {
     "href": "/docs/getting-started/configuration-management/default-configuration-passwords/",
-    "label": "Default Configuration Passwords",
+    "label": "Default configuration passwords",
     "id": "getting-started/configuration-management/default-configuration-passwords/index"
   },
   {
@@ -6311,7 +6311,7 @@
   },
   {
     "href": "/docs/getting-started/installation-and-upgrade/install/chr-installation/esxi/",
-    "label": "CHR: VMWare ESXi Installation",
+    "label": "CHR: VMware ESXi Installation",
     "id": "getting-started/installation-and-upgrade/install/chr-installation/esxi/index"
   },
   {
@@ -7401,12 +7401,12 @@
   },
   {
     "href": "/docs/wireless/abgn/hwmpplus-mesh/",
-    "label": "HWMPplus mesh",
+    "label": "HWMP+ mesh",
     "id": "wireless/abgn/hwmpplus-mesh/index"
   },
   {
     "href": "/docs/wireless/abgn/interworking-profiles/",
-    "label": "Interworking Profiles",
+    "label": "Interworking profiles",
     "id": "wireless/abgn/interworking-profiles/index"
   },
   {
@@ -7421,17 +7421,17 @@
   },
   {
     "href": "/docs/wireless/abgn/vlans-on-wireless/",
-    "label": "VLANs on Wireless",
+    "label": "VLANs on wireless",
     "id": "wireless/abgn/vlans-on-wireless/index"
   },
   {
     "href": "/docs/wireless/abgn/wireless-interface/",
-    "label": "Wireless Interface",
+    "label": "wireless-interface",
     "id": "wireless/abgn/wireless-interface/index"
   },
   {
     "href": "/docs/wireless/abgn/wireless-troubleshooting/",
-    "label": "Wireless Troubleshooting",
+    "label": "Wireless troubleshooting",
     "id": "wireless/abgn/wireless-troubleshooting/index"
   },
   {
@@ -7446,7 +7446,7 @@
   },
   {
     "href": "/docs/wireless/user-guides/enterprise-wireless-security-user/",
-    "label": "Enterprise wireless security with User Manager v5",
+    "label": "Enterprise wireless security with User Manager",
     "id": "wireless/user-guides/enterprise-wireless-security-user/index"
   },
   {

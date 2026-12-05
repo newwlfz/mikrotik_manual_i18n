@@ -8,7 +8,7 @@ tags:
   - 'mld'
   - 'sdvoe'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 ---
@@ -168,7 +168,7 @@ add bridge=bridge1 interface=sfp-sfpplus1 pvid=10
 Bridge IGMP querier implementation can only send untagged IGMP queries. In case tagged IGMP queries should be sent or IGMP queries should be generated in multiple VLANs, you can configure VLAN interfaces alongside [IGMP Proxy](/docs/user-guides/routing-and-networking-protocols/multicast/igmp-proxy) or [PIM-SM](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm). The downstream interfaces of the IGMP Proxy, as well as PIM-SM interfaces, can operate as IGMP queriers.
 :::
 
-Make sure to configure [management access](/docs/user-guides#management-access-configuration) for devices. It is essential when configuring a bridge with VLAN filtering. In this example, a VLAN 99 interface with an IP address is added to the bridge. This VLAN will be allowed on the tagged sfp-sfpplus1 port. Below are configuration commands for the Bridge1:
+Make sure to configure [management access](/docs/user-guides/#management-access-configuration) for devices. It is essential when configuring a bridge with VLAN filtering. In this example, a VLAN 99 interface with an IP address is added to the bridge. This VLAN will be allowed on the tagged sfp-sfpplus1 port. Below are configuration commands for the Bridge1:
 
 ```ros
 /interface/vlan

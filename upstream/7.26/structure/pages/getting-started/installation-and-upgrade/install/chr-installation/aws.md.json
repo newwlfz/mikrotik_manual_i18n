@@ -4,22 +4,22 @@
   "local_path": "getting-started/installation-and-upgrade/install/chr-installation/aws.md",
   "source_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/aws.md",
   "html_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/aws",
-  "md_sha256": "ab46912fde90453fc5f9c6f281d3b6762a55f47c7bec6c713e0e0d35e8c15a59",
-  "html_sha256": "c93edd66fbf284654da4895554efdd0dcc4f2d4318d34574bec6e8df1e5dd657",
+  "md_sha256": "4d6b0547e881ff7a71273f31065c5f85ad8ac4c98b8bec8bfac0312dd7130a1b",
+  "html_sha256": "e182033690fef52c2657e01f661fd66aa8eddbb88afbf7b63e26991a9e38da0f",
   "body": {
     "html": {
       "lists": 6,
-      "listItems": 22,
+      "listItems": 23,
       "br": 0,
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 15,
+      "code": 24,
       "wideTables": 0
     },
     "md": {
-      "lists": 22,
-      "listItems": 22,
+      "lists": 23,
+      "listItems": 23,
       "br": 0,
       "details": 0,
       "tables": 0,
@@ -37,7 +37,12 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        23,
+        22
+      ]
+    }
   },
   "kind": "page",
   "tables": [],

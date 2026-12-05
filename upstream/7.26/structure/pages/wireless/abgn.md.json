@@ -4,17 +4,17 @@
   "local_path": "wireless/abgn.md",
   "source_url": "https://manual.mikrotik.com/docs/wireless/abgn.md",
   "html_url": "https://manual.mikrotik.com/docs/wireless/abgn",
-  "md_sha256": "55038d31cf53c6001a44cfc64923e5172ec5fef2a65f266a40b96f563c65b1c3",
-  "html_sha256": "52616fc24898894d64f902a9e4f8ddb5a503b30b86b57a7a86633630d51e3d16",
+  "md_sha256": "2f6e454d36e5b08b270f8ad9a4f402369ad6dcd870d3ca03360fed1798080db5",
+  "html_sha256": "eefc0773bc3318c5e4108e70c5d8e8742ffab8dabc1c40d989af5e90ca576a0e",
   "body": {
     "html": {
       "lists": 0,
       "listItems": 0,
       "br": 0,
       "details": 0,
-      "tables": 0,
+      "tables": 1,
       "sup": 0,
-      "code": 9,
+      "code": 13,
       "wideTables": 0
     },
     "md": {
@@ -22,7 +22,7 @@
       "listItems": 0,
       "br": 0,
       "details": 0,
-      "tables": 0,
+      "tables": 1,
       "sup": 0,
       "code": 0,
       "wideTables": 0
@@ -40,6 +40,15 @@
     "flags": {}
   },
   "kind": "page",
-  "tables": [],
+  "tables": [
+    {
+      "index": 0,
+      "rows": 9,
+      "cols": 2,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
   "unaligned": []
 }

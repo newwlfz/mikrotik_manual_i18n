@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/datapath"
 sidebar_position: 8
 title: "datapath"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/datapath
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 -----------
@@ -11,10 +11,10 @@ captured_at: '2026-12-04T08:14:47.698Z'
 ## interface/wifi/datapath 
 **Type:** Directory
 
-Datapath profiles: where the traffic of a Wi-Fi interface goes (bridge, VLAN, interface list) and, with CAPsMAN, where it is processed. See Datapath properties on the [WiFi](../../../../wireless/wifi/) page.
+Datapath profiles: where the traffic of a Wi-Fi interface goes (bridge, VLAN, interface list) and, with CAPsMAN, where it is processed. See [WiFi](../../../../wireless/wifi/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">The profile is disabled.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">

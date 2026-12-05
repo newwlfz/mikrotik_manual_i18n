@@ -4,22 +4,22 @@
   "local_path": "getting-started/networking-fundamentals.md",
   "source_url": "https://manual.mikrotik.com/docs/getting-started/networking-fundamentals.md",
   "html_url": "https://manual.mikrotik.com/docs/getting-started/networking-fundamentals",
-  "md_sha256": "15466b30b371d575a6e50b11fb952e10c17ee60e2918377d96f87e35ffe333a1",
-  "html_sha256": "bac9dfa3d149d52052056f098073840aeb513c1dfaf1f8e9f138d9426efcdc6c",
+  "md_sha256": "5662279418159be3e4de59455c9b2627e6b8d5073b160d186c990e1209a16f76",
+  "html_sha256": "1b941f2405651e8eaba3eeb06fb69c2e1af783f5a07178fafa4649266aa5e7e3",
   "body": {
     "html": {
-      "lists": 14,
-      "listItems": 54,
-      "br": 3,
+      "lists": 15,
+      "listItems": 57,
+      "br": 0,
       "details": 0,
       "tables": 1,
       "sup": 0,
-      "code": 13,
+      "code": 73,
       "wideTables": 0
     },
     "md": {
-      "lists": 54,
-      "listItems": 54,
+      "lists": 57,
+      "listItems": 57,
       "br": 0,
       "details": 0,
       "tables": 1,
@@ -37,7 +37,16 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        57,
+        54
+      ],
+      "br": [
+        0,
+        3
+      ]
+    }
   },
   "kind": "page",
   "tables": [

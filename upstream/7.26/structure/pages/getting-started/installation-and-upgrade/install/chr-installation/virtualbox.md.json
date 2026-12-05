@@ -4,22 +4,22 @@
   "local_path": "getting-started/installation-and-upgrade/install/chr-installation/virtualbox.md",
   "source_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/virtualbox.md",
   "html_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/virtualbox",
-  "md_sha256": "801f363575430f81f27ebbc45e7199cfd4c81da6d58685fc06c6bfb0880daa05",
-  "html_sha256": "1375fd2d848aa2191dd0489f228b21bc6a6107230903caac0ffec6ff9056a6bc",
+  "md_sha256": "6295e8b616a87fc4b48bebeb5c496558099d9371882b31c080fd0bd814cb8a90",
+  "html_sha256": "953f094194f3ddad9dbac5f126556521d680eb5ee0d7f6a4b139daf8e96a470f",
   "body": {
     "html": {
-      "lists": 14,
-      "listItems": 24,
-      "br": 2,
+      "lists": 8,
+      "listItems": 20,
+      "br": 0,
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 2,
+      "code": 3,
       "wideTables": 0
     },
     "md": {
-      "lists": 24,
-      "listItems": 24,
+      "lists": 20,
+      "listItems": 20,
       "br": 0,
       "details": 0,
       "tables": 0,
@@ -37,7 +37,16 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        20,
+        24
+      ],
+      "br": [
+        0,
+        2
+      ]
+    }
   },
   "kind": "page",
   "tables": [],

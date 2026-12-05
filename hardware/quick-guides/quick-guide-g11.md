@@ -2,7 +2,7 @@
 title: "Quick Guide G11"
 slug: /quick-guide-g11
 source: https://manual.mikrotik.com/hardware/quick-guide-g11
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g11-a4d740309e182ba529b52b093c7c1000.pdf" target="_blank" rel="noopener">PDF file</a>.

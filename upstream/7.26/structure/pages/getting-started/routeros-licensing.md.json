@@ -4,25 +4,25 @@
   "local_path": "getting-started/routeros-licensing.md",
   "source_url": "https://manual.mikrotik.com/docs/getting-started/routeros-licensing.md",
   "html_url": "https://manual.mikrotik.com/docs/getting-started/routeros-licensing",
-  "md_sha256": "ad4dc6c54aac42f9beffa0c1ea6ffec90e12eb200063fa59f2080eaaccaf32a3",
-  "html_sha256": "2037183700469f770443b3607e77f59d886c091c2067c4415b468c2c8f686968",
+  "md_sha256": "07ebad67ab1a7b2d1fef7df638da4bd46335b91bde3bddfa3662ddf0996e57ff",
+  "html_sha256": "f205c5c14596f29768f2863fcb34d2dc4c1db3606828f4ed6157b317b7fb202f",
   "body": {
     "html": {
-      "lists": 1,
-      "listItems": 2,
+      "lists": 2,
+      "listItems": 5,
       "br": 0,
       "details": 0,
-      "tables": 0,
+      "tables": 1,
       "sup": 0,
-      "code": 0,
+      "code": 4,
       "wideTables": 0
     },
     "md": {
-      "lists": 2,
-      "listItems": 2,
+      "lists": 5,
+      "listItems": 5,
       "br": 0,
       "details": 0,
-      "tables": 0,
+      "tables": 1,
       "sup": 0,
       "code": 0,
       "wideTables": 0
@@ -37,9 +37,23 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        5,
+        2
+      ]
+    }
   },
   "kind": "page",
-  "tables": [],
+  "tables": [
+    {
+      "index": 0,
+      "rows": 4,
+      "cols": 4,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
   "unaligned": []
 }

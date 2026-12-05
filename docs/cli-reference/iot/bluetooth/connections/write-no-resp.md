@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/iot/bluetooth/connections/write-no-resp"
 sidebar_position: 8
 title: "write-no-resp"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/write-no-resp
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 -----------

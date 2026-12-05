@@ -2,7 +2,7 @@
 title: "Safety and Regulatory information - CSS318-16G-2S+IN"
 slug: /safety-regulatory-information-css318
 source: https://manual.mikrotik.com/hardware/safety-regulatory-information-css318
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/safety-regulatory-information-css318-bf8278859b72d3fdd4dcc26fe3a8e7c2.pdf" target="_blank" rel="noopener">PDF file</a>.

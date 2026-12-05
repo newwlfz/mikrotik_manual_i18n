@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/mesh/fdb.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/mesh/fdb.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/mesh/fdb",
-  "md_sha256": "82a38e3d610d8904d7b6fa5a0bfaee5b39a8b1a917922ffbd86712c0be56f3b3",
-  "html_sha256": "6a7bc01f3c63d7ff09c8464c5d7ad7d65e8987870318c5cc53697507b040144f",
+  "md_sha256": "7a40db09e56f66b99ba5c33d76061a6ab2edf54719e216d3a8ddba549d8719da",
+  "html_sha256": "0853633c999e5f3f567cdde35d2be816e4e9ae7427e3a845b60bff72baff7d4b",
   "body": {
     "html": {
       "lists": 0,
@@ -18,8 +18,8 @@
       "wideTables": 0
     },
     "md": {
-      "lists": 0,
-      "listItems": 0,
+      "lists": 7,
+      "listItems": 7,
       "br": 0,
       "details": 0,
       "tables": 0,

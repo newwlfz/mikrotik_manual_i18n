@@ -2,18 +2,21 @@
 sidebar_key: "getting-started/software-specifications/feature-support-based-on-architecture"
 sidebar_position: 1
 title: "Feature support based on architecture"
-description: 'This page outlines feature support differences across MikroTik RouterOS architectures, listing which features are unsupported or exclusively available for each platform like ARM, MIPS, and PPC. It also references additional resources on WiFi, L3 offloading, PTP, and switch chip capabilities.'
+description: 'Which RouterOS features are not supported, or supported only, on each CPU architecture (ARM, ARM64, MIPSBE, MMIPS, SMIPS, TILE, PPC, x86 and CHR), how to find the architecture of a router, and where to read about hardware-dependent features.'
 tags:
   - 'arm'
   - 'mips'
   - 'x86'
 source: https://manual.mikrotik.com/docs/getting-started/software-specifications/feature-support-based-on-architecture
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 ## Feature Support by Architecture
 
-Most feature support is consistent across all device architectures, with only a few exceptions. The table below shows which features are not supported or are exclusively supported for each architecture:
+Most features work the same on every CPU architecture, with a few exceptions. The table shows which
+features each architecture does not support, and which features are supported only on the
+architectures that list them in the last column. BTH is [Back To Home](../../../network-management/cloud/back-to-home/);
+Cloud is the [cloud services](../../../network-management/cloud/).
 
 | Architecture | Not Supported | Exclusively Supported |
 | :-- | :-- | :-- |
@@ -25,11 +28,34 @@ Most feature support is consistent across all device architectures, with only a 
 | **TILE** | ZeroTier | BTH |
 | **PPC** | ZeroTier, Dude Server | — |
 | **x86 PC** | ZeroTier, Cloud | Container |
-| **CHR (Cloud Hosted Router)** | — | Container |
+| **CHR (Cloud Hosted Router)** | ZeroTier (CHR on x86_64) | Container |
 
-In addition to feature differences, hardware capabilities vary by device model. For more information, see the following resources:
+ZeroTier, Container, the Dude server and User Manager are extra packages: a feature is available
+when the package for that architecture exists and is installed. See
+[Packages](/docs/getting-started/installation-and-upgrade/packages) for the package list. On SMIPS, HotSpot is also a
+separate package, `hotspot`.
 
-- **WiFi** — New driver implementation for 802.11ax devices and supported older devices
-- **L3 Hardware Offloading** — Device support details
-- **PTP (Precision Time Protocol)** — Overview and configuration
-- **Switch Chip Features** — Capabilities and limitations
+## Find the architecture of a router
+
+`architecture-name` in [`/system/resource`](../../../cli-reference/system/resource/) shows the
+architecture:
+
+```text
+[admin@MikroTik] > :put [/system/resource/get architecture-name]
+arm
+```
+
+A CHR on an x86_64 host shows `x86_64` and uses the `x86` packages.
+
+## Hardware-dependent features
+
+Besides the architecture, hardware capabilities differ by device model. See:
+
+- [WiFi](../../../wireless/wifi/): the driver for 802.11ax and 802.11be devices and the supported older
+  devices.
+- [L3 hardware offloading](../../../bridging-and-switching/l3-hardware-offloading/): which devices
+  support it.
+- [Precision Time Protocol (PTP)](../../../system-information-and-utilities/precision-time-protocol/):
+  overview and configuration.
+- [Switch chip features](../../../bridging-and-switching/switch-chip-features/): capabilities and
+  limitations.

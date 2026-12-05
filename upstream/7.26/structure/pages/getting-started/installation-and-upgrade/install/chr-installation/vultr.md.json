@@ -4,22 +4,22 @@
   "local_path": "getting-started/installation-and-upgrade/install/chr-installation/vultr.md",
   "source_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/vultr.md",
   "html_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/vultr",
-  "md_sha256": "dda6a2aec11b8bacf8cd4cbeb60742bdd2657a2a6626b21eca0e6cf1eb93439e",
-  "html_sha256": "4f6e7c7d80dabd28e0f83b6b93acbba1740093414d785125ec313231f1783dea",
+  "md_sha256": "2ea6be6042bef36cb9c866cfa61e5800312d9f773d9902e52586ae5bdd0fe148",
+  "html_sha256": "56e1470eb1856b39b459f43a4f9115601a3e1a05b6d597a0824ed5af743b1f58",
   "body": {
     "html": {
-      "lists": 5,
-      "listItems": 25,
-      "br": 3,
+      "lists": 3,
+      "listItems": 19,
+      "br": 0,
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 1,
+      "code": 9,
       "wideTables": 0
     },
     "md": {
-      "lists": 24,
-      "listItems": 24,
+      "lists": 19,
+      "listItems": 19,
       "br": 0,
       "details": 0,
       "tables": 0,
@@ -39,8 +39,12 @@
     },
     "flags": {
       "listItems": [
-        25,
+        19,
         24
+      ],
+      "br": [
+        0,
+        3
       ]
     }
   },

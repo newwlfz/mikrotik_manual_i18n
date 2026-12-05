@@ -2,8 +2,10 @@
 title: "hEX refresh"
 slug: /hex-refresh
 source: https://manual.mikrotik.com/hardware/hex-refresh
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
+
+This guide can be downloaded as a <a href="/assets/files/hex-refresh-3278fe73169cfa45fcf76cf226a46b8b.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 ![](/img/8eba059757e4b7d0.jpg)
 
@@ -84,3 +86,7 @@ For more information about this product, specification and pictures please visit
 ## Operating system support
 
 The device supports RouterOS v7 and above. The specific factory-installed version is listed in `/system resource`. Other operating systems have not been tested.
+
+## Safety notice
+
+To avoid pollution of the environment, please separate the device from household waste and dispose of it in a safe manner, such as in designated waste disposal sites. Familiarize yourself with the procedures for the proper transportation of the equipment to the designated disposal sites in your area.

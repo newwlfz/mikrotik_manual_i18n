@@ -8,7 +8,7 @@ tags:
   - 'netflow'
   - 'kibana'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 Elasticsearch is a popular NoSQL database that can be used to store a wide range of data, including NetFlow logs. Alongside Kibana you can create a powerful tool to analyze NetFlow data from your RouterOS devices. The steps rely on Elasticsearch integrations and for it to work you need to have a working Elasticsearch setup. The steps below do not cover setup instructions for Elasticsearch and Kibana, but will cover the relevant steps to set up NetFlow log collection and analysis.
@@ -115,7 +115,7 @@ The NetFlow Records integration provides some useful assets that can be used to 
 
 You should now see multiple NetFlow Dashboards. For example, try opening the "[Logs Netflow] Overview". If your NetFlow data is properly ingested, then you should now see graphs that summarize your traffic.
 
-![Kibana [Logs Netflow] dashboard with pie charts of IP versions, autonomous systems and top countries by bytes](./img/netflow-analysis-with-elasticsearch-01.webp)
+![Kibana [Logs Netflow] dashboard with pie charts of IP versions, autonomous systems and top countries by bytes](/img/d8cffdddf4e03b62.webp)
 
 Another useful Dashboard is the "[Logs Netflow] Flow records", which shows you exact NetFlow records. A very useful feature is the filtering option (the + button on top), that allows you to add filters to NetFlow data, for example, you can filter the records to show only a single IP address:
 

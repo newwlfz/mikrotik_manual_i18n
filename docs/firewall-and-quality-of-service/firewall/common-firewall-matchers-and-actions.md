@@ -7,7 +7,7 @@ tags:
   - 'firewall'
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 The firewall tables [filter](/docs/firewall-and-quality-of-service/firewall/filter), [NAT](/docs/firewall-and-quality-of-service/firewall/nat), [mangle](/docs/firewall-and-quality-of-service/firewall/mangle) and [RAW](/docs/firewall-and-quality-of-service/firewall/raw) have several things in common. Each rule counts the packets that it matches. The same commands show and reset these counters. The router checks the matchers of a rule in a fixed order.

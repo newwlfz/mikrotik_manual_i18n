@@ -4,25 +4,25 @@
   "local_path": "getting-started.md",
   "source_url": "https://manual.mikrotik.com/docs/getting-started.md",
   "html_url": "https://manual.mikrotik.com/docs/getting-started",
-  "md_sha256": "f7884c813b02f61de088690b0f255d6b2277769374798f664c63a1b9f414c34b",
-  "html_sha256": "d067ee169b3f0d3e7c60139321f72e44ead7d4e8f40a5b130dc11fa19d136909",
+  "md_sha256": "fb7d8b4cf04455b01640dd48e58afd0cfe6d7a8c68cd81384944a4144f73eb1f",
+  "html_sha256": "9cd43c556987c973a70639e02b4f2ababa5733dfb0eed76554cdde77ba1fe0c8",
   "body": {
     "html": {
-      "lists": 2,
-      "listItems": 7,
+      "lists": 0,
+      "listItems": 0,
       "br": 0,
       "details": 0,
-      "tables": 0,
+      "tables": 1,
       "sup": 0,
-      "code": 3,
+      "code": 0,
       "wideTables": 0
     },
     "md": {
-      "lists": 7,
-      "listItems": 7,
+      "lists": 0,
+      "listItems": 0,
       "br": 0,
       "details": 0,
-      "tables": 0,
+      "tables": 1,
       "sup": 0,
       "code": 0,
       "wideTables": 0
@@ -37,9 +37,23 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        0,
+        7
+      ]
+    }
   },
   "kind": "page",
-  "tables": [],
+  "tables": [
+    {
+      "index": 0,
+      "rows": 11,
+      "cols": 3,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
   "unaligned": []
 }

@@ -2,8 +2,10 @@
 title: "RB2011UiAS-RM"
 slug: /rb2011uias-rm
 source: https://manual.mikrotik.com/hardware/rb2011uias-rm
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
+
+This guide can be downloaded as a <a href="/assets/files/rb2011uias-rm-18cd0c183ddf7576ce1765eeba36f87c.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 ![](/img/218439e4a8e82980.webp)
 
@@ -68,14 +70,14 @@ The device is designed to use indoors and can be placed on the desktop, or you c
 - Place the device in rackmount enclosure and align with the holes so that the device fits conveniently;
 - Tighten screws to secure it in place.
 
-The device has no protection from water contamination, please ensure the placement of the device in a dry and ventilated environment.
+The device has no protection from water contamination. Install it in a dry and ventilated environment.
 *Mounting and configuration of this device should be done by a qualified person.*
 Grounding screw is located on the backside of the device case, please connect it accordingly to efficient ground.
 
 ![](/img/89a51fc3d8a42270.webp)
 
 When mounting on the wall, please ensure that cable feed is pointing downwards.
-The IPX rating scale of this device is IPX0. We recommend using Cat6 shielded cables.
+The IP rating of this device is IPX0. Use Cat6 shielded cables.
 
 ## Extension slots and ports
 

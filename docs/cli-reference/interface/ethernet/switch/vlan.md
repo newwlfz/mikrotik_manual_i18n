@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/vlan"
 sidebar_position: 27
 title: "vlan"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/vlan
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 -----------

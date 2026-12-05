@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/system/resource"
 title: "resource"
 source: https://manual.mikrotik.com/docs/cli-reference/system/resource
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 -----------
@@ -27,7 +27,7 @@ Overall resource usage and identity of the router: uptime, memory, disk, version
 <ArgTableRow arg="write-sect-since-reboot" typ="num">The number of sector writes to the drive/NAND since the router was last rebooted</ArgTableRow>
 <ArgTableRow arg="write-sect-total" typ="num">The number of sector writes in total</ArgTableRow>
 <ArgTableRow arg="bad-blocks" typ="num">Percentage of bad blocks on the NAND</ArgTableRow>
-<ArgTableRow arg="architecture-name" typ="string">CPU architecture of this build (arm, arm64, x86, tile ...)</ArgTableRow>
+<ArgTableRow arg="architecture-name" typ="string">CPU architecture of this build (arm, arm64, x86, x86_64, tile ...)</ArgTableRow>
 <ArgTableRow arg="board-name" typ="string">RouterBOARD model name</ArgTableRow>
 <ArgTableRow arg="platform" typ="string">Platform name</ArgTableRow>
 </ArgTable>

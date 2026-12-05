@@ -1,6 +1,6 @@
 {
  "version": "7.26",
- "generated": "2026-12-04T08:26:58.908Z",
+ "generated": "2026-12-05T08:31:18.037Z",
  "pages": {
   "bridging-and-switching/user-guides/nvidia-dgx-spark": [
    "graph TB\n    lan[\"<b>Office LAN switch</b><br />SSH, model downloads,<br />model server users\"]\n    s1[\"<b>DGX Spark 1</b><br />192.168.100.21<br />192.168.101.21\"]\n    s2[\"<b>DGX Spark 2</b><br />192.168.100.22<br />192.168.101.22\"]\n    s3[\"<b>DGX Spark 3</b><br />192.168.100.23<br />192.168.101.23\"]\n    s4[\"<b>DGX Spark 4</b><br />192.168.100.24<br />192.168.101.24\"]\n    sw[\"<b>MikroTik switch: cluster fabric</b><br />bridge1, jumbo frames,<br />PFC on the CRS804\"]\n    lan -.- s1 & s2 & s3 & s4\n    s1 & s2 & s3 & s4 --- sw"
@@ -28,13 +28,15 @@
    "graph TD\n    q1[\"<b>Queue01</b><br />parent=ether1<br />max-limit=10M\"] --> q2[\"<b>Queue02</b><br />parent=Queue01<br />limit-at=4M max-limit=10M\"]\n    q1 --> Queue03[\"<b>Queue03</b><br />parent=Queue01<br />limit-at=6M max-limit=10M<br />priority=1<br />receives ~3 Mbit/s\"]\n    q2 --> Queue04[\"<b>Queue04</b><br />parent=Queue02<br />limit-at=2M max-limit=10M<br />priority=3<br />receives ~1 Mbit/s\"]\n    q2 --> Queue05[\"<b>Queue05</b><br />parent=Queue02<br />limit-at=12M max-limit=15M<br />priority=5<br />receives ~6 Mbit/s\"]"
   ],
   "getting-started/networking-fundamentals/ipv6-neighbor-discovery": [
-   "%%{init: {\"sequence\": {\"mirrorActors\": false, \"messageAlign\": \"left\"}}}%%\nsequenceDiagram\n    participant Tentative\n    participant Preferred\n    participant Deprecated\n    participant Invalid\n\n    Tentative->>Preferred: Preferred lifetime\n    Tentative->>Deprecated: Valid lifetime"
+   "flowchart LR\n  T[\"Tentative\"] -- \"duplicate address detection passed\" --> P[\"Preferred\"]\n  P -- \"preferred lifetime expired\" --> D[\"Deprecated\"]\n  D -- \"valid lifetime expired\" --> I[\"Invalid\"]"
   ],
   "getting-started/networking-fundamentals": [
    "flowchart LR\n  H1 --- H2\n\n  H1[\"**Host 1**<br />____________________<br /> **Address**: 192.168.0.1/32<br />**Network**: 192.168.0.2\"]\n  H2[\"**Host 2**<br />____________________<br /> **Address**: 192.168.0.2/32<br />**Network**: 192.168.0.1\"]\n\n  style H1 text-align:left\n  style H2 text-align:left",
-   "sequenceDiagram\n    HostA->>HostB: Syn sent\n    HostB->>HostA: Syn-Ack sent\n    HostA->>HostB: Ack sent\nNote right of HostB: Established",
-   "sequenceDiagram\n    HostA->>HostB: Window size of 1000\n    HostB->>HostA: Ack1 window size=2\n    HostA->>HostB: Window size of 2000\n    HostA->>HostB:\n    HostB->>HostA: Ack2 window size=3\nrect rgb(185, 50, 50)\n    HostA->>HostB: Window size of 3000\n    HostA->>HostB:\n    HostA->>HostB:\nNote left of HostB: Buffer is full, stop sending...\n    HostB->>HostA: Ack3 window size=0\nend\nNote left of HostB: Buffer have been freed, continue...\n    HostB->>HostA: Ack window size=1",
-   "sequenceDiagram\n    HostA->>HostB: Fin sent\nNote right of HostB: CLOSE_WAIT\n    HostB->>HostA: Ack sent\n    HostB->>HostA: Fin sent\nNote right of HostB: LAST_ACK\n    HostA->>HostB: Ack sent\nNote right of HostB: Terminated"
+   "sequenceDiagram\n    participant A as Host A<br/>192.168.99.1\n    participant B as Host B<br/>192.168.99.2\n    participant C as Host C<br/>192.168.99.3\n    A->>B: ARP request (broadcast): who has 192.168.99.3?\n    A->>C: ARP request (broadcast): who has 192.168.99.3?\n    C->>A: ARP reply (unicast): 192.168.99.3 is at the MAC address of C\n    A->>C: ICMP echo request (ping)\n    C->>A: ICMP echo reply",
+   "flowchart TB\n  subgraph SA[\"Subnet A: 172.16.1.0/24\"]\n    A[\"Host A<br/>172.16.1.2/16\"]\n  end\n  R[\"Router<br/>ether2: 172.16.1.254/24<br/>ether3: 172.16.2.254/24\"]\n  subgraph SB[\"Subnet B: 172.16.2.0/24\"]\n    D[\"Host D<br/>172.16.2.3/24\"]\n  end\n  A --- R\n  R --- D",
+   "sequenceDiagram\n    HostA->>HostB: SYN\n    HostB->>HostA: SYN-ACK\n    HostA->>HostB: ACK\nNote right of HostB: Established",
+   "sequenceDiagram\n    HostA->>HostB: 1000 bytes (window 1000)\n    HostB->>HostA: ACK, window 2000\n    HostA->>HostB: 1000 bytes\n    HostA->>HostB: 1000 bytes\n    HostB->>HostA: ACK, window 3000\nrect rgb(185, 50, 50)\n    HostA->>HostB: 1000 bytes\n    HostA->>HostB: 1000 bytes\n    HostA->>HostB: 1000 bytes\nNote left of HostB: Buffer is full, stop sending\n    HostB->>HostA: ACK, window 0\nend\nNote left of HostB: Buffer has free space, continue\n    HostB->>HostA: ACK, window 1000",
+   "sequenceDiagram\n    HostA->>HostB: FIN\nNote right of HostB: CLOSE_WAIT\n    HostB->>HostA: ACK\n    HostB->>HostA: FIN\nNote right of HostB: LAST_ACK\n    HostA->>HostB: ACK\nNote right of HostB: Closed"
   ],
   "high-availability-solutions/load-balancing/per-connection-classifier": [
    "graph TB\n    isp1[\"<b>ISP1 gateway</b><br />10.10.4.1\"] ---|\"ether_ISP1<br />10.10.4.100/24\"| r[\"<b>Router</b>\"]\n    isp2[\"<b>ISP2 gateway</b><br />10.10.5.1\"] ---|\"ether_ISP2<br />10.10.5.100/24\"| r\n    r ---|\"ether_LAN<br />192.168.100.1/24\"| lan[\"LAN<br />192.168.100.0/24\"]"

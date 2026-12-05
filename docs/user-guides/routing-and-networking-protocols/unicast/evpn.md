@@ -9,7 +9,7 @@ tags:
   - 'vxlan'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/evpn
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 Ethernet Virtual Private Network (EVPN) extends Layer 2 networks between sites or racks over a routed IP network.

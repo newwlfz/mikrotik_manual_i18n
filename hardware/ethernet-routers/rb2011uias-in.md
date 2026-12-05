@@ -2,8 +2,10 @@
 title: "RB2011UiAS-IN"
 slug: /rb2011uias-in
 source: https://manual.mikrotik.com/hardware/rb2011uias-in
-captured_at: '2026-12-04T08:14:48.255Z'
+captured_at: '2026-12-05T08:27:48.735Z'
 ---
+
+This guide can be downloaded as a <a href="/assets/files/rb2011uias-in-d970b19c179e2c9fa4aee3593ac8d188.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 ![](/img/f41cf8bc26552406.webp)
 
@@ -69,7 +71,7 @@ Grounding screw is located on the backside of the device case, please connect it
 ![](/img/89a51fc3d8a42270.webp)
 
 When mounting on the wall, please ensure that cable feed is pointing downwards.
-The IPX rating scale of this device is IPX0. We recommend using Cat6 shielded cables.
+The IP rating of this device is IPX0. Use Cat6 shielded cables.
 
 ## Extension slots and ports
 

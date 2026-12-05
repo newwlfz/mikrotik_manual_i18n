@@ -6,7 +6,7 @@ description: 'The EXP bits of an MPLS label and how RouterOS handles them: prior
 tags:
   - 'mpls'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing
-captured_at: '2026-12-04T08:14:47.698Z'
+captured_at: '2026-12-05T08:27:48.308Z'
 ---
 
 An MPLS label adds 32 bits (4 bytes) to the packet. The 32 bits are:
