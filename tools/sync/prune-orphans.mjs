@@ -246,12 +246,35 @@ function pruneSection(section, expected, version = null) {
   }
 
   // Two spellings of the same page: keep the directory form, drop the flat one.
+  // But when a mirror-owned correction exists for one spelling, keep that
+  // correction's canonical path and drop the other spelling instead.
   for (const file of files) {
     if (!file.endsWith('.md')) continue;
     const flat = relative(base, file);
     if (flat.endsWith('/index.md')) continue;
-    const dirForm = path.join(base, flat.replace(/\.md$/, ''), 'index.md');
+    const dirRel = flat.replace(/\.md$/, '/index.md');
+    const dirForm = path.join(base, dirRel);
     if (!fs.existsSync(dirForm)) continue;
+    const plan = version ? versionPlan(version) : null;
+    const flatIsCorrection = plan && fs.existsSync(path.join(REPO, 'corrections/local-pages', plan.docsDir, flat));
+    const dirIsCorrection = plan && fs.existsSync(path.join(REPO, 'corrections/local-pages', plan.docsDir, dirRel));
+    if (flatIsCorrection && !dirIsCorrection) {
+      stats.duplicates = (stats.duplicates || 0) + 1;
+      remove(dirForm);
+      noteRemoved(version, dirRel);
+      const overlay = path.join(overlayBase, dirRel);
+      if (fs.existsSync(overlay)) {
+        stats.orphanOverlays++;
+        remove(overlay);
+      }
+      kept.delete(dirRel);
+      continue;
+    }
+    if (dirIsCorrection && !flatIsCorrection) {
+      // normal: drop flat, keep dir (dir is the correction)
+    } else if (flatIsCorrection && dirIsCorrection) {
+      continue;
+    }
     stats.duplicates = (stats.duplicates || 0) + 1;
     remove(file);
     noteRemoved(version, flat);
