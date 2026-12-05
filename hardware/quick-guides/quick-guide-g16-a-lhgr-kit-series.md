@@ -2,7 +2,7 @@
 title: "Quick Guide G16-a - LHGR kit series"
 slug: /quick-guide-g16-a-lhgr-kit-series
 source: https://manual.mikrotik.com/hardware/quick-guide-g16-a-lhgr-kit-series
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g16-a-lhgr-kit-series-166f6a28577a82f55f0c461b5cafb289.pdf" target="_blank" rel="noopener">PDF file</a>.

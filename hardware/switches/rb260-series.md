@@ -2,7 +2,7 @@
 title: "RB260-series"
 slug: /rb260-series
 source: https://manual.mikrotik.com/hardware/rb260-series
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 ![](/img/fe10609610848792.jpg) ![](/img/bef265ac73043df8.webp)

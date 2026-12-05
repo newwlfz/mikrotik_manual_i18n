@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/sniffer/packet"
 sidebar_position: 3
 title: "packet"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/packet
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 -----------

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/package/update/check-for-updates"
 sidebar_position: 2
 title: "check-for-updates"
 source: https://manual.mikrotik.com/docs/cli-reference/system/package/update/check-for-updates
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 -----------

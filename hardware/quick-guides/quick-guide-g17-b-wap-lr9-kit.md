@@ -2,7 +2,7 @@
 title: "Quick Guide G17-b - wAP LR9 kit"
 slug: /quick-guide-g17-b-wap-lr9-kit
 source: https://manual.mikrotik.com/hardware/quick-guide-g17-b-wap-lr9-kit
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g17-b-wap-lr9-kit-c3a8576488afd518eec8737e6688a9c6.pdf" target="_blank" rel="noopener">PDF file</a>.

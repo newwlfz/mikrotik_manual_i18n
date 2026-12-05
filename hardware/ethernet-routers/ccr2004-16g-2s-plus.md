@@ -2,7 +2,7 @@
 title: "CCR2004-16G-2S+"
 slug: /ccr2004-16g-2s-plus
 source: https://manual.mikrotik.com/hardware/ccr2004-16g-2s-plus
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/ccr2004-16g-2s-plus-fce68c6ade96560cfd56c14f1ca2bc70.pdf" target="_blank" rel="noopener">PDF file</a>.

@@ -6,7 +6,7 @@ tags:
   - 'scripting'
   - 'management'
 source: https://manual.mikrotik.com/docs/developer-guides/scripting
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 RouterOS includes a powerful scripting language for automating maintenance tasks. You create user-defined scripts and bind them to events.

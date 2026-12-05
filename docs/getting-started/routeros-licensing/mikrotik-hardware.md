@@ -6,7 +6,7 @@ description: 'MikroTik hardware comes with a preinstalled RouterOS license. This
 tags:
   - 'licensing'
 source: https://manual.mikrotik.com/docs/getting-started/routeros-licensing/mikrotik-hardware
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 MikroTik hardware that runs RouterOS comes with a license preinstalled. If you bought a RouterOS-based

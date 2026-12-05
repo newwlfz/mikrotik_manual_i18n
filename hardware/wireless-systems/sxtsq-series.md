@@ -2,7 +2,7 @@
 title: "SXTsq-series"
 slug: /sxtsq-series
 source: https://manual.mikrotik.com/hardware/sxtsq-series
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 ![SXTsq Lite5](/img/cc76e9d8f812a4f3.webp)

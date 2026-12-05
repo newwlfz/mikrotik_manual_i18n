@@ -10,7 +10,7 @@ tags:
   - 'management'
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/management-tools/winbox-legacy
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 :::warning

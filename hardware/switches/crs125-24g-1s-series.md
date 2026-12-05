@@ -2,7 +2,7 @@
 title: "CRS125-24G-1S-series"
 slug: /crs125-24g-1s-series
 source: https://manual.mikrotik.com/hardware/crs125-24g-1s-series
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 ![](/img/16ae7547ab1e2421.webp) ![](/img/ede41f114aaf4c55.webp)

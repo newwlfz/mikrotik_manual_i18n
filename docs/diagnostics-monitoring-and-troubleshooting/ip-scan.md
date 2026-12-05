@@ -8,7 +8,7 @@ tags:
   - 'arp'
   - 'scanning'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ip-scan
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 IP scan finds the devices on a network. It works in two ways:

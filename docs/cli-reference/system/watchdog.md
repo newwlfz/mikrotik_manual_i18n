@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/watchdog"
 sidebar_position: 37
 title: "watchdog"
 source: https://manual.mikrotik.com/docs/cli-reference/system/watchdog
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 -----------

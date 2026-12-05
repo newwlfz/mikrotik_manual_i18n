@@ -2,7 +2,7 @@
 title: "mAP"
 slug: /map
 source: https://manual.mikrotik.com/hardware/map
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 ![](/img/45438bca6a658278.jpg)

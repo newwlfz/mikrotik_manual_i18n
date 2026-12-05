@@ -2,7 +2,7 @@
 title: "LHG XL 5 ax"
 slug: /lhg-xl-5-ax
 source: https://manual.mikrotik.com/hardware/lhg-xl-5-ax
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 ![](/img/6f0f13a806cfc6a7.jpg)

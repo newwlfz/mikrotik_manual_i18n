@@ -8,7 +8,7 @@ tags:
   - 'marvell-prestera'
   - 'active-queue-management'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/quality-of-service
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 This document describes **Quality of Service (QoS)** implementation in RouterOS for devices equipped with **[Marvell Prestera switch chips](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)**.

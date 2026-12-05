@@ -6,7 +6,7 @@ description: 'This page provides scripting tips for MikroTik RouterOS, emphasizi
 tags:
   - 'scripting'
 source: https://manual.mikrotik.com/docs/developer-guides/scripting/scripting-tips-and-tricks
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 Let's start with the basics. When you work from the terminal, you are used to the following syntax for accessing parameters:

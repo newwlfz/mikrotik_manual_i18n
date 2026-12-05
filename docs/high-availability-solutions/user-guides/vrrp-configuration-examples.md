@@ -6,7 +6,7 @@ description: 'Basic VRRP configuration examples for RouterOS: a master and backu
 tags:
   - 'vrrp'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/user-guides/vrrp-configuration-examples
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 These examples configure a redundant gateway with two RouterOS routers, R1 and R2. The examples use

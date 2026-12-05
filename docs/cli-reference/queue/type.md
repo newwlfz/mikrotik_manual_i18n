@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/queue/type"
 sidebar_position: 5
 title: "type"
 source: https://manual.mikrotik.com/docs/cli-reference/queue/type
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 -----------

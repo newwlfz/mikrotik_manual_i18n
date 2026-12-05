@@ -2,7 +2,7 @@
 title: "RB2011UiAS-2HnD-IN"
 slug: /rb2011uias-2hnd-in
 source: https://manual.mikrotik.com/hardware/rb2011uias-2hnd-in
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 ![](/img/82343a7161286309.webp)

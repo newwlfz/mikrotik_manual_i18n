@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/pppoe-client"
 title: "pppoe-client"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/pppoe-client
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 -----------

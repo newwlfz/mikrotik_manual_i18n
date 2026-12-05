@@ -2,7 +2,7 @@
 title: "CRS312-4C+8XG-RM"
 slug: /crs312-4c-plus-8xg-rm
 source: https://manual.mikrotik.com/hardware/crs312-4c-plus-8xg-rm
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 ![](/img/10bf7e61d4f4f7e5.jpg)

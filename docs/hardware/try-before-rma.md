@@ -8,7 +8,7 @@ tags:
   - 'troubleshooting'
   - 'rma'
 source: https://manual.mikrotik.com/docs/hardware/try-before-rma
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 Before submitting a device for warranty repair (RMA), work through the checks below. Many apparent hardware issues are caused by power supplies, cables, software versions, or configuration — and can be resolved without sending the device back.

@@ -2,7 +2,7 @@
 title: "Quick Guide - KNOT LR8 kit"
 slug: /quick-guide-knot-lr8-kit
 source: https://manual.mikrotik.com/hardware/quick-guide-knot-lr8-kit
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-knot-lr8-kit-0b25dc8562d1ca48658d9644cc65b1b9.pdf" target="_blank" rel="noopener">PDF file</a>.

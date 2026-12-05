@@ -8,7 +8,7 @@ tags:
   - 'wifi7'
   - 'hap'
 source: https://manual.mikrotik.com/docs/wireless/wifi/first-steps-hap-be3-media
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 **Package:** `wifi-qcom-be`

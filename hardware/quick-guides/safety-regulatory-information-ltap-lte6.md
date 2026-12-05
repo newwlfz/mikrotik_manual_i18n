@@ -2,7 +2,7 @@
 title: "Safety and regulatory information - LtAP LTE6 kit"
 slug: /safety-regulatory-information-ltap-lte6
 source: https://manual.mikrotik.com/hardware/safety-regulatory-information-ltap-lte6
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/safety-regulatory-information-ltap-lte6-988038a507bdc0f7577d5a02d75bb74a.pdf" target="_blank" rel="noopener">PDF file</a>.

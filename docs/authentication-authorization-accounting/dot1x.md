@@ -8,7 +8,7 @@ tags:
   - 'radius'
   - 'authentication'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/dot1x
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 Dot1X is the RouterOS implementation of IEEE 802.1X, port-based network access control. A device must authenticate before the Ethernet port that it is connected to passes its traffic. The authentication uses EAP over LAN (EAPOL). 802.1X has three roles:

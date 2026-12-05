@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/flat-snoop"
 sidebar_position: 11
 title: "flat-snoop"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/flat-snoop
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 -----------

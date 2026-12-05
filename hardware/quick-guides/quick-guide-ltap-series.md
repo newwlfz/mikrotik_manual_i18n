@@ -2,7 +2,7 @@
 title: "Quick Guide - LtAP series"
 slug: /quick-guide-ltap-series
 source: https://manual.mikrotik.com/hardware/quick-guide-ltap-series
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-ltap-series-3c313436e9088f3906e93e1b47aa969f.pdf" target="_blank" rel="noopener">PDF file</a>.

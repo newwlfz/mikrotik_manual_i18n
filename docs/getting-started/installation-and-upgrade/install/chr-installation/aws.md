@@ -7,7 +7,7 @@ tags:
   - 'chr'
   - 'aws'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/aws
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 There are two ways to deploy CHR on Amazon Web Services (AWS):

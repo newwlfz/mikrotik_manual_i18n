@@ -2,7 +2,7 @@
 title: "hAP ax lite LTE6"
 slug: /hap-ax-lite-lte6
 source: https://manual.mikrotik.com/hardware/hap-ax-lite-lte6
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 ![](/img/570befc167b9f654.jpg)

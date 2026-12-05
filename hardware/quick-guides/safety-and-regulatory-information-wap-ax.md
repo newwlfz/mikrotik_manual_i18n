@@ -2,7 +2,7 @@
 title: "Safety and regulatory information - wAP ax"
 slug: /safety-and-regulatory-information-wap-ax
 source: https://manual.mikrotik.com/hardware/safety-and-regulatory-information-wap-ax
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/safety-and-regulatory-information-wap-ax-1a7ab3de5b02d00755e6519453f8e1c5.pdf" target="_blank" rel="noopener">PDF file</a>.

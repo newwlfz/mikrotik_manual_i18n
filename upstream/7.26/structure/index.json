@@ -1,10 +1,10 @@
 {
   "schema": 2,
   "version": "7.26",
-  "generated_at": "2026-12-05T14:36:33.799Z",
+  "generated_at": "2026-12-05T16:04:30.803Z",
   "source_manifest": "upstream/7.26/manifest.json",
   "totals": {
-    "pages": 1511,
+    "pages": 1510,
     "tables": 496,
     "cells": 248,
     "flagged": 69,
@@ -69530,55 +69530,6 @@
       "cache": "upstream/7.26/structure/pages/system-information-and-utilities/wake-on-lan.md.json"
     },
     {
-      "local_path": "user-guides/index.md",
-      "md_sha256": "6d7e6fe926d4572a5fbffb4dbbd3a254459443a49f3c140fba476748f8d5a1e8",
-      "html_sha256": "f6933abbe889f31353b4e3da08222f91d7aaaa006bc86190b619bf34be04f54f",
-      "body": {
-        "html": {
-          "lists": 1,
-          "listItems": 1,
-          "br": 0,
-          "details": 0,
-          "tables": 0,
-          "sup": 0,
-          "code": 0,
-          "wideTables": 0
-        },
-        "md": {
-          "lists": 1,
-          "listItems": 1,
-          "br": 0,
-          "details": 0,
-          "tables": 0,
-          "sup": 0,
-          "code": 0,
-          "wideTables": 0
-        },
-        "local": {
-          "lists": 1,
-          "listItems": 1,
-          "br": 0,
-          "details": 0,
-          "tables": 0,
-          "sup": 0,
-          "code": 0,
-          "wideTables": 0
-        },
-        "flags": {}
-      },
-      "tables": 0,
-      "mdTables": 0,
-      "htmlTables": 0,
-      "wide": {
-        "md": 0,
-        "html": 0,
-        "local": 0
-      },
-      "unaligned": 0,
-      "flags": {},
-      "cache": "upstream/7.26/structure/pages/user-guides/index.md.json"
-    },
-    {
       "local_path": "user-guides/routing-and-networking-protocols.md",
       "md_sha256": "21cf5d5269b98bd9c7ec332676b3330e0d90bbca55527d67cb7068ac4db561e3",
       "html_sha256": "1c30f5347d51f5e964297901af7e59059af9bc59194a040cb83f54c18c0fd78b",
@@ -74901,5 +74852,8 @@
       "cache": "upstream/7.26/structure/pages/wireless/wifi/multi-link-operation.md.json"
     }
   ],
-  "failures": []
+  "failures": [],
+  "pruned_pages": [
+    "user-guides/index.md"
+  ]
 }

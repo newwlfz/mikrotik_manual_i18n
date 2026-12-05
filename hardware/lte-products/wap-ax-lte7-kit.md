@@ -2,7 +2,7 @@
 title: "wAP ax LTE7 kit"
 slug: /wap-ax-lte7-kit
 source: https://manual.mikrotik.com/hardware/wap-ax-lte7-kit
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 ![](/img/ab28db28cb8aebf8.webp) ![](/img/3f5b27411dbd2efd.webp)

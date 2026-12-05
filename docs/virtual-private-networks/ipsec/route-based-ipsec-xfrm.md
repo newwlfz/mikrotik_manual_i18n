@@ -8,7 +8,7 @@ tags:
   - 'xfrm'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/route-based-ipsec-xfrm
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 Policy-based IPsec selects traffic by the source and destination addresses of the policies. An XFRM interface adds a route-based mode: a policy group is bound to a virtual interface, and the traffic that is routed into this interface uses the policies of the group. The routing table then decides which traffic enters the tunnel, and dynamic routing protocols can run over it.

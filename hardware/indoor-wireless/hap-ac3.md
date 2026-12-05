@@ -2,7 +2,7 @@
 title: "hAP ac3"
 slug: /hap-ac3
 source: https://manual.mikrotik.com/hardware/hap-ac3
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 ![](/img/a1300d1f5847a368.jpg)

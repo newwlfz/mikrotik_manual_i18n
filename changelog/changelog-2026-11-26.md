@@ -3,7 +3,7 @@ title: "Documentation updates - November 26, 2026"
 date: 2026-11-26T00:00:00.000Z
 slug: /changelog-2026-11-26
 source: https://manual.mikrotik.com/changelog/changelog-2026-11-26
-captured_at: '2026-12-05T14:34:31.745Z'
+captured_at: '2026-12-05T16:02:43.740Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog

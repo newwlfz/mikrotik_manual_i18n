@@ -8,7 +8,7 @@ tags:
   - 'access-point'
   - 'ssid'
 source: https://manual.mikrotik.com/docs/wireless/wifi/configuring-standalone-access-point
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 **Packages:** `wifi-qcom`, `wifi-qcom-be`

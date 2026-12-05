@@ -2,7 +2,7 @@
 title: "Quick Guide - mANTBox 5 Series"
 slug: /quick-guide-mantbox-5-series
 source: https://manual.mikrotik.com/hardware/quick-guide-mantbox-5-series
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-mantbox-5-series-8fb0268e956f5098acfabc45c02013b4.pdf" target="_blank" rel="noopener">PDF file</a>.

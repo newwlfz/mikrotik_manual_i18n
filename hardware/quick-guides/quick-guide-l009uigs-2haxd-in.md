@@ -2,7 +2,7 @@
 title: "Quick Guide - L009UiGS-2HaxD-IN"
 slug: /quick-guide-l009uigs-2haxd-in
 source: https://manual.mikrotik.com/hardware/quick-guide-l009uigs-2haxd-in
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-l009uigs-2haxd-in-abcfb49df2c502055fc8ca9344c732b1.pdf" target="_blank" rel="noopener">PDF file</a>.

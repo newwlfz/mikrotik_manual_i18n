@@ -8,7 +8,7 @@ tags:
   - 'vpn'
   - 'security'
 source: https://manual.mikrotik.com/docs/getting-started/securing-your-router
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 The following steps are recommendations on how to additionally protect your device with already configured [strong firewall rules](../../firewall-and-quality-of-service/firewall/filter/).

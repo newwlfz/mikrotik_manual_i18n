@@ -2,7 +2,7 @@
 title: "Safety and regulatory information - LHGG LTE6 kit"
 slug: /safety-regulatory-information-lhgg-lte6
 source: https://manual.mikrotik.com/hardware/safety-regulatory-information-lhgg-lte6
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/safety-regulatory-information-lhgg-lte6-e9cb51eca4ea390d2b7c6b1798f18030.pdf" target="_blank" rel="noopener">PDF file</a>.

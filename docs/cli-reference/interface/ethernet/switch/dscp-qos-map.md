@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/dscp-qos-map"
 sidebar_position: 2
 title: "dscp-qos-map"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/dscp-qos-map
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 -----------

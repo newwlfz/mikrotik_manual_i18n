@@ -2,7 +2,7 @@
 title: "LDF 5-series"
 slug: /ldf-5-series
 source: https://manual.mikrotik.com/hardware/ldf-5-series
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 ![](/img/83cf6b346ad1683b.webp)

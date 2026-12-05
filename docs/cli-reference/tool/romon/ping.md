@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/romon/ping"
 sidebar_position: 2
 title: "ping"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/romon/ping
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 -----------

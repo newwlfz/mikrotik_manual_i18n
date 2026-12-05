@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/kid-control/pause"
 sidebar_position: 2
 title: "pause"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/kid-control/pause
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 -----------

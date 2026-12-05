@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/system/package"
 title: "package"
 source: https://manual.mikrotik.com/docs/cli-reference/system/package
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 -----------

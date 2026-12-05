@@ -3,7 +3,7 @@ sidebar_key: "internet-of-things/bluetooth/user-guides/https-post-and-azure-conf
 sidebar_position: 3
 title: "HTTPS post and Azure configuration"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/https-post-and-azure-configuration
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 ### Introduction

@@ -2,7 +2,7 @@
 title: "Chateau PRO ax"
 slug: /chateau-pro-ax
 source: https://manual.mikrotik.com/hardware/chateau-pro-ax
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 ![](/img/138d6597d14f1806.jpg)

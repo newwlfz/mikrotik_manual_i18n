@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/mpls/traffic-eng"
 title: "traffic-eng"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/traffic-eng
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 -----------

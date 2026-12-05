@@ -7,7 +7,7 @@ tags:
   - 'ppp'
   - 'ipsec'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 The Layer Two Tunneling Protocol (L2TP, [RFC 2661](https://tools.ietf.org/html/rfc2661)) carries a PPP link over an IP network. RouterOS uses it in two ways:

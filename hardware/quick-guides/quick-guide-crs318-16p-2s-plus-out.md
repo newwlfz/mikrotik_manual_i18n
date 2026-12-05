@@ -2,7 +2,7 @@
 title: "Quick Guide - CRS318-16P-2S+OUT, CRS318-1Fi-15Fr-2S-OUT"
 slug: /quick-guide-crs318-16p-2s-plus-out
 source: https://manual.mikrotik.com/hardware/quick-guide-crs318-16p-2s-plus-out
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-crs318-16p-2s-plus-out-f13f3bb52ee9d70afc5d5ac5bf99cc40.pdf" target="_blank" rel="noopener">PDF file</a>.

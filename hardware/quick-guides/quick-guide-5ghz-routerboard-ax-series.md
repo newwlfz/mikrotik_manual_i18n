@@ -2,7 +2,7 @@
 title: "Quick Guide - 5GHz RouterBOARD ax series"
 slug: /quick-guide-5ghz-routerboard-ax-series
 source: https://manual.mikrotik.com/hardware/quick-guide-5ghz-routerboard-ax-series
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-5ghz-routerboard-ax-series-d1113abe22cd5188a615224be195f665.pdf" target="_blank" rel="noopener">PDF file</a>.

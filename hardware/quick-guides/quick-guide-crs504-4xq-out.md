@@ -2,7 +2,7 @@
 title: "Quick Guide - CRS504-4XQ-OUT"
 slug: /quick-guide-crs504-4xq-out
 source: https://manual.mikrotik.com/hardware/quick-guide-crs504-4xq-out
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-crs504-4xq-out-6b56adac45ba17b8a66c7988e7b57094.pdf" target="_blank" rel="noopener">PDF file</a>.

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/protocol-based-vlan"
 sidebar_position: 17
 title: "protocol-based-vlan"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/protocol-based-vlan
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 -----------

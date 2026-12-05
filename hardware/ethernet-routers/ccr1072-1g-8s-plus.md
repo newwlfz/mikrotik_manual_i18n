@@ -2,7 +2,7 @@
 title: "CCR1072-1G-8S+"
 slug: /ccr1072-1g-8s-plus
 source: https://manual.mikrotik.com/hardware/ccr1072-1g-8s-plus
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/ccr1072-1g-8s-plus-5e1d10c5dc34b805a51c42004d4d9f6d.pdf" target="_blank" rel="noopener">PDF file</a>.

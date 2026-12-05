@@ -2,7 +2,7 @@
 title: "Quick Guide - CCR2216-1G-12XS-2XQ"
 slug: /quick-guide-ccr2216-1g-12xs-2xq
 source: https://manual.mikrotik.com/hardware/quick-guide-ccr2216-1g-12xs-2xq
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-ccr2216-1g-12xs-2xq-b19b1d76a827873b4c12e2e45c671373.pdf" target="_blank" rel="noopener">PDF file</a>.

@@ -2,7 +2,7 @@
 title: "CRS310-1G-5S-4S+IN"
 slug: /crs310-1g-5s-4s-plus-in
 source: https://manual.mikrotik.com/hardware/crs310-1g-5s-4s-plus-in
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 ![](/img/c2ccbbb17e2abdb5.jpg)

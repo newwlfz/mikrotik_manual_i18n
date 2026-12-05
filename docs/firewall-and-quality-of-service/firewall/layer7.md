@@ -7,7 +7,7 @@ tags:
   - 'layer7'
   - 'firewall'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/layer7
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 Layer7-protocol matches a regular expression against the payload of an IPv4 ICMP, TCP or UDP stream. Use it when the port does not identify the protocol reliably, for example when an application runs on non-standard ports, and the payload contains a recognizable signature. The examples use RDP and Telnet because both payloads contain distinctive strings.

@@ -2,7 +2,7 @@
 title: "hEX lite"
 slug: /hex-lite
 source: https://manual.mikrotik.com/hardware/hex-lite
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/hex-lite-0de03d28029f185dcf59c4d1c977ae94.pdf" target="_blank" rel="noopener">PDF file</a>.

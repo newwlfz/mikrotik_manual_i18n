@@ -7,7 +7,7 @@ tags:
   - 'iot'
   - 'publish-subscribe'
 source: https://manual.mikrotik.com/docs/internet-of-things/mqtt
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 This section covers MQTT integration examples. Use it to connect RouterOS MQTT publishing and subscription workflows to IoT platforms such as Kaa IoT and ThingsBoard.

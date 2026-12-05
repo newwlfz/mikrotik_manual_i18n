@@ -6,7 +6,7 @@ description: 'The RouterOS DHCP client gets an IPv4 address and network settings
 tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/network-management/dhcp/client
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 **Sub-menu:** `/ip/dhcp-client`

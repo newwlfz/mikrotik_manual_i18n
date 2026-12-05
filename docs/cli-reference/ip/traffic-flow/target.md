@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/traffic-flow/target"
 sidebar_position: 3
 title: "target"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/traffic-flow/target
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 -----------

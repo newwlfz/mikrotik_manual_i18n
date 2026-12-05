@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/kid-control/device/reset-counters"
 sidebar_position: 1
 title: "reset-counters"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/kid-control/device/reset-counters
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 -----------

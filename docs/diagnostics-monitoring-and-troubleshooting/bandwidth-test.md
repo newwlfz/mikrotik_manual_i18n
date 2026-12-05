@@ -9,7 +9,7 @@ tags:
   - 'tcp'
   - 'udp'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 The bandwidth test measures the throughput between two MikroTik routers. The client (`/tool/bandwidth-test`) on one router connects to the bandwidth test server (`/tool/bandwidth-server`) of the other router, sends or receives TCP or UDP traffic, and shows the rate every second. Use it to check a wireless or WAN link, or to find the bottleneck on a path.

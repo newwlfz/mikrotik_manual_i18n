@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/snmp/send-trap"
 sidebar_position: 2
 title: "send-trap"
 source: https://manual.mikrotik.com/docs/cli-reference/snmp/send-trap
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 -----------

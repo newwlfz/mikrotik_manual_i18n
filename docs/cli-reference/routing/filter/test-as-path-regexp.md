@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/filter/test-as-path-regexp"
 sidebar_position: 10
 title: "test-as-path-regexp"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/filter/test-as-path-regexp
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 -----------

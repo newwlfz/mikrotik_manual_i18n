@@ -1,6 +1,6 @@
 {
  "version": "7.26",
- "generated": "2026-12-05T14:36:40.742Z",
+ "generated": "2026-12-05T16:04:37.372Z",
  "pages": {
   "bridging-and-switching/user-guides/nvidia-dgx-spark": [
    "graph TB\n    lan[\"<b>Office LAN switch</b><br />SSH, model downloads,<br />model server users\"]\n    s1[\"<b>DGX Spark 1</b><br />192.168.100.21<br />192.168.101.21\"]\n    s2[\"<b>DGX Spark 2</b><br />192.168.100.22<br />192.168.101.22\"]\n    s3[\"<b>DGX Spark 3</b><br />192.168.100.23<br />192.168.101.23\"]\n    s4[\"<b>DGX Spark 4</b><br />192.168.100.24<br />192.168.101.24\"]\n    sw[\"<b>MikroTik switch: cluster fabric</b><br />bridge1, jumbo frames,<br />PFC on the CRS804\"]\n    lan -.- s1 & s2 & s3 & s4\n    s1 & s2 & s3 & s4 --- sw"

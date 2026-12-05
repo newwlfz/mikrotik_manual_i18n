@@ -90,6 +90,11 @@
     "id": "authentication-authorization-accounting/hotspot-captive-portal/index"
   },
   {
+    "href": "/docs/7.25/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/",
+    "label": "Hotspot customisation",
+    "id": "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/index"
+  },
+  {
     "href": "/docs/7.25/authentication-authorization-accounting/ppp-aaa/",
     "label": "PPP AAA",
     "id": "authentication-authorization-accounting/ppp-aaa/index"
@@ -138,11 +143,6 @@
     "href": "/docs/7.25/cli-reference/",
     "label": "CLI Reference",
     "id": "cli-reference/index"
-  },
-  {
-    "href": "/docs/7.25/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/",
-    "label": "Hotspot customisation",
-    "id": "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/index"
   },
   {
     "href": "/docs/7.25/bridging-and-switching/marvell-prestera-switch-chip-features/",
@@ -2240,6 +2240,16 @@
     "id": "cli-reference/interface/wireless/align/index"
   },
   {
+    "href": "/docs/7.25/cli-reference/interface/wireless/align/monitor/",
+    "label": "monitor",
+    "id": "cli-reference/interface/wireless/align/monitor/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/interface/wireless/align/test-audio/",
+    "label": "test-audio",
+    "id": "cli-reference/interface/wireless/align/test-audio/index"
+  },
+  {
     "href": "/docs/7.25/cli-reference/interface/wireless/cap/",
     "label": "cap",
     "id": "cli-reference/interface/wireless/cap/index"
@@ -2348,16 +2358,6 @@
     "href": "/docs/7.25/cli-reference/interface/wireless/wps-push-button/",
     "label": "wps-push-button",
     "id": "cli-reference/interface/wireless/wps-push-button/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/interface/wireless/align/monitor/",
-    "label": "monitor",
-    "id": "cli-reference/interface/wireless/align/monitor/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/interface/wireless/align/test-audio/",
-    "label": "test-audio",
-    "id": "cli-reference/interface/wireless/align/test-audio/index"
   },
   {
     "href": "/docs/7.25/cli-reference/interface/wireless/info/allowed-channels/",
@@ -4025,6 +4025,11 @@
     "id": "cli-reference/radius/reset-counters/index"
   },
   {
+    "href": "/docs/7.25/cli-reference/root/terminal/",
+    "label": "terminal",
+    "id": "cli-reference/root/terminal/index"
+  },
+  {
     "href": "/docs/7.25/cli-reference/routing/bfd/authentication/",
     "label": "authentication",
     "id": "cli-reference/routing/bfd/authentication/index"
@@ -4103,11 +4108,6 @@
     "href": "/docs/7.25/cli-reference/routing/table/",
     "label": "table",
     "id": "cli-reference/routing/table/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/root/terminal/",
-    "label": "terminal",
-    "id": "cli-reference/root/terminal/index"
   },
   {
     "href": "/docs/7.25/cli-reference/routing/bgp/advertisements/",
@@ -6160,16 +6160,6 @@
     "id": "high-availability-solutions/load-balancing/index"
   },
   {
-    "href": "/docs/7.25/high-availability-solutions/load-balancing/failover-wan-backup/",
-    "label": "Failover (WAN Backup)",
-    "id": "high-availability-solutions/load-balancing/failover-wan-backup/index"
-  },
-  {
-    "href": "/docs/7.25/high-availability-solutions/load-balancing/per-connection-classifier/",
-    "label": "Per connection classifier",
-    "id": "high-availability-solutions/load-balancing/per-connection-classifier/index"
-  },
-  {
     "href": "/docs/7.25/high-availability-solutions/multi-chassis-link-aggregation-group/",
     "label": "Multi-chassis Link Aggregation Group",
     "id": "high-availability-solutions/multi-chassis-link-aggregation-group/index"
@@ -6178,6 +6168,16 @@
     "href": "/docs/7.25/high-availability-solutions/vrrp/",
     "label": "VRRP",
     "id": "high-availability-solutions/vrrp/index"
+  },
+  {
+    "href": "/docs/7.25/high-availability-solutions/load-balancing/failover-wan-backup/",
+    "label": "Failover (WAN Backup)",
+    "id": "high-availability-solutions/load-balancing/failover-wan-backup/index"
+  },
+  {
+    "href": "/docs/7.25/high-availability-solutions/load-balancing/per-connection-classifier/",
+    "label": "Per connection classifier",
+    "id": "high-availability-solutions/load-balancing/per-connection-classifier/index"
   },
   {
     "href": "/docs/7.25/high-availability-solutions/user-guides/bonding-examples/",

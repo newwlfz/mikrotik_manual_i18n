@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/cmr/device/wifi-logs"
 sidebar_position: 7
 title: "wifi-logs"
 source: https://manual.mikrotik.com/docs/cli-reference/cmr/device/wifi-logs
-captured_at: '2026-12-05T14:33:53.545Z'
+captured_at: '2026-12-05T16:02:01.631Z'
 ---
 
 -----------

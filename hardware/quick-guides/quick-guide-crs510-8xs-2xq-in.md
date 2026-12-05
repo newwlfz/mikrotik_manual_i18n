@@ -2,7 +2,7 @@
 title: "Quick Guide - CRS510-8XS-2XQ-IN"
 slug: /quick-guide-crs510-8xs-2xq-in
 source: https://manual.mikrotik.com/hardware/quick-guide-crs510-8xs-2xq-in
-captured_at: '2026-12-05T14:33:54.085Z'
+captured_at: '2026-12-05T16:02:01.943Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-crs510-8xs-2xq-in-84b553b54a74a0de160877eb69a25264.pdf" target="_blank" rel="noopener">PDF file</a>.
