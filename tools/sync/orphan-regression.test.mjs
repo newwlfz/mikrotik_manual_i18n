@@ -206,3 +206,45 @@ test('behaviour: two canonical owners of one route still fail the gate', () => {
   assert.match(out, /duplicate route: shared/, out);
   assert.equal(code, 1, out);
 });
+
+test('buildSourceMap discovers correction-only local pages (no byUrl fabrication)', async () => {
+  const {buildSourceMap, localPagesDocsDir} = await import('../sync/lib/upstream.mjs');
+  const map = buildSourceMap('7.24');
+  assert.ok(map.files.includes('cli-reference/interface/bridge/msrp/index.md'));
+  assert.ok(map.files.includes('cli-reference/interface/bridge/msrp/domain/index.md'));
+  // Local-only correction pages must not fabricate byUrl collisions.
+  const localRoot = localPagesDocsDir('7.24');
+  const localOnly = new Set();
+  if (fs.existsSync(localRoot)) {
+    const {walkMarkdown} = await import('../translate/lib/paths.mjs');
+    for (const file of walkMarkdown(localRoot)) {
+      localOnly.add(path.relative(localRoot, file).split(path.sep).join('/'));
+    }
+  }
+  for (const [, rels] of map.byUrl.entries()) {
+    for (const rel of rels) {
+      assert.ok(!localOnly.has(rel) || fs.existsSync(path.join(root0, 'versioned_docs/version-7.24', rel)),
+        `local-only correction rel leaked into byUrl: ${rel}`);
+    }
+  }
+});
+
+test('prune-orphans preserves local correction pages but still prunes dropped official pages', () => {
+  const src = read('tools/sync/prune-orphans.mjs');
+  assert.match(src, /Mirror-owned local pages must survive pruning/);
+  assert.match(src, /page\?\.origin !== 'local'/);
+  assert.match(src, /corrections\/local-pages/);
+  assert.match(src, /for \(const id of localKeep\) keep\.add\(id\);/);
+  assert.match(src, /for \(const id of localKeep\) expected\.add\(id\);/);
+  // deletedByFetch removal must remain (official-dropped pages with no local correction still pruned).
+  assert.match(src, /for \(const rel of deletedByFetch\) expected\.delete\(idOf\(rel\)\);/);
+});
+
+test('fetch-upstream localOnly restores correction-only pages and keeps upstream copy', () => {
+  const src = read('tools/sync/fetch-upstream.mjs');
+  assert.match(src, /Correction-only page: discovered from corrections\/local-pages/);
+  assert.match(src, /!sourceExists && !targetExists/);
+  assert.match(src, /frontmatterGroups\(splitFrontMatter\(upstreamRaw\.toString\('utf8'\)\)\.data\)/);
+  assert.match(src, /restored correction-only page from corrections\/local-pages/);
+  assert.match(src, /writeBuffer\(path\.join\(base, 'docs', rel\), raw\);/);
+});

@@ -197,18 +197,38 @@ export function pageFrontmatter(version, localPath, options = {}) {
   return frontmatterGroups(splitFrontMatter(fs.readFileSync(file, 'utf8')).data);
 }
 
-export function buildSourceMap(version) {
-  const root = docsDir(version);
+export function localPagesDocsDir(version, options = {}) {
+  return path.join(REPO, 'corrections/local-pages', versionConfig(version, options).docs_dir);
+}
+
+export function buildSourceMap(version, options = {}) {
+  const root = docsDir(version, options);
+  const localRoot = localPagesDocsDir(version, options);
   const byUrl = new Map();
-  const files = walkMarkdown(root).map((file) => path.relative(root, file).split(path.sep).join('/'));
-  for (const rel of files) {
-    const text = fs.readFileSync(path.join(root, rel), 'utf8');
-    const {data} = splitFrontMatter(text);
-    const source = normaliseSourceUrl(data.source);
-    if (!source) continue;
-    if (!byUrl.has(source)) byUrl.set(source, []);
-    byUrl.get(source).push(rel);
-  }
+  const files = [];
+  const seen = new Set();
+
+  const addFiles = (base, {collectUrls = true} = {}) => {
+    if (!fs.existsSync(base)) return;
+    for (const file of walkMarkdown(base)) {
+      const rel = path.relative(base, file).split(path.sep).join('/');
+      if (seen.has(rel)) continue;
+      seen.add(rel);
+      files.push(rel);
+      if (!collectUrls) continue;
+      const text = fs.readFileSync(file, 'utf8');
+      const {data} = splitFrontMatter(text);
+      const source = normaliseSourceUrl(data.source);
+      if (!source) continue;
+      if (!byUrl.has(source)) byUrl.set(source, []);
+      byUrl.get(source).push(rel);
+    }
+  };
+
+  // Installed docs win over correction-only copies for the same relative path.
+  addFiles(root, {collectUrls: true});
+  // Local-only pages have no official URL; do not fabricate byUrl collisions.
+  addFiles(localRoot, {collectUrls: false});
   return {byUrl, files};
 }
 

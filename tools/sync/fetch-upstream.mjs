@@ -32,6 +32,7 @@ import path from 'node:path';
 import {
   docsDir,
   ensureDir,
+  frontmatterGroups,
   loadConfig,
   localPathForRoute,
   manifestPath,
@@ -44,6 +45,7 @@ import {
   sha256,
   sortedPages,
   buildSourceMap,
+  splitFrontMatter,
   storedCorpusEtag,
   writeBuffer,
   writeJson,
@@ -348,9 +350,16 @@ async function processVersion(version) {
     const source = path.join(docsRoot, rel);
     const localSource = path.join('corrections/local-pages', plan.docsDir, rel);
     const target = path.join(REPO, localSource);
-    const upstreamRaw = fs.readFileSync(source);
-    const frontmatter = pageFrontmatter(version, rel, {prospective: plan.prospective});
-    if (!fs.existsSync(target)) {
+    const sourceExists = fs.existsSync(source);
+    const targetExists = fs.existsSync(target);
+    // Correction-only page: discovered from corrections/local-pages but missing
+    // from the installed docs tree. Keep it from the correction source.
+    if (!sourceExists && !targetExists) continue;
+    const upstreamRaw = sourceExists ? fs.readFileSync(source) : fs.readFileSync(target);
+    const frontmatter = sourceExists
+      ? pageFrontmatter(version, rel, {prospective: plan.prospective})
+      : frontmatterGroups(splitFrontMatter(upstreamRaw.toString('utf8')).data);
+    if (sourceExists && !targetExists) {
       const sourceUrl = declaredSource(upstreamRaw.toString('utf8'));
       if (sourceUrl && !(await stillServed(sourceUrl))) {
         // Delete the upstream copy as well: `prune-orphans` only cleans the
@@ -376,16 +385,27 @@ async function processVersion(version) {
     // the build ships and what the manifest records; the bytes checked by
     // `upstream:verify` are the correction's, not the stale upstream copy's.
     let raw = upstreamRaw;
-    if (fs.existsSync(target)) {
+    if (targetExists) {
       raw = fs.readFileSync(target);
-      if (!CHECK && !raw.equals(upstreamRaw)) {
-        ensureDir(path.dirname(source));
-        fs.writeFileSync(source, raw);
-        console.log(`[${version}] local ${rel}: using corrections/local-pages source (official inventory no longer lists it)`);
+      if (!CHECK) {
+        if (!sourceExists || !raw.equals(upstreamRaw)) {
+          ensureDir(path.dirname(source));
+          fs.writeFileSync(source, raw);
+          if (!sourceExists) {
+            console.log(`[${version}] local ${rel}: restored correction-only page from corrections/local-pages`);
+          } else {
+            console.log(`[${version}] local ${rel}: using corrections/local-pages source (official inventory no longer lists it)`);
+          }
+        }
       }
     } else if (!CHECK) {
       ensureDir(path.dirname(target));
       fs.writeFileSync(target, upstreamRaw);
+    }
+    if (!CHECK) {
+      // Keep the upstream copy in sync so verify-upstream never sees a stale
+      // extra file for a manifest-backed local page.
+      writeBuffer(path.join(base, 'docs', rel), raw);
     }
     const hash = sha256(raw);
     const localRoute = rel.replace(/\.md$/i, '');

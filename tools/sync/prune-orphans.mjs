@@ -357,6 +357,21 @@ async function main() {
         continue;
       }
       const manifest = readJson(manifestFile);
+      // Mirror-owned local pages must survive pruning even when the official
+      // inventory no longer lists them. (a) Manifest entries marked local.
+      const localKeep = new Set();
+      for (const page of manifest?.pages || []) {
+        if (page?.origin !== 'local') continue;
+        if (page.local_path) localKeep.add(idOf(page.local_path));
+        if (page.route) localKeep.add(idOf(page.route));
+      }
+      // (b) Defensive: correction-only pages present on disk.
+      const localPagesRoot = path.join(REPO, 'corrections/local-pages', plan.docsDir);
+      if (fs.existsSync(localPagesRoot)) {
+        for (const file of walkMarkdown(localPagesRoot)) {
+          localKeep.add(idOf(relative(localPagesRoot, file)));
+        }
+      }
       const expected = await expectedDocPaths(plan, manifest);
       // Pages explicitly dropped by fetch-upstream (404/410) must be pruned even
       // if llms.txt still lists them; keep this additive to the llms inventory so
@@ -374,10 +389,13 @@ async function main() {
         const base = path.join(REPO, section.source);
         const keep = new Set(walkMarkdown(base).map((f) => idOf(relative(base, f))));
         for (const id of deletedByFetch) keep.delete(id);
+        for (const id of localKeep) keep.add(id);
         pruneSection(section, keep, version);
         continue;
       }
       for (const rel of deletedByFetch) expected.delete(idOf(rel));
+      // Local corrections win over stale/deleted inventory signals.
+      for (const id of localKeep) expected.add(id);
       pruneSection(section, expected, version);
     } else if (['hardware', 'blog', 'changelog'].includes(section.name)) {
       // All three sections are now fetch products with their own page-level
