@@ -8,7 +8,7 @@ tags:
   - 'vlan-priority'
   - 'qos'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 ## How WMM works

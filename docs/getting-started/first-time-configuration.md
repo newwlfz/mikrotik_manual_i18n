@@ -7,7 +7,7 @@ tags:
   - 'dhcp'
   - 'firewall'
 source: https://manual.mikrotik.com/docs/getting-started/first-time-configuration
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 This page sets up a new MikroTik router as the gateway of a home or office network: the internet connection on `ether1`, the local network on the other ports and Wi-Fi, and the address translation (NAT) that lets local devices reach the internet.

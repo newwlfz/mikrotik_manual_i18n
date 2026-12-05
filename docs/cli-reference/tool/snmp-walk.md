@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/snmp-walk"
 sidebar_position: 22
 title: "snmp-walk"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/snmp-walk
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 -----------

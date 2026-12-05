@@ -7,7 +7,7 @@ tags:
   - 'traffic-generator'
   - 'packet-generation'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-generator
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 Traffic Generator is a tool that allows evaluating the performance of a DUT (Device Under Test) or SUT (System Under Test).

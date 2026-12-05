@@ -5,7 +5,7 @@ description: 'How MPLS works in RouterOS: label switched paths built by LDP or R
 tags:
   - 'mpls'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 MPLS (Multiprotocol Label Switching) forwards packets by a label attached to the packet instead of by the

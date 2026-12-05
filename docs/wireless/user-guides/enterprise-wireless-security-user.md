@@ -8,7 +8,7 @@ tags:
   - 'tls-certificates'
   - 'eap'
 source: https://manual.mikrotik.com/docs/wireless/user-guides/enterprise-wireless-security-user
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 User Manager authenticates users with the Extensible Authentication Protocol (EAP). This guide sets up User Manager as the authentication server for standalone MikroTik access points, and offers the users the PEAP and EAP-TLS methods. One access point runs the `wireless` package and the other the `wifi-qcom` package.

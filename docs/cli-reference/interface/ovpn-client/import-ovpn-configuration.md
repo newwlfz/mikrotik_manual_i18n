@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ovpn-client/import-ovpn-configuration"
 sidebar_position: 1
 title: "import-ovpn-configuration"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ovpn-client/import-ovpn-configuration
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 -----------

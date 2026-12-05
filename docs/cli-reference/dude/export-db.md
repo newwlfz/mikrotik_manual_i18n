@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/dude/export-db"
 sidebar_position: 4
 title: "export-db"
 source: https://manual.mikrotik.com/docs/cli-reference/dude/export-db
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 -----------

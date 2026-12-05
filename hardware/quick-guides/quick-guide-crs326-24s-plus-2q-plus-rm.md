@@ -2,7 +2,7 @@
 title: "Quick Guide - CRS326-24S+2Q+RM"
 slug: /quick-guide-crs326-24s-plus-2q-plus-rm
 source: https://manual.mikrotik.com/hardware/quick-guide-crs326-24s-plus-2q-plus-rm
-captured_at: '2026-12-05T08:27:48.735Z'
+captured_at: '2026-12-05T14:33:54.085Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-crs326-24s-plus-2q-plus-rm-a92fd7bc09c5dfc698aec74115ff0310.pdf" target="_blank" rel="noopener">PDF file</a>.

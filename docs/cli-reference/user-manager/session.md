@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/user-manager/session"
 title: "session"
 source: https://manual.mikrotik.com/docs/cli-reference/user-manager/session
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 -----------

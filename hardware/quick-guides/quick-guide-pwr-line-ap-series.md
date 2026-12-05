@@ -2,7 +2,7 @@
 title: "Quick Guide - PWR-LINE AP series"
 slug: /quick-guide-pwr-line-ap-series
 source: https://manual.mikrotik.com/hardware/quick-guide-pwr-line-ap-series
-captured_at: '2026-12-05T08:27:48.735Z'
+captured_at: '2026-12-05T14:33:54.085Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-pwr-line-ap-series-092080e05251527cd800ad6a008886ed.pdf" target="_blank" rel="noopener">PDF file</a>.

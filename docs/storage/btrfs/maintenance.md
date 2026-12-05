@@ -8,7 +8,7 @@ tags:
   - 'raid'
   - 'maintenance'
 source: https://manual.mikrotik.com/docs/storage/btrfs/maintenance
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 Similar to other feature-rich filesystems, Btrfs needs periodic maintenance. This page covers the routine tasks relevant to Btrfs.

@@ -2,7 +2,7 @@
 title: "wsAP ac lite"
 slug: /wsap-ac-lite
 source: https://manual.mikrotik.com/hardware/wsap-ac-lite
-captured_at: '2026-12-05T08:27:48.735Z'
+captured_at: '2026-12-05T14:33:54.085Z'
 ---
 
 ![](/img/a9c85afd7f002e42.webp)

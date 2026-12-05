@@ -8,7 +8,7 @@ tags:
   - 'ikev2'
   - 'certificates'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/road-warrior-ikev2-certificates
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 A road warrior is a remote device, such as a laptop, a phone or a small router, that connects to the office from any place on the internet. This page sets up a RouterOS IKEv2 server that authenticates the clients with certificates, and the clients for RouterOS and other systems.

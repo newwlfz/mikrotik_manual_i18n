@@ -2,7 +2,7 @@
 title: "Groove-series"
 slug: /groove-series
 source: https://manual.mikrotik.com/hardware/groove-series
-captured_at: '2026-12-05T08:27:48.735Z'
+captured_at: '2026-12-05T14:33:54.085Z'
 ---
 
 :::info[This article covers]

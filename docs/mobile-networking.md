@@ -7,7 +7,7 @@ tags:
   - 'lte'
   - '5g'
 source: https://manual.mikrotik.com/docs/mobile-networking
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 Mobile networking documentation covers LTE, 5G, GPS, SMS, PPP, Dual SIM, and MikroTik Connectivity features. Use this section to configure cellular connectivity and mobile-device services.

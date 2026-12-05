@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/id"
 sidebar_position: 7
 title: "id"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/id
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 -----------

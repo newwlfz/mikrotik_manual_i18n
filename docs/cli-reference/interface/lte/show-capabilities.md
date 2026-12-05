@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/lte/show-capabilities"
 sidebar_position: 10
 title: "show-capabilities"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/lte/show-capabilities
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 -----------

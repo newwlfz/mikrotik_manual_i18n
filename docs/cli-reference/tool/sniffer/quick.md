@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/sniffer/quick"
 sidebar_position: 5
 title: "quick"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/quick
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 -----------

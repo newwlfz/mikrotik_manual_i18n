@@ -2,7 +2,7 @@
 title: "RB2011iLS-IN"
 slug: /rb2011ils-in
 source: https://manual.mikrotik.com/hardware/rb2011ils-in
-captured_at: '2026-12-05T08:27:48.735Z'
+captured_at: '2026-12-05T14:33:54.085Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/rb2011ils-in-72843abd687e1e79b3680b3d58e04626.pdf" target="_blank" rel="noopener">PDF file</a>.

@@ -2,7 +2,7 @@
 title: "CRS309-1G-8S+IN"
 slug: /crs309-1g-8s-plus-in
 source: https://manual.mikrotik.com/hardware/crs309-1g-8s-plus-in
-captured_at: '2026-12-05T08:27:48.735Z'
+captured_at: '2026-12-05T14:33:54.085Z'
 ---
 
 ![](/img/50559d4a3b03e7db.jpg)

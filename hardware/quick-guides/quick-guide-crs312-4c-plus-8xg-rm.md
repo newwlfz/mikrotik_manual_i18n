@@ -2,7 +2,7 @@
 title: "Quick Guide - CRS312-4C+8XG-RM"
 slug: /quick-guide-crs312-4c-plus-8xg-rm
 source: https://manual.mikrotik.com/hardware/quick-guide-crs312-4c-plus-8xg-rm
-captured_at: '2026-12-05T08:27:48.735Z'
+captured_at: '2026-12-05T14:33:54.085Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-crs312-4c-plus-8xg-rm-c7e113f0b188959d2575e11cc90122b6.pdf" target="_blank" rel="noopener">PDF file</a>.

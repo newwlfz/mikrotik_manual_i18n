@@ -8,7 +8,7 @@ tags:
   - 'scripting'
   - 'sqlite3'
 source: https://manual.mikrotik.com/docs/mobile-networking/gps/gps-tracking-using-http-post
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 The following article explains how to create a simple vehicle tracking system using the RouterOS GPS function and scripting.

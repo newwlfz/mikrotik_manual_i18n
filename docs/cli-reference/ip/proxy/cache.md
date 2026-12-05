@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/proxy/cache"
 title: "cache"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/proxy/cache
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 -----------

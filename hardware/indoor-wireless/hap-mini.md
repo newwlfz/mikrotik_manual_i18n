@@ -2,7 +2,7 @@
 title: "hAP mini"
 slug: /hap-mini
 source: https://manual.mikrotik.com/hardware/hap-mini
-captured_at: '2026-12-05T08:27:48.735Z'
+captured_at: '2026-12-05T14:33:54.085Z'
 ---
 
 ![](/img/91ff4ed7ddac7300.webp)

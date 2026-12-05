@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/dhcp-server/matcher"
 sidebar_position: 4
 title: "matcher"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/matcher
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 -----------

@@ -2,7 +2,7 @@
 title: "Quick Guide - CRS106-1C-5S"
 slug: /quick-guide-crs106-1c-5s
 source: https://manual.mikrotik.com/hardware/quick-guide-crs106-1c-5s
-captured_at: '2026-12-05T08:27:48.735Z'
+captured_at: '2026-12-05T14:33:54.085Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-crs106-1c-5s-d902840bbf1853388e5b722a91121996.pdf" target="_blank" rel="noopener">PDF file</a>.

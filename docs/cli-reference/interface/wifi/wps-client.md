@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/wps-client"
 sidebar_position: 29
 title: "wps-client"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/wps-client
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 -----------

@@ -2,7 +2,7 @@
 title: "hAP ac²"
 slug: /hap-ac-2
 source: https://manual.mikrotik.com/hardware/hap-ac-2
-captured_at: '2026-12-05T08:27:48.735Z'
+captured_at: '2026-12-05T14:33:54.085Z'
 ---
 
 ![](/img/02e78c0981f20c86.jpg)

@@ -7,7 +7,7 @@ tags:
   - 'upgrade'
   - 'release-chains'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/upgrade
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 MikroTik devices are preinstalled with RouterOS, so installation is usually not needed, except in the case of installing RouterOS on a bare metal x86 PC or a virtual machine with CHR images. The upgrade procedure on already installed devices is straightforward.

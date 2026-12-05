@@ -7,7 +7,7 @@ tags:
   - 'backup'
   - 'cloud'
 source: https://manual.mikrotik.com/docs/network-management/cloud/cloud-backup
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 Cloud backup stores an encrypted [backup](../../../getting-started/configuration-management/backup/) of the router's configuration on the MikroTik cloud server. You can download it later to the same router, or with its secret download key to another router, for example a replacement device. Each device has one backup slot.

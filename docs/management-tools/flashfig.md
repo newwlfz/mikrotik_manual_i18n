@@ -6,7 +6,7 @@ description: 'FlashFig is a Windows utility for rapid, high-volume configuration
 tags:
   - 'flashfig'
 source: https://manual.mikrotik.com/docs/management-tools/flashfig
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 FlashFig is a Windows-based utility designed for high-volume configuration of MikroTik RouterBOARDs. It is intended for use by MikroTik distributors, Internet Service Providers, and other organizations that must deploy RouterOS configurations to multiple devices rapidly.

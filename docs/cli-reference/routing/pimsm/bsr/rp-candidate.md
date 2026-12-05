@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/pimsm/bsr/rp-candidate"
 sidebar_position: 2
 title: "rp-candidate"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/pimsm/bsr/rp-candidate
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 -----------

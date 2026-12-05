@@ -8,7 +8,7 @@ tags:
   - 'queues'
   - 'bandwidth-control'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 HTB (Hierarchical Token Bucket) is a classful queuing discipline for rate limiting and burst handling. RouterOS uses a modified version of HTB in [Simple queues](/docs/firewall-and-quality-of-service/queues/simple-queue) and [Queue trees](/docs/firewall-and-quality-of-service/queues/queue-tree). This page describes HTB as RouterOS implements it: the token bucket of a queue, the two rate limits, priority, and how a queue structure shares a rate.

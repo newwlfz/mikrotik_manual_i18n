@@ -2,7 +2,7 @@
 title: "Quick Guide - G1 M series"
 slug: /quick-guide-g1-m-series
 source: https://manual.mikrotik.com/hardware/quick-guide-g1-m-series
-captured_at: '2026-12-05T08:27:48.735Z'
+captured_at: '2026-12-05T14:33:54.085Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g1-m-series-74f39c1db494f1b934bbf56840f0e399.pdf" target="_blank" rel="noopener">PDF file</a>.

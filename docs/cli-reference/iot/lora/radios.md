@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/iot/lora/radios"
 sidebar_position: 4
 title: "radios"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/lora/radios
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 -----------

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/sms/send"
 sidebar_position: 2
 title: "send"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/sms/send
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 -----------

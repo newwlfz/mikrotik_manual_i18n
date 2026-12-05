@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/stats/pcap"
 sidebar_position: 3
 title: "pcap"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/stats/pcap
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 -----------

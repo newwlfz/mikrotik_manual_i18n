@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/dhcp-relay"
 title: "dhcp-relay"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-relay
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 -----------

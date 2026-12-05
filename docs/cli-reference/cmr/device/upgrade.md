@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/cmr/device/upgrade"
 sidebar_position: 6
 title: "upgrade"
 source: https://manual.mikrotik.com/docs/cli-reference/cmr/device/upgrade
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 -----------

@@ -770,66 +770,6 @@
     "id": "cli-reference/disk/btrfs/index"
   },
   {
-    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/",
-    "label": "filesystem",
-    "id": "cli-reference/disk/btrfs/filesystem/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/add-device/",
-    "label": "add-device",
-    "id": "cli-reference/disk/btrfs/filesystem/add-device/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/balance-cancel/",
-    "label": "balance-cancel",
-    "id": "cli-reference/disk/btrfs/filesystem/balance-cancel/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/balance-start/",
-    "label": "balance-start",
-    "id": "cli-reference/disk/btrfs/filesystem/balance-start/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/remove-device/",
-    "label": "remove-device",
-    "id": "cli-reference/disk/btrfs/filesystem/remove-device/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/replace-cancel/",
-    "label": "replace-cancel",
-    "id": "cli-reference/disk/btrfs/filesystem/replace-cancel/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/replace-device/",
-    "label": "replace-device",
-    "id": "cli-reference/disk/btrfs/filesystem/replace-device/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/reset-counters/",
-    "label": "reset-counters",
-    "id": "cli-reference/disk/btrfs/filesystem/reset-counters/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/scrub-cancel/",
-    "label": "scrub-cancel",
-    "id": "cli-reference/disk/btrfs/filesystem/scrub-cancel/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/scrub-start/",
-    "label": "scrub-start",
-    "id": "cli-reference/disk/btrfs/filesystem/scrub-start/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/disk/btrfs/subvolume/",
-    "label": "subvolume",
-    "id": "cli-reference/disk/btrfs/subvolume/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/disk/btrfs/transfer/",
-    "label": "transfer",
-    "id": "cli-reference/disk/btrfs/transfer/index"
-  },
-  {
     "href": "/docs/7.25/cli-reference/disk/check/",
     "label": "check",
     "id": "cli-reference/disk/check/index"
@@ -903,6 +843,66 @@
     "href": "/docs/7.25/cli-reference/disk/trim/",
     "label": "trim",
     "id": "cli-reference/disk/trim/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/",
+    "label": "filesystem",
+    "id": "cli-reference/disk/btrfs/filesystem/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/add-device/",
+    "label": "add-device",
+    "id": "cli-reference/disk/btrfs/filesystem/add-device/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/balance-cancel/",
+    "label": "balance-cancel",
+    "id": "cli-reference/disk/btrfs/filesystem/balance-cancel/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/balance-start/",
+    "label": "balance-start",
+    "id": "cli-reference/disk/btrfs/filesystem/balance-start/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/remove-device/",
+    "label": "remove-device",
+    "id": "cli-reference/disk/btrfs/filesystem/remove-device/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/replace-cancel/",
+    "label": "replace-cancel",
+    "id": "cli-reference/disk/btrfs/filesystem/replace-cancel/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/replace-device/",
+    "label": "replace-device",
+    "id": "cli-reference/disk/btrfs/filesystem/replace-device/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/reset-counters/",
+    "label": "reset-counters",
+    "id": "cli-reference/disk/btrfs/filesystem/reset-counters/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/scrub-cancel/",
+    "label": "scrub-cancel",
+    "id": "cli-reference/disk/btrfs/filesystem/scrub-cancel/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/scrub-start/",
+    "label": "scrub-start",
+    "id": "cli-reference/disk/btrfs/filesystem/scrub-start/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/disk/btrfs/subvolume/",
+    "label": "subvolume",
+    "id": "cli-reference/disk/btrfs/subvolume/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/disk/btrfs/transfer/",
+    "label": "transfer",
+    "id": "cli-reference/disk/btrfs/transfer/index"
   },
   {
     "href": "/docs/7.25/cli-reference/dude/agent/",
@@ -3050,16 +3050,6 @@
     "id": "cli-reference/ip/firewall/calea/index"
   },
   {
-    "href": "/docs/7.25/cli-reference/ip/firewall/calea/reset-counters-all/",
-    "label": "reset-counters-all",
-    "id": "cli-reference/ip/firewall/calea/reset-counters-all/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/ip/firewall/calea/reset-counters/",
-    "label": "reset-counters",
-    "id": "cli-reference/ip/firewall/calea/reset-counters/index"
-  },
-  {
     "href": "/docs/7.25/cli-reference/ip/firewall/connection/",
     "label": "connection",
     "id": "cli-reference/ip/firewall/connection/index"
@@ -3093,6 +3083,16 @@
     "href": "/docs/7.25/cli-reference/ip/firewall/service-port/",
     "label": "service-port",
     "id": "cli-reference/ip/firewall/service-port/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/ip/firewall/calea/reset-counters-all/",
+    "label": "reset-counters-all",
+    "id": "cli-reference/ip/firewall/calea/reset-counters-all/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/ip/firewall/calea/reset-counters/",
+    "label": "reset-counters",
+    "id": "cli-reference/ip/firewall/calea/reset-counters/index"
   },
   {
     "href": "/docs/7.25/cli-reference/ip/firewall/connection/tracking/",
@@ -4025,11 +4025,6 @@
     "id": "cli-reference/radius/reset-counters/index"
   },
   {
-    "href": "/docs/7.25/cli-reference/root/terminal/",
-    "label": "terminal",
-    "id": "cli-reference/root/terminal/index"
-  },
-  {
     "href": "/docs/7.25/cli-reference/routing/bfd/authentication/",
     "label": "authentication",
     "id": "cli-reference/routing/bfd/authentication/index"
@@ -4108,6 +4103,11 @@
     "href": "/docs/7.25/cli-reference/routing/table/",
     "label": "table",
     "id": "cli-reference/routing/table/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/root/terminal/",
+    "label": "terminal",
+    "id": "cli-reference/root/terminal/index"
   },
   {
     "href": "/docs/7.25/cli-reference/routing/bgp/advertisements/",
@@ -6160,16 +6160,6 @@
     "id": "high-availability-solutions/load-balancing/index"
   },
   {
-    "href": "/docs/7.25/high-availability-solutions/multi-chassis-link-aggregation-group/",
-    "label": "Multi-chassis Link Aggregation Group",
-    "id": "high-availability-solutions/multi-chassis-link-aggregation-group/index"
-  },
-  {
-    "href": "/docs/7.25/high-availability-solutions/vrrp/",
-    "label": "VRRP",
-    "id": "high-availability-solutions/vrrp/index"
-  },
-  {
     "href": "/docs/7.25/high-availability-solutions/load-balancing/failover-wan-backup/",
     "label": "Failover (WAN Backup)",
     "id": "high-availability-solutions/load-balancing/failover-wan-backup/index"
@@ -6178,6 +6168,16 @@
     "href": "/docs/7.25/high-availability-solutions/load-balancing/per-connection-classifier/",
     "label": "Per connection classifier",
     "id": "high-availability-solutions/load-balancing/per-connection-classifier/index"
+  },
+  {
+    "href": "/docs/7.25/high-availability-solutions/multi-chassis-link-aggregation-group/",
+    "label": "Multi-chassis Link Aggregation Group",
+    "id": "high-availability-solutions/multi-chassis-link-aggregation-group/index"
+  },
+  {
+    "href": "/docs/7.25/high-availability-solutions/vrrp/",
+    "label": "VRRP",
+    "id": "high-availability-solutions/vrrp/index"
   },
   {
     "href": "/docs/7.25/high-availability-solutions/user-guides/bonding-examples/",

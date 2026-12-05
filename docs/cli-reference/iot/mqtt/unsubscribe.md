@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/iot/mqtt/unsubscribe"
 sidebar_position: 7
 title: "unsubscribe"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/unsubscribe
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 -----------

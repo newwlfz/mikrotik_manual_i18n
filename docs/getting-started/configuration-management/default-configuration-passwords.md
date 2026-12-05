@@ -4,7 +4,7 @@ sidebar_position: 2
 title: "Default configuration passwords"
 description: 'Find the default login credentials for MikroTik RouterOS devices fresh from the factory or after a full reset.'
 source: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configuration-passwords
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 MikroTik devices ship from the factory with a default configuration that includes a preset password

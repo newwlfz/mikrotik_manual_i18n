@@ -1,6 +1,6 @@
 {
  "version": "7.26",
- "generated": "2026-12-05T08:31:18.037Z",
+ "generated": "2026-12-05T14:36:40.742Z",
  "pages": {
   "bridging-and-switching/user-guides/nvidia-dgx-spark": [
    "graph TB\n    lan[\"<b>Office LAN switch</b><br />SSH, model downloads,<br />model server users\"]\n    s1[\"<b>DGX Spark 1</b><br />192.168.100.21<br />192.168.101.21\"]\n    s2[\"<b>DGX Spark 2</b><br />192.168.100.22<br />192.168.101.22\"]\n    s3[\"<b>DGX Spark 3</b><br />192.168.100.23<br />192.168.101.23\"]\n    s4[\"<b>DGX Spark 4</b><br />192.168.100.24<br />192.168.101.24\"]\n    sw[\"<b>MikroTik switch: cluster fabric</b><br />bridge1, jumbo frames,<br />PFC on the CRS804\"]\n    lan -.- s1 & s2 & s3 & s4\n    s1 & s2 & s3 & s4 --- sw"
@@ -26,6 +26,9 @@
    "graph TD\n    q1[\"<b>Queue01</b><br />parent=ether1<br />max-limit=10M\"] --> q2[\"<b>Queue02</b><br />parent=Queue01<br />limit-at=4M max-limit=10M\"]\n    q1 --> Queue03[\"<b>Queue03</b><br />parent=Queue01<br />limit-at=2M max-limit=10M<br />priority=3<br />receives 2 Mbit/s\"]\n    q2 --> Queue04[\"<b>Queue04</b><br />parent=Queue02<br />limit-at=2M max-limit=10M<br />priority=1<br />receives 6 Mbit/s\"]\n    q2 --> Queue05[\"<b>Queue05</b><br />parent=Queue02<br />limit-at=2M max-limit=10M<br />priority=5<br />receives 2 Mbit/s\"]",
    "graph TD\n    q1[\"<b>Queue01</b><br />parent=ether1<br />max-limit=10M\"] --> q2[\"<b>Queue02</b><br />parent=Queue01<br />limit-at=8M max-limit=10M\"]\n    q1 --> Queue03[\"<b>Queue03</b><br />parent=Queue01<br />limit-at=2M max-limit=10M<br />priority=1<br />receives 2 Mbit/s\"]\n    q2 --> Queue04[\"<b>Queue04</b><br />parent=Queue02<br />limit-at=2M max-limit=10M<br />priority=3<br />receives 6 Mbit/s\"]\n    q2 --> Queue05[\"<b>Queue05</b><br />parent=Queue02<br />limit-at=2M max-limit=10M<br />priority=5<br />receives 2 Mbit/s\"]",
    "graph TD\n    q1[\"<b>Queue01</b><br />parent=ether1<br />max-limit=10M\"] --> q2[\"<b>Queue02</b><br />parent=Queue01<br />limit-at=4M max-limit=10M\"]\n    q1 --> Queue03[\"<b>Queue03</b><br />parent=Queue01<br />limit-at=6M max-limit=10M<br />priority=1<br />receives ~3 Mbit/s\"]\n    q2 --> Queue04[\"<b>Queue04</b><br />parent=Queue02<br />limit-at=2M max-limit=10M<br />priority=3<br />receives ~1 Mbit/s\"]\n    q2 --> Queue05[\"<b>Queue05</b><br />parent=Queue02<br />limit-at=12M max-limit=15M<br />priority=5<br />receives ~6 Mbit/s\"]"
+  ],
+  "getting-started/first-time-configuration": [
+   "flowchart LR\n  ISP[\"Internet (ISP)\"] --- E1[\"ether1\"]\n  subgraph R[\"MikroTik router\"]\n    E1\n    LAN[\"ether2 to ether5, Wi-Fi\"]\n  end\n  LAN --- PC[\"Computer, switch and other devices\"]\n  LAN -.- WIFI[\"Wi-Fi clients\"]"
   ],
   "getting-started/networking-fundamentals/ipv6-neighbor-discovery": [
    "flowchart LR\n  T[\"Tentative\"] -- \"duplicate address detection passed\" --> P[\"Preferred\"]\n  P -- \"preferred lifetime expired\" --> D[\"Deprecated\"]\n  D -- \"valid lifetime expired\" --> I[\"Invalid\"]"

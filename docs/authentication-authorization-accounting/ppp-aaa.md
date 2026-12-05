@@ -8,7 +8,7 @@ tags:
   - 'aaa'
   - 'radius'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 All PPP servers of RouterOS ([PPPoE](../../virtual-private-networks/pppoe/), [L2TP](../../virtual-private-networks/l2tp/), [SSTP](../../virtual-private-networks/sstp/), [OpenVPN](../../virtual-private-networks/openvpn/), [PPTP](../../virtual-private-networks/pptp/)) share one user database:

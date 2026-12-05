@@ -2,7 +2,7 @@
 title: "RB2011UiAS-RM"
 slug: /rb2011uias-rm
 source: https://manual.mikrotik.com/hardware/rb2011uias-rm
-captured_at: '2026-12-05T08:27:48.735Z'
+captured_at: '2026-12-05T14:33:54.085Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/rb2011uias-rm-18cd0c183ddf7576ce1765eeba36f87c.pdf" target="_blank" rel="noopener">PDF file</a>.

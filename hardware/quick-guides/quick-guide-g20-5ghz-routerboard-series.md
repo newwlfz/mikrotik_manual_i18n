@@ -2,7 +2,7 @@
 title: "Quick Guide G20 - 5GHz RouterBOARD series"
 slug: /quick-guide-g20-5ghz-routerboard-series
 source: https://manual.mikrotik.com/hardware/quick-guide-g20-5ghz-routerboard-series
-captured_at: '2026-12-05T08:27:48.735Z'
+captured_at: '2026-12-05T14:33:54.085Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g20-5ghz-routerboard-series-1da4fd728ca82eb1bc973e16d1df59ba.pdf" target="_blank" rel="noopener">PDF file</a>.

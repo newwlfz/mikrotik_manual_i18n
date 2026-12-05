@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/ntp/key"
 sidebar_position: 2
 title: "key"
 source: https://manual.mikrotik.com/docs/cli-reference/system/ntp/key
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 -----------

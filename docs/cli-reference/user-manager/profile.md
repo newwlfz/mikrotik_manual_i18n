@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/user-manager/profile"
 sidebar_position: 9
 title: "profile"
 source: https://manual.mikrotik.com/docs/cli-reference/user-manager/profile
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 -----------

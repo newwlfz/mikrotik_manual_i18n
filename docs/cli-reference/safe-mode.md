@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/safe-mode"
 sidebar_position: 33
 title: "safe-mode"
 source: https://manual.mikrotik.com/docs/cli-reference/safe-mode
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 -----------

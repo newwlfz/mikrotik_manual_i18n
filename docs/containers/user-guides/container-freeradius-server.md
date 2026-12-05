@@ -8,7 +8,7 @@ tags:
   - 'container'
   - 'freeradius'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-freeradius-server
-captured_at: '2026-12-05T08:27:48.308Z'
+captured_at: '2026-12-05T14:33:53.545Z'
 ---
 
 ## Introduction
