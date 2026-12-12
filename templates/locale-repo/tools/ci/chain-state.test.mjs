@@ -123,3 +123,19 @@ test('without the prev-pending input the previous chain.pending is compared', ()
   assert.equal(round.state.consecutive_stalls, 1);
   assert.equal(round.state.last_outcome, 'no_progress');
 });
+
+test('a pending increase is content growth: due immediately, not a stall', () => {
+  const dir = tempStateDir({schema: 1, pending: 100, consecutive_stalls: 2, halted: false});
+  const round = runRound(dir, {PENDING: '120', PREV_PENDING: '100'});
+  assert.equal(round.state.consecutive_stalls, 0, 'content growth resets the stall counter');
+  assert.equal(round.state.next_attempt, 0, 'the next batch is due immediately');
+  assert.equal(round.state.halted, false);
+  assert.equal(round.state.last_outcome, 'pass');
+  assert.match(round.output, /pending increased 100 -> 120/);
+
+  // Idempotent: the same pending value on the next run is "no progress" again,
+  // so content growth cannot keep the chain permanently unthrottled.
+  const again = runRound(dir, {PENDING: '120', PREV_PENDING: ''});
+  assert.equal(again.state.last_outcome, 'no_progress');
+  assert.ok(again.state.next_attempt > again.after, 'a repeated pending value backs off');
+});

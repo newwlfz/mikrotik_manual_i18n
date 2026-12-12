@@ -808,28 +808,16 @@ jobs:
             [ "$vars_fail" -gt 0 ] && { manual="${manual}variables; "; echo "::warning title=variables 配置失败::${repo} 的 LLM_* 变量未能写入，请手动配置"; }
 
             # 4) Pages：必须是 `build_type=workflow`。
-            # 只 `POST` 是不够的：仓库第一次 push 时 GitHub 常已用 legacy 建好 Pages，
-            # 此时 POST 返回 403/409，而 legacy 构建器会一直 `Page build failed.`
-            # （站点 404，Actions 里还多出"pages build and deployment"红叉）。
-            # 所以：GET → 不是 workflow 就 PUT 纠正；只有真的不存在才 POST。
-            pages_get=$(gh api "/repos/${repo}/pages" </dev/null 2>/dev/null || true)
-            if printf '%s' "$pages_get" | grep -q '"build_type"[[:space:]]*:[[:space:]]*"workflow"'; then
-              pages_state='exists'
-            elif [ -n "$pages_get" ]; then
-              if gh api -X PUT "/repos/${repo}/pages" -f build_type=workflow </dev/null >/dev/null 2>&1; then
-                pages_state='fixed'
-                echo "[autoconfig] ${repo}: Pages was legacy, switched to workflow"
-              else
-                pages_state='failed'
-                manual="${manual}Pages; "
-                echo "::warning title=Pages 切换失败::${repo} 的 Pages 已启用但不是 workflow 构建，且 PUT 失败（PAT 需 Pages: write）；请在 Settings → Pages 选择 GitHub Actions"
-              fi
-            elif gh api -X POST "/repos/${repo}/pages" -f build_type=workflow </dev/null >/dev/null 2>&1; then
-              pages_state='created'
+            # 逻辑只有一份：tools/ci/ensure-pages.mjs（sync-llm-config.yml 也用它）。
+            # GET 404 -> 创建；已存在但不是 workflow -> 切换；其它失败必须显式报错，
+            # 不能把"配不上"悄悄记成成功。
+            pages_err="$RUNNER_TEMP/pages-${tag}.err"
+            if pages_state=$(node tools/ci/ensure-pages.mjs "$repo" 2>"$pages_err"); then
+              :
             else
               pages_state='failed'
               manual="${manual}Pages; "
-              echo "::warning title=Pages 配置失败::${repo} 未能开启 Pages（PAT 缺 Pages/Administration: write），请在 Settings → Pages 选择 GitHub Actions"
+              echo "::warning title=Pages 配置失败::${repo}: $(tr '\n' ' ' < "$pages_err" | cut -c1-300)"
             fi
 
             if [ -n "$manual" ]; then manual_total=$((manual_total + 1)); fi

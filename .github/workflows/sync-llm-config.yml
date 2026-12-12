@@ -177,23 +177,15 @@ jobs:
               secret_state='no-key'; manual="${manual}LLM_API_KEY; "
             fi
 
-            # Pages 已开启时，`POST /pages` 对 fine-grained PAT 返回 403（不是 409）。
-            # 所以 POST 失败先别下结论：GET 一下，能读到就说明是"已存在"。
-            if gh_try "$repo" 'pages create' api -X POST "/repos/${repo}/pages" -f build_type=workflow; then
-              pages_state='created'
+            # Pages 必须是 `build_type=workflow`。逻辑只有一份：
+            # tools/ci/ensure-pages.mjs（bootstrap-locales.yml 也用它）：
+            # GET 404 -> 创建；已存在但不是 workflow -> 切换；失败显式报错。
+            pages_err="$RUNNER_TEMP/pages-$(printf '%s' "$repo" | tr '/' '-').err"
+            if pages_state=$(node tools/ci/ensure-pages.mjs "$repo" 2>"$pages_err"); then
+              :
             else
-              pages_get=$(gh api "/repos/${repo}/pages" </dev/null 2>/dev/null || true)
-              if [ -z "$pages_get" ]; then
-                pages_state='failed'; manual="${manual}Pages; "
-                note_error "$repo" 'pages' "${GH_ERR:-Pages 未开启且无法创建}"
-              elif printf '%s' "$pages_get" | grep -q '"build_type"[[:space:]]*:[[:space:]]*"workflow"'; then
-                pages_state='exists'
-              elif gh api -X PUT "/repos/${repo}/pages" -f build_type=workflow </dev/null >/dev/null 2>&1; then
-                pages_state='fixed'
-              else
-                pages_state='failed'; manual="${manual}Pages; "
-                note_error "$repo" 'pages' 'Pages 已开启但不是 workflow 构建，且切换失败'
-              fi
+              pages_state='failed'; manual="${manual}Pages; "
+              note_error "$repo" 'pages' "$(tr '\n' ' ' < "$pages_err" | cut -c1-300)"
             fi
 
             outcome='ok'

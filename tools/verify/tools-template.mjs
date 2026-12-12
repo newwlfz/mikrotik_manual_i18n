@@ -162,6 +162,19 @@ const WHITELIST = [
       'hub-only: simulates the hub heartbeat workflow (locale registration mid-run, skips, dedupe); locale repositories have no heartbeat',
   },
   {
+    path: 'tools/ci/ensure-pages.mjs',
+    reason:
+      'hub-only: shared Pages provisioning CLI used by bootstrap-locales.yml and sync-llm-config.yml; locale repositories never provision Pages',
+  },
+  {
+    path: 'tools/ci/lib/ensure-pages.mjs',
+    reason: 'hub-only: the implementation behind tools/ci/ensure-pages.mjs',
+  },
+  {
+    path: 'tools/ci/ensure-pages.test.mjs',
+    reason: 'hub-only: tests the shared Pages provisioning helper (404 create, legacy switch, explicit failure)',
+  },
+  {
     path: 'tools/sync/orphan-regression.test.mjs',
     reason: 'hub-only: regression guard for 404/410 orphan cleanup and fail-closed upstream verify behavior',
   },

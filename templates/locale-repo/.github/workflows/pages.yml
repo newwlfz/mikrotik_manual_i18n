@@ -226,11 +226,18 @@ jobs:
         if: always()
         env:
           FORCE: ${{ inputs.force }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           set -eu
           skip=false
           reason=''
           force="${FORCE:-false}"
+          # 内容/代码刚被 push 过来时，旧的短退避（例如 10 分钟 no_progress）
+          # 不该让这一轮空转：仓库内容变了，必须立刻跑一轮。halted 仍然优先。
+          content_push=false
+          case "${EVENT_NAME:-}" in
+            push|repository_dispatch) content_push=true ;;
+          esac
           if [ -f state/chain.json ]; then
             read -r halted due < <(node -e '
               const fs=require("fs");
@@ -246,7 +253,13 @@ jobs:
           now=$(date +%s%3N)
           if [ "$force" != 'true' ]; then
             if [ "$halted" = 'true' ]; then skip=true; reason=halted
-            elif [ "$now" -lt "${due:-0}" ]; then skip=true; reason=not_due; fi
+            elif [ "$now" -lt "${due:-0}" ]; then
+              if [ "$content_push" = 'true' ]; then
+                echo "::notice title=内容已推送::忽略 next_attempt=${due}（本次由 ${EVENT_NAME} 触发）"
+              else
+                skip=true; reason=not_due
+              fi
+            fi
           fi
           echo "skip=$skip" >> "$GITHUB_OUTPUT"
           echo "reason=$reason" >> "$GITHUB_OUTPUT"
@@ -976,7 +989,15 @@ jobs:
             // `prev` 是链上显式传入的上一批 pending；手动/定时触发的 run 没有
             // 这个 input，就回退到 state.pending（正是上一次写入的 chain.pending）。
             const previousPending = prev !== null ? prev : num(state.pending);
-            if (pending !== null && previousPending !== null && pending >= previousPending) {
+            if (pending !== null && previousPending !== null && pending > previousPending) {
+              // 内容变多了（总管仓刚推送了新内容）：pending 上升不是"翻译没进展"。
+              // 不能写退避，否则下一轮 chain preflight 会因为旧 next_attempt 空转；
+              // 等价于把 next_attempt 清零，下一批立刻可跑。幂等：重复的同一
+              // pending 值不会再走这里，而是按"没有下降"处理。
+              stalls = 0;
+              nextAttempt = 0;
+              console.log(`::notice::pending increased ${previousPending} -> ${pending}: next batch is due immediately`);
+            } else if (pending !== null && previousPending !== null && pending === previousPending) {
               stalls += 1;
               // 真实退避：前两轮 10 分钟；从第 3 轮起 30 分钟，之后翻倍，封顶 6 小时。
               const backoff = stalls >= 3
