@@ -1,0 +1,298 @@
+name: Sync LLM configuration to locale repositories
+
+# hub 是 LLM 配置的**单一真源**：`vars.LLM_BASE_URL` / `vars.LLM_MODEL` /
+# `vars.LLM_TIMEOUT_MS` 与 `secrets.LLM_API_KEY` 只配在这里一次，本 workflow 负责
+# 把它们推给每个 `available: true` 的语种仓（variables + secret + Pages）。
+#
+# 触发：
+#   * 手动 dispatch（`dry_run` 默认 false）
+#   * `repository_dispatch: llm-config-sync`（心跳发现指纹变了就发这个）
+#   * `schedule: '37 4 * * *'` —— **仅备份**：本仓的 cron 至今 0 次触发，别指望它
+#
+# 幂等：写的是"当前配置"，重复执行只会重复写同样的值；`state/llm-config.json`
+# 记录指纹与每个仓的结果，`updated_at` 超过 24 小时会由心跳强制再推一次。
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '只打印将要做什么，不写入任何目标仓、不提交 state'
+        required: false
+        type: boolean
+        default: false
+  repository_dispatch:
+    types: [llm-config-sync]
+  schedule:
+    # 备份用。心跳的 24 小时自愈才是主路径。
+    - cron: '37 4 * * *'
+
+permissions:
+  contents: write # 提交 state/llm-config.json
+  actions: read
+
+concurrency:
+  group: sync-llm-config
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Compute the configuration fingerprint
+        id: fp
+        env:
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          LLM_TIMEOUT_MS: ${{ vars.LLM_TIMEOUT_MS }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+        run: |
+          set -euo pipefail
+          # 指纹只用于"配置有没有变"，本身不携带可用信息；key 只参与哈希，
+          # 绝不写入任何文件、绝不打印。
+          fingerprint=$(printf '%s\n%s\n%s\n%s' \
+            "${LLM_BASE_URL:-}" "${LLM_MODEL:-}" "${LLM_TIMEOUT_MS:-}" "${LLM_API_KEY:-}" \
+            | sha256sum | cut -c1-16)
+          echo "fingerprint=$fingerprint" >> "$GITHUB_OUTPUT"
+          echo "[llm-sync] fingerprint=$fingerprint"
+
+      - name: Resolve the target repositories
+        id: targets
+        run: |
+          set -euo pipefail
+          node - <<'NODE'
+          const fs = require('fs');
+          const registry = JSON.parse(fs.readFileSync('locales.json', 'utf8'));
+          const defaultLocale = registry.default || 'en';
+          const targets = Object.entries(registry.locales || {})
+            .filter(([slug, entry]) => slug !== defaultLocale && entry.available !== false)
+            .map(([slug, entry]) => ({locale: slug, repo: entry.repo}))
+            .filter((item) => item.repo);
+          fs.writeFileSync(process.env.GITHUB_OUTPUT, `targets=${JSON.stringify(targets)}\n`, {flag: 'a'});
+          console.log('[llm-sync] targets: ' + (targets.map((t) => `${t.locale}=${t.repo}`).join(', ') || '(none)'));
+          NODE
+
+      - name: Propagate configuration (best effort)
+        id: propagate
+        env:
+          CROSS_REPO_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          LLM_TIMEOUT_MS: ${{ vars.LLM_TIMEOUT_MS }}
+          TARGETS: ${{ steps.targets.outputs.targets }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          FINGERPRINT: ${{ steps.fp.outputs.fingerprint }}
+          GH_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
+        run: |
+          set -uo pipefail
+          RUNNER_TEMP="${RUNNER_TEMP:-${TMPDIR:-/tmp}}"
+          table="$RUNNER_TEMP/llm-sync-table.md"
+          printf '| 目标仓 | variables | secret | Pages | 结果 |\n|---|---|---|---|---|\n' > "$table"
+          results='{}'
+          failed_total=0
+
+          if [ -z "${CROSS_REPO_TOKEN:-}" ]; then
+            echo "::error title=CROSS_REPO_TOKEN 未设置::无法写入语种仓；在 hub 配置该 secret 后重跑"
+            exit 1
+          fi
+          if [ "${DRY_RUN:-false}" = 'true' ]; then
+            echo "[llm-sync] dry_run: 不写入任何目标仓、不提交 state"
+          fi
+
+          # 只保留 stderr、截断到 300 字符，并把任何疑似密钥的前缀替换掉：
+          # 警告会进日志与 state，宁可少说也不能泄漏。
+          redact() {
+            sed -E 's/(oc_sk_|sk-|sk_|ghp_|gho_|ghs_|ghu_|github_pat_)[A-Za-z0-9_-]+/[redacted]/g' \
+              | tr '\n' ' ' | cut -c1-300
+          }
+
+          FAILED_REPOS=''
+          ERRORS='{}'
+          note_error() { # $1=repo $2=label $3=message
+            echo "::warning title=$1 $2 failed::$3"
+            FAILED_REPOS="$FAILED_REPOS $1"
+            ERRORS=$(node -e '
+              const prev=JSON.parse(process.argv[1]);
+              const repo=process.argv[2], label=process.argv[3], message=process.argv[4];
+              prev[repo]=prev[repo]||{};
+              prev[repo][label]=message;
+              process.stdout.write(JSON.stringify(prev));' "$ERRORS" "$1" "$2" "$3")
+          }
+
+          # 只捕获 stderr：`2>&1` 先把 stderr 接到管道，`>/dev/null` 再把 stdout 丢掉。
+          # 失败时把脱敏后的摘要放进 GH_ERR，**不直接记账** —— 由调用方决定这算不算
+          # 失败（`pages create` 在 Pages 已开启时返回 403，但那不是错误）。
+          GH_ERR=''
+          gh_try() { # $1=repo $2=label, rest = gh args
+            local repo="$1" label="$2"; shift 2
+            local err
+            if err=$(gh "$@" </dev/null 2>&1 >/dev/null); then GH_ERR=''; return 0; fi
+            GH_ERR=$(printf '%s' "$err" | redact)
+            return 1
+          }
+
+          echo "$TARGETS" | node -e '
+            let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{
+              const list=JSON.parse(s||"[]");
+              // 末尾必须有换行：`while read` 读到没有换行的最后一行会直接退出，
+              // 那个仓就被静默跳过了。
+              process.stdout.write(list.map(t=>t.locale+" "+t.repo).join("\n") + "\n");
+            })' > "$RUNNER_TEMP/llm-targets.txt"
+
+          while read -r locale repo; do
+            [ -z "${locale:-}" ] && continue
+            vars_state='skipped'; secret_state='skipped'; pages_state='skipped'; manual=''
+            written=0
+
+            if [ "${DRY_RUN:-false}" = 'true' ]; then
+              echo "[llm-sync] would configure $repo (variables + secret + pages)"
+              printf '| %s | would-set | would-set | would-ensure | dry-run |\n' "$repo" >> "$table"
+              continue
+            fi
+
+            for pair in "LLM_BASE_URL:${LLM_BASE_URL:-}" "LLM_MODEL:${LLM_MODEL:-}" "LLM_TIMEOUT_MS:${LLM_TIMEOUT_MS:-}"; do
+              name=${pair%%:*}; value=${pair#*:}
+              [ -z "$value" ] && continue
+              if gh_try "$repo" "variable $name" variable set "$name" --repo "$repo" --body "$value"; then
+                written=$((written + 1))
+              else
+                manual="${manual}${name}; "
+                note_error "$repo" "variable $name" "$GH_ERR"
+              fi
+            done
+            [ "$written" -gt 0 ] && vars_state="ok(${written})"
+
+            if [ -n "${LLM_API_KEY:-}" ]; then
+              if gh_try "$repo" 'secret LLM_API_KEY' secret set LLM_API_KEY --repo "$repo" --body "$LLM_API_KEY"; then
+                secret_state='ok'
+              else
+                secret_state='failed'; manual="${manual}LLM_API_KEY; "
+                note_error "$repo" 'secret LLM_API_KEY' "$GH_ERR"
+              fi
+            else
+              secret_state='no-key'; manual="${manual}LLM_API_KEY; "
+            fi
+
+            # Pages 已开启时，`POST /pages` 对 fine-grained PAT 返回 403（不是 409）。
+            # 所以 POST 失败先别下结论：GET 一下，能读到就说明是"已存在"。
+            if gh_try "$repo" 'pages create' api -X POST "/repos/${repo}/pages" -f build_type=workflow; then
+              pages_state='created'
+            else
+              pages_get=$(gh api "/repos/${repo}/pages" </dev/null 2>/dev/null || true)
+              if [ -z "$pages_get" ]; then
+                pages_state='failed'; manual="${manual}Pages; "
+                note_error "$repo" 'pages' "${GH_ERR:-Pages 未开启且无法创建}"
+              elif printf '%s' "$pages_get" | grep -q '"build_type"[[:space:]]*:[[:space:]]*"workflow"'; then
+                pages_state='exists'
+              elif gh api -X PUT "/repos/${repo}/pages" -f build_type=workflow </dev/null >/dev/null 2>&1; then
+                pages_state='fixed'
+              else
+                pages_state='failed'; manual="${manual}Pages; "
+                note_error "$repo" 'pages' 'Pages 已开启但不是 workflow 构建，且切换失败'
+              fi
+            fi
+
+            outcome='ok'
+            [ -n "$manual" ] && { outcome="manual: ${manual}"; failed_total=$((failed_total + 1)); }
+            printf '| %s | %s | %s | %s | %s |\n' "$repo" "$vars_state" "$secret_state" "$pages_state" "$outcome" >> "$table"
+            results=$(node -e '
+              const prev=JSON.parse(process.argv[1]);
+              prev[process.argv[2]]={variables:process.argv[3],secret:process.argv[4],pages:process.argv[5]};
+              process.stdout.write(JSON.stringify(prev));' "$results" "$repo" "$vars_state" "$secret_state" "$pages_state")
+            echo "[llm-sync] $locale ($repo): vars=$vars_state secret=$secret_state pages=$pages_state"
+          done < "$RUNNER_TEMP/llm-targets.txt"
+
+          {
+            echo "### LLM 配置同步（hub → 语种仓）"
+            echo ""
+            echo "> **hub 是单一真源**：配置改在 hub，语种仓由本 workflow 继承；指纹 \`$FINGERPRINT\`。"
+            echo ""
+            cat "$table"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "results=$results" >> "$GITHUB_OUTPUT"
+          echo "errors=$ERRORS" >> "$GITHUB_OUTPUT"
+          if [ -n "$FAILED_REPOS" ]; then
+            echo "[llm-sync] 失败仓：$FAILED_REPOS" 
+          fi
+          echo "failed=$failed_total" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Record the fingerprint in state
+        if: ${{ inputs.dry_run != true }}
+        env:
+          FINGERPRINT: ${{ steps.fp.outputs.fingerprint }}
+          RESULTS: ${{ steps.propagate.outputs.results }}
+          ERRORS: ${{ steps.propagate.outputs.errors }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -uo pipefail
+          node - <<'NODE'
+          const fs = require('fs');
+          const path = 'state/llm-config.json';
+          const results = JSON.parse(process.env.RESULTS || '{}');
+          const errors = JSON.parse(process.env.ERRORS || '{}');
+          const failed = Object.keys(errors).length > 0;
+          const nowIso = new Date().toISOString();
+          let previous = null;
+          try { previous = JSON.parse(fs.readFileSync(path, 'utf8')); } catch {}
+
+          // 只有**全部目标仓成功**（或根本没有目标仓）才认这个指纹。
+          // 失败时保留旧指纹并记 last_failure：心跳看到它，10 分钟后就会重试，
+          // 而不是傻等 24 小时自愈。
+          const next = failed
+            ? {
+                fingerprint: previous && previous.fingerprint ? previous.fingerprint : null,
+                updated_at: previous && previous.updated_at ? previous.updated_at : null,
+                repos: results,
+                dry_run: false,
+                last_failure: {at: nowIso, repos: results, errors},
+              }
+            : {
+                fingerprint: process.env.FINGERPRINT || '',
+                updated_at: nowIso,
+                repos: results,
+                dry_run: false,
+                last_failure: null,
+              };
+          if (failed) {
+            console.log('[llm-sync] ' + Object.keys(errors).length + ' repo(s) failed; keeping the old fingerprint');
+          }
+          const unchanged =
+            previous &&
+            JSON.stringify(previous) === JSON.stringify(next);
+          if (unchanged) {
+            console.log('[llm-sync] state unchanged; not committing');
+            process.exit(0);
+          }
+          fs.mkdirSync('state', {recursive: true});
+          fs.writeFileSync(path, JSON.stringify(next, null, 2) + '\n');
+          NODE
+          # `git diff --quiet` 对**未跟踪**文件永远是"无差异"（退出 0），所以第一次
+          # 写出来的 state/llm-config.json 会被判成 "nothing to commit" —— 这正是
+          # 该文件在此前从未入库（hub main 404）的原因。改看 porcelain 状态：新文件
+          # 是 `?? state/llm-config.json`，已跟踪但内容相同才是真正的空输出。
+          # 只提交 state/llm-config.json 这一个路径，不 `git add -A`。
+          state_status=$(git status --porcelain -- state/llm-config.json 2>/dev/null || true)
+          if [ -z "$state_status" ]; then
+            echo "[llm-sync] nothing to commit (state unchanged)"
+            exit 0
+          fi
+          echo "[llm-sync] state diff: $state_status"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- state/llm-config.json
+          if git diff --cached --quiet; then echo "[llm-sync] nothing staged"; exit 0; fi
+          git commit -q -m "chore(llm): record config fingerprint $(date -u +%FT%TZ) [skip ci]"
+          # 提交里只能有 state/llm-config.json：防止 runner 上任何别的改动被顺手带进去。
+          if ! git diff-tree --no-commit-id --name-only -r HEAD | grep -qx 'state/llm-config.json'; then
+            echo "::warning::state commit does not contain state/llm-config.json"
+          fi
+          branch="${{ github.ref_name }}"
+          git fetch -q origin "$branch" || true
+          git rebase -q "origin/$branch" || { git rebase --abort || true; }
+          if git push -q origin "HEAD:$branch"; then echo "[llm-sync] state pushed"; else echo "::warning::state push failed"; fi
+          exit 0

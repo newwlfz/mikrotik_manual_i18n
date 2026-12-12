@@ -1,0 +1,127 @@
+/**
+ * Unit tests for the write-back acceptance test.
+ *
+ * Every case is one shape the zh-Hans batch actually wrote (or could write):
+ * an empty answer, an echoed input, a meta reply, a paragraph that lost its
+ * `<ArgTableRow>` skeleton, an answer that stayed in English, and a good
+ * translation that must be accepted.
+ *
+ * Run from the hub root:
+ *   node --test templates/locale-repo/tools/translate/lib/assess-translation.test.mjs
+ */
+
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {assessTranslation, scriptClassForLocale} from './assess-translation.mjs';
+
+const zh = (source, output) => assessTranslation({source, output, locale: 'zh-Hans', kind: 'block'});
+
+test('empty answer is rejected', () => {
+  const verdict = zh('The bridge forwards packets.', '   \n\t ');
+  assert.equal(verdict.ok, false);
+  assert.equal(verdict.reason, 'empty');
+});
+
+test('echoed input is rejected, even when only the code markers changed', () => {
+  const source = 'Use `ether1` for the WAN uplink.';
+  assert.equal(zh(source, source).reason, 'echo');
+  // Fences and inline code are structure: stripping them must not hide an echo.
+  assert.equal(zh(source, 'Use ether1 for the WAN uplink.').reason, 'echo');
+});
+
+test('meta reply is rejected', () => {
+  const verdict = zh(
+    'Open `/interface/bridge` and add the port.\n\n<ArgTableRow arg="pvid">The port VLAN id.</ArgTableRow>',
+    '请粘贴要翻译的英文段落，我会把它翻译成中文。',
+  );
+  assert.equal(verdict.ok, false);
+  assert.equal(verdict.reason, 'meta_reply');
+  assert.equal(verdict.metrics.meta_phrase, '请粘贴');
+});
+
+test('an answer that dropped every source identifier is a meta reply', () => {
+  const source = '<ArgTableRow arg="pvid">The port VLAN id.</ArgTableRow>';
+  const verdict = zh(source, '端口 VLAN 标识。');
+  assert.equal(verdict.ok, false);
+  assert.equal(verdict.reason, 'meta_reply');
+  assert.ok(verdict.metrics.missing_identifiers.includes('ArgTableRow'));
+});
+
+test('structure is rejected when one code span survives and another is lost', () => {
+  const source = 'Use `ether1` and `ether2` now.';
+  const verdict = zh(source, '现在使用 `ether1`。');
+  assert.equal(verdict.ok, false);
+  assert.equal(verdict.reason, 'structure');
+  assert.deepEqual(verdict.metrics.inline_code.missing, ['ether2']);
+});
+
+test('link targets are structure, not prose', () => {
+  const source = 'See [the manual](/docs/interface/bridge).';
+  const verdict = zh(source, '参见[手册](/docs/interface/other)。');
+  assert.equal(verdict.ok, false);
+  assert.equal(verdict.reason, 'structure');
+  assert.deepEqual(verdict.metrics.link_targets.missing, ['/docs/interface/bridge']);
+});
+
+test('a zh answer that stayed English is not translated', () => {
+  const source = 'The bridge forwards packets between interfaces.';
+  const verdict = zh(source, 'This bridge sends packets between network ports.');
+  assert.equal(verdict.ok, false);
+  assert.equal(verdict.reason, 'not_translated');
+  assert.equal(verdict.metrics.script, 'CJK');
+  assert.equal(verdict.metrics.output_script_chars, 0);
+});
+
+test('a Latin-locale answer that repeats the source sentence is not translated', () => {
+  const source = 'The bridge forwards packets between interfaces. It also handles VLAN tagging.';
+  const verdict = assessTranslation({
+    source,
+    output:
+      'The bridge forwards packets between interfaces. Es verarbeitet außerdem VLAN-Tagging.',
+    locale: 'de-DE',
+  });
+  assert.equal(verdict.ok, false);
+  assert.equal(verdict.reason, 'not_translated');
+  assert.ok(verdict.metrics.shared_source_text.startsWith('The bridge forwards'));
+});
+
+test('a good zh translation is accepted', () => {
+  const verdict = zh(
+    'The bridge forwards packets between interfaces.',
+    '网桥在接口之间转发数据包。',
+  );
+  assert.equal(verdict.ok, true, JSON.stringify(verdict.metrics));
+  assert.equal(verdict.reason, null);
+});
+
+test('a good German translation is accepted', () => {
+  const verdict = assessTranslation({
+    source: 'The bridge forwards packets between interfaces.',
+    output: 'Die Bridge leitet Pakete zwischen den Schnittstellen weiter.',
+    locale: 'de-DE',
+    kind: 'block',
+  });
+  assert.equal(verdict.ok, true, JSON.stringify(verdict.metrics));
+});
+
+test('a far too short answer fails the length ratio', () => {
+  const source =
+    'The bridge forwards packets between interfaces and keeps a host table for every MAC address it learns.';
+  const verdict = zh(source, '好。');
+  assert.equal(verdict.ok, false);
+  assert.equal(verdict.reason, 'length_ratio');
+  assert.ok(verdict.metrics.length_ratio < 0.2);
+});
+
+test('the locale script map is generic over language subtags', () => {
+  assert.equal(scriptClassForLocale('zh-Hans'), 'CJK');
+  assert.equal(scriptClassForLocale('zh-Hant'), 'CJK');
+  assert.equal(scriptClassForLocale('ja-JP'), 'CJK');
+  assert.equal(scriptClassForLocale('ko-KR'), 'Hangul');
+  assert.equal(scriptClassForLocale('ru-RU'), 'Cyrillic');
+  assert.equal(scriptClassForLocale('uk-UA'), 'Cyrillic');
+  assert.equal(scriptClassForLocale('ar-SA'), 'Arabic');
+  assert.equal(scriptClassForLocale('th-TH'), 'Thai');
+  assert.equal(scriptClassForLocale('hi-IN'), 'Devanagari');
+  assert.equal(scriptClassForLocale('de-DE'), 'Latin');
+});

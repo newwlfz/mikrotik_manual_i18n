@@ -1,0 +1,55 @@
+/* Mirrors the measurements of the official card list (396x135 cards, two per
+   row at desktop width): 12.8px radius, 32px inner padding from Infima's
+   `padding--lg`, a 1px hairline border and a light drop shadow. */
+
+.cardColumn {
+  margin-bottom: 1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 135px;
+  height: 100%;
+  border: 1px solid var(--ifm-card-border-color, #ebedf0);
+  border-radius: 12.8px;
+  box-shadow: 0 1.5px 3px 0 rgb(0 0 0 / 15%);
+}
+
+.card:hover {
+  border-color: var(--ifm-color-primary);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  font-size: 19.2px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.icon {
+  flex: none;
+  font-size: 25.6px;
+  line-height: 1;
+}
+
+.titleText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.description {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  font-size: 12.8px;
+  color: var(--ifm-color-emphasis-700, #444950);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}

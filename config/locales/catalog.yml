@@ -1,0 +1,170 @@
+# bootstrap 的语种预设元数据（仓库名 / slug / 本地化展示文案）。
+#
+# * 只放 **canonical** 标签：浏览器变体（zh-HK、de-AT、en-GB …）不在本文件里，
+#   它们的唯一真源是 config/locales/aliases.yml；bootstrap 会先用别名表把输入
+#   规范到 canonical，再回来查本文件。
+# * 新增一个语种 = 在本文件加一条 + 加 templates/locale-repo/config/
+#   locale-profiles/<tag>.md + 跑一次 bootstrap；不需要改 workflow 代码。
+# * 这里的文案是**数据**：locales.json 里已登记该语种时以 locales.json 为准，
+#   本文件是"已规划、尚未登记"语种的预设值（available 不参与 bootstrap 门槛）。
+version: 1
+
+locales:
+  zh-Hans:
+    locale: 'zh-Hans'
+    repo: 'newwlfz/mikrotik_manual_zh_hans'
+    slug: 'zh_hans'
+    label: '简体中文'
+    siteTitle: 'RouterOS 手册'
+    tagline: 'MikroTik RouterOS 文档、硬件指南、新闻与 CLI 参考'
+  zh-Hant:
+    locale: 'zh-Hant'
+    repo: 'newwlfz/mikrotik_manual_zh_hant'
+    slug: 'zh_hant'
+    label: '繁體中文'
+    siteTitle: 'RouterOS 手冊'
+    tagline: 'MikroTik RouterOS 文檔、硬體指南、新聞與 CLI 參考'
+  ja-JP:
+    locale: 'ja-JP'
+    repo: 'newwlfz/mikrotik_manual_ja_jp'
+    slug: 'ja_jp'
+    label: '日本語'
+    siteTitle: 'RouterOS マニュアル'
+    tagline: 'MikroTik RouterOS のドキュメント、ハードウェアガイド、ニュース、CLI リファレンス'
+    available: false
+  ko-KR:
+    locale: 'ko-KR'
+    repo: 'newwlfz/mikrotik_manual_ko_kr'
+    slug: 'ko_kr'
+    label: '한국어'
+    siteTitle: 'RouterOS 매뉴얼'
+    tagline: 'MikroTik RouterOS 문서, 하드웨어 가이드, 뉴스 및 CLI 레퍼런스'
+    available: false
+  de-DE:
+    locale: 'de-DE'
+    repo: 'newwlfz/mikrotik_manual_de_de'
+    slug: 'de_de'
+    label: 'Deutsch'
+    siteTitle: 'RouterOS-Handbuch'
+    tagline: 'MikroTik-RouterOS-Dokumentation, Hardware-Anleitungen, Neuigkeiten und CLI-Referenz'
+    available: false
+  fr-FR:
+    locale: 'fr-FR'
+    repo: 'newwlfz/mikrotik_manual_fr_fr'
+    slug: 'fr_fr'
+    label: 'Français'
+    siteTitle: 'Manuel RouterOS'
+    tagline: 'Documentation MikroTik RouterOS, guides matériels, actualités et référence CLI'
+    available: false
+  es-ES:
+    locale: 'es-ES'
+    repo: 'newwlfz/mikrotik_manual_es_es'
+    slug: 'es_es'
+    label: 'Español'
+    siteTitle: 'Manual de RouterOS'
+    tagline: 'Documentación de MikroTik RouterOS, guías de hardware, noticias y referencia de CLI'
+    available: false
+  ru-RU:
+    locale: 'ru-RU'
+    repo: 'newwlfz/mikrotik_manual_ru_ru'
+    slug: 'ru_ru'
+    label: 'Русский'
+    siteTitle: 'Руководство RouterOS'
+    tagline: 'Документация MikroTik RouterOS, руководства по оборудованию, новости и справка по CLI'
+    available: false
+  pt-BR:
+    locale: 'pt-BR'
+    repo: 'newwlfz/mikrotik_manual_pt_br'
+    slug: 'pt_br'
+    label: 'Português (Brasil)'
+    siteTitle: 'Manual do RouterOS'
+    tagline: 'Documentação do MikroTik RouterOS, guias de hardware, notícias e referência de CLI'
+    available: false
+  it-IT:
+    locale: 'it-IT'
+    repo: 'newwlfz/mikrotik_manual_it_it'
+    slug: 'it_it'
+    label: 'Italiano'
+    siteTitle: 'Manuale RouterOS'
+    tagline: 'Documentazione di MikroTik RouterOS, guide hardware, notizie e riferimento CLI'
+    available: false
+  vi-VN:
+    locale: 'vi-VN'
+    repo: 'newwlfz/mikrotik_manual_vi_vn'
+    slug: 'vi_vn'
+    label: 'Tiếng Việt'
+    siteTitle: 'Hướng dẫn RouterOS'
+    tagline: 'Tài liệu MikroTik RouterOS, hướng dẫn phần cứng, tin tức và tham chiếu CLI'
+    available: false
+  th-TH:
+    locale: 'th-TH'
+    repo: 'newwlfz/mikrotik_manual_th_th'
+    slug: 'th_th'
+    label: 'ไทย'
+    siteTitle: 'คู่มือ RouterOS'
+    tagline: 'เอกสาร MikroTik RouterOS คู่มือฮาร์ดแวร์ ข่าวสาร และเอกสารอ้างอิง CLI'
+    available: false
+  id-ID:
+    locale: 'id-ID'
+    repo: 'newwlfz/mikrotik_manual_id_id'
+    slug: 'id_id'
+    label: 'Bahasa Indonesia'
+    siteTitle: 'Panduan RouterOS'
+    tagline: 'Dokumentasi MikroTik RouterOS, panduan perangkat keras, berita, dan referensi CLI'
+    available: false
+  tr-TR:
+    locale: 'tr-TR'
+    repo: 'newwlfz/mikrotik_manual_tr_tr'
+    slug: 'tr_tr'
+    label: 'Türkçe'
+    siteTitle: 'RouterOS El Kitabı'
+    tagline: 'MikroTik RouterOS belgeleri, donanım kılavuzları, haberler ve CLI başvurusu'
+    available: false
+  pl-PL:
+    locale: 'pl-PL'
+    repo: 'newwlfz/mikrotik_manual_pl_pl'
+    slug: 'pl_pl'
+    label: 'Polski'
+    siteTitle: 'Podręcznik RouterOS'
+    tagline: 'Dokumentacja MikroTik RouterOS, przewodniki sprzętowe, aktualności i dokumentacja CLI'
+    available: false
+  uk-UA:
+    locale: 'uk-UA'
+    repo: 'newwlfz/mikrotik_manual_uk_ua'
+    slug: 'uk_ua'
+    label: 'Українська'
+    siteTitle: 'Посібник RouterOS'
+    tagline: 'Документація MikroTik RouterOS, посібники з обладнання, новини та довідка CLI'
+    available: false
+  ar-SA:
+    locale: 'ar-SA'
+    repo: 'newwlfz/mikrotik_manual_ar_sa'
+    slug: 'ar_sa'
+    label: 'العربية'
+    siteTitle: 'دليل RouterOS'
+    tagline: 'وثائق MikroTik RouterOS، وأدلة الأجهزة، والأخبار، ومرجع CLI'
+    available: false
+  hi-IN:
+    locale: 'hi-IN'
+    repo: 'newwlfz/mikrotik_manual_hi_in'
+    slug: 'hi_in'
+    label: 'हिन्दी'
+    siteTitle: 'RouterOS मैनुअल'
+    tagline: 'MikroTik RouterOS दस्तावेज़, हार्डवेयर गाइड, समाचार और CLI संदर्भ'
+    available: false
+  nl-NL:
+    locale: 'nl-NL'
+    repo: 'newwlfz/mikrotik_manual_nl_nl'
+    slug: 'nl_nl'
+    label: 'Nederlands'
+    siteTitle: 'RouterOS-handleiding'
+    tagline: 'MikroTik RouterOS-documentatie, hardwarehandleidingen, nieuws en CLI-referentie'
+    available: false
+  sv-SE:
+    locale: 'sv-SE'
+    repo: 'newwlfz/mikrotik_manual_sv_se'
+    slug: 'sv_se'
+    label: 'Svenska'
+    siteTitle: 'RouterOS-handbok'
+    tagline: 'MikroTik RouterOS-dokumentation, hårdvaruguider, nyheter och CLI-referens'
+    available: false

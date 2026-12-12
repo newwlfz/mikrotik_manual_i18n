@@ -1,0 +1,40 @@
+# Blocks that are intentionally bilingual, as data.
+#
+# A block matched here is judged by `tools/translate/lib/policy-blocks.mjs`:
+# it counts as translated only when (a) it carries text in the target writing
+# system and (b) the source's legal wording still survives verbatim. The
+# ordinary rule alone cannot judge these blocks - a full translation would
+# silently drop a legally required original, while the untouched original looks
+# like an untranslated English block forever.
+#
+# Matching is literal and conjunctive across fields:
+#   section          section name(s); exact, or a `prefix/` entry
+#   admonitionType   `warning`, `note`, `info`, ... (block must be an admonition)
+#   containsAny      at least one of these phrases must occur
+#   containsAll      every one of these phrases must occur
+#
+# Entries have no `section` by default because the notice wording, not the page
+# tree, identifies the policy. Keep the phrases specific to the legal notice: a
+# broad `[ETSI, MikroTik]` match would also catch the ordinary one-language
+# power-limit sentences, whose correct translation replaces the English text.
+schema: 1
+
+blocks:
+  - id: etsi-compliance
+    match:
+      containsAll:
+        - 'ETSI'
+      containsAny:
+        - 'Dieses MikroTik'
+        - 'Cet appareil MikroTik'
+        - 'Questo dispositivo MikroTik'
+        - 'Este dispositivo MikroTik'
+        - 'Это устройство MikroTik'
+    require:
+      targetScript: true
+      preservesSource: true
+    reason: >-
+      ETSI radio-compliance notices are legally required boilerplate. MikroTik
+      publishes the same statement in several languages in one paragraph; a
+      localized sentence may be added for the reader, but the published legal
+      wording must survive verbatim.

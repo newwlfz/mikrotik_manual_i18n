@@ -1,0 +1,144 @@
+# 浏览器语言变体 → 我们实际提供的规范语种。
+#
+# 这是**唯一真源**：`docusaurus.config.ts` 把它原样注入
+# `<meta name="docusaurus-locale-aliases">`，客户端模块 `locale-redirect.js`
+# 用它决定跳转，`npm run verify:locales` 用它校验一致性。
+#
+# 规则：`canonical` 必须与 `locales.json` 里 available 的语种一一对应，
+# 每个 canonical 必须有 `config/locale-profiles/<tag>.md`；`aliases` 的
+# 目标必须落在 `canonical` 内；`fallback_order` 是匹配算法的降级顺序。
+version: 1
+
+# 我们真正构建并部署的语种（含默认语种）。
+canonical:
+  - en
+  - zh-Hans
+  - zh-Hant
+  - ja-JP
+  - ko-KR
+  - de-DE
+  - fr-FR
+  - es-ES
+  - pt-BR
+  - it-IT
+  - ru-RU
+  - uk-UA
+  - vi-VN
+  - th-TH
+  - id-ID
+  - tr-TR
+  - pl-PL
+  - ar-SA
+  - hi-IN
+  - nl-NL
+  - sv-SE
+
+# 匹配失败时的降级顺序（第一个命中即返回）。
+fallback_order:
+  - exact          # 浏览器 tag 与 canonical 完全相同
+  - alias          # 别名表精确命中（zh-TW → zh-Hant）
+  - language-script # 同语言 + 同书写系统（zh-Hant-HK → zh-Hant）
+  - language-region # 同语言 + 同地区（de-DE-1996 → de-DE）
+  - language       # 只看语言子标签（ja → ja-JP）
+  - default        # 兜底：默认语种 en
+
+# 变体 → 规范语种。左侧大小写不敏感，右侧必须是 canonical。
+aliases:
+  # 中文：繁体（台/港/澳）与简体（大陆/新加坡/马来西亚）
+  - {from: zh-TW, to: zh-Hant}
+  - {from: zh-HK, to: zh-Hant}
+  - {from: zh-MO, to: zh-Hant}
+  - {from: zh-Hant, to: zh-Hant}
+  - {from: zh-CN, to: zh-Hans}
+  - {from: zh-SG, to: zh-Hans}
+  - {from: zh-MY, to: zh-Hans}
+  - {from: zh-Hans, to: zh-Hans}
+  - {from: zh, to: zh-Hans}
+
+  # 日语 / 韩语
+  - {from: ja, to: ja-JP}
+  - {from: ko, to: ko-KR}
+
+  # 德语：奥地利、瑞士、列支敦士登都归到 de-DE（我们只提供德国规范版）
+  - {from: de, to: de-DE}
+  - {from: de-AT, to: de-DE}
+  - {from: de-CH, to: de-DE}
+  - {from: de-LI, to: de-DE}
+  - {from: de-LU, to: de-DE}
+
+  # 法语：加拿大、比利时、瑞士归 fr-FR
+  - {from: fr, to: fr-FR}
+  - {from: fr-CA, to: fr-FR}
+  - {from: fr-BE, to: fr-FR}
+  - {from: fr-CH, to: fr-FR}
+  - {from: fr-LU, to: fr-FR}
+
+  # 西语：拉美、墨西哥、阿根廷、es-419 归 es-ES
+  - {from: es, to: es-ES}
+  - {from: es-MX, to: es-ES}
+  - {from: es-AR, to: es-ES}
+  - {from: es-CO, to: es-ES}
+  - {from: es-CL, to: es-ES}
+  - {from: es-419, to: es-ES}
+
+  # 葡语：欧洲葡语、安哥拉、莫桑比克归 pt-BR（我们只提供巴西规范版）
+  - {from: pt, to: pt-BR}
+  - {from: pt-PT, to: pt-BR}
+  - {from: pt-AO, to: pt-BR}
+  - {from: pt-MZ, to: pt-BR}
+  - {from: pt-CV, to: pt-BR}
+
+  # 意大利语
+  - {from: it, to: it-IT}
+  - {from: it-CH, to: it-IT}
+
+  # 俄语
+  - {from: ru, to: ru-RU}
+  - {from: ru-BY, to: ru-RU}
+  - {from: ru-KZ, to: ru-RU}
+
+  # 乌克兰语
+  - {from: uk, to: uk-UA}
+
+  # 越南语
+  - {from: vi, to: vi-VN}
+
+  # 泰语
+  - {from: th, to: th-TH}
+
+  # 印尼语
+  - {from: id, to: id-ID}
+  - {from: in, to: id-ID}   # 旧式 Java/印尼语标签
+
+  # 土耳其语
+  - {from: tr, to: tr-TR}
+
+  # 波兰语
+  - {from: pl, to: pl-PL}
+
+  # 阿拉伯语：埃及、阿联酋等归 ar-SA（我们只提供沙特规范版）
+  - {from: ar, to: ar-SA}
+  - {from: ar-EG, to: ar-SA}
+  - {from: ar-AE, to: ar-SA}
+  - {from: ar-MA, to: ar-SA}
+
+  # 印地语
+  - {from: hi, to: hi-IN}
+
+  # 荷兰语：比利时荷兰语归 nl-NL
+  - {from: nl, to: nl-NL}
+  - {from: nl-BE, to: nl-NL}
+
+  # 瑞典语：芬兰瑞典语归 sv-SE
+  - {from: sv, to: sv-SE}
+  - {from: sv-FI, to: sv-SE}
+
+  # 英语变体全部归 en（默认语种，通常不跳转）
+  - {from: en, to: en}
+  - {from: en-GB, to: en}
+  - {from: en-US, to: en}
+  - {from: en-AU, to: en}
+  - {from: en-CA, to: en}
+  - {from: en-NZ, to: en}
+  - {from: en-IE, to: en}
+  - {from: en-IN, to: en}

@@ -1,0 +1,31 @@
+# Root-absolute static references that are known to be dead.
+#
+# Each entry suppresses exactly one reference: the verifier reports it instead
+# of failing, and the remark plugin drops the link/image from the rendered page
+# (keeping its label) so the deployed site has no dead links. `until` is an
+# inclusive ISO date; an expired entry fails the gate. Remove an entry as soon
+# as the file is recovered or the reference is rewritten.
+- ref: /hardware/img/intercell-b38-cfg-example.pdf
+  reason: upstream no longer serves this PDF; link suppressed until the asset is recovered
+  until: '2026-12-31'
+- ref: /hardware/img/intercell-built-in-epc.pdf
+  reason: upstream no longer serves this PDF; link suppressed until the asset is recovered
+  until: '2026-12-31'
+- ref: /hardware/img/intercell-cfg-import.pdf
+  reason: upstream no longer serves this PDF; link suppressed until the asset is recovered
+  until: '2026-12-31'
+- ref: /hardware/img/intercell-dual-carrier-configuration.pdf
+  reason: upstream no longer serves this PDF; link suppressed until the asset is recovered
+  until: '2026-12-31'
+- ref: /hardware/img/intercell-monitoring.pdf
+  reason: upstream no longer serves this PDF; link suppressed until the asset is recovered
+  until: '2026-12-31'
+- ref: /hardware/img/intercell-reset-serial-console.pdf
+  reason: upstream no longer serves this PDF; link suppressed until the asset is recovered
+  until: '2026-12-31'
+- ref: /hardware/img/intercell-upgrade-example.pdf
+  reason: upstream no longer serves this PDF; link suppressed until the asset is recovered
+  until: '2026-12-31'
+- ref: /hardware/img/rds-tray-sticker-set.pdf
+  reason: upstream no longer serves this PDF; link suppressed until the asset is recovered
+  until: '2026-12-31'

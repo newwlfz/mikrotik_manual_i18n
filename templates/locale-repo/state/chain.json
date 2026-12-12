@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "next_attempt": 0,
+  "pending": null,
+  "halted": false,
+  "consecutive_429": 0,
+  "consecutive_stalls": 0,
+  "last_dispatch": 0,
+  "updated_at": null,
+  "history": []
+}
