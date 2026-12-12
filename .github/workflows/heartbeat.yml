@@ -251,7 +251,7 @@ jobs:
             const REGISTRY_PATH = 'locales.json';
             const REPO_FULL_PATTERN = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
 
-            /** 纯函数：注册表对象 -> 去重后的 `owner/name` 数组（保持声明顺序）。 */
+            /** 纯函数：注册表对象 -> 去重后的 `{locale, repo}` 数组（保持声明顺序）。 */
             function deriveTargetsFromRegistry(registry) {
               const locales = registry && typeof registry === 'object' && registry.locales;
               const table = locales && typeof locales === 'object' && !Array.isArray(locales) ? locales : {};
@@ -267,7 +267,7 @@ jobs:
                 const dedupeKey = repoFull.toLowerCase();
                 if (seen.has(dedupeKey)) continue;
                 seen.add(dedupeKey);
-                list.push(repoFull);
+                list.push({locale: key, repo: repoFull});
               }
               return list;
             }
@@ -295,6 +295,33 @@ jobs:
                 );
                 return [];
               }
+            }
+
+            /**
+             * 目标清单变化 -> 一行日志文本；首次推导（previous === null）总是返回
+             * 当前清单。没有变化返回 null，调用方据此跳过日志，避免每轮刷屏。
+             */
+            function describeTargetChange(previous, next) {
+              const names = (list) => list.map((target) => target.locale).join(', ');
+              if (previous === null) return next.length ? names(next) : 'none';
+              const before = new Set(previous.map((target) => target.locale));
+              const after = new Set(next.map((target) => target.locale));
+              const added = next.filter((target) => !before.has(target.locale)).map((target) => '+' + target.locale);
+              const removed = previous.filter((target) => !after.has(target.locale)).map((target) => '-' + target.locale);
+              return added.concat(removed).join(' ') || null;
+            }
+
+            // 当前轮的目标清单。注册表在运行中会变（例如新语种刚注册），所以每轮
+            // 都重新读一次；读不到时 deriveTargets 仍然返回 [] + warning，绝不回退
+            // 到硬编码列表。
+            let targets = null;
+
+            async function refreshTargets() {
+              const nextTargets = await deriveTargets();
+              const line = describeTargetChange(targets, nextTargets);
+              targets = nextTargets;
+              if (line !== null) log('targets: ' + line);
+              return targets;
             }
 
             async function latestRun(repoFull, workflow) {
@@ -419,44 +446,37 @@ jobs:
               );
             }
 
-            // ---------------- derive the locale targets once ----------------
-            // 必须在进入轮次循环之前完成：每轮都用同一份清单，运行中注册表变动
-            // 只影响下一次心跳。
-            const TARGETS = await deriveTargets();
-            if (TARGETS.length === 0) {
-              core.info('[heartbeat] targets: none (registry has no additional available locales)');
-            } else {
-              core.info('[heartbeat] targets: ' + TARGETS.join(', '));
-            }
-
             // ---------------- main loop ----------------
             const summary = [];
             for (let round = 1; round <= ROUNDS; round++) {
               const roundNow = now();
               const dispatches = Object.assign({}, next.dispatches || {});
               const lines = [];
-              for (const target of TARGETS) {
-                const chain = await readChain(target);
-                const lastRun = await latestRun(target, TARGET_WORKFLOW);
+              // 每轮重新推导：运行中新注册的语种从下一轮开始派发，而不是等下一次心跳。
+              const roundTargets = await refreshTargets();
+              for (const target of roundTargets) {
+                const repoFull = target.repo;
+                const chain = await readChain(repoFull);
+                const lastRun = await latestRun(repoFull, TARGET_WORKFLOW);
                 const active = lastRun && ACTIVE.has(String(lastRun.status)) ? lastRun : null;
-                const decision = decide(chain.status, chain.value, dispatches[target], active, roundNow);
+                const decision = decide(chain.status, chain.value, dispatches[repoFull], active, roundNow);
                 if (decision.action === 'dispatch') {
                   if (!process.env.CROSS_REPO_TOKEN) {
-                    lines.push(target + ': skipped (no CROSS_REPO_TOKEN)');
+                    lines.push(target.locale + ': skipped (no CROSS_REPO_TOKEN)');
                     continue;
                   }
-                  const ok = await dispatchWorkflow(target, TARGET_WORKFLOW, {});
+                  const ok = await dispatchWorkflow(repoFull, TARGET_WORKFLOW, {});
                   if (ok) {
-                    dispatches[target] = roundNow;
-                    lines.push(target + ': dispatched (' + decision.reason + ')');
+                    dispatches[repoFull] = roundNow;
+                    lines.push(target.locale + ': dispatched (' + decision.reason + ')');
                   } else {
-                    lines.push(target + ': dispatch FAILED (' + decision.reason + ')');
-                    core.warning('[heartbeat] dispatch to ' + target + ' failed');
+                    lines.push(target.locale + ': dispatch FAILED (' + decision.reason + ')');
+                    core.warning('[heartbeat] dispatch to ' + repoFull + ' failed');
                   }
                 } else if (decision.action === 'wait') {
-                  lines.push(target + ': wait until ' + iso(decision.next_attempt));
+                  lines.push(target.locale + ': wait until ' + iso(decision.next_attempt));
                 } else {
-                  lines.push(target + ': ' + decision.action + ' (' + decision.reason + ')');
+                  lines.push(target.locale + ': ' + decision.action + ' (' + decision.reason + ')');
                 }
               }
               // ---- LLM 配置校准：hub 改了就推，没改也至少每 24 小时推一次 ----
@@ -603,7 +623,11 @@ jobs:
             await core.summary
               .addHeading('Hub heartbeat — generation ' + GEN)
               .addRaw(
-                ['lease: ' + RUN_ID, 'rounds: ' + ROUNDS, 'targets: ' + (TARGETS.length ? TARGETS.join(', ') : 'none')]
+                [
+                  'lease: ' + RUN_ID,
+                  'rounds: ' + ROUNDS,
+                  'targets: ' + (targets && targets.length ? targets.map((target) => target.locale).join(', ') : 'none'),
+                ]
                   .concat(summary)
                   .join('\n'),
                 true,

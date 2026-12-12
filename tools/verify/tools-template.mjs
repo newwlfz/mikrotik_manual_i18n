@@ -157,6 +157,11 @@ const WHITELIST = [
     reason: 'hub-only: the test for tools/sync/lib/rendered-images.mjs',
   },
   {
+    path: 'tools/ci/heartbeat-targets.test.mjs',
+    reason:
+      'hub-only: simulates the hub heartbeat workflow (locale registration mid-run, skips, dedupe); locale repositories have no heartbeat',
+  },
+  {
     path: 'tools/sync/orphan-regression.test.mjs',
     reason: 'hub-only: regression guard for 404/410 orphan cleanup and fail-closed upstream verify behavior',
   },
