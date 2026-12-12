@@ -2,17 +2,17 @@
   "schema": 1,
   "owner": "48970866670",
   "owner_generation": 1,
-  "lease_until": 1797080809921,
+  "lease_until": 1797082612571,
   "acquired_at": "2026-12-12T11:51:45.266Z",
-  "updated_at": "2026-12-12T12:21:49.921Z",
+  "updated_at": "2026-12-12T12:51:52.571Z",
   "resumed": false,
   "handed_off_by": "48946444424",
   "dispatches": {},
-  "rounds": 2,
+  "rounds": 3,
   "generation": 1,
   "last_run_id": "48946444424",
   "handed_off_at": "2026-12-12T11:51:32.864Z",
   "last_llm_sync": 1797060069047,
   "last_upstream_sync": null,
-  "last_round": "zh-Hans: busy (run_pending) | llm-config: dedupe | fidelity: fresh | upstream-sync: fresh"
+  "last_round": "zh-Hans: busy (run_in_progress) | llm-config: dedupe | fidelity: fresh | upstream-sync: fresh"
 }
