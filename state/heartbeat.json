@@ -1,18 +1,18 @@
 {
   "schema": 1,
-  "owner": "48946444424",
+  "owner": null,
   "owner_generation": 0,
-  "lease_until": 1797078990910,
+  "lease_until": 0,
   "acquired_at": "2026-12-12T07:21:07.772Z",
-  "updated_at": "2026-12-12T11:51:30.910Z",
+  "updated_at": "2026-12-12T11:51:32.864Z",
   "resumed": false,
   "handed_off_by": null,
   "dispatches": {},
   "rounds": 10,
-  "generation": 0,
-  "last_run_id": null,
-  "handed_off_at": null,
+  "generation": 1,
+  "last_run_id": "48946444424",
+  "handed_off_at": "2026-12-12T11:51:32.864Z",
   "last_llm_sync": 1797060069047,
   "last_upstream_sync": null,
-  "last_round": "llm-config: dedupe | fidelity: fresh | upstream-sync: fresh"
+  "last_round": null
 }
