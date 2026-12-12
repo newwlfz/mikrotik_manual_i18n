@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/system/scheduler.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/system/scheduler.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/system/scheduler",
+  "md_sha256": "50a589af8cec0f7bc6e7caf18c3d72b10642ff05b75a9c850cb0fb79fc84ab04",
+  "html_sha256": "f7bb8f5d999297196b9ff5193b3dada27962693f962bf726325c2abcb2c63cfa",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 6,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 6,
+      "listItems": 6,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 6,
+      "listItems": 6,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

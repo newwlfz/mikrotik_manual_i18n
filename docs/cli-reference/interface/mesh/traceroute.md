@@ -1,0 +1,24 @@
+---
+sidebar_key: "cli-reference/interface/mesh/traceroute"
+sidebar_position: 3
+title: "traceroute"
+source: https://manual.mikrotik.com/docs/cli-reference/interface/mesh/traceroute
+captured_at: '2026-12-12T06:29:57.689Z'
+---
+
+-----------
+
+## interface/mesh/traceroute 
+**Type:** Command
+
+<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTableRow arg="mesh" typ="iface_enum"></ArgTableRow>
+<ArgTableRow arg="address" typ="macAddr"></ArgTableRow>
+<ArgTableRow arg="hoplimit" typ="num"></ArgTableRow>
+</ArgTable>
+
+<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTableRow arg="address" typ="macAddr"></ArgTableRow>
+<ArgTableRow arg="time" typ="num"></ArgTableRow>
+<ArgTableRow arg="status" typ="enum (success | ttl-exceeded | no-route | timeout) { success:1, ttl-exceeded:2, no-route:3, timeout:4 }"></ArgTableRow>
+</ArgTable>

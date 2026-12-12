@@ -1,0 +1,54 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "mobile-networking/mikrotik-connectivity.md",
+  "source_url": "https://manual.mikrotik.com/docs/mobile-networking/mikrotik-connectivity.md",
+  "html_url": "https://manual.mikrotik.com/docs/mobile-networking/mikrotik-connectivity",
+  "md_sha256": "1a6bad95a11977c4990dec4ec1e7fd88fe79dd22f685e7ad210d44c5c737ef6a",
+  "html_sha256": "28b2e6972fd9bfb2d6e05a5180a8d2f2772fcb7db45a39d4323bf62b905dfa8f",
+  "body": {
+    "html": {
+      "lists": 7,
+      "listItems": 8,
+      "br": 0,
+      "details": 7,
+      "tables": 0,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 7,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 7,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {
+      "listItems": [
+        8,
+        2
+      ],
+      "br": [
+        0,
+        2
+      ]
+    }
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

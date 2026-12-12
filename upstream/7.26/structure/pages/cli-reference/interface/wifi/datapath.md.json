@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/wifi/datapath.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/datapath.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/datapath",
+  "md_sha256": "4340faa3a45cc62bd20b99f9515c38dc04fa1b11d26a22858bc42b37f8b727a3",
+  "html_sha256": "ff5668898e9d087b2681a664a3d5d788cee6ce8ca0e0f1601b433743ff4bb586",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ppp/profile.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ppp/profile.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ppp/profile",
+  "md_sha256": "fb7ce4c4ead0d6b33965163ad670b96a47364b7216fb9c5923978c4ee575bdac",
+  "html_sha256": "88398bef4cbfb97b151c3b236ee769517ffa19c8018a8fd0abeb3d37b3c360f0",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 27,
+      "listItems": 27,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 27,
+      "listItems": 27,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

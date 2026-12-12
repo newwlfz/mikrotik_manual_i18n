@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/mpls/mangle/reset-counters.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/mpls/mangle/reset-counters.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/mpls/mangle/reset-counters",
+  "md_sha256": "e0aa135070642bb42de91275cbef3c51413d8eb10d63ce51ca5e2d864746689f",
+  "html_sha256": "578768a97176e5d388c67c092d774acd72a3adffd805d6dac3e47ef3fbf64fe2",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

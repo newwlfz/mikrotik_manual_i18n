@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/bgp/connection.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/bgp/connection.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/bgp/connection",
+  "md_sha256": "4784f5f83d2571964ea54ff579f9ae246468e195727d31ad6f47921f2b850716",
+  "html_sha256": "1b0502a890b4f588f7aafcc9a46171233d41578970c78da329500204bd709fe5",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 7,
+      "listItems": 7,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 7,
+      "listItems": 7,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

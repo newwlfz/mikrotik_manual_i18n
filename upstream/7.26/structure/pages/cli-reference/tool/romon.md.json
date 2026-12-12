@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/tool/romon.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/tool/romon.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/tool/romon",
+  "md_sha256": "fd965fd069637f5381e31da05e5e85448a9a0c19ef7e2172c4db21c90a2f032a",
+  "html_sha256": "dff483b099237da052e3362205b2863a259ef2ed321345ab43862a2910bed255",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

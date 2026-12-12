@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/proxy/direct/reset-counters.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/proxy/direct/reset-counters.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/proxy/direct/reset-counters",
+  "md_sha256": "a83ab3fb534cc5d784bdbd9e4840214a6247c50cc393e6c7baa5e0aa1c61da63",
+  "html_sha256": "f61c1d13b0cb770132e3e3921ad813fffc192c9fcd04d9ffaf770b94a3e78463",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 3,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

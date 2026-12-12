@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/cmr/device/upgrade.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/cmr/device/upgrade.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/cmr/device/upgrade",
+  "md_sha256": "6c4d566e2b4780ee4022453d602b8fbe7671e775592c440c408399c6203dd435",
+  "html_sha256": "3af88e262232e43422a3fbac84f9e6a6f9432a936e0f45bdaf383d19947641a1",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 3,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

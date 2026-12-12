@@ -1,0 +1,117 @@
+{
+ "version": "7.26",
+ "generated": "2026-12-12T06:42:22.437Z",
+ "pages": {
+  "bridging-and-switching/marvell-prestera-switch-chip-features": {
+   "Timing and synchronization for Audio Video Bridging (AVB) and Time-Sensitive Networking (TSN).": {
+    "key": "text",
+    "color": "#172b4d",
+    "count": 1
+   }
+  },
+  "bridging-and-switching/vlan": {
+   "disabled": {
+    "key": "icon-success",
+    "color": "#22a06b",
+    "count": 1
+   },
+   "enabled": {
+    "key": "icon-success",
+    "color": "#22a06b",
+    "count": 1
+   },
+   "local-proxy-arp": {
+    "key": "icon-success",
+    "color": "#22a06b",
+    "count": 1
+   },
+   "the router performs proxy ARP on the interface and sends replies to the same interface": {
+    "key": "text",
+    "color": "#333333",
+    "count": 1
+   },
+   "proxy-arp": {
+    "key": "icon-success",
+    "color": "#22a06b",
+    "count": 1
+   },
+   "the router performs proxy ARP on the interface and sends replies to other interfaces": {
+    "key": "text",
+    "color": "#333333",
+    "count": 1
+   },
+   "reply-only": {
+    "key": "icon-success",
+    "color": "#22a06b",
+    "count": 1
+   },
+   "no": {
+    "key": "icon-success",
+    "color": "#22a06b",
+    "count": 1
+   },
+   "yes": {
+    "key": "icon-success",
+    "color": "#22a06b",
+    "count": 1
+   }
+  },
+  "wired-connections/ethernet": {
+   "disabled": {
+    "key": "icon-success",
+    "color": "#22a06b",
+    "count": 1
+   },
+   "enabled": {
+    "key": "icon-success",
+    "color": "#22a06b",
+    "count": 1
+   },
+   "local-proxy-arp": {
+    "key": "icon-success",
+    "color": "#22a06b",
+    "count": 1
+   },
+   "proxy-arp": {
+    "key": "icon-success",
+    "color": "#22a06b",
+    "count": 1
+   },
+   "reply-only": {
+    "key": "icon-success",
+    "color": "#22a06b",
+    "count": 1
+   },
+   "no": {
+    "key": "icon-success",
+    "color": "#22a06b",
+    "count": 1
+   },
+   "yes": {
+    "key": "icon-success",
+    "color": "#22a06b",
+    "count": 1
+   },
+   "auto": {
+    "key": "icon-success",
+    "color": "#22a06b",
+    "count": 1
+   },
+   "off": {
+    "key": "icon-success",
+    "color": "#22a06b",
+    "count": 2
+   },
+   "fec74": {
+    "key": "icon-success",
+    "color": "#22a06b",
+    "count": 1
+   },
+   "fec91": {
+    "key": "icon-success",
+    "color": "#22a06b",
+    "count": 1
+   }
+  }
+ }
+}

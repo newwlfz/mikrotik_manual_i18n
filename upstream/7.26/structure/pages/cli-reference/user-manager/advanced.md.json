@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/user-manager/advanced.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/user-manager/advanced.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/user-manager/advanced",
+  "md_sha256": "4fdd5bb242f47f83334c306b71a92997a1ac39051cb691a6e199715a28494eb2",
+  "html_sha256": "85b26e0300f1e98aeea5c11c2c9f2461fbed72fb184d1c7d16b82f40935d3b12",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

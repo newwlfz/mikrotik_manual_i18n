@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "management-tools/cmr/client.md",
+  "source_url": "https://manual.mikrotik.com/docs/management-tools/cmr/client.md",
+  "html_url": "https://manual.mikrotik.com/docs/management-tools/cmr/client",
+  "md_sha256": "672223ed7afe9dbf58c726e0b36457c2d066b3d595b0b5c96a9d46eab6137164",
+  "html_sha256": "1a11ef1365c7d9257e9df0b123d184746ec48e83797eb6fbf1978395b920ff65",
+  "body": {
+    "html": {
+      "lists": 1,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 44,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

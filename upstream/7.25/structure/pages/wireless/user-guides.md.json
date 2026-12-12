@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "wireless/user-guides.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/wireless/user-guides.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/wireless/user-guides",
+  "md_sha256": "e78d7948003140a63550e67d305913abe90add0d87595566c36b409a8dc1bc32",
+  "html_sha256": "f41c2262f13502c2c3069153afa4542b8f578f96ee77f23a971cd528d67b4a84",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 3,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

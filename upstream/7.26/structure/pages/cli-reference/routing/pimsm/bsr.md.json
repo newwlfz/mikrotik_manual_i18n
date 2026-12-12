@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/pimsm/bsr.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/pimsm/bsr.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/pimsm/bsr",
+  "md_sha256": "691f10e3519c8648419caf2bff55af5f05141ace3c8fa6468179ef82a5dcc56f",
+  "html_sha256": "343180617f56e0d3ae02cb51f115f0a886c102880f912755486e9c7b2834a985",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 5,
+      "listItems": 5,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 5,
+      "listItems": 5,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,70 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "authentication-authorization-accounting/radius.md",
+  "source_url": "https://manual.mikrotik.com/docs/authentication-authorization-accounting/radius.md",
+  "html_url": "https://manual.mikrotik.com/docs/authentication-authorization-accounting/radius",
+  "md_sha256": "29811dc7a9e04573a9d8db23943caafef5f1c70a72f189a4d09b9368e6e93f9f",
+  "html_sha256": "a2b83e23ad91681d479f095ef7c40534a9e8b0164171c30d8e6f4b1896534d95",
+  "body": {
+    "html": {
+      "lists": 18,
+      "listItems": 145,
+      "br": 0,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 179,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 145,
+      "listItems": 145,
+      "br": 0,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 145,
+      "listItems": 145,
+      "br": 0,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 9,
+      "cols": 2,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    },
+    {
+      "index": 1,
+      "rows": 31,
+      "cols": 3,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    },
+    {
+      "index": 2,
+      "rows": 75,
+      "cols": 4,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

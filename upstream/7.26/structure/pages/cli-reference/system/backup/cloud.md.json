@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/system/backup/cloud.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/backup/cloud.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/system/backup/cloud",
+  "md_sha256": "459d516ba88e98a4cee0a2a6d069f46bd3bf5a0ec044882b8733fe51f9b6405f",
+  "html_sha256": "a736e5d908b1c88d5efbf119c68b776f8cfbb736b6ee9b18b5d7c1d2dffcc739",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

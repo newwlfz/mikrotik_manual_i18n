@@ -1,0 +1,54 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "virtual-private-networks/l2tp.md",
+  "source_url": "https://manual.mikrotik.com/docs/virtual-private-networks/l2tp.md",
+  "html_url": "https://manual.mikrotik.com/docs/virtual-private-networks/l2tp",
+  "md_sha256": "aaaca5f79ec456ea811734ee71825faeef34e9075397ca00b11e57d6d38ed1a3",
+  "html_sha256": "2bd99343c091fc6cd9f05aeb814ffdcdc50e2368a84636c6c7aff19e051a633d",
+  "body": {
+    "html": {
+      "lists": 8,
+      "listItems": 25,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 43,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 25,
+      "listItems": 25,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 25,
+      "listItems": 25,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 4,
+      "cols": 2,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "storage/nfs.md",
+  "source_url": "https://manual.mikrotik.com/docs/storage/nfs.md",
+  "html_url": "https://manual.mikrotik.com/docs/storage/nfs",
+  "md_sha256": "d9faee2809b9384381b22596e23f074ff185810b271780b01af47b91c5481a74",
+  "html_sha256": "1fe8f98008aafc10b915a527457266f1163e72b58c89a87fdb887e72fccaded0",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 11,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

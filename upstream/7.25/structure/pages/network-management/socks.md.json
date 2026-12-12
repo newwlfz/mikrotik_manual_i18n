@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "network-management/socks.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/network-management/socks.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/network-management/socks",
+  "md_sha256": "f47627ad8797d7135a1fbda9371f41d9f8e500ae38e653d2488d14643af99029",
+  "html_sha256": "dd43e95a4fefd12674c35e50a958fc49d214866c3a71f15bcc93b67bc2642236",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 16,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

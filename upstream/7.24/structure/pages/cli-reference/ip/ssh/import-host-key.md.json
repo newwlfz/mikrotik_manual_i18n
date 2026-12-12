@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.24",
+  "local_path": "cli-reference/ip/ssh/import-host-key.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/ip/ssh/import-host-key.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/ip/ssh/import-host-key",
+  "md_sha256": "c69fcb0bbf10747e0fadf73e720be26239a88b5b791759924fefe39e37413611",
+  "html_sha256": "5b0ee9214cb15927729c1daed5c9bf4107469cfad01d20d9e583b36d65a752b1",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

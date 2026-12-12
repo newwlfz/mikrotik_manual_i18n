@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/iot/mqtt/subscriptions.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/subscriptions.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/subscriptions",
+  "md_sha256": "ce12193a1f86e17ae22873188de647b61b73ab8f471a97aa885d54b998ef9219",
+  "html_sha256": "2e5d13435da48a39c55f83cabcf0c0777e0f0e79e6ff27bd310ea1c2f7c6e26f",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

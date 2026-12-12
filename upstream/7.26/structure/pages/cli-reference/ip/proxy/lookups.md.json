@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/proxy/lookups.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/proxy/lookups.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/proxy/lookups",
+  "md_sha256": "7b63a4ff69f3603d6037dce89bff35c1ec5ef08bfc4d8897396eaa1bf4dfe060",
+  "html_sha256": "98ae8acbb895a891f091d9b1c33653e5ed89fe3bf85ed7499e964769ae217dbd",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

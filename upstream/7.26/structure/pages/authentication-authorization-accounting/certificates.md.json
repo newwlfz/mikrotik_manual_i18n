@@ -1,0 +1,62 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "authentication-authorization-accounting/certificates.md",
+  "source_url": "https://manual.mikrotik.com/docs/authentication-authorization-accounting/certificates.md",
+  "html_url": "https://manual.mikrotik.com/docs/authentication-authorization-accounting/certificates",
+  "md_sha256": "26a8e4fecc2df968e218ab9f3179b1b2c0a2e11564ab7942255e1293ed816cc6",
+  "html_sha256": "9ba20fd9ad27cd8181f9f1dc2b92a3853ce50bced17dd3a31dcb0b79e15b8c36",
+  "body": {
+    "html": {
+      "lists": 7,
+      "listItems": 29,
+      "br": 0,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 141,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 29,
+      "listItems": 29,
+      "br": 0,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 29,
+      "listItems": 29,
+      "br": 0,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 28,
+      "cols": 3,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    },
+    {
+      "index": 1,
+      "rows": 6,
+      "cols": 3,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

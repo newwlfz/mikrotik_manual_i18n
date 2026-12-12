@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "internet-of-things/gpio/using-gpio-as-pulse-input-from-meter.md",
+  "source_url": "https://manual.mikrotik.com/docs/internet-of-things/gpio/using-gpio-as-pulse-input-from-meter.md",
+  "html_url": "https://manual.mikrotik.com/docs/internet-of-things/gpio/using-gpio-as-pulse-input-from-meter",
+  "md_sha256": "211052ebbaf2e0a9792771d8a55d4027b0202ba3ff5ce6ac62991d9d11ba2bf4",
+  "html_sha256": "79022efee3e455f6b5bbdc55b380252e4077c2bd2c506b36047bde4a3c0c33d0",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

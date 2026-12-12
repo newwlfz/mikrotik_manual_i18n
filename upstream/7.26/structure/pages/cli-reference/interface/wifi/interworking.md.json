@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/wifi/interworking.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/interworking.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/interworking",
+  "md_sha256": "2a9404e266f8dfcde646ee6f2562bd353d8de822bd4779d97ad5d61991a4d234",
+  "html_sha256": "b705241e0b0f498ca501238c4b73e579ec834f39bbcf4107d508f2c713da79da",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 8,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 27,
+      "listItems": 27,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 27,
+      "listItems": 27,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

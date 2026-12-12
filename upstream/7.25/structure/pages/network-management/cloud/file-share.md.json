@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "network-management/cloud/file-share.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/network-management/cloud/file-share.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/network-management/cloud/file-share",
+  "md_sha256": "8592e0994585fcdcdab036b1f47a1b3a46a571f4fe1f2b9ff754a4409ac1d44d",
+  "html_sha256": "922c97e830ecf5b7d183d966bb46cb1a91294623abb3c221ef23558030838500",
+  "body": {
+    "html": {
+      "lists": 2,
+      "listItems": 5,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 50,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 5,
+      "listItems": 5,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 5,
+      "listItems": 5,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

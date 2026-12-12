@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "getting-started/installation-and-upgrade/install/x86-installation.md",
+  "source_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/x86-installation.md",
+  "html_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/x86-installation",
+  "md_sha256": "f15456acb01432e4b6fcf89005aba6362ae0342123f984d9e55cc2d2b5038f4d",
+  "html_sha256": "0d91b5d0504475b403d1bcd935afefae41077e45b73982483c5afd81e2c92b5c",
+  "body": {
+    "html": {
+      "lists": 7,
+      "listItems": 24,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 11,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 24,
+      "listItems": 24,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 24,
+      "listItems": 24,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

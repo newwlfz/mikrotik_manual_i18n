@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/user/ssh-keys.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/user/ssh-keys.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/user/ssh-keys",
+  "md_sha256": "9063a0af96fbeda6f4b1d7b61d06b56d1b0b27e577259a000aae745d917651b0",
+  "html_sha256": "62c4792955d2081fd0e88a08cd10d2e10b346e3d8312b198ad723a71b6a1ea0f",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

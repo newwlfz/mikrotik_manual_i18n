@@ -1,0 +1,54 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "system-information-and-utilities/precision-time-protocol.md",
+  "source_url": "https://manual.mikrotik.com/docs/system-information-and-utilities/precision-time-protocol.md",
+  "html_url": "https://manual.mikrotik.com/docs/system-information-and-utilities/precision-time-protocol",
+  "md_sha256": "de5049e412e5d7fdab648cc295d81fcf44403a27eb58d6cc8bfb4b73e8273821",
+  "html_sha256": "a08821cf100b4959564f4cf84cacc38d170ca0ef921aa1390f77438a70c955e6",
+  "body": {
+    "html": {
+      "lists": 3,
+      "listItems": 24,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 31,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 24,
+      "listItems": 24,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 24,
+      "listItems": 24,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 6,
+      "cols": 6,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

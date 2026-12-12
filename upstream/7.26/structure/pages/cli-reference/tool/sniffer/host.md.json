@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/tool/sniffer/host.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/host.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/host",
+  "md_sha256": "5ae62076a8c1c9d3c72beb1107e6ae1aff10c685a6b9c2dbbd78e53e7ddc94ca",
+  "html_sha256": "639c1f1b4ac69bcb5b19fa9a5b711551a40301b442591dc133d85fcd61094f2b",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

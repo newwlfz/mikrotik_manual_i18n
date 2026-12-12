@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/user-manager/database/migrate-legacy-db.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/user-manager/database/migrate-legacy-db.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/user-manager/database/migrate-legacy-db",
+  "md_sha256": "00f7a20c75a6b6cbbba456f7ff95dd9a2f25a893318b6410288c4214fa3d7384",
+  "html_sha256": "a2a6f65fdb0b04410cd42ae9bd2073ec4675cf82655ddd3357b6505790c83787",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

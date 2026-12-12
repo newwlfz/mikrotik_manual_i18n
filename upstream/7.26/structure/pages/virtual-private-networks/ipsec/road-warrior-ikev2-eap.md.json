@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "virtual-private-networks/ipsec/road-warrior-ikev2-eap.md",
+  "source_url": "https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/road-warrior-ikev2-eap.md",
+  "html_url": "https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/road-warrior-ikev2-eap",
+  "md_sha256": "5f836999cfc3298b74ff36a354e00c991c5f6c056740fb1daef0be5a8f06e098",
+  "html_sha256": "a26e9b89ca5db9eeb0d98ef2f2886dd5f022705cca40b276b8951f5ad1cd0a56",
+  "body": {
+    "html": {
+      "lists": 2,
+      "listItems": 8,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 15,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 8,
+      "listItems": 8,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 8,
+      "listItems": 8,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

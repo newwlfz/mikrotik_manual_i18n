@@ -1,0 +1,54 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "network-management/dns.md",
+  "source_url": "https://manual.mikrotik.com/docs/network-management/dns.md",
+  "html_url": "https://manual.mikrotik.com/docs/network-management/dns",
+  "md_sha256": "9699f90202d2a54a8063abc11b7719b1a2685d8bf7219a0ba6c6b8911146ea3e",
+  "html_sha256": "da9d159a912c8b4eaea26025e41d8c60d92b72430d0c2ef4d7b97c50a0e57c52",
+  "body": {
+    "html": {
+      "lists": 12,
+      "listItems": 37,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 104,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 37,
+      "listItems": 37,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 37,
+      "listItems": 37,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 7,
+      "cols": 2,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

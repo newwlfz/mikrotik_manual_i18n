@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/system/routerboard/reset-button.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/routerboard/reset-button.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/system/routerboard/reset-button",
+  "md_sha256": "6a3303cc99c74e54f23591deba8943236338b0ffe9f0b56248c63531ab161af6",
+  "html_sha256": "4a56e3593e62b9eb5145f1564f9e9e4cab1b50275013ef3282b87cf753d5d5cf",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

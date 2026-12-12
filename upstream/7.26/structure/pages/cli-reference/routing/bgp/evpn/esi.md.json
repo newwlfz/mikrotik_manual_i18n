@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/bgp/evpn/esi.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/bgp/evpn/esi.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/bgp/evpn/esi",
+  "md_sha256": "a9ea731a8cc358fa182f7be283dd51f09a5c12384cad6856b794e575cbbb8545",
+  "html_sha256": "6216be86c37c8c3397558bb67efdf801e044d64c9d3e9ec3e6c8d743a07c2f54",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

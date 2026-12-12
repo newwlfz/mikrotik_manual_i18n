@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/tool/snmp-get.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/tool/snmp-get.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/tool/snmp-get",
+  "md_sha256": "30f67983de4a35503933a57fe69ef7115afc1c21f10ca7dd5a0002900cd73ee7",
+  "html_sha256": "f65e5810e77eb14739713e8bc6215855796279adf43431500afb7c2bdc334cfe",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

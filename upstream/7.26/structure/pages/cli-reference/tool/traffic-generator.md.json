@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/tool/traffic-generator.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/tool/traffic-generator.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/tool/traffic-generator",
+  "md_sha256": "2347cde448471cdc89eed99903b8c592e8d51474848ec007ea4806f319956c68",
+  "html_sha256": "ad0e327cbca43ea2580665837318c1bf489b87d8d976e7336cf587a2dc6bc326",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

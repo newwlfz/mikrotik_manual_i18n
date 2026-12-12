@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "containers/user-guides/container-homeassistant.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/containers/user-guides/container-homeassistant.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/containers/user-guides/container-homeassistant",
+  "md_sha256": "c133799dc751ee4bc18118ed03b192b09a8344540820b182a82566818593ac7e",
+  "html_sha256": "d8def43fa9781358a142fbff8c4760e628460e9f0c7599d1a32cb793acc25916",
+  "body": {
+    "html": {
+      "lists": 1,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 8,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

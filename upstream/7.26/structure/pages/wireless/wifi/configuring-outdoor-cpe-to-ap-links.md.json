@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "wireless/wifi/configuring-outdoor-cpe-to-ap-links.md",
+  "source_url": "https://manual.mikrotik.com/docs/wireless/wifi/configuring-outdoor-cpe-to-ap-links.md",
+  "html_url": "https://manual.mikrotik.com/docs/wireless/wifi/configuring-outdoor-cpe-to-ap-links",
+  "md_sha256": "58f2a5e38d8e475a8fec88a42f2f11ae9273890ff6cec62a329aeba943c7fc74",
+  "html_sha256": "f17285773b8c6a69a37f57293160e32bd9c06b65b0f2af0d98163040faba07bf",
+  "body": {
+    "html": {
+      "lists": 5,
+      "listItems": 18,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 42,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 18,
+      "listItems": 18,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 18,
+      "listItems": 18,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

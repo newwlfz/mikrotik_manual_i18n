@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/wifi/flat-snoop.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/flat-snoop.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/flat-snoop",
+  "md_sha256": "a53e7d3b97916b77d57acd85e8e96bc5ea22d67dc4e0c24331b76cd2c8fdb46d",
+  "html_sha256": "93beaafb96de778d6f8e9eb4dcca8eff3182ca27749e5484113afa0c9acb2e6d",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 3,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

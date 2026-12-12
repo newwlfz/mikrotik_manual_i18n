@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/tool/sniffer/protocol.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/protocol.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/protocol",
+  "md_sha256": "d8fe3eca2829158d412275e1bd328606e4d29966d2878e36fea1a49be4f0a673",
+  "html_sha256": "467479b2d4299d881d31795f8b064270ca2ec6fcc4aadd304728fe6fbac748ea",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 3,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

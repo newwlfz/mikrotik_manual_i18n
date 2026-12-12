@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/wifi/dashboard/settings.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/dashboard/settings.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/dashboard/settings",
+  "md_sha256": "39bc50c11d83382500e7580c0d73525ea2a4e2cf21af95497e5a077bae7af81b",
+  "html_sha256": "4643f4563823d04c94ff84517af92ae29942fef98e21361136176ca7d17047ba",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "network-management/dhcp/server.md",
+  "source_url": "https://manual.mikrotik.com/docs/network-management/dhcp/server.md",
+  "html_url": "https://manual.mikrotik.com/docs/network-management/dhcp/server",
+  "md_sha256": "9761ed3278a2bd611de879e9a952a58e8918d46b6e4439d53c45f9101cb69b5c",
+  "html_sha256": "44d5b0a79e237cb01f37f5b8f8925906c340aabdc5e96e5067494160bfdd44ee",
+  "body": {
+    "html": {
+      "lists": 9,
+      "listItems": 39,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 84,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 39,
+      "listItems": 39,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 39,
+      "listItems": 39,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

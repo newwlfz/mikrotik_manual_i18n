@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/ip/ssh.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ip/ssh.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ip/ssh",
+  "md_sha256": "d2213015eb37afa689c8a4dac2e6be6de9e67e0e0694b2eaaf1b56c6abe178db",
+  "html_sha256": "e3f1301abf8379f0bc3dbb820fa84292d870deb1948686d03f2b468cfdbda58b",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

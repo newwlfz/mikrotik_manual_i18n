@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "mobile-networking/gps/gps-tracking-using-mqtt-and-thingsboard.md",
+  "source_url": "https://manual.mikrotik.com/docs/mobile-networking/gps/gps-tracking-using-mqtt-and-thingsboard.md",
+  "html_url": "https://manual.mikrotik.com/docs/mobile-networking/gps/gps-tracking-using-mqtt-and-thingsboard",
+  "md_sha256": "3d7d00bf405a954e09801cb6d1c8d5f31edddd1fb9dbf185ca73a49b834407bf",
+  "html_sha256": "5e9c2197b3de7ea485615b5b3facf9a8e1ef349c4ae76f0891ac3b8d05c2d319",
+  "body": {
+    "html": {
+      "lists": 2,
+      "listItems": 9,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 13,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 9,
+      "listItems": 9,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 9,
+      "listItems": 9,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

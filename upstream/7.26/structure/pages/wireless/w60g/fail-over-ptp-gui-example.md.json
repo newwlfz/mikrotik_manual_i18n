@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "wireless/w60g/fail-over-ptp-gui-example.md",
+  "source_url": "https://manual.mikrotik.com/docs/wireless/w60g/fail-over-ptp-gui-example.md",
+  "html_url": "https://manual.mikrotik.com/docs/wireless/w60g/fail-over-ptp-gui-example",
+  "md_sha256": "258c6be94d125b5cce5c55e388181f0110cdc5730243531a9d88fd1343388368",
+  "html_sha256": "f35f6299ba7cba276f74eddfd5fda3dec6163459713753c68240afd189b245cf",
+  "body": {
+    "html": {
+      "lists": 12,
+      "listItems": 60,
+      "br": 3,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 6,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 60,
+      "listItems": 60,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 60,
+      "listItems": 60,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

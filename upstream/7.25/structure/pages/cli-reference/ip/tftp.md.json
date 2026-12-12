@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/ip/tftp.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ip/tftp.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ip/tftp",
+  "md_sha256": "e8674c2e35678cacb706988d8792ab0ec9d34e18b10ec93f924417d7ec8949e7",
+  "html_sha256": "ecdfb7edba0579cce08c83717481b4dc6f1db6d046ce4a3a4ef3bd8f2cb8af28",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 3,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

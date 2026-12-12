@@ -1,0 +1,54 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "wireless/abgn/nv2.md",
+  "source_url": "https://manual.mikrotik.com/docs/wireless/abgn/nv2.md",
+  "html_url": "https://manual.mikrotik.com/docs/wireless/abgn/nv2",
+  "md_sha256": "4f36da652a5c721a8350e6a8353a09ec92ffbc8cfba819c5bd7d39796553e8e8",
+  "html_sha256": "602e2619840628ba06231fac4a363956f6772605f47fab746a0de779b9c26475",
+  "body": {
+    "html": {
+      "lists": 15,
+      "listItems": 67,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 47,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 67,
+      "listItems": 67,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 67,
+      "listItems": 67,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 8,
+      "cols": 3,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

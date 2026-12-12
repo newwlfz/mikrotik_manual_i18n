@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/bgp/advertisements.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/bgp/advertisements.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/bgp/advertisements",
+  "md_sha256": "eed43409f3118ca6c5198aa87c219e27637a14def6052b908f20581d893e84df",
+  "html_sha256": "4f784eb997d4b206559850e13fb7268ca4b080a5090bc2537b16ccb98623c2e8",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 3,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/wifi/spectral-scan.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/spectral-scan.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/spectral-scan",
+  "md_sha256": "49103f1eed0abbd706f5046b0005c7106f154a72a6949d0212a2f4af20a3d491",
+  "html_sha256": "6a384b2ebbce5d50638bbfa8e338d268965ee9c249c3c323ceaa4c38142d25fa",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 6,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 13,
+      "listItems": 13,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 13,
+      "listItems": 13,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

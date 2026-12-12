@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/filter/rule.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/filter/rule.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/filter/rule",
+  "md_sha256": "14be098213ea316c4902bc0a38867b25d0b74b4a70d8e4887d485bebe94c9832",
+  "html_sha256": "8d7df5cbc32699bffa48e4a1088f5fdaffe86cea0775cbf1de689ae2c6278cd4",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

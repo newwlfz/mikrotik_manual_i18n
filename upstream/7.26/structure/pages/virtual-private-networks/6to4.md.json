@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "virtual-private-networks/6to4.md",
+  "source_url": "https://manual.mikrotik.com/docs/virtual-private-networks/6to4.md",
+  "html_url": "https://manual.mikrotik.com/docs/virtual-private-networks/6to4",
+  "md_sha256": "2c89da03aaec5c1e3d5c085ab79841fbd73f00fce6b47325add2f175c11c2228",
+  "html_sha256": "c56f967608cb05a52b11ab163717040b81a5d015b6ad2de442144f963e5a42ac",
+  "body": {
+    "html": {
+      "lists": 3,
+      "listItems": 6,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 8,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 6,
+      "listItems": 6,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 6,
+      "listItems": 6,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

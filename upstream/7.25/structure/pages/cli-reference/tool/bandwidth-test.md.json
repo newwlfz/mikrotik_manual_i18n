@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/tool/bandwidth-test.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/tool/bandwidth-test.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/tool/bandwidth-test",
+  "md_sha256": "a8fcdd73cf1e120336a85c067ef7cf06645bd28354cdcf633687c4bbcdf0a24d",
+  "html_sha256": "473e9c4dc72676857abbd67cfd28e229565c628b8ddd964fab94af98fe74243d",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 6,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 11,
+      "listItems": 11,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 11,
+      "listItems": 11,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

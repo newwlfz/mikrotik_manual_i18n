@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/gmp.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/gmp.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/gmp",
+  "md_sha256": "84d6c1c46b7682f1bb53d2c1f8feec895399d9994528acf56fb1d5a2c7938a83",
+  "html_sha256": "8f14569db6ba519fce40867271fbb5136ead7b4e884726c92dde63b146b5581a",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

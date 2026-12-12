@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/mesh.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/mesh.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/mesh",
+  "md_sha256": "295a434129789f53904eeeb97e2fcf6949e9fee427f9cf2c14459519c2d86090",
+  "html_sha256": "5f88bcaa119fcd7197d4377126309771e0ed650bce691864c0d398d1c6a34629",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

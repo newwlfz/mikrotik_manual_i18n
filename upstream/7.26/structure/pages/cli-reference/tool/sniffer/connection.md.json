@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/tool/sniffer/connection.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/connection.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/connection",
+  "md_sha256": "992b744d20cd81ee0b9bed6d7ad9ec731fec1bf7c8b2962b9a65d789342c9fdc",
+  "html_sha256": "10cd4e02bb848feff4baf08de450722923c7d2fb48ee4b0484c950de71c6f5db",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

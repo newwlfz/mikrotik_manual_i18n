@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/mpls/traffic-eng/path.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/mpls/traffic-eng/path.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/mpls/traffic-eng/path",
+  "md_sha256": "f6852ef54d0472054e7bde50958da7fadc56807c68c65e6faa0d02e73b1e9749",
+  "html_sha256": "7c75159dc5d17563a0d0e05a44546a233e19fd063efb9187a4101875ba2235d8",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

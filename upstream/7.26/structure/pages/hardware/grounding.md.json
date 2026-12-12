@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "hardware/grounding.md",
+  "source_url": "https://manual.mikrotik.com/docs/hardware/grounding.md",
+  "html_url": "https://manual.mikrotik.com/docs/hardware/grounding",
+  "md_sha256": "7c87a037899f6a35dc82b0ae63967164f112b09aab94d9ade1d7bac6f512e23e",
+  "html_sha256": "f9e73330d80a995d61419173366f269e4c6b261887ddf9bac0541ec5ac3c0d20",
+  "body": {
+    "html": {
+      "lists": 1,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "internet-of-things/mqtt/kaa-iot-setup.md",
+  "source_url": "https://manual.mikrotik.com/docs/internet-of-things/mqtt/kaa-iot-setup.md",
+  "html_url": "https://manual.mikrotik.com/docs/internet-of-things/mqtt/kaa-iot-setup",
+  "md_sha256": "13f58e8596020de966e0763d251cb510b9f58424d1d2d715b97e62b5c1844f1f",
+  "html_sha256": "1c0fe44d03d6d8a1969392eee59712f519c3008ebd70c76d22934c01363f4e7f",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 13,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

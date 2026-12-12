@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.24",
+  "local_path": "authentication-authorization-accounting.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.24/authentication-authorization-accounting.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.24/authentication-authorization-accounting",
+  "md_sha256": "43e50ec70652ff72ce854f66c24e8769dce0aace0f5cb289143466e87aa4fc5a",
+  "html_sha256": "4edc478779703e1e1f13c7d7fb3c183728f81a9cd4daf12c3eb3c79395465d7f",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

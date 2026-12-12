@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/tool/traffic-generator/inject.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/tool/traffic-generator/inject.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/tool/traffic-generator/inject",
+  "md_sha256": "7db4950e4bb2367a2c45644c36db7c17c8edabec3a43656314892f2ad427a780",
+  "html_sha256": "4c48369c0e7a5829c18944c6582eca8caa431253abc39f7200f8f928a404d93d",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

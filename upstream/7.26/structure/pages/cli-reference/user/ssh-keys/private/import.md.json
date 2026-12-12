@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/user/ssh-keys/private/import.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/user/ssh-keys/private/import.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/user/ssh-keys/private/import",
+  "md_sha256": "bfc13b0de91985493ad42b451554b922ddb74e01386d83eb1a3fa33b46f30574",
+  "html_sha256": "61d470346e3402906e1db82c7ec4c3db7df4f17a495df2726550151dfaab885d",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

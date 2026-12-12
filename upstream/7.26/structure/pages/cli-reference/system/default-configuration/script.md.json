@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/system/default-configuration/script.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/default-configuration/script.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/system/default-configuration/script",
+  "md_sha256": "510da3fca6de00d6b2127f9096467e44e256c464dbeb408f42026049e87ca279",
+  "html_sha256": "1b29e85b3b4b9eeb656f83b7529d55bd70d5ec8fc7cd1b56db448d8daa8c3f9b",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ipv6/firewall/mangle.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ipv6/firewall/mangle.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ipv6/firewall/mangle",
+  "md_sha256": "27071381502bdf16f95c13c9afb09baa53ff05ee2ec44fc6b494c1db4852437e",
+  "html_sha256": "81a15b5ca1391e1697038075640479981d3c5af8ecfa1901004142ddc81e7aee",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 34,
+      "listItems": 34,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 34,
+      "listItems": 34,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

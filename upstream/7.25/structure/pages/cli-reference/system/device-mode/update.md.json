@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/system/device-mode/update.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/system/device-mode/update.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/system/device-mode/update",
+  "md_sha256": "15b553dc4b10a2292b77bdf56269afdc449020062cf11a2618c8748339972ae1",
+  "html_sha256": "7008665afa6d4e4c36748a8a2f8a9b3ed53a203837b9a991d39a03e41cf2bb56",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "wireless/w60g/ptp-gui-example.md",
+  "source_url": "https://manual.mikrotik.com/docs/wireless/w60g/ptp-gui-example.md",
+  "html_url": "https://manual.mikrotik.com/docs/wireless/w60g/ptp-gui-example",
+  "md_sha256": "2757ac87b2d90549a123b1c1c525ad67f9ac9060c906ffbbb344c305d1a64a71",
+  "html_sha256": "9df9cc27a6a1e54d1fa8444776005b43574a8315c042e1a023ab3a5af1cc429d",
+  "body": {
+    "html": {
+      "lists": 4,
+      "listItems": 20,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 3,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 20,
+      "listItems": 20,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 20,
+      "listItems": 20,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

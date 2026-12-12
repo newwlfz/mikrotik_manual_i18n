@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/wifi/network.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/network.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/network",
+  "md_sha256": "4d209b255af228ca83fe8bbb00a766cc9a236611a0f1f4b7cc7895df93eb9cf9",
+  "html_sha256": "b78eeaae021593529498b2e90824c7c663e88d4dc7fe7680a77efa73ba1bc570",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 13,
+      "listItems": 13,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 13,
+      "listItems": 13,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

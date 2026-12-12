@@ -1,0 +1,78 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "wireless/abgn/wireless-interface.md",
+  "source_url": "https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface.md",
+  "html_url": "https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface",
+  "md_sha256": "76e87c3c06877559dfb2b40c592258f977c38cca4afd86cf94131fe87fbabd85",
+  "html_sha256": "f3edc8ea54bc1bc6ea604e98049fa5445064423a82e1b5d66820990d5b631d7f",
+  "body": {
+    "html": {
+      "lists": 38,
+      "listItems": 141,
+      "br": 0,
+      "details": 0,
+      "tables": 4,
+      "sup": 0,
+      "code": 334,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 141,
+      "listItems": 141,
+      "br": 0,
+      "details": 0,
+      "tables": 4,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 141,
+      "listItems": 141,
+      "br": 0,
+      "details": 0,
+      "tables": 4,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 8,
+      "cols": 4,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    },
+    {
+      "index": 1,
+      "rows": 13,
+      "cols": 7,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    },
+    {
+      "index": 2,
+      "rows": 8,
+      "cols": 2,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    },
+    {
+      "index": 3,
+      "rows": 77,
+      "cols": 4,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

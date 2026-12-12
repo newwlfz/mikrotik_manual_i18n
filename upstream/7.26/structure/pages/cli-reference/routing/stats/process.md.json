@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/stats/process.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/stats/process.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/stats/process",
+  "md_sha256": "d8ace5a0c8bc660dca05e297ffa0a42fdb50dbaedbcc2d13379c03c38b092eb0",
+  "html_sha256": "25cb9c86987e958ab0bfebdb10aa819d6b5249c3c00297960bff3b111bbd9e66",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 5,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

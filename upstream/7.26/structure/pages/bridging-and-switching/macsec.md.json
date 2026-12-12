@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "bridging-and-switching/macsec.md",
+  "source_url": "https://manual.mikrotik.com/docs/bridging-and-switching/macsec.md",
+  "html_url": "https://manual.mikrotik.com/docs/bridging-and-switching/macsec",
+  "md_sha256": "3d6a65779476799b9ae1cc6e25ff3ed052717fa7ad3dc6207411912746b24ac4",
+  "html_sha256": "84c4be09e883d3eba4cefaa4d77fe1dfce189e3e17d2e5bf7101206e01dd5e13",
+  "body": {
+    "html": {
+      "lists": 2,
+      "listItems": 8,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 29,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 8,
+      "listItems": 8,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 8,
+      "listItems": 8,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

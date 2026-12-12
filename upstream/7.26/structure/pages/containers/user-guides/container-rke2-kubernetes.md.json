@@ -1,0 +1,54 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "containers/user-guides/container-rke2-kubernetes.md",
+  "source_url": "https://manual.mikrotik.com/docs/containers/user-guides/container-rke2-kubernetes.md",
+  "html_url": "https://manual.mikrotik.com/docs/containers/user-guides/container-rke2-kubernetes",
+  "md_sha256": "3bc9d7b19179fec2a336f1358a1d70a8b8083af8ae74371df798dc741198fab9",
+  "html_sha256": "dce6a9e1a5a11593ac7cc0472f2ab737abae91b181ee8ab4b4645d3fa881736c",
+  "body": {
+    "html": {
+      "lists": 3,
+      "listItems": 13,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 56,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 13,
+      "listItems": 13,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 13,
+      "listItems": 13,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 8,
+      "cols": 2,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

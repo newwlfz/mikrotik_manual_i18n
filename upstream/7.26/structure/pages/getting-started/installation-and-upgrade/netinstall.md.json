@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "getting-started/installation-and-upgrade/netinstall.md",
+  "source_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/netinstall.md",
+  "html_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/netinstall",
+  "md_sha256": "a5f6e7e9ab0f0fe71ae61935adb7f9cae3930fb47fca4174edc925b1672d497e",
+  "html_sha256": "ba7558cc1962787d912854194f5e51155cb86c52c698f98e2cb60decaf64149f",
+  "body": {
+    "html": {
+      "lists": 4,
+      "listItems": 12,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 3,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 12,
+      "listItems": 12,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 12,
+      "listItems": 12,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

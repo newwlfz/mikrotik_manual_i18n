@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/ip/cloud.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ip/cloud.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ip/cloud",
+  "md_sha256": "0d22ec3500d9082b62980a75090edb469451269e9ff9d726643f8b96e4d9bede",
+  "html_sha256": "3dcd4c0b736a6636f2d6e44bb61d4216e1e8ec3e6c7f547dfda850af2228fce3",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 7,
+      "listItems": 7,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 7,
+      "listItems": 7,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

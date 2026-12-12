@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/cmr/device/run-script.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/cmr/device/run-script.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/cmr/device/run-script",
+  "md_sha256": "d529235cf8b7586bcb5b8586c2544c273ff8bce3693d0ef8b8781d745df6a035",
+  "html_sha256": "1da981b1e8f1ffe9d80780db697c2951886e9dc06263e2e013e981d771780fed",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 4,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

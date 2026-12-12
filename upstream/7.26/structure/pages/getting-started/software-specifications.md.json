@@ -1,0 +1,54 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "getting-started/software-specifications.md",
+  "source_url": "https://manual.mikrotik.com/docs/getting-started/software-specifications.md",
+  "html_url": "https://manual.mikrotik.com/docs/getting-started/software-specifications",
+  "md_sha256": "ae21295a14a72e32ebc7d2154de0fbd29273a69516e693078a15324d7d534711",
+  "html_sha256": "9abaca34ab32e25c6c102f28453e1e8fe36fb8f69a2e0d0112fb9ef2baba513b",
+  "body": {
+    "html": {
+      "lists": 16,
+      "listItems": 110,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 110,
+      "listItems": 110,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 110,
+      "listItems": 110,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 25,
+      "cols": 3,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

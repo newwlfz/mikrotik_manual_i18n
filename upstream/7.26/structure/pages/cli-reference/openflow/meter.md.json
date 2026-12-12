@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/openflow/meter.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/openflow/meter.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/openflow/meter",
+  "md_sha256": "5fb5158380ae323202af2f60d051731255c7642a39c9f883f77cac166774b6d6",
+  "html_sha256": "6f3ee2aa9194548d7aa3b0b0aa468f02f7dbeb4a944f9bb65228e2d984cb12fa",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

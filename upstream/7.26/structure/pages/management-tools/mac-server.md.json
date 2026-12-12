@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "management-tools/mac-server.md",
+  "source_url": "https://manual.mikrotik.com/docs/management-tools/mac-server.md",
+  "html_url": "https://manual.mikrotik.com/docs/management-tools/mac-server",
+  "md_sha256": "807c75160bf820fa44f11a72e0e0954027317e8e001879a8c1458fe73a3f1e46",
+  "html_sha256": "31b18bc5e2d8c3b4037e2e0e034ddb926af5298d1a4804489bc634d9dd7afda1",
+  "body": {
+    "html": {
+      "lists": 1,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 36,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

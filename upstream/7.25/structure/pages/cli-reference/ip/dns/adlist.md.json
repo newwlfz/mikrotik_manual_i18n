@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/ip/dns/adlist.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ip/dns/adlist.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ip/dns/adlist",
+  "md_sha256": "3a085cdbe7f82d52e2a6b870ca7fde970a97d49a9ede20df55305a9002e3f062",
+  "html_sha256": "7b44ec52cadde4dcf4949290e10c5c9b17d26a600747a739e08e6fb67ece5db1",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 9,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-12T06:31:13.347Z",
+  "base_url": "https://manual.mikrotik.com",
+  "index_url": "https://manual.mikrotik.com/blog/",
+  "concurrency": 4,
+  "pages": [
+    {
+      "slug": "news135",
+      "title": "Newsletter September 2026",
+      "date": "2026-09-30T00:00:00.000Z",
+      "local_path": "blog/news135.md",
+      "source_url": "https://manual.mikrotik.com/blog/news135",
+      "sha256": "fa37dcf64ff746c20efb41f06b3ea49b60e102a18a6472182cfa3bd895f522ed",
+      "body_sha256": "9a3d0bdb3396411b7f550397960a24f5158ef78405dcbf90cba200b7ba88659c",
+      "bytes": 650
+    },
+    {
+      "slug": "news134",
+      "title": "Newsletter July 2026",
+      "date": "2026-07-09T00:00:00.000Z",
+      "local_path": "blog/news134.md",
+      "source_url": "https://manual.mikrotik.com/blog/news134",
+      "sha256": "69703f80029097f450ebab74ec3313e223c1de56cf5c01e3a4bdea0c10976c61",
+      "body_sha256": "cc4002ceaddd2a21ca2e2e7e4b89d253855dbc6a50199fe67ac1d767e1b67a00",
+      "bytes": 489
+    },
+    {
+      "slug": "news133",
+      "title": "Newsletter June 2026",
+      "date": "2026-06-12T00:00:00.000Z",
+      "local_path": "blog/news133.md",
+      "source_url": "https://manual.mikrotik.com/blog/news133",
+      "sha256": "f0d788a58867a9745782912b67e68358797b2b8c58dd1a14c13c4f426c388e31",
+      "body_sha256": "95396828f71848c0a771b4a86706f0b0b8d9bf4314854f3c9c3e5696da0e9927",
+      "bytes": 696
+    },
+    {
+      "slug": "news132",
+      "title": "Newsletter April 2026",
+      "date": "2026-04-22T00:00:00.000Z",
+      "local_path": "blog/news132.md",
+      "source_url": "https://manual.mikrotik.com/blog/news132",
+      "sha256": "1b60c9af1312bd081a9e3212e27ddef9f6259f0717ae39f277e9458a51a0cd6d",
+      "body_sha256": "67e94f0ca2417856fcd5479c03c511a401c7f34c4e879a49fd226bbea13a889f",
+      "bytes": 769
+    },
+    {
+      "slug": "news131",
+      "title": "Newsletter January 2026",
+      "date": "2026-01-13T00:00:00.000Z",
+      "local_path": "blog/news131.md",
+      "source_url": "https://manual.mikrotik.com/blog/news131",
+      "sha256": "cddb5562f024d99610cca8c094c6eef69c4d30ab2de8080c4f1be59bd26c6e4b",
+      "body_sha256": "774110dc2bd7f290242ffeced97b1c286a76b21bec3cbfa6dd5763b789a0511e",
+      "bytes": 673
+    },
+    {
+      "slug": "news130",
+      "title": "Newsletter December 2025",
+      "date": "2025-12-04T00:00:00.000Z",
+      "local_path": "blog/news130.md",
+      "source_url": "https://manual.mikrotik.com/blog/news130",
+      "sha256": "23972195785b12b29c85b5c79751c422ad8ecf9a1fd52d45b46de7b943226305",
+      "body_sha256": "30fffbe1322914b273f3caaf874645b04518cf32ac187b18735a29b75369aee6",
+      "bytes": 585
+    }
+  ]
+}

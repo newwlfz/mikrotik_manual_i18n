@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/system/routerboard/mode-button.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/system/routerboard/mode-button.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/system/routerboard/mode-button",
+  "md_sha256": "0a902f9e96814f6979bd86c1d508dc5320cd2b1ab6aab169eeb53c3ce039892f",
+  "html_sha256": "50de60edb73cdff814a02335c110dc82b75a5688625e0f829fcb087d6fb2bb47",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

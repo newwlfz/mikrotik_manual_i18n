@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "management-tools/webfig.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/management-tools/webfig.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/management-tools/webfig",
+  "md_sha256": "f1c70ddbb79c742bb1a70c67c9bcda5f23fe4fdba0bf6e45f2b0de2ebb836935",
+  "html_sha256": "4a507c810da4928ef60fbd78674c68a5ada47f7a2756c2d2086e477425be9784",
+  "body": {
+    "html": {
+      "lists": 7,
+      "listItems": 26,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 30,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 26,
+      "listItems": 26,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 26,
+      "listItems": 26,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/tool/sms/send.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/tool/sms/send.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/tool/sms/send",
+  "md_sha256": "4b5ca1a82f88e4627f30d2a7da7fc17bf7b58a280b1d47514ae8f4dd7e2c06d9",
+  "html_sha256": "44c9cc7b622cab21a0b30f543ecf244d58a624fc5f9081eb28afb74e55806b2e",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

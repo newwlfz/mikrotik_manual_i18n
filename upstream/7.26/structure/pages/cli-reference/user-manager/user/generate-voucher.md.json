@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/user-manager/user/generate-voucher.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/user-manager/user/generate-voucher.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/user-manager/user/generate-voucher",
+  "md_sha256": "ba491f0c0369d1b7f4728dd30fe5fd0d2cbf4655e8f06281c74ec0477fc15616",
+  "html_sha256": "d29ea1dd4386ff7e7a9ea008b97f6c541a94c2a5a110d05499b139211be8655b",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

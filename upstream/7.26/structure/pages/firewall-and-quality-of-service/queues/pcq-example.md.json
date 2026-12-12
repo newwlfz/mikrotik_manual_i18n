@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "firewall-and-quality-of-service/queues/pcq-example.md",
+  "source_url": "https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/pcq-example.md",
+  "html_url": "https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/pcq-example",
+  "md_sha256": "7f6d6aa5fc979efcc1e75367f93a386428921119b447acd2447bc9672ff9ef26",
+  "html_sha256": "b7e320c6abf87059c431a51c22c7cae3fc62b5dda13019166ed9388a368904c4",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 20,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/bridge/monitor.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/bridge/monitor.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/bridge/monitor",
+  "md_sha256": "fceeb1be38d09cc816ee4b3b1c18d183220dbb64ca074acc43c171a01280e4a2",
+  "html_sha256": "ad5fb06fbbb0e0791f300e04daceade3963daa15f3d7ca1c0fbafdb241853336",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

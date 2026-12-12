@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/tool/romon/ping.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/tool/romon/ping.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/tool/romon/ping",
+  "md_sha256": "da6dc79cd14c40d0f81825a2de5d149f995b0edf268887f6e7d2e5a70734f051",
+  "html_sha256": "7695cee87f1f2e89b63694e726b4bc4f773b8efd5b6415617ba41bae1135641e",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

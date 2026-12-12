@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/system/default-configuration/caps-mode-script.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/default-configuration/caps-mode-script.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/system/default-configuration/caps-mode-script",
+  "md_sha256": "0524ffcdd6c21ca9b694d69ea6cd92f44ced99953ac49daa0a8eae100ea479a7",
+  "html_sha256": "1d0dd0cb0431a8ea41594127856da4fb94ee6cf88af85943b8e30f5a13e22958",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

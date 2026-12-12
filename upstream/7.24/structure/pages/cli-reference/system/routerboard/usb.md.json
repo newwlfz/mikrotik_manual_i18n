@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.24",
+  "local_path": "cli-reference/system/routerboard/usb.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/system/routerboard/usb.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/system/routerboard/usb",
+  "md_sha256": "a40975d687c8b9e064272d4c636acbfd0091172c9eccd3eb1c765587485fa4ba",
+  "html_sha256": "0e21254f44b74ebe1a052a2c89bdbdb6e21c1347926d08bf779135e149e17c1e",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

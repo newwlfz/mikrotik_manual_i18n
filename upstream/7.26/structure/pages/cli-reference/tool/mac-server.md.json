@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/tool/mac-server.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/tool/mac-server.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/tool/mac-server",
+  "md_sha256": "42ce51e8649db944569d746b4412f76e2be94fe75ad4b96974b6b1790e9184a1",
+  "html_sha256": "fd02f74ce137f14d7ef5d35c0e4bd344c2b2ff24d3ff9ff39f006289c3388ad1",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 4,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

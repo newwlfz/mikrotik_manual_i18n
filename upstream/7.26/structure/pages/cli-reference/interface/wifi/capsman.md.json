@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/wifi/capsman.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/capsman.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/capsman",
+  "md_sha256": "d76f12a548768c291df33a98aa012bc7ee1e5b07e82e4c7ed69b823245690f25",
+  "html_sha256": "b433ad003a576d585a42d22e717f6ceea426214d3c7331f36b617d065295b95e",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 6,
+      "listItems": 6,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 6,
+      "listItems": 6,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

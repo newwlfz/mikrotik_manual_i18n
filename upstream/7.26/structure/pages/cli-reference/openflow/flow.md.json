@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/openflow/flow.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/openflow/flow.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/openflow/flow",
+  "md_sha256": "6f03ba295cc725cde89b253a03fa1d4294e239e39cb79eaf04cf0666e844c503",
+  "html_sha256": "06f3a8884efed2d6be03d9cd40ed002e9407c87c88cd0031fbb39a3470d6129b",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

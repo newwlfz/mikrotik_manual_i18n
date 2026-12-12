@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "containers/user-guides/container-freeradius-server.md",
+  "source_url": "https://manual.mikrotik.com/docs/containers/user-guides/container-freeradius-server.md",
+  "html_url": "https://manual.mikrotik.com/docs/containers/user-guides/container-freeradius-server",
+  "md_sha256": "7cea9b39790990128b7d3314ebfe9e23fb766c029ba87274116dafa292a2498e",
+  "html_sha256": "29ef49291ed2845c2a3382e6fa5f80eb93277f89f4963d070072d9db9c0f00e6",
+  "body": {
+    "html": {
+      "lists": 2,
+      "listItems": 4,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 37,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 4,
+      "listItems": 4,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 4,
+      "listItems": 4,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

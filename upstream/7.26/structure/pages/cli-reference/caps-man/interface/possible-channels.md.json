@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/caps-man/interface/possible-channels.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/caps-man/interface/possible-channels.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/caps-man/interface/possible-channels",
+  "md_sha256": "4933dcec29f1683838b03e4c98725e91d95ea5d8a2f733545c6dce7956533c00",
+  "html_sha256": "c4c4fb7c68138e58af49a5f838b25aead64fda331dd8137dcc07c1ca66723813",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,70 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "getting-started/networking-fundamentals/ipv6-addresses.md",
+  "source_url": "https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses.md",
+  "html_url": "https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses",
+  "md_sha256": "4ba4d67c8a621312ff3b63a6cc7bea7107122ea47e6c98e42f9bd1ea2cfa3a75",
+  "html_sha256": "51fcb385a8e524dda0c48786de47e97130edb8b4932ad781dc4a189d6313eed3",
+  "body": {
+    "html": {
+      "lists": 7,
+      "listItems": 29,
+      "br": 0,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 50,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 29,
+      "listItems": 29,
+      "br": 0,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 29,
+      "listItems": 29,
+      "br": 0,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 8,
+      "cols": 2,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    },
+    {
+      "index": 1,
+      "rows": 3,
+      "cols": 2,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    },
+    {
+      "index": 2,
+      "rows": 6,
+      "cols": 2,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/wireless/wds.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wireless/wds.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wireless/wds",
+  "md_sha256": "3a450c1aa81b5d8977ab3ec43ca2bf103ed3078146b21e0c9994c14d8ff07c56",
+  "html_sha256": "a02a68fe77ad2c4d27f16a6763b33b2c4936560ed340e474288b998f32960c52",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

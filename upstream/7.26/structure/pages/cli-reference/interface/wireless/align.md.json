@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/wireless/align.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wireless/align.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wireless/align",
+  "md_sha256": "ba940d33efb2f711f1818959eadc4c99d742717742a56cca29a1275be72226ed",
+  "html_sha256": "fa0ffaa42269611504aee3ce10864e0f6be5d8576997a30a6da2304d5ccb5e64",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

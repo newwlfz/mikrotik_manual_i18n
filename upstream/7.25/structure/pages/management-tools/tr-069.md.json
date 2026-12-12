@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "management-tools/tr-069.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/management-tools/tr-069.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/management-tools/tr-069",
+  "md_sha256": "276bf2b0f314c665d21ab427cf2590bcd4d4accf5ef49bff4c85b52007545fe4",
+  "html_sha256": "7eaa4e8a1f0c0e9b41e70cb89509ca74598b70dd1ee7eb35afe15da15696de7d",
+  "body": {
+    "html": {
+      "lists": 4,
+      "listItems": 9,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 10,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 9,
+      "listItems": 9,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 9,
+      "listItems": 9,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

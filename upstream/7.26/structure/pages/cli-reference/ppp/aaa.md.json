@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ppp/aaa.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ppp/aaa.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ppp/aaa",
+  "md_sha256": "faaf69392b830bf314a5e506900955385e00223989e26d08c5ba05eda430e767",
+  "html_sha256": "fd84f90099c66a82017e275ddcb2c2070507dd2f38520abb9a0ad652a0d31997",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/bridge/vlan.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/bridge/vlan.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/bridge/vlan",
+  "md_sha256": "45886e9940bbe7008f95009b34cbe52cd8e30a5b3f68930dc939594d4fd7e1ff",
+  "html_sha256": "30c1399aa5e548b2d8cdfe996766e6b0fc9b0f766f19696b2ca571870ce8faca",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

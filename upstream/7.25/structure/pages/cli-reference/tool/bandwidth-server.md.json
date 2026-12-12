@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/tool/bandwidth-server.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/tool/bandwidth-server.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/tool/bandwidth-server",
+  "md_sha256": "e216724fceddf9f5efd91aff3d901adb1291beb9de8c6aa8637ed12a2cb09a8a",
+  "html_sha256": "32b9f8e9f4515fcb1807085365606c7c2a16d0fe06ede6be3f4862957086c9da",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 7,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

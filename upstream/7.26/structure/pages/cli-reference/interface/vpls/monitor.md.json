@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/vpls/monitor.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/vpls/monitor.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/vpls/monitor",
+  "md_sha256": "57e2893415112c61847f3f376aae8ae3f3c7e03d86cfa519ad5ed8a87ab75d53",
+  "html_sha256": "b9c7d55d2d90f520dff3d2952e8b646662e4c80b6d6cdffef264fff4d87db8c9",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

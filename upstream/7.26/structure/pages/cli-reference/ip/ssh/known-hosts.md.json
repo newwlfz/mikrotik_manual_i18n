@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/ssh/known-hosts.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/ssh/known-hosts.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/ssh/known-hosts",
+  "md_sha256": "361832af16b583852fa2844ea574a4e70f1a992e1ec64794dfd3e64a6243ab0d",
+  "html_sha256": "235ae66660dd4c769910da7eb949b4a880ceeda34db3fc2e20a55e024bebacb9",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 5,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

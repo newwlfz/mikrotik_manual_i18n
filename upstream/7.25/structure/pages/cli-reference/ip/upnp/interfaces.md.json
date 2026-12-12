@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/ip/upnp/interfaces.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ip/upnp/interfaces.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ip/upnp/interfaces",
+  "md_sha256": "a3a09fbc2c4f18878426c7a22625c728f8731f041c322de25fb8925c41ef30fa",
+  "html_sha256": "1777b89c566a79b4669c15f62d7c636dfd0a1fe773e67182367252b922e26fb5",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

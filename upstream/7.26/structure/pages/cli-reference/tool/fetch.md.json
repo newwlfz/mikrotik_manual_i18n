@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/tool/fetch.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/tool/fetch.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/tool/fetch",
+  "md_sha256": "357fd520382e5d9e19d8dca0cf6533b120f4e6ef9cfa16a33fdde1755b7a954c",
+  "html_sha256": "ff26694261901c48f267438a7258fc634f548c3913a44f7d15ce04ffb7f9a6c9",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 21,
+      "listItems": 21,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 21,
+      "listItems": 21,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

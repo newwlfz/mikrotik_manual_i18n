@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/system/ntp/client/reset-freq-drift.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/system/ntp/client/reset-freq-drift.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/system/ntp/client/reset-freq-drift",
+  "md_sha256": "ec60e48f42ae19619644614dd8b7343f1969af94027f7e71a4c24c9786f3ec7b",
+  "html_sha256": "4dcf4cd8c896d0b2613d9d3dcd8cf277eaae99206c77d3bc87e4891ed2b592a3",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

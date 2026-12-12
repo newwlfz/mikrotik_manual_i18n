@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ipv6/pool.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ipv6/pool.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ipv6/pool",
+  "md_sha256": "a1322616d458bc4f13905de3f15752eb897b0fad7a66a14a3449a250a217ec43",
+  "html_sha256": "988e0f25fe051ed70454ebf88575f2299749244f458ee5ad43ef61ce2fb2603e",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,54 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "firewall-and-quality-of-service/packet-flow-in-routeros.md",
+  "source_url": "https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros.md",
+  "html_url": "https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros",
+  "md_sha256": "fef820bdb06768e7e13dfb02ff9a44fe3ee98ba9557d27d3a4faaa6ea9970928",
+  "html_sha256": "f66ad8c83d3226138c032edc824a7a8907461fc8678fe83556fffd09875a6fef",
+  "body": {
+    "html": {
+      "lists": 36,
+      "listItems": 168,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 62,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 168,
+      "listItems": 168,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 168,
+      "listItems": 168,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 12,
+      "cols": 2,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

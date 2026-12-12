@@ -1,0 +1,54 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "network-management/proxy.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/network-management/proxy.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/network-management/proxy",
+  "md_sha256": "6ef7e38a620ba8db6db50de90ed54bf5c5d9166c0e3f0b2b4dc94ed6c17c0db7",
+  "html_sha256": "a253ace40956783d7d79df40be0cb085bd70e8a4afd2d9c9fb6d5b522f551ff6",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 3,
+      "cols": 5,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

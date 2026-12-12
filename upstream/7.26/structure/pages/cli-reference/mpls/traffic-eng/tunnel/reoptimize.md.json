@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/mpls/traffic-eng/tunnel/reoptimize.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/mpls/traffic-eng/tunnel/reoptimize.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/mpls/traffic-eng/tunnel/reoptimize",
+  "md_sha256": "55d25af219af08cffa87e8cd05bb136a5394e7bea1f1dfd11d70981fcb752c53",
+  "html_sha256": "61a6758239005d768dbac17da1b89d528c0d5a7e6227d0ad0c8e786201443b22",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

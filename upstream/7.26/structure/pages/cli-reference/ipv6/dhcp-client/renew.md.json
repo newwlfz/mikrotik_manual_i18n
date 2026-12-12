@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ipv6/dhcp-client/renew.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-client/renew.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-client/renew",
+  "md_sha256": "d80ed9f7d7ccfccd3582311d151dac35497e26860f14549e5e0c183e4538b973",
+  "html_sha256": "07cc60a7348b94574a0f076f2e0e18aba96a4b7d3d43bccee7eec2c727a55a9f",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

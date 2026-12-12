@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/interface/ppp-client/info.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ppp-client/info.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ppp-client/info",
+  "md_sha256": "8eebddcd715bfe4184014aa0571ea81ee8615ef433548e262ad52e304b23b91d",
+  "html_sha256": "0ed8e1e65c0b9505b7a2ea9a5a071b206bc7c1d9687a7c44b0328921d06d351e",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

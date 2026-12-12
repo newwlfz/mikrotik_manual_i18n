@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "internet-of-things/lora/user-guides/aws-lorawan-configuration.md",
+  "source_url": "https://manual.mikrotik.com/docs/internet-of-things/lora/user-guides/aws-lorawan-configuration.md",
+  "html_url": "https://manual.mikrotik.com/docs/internet-of-things/lora/user-guides/aws-lorawan-configuration",
+  "md_sha256": "790972b112ffc2fcb46d06c669b683cb80377118ef0c57d9ffddbbfd8ec5ee5b",
+  "html_sha256": "8f827e46441318a9f4f9d038808b83e9de9e1b351f5a436fe0d1442476555378",
+  "body": {
+    "html": {
+      "lists": 4,
+      "listItems": 18,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 7,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 18,
+      "listItems": 18,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 18,
+      "listItems": 18,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

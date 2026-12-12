@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/ip/upnp.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ip/upnp.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ip/upnp",
+  "md_sha256": "40e3de42c90b5256a0e06aa7dccfd118558fe31093ff4fadd2a30374dc3a5fde",
+  "html_sha256": "6eaf64f03a40444a9fb66f59f2193fdf17cc76d9c5e32801f081ccc52f1066e1",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

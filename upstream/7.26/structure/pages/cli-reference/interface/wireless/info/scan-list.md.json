@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/wireless/info/scan-list.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wireless/info/scan-list.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wireless/info/scan-list",
+  "md_sha256": "e15c07aed004ff3afc31ebe38e3f5301927096a8db9b47e532d74c8005760d57",
+  "html_sha256": "399d4b8217f8281ddfb85fe683330bbd4590756accbdd98e2183c5e8f0842a47",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

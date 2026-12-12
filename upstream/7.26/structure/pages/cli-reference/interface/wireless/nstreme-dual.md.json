@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/wireless/nstreme-dual.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wireless/nstreme-dual.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wireless/nstreme-dual",
+  "md_sha256": "a179f03e7e95104ab70defff5144cb0c7d74ac0290f9c21c98acd5d815d7f700",
+  "html_sha256": "135f69a9ed4c8d6c0c8f32de1bee260634d4cafa643edbe7dfdae39791befe37",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

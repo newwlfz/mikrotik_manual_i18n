@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/bonding.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/bonding.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/bonding",
+  "md_sha256": "2550b3a0b4a66bb57316d8e4d6706a5da366b3b97698ce8aba99b0319116aadb",
+  "html_sha256": "d237d96b86334bc516e6b9a72df42c20d9d2f2f07bb12e6270d3d68bd87324a8",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 17,
+      "listItems": 17,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 17,
+      "listItems": 17,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

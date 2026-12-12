@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "storage/tmpfs.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/storage/tmpfs.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/storage/tmpfs",
+  "md_sha256": "e046567bfb54e34c296356cd31088b311e7df8bcf53efacdccb17efd6d720ff9",
+  "html_sha256": "b1f4adc24265ff28ec3a1270c415a669c2f036d37db086eb611ceee3b39c653a",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 45,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/wifi/security.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/security.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/security",
+  "md_sha256": "fd9d2fb082e7ea1d7c8f7ad0c9a25c35d9a729f05b08c4ebdb38575812e9b6a9",
+  "html_sha256": "1204d332fbbd0e6b9aeb53d9d4df15d27dcddc5191a7e4bb7d35e684eeb286dd",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 16,
+      "listItems": 16,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 16,
+      "listItems": 16,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

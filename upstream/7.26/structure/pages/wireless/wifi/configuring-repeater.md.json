@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "wireless/wifi/configuring-repeater.md",
+  "source_url": "https://manual.mikrotik.com/docs/wireless/wifi/configuring-repeater.md",
+  "html_url": "https://manual.mikrotik.com/docs/wireless/wifi/configuring-repeater",
+  "md_sha256": "795c15df8ecf6c59bfa4e6b04a3d9daa4a1a11d594cfd6e2031b1b3d5179ba23",
+  "html_sha256": "c6e112a34a7f6f3791dd828c583460acd7161528c3c2110c27e0814b4671350d",
+  "body": {
+    "html": {
+      "lists": 3,
+      "listItems": 8,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 38,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 8,
+      "listItems": 8,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 8,
+      "listItems": 8,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

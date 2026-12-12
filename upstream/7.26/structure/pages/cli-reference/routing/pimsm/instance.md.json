@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/pimsm/instance.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/pimsm/instance.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/pimsm/instance",
+  "md_sha256": "f0c1a2a057171d0f3153be6bfe3d3c397b4cd373d4835c3131b9ac12f1b41eea",
+  "html_sha256": "8d2c01fc129fb53e2031a50eab9ff6ba7a6c4c34fec04395131b69b4adb28bf3",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

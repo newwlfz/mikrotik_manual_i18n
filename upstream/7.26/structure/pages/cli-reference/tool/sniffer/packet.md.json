@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/tool/sniffer/packet.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/packet.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/packet",
+  "md_sha256": "258c3b620492de6cad1dc36713439320ef5c2fff41bebfb1200580216c627561",
+  "html_sha256": "c22682cee67419c79d7d5e3ea3dc8fa9b92db7a40961829a854de495fe37c51e",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

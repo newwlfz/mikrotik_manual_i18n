@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "user-guides/routing-and-networking-protocols/unicast/is-is.md",
+  "source_url": "https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/is-is.md",
+  "html_url": "https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/is-is",
+  "md_sha256": "62591c49e56ccff45dea466b3d29925e30b1fa1e81a7de4f3886ce2897b02dd6",
+  "html_sha256": "3e4716cf477a6d4cfe118b2eca0d5975d2bfa814ae9251bd712916327586927b",
+  "body": {
+    "html": {
+      "lists": 11,
+      "listItems": 48,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 96,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 48,
+      "listItems": 48,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 48,
+      "listItems": 48,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

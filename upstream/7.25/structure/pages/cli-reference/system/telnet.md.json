@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/system/telnet.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/system/telnet.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/system/telnet",
+  "md_sha256": "23ab37c4db92bdca5b6dfd3041fcd8fecbf2c80be7f40a9057d27e1116cebed2",
+  "html_sha256": "6ee96304f9c8bed661194adbff6ee639d0aeab5fb9cb1334e398d03a92aa8edc",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

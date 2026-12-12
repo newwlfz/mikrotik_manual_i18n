@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.24",
+  "local_path": "cli-reference/interface/lte/esim/provision.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/interface/lte/esim/provision.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/interface/lte/esim/provision",
+  "md_sha256": "a6cdf28273bb3a48234e72408cd6e547e47b63bb3870eba828c512f4b73e6e71",
+  "html_sha256": "67c0ecf0370dde4ed92aedb480460189b7e2f8556b206414976949819505631c",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

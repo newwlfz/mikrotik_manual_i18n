@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "wireless/wifi/configuring-steering.md",
+  "source_url": "https://manual.mikrotik.com/docs/wireless/wifi/configuring-steering.md",
+  "html_url": "https://manual.mikrotik.com/docs/wireless/wifi/configuring-steering",
+  "md_sha256": "b329e02f480317fa2589f708388f94207011e2ad751a69da94eafd7ede12ab06",
+  "html_sha256": "e868ac335b8f3668f69f7a07d42552f7c372afa8a75685721c1ab4201d6bfdfe",
+  "body": {
+    "html": {
+      "lists": 3,
+      "listItems": 13,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 1,
+      "code": 32,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 13,
+      "listItems": 13,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 1,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 13,
+      "listItems": 13,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 1,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

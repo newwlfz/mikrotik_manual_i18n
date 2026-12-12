@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/isis/lsp.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/isis/lsp.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/isis/lsp",
+  "md_sha256": "94c69f69dd9759c802bd64dbe85e3ef0067b3202f69d810742f42b1d2c851f66",
+  "html_sha256": "fce8ce4421324de7d29e4a2197e1dfe485c7f79427c19b33dca927e1b4b0ca72",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

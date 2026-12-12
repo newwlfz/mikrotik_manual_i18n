@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/ovpn-server/monitor.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ovpn-server/monitor.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ovpn-server/monitor",
+  "md_sha256": "b791cc7c80117de7f676efe294cdca1bc78fae92b192127923d7135006c5e426",
+  "html_sha256": "4f58f4d01a3bda0150f91608104435972364d26da40ea5198af0256a2ce5c73b",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,86 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "virtual-private-networks/ipsec.md",
+  "source_url": "https://manual.mikrotik.com/docs/virtual-private-networks/ipsec.md",
+  "html_url": "https://manual.mikrotik.com/docs/virtual-private-networks/ipsec",
+  "md_sha256": "1d1b8c586d0fc1c794111683f25a506e76c233a7ae3c4921bb47121f6f870255",
+  "html_sha256": "98900c68fba7060177b56fe266a7d54613cb0f244ee7776ad3e0be3323716495",
+  "body": {
+    "html": {
+      "lists": 12,
+      "listItems": 43,
+      "br": 0,
+      "details": 0,
+      "tables": 5,
+      "sup": 0,
+      "code": 21,
+      "wideTables": 1
+    },
+    "md": {
+      "lists": 43,
+      "listItems": 43,
+      "br": 0,
+      "details": 0,
+      "tables": 5,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 1
+    },
+    "local": {
+      "lists": 43,
+      "listItems": 43,
+      "br": 0,
+      "details": 0,
+      "tables": 5,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 1
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 10,
+      "cols": 2,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    },
+    {
+      "index": 1,
+      "rows": 10,
+      "cols": 2,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    },
+    {
+      "index": 2,
+      "rows": 12,
+      "cols": 3,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    },
+    {
+      "index": 3,
+      "rows": 8,
+      "cols": 2,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    },
+    {
+      "index": 4,
+      "rows": 19,
+      "cols": 17,
+      "official_wide": true,
+      "md_wide": true,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.24",
+  "local_path": "cli-reference/app/update.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/app/update.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/app/update",
+  "md_sha256": "5ee250d92d73bbda80abdf63bd91f378b58259ad5144a7a3363c29630d1aaa42",
+  "html_sha256": "44e34a133868c7949d9f6acc1b8b57e46cc92020fa8c73108af1fc3846e395f9",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 3,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

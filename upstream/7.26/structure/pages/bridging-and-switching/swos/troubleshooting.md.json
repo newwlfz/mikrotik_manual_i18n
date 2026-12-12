@@ -1,0 +1,54 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "bridging-and-switching/swos/troubleshooting.md",
+  "source_url": "https://manual.mikrotik.com/docs/bridging-and-switching/swos/troubleshooting.md",
+  "html_url": "https://manual.mikrotik.com/docs/bridging-and-switching/swos/troubleshooting",
+  "md_sha256": "2333498db8f6a4d8e77596dff4562bbae0af4e4afdc6e03b654e073361bf2b46",
+  "html_sha256": "42b39e44983183e900724ca88b783b76372f906cad49d6ad9030bcc0db4d4557",
+  "body": {
+    "html": {
+      "lists": 3,
+      "listItems": 11,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 11,
+      "listItems": 11,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 11,
+      "listItems": 11,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 6,
+      "cols": 2,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

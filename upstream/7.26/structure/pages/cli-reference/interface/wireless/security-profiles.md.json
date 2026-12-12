@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/wireless/security-profiles.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wireless/security-profiles.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wireless/security-profiles",
+  "md_sha256": "6d349480765a78d0fdfefb06cef0501dc09ad069b6fca98e8ac2bd38a97fee3a",
+  "html_sha256": "2fb9e7d9b74ee8592167b17bbd20babd692eef971e84e8e2f722643bd459a8e1",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 18,
+      "listItems": 18,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 18,
+      "listItems": 18,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.24",
+  "local_path": "storage/raid/hot-spare.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.24/storage/raid/hot-spare.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.24/storage/raid/hot-spare",
+  "md_sha256": "2b96725a64d8add86da7a551f39e1b1a2999abac8449e53a9059e2f3992f988a",
+  "html_sha256": "891dfe0d6203f22d808ebae87c2acff7f03bf3fa121fbe5b12b750f24c81b1bb",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

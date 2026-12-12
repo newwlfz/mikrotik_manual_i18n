@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/caps-man/manager.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/caps-man/manager.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/caps-man/manager",
+  "md_sha256": "e64600a87a741f2e4882f070a71d062e010d119b9f0780e9a7fd7d7e24264327",
+  "html_sha256": "459bde96d876ff4141239e1a1df4387e2e24ee79adc914ef6d11043fb78c6c99",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 9,
+      "listItems": 9,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 9,
+      "listItems": 9,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

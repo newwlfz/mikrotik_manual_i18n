@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/proxy/refreshes.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/proxy/refreshes.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/proxy/refreshes",
+  "md_sha256": "3c000f5eed223d1a38105e8525bdb36349a0990bec7c8387292f1d620df7d65b",
+  "html_sha256": "5e5e29d6d718d8a6700ff42324f4827f01d0658ec62dfabe69f2d76b1a7b77b0",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

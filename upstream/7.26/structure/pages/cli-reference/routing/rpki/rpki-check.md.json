@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/rpki/rpki-check.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/rpki/rpki-check.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/rpki/rpki-check",
+  "md_sha256": "a0059f7b10e92f8e9e15b27bd9dc1833b641c70df392b0c6c08d3e1e02282595",
+  "html_sha256": "83b90e843bbe7977a881ac4e49936c9b58fb3b70f72908a8c836e6380a290e7d",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

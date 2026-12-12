@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/wifi/capsman/remote-cap/provision.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/capsman/remote-cap/provision.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/capsman/remote-cap/provision",
+  "md_sha256": "9c5d6629596be2acd1ce0dbe4e212b2494f2c83222ad99578e4a27dd122ed406",
+  "html_sha256": "67398b79b73363e10e3e95124ae8fbbd945e30d58da33f2aff929c83dbc2009d",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

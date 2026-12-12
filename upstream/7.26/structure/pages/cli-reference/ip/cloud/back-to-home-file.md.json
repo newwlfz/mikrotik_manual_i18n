@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/cloud/back-to-home-file.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/cloud/back-to-home-file.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/cloud/back-to-home-file",
+  "md_sha256": "08b712233bd7c5a5e14202e2a03bda758f063326d8c171576f5cd1768bbe8db1",
+  "html_sha256": "685573a91e3297f8f8c22361002d3f9306819c5dcc651a9853e733b26a22cba5",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

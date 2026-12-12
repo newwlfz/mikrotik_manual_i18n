@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/hotspot/reset-html.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/reset-html.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/reset-html",
+  "md_sha256": "a650078716d6aca696aaf6fd12c15e0ad0f7bda6650a2566439b7efe56959816",
+  "html_sha256": "70b19cab3daf8cc74441790d4362f3282d161500f3ba69dcb73f32718689096b",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

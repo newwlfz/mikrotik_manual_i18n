@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/tool/flood-ping.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/tool/flood-ping.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/tool/flood-ping",
+  "md_sha256": "35478cdcc799f91a7ee0cb8ca43978d07ec055edff9d889628a945bbc129cf0f",
+  "html_sha256": "77caaea224c4199a51beb7e067c39b7f26731fd39c708afa5b8f800b1121f118",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

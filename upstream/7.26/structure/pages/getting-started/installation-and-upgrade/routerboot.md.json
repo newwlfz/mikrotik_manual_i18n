@@ -1,0 +1,54 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "getting-started/installation-and-upgrade/routerboot.md",
+  "source_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/routerboot.md",
+  "html_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/routerboot",
+  "md_sha256": "e70f9d748791bc064bce376b95727a708a172a93bfb111154d8bd0e0d63b767e",
+  "html_sha256": "b19e8a96a94bfe4e56281ac0a43b9567eaba5314871af565e574a5a9c447249c",
+  "body": {
+    "html": {
+      "lists": 3,
+      "listItems": 7,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 19,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 7,
+      "listItems": 7,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 7,
+      "listItems": 7,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 19,
+      "cols": 3,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

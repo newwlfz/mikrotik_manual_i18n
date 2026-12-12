@@ -1,0 +1,9 @@
+{
+  "key": "ethernet-routers",
+  "label": "Ethernet routers",
+  "position": 7,
+  "link": {
+    "type": "doc",
+    "id": "ethernet-routers/ethernet-routers"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/dhcp-relay.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-relay.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-relay",
+  "md_sha256": "4885d2b4c175073375c914756ddc16e6f0c4fbd7aee10d582d5387df44b3cf08",
+  "html_sha256": "c13200bedad11807b2c65b5052dd3de2324a1fecee1a6ec1f280ea12b87e919f",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

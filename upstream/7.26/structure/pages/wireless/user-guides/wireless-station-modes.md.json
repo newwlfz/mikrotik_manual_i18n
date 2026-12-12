@@ -1,0 +1,54 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "wireless/user-guides/wireless-station-modes.md",
+  "source_url": "https://manual.mikrotik.com/docs/wireless/user-guides/wireless-station-modes.md",
+  "html_url": "https://manual.mikrotik.com/docs/wireless/user-guides/wireless-station-modes",
+  "md_sha256": "d5543b48c4cdd5401b8084f624a7d708ff96c8afe40ce4892d578a380aa9cc21",
+  "html_sha256": "823272ff6f10f0e1c97f14c26e4c9906678c26cd524c76d1011e0b1c67c6e8ac",
+  "body": {
+    "html": {
+      "lists": 4,
+      "listItems": 12,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 20,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 12,
+      "listItems": 12,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 12,
+      "listItems": 12,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 6,
+      "cols": 6,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "system-information-and-utilities/scheduler.md",
+  "source_url": "https://manual.mikrotik.com/docs/system-information-and-utilities/scheduler.md",
+  "html_url": "https://manual.mikrotik.com/docs/system-information-and-utilities/scheduler",
+  "md_sha256": "d7a5c8b9fb76e8536e1f3e93ead8d589ed6b83df37b61605a54b422376a02e07",
+  "html_sha256": "a69475ef026f0dcc1a1c06151ad1c4dda1d423cf2b61bd46eebf822178a1303e",
+  "body": {
+    "html": {
+      "lists": 1,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 68,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

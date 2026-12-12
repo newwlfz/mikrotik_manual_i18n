@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "bridging-and-switching/user-guides/bridge-vlan-table.md",
+  "source_url": "https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table.md",
+  "html_url": "https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table",
+  "md_sha256": "f579be612fbf8b9700803a1cec6067cf95740b19193b0d12a23ed75219b95424",
+  "html_sha256": "c4876d32ed7c8215160a30e9c230c3c20c789b482db13dcd37c5714c2ae12805",
+  "body": {
+    "html": {
+      "lists": 2,
+      "listItems": 13,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 33,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 13,
+      "listItems": 13,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 13,
+      "listItems": 13,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

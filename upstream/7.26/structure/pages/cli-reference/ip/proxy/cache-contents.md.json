@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/proxy/cache-contents.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/proxy/cache-contents.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/proxy/cache-contents",
+  "md_sha256": "6be441010ec138e3b92f8fd5f388010e3b1cf9564c22db0f1b686c68bade159c",
+  "html_sha256": "1008507a094589e434199660556677e6f959db132af7081da3ac3cc30d0d5ecd",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

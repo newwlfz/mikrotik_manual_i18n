@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/bridge/mdb.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/bridge/mdb.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/bridge/mdb",
+  "md_sha256": "f48e0f8bcd72da781a72683e9f909fd826dc192dc49030e97460b3fcd418c829",
+  "html_sha256": "4caabd4ad0c69736e0409eff1550f3330342df3bbe8eb7e9e67e2e50263970c7",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

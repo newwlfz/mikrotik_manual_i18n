@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/tool/torch.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/tool/torch.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/tool/torch",
+  "md_sha256": "42d2f7c798e557c9f2e050219f70e6db7193079f5bc5aabd8c7b5b4058477d23",
+  "html_sha256": "9d173cb4f2a4af59fcb12c08f662a182afb9ddb47c1db0f1a2ca9b50a33a047b",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "virtual-private-networks/zerotier-controller.md",
+  "source_url": "https://manual.mikrotik.com/docs/virtual-private-networks/zerotier-controller.md",
+  "html_url": "https://manual.mikrotik.com/docs/virtual-private-networks/zerotier-controller",
+  "md_sha256": "6fc747a9fcf0bd9fb29cb23a5bf03c66337539df19e66f06ad011031f14bb719",
+  "html_sha256": "ac8904ff9c53265c818c152bc3d19199cf5b8dae5708a50fd1e0751ff2e91732",
+  "body": {
+    "html": {
+      "lists": 5,
+      "listItems": 17,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 61,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 17,
+      "listItems": 17,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 17,
+      "listItems": 17,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

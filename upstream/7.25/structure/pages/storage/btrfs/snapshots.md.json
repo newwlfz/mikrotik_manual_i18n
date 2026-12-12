@@ -1,0 +1,50 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "storage/btrfs/snapshots.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/storage/btrfs/snapshots.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/storage/btrfs/snapshots",
+  "md_sha256": "c3b0e9ce21d7ef5a8e41edf84df29b549528af34585fa8c4423a860ffbb884e2",
+  "html_sha256": "61254046be2386df7058f26348d28958b53de59b2cd05e6f61aa849f574aee4e",
+  "body": {
+    "html": {
+      "lists": 5,
+      "listItems": 32,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 55,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 32,
+      "listItems": 32,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 32,
+      "listItems": 32,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {
+      "br": [
+        0,
+        27
+      ]
+    }
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

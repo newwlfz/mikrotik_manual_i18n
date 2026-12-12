@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/wifi/wps-client.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/wps-client.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/wps-client",
+  "md_sha256": "3711994b1cb3473d72b1dc036a89b85b8ed269a408d9f56dd0d86455d463e443",
+  "html_sha256": "be6b3a09554d23298c10f6678a3cdf5a2cde865893f4027fb432dc2d865d8701",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

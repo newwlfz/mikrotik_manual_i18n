@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.24",
+  "local_path": "internet-of-things/bluetooth/user-guides/https-post-and-azure-configuration.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.24/internet-of-things/bluetooth/user-guides/https-post-and-azure-configuration.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.24/internet-of-things/bluetooth/user-guides/https-post-and-azure-configuration",
+  "md_sha256": "57c15564d72785e56755d32f6e70d1022a0e674b1a7edb140c3f3419b7a71e50",
+  "html_sha256": "aea2ca2ac1c0f2cbbf1d6fd1fe807b18a165342f7fe43bfe6c909af4050ba633",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 6,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

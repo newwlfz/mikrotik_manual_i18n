@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "wireless/wifi/configuring-enterprise-and-mac-authentication.md",
+  "source_url": "https://manual.mikrotik.com/docs/wireless/wifi/configuring-enterprise-and-mac-authentication.md",
+  "html_url": "https://manual.mikrotik.com/docs/wireless/wifi/configuring-enterprise-and-mac-authentication",
+  "md_sha256": "336f7ec5604c50e764bec8abb1431dae3c759280645b097d2418009c6b944ffe",
+  "html_sha256": "2b7d21d7ec874896a00588c722a176a4c13bd52b64d8e50b2091683055d96bac",
+  "body": {
+    "html": {
+      "lists": 3,
+      "listItems": 10,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 55,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 10,
+      "listItems": 10,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 10,
+      "listItems": 10,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "getting-started/installation-and-upgrade/upgrade.md",
+  "source_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/upgrade.md",
+  "html_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/upgrade",
+  "md_sha256": "73729647b73af6f90992de60d7b4b5e26a88fb35b8d88fb4973f10fd7b74735d",
+  "html_sha256": "28d641e1f0b204c1655ccb7306233d0ad7a57d8d5234614ceef2cbdd7be5a4a5",
+  "body": {
+    "html": {
+      "lists": 7,
+      "listItems": 18,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 47,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 18,
+      "listItems": 18,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 18,
+      "listItems": 18,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

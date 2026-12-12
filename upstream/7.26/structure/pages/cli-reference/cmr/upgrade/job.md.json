@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/cmr/upgrade/job.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/cmr/upgrade/job.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/cmr/upgrade/job",
+  "md_sha256": "ca353f69fbf31fb2111cf7536fb2e10614cbf3b7ac4b56e85c048440a86c6578",
+  "html_sha256": "9b5f57c48414c536d7b09db682a2af2d618d477c19308ed1d9b33c7a5a03f268",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

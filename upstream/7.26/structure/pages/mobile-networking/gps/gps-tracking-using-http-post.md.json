@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "mobile-networking/gps/gps-tracking-using-http-post.md",
+  "source_url": "https://manual.mikrotik.com/docs/mobile-networking/gps/gps-tracking-using-http-post.md",
+  "html_url": "https://manual.mikrotik.com/docs/mobile-networking/gps/gps-tracking-using-http-post",
+  "md_sha256": "2900ca548e23ef6bfa6d61c0dadd84bbab8f7c30102a878a229d6134b98eac5c",
+  "html_sha256": "1cbd518d0bf7db0e31f5efba1c6b971bcc7aa1036dd28d5deb26b6ac4d876dd1",
+  "body": {
+    "html": {
+      "lists": 1,
+      "listItems": 6,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 6,
+      "listItems": 6,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 6,
+      "listItems": 6,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

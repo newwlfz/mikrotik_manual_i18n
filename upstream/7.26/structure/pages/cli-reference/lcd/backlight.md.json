@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/lcd/backlight.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/lcd/backlight.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/lcd/backlight",
+  "md_sha256": "277b42390929261b36938d1e2486655ab1636015b9ff5aea64dd58adb9204080",
+  "html_sha256": "c491ca76eb6f58d01e7127ed7b37f27cc6f2b26d7afe12a9674afbc412f3edbb",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 3,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

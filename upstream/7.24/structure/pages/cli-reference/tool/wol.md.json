@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.24",
+  "local_path": "cli-reference/tool/wol.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/tool/wol.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/tool/wol",
+  "md_sha256": "d3087a0100610f9aff3b4c66ea862522aaa76ecf4eba4e9439600940e9822a1d",
+  "html_sha256": "6128af6754e85dd99c84822dbc832a6d1c4ca5f95ae1b925de2079657f20e3da",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

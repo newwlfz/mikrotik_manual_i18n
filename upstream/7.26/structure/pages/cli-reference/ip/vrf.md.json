@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/vrf.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/vrf.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/vrf",
+  "md_sha256": "ba070f3fc7cce152ee0f3f76cb3bf1adbf981d9052e8524bdb52c8c1e16b8815",
+  "html_sha256": "5ce7acd60959ed127832a6b874625808f18cc1678b622a01a9814930b302c508",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/user-manager/generate-report.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/user-manager/generate-report.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/user-manager/generate-report",
+  "md_sha256": "3ad6ef6873bdc56812983f3e188757057c8714875c81df22986522911b81f717",
+  "html_sha256": "dd2be74874275a8ad9b50ff29dc11b7e90520d376f5007a2fed2dfb08cf26caa",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

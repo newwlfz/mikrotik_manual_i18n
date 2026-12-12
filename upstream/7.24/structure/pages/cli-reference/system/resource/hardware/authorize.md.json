@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.24",
+  "local_path": "cli-reference/system/resource/hardware/authorize.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/system/resource/hardware/authorize.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/system/resource/hardware/authorize",
+  "md_sha256": "d20b05349a10d5ae9dfeeabd47b8f52064fea6f398b731ee7ff60876d473dc41",
+  "html_sha256": "ebca4167baf9a5aa3ec53ccc092475fdb0f55d2706f2bdd7e0756d6b39ffd22f",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

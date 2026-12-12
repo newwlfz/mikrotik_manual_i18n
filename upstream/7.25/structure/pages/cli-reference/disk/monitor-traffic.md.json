@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/disk/monitor-traffic.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/disk/monitor-traffic.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/disk/monitor-traffic",
+  "md_sha256": "ff3405352a186aa238d69cfd4494905b9d460555e310427528ed50001d6e5668",
+  "html_sha256": "fa56e21819f97aa8cc4ca2a62c55578672d43162d636caa407d7c01c2af6712f",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

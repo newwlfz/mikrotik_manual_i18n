@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/ip/proxy.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ip/proxy.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ip/proxy",
+  "md_sha256": "ac1c3faa2212c14e8fc6bfe1eddcf31270b00c37e3e12e5a2821d176c4252eb0",
+  "html_sha256": "1be2477064ae61c6f434af996ba9caf10452f4bae8d966b31e5ab09a77801709",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 7,
+      "listItems": 7,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 7,
+      "listItems": 7,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

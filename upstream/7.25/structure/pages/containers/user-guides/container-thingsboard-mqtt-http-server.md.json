@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "containers/user-guides/container-thingsboard-mqtt-http-server.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/containers/user-guides/container-thingsboard-mqtt-http-server.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/containers/user-guides/container-thingsboard-mqtt-http-server",
+  "md_sha256": "3f856c4edb9cfb331dbf30691d739fc95c62d1b5266832d6e1d7434c76ec76db",
+  "html_sha256": "0322df09105198516f79f500981aec9d3f30453f086048ed1b2b763152c474fa",
+  "body": {
+    "html": {
+      "lists": 7,
+      "listItems": 23,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 38,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 23,
+      "listItems": 23,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 23,
+      "listItems": 23,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

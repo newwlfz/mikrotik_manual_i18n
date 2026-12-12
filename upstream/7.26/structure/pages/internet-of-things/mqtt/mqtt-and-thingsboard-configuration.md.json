@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md",
+  "source_url": "https://manual.mikrotik.com/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md",
+  "html_url": "https://manual.mikrotik.com/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration",
+  "md_sha256": "809dcaa2e2319475d218b12cd77cd4b1d458f8974ed9c0641e8f1d2aaa344751",
+  "html_sha256": "082ed63e061207f0ea900af8b3e2d615896ca32160bc753b94d71758096f2418",
+  "body": {
+    "html": {
+      "lists": 6,
+      "listItems": 18,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 24,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 18,
+      "listItems": 18,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 18,
+      "listItems": 18,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

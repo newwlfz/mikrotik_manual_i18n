@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/ssh/export-host-key.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/ssh/export-host-key.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/ssh/export-host-key",
+  "md_sha256": "56519943e53550c9dccc9eccfb3e9e3a15fe74821c9a149afbc9ed429e639449",
+  "html_sha256": "4d1cf04ec9cfa4eae083bb7f8378506ed9225dcc6d6e65bda2a823d29f63c1c2",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

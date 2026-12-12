@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/dot1x/client.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/dot1x/client.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/dot1x/client",
+  "md_sha256": "3925707a59d379f1225f46860bae8e5da83d69abb0774458c7b6d8ce92775156",
+  "html_sha256": "6571fd560a69a54899cf127724b53b9bb53d4f0d0671a89d57b140189a0f3fd9",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 9,
+      "listItems": 9,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 9,
+      "listItems": 9,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/mpls/mangle.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/mpls/mangle.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/mpls/mangle",
+  "md_sha256": "5da01e07bbb708615da382a91c6bf853452720d54f4fabf9f888065556c8b609",
+  "html_sha256": "1fd52935e1b7b4dfa1d228febfee6e645cf4748b4dddbe352b8d90f515046a18",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

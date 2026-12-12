@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/cmr/vlan.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/cmr/vlan.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/cmr/vlan",
+  "md_sha256": "c18abb2cfa1280806a372808822db9ff9f116558b0924380117707454c1d3d3f",
+  "html_sha256": "d22a8cfbe6f909bddab3cbde2e5cc4ffbddba85feac8f61a0fbddce3fc65ac32",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 7,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

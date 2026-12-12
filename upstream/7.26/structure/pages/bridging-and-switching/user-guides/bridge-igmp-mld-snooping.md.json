@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
+  "source_url": "https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
+  "html_url": "https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping",
+  "md_sha256": "36a8c681a438042b44e25caed27d64f03e99856f27cf55c789795d9aebd15cb7",
+  "html_sha256": "475ae67a2e8eb975bed6d47cae35ebcfc5db1a94e88b7b1b40aa581fcc075159",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 18,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

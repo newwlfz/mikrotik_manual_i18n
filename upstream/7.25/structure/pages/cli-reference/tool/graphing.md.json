@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/tool/graphing.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/tool/graphing.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/tool/graphing",
+  "md_sha256": "3ea852174fcad91986f72294cc4966136fe8ce0b3c294bba8498c3d0d6b673f2",
+  "html_sha256": "4a0422a16d563524d46d954e03d5b0c2b00bd0814643d28d3fa14a3db84cc981",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 3,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

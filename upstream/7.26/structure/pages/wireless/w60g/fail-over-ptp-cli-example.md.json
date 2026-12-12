@@ -1,0 +1,50 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "wireless/w60g/fail-over-ptp-cli-example.md",
+  "source_url": "https://manual.mikrotik.com/docs/wireless/w60g/fail-over-ptp-cli-example.md",
+  "html_url": "https://manual.mikrotik.com/docs/wireless/w60g/fail-over-ptp-cli-example",
+  "md_sha256": "df3c597d012f9394ad10c3591de4b6e63894eb5743d526b96a93982c6fdf950d",
+  "html_sha256": "4f95926f68207892e70303d906b8247627919d562aa621acf47c330855bccf36",
+  "body": {
+    "html": {
+      "lists": 10,
+      "listItems": 14,
+      "br": 2,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 6,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 14,
+      "listItems": 14,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 14,
+      "listItems": 14,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {
+      "br": [
+        2,
+        3
+      ]
+    }
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

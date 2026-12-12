@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/bgp/vpn.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/bgp/vpn.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/bgp/vpn",
+  "md_sha256": "315fca8b2d7544f17dc6cf1162aa65c9a2a4a8762109c2fad39597bf0f85a603",
+  "html_sha256": "60043fbf95a42c8d2aaa9c5aac19910e33500b406f63752d0d2dbab18285dafc",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 2,
+      "listItems": 2,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

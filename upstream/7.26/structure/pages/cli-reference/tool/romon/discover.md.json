@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/tool/romon/discover.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/tool/romon/discover.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/tool/romon/discover",
+  "md_sha256": "d36b3eac8dfd187ff172bbc9f98d2dbac5abed3a95357b24c3c83113ef5b8bb5",
+  "html_sha256": "28fbc21425ce066250d55161c14c3b74ce366ec13eed2a34c0c6b18cbe2c135c",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

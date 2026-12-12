@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "mobile-networking/dual-sim-application.md",
+  "source_url": "https://manual.mikrotik.com/docs/mobile-networking/dual-sim-application.md",
+  "html_url": "https://manual.mikrotik.com/docs/mobile-networking/dual-sim-application",
+  "md_sha256": "de18974ffd585b2875f087f7b178e72c94ca0123009ee19364915f937769f0e8",
+  "html_sha256": "25ccab9806fb4107f60dd2236685a2149f15dcaa45fde13a80471df5ad6e2854",
+  "body": {
+    "html": {
+      "lists": 2,
+      "listItems": 6,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 5,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 6,
+      "listItems": 6,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 6,
+      "listItems": 6,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

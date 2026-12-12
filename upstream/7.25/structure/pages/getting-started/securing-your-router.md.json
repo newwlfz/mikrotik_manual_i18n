@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "getting-started/securing-your-router.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/getting-started/securing-your-router.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/getting-started/securing-your-router",
+  "md_sha256": "f020f2ddfa18a81654229b069bb8369576ab98d0d75e29d53d133f31b5d9d10b",
+  "html_sha256": "3577678d2835712c997cdf6bc412a3010580925e99b1f3ce9d01d821912a27b6",
+  "body": {
+    "html": {
+      "lists": 3,
+      "listItems": 12,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 27,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 12,
+      "listItems": 12,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 12,
+      "listItems": 12,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

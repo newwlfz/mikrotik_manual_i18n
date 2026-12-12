@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/stats/process/kill.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/stats/process/kill.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/stats/process/kill",
+  "md_sha256": "93409da2503817f5de887d3cf61afceb04ddf6398da38b2b5b07896303c64120",
+  "html_sha256": "bf61775a5eadd135692003ea3d126b52543cd4cd3c5aae537515e4f7c2c6fc3a",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

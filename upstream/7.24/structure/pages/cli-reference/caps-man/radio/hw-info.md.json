@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.24",
+  "local_path": "cli-reference/caps-man/radio/hw-info.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/caps-man/radio/hw-info.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/caps-man/radio/hw-info",
+  "md_sha256": "107023ef141d8e440b81dd85340c9c83ace6c0974fda6d0654b41e0775e14f8b",
+  "html_sha256": "6b39eb8f0c7bff4205e7c8f07dc985cb7bab7c68d733ba1eba35661d58ff6688",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

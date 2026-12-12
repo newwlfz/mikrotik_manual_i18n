@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/cmr/alert.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/cmr/alert.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/cmr/alert",
+  "md_sha256": "a78efdcb17183d535befe3d01884ff9ea9a7731d1ef1b09e7a2f60a2f67fa76d",
+  "html_sha256": "99bd446735a91d1f123e65f08e320147e400b6cb60761ffe0e2e8011c67a666a",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 25,
+      "listItems": 25,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 25,
+      "listItems": 25,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

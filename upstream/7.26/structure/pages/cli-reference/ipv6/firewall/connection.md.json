@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ipv6/firewall/connection.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ipv6/firewall/connection.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ipv6/firewall/connection",
+  "md_sha256": "ad0eeacd6f3b7b63cfd81c45c56139ef431b6460f041e1dc24aa023a53d801ea",
+  "html_sha256": "81bf01ac910c20b7b7b50d8ed446feb5e22f16a274d32a526eafcb842f6bb9ed",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

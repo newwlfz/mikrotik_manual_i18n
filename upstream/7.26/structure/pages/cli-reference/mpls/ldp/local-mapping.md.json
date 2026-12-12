@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/mpls/ldp/local-mapping.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/mpls/ldp/local-mapping.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/mpls/ldp/local-mapping",
+  "md_sha256": "5960643aefddcb02e2590034710bf6013bb5b1799c26c931230e6aa355153a72",
+  "html_sha256": "93d9fdc6a9e40c0f2e470df53188d6848e09de968762c6a1e3e9155842b4477c",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

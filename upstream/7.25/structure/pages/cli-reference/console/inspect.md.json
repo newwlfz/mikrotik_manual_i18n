@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/console/inspect.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/console/inspect.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/console/inspect",
+  "md_sha256": "69c7e331507d3d5a12794eb1968673346ffcc86b8050d486d5c804669e32fec4",
+  "html_sha256": "ac4510bd491cdee16b45d4a4cb49a9dba9b02a5ec0b52e48e5de39c37d66a4e5",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

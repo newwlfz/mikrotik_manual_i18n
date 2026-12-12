@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/wifi/frequency-scan.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/frequency-scan.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/frequency-scan",
+  "md_sha256": "ce1e24c225ef9aa84780fc1a6e3c101ad94363aadbcacfc508a120f6ca08728d",
+  "html_sha256": "630a82dd3f5a59188beca18cb81b6cc13eb47edaaaae0953958b6fe9cbe85a52",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

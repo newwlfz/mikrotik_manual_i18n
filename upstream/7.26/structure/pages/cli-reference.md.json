@@ -1,0 +1,54 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference",
+  "md_sha256": "f3e958708ddb30deb5c05dcbaf94f9e76548d6e816f0ef550f8f3edeeed35625",
+  "html_sha256": "d5b6c0d75eb5214d7f522370521a8e6aa08e6bcdb16a2550caa18f3f70844440",
+  "body": {
+    "html": {
+      "lists": 3,
+      "listItems": 40,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 41,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 40,
+      "listItems": 40,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 40,
+      "listItems": 40,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 14,
+      "cols": 2,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

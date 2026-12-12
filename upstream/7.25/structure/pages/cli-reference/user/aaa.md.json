@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/user/aaa.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/user/aaa.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/user/aaa",
+  "md_sha256": "7c123e7b6d010ff9815c1c0b281ad2ddcc2917dffb3be3ee489b5b139fb0905d",
+  "html_sha256": "b49b7823331cbb5f0f661f0c83b12294ea1d532535363d68057575a317f7f22d",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

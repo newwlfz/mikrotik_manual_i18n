@@ -1,0 +1,62 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "getting-started/configuration-management.md",
+  "source_url": "https://manual.mikrotik.com/docs/getting-started/configuration-management.md",
+  "html_url": "https://manual.mikrotik.com/docs/getting-started/configuration-management",
+  "md_sha256": "e0900d74001230dca5797518775919a0de22891c713e2c284719c1fec304cd91",
+  "html_sha256": "90e18bcbb18a801eef015abbcf563011b181c0b0bd2996d1863bec50f44e517d",
+  "body": {
+    "html": {
+      "lists": 7,
+      "listItems": 29,
+      "br": 0,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 79,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 29,
+      "listItems": 29,
+      "br": 0,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 29,
+      "listItems": 29,
+      "br": 0,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 6,
+      "cols": 2,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    },
+    {
+      "index": 1,
+      "rows": 18,
+      "cols": 2,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

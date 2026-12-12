@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/ip/smb.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ip/smb.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ip/smb",
+  "md_sha256": "72d703f65ac6ac0c809b676b58b9241b858247ebf28325d99b5d3a78b0b9b8f0",
+  "html_sha256": "ce9accd23e6401b983099349590f9b9953933f509e8d5c029c08fb395ac93d16",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

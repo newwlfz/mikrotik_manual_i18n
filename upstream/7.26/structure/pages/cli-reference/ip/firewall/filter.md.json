@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/firewall/filter.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter",
+  "md_sha256": "2a167d6819532cc329f0fdffaa58305bfefcb715a04d66b57fd52f2a0a8aa3f3",
+  "html_sha256": "a543a975244bd6d3e0656dfdb4964f37ffa9afe6ed1822512e6e6bb424711c27",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 74,
+      "listItems": 74,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 74,
+      "listItems": 74,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

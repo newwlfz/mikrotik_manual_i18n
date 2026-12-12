@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/traffic-flow.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/traffic-flow.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/traffic-flow",
+  "md_sha256": "d0ea316259930982ef2feed90e33bc4abad8500dae516afa26297983b88098fd",
+  "html_sha256": "9b8c67da804fee6b114d81629f29038d67f94713c85029dce93a98bda8832b6b",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

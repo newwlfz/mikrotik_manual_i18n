@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/rip/keys.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/rip/keys.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/rip/keys",
+  "md_sha256": "561bf3f918cab80b4c8ed4694f8eb92316a031ea64ec3f3bfb7f9ab44a87f7e0",
+  "html_sha256": "601e085d27a271a3ef2f4b404c05c5fc1b034043fc6e67c0a180398651d18ab9",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

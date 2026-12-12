@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "firewall-and-quality-of-service.md",
+  "source_url": "https://manual.mikrotik.com/docs/firewall-and-quality-of-service.md",
+  "html_url": "https://manual.mikrotik.com/docs/firewall-and-quality-of-service",
+  "md_sha256": "7a4afb49795ee980ca81b360030059ee7c05666bf2b9beee72b39bceb90d8dd6",
+  "html_sha256": "dc4462e0092b55731bd138e955b7dbbd7752643168dbc9c10e5d80e7d2e0111e",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

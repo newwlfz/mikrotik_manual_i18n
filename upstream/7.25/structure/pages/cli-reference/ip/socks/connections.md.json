@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/ip/socks/connections.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ip/socks/connections.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/ip/socks/connections",
+  "md_sha256": "6e743616819ff7e215b9fb6ee994e831781e0712554596eb7602e6e1bdead523",
+  "html_sha256": "0e914017b3d94f28846e75de93fa0f8ae468170e7eeb19c5d318b6ac4f96869d",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

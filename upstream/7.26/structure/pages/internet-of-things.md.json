@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "internet-of-things.md",
+  "source_url": "https://manual.mikrotik.com/docs/internet-of-things.md",
+  "html_url": "https://manual.mikrotik.com/docs/internet-of-things",
+  "md_sha256": "c12f45abdf6d4da51962d337d90687232b8c174fb04e40d567019aaf35c80047",
+  "html_sha256": "089c527e30ed00541e2ae6826e121f8d0329ceceb3d0adbb99bd6a0a05448f5d",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/system/note.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/system/note.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/system/note",
+  "md_sha256": "9de1bd7a762bd31cc0e0c485492b50868cd713317335deda41401ba9cc965fb6",
+  "html_sha256": "62c9a87ca0d08fc342be9f9b236a401af7847090e09092a669f01adabbc989da",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

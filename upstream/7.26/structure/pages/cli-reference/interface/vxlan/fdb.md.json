@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/vxlan/fdb.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/vxlan/fdb.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/vxlan/fdb",
+  "md_sha256": "76cecc9083114dfed9f12439100fbe0b2f394c4fcad92e147812d16e64cd4596",
+  "html_sha256": "2d4df9016d8d9880a17e925ce123052bf56615317315add389181543ee555a3f",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

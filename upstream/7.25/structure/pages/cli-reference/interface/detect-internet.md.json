@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/interface/detect-internet.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/interface/detect-internet.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/interface/detect-internet",
+  "md_sha256": "c55cf973850c74d3658f00261eae4369263fa82b7c04a8b82cf341f2a99cd8b7",
+  "html_sha256": "8d4203bf5ad931190547f131de208411260a7017862aab58a8b71425d42248ba",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 3,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

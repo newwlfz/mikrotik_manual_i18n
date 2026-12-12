@@ -1,0 +1,70 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "wireless/wifi.md",
+  "source_url": "https://manual.mikrotik.com/docs/wireless/wifi.md",
+  "html_url": "https://manual.mikrotik.com/docs/wireless/wifi",
+  "md_sha256": "b35dd9690154d146485f888413b3c0a35ee976a4f14763853cb3a7feeee3b34c",
+  "html_sha256": "e517f5e700a2548e279251fa7dfaccc2834abcc6f6c190db741275a9db8861cd",
+  "body": {
+    "html": {
+      "lists": 7,
+      "listItems": 37,
+      "br": 0,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 141,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 37,
+      "listItems": 37,
+      "br": 0,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 37,
+      "listItems": 37,
+      "br": 0,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 5,
+      "cols": 3,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    },
+    {
+      "index": 1,
+      "rows": 8,
+      "cols": 3,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    },
+    {
+      "index": 2,
+      "rows": 3,
+      "cols": 2,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

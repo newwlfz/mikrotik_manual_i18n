@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/interface/w60g/station.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/interface/w60g/station.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/interface/w60g/station",
+  "md_sha256": "440e37812376386c08c97f44c26a7b4c20f195eacbc0c4d6199b3340688c0889",
+  "html_sha256": "48924756b3f5b5a12dc95968a806a3a9cc86bbb9f4f6a6c09f018b52d297e4de",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 3,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

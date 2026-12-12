@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/filter/select-rule.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/filter/select-rule.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/filter/select-rule",
+  "md_sha256": "b7c647fe09ace8870a43a010125d9d2f04d97d60aa28ebff13399c959b0ea2cd",
+  "html_sha256": "3db0172b85a3d7e2a157833545307e942da75eaf4033302168b328c6e5123719",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

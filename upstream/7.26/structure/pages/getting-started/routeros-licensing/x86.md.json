@@ -1,0 +1,54 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "getting-started/routeros-licensing/x86.md",
+  "source_url": "https://manual.mikrotik.com/docs/getting-started/routeros-licensing/x86.md",
+  "html_url": "https://manual.mikrotik.com/docs/getting-started/routeros-licensing/x86",
+  "md_sha256": "7985373aad22ddc8ddb3631bee746b325f5bf48cac7fd8313fe5a6f296c4dd90",
+  "html_sha256": "bc1004595744d44b636ce6e275254cf34db664d40d17eb7554cbb9fd052df028",
+  "body": {
+    "html": {
+      "lists": 8,
+      "listItems": 39,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 10,
+      "wideTables": 1
+    },
+    "md": {
+      "lists": 39,
+      "listItems": 39,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 1
+    },
+    "local": {
+      "lists": 39,
+      "listItems": 39,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 1
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 10,
+      "cols": 6,
+      "official_wide": true,
+      "md_wide": true,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

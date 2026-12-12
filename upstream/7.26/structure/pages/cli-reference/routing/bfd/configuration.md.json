@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/bfd/configuration.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/bfd/configuration.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/bfd/configuration",
+  "md_sha256": "2c127dc3dfa5c4c734c7adb75c266f92602d751e7686ddaaf984597cd69b53f2",
+  "html_sha256": "57fd7ddf4c15a448a58f1c323610d9da4e377018d82af149b016026d099de7d4",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

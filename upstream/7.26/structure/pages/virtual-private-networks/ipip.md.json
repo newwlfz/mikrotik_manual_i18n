@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "virtual-private-networks/ipip.md",
+  "source_url": "https://manual.mikrotik.com/docs/virtual-private-networks/ipip.md",
+  "html_url": "https://manual.mikrotik.com/docs/virtual-private-networks/ipip",
+  "md_sha256": "75006776b36c44bd560450420eb6178e9c7c86dcfb88e62af6a82f243045b9c9",
+  "html_sha256": "1e4638af5d4b617e255af86551852e48dcde7143c366ec39d3699ad7e3837a26",
+  "body": {
+    "html": {
+      "lists": 3,
+      "listItems": 11,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 83,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 11,
+      "listItems": 11,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 11,
+      "listItems": 11,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

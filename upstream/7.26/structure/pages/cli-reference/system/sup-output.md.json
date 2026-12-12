@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/system/sup-output.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/sup-output.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/system/sup-output",
+  "md_sha256": "f51c37ec16b5897e4793a55a20e9ebb24e7138cfd1ec4a6f1e85d4bfa0e016d3",
+  "html_sha256": "b558a287e7fe59cdd2b6b00e28ac7d2e5a795a3cd3ec3f165fa8cf934b453217",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

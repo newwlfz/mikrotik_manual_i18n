@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/import.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/import.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/import",
+  "md_sha256": "ef9accc69a46c1a33e64e8fe89b8c1b1c4da69238c0818283a838bdab3d5de11",
+  "html_sha256": "13f2cb90cb996d379985c0ad020428f30a1a8c0995451062189492fd30a762cf",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

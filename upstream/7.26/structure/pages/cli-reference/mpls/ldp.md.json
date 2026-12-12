@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/mpls/ldp.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/mpls/ldp.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/mpls/ldp",
+  "md_sha256": "346730f0df940026e9cbe5587bb63ab4d45a19eb34c3833283dc1f7a791bddaf",
+  "html_sha256": "935b62d6cfb0bc250f5a4bf975e9607ea223653c304904c1f0c4d3c7c4773999",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

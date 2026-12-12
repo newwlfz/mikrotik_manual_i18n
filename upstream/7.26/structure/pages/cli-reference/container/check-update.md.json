@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/container/check-update.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/container/check-update.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/container/check-update",
+  "md_sha256": "06fdcf7fa309c8f638bf5d65cc82b4ce16161447994d4d7aa8e82fc8a1f3d8d4",
+  "html_sha256": "9ac9a4cc89c2cf57caa63842a17f176171f5f967ee1bb6c7ec3b1ecdc66db7c3",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

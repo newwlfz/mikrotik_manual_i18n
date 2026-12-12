@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/system/ntp/server.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/system/ntp/server.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/system/ntp/server",
+  "md_sha256": "d8bdd139da79e7362b6e3317d5aefc45e6539ada85cd2b589c5079d3c9bc6e55",
+  "html_sha256": "dfe367913b8d7904fc1e781fbdb47a3c68c2330da6a9a8dece13de377423fefb",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

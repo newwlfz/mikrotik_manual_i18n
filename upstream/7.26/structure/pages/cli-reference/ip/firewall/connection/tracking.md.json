@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/firewall/connection/tracking.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/firewall/connection/tracking.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/firewall/connection/tracking",
+  "md_sha256": "561c82d51120f2c078b7fc23ade9737a4f088ec66630c03ed0fc89ae698b26f5",
+  "html_sha256": "22bbefbd9e5f191670a0ef3431b9f23606fbb60a562194dfac9139188f6e31c5",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 5,
+      "listItems": 5,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 5,
+      "listItems": 5,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

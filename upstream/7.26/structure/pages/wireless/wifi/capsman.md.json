@@ -1,0 +1,54 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "wireless/wifi/capsman.md",
+  "source_url": "https://manual.mikrotik.com/docs/wireless/wifi/capsman.md",
+  "html_url": "https://manual.mikrotik.com/docs/wireless/wifi/capsman",
+  "md_sha256": "7c0a911cde1218351aa5a729b4cce7f8bf643bb3f743b487fe2583f272f8fa59",
+  "html_sha256": "ad3e5904a98ba5e2f1fd5e1d6519b917be9e68cded9044ce1f05631a4a5c0c45",
+  "body": {
+    "html": {
+      "lists": 10,
+      "listItems": 37,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 149,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 37,
+      "listItems": 37,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 37,
+      "listItems": 37,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 5,
+      "cols": 3,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

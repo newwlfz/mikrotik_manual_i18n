@@ -1,0 +1,62 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "getting-started/routeros-licensing/chr/chr-licensing.md",
+  "source_url": "https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing.md",
+  "html_url": "https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing",
+  "md_sha256": "0e7f6afc3b81289e09876ad8b0f924b8ce466c6b5ae47703cd11ca6344ce29ec",
+  "html_sha256": "b0da79917e3ee59022f1f559b113bd5c2e5ca146e9dab6b0a82ec70b28dbf540",
+  "body": {
+    "html": {
+      "lists": 15,
+      "listItems": 62,
+      "br": 0,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 18,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 62,
+      "listItems": 62,
+      "br": 0,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 62,
+      "listItems": 62,
+      "br": 0,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 6,
+      "cols": 3,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    },
+    {
+      "index": 1,
+      "rows": 4,
+      "cols": 3,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
+  "unaligned": []
+}

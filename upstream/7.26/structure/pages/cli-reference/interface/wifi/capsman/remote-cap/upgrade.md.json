@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/wifi/capsman/remote-cap/upgrade.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/capsman/remote-cap/upgrade.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/capsman/remote-cap/upgrade",
+  "md_sha256": "bb2a5733cde6089fa142fe8fd913fa095aa00c425ad7ffbda5c5fbe3dcf7c776",
+  "html_sha256": "52ae3a4f223c73882cd85346b375e57ae402de95c5643a71c04314c2916ae1a9",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 3,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/tool/graphing/queue.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/tool/graphing/queue.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/tool/graphing/queue",
+  "md_sha256": "31a985c36ff7fd8a60b653a6a392b721fe4f48725fda1cb426a3354bffbc9d29",
+  "html_sha256": "176f789641a5549a47e81186ffb772698058b68b1cc4b9ca742533e82cda981f",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 7,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 4,
+      "listItems": 4,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 4,
+      "listItems": 4,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

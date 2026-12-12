@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/wifi/steering.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/steering.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/steering",
+  "md_sha256": "e63ee718ea4e498f39ab933b7abf9d119823f254fb5bd1a418bd82081a45df1c",
+  "html_sha256": "6f1d0c0f0de979ef9bc56e5c8e2f0337b9933f0736420aba3a252895561919ee",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

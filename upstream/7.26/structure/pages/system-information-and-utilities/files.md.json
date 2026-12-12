@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "system-information-and-utilities/files.md",
+  "source_url": "https://manual.mikrotik.com/docs/system-information-and-utilities/files.md",
+  "html_url": "https://manual.mikrotik.com/docs/system-information-and-utilities/files",
+  "md_sha256": "02d328bffac1e4e136f93c22cd732ac2648b9d481155b19ed0917f7d16dfdd53",
+  "html_sha256": "ebc87269b4142ab4ed430ffdc3ba6aefde71de4167fc46f0637b6d3ad88ccb5d",
+  "body": {
+    "html": {
+      "lists": 1,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 22,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,12 @@
+---
+title: "reset-counters-all"
+source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/proxy/cache/reset-counters-all
+captured_at: '2026-12-12T06:33:11.813Z'
+---
+
+-----------
+
+## ip/proxy/cache/reset-counters-all 
+**Type:** Command
+
+Resets the `hits` counter of all rules in [`/ip/proxy/cache`](/docs/7.25/cli-reference/ip/proxy). For an overview, see [Web Proxy](/docs/network-management/proxy/web-proxy).

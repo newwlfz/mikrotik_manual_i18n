@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/neighbor.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/neighbor.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/neighbor",
+  "md_sha256": "b853e92e05653291335c048c065335586c44573ad5f23f8221fec426012e7c8a",
+  "html_sha256": "b5cc339e4571a52e811e0f816865c769dd8614baa82bcc6ae8d0024030816775",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 1,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/ethernet/poe.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/poe.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/poe",
+  "md_sha256": "935d3b94cb0b1c2591dffc3b131ff9a019720ff1159a8b3adc7a9296ec521d1a",
+  "html_sha256": "ca1c504aa0c34246651cfb5f202c7d16809dceac7fd9d8313a577c2d39521e74",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

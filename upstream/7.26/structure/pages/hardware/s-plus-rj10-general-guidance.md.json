@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "hardware/s-plus-rj10-general-guidance.md",
+  "source_url": "https://manual.mikrotik.com/docs/hardware/s-plus-rj10-general-guidance.md",
+  "html_url": "https://manual.mikrotik.com/docs/hardware/s-plus-rj10-general-guidance",
+  "md_sha256": "3df66e06073b4efb87a8e86394a9d21dd3f48c611b9436b511449017c3d1af69",
+  "html_sha256": "f8156a939ca51d9f094f93b789f84a33a8491d48a9c9a56fb08b3bbfd35443ca",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

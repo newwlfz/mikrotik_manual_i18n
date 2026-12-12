@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/interface/wireless/access-list.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wireless/access-list.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wireless/access-list",
+  "md_sha256": "65d86c9a35d5ab9873681274dc420bfe2707a71bd4dbf92d34fd74a58d318c90",
+  "html_sha256": "ed34c4b86b5954dbfb64816ac16f7d655422613834a573c62eaa918207e7f4f8",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 4,
+      "listItems": 4,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 4,
+      "listItems": 4,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

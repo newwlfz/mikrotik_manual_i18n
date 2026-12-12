@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "wireless/abgn/interworking-profiles.md",
+  "source_url": "https://manual.mikrotik.com/docs/wireless/abgn/interworking-profiles.md",
+  "html_url": "https://manual.mikrotik.com/docs/wireless/abgn/interworking-profiles",
+  "md_sha256": "d096c6223df08ce0cc13869f730bf7ea768ebb80f5c88769bd51e2f52cb012ca",
+  "html_sha256": "cee7aa73be2c0970394f05b53dbbce078a21ff884443467558974908bdd8ebb2",
+  "body": {
+    "html": {
+      "lists": 1,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 55,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/system/routerboard.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/routerboard.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/system/routerboard",
+  "md_sha256": "9d4b1275afb57f150cf6c579ad12cbedf63670349aae2c2be089350958a92db3",
+  "html_sha256": "db132e755ab260ff42d7a4eaf0b828c1cfbb138d8b1f21fba60fd1e0814471ca",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

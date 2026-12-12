@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/iot/lora.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/lora.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/iot/lora",
+  "md_sha256": "32a518c2ba55c4f7e10d3461bad1a71ef3f0cca5763f281f6ea05d0929803f9f",
+  "html_sha256": "d563d6fa96665ab38e0a742e407c7ff409be11c61041bf8a7002e00a88f00c42",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

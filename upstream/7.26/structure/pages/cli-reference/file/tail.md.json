@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/file/tail.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/file/tail.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/file/tail",
+  "md_sha256": "f350d551f1e230e54c6424d854c95d8a03093bfa7e86430b1a2d2e4622eee438",
+  "html_sha256": "e55ce67c277502b532794c0009d5828abe0b37d8918c9fe22a04ebd32b1ea201",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 2,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

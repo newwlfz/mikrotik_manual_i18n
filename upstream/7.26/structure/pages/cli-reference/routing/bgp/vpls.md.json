@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/bgp/vpls.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/bgp/vpls.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/bgp/vpls",
+  "md_sha256": "e88387c3a440dc52e54338d24b48303c186aaaf7ca88e79c743c74a7279fd506",
+  "html_sha256": "f7720d1ec9d24b625a9b88089fd0e187a46af7c6e1ae178767f2004fc3e00ffc",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 2,
+      "details": 0,
+      "tables": 3,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 3,
+      "listItems": 3,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

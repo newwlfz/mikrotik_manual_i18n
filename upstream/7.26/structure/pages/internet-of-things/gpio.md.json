@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "internet-of-things/gpio.md",
+  "source_url": "https://manual.mikrotik.com/docs/internet-of-things/gpio.md",
+  "html_url": "https://manual.mikrotik.com/docs/internet-of-things/gpio",
+  "md_sha256": "227718f3848225933aef4cb8301423bd382a9af82e791fda7f4c843dcbbc8007",
+  "html_sha256": "f6ea2359b724486e00f67f784b8f6093001741568cc01acb5432d8eadcaa02a0",
+  "body": {
+    "html": {
+      "lists": 3,
+      "listItems": 8,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 10,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 8,
+      "listItems": 8,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 8,
+      "listItems": 8,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

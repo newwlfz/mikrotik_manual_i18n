@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "cli-reference/system/identity.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/system/identity.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/cli-reference/system/identity",
+  "md_sha256": "b7b6cbb8e26892438514ff85f01a67c0c471b481e6a632f20a868c5c473c89f1",
+  "html_sha256": "8ca76384bd839e9c9e5fe6054318a55e7b171b2b3248559264538c805a5687be",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

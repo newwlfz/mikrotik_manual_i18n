@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/ip/dns/cache/all.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/dns/cache/all.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/dns/cache/all",
+  "md_sha256": "dad7fa7d3fe4cc4b359a2ab8ca9a2310a57db9564cba1e64f6e82a037c74dfbe",
+  "html_sha256": "170ad9262e1a2f62f2a79845b1821874d44b211b3df98aa150d1f0d5009f7276",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

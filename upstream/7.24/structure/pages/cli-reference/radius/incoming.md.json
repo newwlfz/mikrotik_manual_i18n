@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.24",
+  "local_path": "cli-reference/radius/incoming.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/radius/incoming.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.24/cli-reference/radius/incoming",
+  "md_sha256": "f80d77468dd384f173eee1f7835c5544ccdf7d87b57ec508f790a3b3358b61ed",
+  "html_sha256": "82190da2166198902a599620945edc4c7d46f04b9451b84c9d91884c96ba6f70",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

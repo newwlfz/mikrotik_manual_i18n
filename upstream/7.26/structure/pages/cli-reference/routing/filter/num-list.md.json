@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/filter/num-list.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/filter/num-list.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/filter/num-list",
+  "md_sha256": "f81b13864f5aea9297b0d23847ca62523bfc628289a89ced2edaf4af6de44705",
+  "html_sha256": "9940bd05c8b99873f1ed07886f459c904b30d52218f3c928cc3b065262cb3eea",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 4,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

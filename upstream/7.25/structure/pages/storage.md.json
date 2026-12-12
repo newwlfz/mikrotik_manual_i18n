@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "storage.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/storage.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/storage",
+  "md_sha256": "14a0778a6fb05fabe6590def5889708ed0e8b021349618e2fd5e38b2d5b3acb0",
+  "html_sha256": "653445fe550606e0179c44045ae824cd70701108b52afb3cc99a2c7f97d60426",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 4,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

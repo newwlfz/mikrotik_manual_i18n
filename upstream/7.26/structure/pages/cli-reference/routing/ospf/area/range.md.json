@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "cli-reference/routing/ospf/area/range.md",
+  "source_url": "https://manual.mikrotik.com/docs/cli-reference/routing/ospf/area/range.md",
+  "html_url": "https://manual.mikrotik.com/docs/cli-reference/routing/ospf/area/range",
+  "md_sha256": "c5db46a31b08f4a8544984c07568a1b3e5b25459955bcf45b137750e3be7a828",
+  "html_sha256": "cf8d69676c7e26efd779cb63a0260cc17dcc2aca321d507e9ad8439f6230c48d",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 1,
+      "details": 0,
+      "tables": 2,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "cli",
+  "tables": [],
+  "unaligned": []
+}

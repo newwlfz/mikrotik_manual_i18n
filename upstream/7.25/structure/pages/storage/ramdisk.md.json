@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.25",
+  "local_path": "storage/ramdisk.md",
+  "source_url": "https://manual.mikrotik.com/docs/7.25/storage/ramdisk.md",
+  "html_url": "https://manual.mikrotik.com/docs/7.25/storage/ramdisk",
+  "md_sha256": "7c193136dfb1977fc90fac4c6d52e0c97c47e6e05c0b417626af0b6b7bf7674e",
+  "html_sha256": "0b8620c65e27843c1e6d3b70802d641c3a2d73c6b8a4e69503d6d1f6f8f6b7db",
+  "body": {
+    "html": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 12,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 0,
+      "listItems": 0,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

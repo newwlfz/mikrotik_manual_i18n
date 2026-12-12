@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "internet-of-things/lora/user-guides/the-things-stack.md",
+  "source_url": "https://manual.mikrotik.com/docs/internet-of-things/lora/user-guides/the-things-stack.md",
+  "html_url": "https://manual.mikrotik.com/docs/internet-of-things/lora/user-guides/the-things-stack",
+  "md_sha256": "271e2f0fbb1ecabf924d33f89f9de9410a9a47bbe03f8c1fc897c02c0c8398dc",
+  "html_sha256": "270be6e9556da5f974e969a0c301e2b5806c2c19f542fc81ce988c84c02afc0e",
+  "body": {
+    "html": {
+      "lists": 4,
+      "listItems": 12,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 4,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 12,
+      "listItems": 12,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 12,
+      "listItems": 12,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

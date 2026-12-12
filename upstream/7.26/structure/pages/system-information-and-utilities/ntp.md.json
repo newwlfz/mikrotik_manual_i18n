@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "system-information-and-utilities/ntp.md",
+  "source_url": "https://manual.mikrotik.com/docs/system-information-and-utilities/ntp.md",
+  "html_url": "https://manual.mikrotik.com/docs/system-information-and-utilities/ntp",
+  "md_sha256": "4deb8825804fc48e96a59020bfd80bd04e8775e9e2819514ca0da1a7dc15550c",
+  "html_sha256": "ddbd99a6584fe45e9c5acfd1777cd09e369b23deb1b0416136afc079611db161",
+  "body": {
+    "html": {
+      "lists": 2,
+      "listItems": 5,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 53,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 5,
+      "listItems": 5,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 5,
+      "listItems": 5,
+      "br": 0,
+      "details": 0,
+      "tables": 0,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {}
+  },
+  "kind": "page",
+  "tables": [],
+  "unaligned": []
+}

@@ -1,0 +1,65 @@
+{
+  "schema": 2,
+  "version": "7.26",
+  "local_path": "hardware/usb-features.md",
+  "source_url": "https://manual.mikrotik.com/docs/hardware/usb-features.md",
+  "html_url": "https://manual.mikrotik.com/docs/hardware/usb-features",
+  "md_sha256": "94b6a67105e85aaabbb88349ce61ab1a84322dee3637faf46ff8771a40d104d6",
+  "html_sha256": "7e9261d010b9d00aefe3502290fc50b9f69afa2ab02f86a09e598a61630e8777",
+  "body": {
+    "html": {
+      "lists": 3,
+      "listItems": 4,
+      "br": 9,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 3,
+      "wideTables": 0
+    },
+    "md": {
+      "lists": 4,
+      "listItems": 4,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "local": {
+      "lists": 4,
+      "listItems": 4,
+      "br": 0,
+      "details": 0,
+      "tables": 1,
+      "sup": 0,
+      "code": 0,
+      "wideTables": 0
+    },
+    "flags": {
+      "br": [
+        9,
+        10
+      ]
+    }
+  },
+  "kind": "page",
+  "tables": [
+    {
+      "index": 0,
+      "rows": 4,
+      "cols": 2,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": [
+        {
+          "row": 1,
+          "col": 1,
+          "html": "During RouterOS startup check if a USB device is present in mini-PCIe slot: <br/><ul><li>if present - use device in mini-PCIe slot</li><li>if not present - defaults to the external USB Type A port</li></ul>"
+        }
+      ]
+    }
+  ],
+  "unaligned": []
+}
