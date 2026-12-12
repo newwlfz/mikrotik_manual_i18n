@@ -1,7 +1,6 @@
 {
-  "schema": 1,
-  "fingerprint": null,
-  "updated_at": null,
+  "fingerprint": "56116be7ba2e4e0b",
+  "updated_at": "2026-12-12T07:21:20.906Z",
   "repos": {},
   "dry_run": false,
   "last_failure": null
