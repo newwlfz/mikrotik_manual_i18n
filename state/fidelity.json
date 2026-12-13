@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-13T07:25:21.778Z",
+  "checked_at": "2026-12-13T20:23:18.010Z",
   "seed": "2026-12-13",
   "origin": "https://newwlfz.github.io/mikrotik_manual_i18n",
   "sampled": 20,
-  "differing": 1,
+  "differing": 0,
   "results": [
     {
       "file": "docs/cli-reference/interface/wireless/monitor.md",
@@ -431,7 +431,7 @@
       "officialUrl": "https://manual.mikrotik.com/docs/getting-started/manual-network-setup",
       "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/getting-started/manual-network-setup",
       "officialStatus": 200,
-      "ourStatus": 503,
+      "ourStatus": 200,
       "official": {
         "headings": 5,
         "images": 7,
@@ -442,10 +442,17 @@
         "cards": 0,
         "textLength": 5982
       },
-      "ours": null,
-      "differences": [
-        "missing"
-      ]
+      "ours": {
+        "headings": 5,
+        "images": 7,
+        "tables": 0,
+        "tablesAll": 0,
+        "codeBlocks": 4,
+        "links": 75,
+        "cards": 0,
+        "textLength": 6117
+      },
+      "differences": []
     },
     {
       "file": "docs/cli-reference/interface/wireless/nstreme-dual.md",
