@@ -1,27 +1,13 @@
 {
   "fingerprint": "56116be7ba2e4e0b",
-  "updated_at": "2026-12-12T07:21:20.906Z",
+  "updated_at": "2026-12-13T13:26:21.169Z",
   "repos": {
     "newwlfz/mikrotik_manual_zh_hans": {
       "variables": "ok(3)",
       "secret": "ok",
-      "pages": "failed"
+      "pages": "exists"
     }
   },
   "dry_run": false,
-  "last_failure": {
-    "at": "2026-12-13T12:56:16.682Z",
-    "repos": {
-      "newwlfz/mikrotik_manual_zh_hans": {
-        "variables": "ok(3)",
-        "secret": "ok",
-        "pages": "failed"
-      }
-    },
-    "errors": {
-      "newwlfz/mikrotik_manual_zh_hans": {
-        "pages": "newwlfz/mikrotik_manual_zh_hans: cannot create Pages: HTTP 403 (Resource not accessible by personal access token) "
-      }
-    }
-  }
+  "last_failure": null
 }
