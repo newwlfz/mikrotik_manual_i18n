@@ -10,7 +10,7 @@
   },
   "dry_run": false,
   "last_failure": {
-    "at": "2026-12-13T10:25:38.915Z",
+    "at": "2026-12-13T10:56:02.732Z",
     "repos": {
       "newwlfz/mikrotik_manual_zh_hans": {
         "variables": "ok(3)",
