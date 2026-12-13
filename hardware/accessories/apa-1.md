@@ -2,7 +2,7 @@
 title: "APA-1"
 slug: /apa-1
 source: https://manual.mikrotik.com/hardware/apa-1
-captured_at: '2026-12-13T06:55:57.689Z'
+captured_at: '2026-12-13T17:00:40.079Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/apa-1-46b4045123399ec6545e14f1fd6ce9a0.pdf" target="_blank" rel="noopener">PDF file</a>.

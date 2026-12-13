@@ -2,7 +2,7 @@
 title: "PWR-LINE"
 slug: /pwr-line
 source: https://manual.mikrotik.com/hardware/pwr-line
-captured_at: '2026-12-13T06:55:57.689Z'
+captured_at: '2026-12-13T17:00:40.079Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/pwr-line-26e90d94e90ff534db30648ef364a446.pdf" target="_blank" rel="noopener">PDF file</a>.

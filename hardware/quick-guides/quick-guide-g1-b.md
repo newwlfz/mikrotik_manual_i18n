@@ -2,7 +2,7 @@
 title: "Quick Guide G1-b"
 slug: /quick-guide-g1-b
 source: https://manual.mikrotik.com/hardware/quick-guide-g1-b
-captured_at: '2026-12-13T06:55:57.689Z'
+captured_at: '2026-12-13T17:00:40.079Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g1-b-9436f94e8cbf183c325d39a1a792a77b.pdf" target="_blank" rel="noopener">PDF file</a>.

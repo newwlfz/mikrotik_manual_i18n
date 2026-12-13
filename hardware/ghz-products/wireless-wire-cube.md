@@ -2,7 +2,7 @@
 title: "Wireless Wire Cube"
 slug: /wireless-wire-cube
 source: https://manual.mikrotik.com/hardware/wireless-wire-cube
-captured_at: '2026-12-13T06:55:57.689Z'
+captured_at: '2026-12-13T17:00:40.079Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/wireless-wire-cube-7b8ad7eca7f833cb9836bc9f93ed2a1d.pdf" target="_blank" rel="noopener">PDF file</a>.

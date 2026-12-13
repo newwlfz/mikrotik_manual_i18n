@@ -2,7 +2,7 @@
 title: "CCR1036-8G-2S+-series"
 slug: /ccr1036-8g-2s-plus-series
 source: https://manual.mikrotik.com/hardware/ccr1036-8g-2s-plus-series
-captured_at: '2026-12-13T06:55:57.689Z'
+captured_at: '2026-12-13T17:00:40.079Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/ccr1036-8g-2s-plus-series-4701cd8b8267413df831e91ecc941851.pdf" target="_blank" rel="noopener">PDF file</a>.

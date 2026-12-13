@@ -2,7 +2,7 @@
 title: "Quick Guide G9-b"
 slug: /quick-guide-g9-b
 source: https://manual.mikrotik.com/hardware/quick-guide-g9-b
-captured_at: '2026-12-13T06:55:57.689Z'
+captured_at: '2026-12-13T17:00:40.079Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g9-b-bfd6833b7a3edbd3dc6715b92eb7463a.pdf" target="_blank" rel="noopener">PDF file</a>.

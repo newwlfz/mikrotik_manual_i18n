@@ -2,7 +2,7 @@
 title: "LtAP"
 slug: /ltap
 source: https://manual.mikrotik.com/hardware/ltap
-captured_at: '2026-12-13T06:55:57.689Z'
+captured_at: '2026-12-13T17:00:40.079Z'
 ---
 
 ## [LtAP](https://mikrotik.com/product/ltap) (RBLtAP-2HnD)

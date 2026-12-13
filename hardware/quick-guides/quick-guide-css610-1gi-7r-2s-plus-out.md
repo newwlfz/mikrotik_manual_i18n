@@ -2,7 +2,7 @@
 title: "Quick Guide - CSS610-1Gi-7R-2S+OUT"
 slug: /quick-guide-css610-1gi-7r-2s-plus-out
 source: https://manual.mikrotik.com/hardware/quick-guide-css610-1gi-7r-2s-plus-out
-captured_at: '2026-12-13T06:55:57.689Z'
+captured_at: '2026-12-13T17:00:40.079Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-css610-1gi-7r-2s-plus-out-2cdbf2ff91afd7a10fdf68face1342df.pdf" target="_blank" rel="noopener">PDF file</a>.

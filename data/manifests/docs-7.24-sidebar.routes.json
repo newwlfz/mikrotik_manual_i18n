@@ -2900,11 +2900,6 @@
     "id": "cli-reference/ip/cloud/back-to-home-file/index"
   },
   {
-    "href": "/docs/7.24/cli-reference/ip/cloud/back-to-home-file/settings/",
-    "label": "settings",
-    "id": "cli-reference/ip/cloud/back-to-home-file/settings/index"
-  },
-  {
     "href": "/docs/7.24/cli-reference/ip/cloud/back-to-home-user/",
     "label": "back-to-home-user",
     "id": "cli-reference/ip/cloud/back-to-home-user/index"
@@ -2913,6 +2908,11 @@
     "href": "/docs/7.24/cli-reference/ip/cloud/force-update/",
     "label": "force-update",
     "id": "cli-reference/ip/cloud/force-update/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/ip/cloud/back-to-home-file/settings/",
+    "label": "settings",
+    "id": "cli-reference/ip/cloud/back-to-home-file/settings/index"
   },
   {
     "href": "/docs/7.24/cli-reference/ip/cloud/back-to-home-user/show-client-config/",
@@ -3055,16 +3055,6 @@
     "id": "cli-reference/ip/firewall/calea/index"
   },
   {
-    "href": "/docs/7.24/cli-reference/ip/firewall/calea/reset-counters-all/",
-    "label": "reset-counters-all",
-    "id": "cli-reference/ip/firewall/calea/reset-counters-all/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/ip/firewall/calea/reset-counters/",
-    "label": "reset-counters",
-    "id": "cli-reference/ip/firewall/calea/reset-counters/index"
-  },
-  {
     "href": "/docs/7.24/cli-reference/ip/firewall/connection/",
     "label": "connection",
     "id": "cli-reference/ip/firewall/connection/index"
@@ -3098,6 +3088,16 @@
     "href": "/docs/7.24/cli-reference/ip/firewall/service-port/",
     "label": "service-port",
     "id": "cli-reference/ip/firewall/service-port/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/ip/firewall/calea/reset-counters-all/",
+    "label": "reset-counters-all",
+    "id": "cli-reference/ip/firewall/calea/reset-counters-all/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/ip/firewall/calea/reset-counters/",
+    "label": "reset-counters",
+    "id": "cli-reference/ip/firewall/calea/reset-counters/index"
   },
   {
     "href": "/docs/7.24/cli-reference/ip/firewall/connection/tracking/",

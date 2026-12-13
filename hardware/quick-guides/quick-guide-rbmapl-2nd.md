@@ -2,7 +2,7 @@
 title: "Quick Guide RBmAPL-2nD"
 slug: /quick-guide-rbmapl-2nd
 source: https://manual.mikrotik.com/hardware/quick-guide-rbmapl-2nd
-captured_at: '2026-12-13T06:55:57.689Z'
+captured_at: '2026-12-13T17:00:40.079Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-rbmapl-2nd-50acb94b23f22ebfc561f852c0ccc61d.pdf" target="_blank" rel="noopener">PDF file</a>.

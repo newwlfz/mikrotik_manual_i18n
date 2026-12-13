@@ -2,7 +2,7 @@
 title: "OmniTIK series"
 slug: /omnitik-series
 source: https://manual.mikrotik.com/hardware/omnitik-series
-captured_at: '2026-12-13T06:55:57.689Z'
+captured_at: '2026-12-13T17:00:40.079Z'
 ---
 
 :::info[This article covers]

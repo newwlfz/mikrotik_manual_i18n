@@ -2,7 +2,7 @@
 title: "Quick Guide - wAP ac series"
 slug: /quick-guide-wap-ac-series
 source: https://manual.mikrotik.com/hardware/quick-guide-wap-ac-series
-captured_at: '2026-12-13T06:55:57.689Z'
+captured_at: '2026-12-13T17:00:40.079Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-wap-ac-series-023e896c32eea5dd21146b9656a62232.pdf" target="_blank" rel="noopener">PDF file</a>.
