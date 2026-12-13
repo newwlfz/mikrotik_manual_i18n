@@ -2,7 +2,7 @@
 title: "Quick Guide - SXT LTE6 kit-US"
 slug: /quick-guide-sxt-lte6-kit-us
 source: https://manual.mikrotik.com/hardware/quick-guide-sxt-lte6-kit-us
-captured_at: '2026-12-12T06:29:58.233Z'
+captured_at: '2026-12-13T06:55:57.689Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-sxt-lte6-kit-us-409d7204feaca0c32e1365488c246a27.pdf" target="_blank" rel="noopener">PDF file</a>.

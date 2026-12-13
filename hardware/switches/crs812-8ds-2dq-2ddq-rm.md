@@ -2,7 +2,7 @@
 title: "CRS812-8DS-2DQ-2DDQ-RM"
 slug: /crs812-8ds-2dq-2ddq-rm
 source: https://manual.mikrotik.com/hardware/crs812-8ds-2dq-2ddq-rm
-captured_at: '2026-12-12T06:29:58.233Z'
+captured_at: '2026-12-13T06:55:57.689Z'
 ---
 
 ![CRS812-8DS-2DQ-2DDQ-RM](/img/0336e04dd1dd22e2.jpg)

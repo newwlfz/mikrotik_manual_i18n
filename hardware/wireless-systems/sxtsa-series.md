@@ -2,7 +2,7 @@
 title: "SXTSA-series"
 slug: /sxtsa-series
 source: https://manual.mikrotik.com/hardware/sxtsa-series
-captured_at: '2026-12-12T06:29:58.233Z'
+captured_at: '2026-12-13T06:55:57.689Z'
 ---
 
 ![SXTSA-series](/img/c1df2084a462a484.webp)

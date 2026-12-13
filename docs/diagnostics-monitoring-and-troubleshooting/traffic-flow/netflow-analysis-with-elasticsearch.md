@@ -115,7 +115,7 @@ The NetFlow Records integration provides some useful assets that can be used to 
 
 You should now see multiple NetFlow Dashboards. For example, try opening the "[Logs Netflow] Overview". If your NetFlow data is properly ingested, then you should now see graphs that summarize your traffic.
 
-![Kibana [Logs Netflow] dashboard with pie charts of IP versions, autonomous systems and top countries by bytes](./img/netflow-analysis-with-elasticsearch-01.webp)
+![Kibana [Logs Netflow] dashboard with pie charts of IP versions, autonomous systems and top countries by bytes](/img/d8cffdddf4e03b62.webp)
 
 Another useful Dashboard is the "[Logs Netflow] Flow records", which shows you exact NetFlow records. A very useful feature is the filtering option (the + button on top), that allows you to add filters to NetFlow data, for example, you can filter the records to show only a single IP address:
 

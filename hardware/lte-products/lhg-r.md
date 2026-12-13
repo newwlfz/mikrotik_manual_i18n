@@ -2,7 +2,7 @@
 title: "LHG R"
 slug: /lhg-r
 source: https://manual.mikrotik.com/hardware/lhg-r
-captured_at: '2026-12-12T06:29:58.233Z'
+captured_at: '2026-12-13T06:55:57.689Z'
 ---
 
 ## [LHG R](https://mikrotik.com/product/rblhgr) (RBLHGR)

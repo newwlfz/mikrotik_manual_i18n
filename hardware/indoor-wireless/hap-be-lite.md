@@ -2,7 +2,7 @@
 title: "hAP be lite"
 slug: /hap-be-lite
 source: https://manual.mikrotik.com/hardware/hap-be-lite
-captured_at: '2026-12-12T06:29:58.233Z'
+captured_at: '2026-12-13T06:55:57.689Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/hap-be-lite-99f79a16fe62072a6970b13f547badec.pdf" target="_blank" rel="noopener">PDF file</a>.

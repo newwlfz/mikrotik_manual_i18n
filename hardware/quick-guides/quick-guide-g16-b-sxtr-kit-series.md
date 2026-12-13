@@ -2,7 +2,7 @@
 title: "Quick Guide G16-b - SXTR kit series"
 slug: /quick-guide-g16-b-sxtr-kit-series
 source: https://manual.mikrotik.com/hardware/quick-guide-g16-b-sxtr-kit-series
-captured_at: '2026-12-12T06:29:58.233Z'
+captured_at: '2026-12-13T06:55:57.689Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g16-b-sxtr-kit-series-15d90884e78d60cc67d837c266951456.pdf" target="_blank" rel="noopener">PDF file</a>.

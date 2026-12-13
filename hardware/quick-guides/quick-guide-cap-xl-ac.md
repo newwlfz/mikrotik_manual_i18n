@@ -2,7 +2,7 @@
 title: "Quick Guide - cAP XL ac"
 slug: /quick-guide-cap-xl-ac
 source: https://manual.mikrotik.com/hardware/quick-guide-cap-xl-ac
-captured_at: '2026-12-12T06:29:58.233Z'
+captured_at: '2026-12-13T06:55:57.689Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-cap-xl-ac-d4d783dedc89b11fc63cf84688ce578b.pdf" target="_blank" rel="noopener">PDF file</a>.

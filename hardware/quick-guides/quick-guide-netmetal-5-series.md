@@ -2,7 +2,7 @@
 title: "Quick Guide - NetMetal 5 series"
 slug: /quick-guide-netmetal-5-series
 source: https://manual.mikrotik.com/hardware/quick-guide-netmetal-5-series
-captured_at: '2026-12-12T06:29:58.233Z'
+captured_at: '2026-12-13T06:55:57.689Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-netmetal-5-series-f01866eabe07eed0bba221fb75f042dd.pdf" target="_blank" rel="noopener">PDF file</a>.

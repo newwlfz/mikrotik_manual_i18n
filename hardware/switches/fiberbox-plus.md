@@ -2,7 +2,7 @@
 title: "FiberBox Plus"
 slug: /fiberbox-plus
 source: https://manual.mikrotik.com/hardware/fiberbox-plus
-captured_at: '2026-12-12T06:29:58.233Z'
+captured_at: '2026-12-13T06:55:57.689Z'
 ---
 
 ![FiberBox Plus](/img/9bbf101a7bc9df03.jpg)

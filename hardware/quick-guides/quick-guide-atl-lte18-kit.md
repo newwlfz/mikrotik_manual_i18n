@@ -2,7 +2,7 @@
 title: "Quick Guide - ATL LTE18 kit"
 slug: /quick-guide-atl-lte18-kit
 source: https://manual.mikrotik.com/hardware/quick-guide-atl-lte18-kit
-captured_at: '2026-12-12T06:29:58.233Z'
+captured_at: '2026-12-13T06:55:57.689Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-atl-lte18-kit-da11701c8c2c86098a17c8d6e4fa4231.pdf" target="_blank" rel="noopener">PDF file</a>.

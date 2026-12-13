@@ -2,7 +2,7 @@
 title: "RB1100-series"
 slug: /rb1100-series
 source: https://manual.mikrotik.com/hardware/rb1100-series
-captured_at: '2026-12-12T06:29:58.233Z'
+captured_at: '2026-12-13T06:55:57.689Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/rb1100-series-95b337d8967f96ee048bb44c67fe375b.pdf" target="_blank" rel="noopener">PDF file</a>.

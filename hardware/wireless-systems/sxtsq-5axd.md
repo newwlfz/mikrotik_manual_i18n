@@ -2,7 +2,7 @@
 title: "SXTsq-5axD"
 slug: /sxtsq-5axd
 source: https://manual.mikrotik.com/hardware/sxtsq-5axd
-captured_at: '2026-12-12T06:29:58.233Z'
+captured_at: '2026-12-13T06:55:57.689Z'
 ---
 
 ![SXTsq-5axD](/img/001bb30d34312e04.jpg)

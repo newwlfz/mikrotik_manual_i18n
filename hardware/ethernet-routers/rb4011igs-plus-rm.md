@@ -2,7 +2,7 @@
 title: "RB4011iGS+RM"
 slug: /rb4011igs-plus-rm
 source: https://manual.mikrotik.com/hardware/rb4011igs-plus-rm
-captured_at: '2026-12-12T06:29:58.233Z'
+captured_at: '2026-12-13T06:55:57.689Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/rb4011igs-plus-rm-dc6d54426d19387266a22ea717f6244e.pdf" target="_blank" rel="noopener">PDF file</a>.

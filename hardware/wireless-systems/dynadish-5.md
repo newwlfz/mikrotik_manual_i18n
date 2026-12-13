@@ -2,7 +2,7 @@
 title: "DynaDish 5"
 slug: /dynadish-5
 source: https://manual.mikrotik.com/hardware/dynadish-5
-captured_at: '2026-12-12T06:29:58.233Z'
+captured_at: '2026-12-13T06:55:57.689Z'
 ---
 
 ## DynaDish 5 (RBDynaDishG-5HacDr3)

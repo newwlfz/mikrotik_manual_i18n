@@ -2,7 +2,7 @@
 title: "Quick Guide G17-a - wAP LR8 kit"
 slug: /quick-guide-g17-a-wap-lr8-kit
 source: https://manual.mikrotik.com/hardware/quick-guide-g17-a-wap-lr8-kit
-captured_at: '2026-12-12T06:29:58.233Z'
+captured_at: '2026-12-13T06:55:57.689Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g17-a-wap-lr8-kit-c9b8e4252c55987e7087af27aa691f5f.pdf" target="_blank" rel="noopener">PDF file</a>.

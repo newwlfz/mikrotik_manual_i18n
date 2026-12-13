@@ -2,7 +2,7 @@
 title: "RB5009UG+S+IN"
 slug: /rb5009ug-plus-s-plus-in
 source: https://manual.mikrotik.com/hardware/rb5009ug-plus-s-plus-in
-captured_at: '2026-12-12T06:29:58.233Z'
+captured_at: '2026-12-13T06:55:57.689Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/rb5009ug-plus-s-plus-in-f34911ea866813291420e303794aeb64.pdf" target="_blank" rel="noopener">PDF file</a>.

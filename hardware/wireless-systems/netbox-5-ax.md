@@ -2,7 +2,7 @@
 title: "NetBox 5 ax"
 slug: /netbox-5-ax
 source: https://manual.mikrotik.com/hardware/netbox-5-ax
-captured_at: '2026-12-12T06:29:58.233Z'
+captured_at: '2026-12-13T06:55:57.689Z'
 ---
 
 ![NetBox 5 ax](/img/e1dfd2faec31c861.jpg)

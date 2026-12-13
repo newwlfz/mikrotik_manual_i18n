@@ -2,7 +2,7 @@
 title: "wAP LR9G kit"
 slug: /wap-lr9g-kit
 source: https://manual.mikrotik.com/hardware/wap-lr9g-kit
-captured_at: '2026-12-12T06:29:58.233Z'
+captured_at: '2026-12-13T06:55:57.689Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/wap-lr9g-kit-46c68ee366bf7ad6c33e4d51b7f68887.pdf" target="_blank" rel="noopener">PDF file</a>.

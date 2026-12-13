@@ -408,7 +408,7 @@ From what we learned so far, it is quite obvious that such packet processing tak
 
 FastPath is an interface driver extension that allows a driver to talk directly to specific RouterOS facilities and skip all others.
 
-![](/img/1613487aa5987120.svg)
+![](/img/be678c125b183720.svg)
 
 The packet can be forwarded by a fast path handler only if at least the source interface supports a fast path. For complete fast-forwarding, destination interface support is also required.
 

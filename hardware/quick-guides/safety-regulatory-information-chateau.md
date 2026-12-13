@@ -2,7 +2,7 @@
 title: "Safety and regulatory information - Chateau LTE6"
 slug: /safety-regulatory-information-chateau
 source: https://manual.mikrotik.com/hardware/safety-regulatory-information-chateau
-captured_at: '2026-12-12T06:29:58.233Z'
+captured_at: '2026-12-13T06:55:57.689Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/safety-regulatory-information-chateau-d78e6393710d9e270db9e4ba05b69559.pdf" target="_blank" rel="noopener">PDF file</a>.

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-12T06:31:13.347Z",
+  "generated_at": "2026-12-13T06:56:41.432Z",
   "base_url": "https://manual.mikrotik.com",
   "index_url": "https://manual.mikrotik.com/blog/",
   "concurrency": 4,
@@ -11,7 +11,7 @@
       "date": "2026-09-30T00:00:00.000Z",
       "local_path": "blog/news135.md",
       "source_url": "https://manual.mikrotik.com/blog/news135",
-      "sha256": "fa37dcf64ff746c20efb41f06b3ea49b60e102a18a6472182cfa3bd895f522ed",
+      "sha256": "54896f9c8dfe87f6f10f51afaea9dd0c2e74b7214fd0b24f0c8752053fb8a012",
       "body_sha256": "9a3d0bdb3396411b7f550397960a24f5158ef78405dcbf90cba200b7ba88659c",
       "bytes": 650
     },
@@ -21,7 +21,7 @@
       "date": "2026-07-09T00:00:00.000Z",
       "local_path": "blog/news134.md",
       "source_url": "https://manual.mikrotik.com/blog/news134",
-      "sha256": "69703f80029097f450ebab74ec3313e223c1de56cf5c01e3a4bdea0c10976c61",
+      "sha256": "bbf68b753df2a91a56802d9dfdbfc2bfec80e0310039ada375cef492328af028",
       "body_sha256": "cc4002ceaddd2a21ca2e2e7e4b89d253855dbc6a50199fe67ac1d767e1b67a00",
       "bytes": 489
     },
@@ -31,7 +31,7 @@
       "date": "2026-06-12T00:00:00.000Z",
       "local_path": "blog/news133.md",
       "source_url": "https://manual.mikrotik.com/blog/news133",
-      "sha256": "f0d788a58867a9745782912b67e68358797b2b8c58dd1a14c13c4f426c388e31",
+      "sha256": "10ce19256c1929eccdc5a3f1ecb00b7d0c2ac5c276be08b88e91c1b334860130",
       "body_sha256": "95396828f71848c0a771b4a86706f0b0b8d9bf4314854f3c9c3e5696da0e9927",
       "bytes": 696
     },
@@ -41,7 +41,7 @@
       "date": "2026-04-22T00:00:00.000Z",
       "local_path": "blog/news132.md",
       "source_url": "https://manual.mikrotik.com/blog/news132",
-      "sha256": "1b60c9af1312bd081a9e3212e27ddef9f6259f0717ae39f277e9458a51a0cd6d",
+      "sha256": "93d2b87446b2b62e4f897b07fb9d314202876bc320717a25736a8a18490f7a50",
       "body_sha256": "67e94f0ca2417856fcd5479c03c511a401c7f34c4e879a49fd226bbea13a889f",
       "bytes": 769
     },
@@ -51,7 +51,7 @@
       "date": "2026-01-13T00:00:00.000Z",
       "local_path": "blog/news131.md",
       "source_url": "https://manual.mikrotik.com/blog/news131",
-      "sha256": "cddb5562f024d99610cca8c094c6eef69c4d30ab2de8080c4f1be59bd26c6e4b",
+      "sha256": "8a2ab49293a3595c9cead85fce9f6762e4b3620e20347c9929410c9ae5097bf3",
       "body_sha256": "774110dc2bd7f290242ffeced97b1c286a76b21bec3cbfa6dd5763b789a0511e",
       "bytes": 673
     },
@@ -61,7 +61,7 @@
       "date": "2025-12-04T00:00:00.000Z",
       "local_path": "blog/news130.md",
       "source_url": "https://manual.mikrotik.com/blog/news130",
-      "sha256": "23972195785b12b29c85b5c79751c422ad8ecf9a1fd52d45b46de7b943226305",
+      "sha256": "da57b6c073f13a8694e87612c2d979d048fbdc6c2907101769a86dad56858c05",
       "body_sha256": "30fffbe1322914b273f3caaf874645b04518cf32ac187b18735a29b75369aee6",
       "bytes": 585
     }

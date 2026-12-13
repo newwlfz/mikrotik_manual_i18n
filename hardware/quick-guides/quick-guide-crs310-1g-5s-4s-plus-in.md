@@ -2,7 +2,7 @@
 title: "Quick Guide - CRS310-1G-5S-4S+IN"
 slug: /quick-guide-crs310-1g-5s-4s-plus-in
 source: https://manual.mikrotik.com/hardware/quick-guide-crs310-1g-5s-4s-plus-in
-captured_at: '2026-12-12T06:29:58.233Z'
+captured_at: '2026-12-13T06:55:57.689Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-crs310-1g-5s-4s-plus-in-a8fbc41edca44d59a30ac0dec5cac8b6.pdf" target="_blank" rel="noopener">PDF file</a>.

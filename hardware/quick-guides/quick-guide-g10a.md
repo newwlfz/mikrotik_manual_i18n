@@ -2,7 +2,7 @@
 title: "Quick Guide G10a"
 slug: /quick-guide-g10a
 source: https://manual.mikrotik.com/hardware/quick-guide-g10a
-captured_at: '2026-12-12T06:29:58.233Z'
+captured_at: '2026-12-13T06:55:57.689Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g10a-7d45ff89202ec0bb1562d035a984da61.pdf" target="_blank" rel="noopener">PDF file</a>.

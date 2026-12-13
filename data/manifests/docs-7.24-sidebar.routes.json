@@ -1910,11 +1910,6 @@
     "id": "cli-reference/interface/pppoe-client/scan/index"
   },
   {
-    "href": "/docs/7.24/cli-reference/interface/pptp-client/monitor/",
-    "label": "monitor",
-    "id": "cli-reference/interface/pptp-client/monitor/index"
-  },
-  {
     "href": "/docs/7.24/cli-reference/interface/pppoe-server/monitor/",
     "label": "monitor",
     "id": "cli-reference/interface/pppoe-server/monitor/index"
@@ -1923,6 +1918,11 @@
     "href": "/docs/7.24/cli-reference/interface/pppoe-server/server/",
     "label": "server",
     "id": "cli-reference/interface/pppoe-server/server/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/interface/pptp-client/monitor/",
+    "label": "monitor",
+    "id": "cli-reference/interface/pptp-client/monitor/index"
   },
   {
     "href": "/docs/7.24/cli-reference/interface/pptp-server/monitor/",
@@ -2900,6 +2900,11 @@
     "id": "cli-reference/ip/cloud/back-to-home-file/index"
   },
   {
+    "href": "/docs/7.24/cli-reference/ip/cloud/back-to-home-file/settings/",
+    "label": "settings",
+    "id": "cli-reference/ip/cloud/back-to-home-file/settings/index"
+  },
+  {
     "href": "/docs/7.24/cli-reference/ip/cloud/back-to-home-user/",
     "label": "back-to-home-user",
     "id": "cli-reference/ip/cloud/back-to-home-user/index"
@@ -2908,11 +2913,6 @@
     "href": "/docs/7.24/cli-reference/ip/cloud/force-update/",
     "label": "force-update",
     "id": "cli-reference/ip/cloud/force-update/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/ip/cloud/back-to-home-file/settings/",
-    "label": "settings",
-    "id": "cli-reference/ip/cloud/back-to-home-file/settings/index"
   },
   {
     "href": "/docs/7.24/cli-reference/ip/cloud/back-to-home-user/show-client-config/",
@@ -3055,6 +3055,16 @@
     "id": "cli-reference/ip/firewall/calea/index"
   },
   {
+    "href": "/docs/7.24/cli-reference/ip/firewall/calea/reset-counters-all/",
+    "label": "reset-counters-all",
+    "id": "cli-reference/ip/firewall/calea/reset-counters-all/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/ip/firewall/calea/reset-counters/",
+    "label": "reset-counters",
+    "id": "cli-reference/ip/firewall/calea/reset-counters/index"
+  },
+  {
     "href": "/docs/7.24/cli-reference/ip/firewall/connection/",
     "label": "connection",
     "id": "cli-reference/ip/firewall/connection/index"
@@ -3088,16 +3098,6 @@
     "href": "/docs/7.24/cli-reference/ip/firewall/service-port/",
     "label": "service-port",
     "id": "cli-reference/ip/firewall/service-port/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/ip/firewall/calea/reset-counters-all/",
-    "label": "reset-counters-all",
-    "id": "cli-reference/ip/firewall/calea/reset-counters-all/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/ip/firewall/calea/reset-counters/",
-    "label": "reset-counters",
-    "id": "cli-reference/ip/firewall/calea/reset-counters/index"
   },
   {
     "href": "/docs/7.24/cli-reference/ip/firewall/connection/tracking/",
@@ -5750,36 +5750,6 @@
     "id": "firewall-and-quality-of-service/firewall/index"
   },
   {
-    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/address-lists/",
-    "label": "Address-lists",
-    "id": "firewall-and-quality-of-service/firewall/address-lists/index"
-  },
-  {
-    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions/",
-    "label": "Common Firewall Matchers and Actions",
-    "id": "firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions/index"
-  },
-  {
-    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/filter/",
-    "label": "Filter",
-    "id": "firewall-and-quality-of-service/firewall/filter/index"
-  },
-  {
-    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/layer7/",
-    "label": "Layer7",
-    "id": "firewall-and-quality-of-service/firewall/layer7/index"
-  },
-  {
-    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/mangle/",
-    "label": "Mangle",
-    "id": "firewall-and-quality-of-service/firewall/mangle/index"
-  },
-  {
-    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/nat/",
-    "label": "NAT",
-    "id": "firewall-and-quality-of-service/firewall/nat/index"
-  },
-  {
     "href": "/docs/7.24/firewall-and-quality-of-service/packet-flow-in-routeros/",
     "label": "Packet Flow in RouterOS",
     "id": "firewall-and-quality-of-service/packet-flow-in-routeros/index"
@@ -5813,6 +5783,36 @@
     "href": "/docs/7.24/firewall-and-quality-of-service/user-guides/",
     "label": "User Guides",
     "id": "firewall-and-quality-of-service/user-guides/index"
+  },
+  {
+    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/address-lists/",
+    "label": "Address-lists",
+    "id": "firewall-and-quality-of-service/firewall/address-lists/index"
+  },
+  {
+    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions/",
+    "label": "Common Firewall Matchers and Actions",
+    "id": "firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions/index"
+  },
+  {
+    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/filter/",
+    "label": "Filter",
+    "id": "firewall-and-quality-of-service/firewall/filter/index"
+  },
+  {
+    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/layer7/",
+    "label": "Layer7",
+    "id": "firewall-and-quality-of-service/firewall/layer7/index"
+  },
+  {
+    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/mangle/",
+    "label": "Mangle",
+    "id": "firewall-and-quality-of-service/firewall/mangle/index"
+  },
+  {
+    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/nat/",
+    "label": "NAT",
+    "id": "firewall-and-quality-of-service/firewall/nat/index"
   },
   {
     "href": "/docs/7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/",
@@ -6705,6 +6705,21 @@
     "id": "user-guides/routing-and-networking-protocols/mpls/index"
   },
   {
+    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/multicast/",
+    "label": "Multicast",
+    "id": "user-guides/routing-and-networking-protocols/multicast/index"
+  },
+  {
+    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target/",
+    "label": "Route Distinguisher and Route Target",
+    "id": "user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target/index"
+  },
+  {
+    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/route-selection-and-filtering/",
+    "label": "Route Selection and Filtering",
+    "id": "user-guides/routing-and-networking-protocols/route-selection-and-filtering/index"
+  },
+  {
     "href": "/docs/7.24/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing/",
     "label": "EXP bit and MPLS Queuing",
     "id": "user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing/index"
@@ -6723,21 +6738,6 @@
     "href": "/docs/7.24/user-guides/routing-and-networking-protocols/mpls/vpls/",
     "label": "VPLS",
     "id": "user-guides/routing-and-networking-protocols/mpls/vpls/index"
-  },
-  {
-    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/multicast/",
-    "label": "Multicast",
-    "id": "user-guides/routing-and-networking-protocols/multicast/index"
-  },
-  {
-    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target/",
-    "label": "Route Distinguisher and Route Target",
-    "id": "user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target/index"
-  },
-  {
-    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/route-selection-and-filtering/",
-    "label": "Route Selection and Filtering",
-    "id": "user-guides/routing-and-networking-protocols/route-selection-and-filtering/index"
   },
   {
     "href": "/docs/7.24/user-guides/routing-and-networking-protocols/mpls/vpls/control-word/",

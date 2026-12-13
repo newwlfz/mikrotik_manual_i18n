@@ -2,7 +2,7 @@
 title: "Quick Guide - KNOT (r5)"
 slug: /quick-guide-knot-r5
 source: https://manual.mikrotik.com/hardware/quick-guide-knot-r5
-captured_at: '2026-12-12T06:29:58.233Z'
+captured_at: '2026-12-13T06:55:57.689Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-knot-r5-2a5384cb7dafdf7cb439ed3af4bd97a0.pdf" target="_blank" rel="noopener">PDF file</a>.

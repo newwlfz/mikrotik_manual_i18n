@@ -2,7 +2,7 @@
 title: "Quick Guide G6"
 slug: /quick-guide-g6
 source: https://manual.mikrotik.com/hardware/quick-guide-g6
-captured_at: '2026-12-12T06:29:58.233Z'
+captured_at: '2026-12-13T06:55:57.689Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g6-2823f341ac7ca86288738f12bdd50576.pdf" target="_blank" rel="noopener">PDF file</a>.

@@ -2,7 +2,7 @@
 title: "Quick Guide G19-a - LTE mini PCIe card series"
 slug: /quick-guide-g19-lte-mini-pcie-card
 source: https://manual.mikrotik.com/hardware/quick-guide-g19-lte-mini-pcie-card
-captured_at: '2026-12-12T06:29:58.233Z'
+captured_at: '2026-12-13T06:55:57.689Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g19-lte-mini-pcie-card-7cd091b93efa57921610c6094963a125.pdf" target="_blank" rel="noopener">PDF file</a>.
