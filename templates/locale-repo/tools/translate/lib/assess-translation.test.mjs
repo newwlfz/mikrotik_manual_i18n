@@ -94,6 +94,54 @@ test('a good zh translation is accepted', () => {
   assert.equal(verdict.reason, null);
 });
 
+test('a translated bold-label heading is accepted', () => {
+  // Regression: `**…**` made the whole token identifier-like, so the Chinese
+  // inside it was discarded and a genuine translation was rejected.
+  const verdict = zh(
+    '### **Parameters asked during the setup process**',
+    '### **设置过程中询问的参数**',
+  );
+  assert.equal(verdict.ok, true, JSON.stringify(verdict.metrics));
+  assert.equal(verdict.reason, null);
+  assert.ok(verdict.metrics.output_script_chars > 0);
+});
+
+test('a translated bold sentence is accepted', () => {
+  const verdict = zh(
+    '**Here are the necessary configuration options on your MikroTik router.**',
+    '**以下是您的 MikroTik 路由器上所需的配置选项。**',
+  );
+  assert.equal(verdict.ok, true, JSON.stringify(verdict.metrics));
+});
+
+test('zh text inside a technical token is still counted as translated', () => {
+  // The target text is glued to an identifier by full-width punctuation:
+  // dropping the whole token would hide that the answer was translated.
+  const verdict = zh(
+    '- **128k** - rx-rate=128000, tx-rate=128000(no bursts).',
+    '- **128k** - rx-rate=128000, tx-rate=128000（无突发）。',
+  );
+  assert.equal(verdict.ok, true, JSON.stringify(verdict.metrics));
+  assert.ok(verdict.metrics.output_script_chars > 0);
+});
+
+test('an echoed bold label is still rejected', () => {
+  const source = '**Common server variables:**';
+  const verdict = zh(source, source);
+  assert.equal(verdict.ok, false);
+  assert.equal(verdict.reason, 'echo');
+});
+
+test('an English reflow of a bold heading is still rejected', () => {
+  const verdict = zh(
+    '### **Parameters asked during the setup process**',
+    '### **Parameters asked during setup**',
+  );
+  assert.equal(verdict.ok, false);
+  assert.equal(verdict.reason, 'not_translated');
+  assert.equal(verdict.metrics.output_script_chars, 0);
+});
+
 test('a good German translation is accepted', () => {
   const verdict = assessTranslation({
     source: 'The bridge forwards packets between interfaces.',

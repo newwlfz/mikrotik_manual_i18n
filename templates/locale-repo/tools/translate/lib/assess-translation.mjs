@@ -236,6 +236,12 @@ function proseOnly(text) {
 function isIdentifierToken(raw) {
   const token = String(raw).replace(/^[("'“”‘’[\]{}<>.,;:!?]+|[)"'“”‘’[\]{}<>.,;:!?]+$/g, '');
   if (!token) return false;
+  // A token that carries non-ASCII text is language, not notation. A translated
+  // bold label (`**常用服务器变量：**`) or a translated unit glued to an
+  // identifier (`rx-rate=128000（无突发）`) would otherwise be dropped whole as
+  // "identifier-like" because of the `*` or `=` around it, hiding the target
+  // script and rejecting a genuine translation as `not_translated`.
+  if (/[^\x00-\x7F]/.test(token)) return false;
   if (/^\d/.test(token)) return true;
   if (/\d/.test(token) && /[A-Za-z]/.test(token)) return true;
   if (/[_/\\@#$%^&*+=~|]/.test(token)) return true;

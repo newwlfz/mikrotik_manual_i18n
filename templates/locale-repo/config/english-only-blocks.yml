@@ -67,3 +67,18 @@ prefixes:
   # Acronym pair kept verbatim as a heading; no Chinese wording exists for it.
   - '## CGNAT（NAT444）'
   - 'CGNAT（NAT444）'
+  # Bare identifier lists: RouterOS property names, MIB names, dotted field
+  # names, disk/controller types and product names. They are notation, not
+  # English prose, so a translator has nothing to render; leaving them queued
+  # made the model answer with the same English list on every batch and the
+  # page pend forever (`model-kept-english-after-retry`). Prefixes are matched
+  # against the start of the block, so one entry covers the whole list.
+  - '- dst-mac-address - mac-protocol'
+  - '- dst-port - src-port'
+  - '- arp-ping - address - src-address'
+  - '- source.ip - source.port'
+  - 'MIKROTIK-MIB MIB-2 HOST-RESOURCES-MIB'
+  - '* input-last-notification * limit-exceeded'
+  - '- IDE - SCSI'
+  - '- IDE - VMware Paravirtual SCSI'
+  - '- Amazon Web Services (AWS) - Google Cloud Platform (GCP)'
