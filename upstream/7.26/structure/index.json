@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "version": "7.26",
-  "generated_at": "2026-12-14T07:02:55.701Z",
+  "generated_at": "2026-12-14T18:33:44.000Z",
   "source_manifest": "upstream/7.26/manifest.json",
   "totals": {
     "pages": 1513,
@@ -454,8 +454,8 @@
     },
     {
       "local_path": "bridging-and-switching.md",
-      "md_sha256": "952e68149e79c647d2ac969569fcc28e1dba2c13bfe8ac8a04e47140758871b8",
-      "html_sha256": "d167c5b8e58f5e6c2c468c00b68608ce0465c0b1241f4b9e587fb7105fe2fe65",
+      "md_sha256": "000cad46cef63f639a5b50fb96e1d7bdcf0772db591f095b66f2b8c596d43ea6",
+      "html_sha256": "448733a6d0328ef2f139b565f3fb310608c94d34df14ea300007cae3a1975b22",
       "body": {
         "html": {
           "lists": 16,
@@ -10695,8 +10695,8 @@
     },
     {
       "local_path": "cli-reference/interface/bridge.md",
-      "md_sha256": "95161c7fcb7d3b80bae8b37f08a74803097ed96760a28d7aea804da3240e44f2",
-      "html_sha256": "6c6c7aa061db9a65bce251b798ff8e27a1c421500285c39c99886c7caac9c01d",
+      "md_sha256": "ddf760f931f2137c386259d8d252f1a7acb1d49deb8fff49e64e62d73e9a428d",
+      "html_sha256": "3ce6e5a73162b20e5eeccaa98da6c7dcc4ac108205b2a45542a56544783366a1",
       "body": {
         "html": {
           "lists": 0,
@@ -63440,8 +63440,8 @@
     },
     {
       "local_path": "high-availability-solutions/multi-chassis-link-aggregation-group.md",
-      "md_sha256": "02cea191168be8649b7f82116b67cc9a69bb70c951a9c7f945c2b416d7a1353c",
-      "html_sha256": "7eee9878fb6055156842d4d5411ad0b686f6cafd93c3d81011b3832e1ef317ba",
+      "md_sha256": "a0beb0333f2b5ea8df1db7a701cb9e07af4a973de7a208041845ac6d4fdec21a",
+      "html_sha256": "e9a2a5c796581183178a2a61e0c718d44dc7a6ac00a17bca1d803e9428969825",
       "body": {
         "html": {
           "lists": 1,
@@ -63450,7 +63450,7 @@
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 45,
+          "code": 47,
           "wideTables": 0
         },
         "md": {
@@ -68477,8 +68477,8 @@
     },
     {
       "local_path": "system-information-and-utilities/device-mode.md",
-      "md_sha256": "96fbbf42f1c1ea27ccd25ef397a8c6eb288fcdcf4af014b3236c0f7abbcca566",
-      "html_sha256": "c6e88bd2e389090d90af8adb4a7b3b1cf744fca6a7c0d10077ff9b3538d72f79",
+      "md_sha256": "0b2da0dd690cc0d3a316c359c6c69967a8133bf311b88412d00f89c4fab25044",
+      "html_sha256": "c3a20a53095cd8a4eb123cac5c661d7c2ce3743cb70c8315387d8d318981204d",
       "body": {
         "html": {
           "lists": 3,

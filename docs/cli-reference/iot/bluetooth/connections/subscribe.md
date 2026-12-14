@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/iot/bluetooth/connections/subscribe"
 sidebar_position: 6
 title: "subscribe"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/subscribe
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 -----------

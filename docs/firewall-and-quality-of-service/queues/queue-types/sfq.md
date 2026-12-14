@@ -8,7 +8,7 @@ tags:
   - 'queues'
   - 'queue-types'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/sfq
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 Stochastic Fairness Queuing (SFQ) sorts packets into flows and lets the flows take turns. One flow that sends much data does not take the whole rate from the other flows.

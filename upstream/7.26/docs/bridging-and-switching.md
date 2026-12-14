@@ -45,7 +45,7 @@ Flags: R - RUNNING
     vlan-filtering=no dhcp-snooping=no dhcpv6-snooping=no ra-guard=no
     port-cost-mode=long max-learned-entries=auto mlag-peer-port=none
     mlag-priority=128 mlag-heartbeat=5s mlag-init-delay=1m
-    mlag-lacp-fallback=yes current-mac=DC:2C:6E:8C:D2:C3 current-mac-src=3
+    mlag-lacp-fallback=no current-mac=DC:2C:6E:8C:D2:C3 current-mac-src=3
 ```
 
 ### Bridge Monitoring

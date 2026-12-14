@@ -8,7 +8,7 @@ tags:
   - 'cpu'
   - 'hardware'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 The [`/system/resource`](../../cli-reference/system/resource/) menu shows the overall resource usage and identity of the router: uptime, version, memory, disk, CPU model, architecture and the bad-block percentage of the NAND. All values are read-only.

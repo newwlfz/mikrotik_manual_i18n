@@ -6,7 +6,7 @@ description: 'Dude is a legacy network management tool discontinued by MikroTik,
 tags:
   - 'dude'
 source: https://manual.mikrotik.com/docs/management-tools/dude
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 Please be advised that development of Dude has been officially discontinued, and the software is now classified as legacy. It is provided on an “as-is” basis, and no further updates or enhancements are planned for the foreseeable future. Users are encouraged to exercise their own discretion when utilizing this software.

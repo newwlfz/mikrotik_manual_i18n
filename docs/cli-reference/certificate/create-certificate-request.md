@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/certificate/create-certificate-request"
 sidebar_position: 7
 title: "create-certificate-request"
 source: https://manual.mikrotik.com/docs/cli-reference/certificate/create-certificate-request
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 -----------

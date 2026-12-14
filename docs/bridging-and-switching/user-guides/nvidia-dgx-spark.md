@@ -8,7 +8,7 @@ tags:
   - 'pfc'
   - 'mtu'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/nvidia-dgx-spark
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 NVIDIA DGX Spark is a desktop AI computer with 128 GB of memory. Connect several units into a cluster to run a model too large for one unit, or to share a local AI assistant with a team. A model that fits on one unit can also answer faster when several units share the work.

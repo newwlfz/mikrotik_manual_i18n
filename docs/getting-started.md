@@ -5,7 +5,7 @@ description: 'Getting Started: connect to a new MikroTik router, set up internet
 tags:
   - 'first-time-configuration'
 source: https://manual.mikrotik.com/docs/getting-started
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 These pages bring a new router into service and keep the base system maintained. If you have a new MikroTik router, start with [First Time Configuration](/docs/getting-started/first-time-configuration): it shows how to connect to the router and log in, then how to set up internet access.

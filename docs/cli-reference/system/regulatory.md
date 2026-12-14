@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/regulatory"
 sidebar_position: 22
 title: "regulatory"
 source: https://manual.mikrotik.com/docs/cli-reference/system/regulatory
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 -----------

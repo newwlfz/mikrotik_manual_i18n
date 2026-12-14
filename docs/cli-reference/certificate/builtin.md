@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/certificate/builtin"
 sidebar_position: 4
 title: "builtin"
 source: https://manual.mikrotik.com/docs/cli-reference/certificate/builtin
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 -----------

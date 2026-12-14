@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/kid-control/resume"
 sidebar_position: 3
 title: "resume"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/kid-control/resume
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 -----------

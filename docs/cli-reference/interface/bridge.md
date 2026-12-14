@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/bridge"
 title: "bridge"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/bridge
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 -----------
@@ -204,7 +204,7 @@ Default: 1 minute.
 </ArgTableRow>
 <ArgTableRow arg="mlag-lacp-fallback" typ="bool">
 Specify what happens to the LACP system ID of dual-connected (MLAG) bonds when the MLAG peer link is lost. When set to `yes`, the bond reverts to its own LACP system ID. When set to `no`, the bond keeps the MLAG system ID, which prevents the LACP partner from renegotiating the bond when one MLAG node reboots or its peer link fails.  
-Default: yes.
+Default: no.
 </ArgTableRow>
 </ArgTable>
 

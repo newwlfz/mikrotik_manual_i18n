@@ -8,7 +8,7 @@ tags:
   - 'packet-matching'
   - 'hashing'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/per-connection-classifier
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 The per connection classifier (PCC) is a firewall matcher that divides connections into groups and keeps all packets of a connection in the same group. Its most common use is to share the connections of a network between two or more internet links.

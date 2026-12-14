@@ -7,7 +7,7 @@ tags:
   - 'wifi'
   - 'ap-configuration'
 source: https://manual.mikrotik.com/docs/wireless/wifi/configuring-outdoor-cpe-to-ap-links
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 **Package:** `wifi-qcom`

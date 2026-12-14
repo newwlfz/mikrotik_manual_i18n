@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/port-isolation"
 sidebar_position: 15
 title: "port-isolation"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/port-isolation
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 -----------

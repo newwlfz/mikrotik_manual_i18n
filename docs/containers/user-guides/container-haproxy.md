@@ -8,7 +8,7 @@ tags:
   - 'container'
   - 'https'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-haproxy
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 [HAProxy](https://www.haproxy.org/) is a reverse proxy and load balancer. In a container, it sits between users and the services that other containers run, so that those services are not exposed to the network directly. HAProxy can also terminate HTTPS for them.

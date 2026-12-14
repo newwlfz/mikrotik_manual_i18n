@@ -8,7 +8,7 @@ tags:
   - 'port-knocking'
   - 'security'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/port-knocking
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 Every public IP address is scanned constantly, by bots and by services such as Shodan, and anyone can use the results to try brute-force attacks or known exploits against the open ports. Port knocking keeps the ports closed instead: the router only watches for connection attempts to a secret sequence of ports. A client that knocks on the right ports in the right order is added to the `secured` address list, and the firewall accepts its connections.

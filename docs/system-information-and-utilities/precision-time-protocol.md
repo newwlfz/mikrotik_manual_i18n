@@ -8,7 +8,7 @@ tags:
   - 'precision-time-protocol'
   - 'ieee-1588'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/precision-time-protocol
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 The Precision Time Protocol (PTP, IEEE 1588-2008, also known as PTPv2) synchronizes clocks across a local network, which matters in telecommunications, broadcast, audio production and industrial automation. MikroTik's implementation features:

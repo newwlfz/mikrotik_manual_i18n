@@ -6,7 +6,7 @@ description: 'RouterOS runs routing tasks such as FIB updates, routing protocols
 tags:
   - 'routing'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-protocol-multi-core-support
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 RouterOS splits the routing work into tasks that run in separate processes, so that they can use more than one CPU

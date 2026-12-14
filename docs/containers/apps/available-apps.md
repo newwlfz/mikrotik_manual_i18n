@@ -4,7 +4,7 @@ sidebar_position: 1
 title: "List of available Apps"
 description: 'Reference list of the container apps in the RouterOS app catalog, with a short description of each and the CPU architectures it supports.'
 source: https://manual.mikrotik.com/docs/containers/apps/available-apps
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 This page lists the apps of the RouterOS [Apps](/docs/containers) catalog. The router shows only the apps that support its CPU architecture, so the list in `/app` is shorter on some devices. The architecture of a device is shown as `architecture-name` in `/system/resource`. To see the catalog on your router, run `/app/print`.

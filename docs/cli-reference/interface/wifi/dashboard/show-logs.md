@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/dashboard/show-logs"
 sidebar_position: 3
 title: "show-logs"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/dashboard/show-logs
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 -----------

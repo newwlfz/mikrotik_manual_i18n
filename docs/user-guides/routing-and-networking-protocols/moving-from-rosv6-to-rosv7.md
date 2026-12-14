@@ -9,7 +9,7 @@ tags:
   - 'rip'
   - 'routing'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 This page describes what works differently in RouterOS v7 routing compared with v6, and how the v7

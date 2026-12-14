@@ -6,7 +6,7 @@ description: 'RouterOS includes a built-in SSH server and client. The server is 
 tags:
   - 'ssh'
 source: https://manual.mikrotik.com/docs/management-tools/ssh
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 RouterOS provides an SSH (SSH v2) server for managing the router remotely, and an SSH client for connecting from the router to other devices. It has two client commands: [`/system/ssh`](../../cli-reference/system/ssh/) for interactive sessions and manual commands, and [`/system/ssh-exec`](../../cli-reference/system/ssh-exec/) for non-interactive use in scripts and the scheduler.

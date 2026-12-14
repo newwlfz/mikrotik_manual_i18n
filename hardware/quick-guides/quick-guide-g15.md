@@ -2,7 +2,7 @@
 title: "Quick Guide G15"
 slug: /quick-guide-g15
 source: https://manual.mikrotik.com/hardware/quick-guide-g15
-captured_at: '2026-12-14T07:00:03.003Z'
+captured_at: '2026-12-14T18:31:13.938Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g15-5c2db6b2685a81f7583aaa68e47780b9.pdf" target="_blank" rel="noopener">PDF file</a>.

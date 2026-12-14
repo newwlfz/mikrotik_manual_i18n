@@ -2,7 +2,7 @@
 title: "LHG XL 5 ac"
 slug: /lhg-xl-5-ac
 source: https://manual.mikrotik.com/hardware/lhg-xl-5-ac
-captured_at: '2026-12-14T07:00:03.003Z'
+captured_at: '2026-12-14T18:31:13.938Z'
 ---
 
 ![LHG XL 5 ac](/img/ec158eb4a218ea81.jpg)

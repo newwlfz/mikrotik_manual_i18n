@@ -6,7 +6,7 @@ tags:
   - 'dhcp'
   - 'dhcpv6'
 source: https://manual.mikrotik.com/docs/network-management/dhcp
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 Dynamic Host Configuration Protocol (DHCP) assigns IP addresses and other network settings to hosts automatically, so they do not need to be configured by hand. A DHCP server manages a range of addresses and leases them to clients for a limited time, together with settings such as the subnet mask, default gateway and DNS servers.

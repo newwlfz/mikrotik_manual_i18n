@@ -2,7 +2,7 @@
 title: "LtAP mini"
 slug: /ltap-mini
 source: https://manual.mikrotik.com/hardware/ltap-mini
-captured_at: '2026-12-14T07:00:03.003Z'
+captured_at: '2026-12-14T18:31:13.938Z'
 ---
 
 ![LtAP mini](/img/ef26d7a069bd38f5.jpg)

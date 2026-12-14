@@ -9,7 +9,7 @@ tags:
   - 'cli'
   - 'api'
 source: https://manual.mikrotik.com/docs/developer-guides/scripting/console-inspect
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 The `/console/inspect` command returns the data the console uses for command completion, syntax highlighting, and built-in help. Scripts and external tools use it to discover menus, commands, arguments, and value types, or to check a command line before running it. The same data is available over the REST API at `/rest/console/inspect`.

@@ -2,7 +2,7 @@
 title: "hEX"
 slug: /hex
 source: https://manual.mikrotik.com/hardware/hex
-captured_at: '2026-12-14T07:00:03.003Z'
+captured_at: '2026-12-14T18:31:13.938Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/hex-5ce47cc07e4ed55188b488ead943dbb2.pdf" target="_blank" rel="noopener">PDF file</a>.

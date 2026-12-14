@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/app/network"
 sidebar_position: 3
 title: "network"
 source: https://manual.mikrotik.com/docs/cli-reference/app/network
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 -----------

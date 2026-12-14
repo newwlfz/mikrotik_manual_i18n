@@ -8,7 +8,7 @@ tags:
   - 'authentication'
   - 'authorization'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/user-manager
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 User Manager is a RADIUS server that runs on RouterOS. It keeps one user database for many routers, and each router asks it to authenticate users with the [RADIUS](/docs/authentication-authorization-accounting/radius) client. DHCP, [Dot1X](/docs/authentication-authorization-accounting/dot1x), HotSpot, IPsec, [PPP](/docs/authentication-authorization-accounting/ppp-aaa), wireless and the router login can use it.

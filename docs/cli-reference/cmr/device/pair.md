@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/cmr/device/pair"
 sidebar_position: 3
 title: "pair"
 source: https://manual.mikrotik.com/docs/cli-reference/cmr/device/pair
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 -----------

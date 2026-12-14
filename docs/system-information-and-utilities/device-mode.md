@@ -6,7 +6,7 @@ description: 'Device-mode restricts RouterOS features to protect the router from
 tags:
   - 'device-mode'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 The **device-mode** limits access to specific configuration options. It protects the router and the network from attackers who gain unauthorized access and use the device as a gateway to attack other networks.
@@ -18,7 +18,7 @@ Check the current settings in the [`/system/device-mode`](../../cli-reference/sy
 ```ros
 [admin@MikroTik] > /system/device-mode/print 
                  mode: advanced     
-     allowed-versions: 7.13+,6.49.8+
+     allowed-versions: 7.24.4..7.*,7.23.7..7.23.*,6.49.22..6.49.*
               flagged: no           
      flagging-enabled: yes          
             scheduler: yes          
@@ -88,7 +88,7 @@ A command that specifies `mode` replaces the entire device-mode configuration: a
 -- reboot --
 [admin@MikroTik] > /system/device-mode/print config
               mode: home
-  allowed-versions: 7.13+,6.49.8+
+  allowed-versions: 7.24.4..7.*,7.23.7..7.23.*,6.49.22..6.49.*
              fetch: yes
              email: yes
 [admin@MikroTik] > /system/device-mode/update mode=advanced sniffer=no
@@ -96,7 +96,7 @@ A command that specifies `mode` replaces the entire device-mode configuration: a
 -- reboot --
 [admin@MikroTik] > /system/device-mode/print config
               mode: advanced
-  allowed-versions: 7.13+,6.49.8+
+  allowed-versions: 7.24.4..7.*,7.23.7..7.23.*,6.49.22..6.49.*
            sniffer: no
 ```
 
@@ -108,7 +108,7 @@ The `fetch` and `email` overrides are gone, because the second mode change repla
 -- reboot --
 [admin@MikroTik] > /system/device-mode/print config
               mode: advanced
-  allowed-versions: 7.13+,6.49.8+
+  allowed-versions: 7.24.4..7.*,7.23.7..7.23.*,6.49.22..6.49.*
            sniffer: no
            hotspot: no
 ```
@@ -118,7 +118,7 @@ A disabled feature rejects interactive commands:
 ```ros
 [admin@MikroTik] > /system/device-mode/print config
               mode: advanced
-  allowed-versions: 7.13+,6.49.8+
+  allowed-versions: 7.24.4..7.*,7.23.7..7.23.*,6.49.22..6.49.*
            sniffer: no
            hotspot: no
 [admin@MikroTik] > /tool/sniffer/quick 

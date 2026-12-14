@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/gre6"
 sidebar_position: 11
 title: "gre6"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/gre6
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 -----------

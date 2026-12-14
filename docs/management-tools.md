@@ -7,7 +7,7 @@ tags:
   - 'ssh'
   - 'winbox'
 source: https://manual.mikrotik.com/docs/management-tools
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 Management tools documentation covers RouterOS administration interfaces and utilities such as WinBox, WebFig, SSH, RoMON, Dude, Quick Set, FlashFig, branding, and mobile apps. Use this section to manage, access, and customize RouterOS devices.

@@ -6,7 +6,7 @@ description: 'netinstall-cli is the Linux command-line version of Netinstall: pr
 tags:
   - 'netinstall'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/netinstall/netinstall-linux
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 `netinstall-cli` is the Linux version of [Netinstall](/docs/getting-started/installation-and-upgrade), a command-line program with almost the

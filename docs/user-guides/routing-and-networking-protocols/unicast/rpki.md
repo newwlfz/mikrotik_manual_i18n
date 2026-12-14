@@ -8,7 +8,7 @@ tags:
   - 'bgp'
   - 'aspa'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/rpki
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 Resource Public Key Infrastructure (RPKI) lets the holder of an IP address block publish which

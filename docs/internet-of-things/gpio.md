@@ -6,7 +6,7 @@ tags:
   - 'gpio'
   - 'iot'
 source: https://manual.mikrotik.com/docs/internet-of-things/gpio
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 ***note**: In order to access GPIO settings, make sure that the **iot** [package](../../getting-started/installation-and-upgrade/packages/) is installed beforehand.*

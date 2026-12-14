@@ -8,7 +8,7 @@ tags:
   - 'bridge-configuration'
   - 'stp'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/multi-chassis-link-aggregation-group
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 ## Introduction
@@ -200,9 +200,9 @@ add mode=802.3ad name=bond1 slaves=sfp-sfpplus1,sfp-sfpplus2 lacp-rate=1sec
 
 There are several MLAG related settings and monitoring options: [`mlag-heartbeat`](/docs/cli-reference/interface/bridge#mlag-heartbeat), [`mlag-init-delay`](/docs/cli-reference/interface/bridge#mlag-init-delay), [`mlag-lacp-fallback`](/docs/cli-reference/interface/bridge#mlag-lacp-fallback), [`mlag-peer-port`](/docs/cli-reference/interface/bridge#mlag-peer-port), [`mlag-priority`](/docs/cli-reference/interface/bridge#mlag-priority) from `interface/bridge` menu and [`mlag-id`](/docs/high-availability-solutions/bonding#mlag-id) from `interface/bonding` menu.
 
-By default, MLAG uses the elected primary node's system ID as the shared system ID for both the RSTP bridge ID and the LACP system ID of dual-connected bonds. If the primary node reboots, the remaining secondary node reverts its bonds to its own LACP system IDs (see [`mlag-lacp-fallback`](/docs/cli-reference/interface/bridge#mlag-lacp-fallback)). The LACP partner must then renegotiate the bond, causing brief packet loss.
+By default, MLAG uses the elected primary node's system ID as the shared system ID for both the RSTP bridge ID and the LACP system ID of dual-connected bonds. If the primary node reboots, the remaining secondary node keeps the shared MLAG system ID, so the LACP partner does not have to renegotiate the bond. Set [`mlag-lacp-fallback`](/docs/cli-reference/interface/bridge#mlag-lacp-fallback) to `yes` to make the secondary revert its bonds to its own LACP system IDs instead, which makes the LACP partner renegotiate the bond. The primary node must rejoin the cluster to restore the shared system ID.
 
-Consider setting `mlag-lacp-fallback=no` to keep the shared MLAG system ID after the peer link is lost, avoiding LACP renegotiation. The primary node must rejoin the cluster to restore the shared system ID.
+With the default `mlag-lacp-fallback=no`, a peer-link failure leaves the hosts sending traffic to the secondary, even though it can no longer reach the rest of the network through the peer. `mlag-lacp-fallback=yes` avoids that, at the cost of the LACP renegotiation.
 
 When a node joins or rejoins the cluster, its dual-connected bond slaves stay out of the 802.3ad bond until the MLAG system ID syncs with the peer. [`mlag-init-delay`](/docs/cli-reference/interface/bridge#mlag-init-delay) controls how long the slaves stay excluded after reboot, preventing the bond from briefly activating with a local system ID.
 

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/dscp-to-dscp"
 sidebar_position: 3
 title: "dscp-to-dscp"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/dscp-to-dscp
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 -----------

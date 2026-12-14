@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/hotspot/ip-binding"
 sidebar_position: 4
 title: "ip-binding"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/ip-binding
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 -----------

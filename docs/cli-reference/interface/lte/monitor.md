@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/lte/monitor"
 sidebar_position: 6
 title: "monitor"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/lte/monitor
-captured_at: '2026-12-12T06:29:57.689Z'
+captured_at: '2026-12-14T18:31:13.511Z'
 ---
 
 -----------
