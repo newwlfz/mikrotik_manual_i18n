@@ -2,7 +2,7 @@
 title: "GPERx6"
 slug: /gperx6
 source: https://manual.mikrotik.com/hardware/gperx6
-captured_at: '2026-12-13T17:00:40.079Z'
+captured_at: '2026-12-14T07:00:03.003Z'
 ---
 
 ![GPERx6](/img/aee53463176c788e.jpg)

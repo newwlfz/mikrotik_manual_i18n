@@ -2,7 +2,7 @@
 title: "Quick Guide G5"
 slug: /quick-guide-g5
 source: https://manual.mikrotik.com/hardware/quick-guide-g5
-captured_at: '2026-12-13T17:00:40.079Z'
+captured_at: '2026-12-14T07:00:03.003Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g5-e3c8f5894b9befc8f7731e5680f3a352.pdf" target="_blank" rel="noopener">PDF file</a>.

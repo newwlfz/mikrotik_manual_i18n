@@ -2,7 +2,7 @@
 title: "Chateau LTE18 ax"
 slug: /chateau-lte18-ax
 source: https://manual.mikrotik.com/hardware/chateau-lte18-ax
-captured_at: '2026-12-13T17:00:40.079Z'
+captured_at: '2026-12-14T07:00:03.003Z'
 ---
 
 ![Chateau LTE18 ax](/img/38e74cc92402c55b.jpg)

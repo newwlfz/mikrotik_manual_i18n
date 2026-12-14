@@ -2,7 +2,7 @@
 title: "CRS804-4DDQ-hRM"
 slug: /crs804-4ddq-hrm
 source: https://manual.mikrotik.com/hardware/crs804-4ddq-hrm
-captured_at: '2026-12-13T17:00:40.079Z'
+captured_at: '2026-12-14T07:00:03.003Z'
 ---
 
 ![CRS804 DDQ](/img/061c0cdafc4d6be6.jpg)

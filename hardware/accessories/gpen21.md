@@ -2,7 +2,7 @@
 title: "GPEN21"
 slug: /gpen21
 source: https://manual.mikrotik.com/hardware/gpen21
-captured_at: '2026-12-13T17:00:40.079Z'
+captured_at: '2026-12-14T07:00:03.003Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/gpen21-f11734562c252e75353ee732b1f4b616.pdf" target="_blank" rel="noopener">PDF file</a>.

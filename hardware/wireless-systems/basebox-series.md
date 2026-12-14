@@ -2,7 +2,7 @@
 title: "BaseBox-series"
 slug: /basebox-series
 source: https://manual.mikrotik.com/hardware/basebox-series
-captured_at: '2026-12-13T17:00:40.079Z'
+captured_at: '2026-12-14T07:00:03.003Z'
 ---
 
 ![BaseBox-series](/img/715fc30cd77673f2.jpg)

@@ -2,7 +2,7 @@
 title: "CRS304-4XG-IN"
 slug: /crs304-4xg-in
 source: https://manual.mikrotik.com/hardware/crs304-4xg-in
-captured_at: '2026-12-13T17:00:40.079Z'
+captured_at: '2026-12-14T07:00:03.003Z'
 ---
 
 ![CRS304-4XG-IN](/img/def6acc060d0060a.jpg)

@@ -2,7 +2,7 @@
 title: "ROSE Data Server"
 slug: /rose-data-server
 source: https://manual.mikrotik.com/hardware/rose-data-server
-captured_at: '2026-12-13T17:00:40.079Z'
+captured_at: '2026-12-14T07:00:03.003Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/rose-data-server-cfc3682039f5697828ed466251ecc33f.pdf" target="_blank" rel="noopener">PDF file</a>.

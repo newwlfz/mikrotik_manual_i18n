@@ -2,7 +2,7 @@
 title: "Chateau LTE12"
 slug: /chateau-lte12
 source: https://manual.mikrotik.com/hardware/chateau-lte12
-captured_at: '2026-12-13T17:00:40.079Z'
+captured_at: '2026-12-14T07:00:03.003Z'
 ---
 
 ![Chateau LTE12](/img/917e5b584a337097.jpg)

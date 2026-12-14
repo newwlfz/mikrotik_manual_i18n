@@ -2,7 +2,7 @@
 title: "Quick Guide - LDF LTE6 kit"
 slug: /quick-guide-ldf-lte6-kit
 source: https://manual.mikrotik.com/hardware/quick-guide-ldf-lte6-kit
-captured_at: '2026-12-13T17:00:40.079Z'
+captured_at: '2026-12-14T07:00:03.003Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-ldf-lte6-kit-012e4599b9dad3b7630b6ed8faca61e3.pdf" target="_blank" rel="noopener">PDF file</a>.

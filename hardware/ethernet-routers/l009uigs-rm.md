@@ -2,7 +2,7 @@
 title: "L009UiGS-RM"
 slug: /l009uigs-rm
 source: https://manual.mikrotik.com/hardware/l009uigs-rm
-captured_at: '2026-12-13T17:00:40.079Z'
+captured_at: '2026-12-14T07:00:03.003Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/l009uigs-rm-3b1258237c3b33f182907e8a159863fa.pdf" target="_blank" rel="noopener">PDF file</a>.

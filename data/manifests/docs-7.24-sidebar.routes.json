@@ -6770,26 +6770,6 @@
     "id": "user-guides/routing-and-networking-protocols/unicast/bgp/index"
   },
   {
-    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/",
-    "label": "Understanding BGP",
-    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/index"
-  },
-  {
-    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/",
-    "label": "Peering Sessions",
-    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/index"
-  },
-  {
-    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection/",
-    "label": "Nexthop Selection",
-    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection/index"
-  },
-  {
-    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/faq/",
-    "label": "FAQ",
-    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/faq/index"
-  },
-  {
     "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/evpn/",
     "label": "EVPN",
     "id": "user-guides/routing-and-networking-protocols/unicast/evpn/index"
@@ -6813,6 +6793,26 @@
     "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/rpki/",
     "label": "RPKI",
     "id": "user-guides/routing-and-networking-protocols/unicast/rpki/index"
+  },
+  {
+    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/",
+    "label": "Understanding BGP",
+    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/index"
+  },
+  {
+    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/",
+    "label": "Peering Sessions",
+    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/index"
+  },
+  {
+    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection/",
+    "label": "Nexthop Selection",
+    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection/index"
+  },
+  {
+    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/faq/",
+    "label": "FAQ",
+    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/faq/index"
   },
   {
     "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf/",

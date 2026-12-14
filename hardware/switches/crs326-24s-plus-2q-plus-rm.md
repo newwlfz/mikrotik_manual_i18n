@@ -2,7 +2,7 @@
 title: "CRS326-24S+2Q+RM"
 slug: /crs326-24s-plus-2q-plus-rm
 source: https://manual.mikrotik.com/hardware/crs326-24s-plus-2q-plus-rm
-captured_at: '2026-12-13T17:00:40.079Z'
+captured_at: '2026-12-14T07:00:03.003Z'
 ---
 
 ![CRS326-24S+2Q+RM front panel with 24 SFP+ ports and two QSFP+ ports](/img/9ab3febba35a1f79.webp)

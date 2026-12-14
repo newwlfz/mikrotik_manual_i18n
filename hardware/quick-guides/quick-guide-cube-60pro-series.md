@@ -2,7 +2,7 @@
 title: "Quick Guide - Cube 60Pro Series"
 slug: /quick-guide-cube-60pro-series
 source: https://manual.mikrotik.com/hardware/quick-guide-cube-60pro-series
-captured_at: '2026-12-13T17:00:40.079Z'
+captured_at: '2026-12-14T07:00:03.003Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-cube-60pro-series-4f9e206cd2eeed68bef4bb00fca90fa8.pdf" target="_blank" rel="noopener">PDF file</a>.
