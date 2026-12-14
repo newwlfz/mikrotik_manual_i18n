@@ -13,14 +13,21 @@
  *   - `available: false`, the default locale and an invalid `repo` are skipped,
  *     and duplicate repositories are deduped;
  *   - an unreadable registry still degrades to no targets with a warning, and
- *     never to a hard-coded locale list.
+ *     never to a hard-coded locale list;
+ *   - the LLM configuration is re-read from the repository variables every
+ *     round: a model changed mid-run dispatches in the next round, an unchanged
+ *     configuration does not dispatch, a failing variables API falls back to
+ *     the job-start env values without crashing, and the 24 h dedupe window
+ *     still suppresses a dispatch right after a successful sync.
  *
  * Run from the hub root:
  *   node --test tools/ci/heartbeat-targets.test.mjs
  */
 
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
+import {createRequire} from 'node:module';
 import path from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
@@ -31,6 +38,8 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WORKFLOW = path.join(HERE, '../../.github/workflows/heartbeat.yml');
 const SELF = 'newwlfz/mikrotik_manual_i18n';
 const ZH = 'newwlfz/mikrotik_manual_zh_hans';
+// github-script exposes `require`; the ESM test file has to build one.
+const require = createRequire(import.meta.url);
 
 /** The inline heartbeat program, exactly as shipped in the workflow. */
 function heartbeatScript() {
@@ -63,6 +72,14 @@ const EN_AND_ZH = {
 const encode = (value) =>
   Buffer.from(typeof value === 'string' ? value : JSON.stringify(value)).toString('base64');
 
+/** The sync workflow's fingerprint format: sha256(base\\nmodel\\ntimeout\\nkey)[:16]. */
+const fingerprint = (baseUrl, model, timeout, key) =>
+  crypto
+    .createHash('sha256')
+    .update([baseUrl, model, timeout, key].map((value) => String(value ?? '')).join('\n'))
+    .digest('hex')
+    .slice(0, 16);
+
 function reply(status, body) {
   return {
     status,
@@ -84,13 +101,24 @@ function reply(status, body) {
  * repeats), which models `locales.json` changing while the heartbeat runs.
  * Returns the ordered event log, the captured core output and the final state.
  */
-async function runHeartbeat({registries = [EN_ONLY], rounds = 1, chains = {}}) {
+async function runHeartbeat({
+  registries = [EN_ONLY],
+  rounds = 1,
+  chains = {},
+  // One entry per `listRepoVariables` call (the last entry repeats). An Error
+  // entry makes that call reject, modelling an API failure.
+  variables = [[]],
+  llmConfig = null,
+  initialState = {},
+  env: envOverrides = {},
+}) {
   const events = [];
   const logs = [];
   let registryCalls = 0;
+  let variableCalls = 0;
   let stateSha = 'sha-0';
   let writes = 0;
-  let state = {schema: 1, owner: null, lease_until: 0, dispatches: {}};
+  let state = Object.assign({schema: 1, owner: null, lease_until: 0, dispatches: {}}, initialState);
 
   const github = {
     rest: {
@@ -99,6 +127,15 @@ async function runHeartbeat({registries = [EN_ONLY], rounds = 1, chains = {}}) {
           const index = Math.min(registryCalls, registries.length - 1);
           registryCalls++;
           return {data: {content: encode(registries[index])}};
+        },
+      },
+      actions: {
+        async listRepoVariables() {
+          const index = Math.min(variableCalls, variables.length - 1);
+          variableCalls++;
+          const entry = variables[index];
+          if (entry instanceof Error) throw entry;
+          return {data: {total_count: entry.length, variables: entry}};
         },
       },
     },
@@ -127,6 +164,7 @@ async function runHeartbeat({registries = [EN_ONLY], rounds = 1, chains = {}}) {
       if (!match) return reply(404);
       const [, repoFull, file] = match;
       if (file === 'state/chain.json' && chains[repoFull]) return reply(200, chains[repoFull]);
+      if (file === 'state/llm-config.json' && llmConfig) return reply(200, llmConfig);
       // No chain state and no public state files: every round is "due".
       return reply(404);
     }
@@ -165,7 +203,7 @@ async function runHeartbeat({registries = [EN_ONLY], rounds = 1, chains = {}}) {
     return reply(404);
   };
 
-  const env = {
+  const env = Object.assign({
     ROUNDS: String(rounds),
     ROUND_MS: '0',
     GENERATION: '0',
@@ -177,7 +215,7 @@ async function runHeartbeat({registries = [EN_ONLY], rounds = 1, chains = {}}) {
     LLM_MODEL: '',
     LLM_TIMEOUT_MS: '',
     LLM_API_KEY: '',
-  };
+  }, envOverrides);
 
   const run = new Function(
     'context',
@@ -187,6 +225,7 @@ async function runHeartbeat({registries = [EN_ONLY], rounds = 1, chains = {}}) {
     'process',
     'Buffer',
     'setTimeout',
+    'require',
     `return (async () => {\n${SCRIPT}\n})();`,
   );
   await run(
@@ -197,6 +236,7 @@ async function runHeartbeat({registries = [EN_ONLY], rounds = 1, chains = {}}) {
     {env},
     Buffer,
     setTimeout,
+    require,
   );
 
   return {events, logs, state};
@@ -206,6 +246,11 @@ const localeDispatches = (events) =>
   events.filter((event) => event.type === 'dispatch' && event.repo !== SELF);
 
 const targetLogs = (logs) => logs.filter((line) => line.includes('[heartbeat] targets: '));
+
+const llmDispatches = (events) =>
+  events.filter((event) => event.type === 'dispatch' && event.workflow === 'sync-llm-config.yml');
+
+const llmFingerprintLogs = (logs) => logs.filter((line) => line.includes('[heartbeat] llm-config fingerprint='));
 
 test('a locale registered mid-run is dispatched in the next round', async () => {
   const {events, logs} = await runHeartbeat({registries: [EN_ONLY, EN_AND_ZH], rounds: 2});
@@ -274,4 +319,107 @@ test('an unreadable registry degrades to no targets with a warning, never a fall
     'the parse failure is reported as a warning',
   );
   assert.deepEqual(targetLogs(logs), ['[heartbeat] targets: none']);
+});
+
+// ---------------- live LLM configuration ----------------
+
+const LLM_BASE = 'https://llm.example/v1';
+const LLM_TIMEOUT = '60000';
+const LLM_KEY = 'test-key';
+const llmEnv = (model) => ({
+  LLM_BASE_URL: LLM_BASE,
+  LLM_MODEL: model,
+  LLM_TIMEOUT_MS: LLM_TIMEOUT,
+  LLM_API_KEY: LLM_KEY,
+});
+const llmVars = (model) => [
+  {name: 'LLM_BASE_URL', value: LLM_BASE},
+  {name: 'LLM_MODEL', value: model},
+  {name: 'LLM_TIMEOUT_MS', value: LLM_TIMEOUT},
+];
+
+test('a model changed mid-run is read live and dispatched in the next round', async () => {
+  const {events, logs} = await runHeartbeat({
+    rounds: 2,
+    variables: [llmVars('model-a'), llmVars('model-b')],
+    llmConfig: {
+      fingerprint: fingerprint(LLM_BASE, 'model-a', LLM_TIMEOUT, LLM_KEY),
+      updated_at: new Date().toISOString(),
+    },
+    env: llmEnv('model-a'),
+  });
+
+  const dispatches = llmDispatches(events);
+  assert.equal(dispatches.length, 1, 'the changed configuration dispatches exactly once');
+  const renew1 = events.findIndex((event) => event.type === 'renew' && event.round === 1);
+  const dispatchIndex = events.findIndex(
+    (event) => event.type === 'dispatch' && event.workflow === 'sync-llm-config.yml',
+  );
+  assert.ok(renew1 >= 0 && dispatchIndex > renew1, 'the dispatch happens in round 2, not round 1');
+
+  const fpLogs = llmFingerprintLogs(logs);
+  assert.deepEqual(fpLogs, [
+    `[heartbeat] llm-config fingerprint=${fingerprint(LLM_BASE, 'model-a', LLM_TIMEOUT, LLM_KEY).slice(0, 8)} (live)`,
+    `[heartbeat] llm-config fingerprint=${fingerprint(LLM_BASE, 'model-b', LLM_TIMEOUT, LLM_KEY).slice(0, 8)} (live)`,
+  ]);
+});
+
+test('an unchanged live configuration is logged once and never dispatches', async () => {
+  const {events, logs} = await runHeartbeat({
+    rounds: 3,
+    variables: [llmVars('model-a')],
+    llmConfig: {
+      fingerprint: fingerprint(LLM_BASE, 'model-a', LLM_TIMEOUT, LLM_KEY),
+      updated_at: new Date().toISOString(),
+    },
+    env: llmEnv('model-a'),
+  });
+
+  assert.deepEqual(llmDispatches(events), []);
+  assert.equal(llmFingerprintLogs(logs).length, 1, 'the fingerprint is logged only once');
+});
+
+test('a failing variables API falls back to the env snapshot without crashing', async () => {
+  const {events, logs, state} = await runHeartbeat({
+    rounds: 1,
+    variables: [new Error('variables API unavailable')],
+    llmConfig: {
+      fingerprint: fingerprint(LLM_BASE, 'model-a', LLM_TIMEOUT, LLM_KEY),
+      updated_at: new Date().toISOString(),
+    },
+    env: llmEnv('model-a'),
+  });
+
+  assert.ok(
+    logs.some(
+      (line) =>
+        line.includes('cannot read the live LLM variables') &&
+        line.includes('using the job-start env values'),
+    ),
+    'the fallback is reported as a warning',
+  );
+  assert.deepEqual(llmDispatches(events), [], 'the env fingerprint still matches the stored one');
+  assert.equal(state.rounds, 1, 'the round completed and renewed the lease');
+  assert.deepEqual(llmFingerprintLogs(logs), [
+    `[heartbeat] llm-config fingerprint=${fingerprint(LLM_BASE, 'model-a', LLM_TIMEOUT, LLM_KEY).slice(0, 8)} (env fallback)`,
+  ]);
+});
+
+test('the dedupe window still suppresses a dispatch right after a successful sync', async () => {
+  const {events, logs} = await runHeartbeat({
+    rounds: 1,
+    variables: [llmVars('model-b')],
+    llmConfig: {
+      fingerprint: fingerprint(LLM_BASE, 'model-a', LLM_TIMEOUT, LLM_KEY),
+      updated_at: new Date().toISOString(),
+    },
+    initialState: {last_llm_sync: Date.now() - 60 * 1000},
+    env: llmEnv('model-b'),
+  });
+
+  assert.deepEqual(llmDispatches(events), [], 'dedupe wins over the changed fingerprint');
+  assert.ok(
+    logs.some((line) => line.includes('llm-config: dedupe')),
+    'the round reports the dedupe reason',
+  );
 });

@@ -324,6 +324,62 @@ jobs:
               return targets;
             }
 
+            // ---------------- live LLM config (per round) ----------------
+            // job 启动时的 env 只是快照：hub 的 vars 可能在本次心跳运行期间被改，
+            // 每轮重新读一次才能及时派发同步。API key 读不回来，永远来自 env。
+            const LLM_ENV = {
+              baseUrl: process.env.LLM_BASE_URL || '',
+              model: process.env.LLM_MODEL || '',
+              timeoutMs: process.env.LLM_TIMEOUT_MS || '',
+              apiKey: process.env.LLM_API_KEY || '',
+            };
+            // 上一次打印过的指纹：只在变化时记一行，避免每轮刷屏。
+            let llmFp = null;
+
+            /**
+             * 读当前 LLM 配置并算指纹。变量 API 失败时退回 job-start 的 env 值
+             * （只 warning，绝不让心跳崩掉）。
+             */
+            async function refreshLlmConfig() {
+              let source = 'live';
+              let config = LLM_ENV;
+              try {
+                const res = await github.rest.actions.listRepoVariables({
+                  owner: OWNER,
+                  repo: REPO,
+                  per_page: 100,
+                });
+                const variables = (res && res.data && res.data.variables) || [];
+                const read = (name) => {
+                  const entry = variables.find((item) => item && item.name === name);
+                  return entry ? String(entry.value == null ? '' : entry.value) : '';
+                };
+                config = {
+                  baseUrl: read('LLM_BASE_URL'),
+                  model: read('LLM_MODEL'),
+                  timeoutMs: read('LLM_TIMEOUT_MS'),
+                  // secret 永远读不回来：只能沿用 env 里的值。
+                  apiKey: LLM_ENV.apiKey,
+                };
+              } catch (error) {
+                source = 'env';
+                core.warning(
+                  '[heartbeat] cannot read the live LLM variables: ' +
+                    ((error && error.message) || String(error)) +
+                    '; using the job-start env values',
+                );
+              }
+              const fingerprint = llmFingerprint(config.baseUrl, config.model, config.timeoutMs, config.apiKey);
+              if (fingerprint !== llmFp) {
+                llmFp = fingerprint;
+                log(
+                  'llm-config fingerprint=' + (fingerprint ? fingerprint.slice(0, 8) : '(none)') +
+                    ' (' + (source === 'live' ? 'live' : 'env fallback') + ')',
+                );
+              }
+              return {config, fingerprint};
+            }
+
             async function latestRun(repoFull, workflow) {
               const res = await api('/repos/' + repoFull + '/actions/workflows/' + workflow + '/runs?per_page=5');
               if (res.status !== 200 || !res.data) return null;
@@ -454,6 +510,8 @@ jobs:
               const lines = [];
               // 每轮重新推导：运行中新注册的语种从下一轮开始派发，而不是等下一次心跳。
               const roundTargets = await refreshTargets();
+              // LLM 配置同理：每轮读一次实时变量，而不是用 job 启动时的快照。
+              const llmLive = await refreshLlmConfig();
               for (const target of roundTargets) {
                 const repoFull = target.repo;
                 const chain = await readChain(repoFull);
@@ -482,12 +540,7 @@ jobs:
               // ---- LLM 配置校准：hub 改了就推，没改也至少每 24 小时推一次 ----
               // 失败只 warning：心跳的主职责是维持翻译链，不能被别人的仓拖住。
               try {
-                const currentFp = llmFingerprint(
-                  process.env.LLM_BASE_URL,
-                  process.env.LLM_MODEL,
-                  process.env.LLM_TIMEOUT_MS,
-                  process.env.LLM_API_KEY,
-                );
+                const currentFp = llmLive.fingerprint;
                 const stored = await readPublicJson('state/llm-config.json');
                 const llmDecision = shouldSyncLlm({
                   nowMs: roundNow,
