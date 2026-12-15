@@ -8,11 +8,11 @@ tags:
   - 'storage'
   - 'tcp'
 source: https://manual.mikrotik.com/docs/storage/nvme-over-tcp
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 :::info
-This feature requires the `rose-storage` package; see [Storage](/docs/storage/nvme-over-tcp).
+This feature requires the `rose-storage` package; see [Storage](/docs/storage).
 :::
 
 NVMe over TCP allows accessing storage over the network as an NVMe block device on the initiator (client) side. On the target (host) side the device can be an HDD/SSD/NVMe drive, a file, or a RAID array.
@@ -119,12 +119,12 @@ A file lets you give the **Client** a part of a disk instead of the whole disk. 
 3. The **Client** now has a new disk, `nvme-tcp1`, even though on the **Host** the storage device is a file.
 
 :::tip
-To mount the block device on a Linux **Client**, see the [Linux client](#linux-client) section.
+To mount the block device on a Linux **Client**, see the [Linux client](/docs/storage/nvme-over-tcp#linux-client) section.
 :::
 
 ### Mount a RAID array
 
-In this example, the **Host** exports a [RAID](/docs/raid) array, so the **Client** gets a single disk with data redundancy.
+In this example, the **Host** exports a [RAID](/docs/storage/docs/storage/raid) array, so the **Client** gets a single disk with data redundancy.
 
 1. Set up a RAID array on the **Host** and export it, for example:
 
@@ -151,7 +151,7 @@ In this example, the **Host** exports a [RAID](/docs/raid) array, so the **Clien
 3. The **Client** now sees a single disk that is a RAID array on the **Host**.
 
 :::tip
-To mount the block device on a Linux **Client**, see the [Linux client](#linux-client) section.
+To mount the block device on a Linux **Client**, see the [Linux client](/docs/storage/nvme-over-tcp#linux-client) section.
 :::
 
 :::danger

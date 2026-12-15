@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/reset-configuration"
 sidebar_position: 23
 title: "reset-configuration"
 source: https://manual.mikrotik.com/docs/cli-reference/system/reset-configuration
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## system/reset-configuration 
 **Type:** Command
 
-Removes the configuration, reboots the router and applies the default configuration (or the custom default configuration script, if one is installed). In an interactive session the command asks `Dangerous! Reset anyway? [y/N]:` first. Users are removed and `admin` gets its default password back; files are kept. See [Configuration Management](../../../getting-started/configuration-management/#reset-the-configuration).
+Removes the configuration, reboots the router and applies the default configuration (or the custom default configuration script, if one is installed). In an interactive session the command asks `Dangerous! Reset anyway? [y/N]:` first. Users are removed and `admin` gets its default password back; files are kept. See [Configuration Management](/docs/getting-started/configuration-management#reset-the-configuration).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="keep-users" typ="bool">Keeps the users and their passwords.</ArgTableRow>

@@ -2,7 +2,7 @@
 title: "RB912UAG-series"
 slug: /rb912uag-series
 source: https://manual.mikrotik.com/hardware/rb912uag-series
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 ![RB912UAG-series](/img/0a33cf47745dd39e.jpg)
@@ -40,7 +40,7 @@ Warning! This equipment should be installed and operated with a minimum distance
 
 ## Connecting
 
-1. Choose your powering solution. See the [Powering](#powering) section for possibilities.
+1. Choose your powering solution. See the [Powering](./hardware/rb912uag-series/#powering) section for possibilities.
 2. If needed, connect accessories to the miniPCIe slot, connect antenna cables to the miniPCIe card, and insert the SIM card.
 3. Connect your Ethernet cable to the Gigabit Ethernet port.
 4. Connect your direct input power jack if not using PoE, to start up the device.
@@ -61,7 +61,7 @@ Maximum power consumption is 14 W.
 ## Configuration
 
 RouterOS includes many configuration options in addition to what is described in this document. We suggest starting here to get yourself accustomed to the possibilities: https://mt.lv/help In case IP connection is not available, the WinBox tool (https://mt.lv/winbox) can be used to connect to the MAC address of the device from the LAN side (all access is blocked from the Internet port by default).
-For recovery purposes, it is possible to boot the device from the network, see the [Reset button](#reset-button).
+For recovery purposes, it is possible to boot the device from the network, see the [Reset button](./hardware/rb912uag-series/#reset-button).
 
 ## Extension slots and ports
 

@@ -8,7 +8,7 @@ tags:
   - 'thingsboard'
   - 'mqtt'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-thingsboard-mqtt-http-server
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 ## Introduction
@@ -30,14 +30,14 @@ This guide uses **tb-postgres**, a single instance of ThingsBoard with a Postgre
 
 ## Summary
 
-Read the [container](/docs/user-guides) guide first, especially the [disclaimer](/docs/user-guides#disclaimer) and the [requirements](/docs/user-guides#requirements): the `container` package must be installed and containers enabled in device-mode. The MQTT test needs the `iot` package.
+Read the [container](/docs/containers) guide first, especially the [disclaimer](/docs/containers#disclaimer) and the [requirements](/docs/containers#requirements): the `container` package must be installed and containers enabled in device-mode. The MQTT test needs the `iot` package.
 
 The tb-postgres image is available for ARM64 and AMD64 (CHR and x86) only; check its [tags](https://hub.docker.com/r/thingsboard/tb-postgres/tags) for the current list.
 
 ThingsBoard is a server that needs more resources than most containers:
 
 - **Disk** - the image takes about 1 GB to download and about 1.1 GB after extraction, and the database grows with the data that you store. This example uses an external disk, `disk1`; plan a reserve, especially if you run more containers.
-- **RAM** - the ThingsBoard documentation recommends at least 1 GB of RAM for a single instance with PostgreSQL and a light load (a few messages per second), and 2-4 GB for more. ThingsBoard alone, without load, uses about 750 MB; on a router with 1 GB of RAM, little memory is left for RouterOS and other services, so use a device with more RAM. See [Memory](/docs/user-guides#memory) for how to limit the memory that a container uses.
+- **RAM** - the ThingsBoard documentation recommends at least 1 GB of RAM for a single instance with PostgreSQL and a light load (a few messages per second), and 2-4 GB for more. ThingsBoard alone, without load, uses about 750 MB; on a router with 1 GB of RAM, little memory is left for RouterOS and other services, so use a device with more RAM. See [Memory](/docs/containers#memory) for how to limit the memory that a container uses.
 
 ## Configuration
 
@@ -79,7 +79,7 @@ Plain HTTP (port 9090) and MQTT without TLS (port 1883) send passwords, access t
 Set everything up with local addresses first and confirm that it works. Before you allow access from the internet:
 
 - Change the passwords of the default ThingsBoard users, or remove the users (see the ThingsBoard documentation), and remove the demo devices.
-- Enable HTTPS and MQTT over TLS (see [HTTPS and MQTT over TLS](#https-and-mqtt-over-tls)).
+- Enable HTTPS and MQTT over TLS (see [HTTPS and MQTT over TLS](/docs/containers/user-guides/container-thingsboard-mqtt-http-server#https-and-mqtt-over-tls)).
 - In the dst-nat rules, use the public address in `dst-address`, the TLS ports, and `src-address` or `src-address-list` to allow only trusted addresses, for example your branch office.
 
 You are responsible for the security of the server. Opening a port to the internet without these steps lets anyone try to use it.
@@ -105,7 +105,7 @@ Mount folders for the data (including the database) and for the logs:
 
 ### Image
 
-This example downloads the image from Docker Hub (see [Registry](/docs/user-guides#registry)); you can also import it from a [.tar](/docs/user-guides#option-b-import-image-from-pc) file. Set the directory where the downloaded image is extracted:
+This example downloads the image from Docker Hub (see [Registry](/docs/containers#registry)); you can also import it from a [.tar](/docs/containers#option-b-import-image-from-pc) file. Set the directory where the downloaded image is extracted:
 
 ```routeros
 /container/config/set tmpdir=disk1/pull
@@ -182,7 +182,7 @@ The device's **Latest telemetry** tab shows the value:
 
 ## HTTPS and MQTT over TLS
 
-By default, ThingsBoard uses HTTP and MQTT without TLS. As explained in [Networking](#networking), this is safe only in a protected network, so enable HTTPS and MQTT over TLS. See the ThingsBoard guides [HTTP over SSL](https://thingsboard.io/docs/user-guide/ssl/http-over-ssl/) and [MQTT over SSL](https://thingsboard.io/docs/user-guide/mqtt-over-ssl/) for all options.
+By default, ThingsBoard uses HTTP and MQTT without TLS. As explained in [Networking](/docs/containers/user-guides/container-thingsboard-mqtt-http-server#networking), this is safe only in a protected network, so enable HTTPS and MQTT over TLS. See the ThingsBoard guides [HTTP over SSL](https://thingsboard.io/docs/user-guide/ssl/http-over-ssl/) and [MQTT over SSL](https://thingsboard.io/docs/user-guide/mqtt-over-ssl/) for all options.
 
 TLS needs a certificate. This example makes a self-signed [certificate](/docs/authentication-authorization-accounting/certificates) on the router; you can also use a certificate from a certificate authority, or one made with OpenSSL or other tools. ThingsBoard reads the certificate and its key from PEM files, which this example passes to the container through a mount and environment variables. The settings are kept in the container configuration, so they stay when you update the image.
 
@@ -256,7 +256,7 @@ If ThingsBoard cannot load the certificate or the key, the container stops, and 
 
 ### Confirm HTTPS access
 
-Open `https://192.168.88.1:9090` (the address from the dst-nat rule) in a browser. The same login page as in [Management access](#management-access) opens, now over HTTPS.
+Open `https://192.168.88.1:9090` (the address from the dst-nat rule) in a browser. The same login page as in [Management access](/docs/containers/user-guides/container-thingsboard-mqtt-http-server#management-access) opens, now over HTTPS.
 
 :::info
 
@@ -266,7 +266,7 @@ The certificate is self-signed and not issued by a trusted authority, so the bro
 
 ### Confirm MQTT over TLS
 
-MQTT over TLS uses port 8883. To use it at the router's LAN address, change `dst-port` and `to-ports` of the MQTT forwarding rule from [Networking](#networking) from 1883 to 8883.
+MQTT over TLS uses port 8883. To use it at the router's LAN address, change `dst-port` and `to-ports` of the MQTT forwarding rule from [Networking](/docs/containers/user-guides/container-thingsboard-mqtt-http-server#networking) from 1883 to 8883.
 
 This example tests a [one-way SSL communication with an access token](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration#one-way-ssl-communication-scenario).
 
@@ -284,7 +284,7 @@ Publish a test message:
 /iot/mqtt/publish broker="tbssl" topic="v1/devices/me/telemetry" message="{\"test\":\"123\"}"
 ```
 
-The device's **Latest telemetry** tab shows the value with a new update time, the same as in the [MQTT test](#mqtt-test).
+The device's **Latest telemetry** tab shows the value with a new update time, the same as in the [MQTT test](/docs/containers/user-guides/container-thingsboard-mqtt-http-server#mqtt-test).
 
 #### From another device
 
@@ -313,4 +313,4 @@ Add the broker with the router's address from the 8883 forwarding rule, and publ
 
 The value appears in the device's **Latest telemetry** tab in ThingsBoard.
 
-For the commands used in this guide, see [`/container`](/docs/cli-reference/container), [`/container/config`](../../../cli-reference/container/config/), [`/container/mounts`](../../../cli-reference/container/mounts/), [`/container/envs`](../../../cli-reference/container/envs/), [`/certificate`](/docs/cli-reference/certificate), [`/iot/mqtt/brokers`](../../../cli-reference/iot/mqtt/brokers/) and [`/iot/mqtt/publish`](../../../cli-reference/iot/mqtt/publish/).
+For the commands used in this guide, see [`/container`](/docs/cli-reference/container), [`/container/config`](/docs/cli-reference/container/config), [`/container/mounts`](/docs/cli-reference/container/mounts), [`/container/envs`](/docs/cli-reference/container/envs), [`/certificate`](/docs/cli-reference/certificate), [`/iot/mqtt/brokers`](/docs/cli-reference/iot/mqtt/brokers) and [`/iot/mqtt/publish`](/docs/cli-reference/iot/mqtt/publish).

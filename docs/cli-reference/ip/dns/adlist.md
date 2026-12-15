@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/dns/adlist"
 title: "adlist"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dns/adlist
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/dns/adlist 
 **Type:** Directory
 
-Ad-blocking lists. The router answers A and AAAA queries for the names in these lists with `0.0.0.0` and `::` (TTL 2 s) instead of asking upstream; other query types, such as MX or HTTPS, go upstream. Only the exact name is blocked, not its subdomains. The names are kept in the DNS cache memory and count against `cache-size` in [`/ip/dns`](/docs/cli-reference/ip): each name takes about 75 bytes, so 76 500 names use about 5.6 MiB. When the cache is too small, the import stops with the log messages `adlist read: max cache size reached` and `could not add name, stopping import`, and `name-count` shows how many names were imported; raising `cache-size` afterwards does not complete the list, so remove the adlist and add it again. Disabling an adlist does not free the cache memory its names use: they still count against `cache-size` until the list is removed. The router re-checks the lists every 4 hours. Up to 64 adlists can be added. A static `FWD` entry exempts a name from all adlists; a static A entry alone does not. For examples, see [DNS](../../../../network-management/dns/).
+Ad-blocking lists. The router answers A and AAAA queries for the names in these lists with `0.0.0.0` and `::` (TTL 2 s) instead of asking upstream; other query types, such as MX or HTTPS, go upstream. Only the exact name is blocked, not its subdomains. The names are kept in the DNS cache memory and count against `cache-size` in [`/ip/dns`](/docs/cli-reference/ip/dns/docs/cli-reference/ip/dns): each name takes about 75 bytes, so 76 500 names use about 5.6 MiB. When the cache is too small, the import stops with the log messages `adlist read: max cache size reached` and `could not add name, stopping import`, and `name-count` shows how many names were imported; raising `cache-size` afterwards does not complete the list, so remove the adlist and add it again. Disabling an adlist does not free the cache memory its names use: they still count against `cache-size` until the list is removed. The router re-checks the lists every 4 hours. Up to 64 adlists can be added. A static `FWD` entry exempts a name from all adlists; a static A entry alone does not. For examples, see [DNS](/docs/network-management).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The adlist is disabled and blocks nothing.</ArgTableRow>

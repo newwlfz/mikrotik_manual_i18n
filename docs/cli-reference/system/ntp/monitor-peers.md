@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/ntp/monitor-peers"
 sidebar_position: 3
 title: "monitor-peers"
 source: https://manual.mikrotik.com/docs/cli-reference/system/ntp/monitor-peers
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## system/ntp/monitor-peers 
 **Type:** Command
 
-Continuously prints the client's view of its time sources, updating in place. Includes the local reference clock (127.127.1.0) when `use-local-clock` is enabled. See the [NTP](../../../../system-information-and-utilities/ntp/) guide.
+Continuously prints the client's view of its time sources, updating in place. Includes the local reference clock (127.127.1.0) when `use-local-clock` is enabled. See the [NTP](/docs/system-information-and-utilities) guide.
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="type" typ="string">Association type, for example `ucast-client` for a unicast server.</ArgTableRow>

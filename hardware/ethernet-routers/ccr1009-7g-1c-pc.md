@@ -2,7 +2,7 @@
 title: "CCR1009-7G-1C-PC"
 slug: /ccr1009-7g-1c-pc
 source: https://manual.mikrotik.com/hardware/ccr1009-7g-1c-pc
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/ccr1009-7g-1c-pc-5b137581ef7d392564895a38a9be069f.pdf" target="_blank" rel="noopener">PDF file</a>.
@@ -44,7 +44,7 @@ Cloud Core Router - Fully independent Ethernet ports each with a direct connecti
 **Reset button**:
 
 - Hold this button during boot time until the USER LED light starts flashing, release the button to reset RouterOS configuration.
-- Hold the Reset button and power on your device (wait until the "USER" LED is blinking then stable "On", and when the "USER" LED is "Off" - release the Reset button) - the device is booting in BOOTP mode to reinstall RouterOS using [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall/). **The MGMT/BOOT Ethernet port is used for the Netinstall process.** See RouterOS documentation about using the Netinstall recovery utility.
+- Hold the Reset button and power on your device (wait until the "USER" LED is blinking then stable "On", and when the "USER" LED is "Off" - release the Reset button) - the device is booting in BOOTP mode to reinstall RouterOS using [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/). **The MGMT/BOOT Ethernet port is used for the Netinstall process.** See RouterOS documentation about using the Netinstall recovery utility.
 
 Regardless of the above option used, the system will load the backup RouterBOOT loader if the button is pressed before power is applied to the device. Release the button before LED begins to flash, to only load backup RouterBOOT without resetting. This is useful for RouterBOOT debugging and recovery.
 
@@ -56,11 +56,11 @@ The package includes the following accessories that come with the device:
 - Power adapter 24VDC **⎓** 2.5 A 60 W 80% VI 121x54x33 cable 1.2 m plug 2.1 mm.
 - USB A Female to Micro B cable
 - Rackmount mounting set for the CRS110 case.
-Please see the [MikroTik SFP module compatibility table](/docs/wired-connections/mikrotik-wired-interface-compatibility).
+Please see the [MikroTik SFP module compatibility table](./docs/wired-connections/mikrotik-wired-interface-compatibility/).
 
 The SFP modules can become very hot when used, please take great care when unplugging them, refer to the general SFP module usage guidance:
 
-[S+RJ10 general guidance](/docs/hardware/s-plus-rj10-general-guidance)
+[S+RJ10 general guidance](./docs/hardware/s-plus-rj10-general-guidance/)
 
 ## Specifications
 

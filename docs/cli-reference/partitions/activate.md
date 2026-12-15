@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/partitions/activate"
 sidebar_position: 1
 title: "activate"
 source: https://manual.mikrotik.com/docs/cli-reference/partitions/activate
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------

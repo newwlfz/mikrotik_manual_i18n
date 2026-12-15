@@ -288,7 +288,7 @@ In general - the larger *hw-retries*, the better "feedback" device gets about me
 
 **Is it possible to use the wireless repeater only with one radio interface?**
 
-Yes. The `setup-repeater` command connects the interface to the access point as a station and adds a virtual AP with the same SSID on the same radio; see [Repeater](../wireless-interface/#repeater). WDS on an interface in `ap-bridge` mode is another way.
+Yes. The `setup-repeater` command connects the interface to the access point as a station and adds a virtual AP with the same SSID on the same radio; see [Repeater](./docs/wireless/abgn/wireless-interface/#repeater). WDS on an interface in `ap-bridge` mode is another way.
 
 **Nv2 wireless link disconnects very often.**
 

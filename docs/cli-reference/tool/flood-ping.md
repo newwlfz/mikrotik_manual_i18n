@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/flood-ping"
 sidebar_position: 8
 title: "flood-ping"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/flood-ping
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -12,7 +12,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Conditions:** !smips
 **Type:** Command
 
-Sends a series of ICMP echo requests to one host and shows only the totals. Not available on SMIPS devices. Needs the `traffic-gen` device-mode feature; without it the command fails with `failure: not allowed by device-mode`. For examples, see [Flood Ping](../../../diagnostics-monitoring-and-troubleshooting/flood-ping/).
+Sends a series of ICMP echo requests to one host and shows only the totals. Not available on SMIPS devices. Needs the `traffic-gen` device-mode feature; without it the command fails with `failure: not allowed by device-mode`. For examples, see [Flood Ping](/docs/cli-reference/tool/flood-ping).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="address" typ="alt { ipv6: ip6Addr

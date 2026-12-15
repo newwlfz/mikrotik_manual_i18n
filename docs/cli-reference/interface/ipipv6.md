@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ipipv6"
 sidebar_position: 13
 title: "ipipv6"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ipipv6
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/ipipv6 
 **Type:** Directory
 
-[IPIP](/docs/virtual-private-networks/ipip) (IP-in-IP) carries IPv4 packets inside an outer IPv6 header. The outer header uses next header 4 (IPIP), and the inner packet is still IPv4.
+[IPIP](/docs/cli-reference/interface/ipip) (IP-in-IP) carries IPv4 packets inside an outer IPv6 header. The outer header uses next header 4 (IPIP), and the inner packet is still IPv4.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>

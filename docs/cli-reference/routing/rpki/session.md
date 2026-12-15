@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/rpki/session"
 sidebar_position: 3
 title: "session"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/rpki/session
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## routing/rpki/session 
 **Type:** Directory
 
-State of the RTR sessions of the RPKI groups: one line for each `/routing/rpki` entry that is enabled. See [RPKI](../../../../user-guides/routing-and-networking-protocols/unicast/rpki/).
+State of the RTR sessions of the RPKI groups: one line for each `/routing/rpki` entry that is enabled. See [RPKI](/docs/user-guides/routing-and-networking-protocols/unicast).
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="group" typ="enum">RPKI group of the session.</ArgTableRow>

@@ -6,7 +6,7 @@ tags:
   - 'stp'
   - 'arp'
 source: https://manual.mikrotik.com/docs/bridging-and-switching
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 ---
@@ -21,11 +21,11 @@ Network loops may emerge (intentionally or not) in complex topologies. Without a
 
 ---
 
-To combine a number of networks into one bridge, a bridge interface should be created. Later, all the desired interfaces should be set up as its ports. By default, bridge MAC address will be chosen automatically, depending on the bridge port configuration. To avoid unwanted MAC address changes, it is recommended to disable [`auto-mac`](../cli-reference/interface/bridge/#auto-mac) and manually specify the MAC address by using [`admin-mac`](../cli-reference/interface/bridge/#admin-mac).
+To combine a number of networks into one bridge, a bridge interface should be created. Later, all the desired interfaces should be set up as its ports. By default, bridge MAC address will be chosen automatically, depending on the bridge port configuration. To avoid unwanted MAC address changes, it is recommended to disable [`auto-mac`](/docs/cli-reference/interface/bridge#auto-mac) and manually specify the MAC address by using [`admin-mac`](/docs/cli-reference/interface/bridge#admin-mac).
 
 :::warning
 
-Changing certain properties restarts the bridge spanning tree, so non-edge ports can be blocked for a while until the topology is recalculated and packets are dropped in the meantime. Take this into account on production networks. Such properties include [`vlan-filtering`](../cli-reference/interface/bridge/#vlan-filtering), [`protocol-mode`](../cli-reference/interface/bridge/#protocol-mode), [`igmp-snooping`](../cli-reference/interface/bridge/#igmp-snooping), [`fast-forward`](../cli-reference/interface/bridge/#fast-forward) and others.
+Changing certain properties restarts the bridge spanning tree, so non-edge ports can be blocked for a while until the topology is recalculated and packets are dropped in the meantime. Take this into account on production networks. Such properties include [`vlan-filtering`](/docs/cli-reference/interface/bridge#vlan-filtering), [`protocol-mode`](/docs/cli-reference/interface/bridge#protocol-mode), [`igmp-snooping`](/docs/cli-reference/interface/bridge#igmp-snooping), [`fast-forward`](/docs/cli-reference/interface/bridge#fast-forward) and others.
 
 :::
 
@@ -55,7 +55,7 @@ Flags: R - RUNNING
 
 ### Bridge Monitoring
 
-To monitor the current status of a bridge interface, use the [`monitor`](../cli-reference/interface/bridge/monitor/) command.
+To monitor the current status of a bridge interface, use the [`monitor`](/docs/docs/cli-reference/interface/bridge/monitor) command.
 
 ```ros
 [admin@MikroTik] /interface/bridge/monitor bridge1
@@ -195,14 +195,14 @@ add bridge=bridge1 interface=ether2
 Under the bridge settings menu, it is possible to control certain features for all bridge interfaces and monitor global bridge counters.
 
 :::warning
-In case you want to assign Simple Queues or global Queue Trees to traffic that is being forwarded by a bridge, then you need to enable the [`use-ip-firewall`](../cli-reference/interface/bridge/settings.md#use-ip-firewall) property. Without using this property the bridge traffic will never reach the postrouting chain. Simple Queues and global Queue Trees are working in the postrouting chain. To assign Simple Queues or global Queue Trees for VLAN or PPPoE traffic in a bridge you should enable the appropriate properties as well.
+In case you want to assign Simple Queues or global Queue Trees to traffic that is being forwarded by a bridge, then you need to enable the [`use-ip-firewall`](/docs/cli-reference/interface/bridge/settings#use-ip-firewall) property. Without using this property the bridge traffic will never reach the postrouting chain. Simple Queues and global Queue Trees are working in the postrouting chain. To assign Simple Queues or global Queue Trees for VLAN or PPPoE traffic in a bridge you should enable the appropriate properties as well.
 :::
 
 ## Port Settings
 
 ---
 
-The Port submenu is used to add interfaces in a particular bridge with the [`interface`](../cli-reference/interface/bridge/port/#interface), [`bridge`](../cli-reference/interface/bridge/port/#bridge), [`pvid`](../cli-reference/interface/bridge/port/#pvid), [`priority`](../cli-reference/interface/bridge/port/#priority) and [`path-cost`](../cli-reference/interface/bridge/port/#path-cost) settings.
+The Port submenu is used to add interfaces in a particular bridge with the [`interface`](/docs/cli-reference/interface/bridge/port#interface), [`bridge`](/docs/cli-reference/interface/bridge/port#bridge), [`pvid`](/docs/cli-reference/interface/bridge/port#pvid), [`priority`](/docs/cli-reference/interface/bridge/port#priority) and [`path-cost`](/docs/cli-reference/interface/bridge/port#path-cost) settings.
 
 :::info
 RouterOS can handle a maximum of 1024 bridged interfaces per bridge; this limit is fixed and cannot be modified. If you try to add more interfaces as bridge ports, it may lead to unpredictable behavior.
@@ -285,9 +285,9 @@ When using the `move` command, the second parameter represents the "before id" p
 
 ### Interface Lists in VLAN Table
 
-Interface lists can be used for the [`tagged`](../cli-reference/interface/bridge/vlan/vlan.md#tagged) and [`untagged`](../cli-reference/interface/bridge/vlan/vlan.md#untagged) properties in the bridge VLAN table. This makes VLAN assignment to ports flexible: modify the interface list members instead of updating each bridge VLAN entry individually.
+Interface lists can be used for the [`tagged`](/docs/cli-reference/interface/bridge/vlan#tagged) and [`untagged`](/docs/cli-reference/interface/bridge/vlan#untagged) properties in the bridge VLAN table. This makes VLAN assignment to ports flexible: modify the interface list members instead of updating each bridge VLAN entry individually.
 
-If different interface lists are specified for the [`tagged`](../cli-reference/interface/bridge/vlan/vlan.md#tagged) and [`untagged`](../cli-reference/interface/bridge/vlan/vlan.md#untagged) settings, and there is overlap between the interface members, the [`untagged`](../cli-reference/interface/bridge/vlan/vlan.md#untagged) list takes priority. You can check the current interface configuration using the [`current-tagged`](../cli-reference/interface/bridge/vlan/vlan.md#current-tagged) and [`current-untagged`](../cli-reference/interface/bridge/vlan/vlan.md#current-untagged) properties with the `print` command.
+If different interface lists are specified for the [`tagged`](/docs/cli-reference/interface/bridge/vlan#tagged) and [`untagged`](/docs/cli-reference/interface/bridge/vlan#untagged) settings, and there is overlap between the interface members, the [`untagged`](/docs/cli-reference/interface/bridge/vlan#untagged) list takes priority. You can check the current interface configuration using the [`current-tagged`](/docs/cli-reference/interface/bridge/vlan#current-tagged) and [`current-untagged`](/docs/cli-reference/interface/bridge/vlan#current-untagged) properties with the `print` command.
 
 The following example demonstrates how new interfaces can be added to existing interface lists, automatically updating the bridge port and VLAN table without directly modifying settings in those menus:
 
@@ -372,9 +372,9 @@ Columns: BRIDGE, VLAN-IDS, CURRENT-TAGGED, CURRENT-UNTAGGED
 
 ### Bridge Port Monitoring
 
-To monitor the current status of bridge ports, use the [`monitor`](../cli-reference/interface/bridge/port/monitor/) command.
+To monitor the current status of bridge ports, use the [`monitor`](/docs/docs/cli-reference/interface/bridge/port/monitor) command.
 
-The output reports the [`status`](../cli-reference/interface/bridge/port/monitor.md#status), [`role`](../cli-reference/interface/bridge/port/monitor.md#role), [`edge-port`](../cli-reference/interface/bridge/port/monitor.md#edge-port), [`forwarding`](../cli-reference/interface/bridge/port/monitor.md#forwarding), [`actual-path-cost`](../cli-reference/interface/bridge/port/monitor.md#actual-path-cost) and [`topology-changes`](../cli-reference/interface/bridge/port/monitor.md#topology-changes) of the port.
+The output reports the [`status`](/docs/docs/cli-reference/interface/bridge/port/monitor#status), [`role`](/docs/docs/cli-reference/interface/bridge/port/monitor#role), [`edge-port`](/docs/docs/cli-reference/interface/bridge/port/monitor#edge-port), [`forwarding`](/docs/docs/cli-reference/interface/bridge/port/monitor#forwarding), [`actual-path-cost`](/docs/docs/cli-reference/interface/bridge/port/monitor#actual-path-cost) and [`topology-changes`](/docs/docs/cli-reference/interface/bridge/port/monitor#topology-changes) of the port.
 
 ```ros
 [admin@MikroTik] /interface/bridge/port/monitor [find interface=ether1] 
@@ -412,7 +412,7 @@ The output reports the [`status`](../cli-reference/interface/bridge/port/monitor
 
 ---
 
-The hosts table displays MAC addresses that have been learned on a bridge interface. Each entry shows the [`mac-address`](../cli-reference/interface/bridge/host.md#mac-address), the [`vid`](../cli-reference/interface/bridge/host.md#vid), the [`on-interface`](../cli-reference/interface/bridge/host.md#on-interface) where it was learned and the [`bridge`](../cli-reference/interface/bridge/host.md#bridge) it belongs to. This table also shows various flags that provide additional information about each host entry. Access the hosts table through the `/interface/bridge/host` submenu.
+The hosts table displays MAC addresses that have been learned on a bridge interface. Each entry shows the [`mac-address`](/docs/cli-reference/interface/bridge/host#mac-address), the [`vid`](/docs/cli-reference/interface/bridge/host#vid), the [`on-interface`](/docs/cli-reference/interface/bridge/host#on-interface) where it was learned and the [`bridge`](/docs/cli-reference/interface/bridge/host#bridge) it belongs to. This table also shows various flags that provide additional information about each host entry. Access the hosts table through the `/interface/bridge/host` submenu.
 
 ### Monitoring
 
@@ -442,7 +442,7 @@ The output shows:
 
 The bridge host table supports static MAC address entries configuration. Static entries are useful in two primary scenarios: directing specific traffic through a designated port, and securing device resources by disabling dynamic MAC learning while relying solely on pre-configured static entries.
 
-The static entry sets the [`mac-address`](../cli-reference/interface/bridge/host.md#mac-address), the [`interface`](../cli-reference/interface/bridge/host.md#interface) it is pinned to and the [`vid`](../cli-reference/interface/bridge/host.md#vid) it applies to.
+The static entry sets the [`mac-address`](/docs/cli-reference/interface/bridge/host#mac-address), the [`interface`](/docs/cli-reference/interface/bridge/host#interface) it is pinned to and the [`vid`](/docs/cli-reference/interface/bridge/host#vid) it applies to.
 
 **Example:** To forward all traffic destined for MAC address **4C:5E:0C:4D:12:43** exclusively through **ether2**, use the following command:
 
@@ -755,7 +755,7 @@ Columns: INTERFACE, BRIDGE, HW, HORIZON, TRUSTED, TRUSTED-RA, TRUSTED-DHCPV6, FA
 
 Bridge VLAN Filtering enables VLAN-aware Layer 2 forwarding and allows VLAN tag modification within the bridge. This feature makes the bridge operate more like a traditional Ethernet switch and helps resolve Spanning Tree compatibility issues that can occur when VLAN interfaces are bridged. Configuring Bridge VLAN Filtering is highly recommended to comply with STP (IEEE 802.1D) and RSTP (IEEE 802.1W) standards, and it is mandatory to enable MSTP (IEEE 802.1s) support in RouterOS.
 
-The primary VLAN setting is [`vlan-filtering`](../cli-reference/interface/bridge/#vlan-filtering), which globally controls VLAN awareness and VLAN tag processing for the bridge. When [`vlan-filtering`](../cli-reference/interface/bridge/#vlan-filtering) is set to `no`, the bridge ignores VLAN tags, operates in shared-VLAN-learning (SVL) mode, and cannot modify VLAN tags of packets. Enabling [`vlan-filtering`](../cli-reference/interface/bridge/#vlan-filtering) activates all bridge VLAN-related functionality and switches to independent-VLAN-learning (IVL) mode. In addition to joining ports for Layer 2 forwarding, the bridge itself functions as an interface and therefore has a Port VLAN ID (pvid).
+The primary VLAN setting is [`vlan-filtering`](/docs/cli-reference/interface/bridge#vlan-filtering), which globally controls VLAN awareness and VLAN tag processing for the bridge. When [`vlan-filtering`](/docs/cli-reference/interface/bridge#vlan-filtering) is set to `no`, the bridge ignores VLAN tags, operates in shared-VLAN-learning (SVL) mode, and cannot modify VLAN tags of packets. Enabling [`vlan-filtering`](/docs/cli-reference/interface/bridge#vlan-filtering) activates all bridge VLAN-related functionality and switches to independent-VLAN-learning (IVL) mode. In addition to joining ports for Layer 2 forwarding, the bridge itself functions as an interface and therefore has a Port VLAN ID (pvid).
 
 :::warning
 Currently, MikroTik devices with Marvell Prestera switch and RTL8367, 88E6393X, 88E6191X, 88E6190, MT7621, MT7531, EN7523 and QCA8386 switch chips can use bridge VLAN filtering and hardware offloading simultaneously. Other devices cannot utilize the benefits of a built-in switch chip when bridge VLAN filtering is enabled. These devices should be configured according to the method described in the Basic VLAN switching guide. Using an improper configuration method can cause throughput issues in your network.
@@ -763,10 +763,10 @@ Currently, MikroTik devices with Marvell Prestera switch and RTL8367, 88E6393X, 
 
 ### Bridge VLAN Table
 
-The Bridge VLAN table defines per-VLAN port membership and specifies the VLAN tag action for egress traffic. Ports configured as [`tagged`](../cli-reference/interface/bridge/vlan/vlan.md#tagged) transmit frames with their corresponding VLAN ID, while ports configured as [`untagged`](../cli-reference/interface/bridge/vlan/vlan.md#untagged) remove the VLAN tag before transmitting frames. Bridge ports with [`frame-types`](../cli-reference/interface/bridge/port/#frame-types) set to `admit-all` or `admit-only-untagged-and-priority-tagged` are automatically added as untagged ports for their configured PVID.
+The Bridge VLAN table defines per-VLAN port membership and specifies the VLAN tag action for egress traffic. Ports configured as [`tagged`](/docs/cli-reference/interface/bridge/vlan#tagged) transmit frames with their corresponding VLAN ID, while ports configured as [`untagged`](/docs/cli-reference/interface/bridge/vlan#untagged) remove the VLAN tag before transmitting frames. Bridge ports with [`frame-types`](/docs/cli-reference/interface/bridge/port#frame-types) set to `admit-all` or `admit-only-untagged-and-priority-tagged` are automatically added as untagged ports for their configured PVID.
 
 :::danger
-The [`vlan-ids`](../cli-reference/interface/bridge/vlan/vlan.md#vlan-ids) parameter can specify a set or range of VLANs, but this should only be used for tagged ports configurations. When multiple VLANs are specified for access ports configurations, tagged packets may be sent as untagged packets through the wrong access port, regardless of the PVID value.
+The [`vlan-ids`](/docs/cli-reference/interface/bridge/vlan#vlan-ids) parameter can specify a set or range of VLANs, but this should only be used for tagged ports configurations. When multiple VLANs are specified for access ports configurations, tagged packets may be sent as untagged packets through the wrong access port, regardless of the PVID value.
 :::
 
 :::warning
@@ -789,7 +789,7 @@ Improperly configured bridge VLAN filtering can cause security issues. Ensure yo
 
 Each bridge port has multiple VLAN-related settings that control untagged VLAN membership, VLAN tagging and untagging behavior, and packet filtering based on VLAN tag presence.
 
-The VLAN-related port settings [`frame-types`](../cli-reference/interface/bridge/port/#frame-types), [`ingress-filtering`](../cli-reference/interface/bridge/port/#ingress-filtering), [`pvid`](../cli-reference/interface/bridge/port/#pvid) and [`tag-stacking`](../cli-reference/interface/bridge/port/#tag-stacking) are described in the [bridge port CLI reference](../cli-reference/interface/bridge/port/).
+The VLAN-related port settings [`frame-types`](/docs/cli-reference/interface/bridge/port#frame-types), [`ingress-filtering`](/docs/cli-reference/interface/bridge/port#ingress-filtering), [`pvid`](/docs/cli-reference/interface/bridge/port#pvid) and [`tag-stacking`](/docs/cli-reference/interface/bridge/port#tag-stacking) are described in the [bridge port CLI reference](/docs/cli-reference/interface/bridge/port).
 
 ### Bridge host table
 
@@ -811,7 +811,7 @@ This section demonstrates how to configure a basic VLAN setup with one trunk por
 
 #### Step 1: Create the Bridge Interface
 
-Create a bridge interface with [`vlan-filtering`](../cli-reference/interface/bridge/#vlan-filtering) disabled. This is important because enabling VLAN filtering immediately restricts traffic, which could lock you out of the device before the configuration is complete. For detailed information on managing access to the device during VLAN configuration, refer to the [Management access configuration](#management-access-configuration) section.
+Create a bridge interface with [`vlan-filtering`](/docs/cli-reference/interface/bridge#vlan-filtering) disabled. This is important because enabling VLAN filtering immediately restricts traffic, which could lock you out of the device before the configuration is complete. For detailed information on managing access to the device during VLAN configuration, refer to the [Management access configuration](/docs/bridging-and-switching#management-access-configuration) section.
 
 ```ros
 /interface/bridge
@@ -820,7 +820,7 @@ add name=bridge1 vlan-filtering=no
 
 #### Step 2: Add Bridge Ports and Configure PVID
 
-Add the physical interfaces to the bridge and configure the Port VLAN ID (pvid) for access ports. The pvid determines which VLAN untagged traffic is assigned to when entering the bridge. The [`frame-types`](../cli-reference/interface/bridge/port/#frame-types) setting controls what kind of traffic each port accepts: tagged only, untagged only, or both.
+Add the physical interfaces to the bridge and configure the Port VLAN ID (pvid) for access ports. The pvid determines which VLAN untagged traffic is assigned to when entering the bridge. The [`frame-types`](/docs/cli-reference/interface/bridge/port#frame-types) setting controls what kind of traffic each port accepts: tagged only, untagged only, or both.
 
 ```ros
 /interface/bridge/port
@@ -861,14 +861,14 @@ As an optional security measure, you can set the bridge to reject untagged traff
 
 ![Switch with trunk port ether2 carrying VLAN 200, 300 and 400 tagged, and hybrid ports ether6, ether7 and ether8, each untagged in one VLAN and tagged in the other two](/img/90b987271e134d95.webp)
 
-Create a bridge with disabled [`vlan-filtering`](../cli-reference/interface/bridge/#vlan-filtering) to avoid losing access to the router before VLANs are completely configured. If you need management access to the bridge, see the [Management access configuration](/docs/bridging-and-switching#management-access-configuration) section.
+Create a bridge with disabled [`vlan-filtering`](/docs/cli-reference/interface/bridge#vlan-filtering) to avoid losing access to the router before VLANs are completely configured. If you need management access to the bridge, see the [Management access configuration](/docs/bridging-and-switching#management-access-configuration) section.
 
 ```ros
 /interface/bridge
 add name=bridge1 vlan-filtering=no
 ```
 
-Add bridge ports and specify `pvid` on hybrid VLAN ports to assign untagged traffic to the intended VLAN.  Use the [`frame-types`](../cli-reference/interface/bridge/port/#frame-types) setting to accept only tagged packets on ether2.
+Add bridge ports and specify `pvid` on hybrid VLAN ports to assign untagged traffic to the intended VLAN.  Use the [`frame-types`](/docs/cli-reference/interface/bridge/port#frame-types) setting to accept only tagged packets on ether2.
 
 ```ros
 /interface/bridge/port
@@ -878,7 +878,7 @@ add bridge=bridge1 interface=ether7 pvid=300
 add bridge=bridge1 interface=ether8 pvid=400
 ```
 
-Add Bridge VLAN entries and specify tagged ports in them. In this example, egress VLAN tagging is done on ether6, ether7, ether8 ports too, making them into hybrid ports. Bridge ports with [`frame-types`](../cli-reference/interface/bridge/port/#frame-types) set to `admit-all` will be automatically added as untagged ports for the `pvid` VLAN.
+Add Bridge VLAN entries and specify tagged ports in them. In this example, egress VLAN tagging is done on ether6, ether7, ether8 ports too, making them into hybrid ports. Bridge ports with [`frame-types`](/docs/cli-reference/interface/bridge/port#frame-types) set to `admit-all` will be automatically added as untagged ports for the `pvid` VLAN.
 
 ```ros
 /interface/bridge/vlan 
@@ -907,14 +907,14 @@ You don't have to add access ports as untagged ports, because they will be added
 
 ![Switch with access ports ether6, ether7 and ether8 untagged in VLAN 200, 300 and 400, and bridge1 tagged in all three VLANs with the addresses 20.0.0.1/24, 30.0.0.1/24 and 40.0.0.1/24](/img/f659d62947a98802.webp)
 
-Create a bridge with disabled [`vlan-filtering`](../cli-reference/interface/bridge/#vlan-filtering) to avoid losing access to the router before VLANs are completely configured.  If you need management access to the bridge, see the [Management access configuration](/docs/bridging-and-switching#management-access-configuration) section.
+Create a bridge with disabled [`vlan-filtering`](/docs/cli-reference/interface/bridge#vlan-filtering) to avoid losing access to the router before VLANs are completely configured.  If you need management access to the bridge, see the [Management access configuration](/docs/bridging-and-switching#management-access-configuration) section.
 
 ```ros
 /interface/bridge
 add name=bridge1 vlan-filtering=no
 ```
 
-Add bridge ports and specify `pvid` for VLAN access ports to assign their untagged traffic to the intended VLAN. Use the [`frame-types`](../cli-reference/interface/bridge/port/#frame-types) setting to accept only untagged packets.
+Add bridge ports and specify `pvid` for VLAN access ports to assign their untagged traffic to the intended VLAN. Use the [`frame-types`](/docs/cli-reference/interface/bridge/port#frame-types) setting to accept only untagged packets.
 
 ```ros
 /interface/bridge/port
@@ -923,7 +923,7 @@ add bridge=bridge1 interface=ether7 pvid=300 frame-types=admit-only-untagged-and
 add bridge=bridge1 interface=ether8 pvid=400 frame-types=admit-only-untagged-and-priority-tagged
 ```
 
-Add Bridge VLAN entries and specify tagged ports in them. In this example **bridge1** interface is the VLAN trunk that will send traffic further to do InterVLAN routing. Bridge ports with [`frame-types`](../cli-reference/interface/bridge/port/#frame-types) set to `admit-only-untagged-and-priority-tagged` will be automatically added as untagged ports for the `pvid` VLAN.
+Add Bridge VLAN entries and specify tagged ports in them. In this example **bridge1** interface is the VLAN trunk that will send traffic further to do InterVLAN routing. Bridge ports with [`frame-types`](/docs/cli-reference/interface/bridge/port#frame-types) set to `admit-only-untagged-and-priority-tagged` will be automatically added as untagged ports for the `pvid` VLAN.
 
 ```ros
 /interface/bridge/vlan
@@ -1128,7 +1128,7 @@ Note that if you are using the new EtherType/TPID 0x88a8 (service tag) and you a
 :::
 
 :::danger
-When `ether-type=0x8100` is configured, the bridge checks the outer VLAN tag to see if it is using EtherType `0x8100`. If the bridge receives a packet with an outer tag that has a different EtherType, it will mark the packet as [`untagged`](../cli-reference/interface/bridge/vlan/vlan.md#untagged). Since RouterOS only checks the outer tag of a packet, it is not possible to filter 802.1Q packets when the 802.1ad protocol is used.
+When `ether-type=0x8100` is configured, the bridge checks the outer VLAN tag to see if it is using EtherType `0x8100`. If the bridge receives a packet with an outer tag that has a different EtherType, it will mark the packet as [`untagged`](/docs/cli-reference/interface/bridge/vlan#untagged). Since RouterOS only checks the outer tag of a packet, it is not possible to filter 802.1Q packets when the 802.1ad protocol is used.
 :::
 
 :::warning
@@ -1206,7 +1206,7 @@ The point-to-point ports speed up the process of registration (or leaving). Manu
 
 #### Property Reference
 
-The port menu controls the applicant and registrar settings on a per-port basis. The [`mvrp-applicant-state`](../cli-reference/interface/bridge/port/#mvrp-applicant-state) and [`mvrp-registrar-state`](../cli-reference/interface/bridge/port/#mvrp-registrar-state) properties are described in the [bridge port CLI reference](../cli-reference/interface/bridge/port/), and their monitoring fields in the [bridge port monitor CLI reference](../cli-reference/interface/bridge/port/monitor/).
+The port menu controls the applicant and registrar settings on a per-port basis. The [`mvrp-applicant-state`](/docs/cli-reference/interface/bridge/port#mvrp-applicant-state) and [`mvrp-registrar-state`](/docs/cli-reference/interface/bridge/port#mvrp-registrar-state) properties are described in the [bridge port CLI reference](/docs/cli-reference/interface/bridge/port), and their monitoring fields in the [bridge port monitor CLI reference](/docs/docs/cli-reference/interface/bridge/port/monitor).
 
 To monitor the currently declared and registered VLAN IDs, use the `monitor` command.
 
@@ -1231,9 +1231,9 @@ To monitor the currently declared and registered VLAN IDs, use the `monitor` com
 
 All ports that are members of static VLANs or dynamic untagged VLANs created by the port `pvid` setting are treated as "fixed." This means the registrar disregards all MRP messages and remains registered (IN) for those VLANs.
 
-When a VLAN is neither manually configured nor created by the port `pvid` setting, incoming registrations on a bridge port can dynamically designate that specific port as a tagged VLAN member. The [`mvrp-forbidden`](../cli-reference/interface/bridge/vlan/vlan.md#mvrp-forbidden) feature allows creating a list of ports that are restricted from registering for a specific VLAN ID.
+When a VLAN is neither manually configured nor created by the port `pvid` setting, incoming registrations on a bridge port can dynamically designate that specific port as a tagged VLAN member. The [`mvrp-forbidden`](/docs/cli-reference/interface/bridge/vlan#mvrp-forbidden) feature allows creating a list of ports that are restricted from registering for a specific VLAN ID.
 
-VLANs that are static or dynamic will be declared by the applicants unless this functionality is disabled by the port's `mvrp-applicant-state`, or by the VLAN's [`mvrp-forbidden`](../cli-reference/interface/bridge/vlan/vlan.md#mvrp-forbidden) setting.
+VLANs that are static or dynamic will be declared by the applicants unless this functionality is disabled by the port's `mvrp-applicant-state`, or by the VLAN's [`mvrp-forbidden`](/docs/cli-reference/interface/bridge/vlan#mvrp-forbidden) setting.
 
 ```ros
 [admin@Mikrotik] /interface/bridge/vlan/mvrp/print where vlan-id=10
@@ -1253,7 +1253,7 @@ Fast Forward allows forwarding packets faster under special conditions. When Fas
 
 - Bridge has `fast-forward` set to `yes`.
 - Bridge has only 2 running ports.
-- Both bridge ports support [Fast Path](../firewall-and-quality-of-service/packet-flow-in-routeros.md#fast-path), Fast Path is active on ports and globally on the bridge.
+- Both bridge ports support [Fast Path](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path), Fast Path is active on ports and globally on the bridge.
 - Bridge Hardware Offloading is disabled.
 - Bridge VLAN Filtering is disabled.
 - Bridge DHCP snooping is disabled.
@@ -1321,7 +1321,7 @@ The bridge supports IGMP/MLD snooping. It controls multicast streams and prevent
 
 DHCP Snooping and DHCP Option 82 are supported by bridge. The DHCP Snooping is a Layer2 security feature that prevents unauthorized DHCP servers from providing malicious information to users. In RouterOS, you can specify which bridge ports are trusted (where a known DHCP server resides and DHCP messages should be forwarded) and which are untrusted (usually used for access ports, received DHCP server messages will be dropped). The DHCP Option 82 is additional information (Agent Circuit ID and Agent Remote ID) provided by DHCP Snooping enabled devices that allows identifying the device itself and DHCP clients.
 
-By default, DHCP snooping applies to all VLANs of the bridge. When [`vlan-filtering`](../cli-reference/interface/bridge/#vlan-filtering) is enabled, the `dhcp-snooping-vlan-ids` property limits it to the listed VLAN IDs. DHCP messages in other VLANs are forwarded without snooping, including DHCP server messages received on untrusted ports.
+By default, DHCP snooping applies to all VLANs of the bridge. When [`vlan-filtering`](/docs/cli-reference/interface/bridge#vlan-filtering) is enabled, the `dhcp-snooping-vlan-ids` property limits it to the listed VLAN IDs. DHCP messages in other VLANs are forwarded without snooping, including DHCP server messages received on untrusted ports.
 
 ![DHCP snooping: SW1 and SW2 add option 82 and forward the DHCP Offer from the server on trusted ports, SW2 drops the Offer of a rogue DHCP server on untrusted ether3](/img/1e3b5abc626baf0c.webp)
 
@@ -1547,7 +1547,7 @@ For ports not configured as RA Trusted, the RA Guard parser traverses the extens
 
 The bridge firewall implements packet filtering and thereby provides security functions that are used to manage data flow to, from, and through the bridge.
 
-[Packet flow diagram](../firewall-and-quality-of-service/packet-flow-in-routeros.md) shows how packets are processed through the router. Traffic between bridge ports passes only the bridge firewall, not the IP/IPv6 firewall. To filter it with `/ip/firewall/filter` rules too, set `use-ip-firewall=yes` in `/interface/bridge/settings` (see Bridge Settings). Packets that the switch chip forwards in hardware never reach the CPU, so neither firewall sees them (see Bridge Hardware Offloading).
+[Packet flow diagram](/docs/firewall-and-quality-of-service/packet-flow-in-routeros) shows how packets are processed through the router. Traffic between bridge ports passes only the bridge firewall, not the IP/IPv6 firewall. To filter it with `/ip/firewall/filter` rules too, set `use-ip-firewall=yes` in `/interface/bridge/settings` (see Bridge Settings). Packets that the switch chip forwards in hardware never reach the CPU, so neither firewall sees them (see Bridge Hardware Offloading).
 
 There are two bridge firewall tables:
 

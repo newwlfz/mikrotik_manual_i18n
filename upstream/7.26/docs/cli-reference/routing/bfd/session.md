@@ -7,7 +7,7 @@
 ## routing/bfd/session 
 **Type:** Directory
 
-BFD sessions started by BGP (`use-bfd`), OSPF (`use-bfd`), RIP (`use-bfd`) and static routes (`check-gateway=bfd`). Each user runs its own session, also to the same neighbor. The list is read-only. See [BFD](../../../../user-guides/routing-and-networking-protocols/unicast/bfd/).
+BFD sessions started by BGP (`use-bfd`), OSPF (`use-bfd`), RIP (`use-bfd`) and static routes (`check-gateway=bfd`). Each user runs its own session, also to the same neighbor. The list is read-only. See [BFD](./docs/user-guides/routing-and-networking-protocols/unicast/bfd/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="U" typ="up">The session is up.</ArgTableRow>

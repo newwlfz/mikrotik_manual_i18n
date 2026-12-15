@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/gre6"
 sidebar_position: 11
 title: "gre6"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/gre6
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/gre6 
 **Type:** Directory
 
-[Generic Routing Encapsulation (GRE)](/docs/virtual-private-networks/gre) is a tunneling protocol originally developed by Cisco to encapsulate a wide variety of network layer protocols over an IP network.
+[Generic Routing Encapsulation (GRE)](/docs/cli-reference/interface/gre) is a tunneling protocol originally developed by Cisco to encapsulate a wide variety of network layer protocols over an IP network.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

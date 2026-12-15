@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/user/ssh-keys"
 title: "ssh-keys"
 source: https://manual.mikrotik.com/docs/cli-reference/user/ssh-keys
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## user/ssh-keys 
 **Type:** Directory
 
-Public SSH keys assigned to users; the keys authenticate those users' incoming SSH logins. When a user has at least one key assigned, the SSH server refuses password authentication for that user and offers only public-key authentication. See [User](../../../authentication-authorization-accounting/user/) for the full guide.
+Public SSH keys assigned to users; the keys authenticate those users' incoming SSH logins. When a user has at least one key assigned, the SSH server refuses password authentication for that user and offers only public-key authentication. See [User](/docs/authentication-authorization-accounting) for the full guide.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="user" typ="enum">System user the key is assigned to.</ArgTableRow>

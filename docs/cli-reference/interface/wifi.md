@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/wifi"
 title: "wifi"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/wifi 
 **Type:** Directory
 
-Wi-Fi interfaces: one interface per radio (the master) and virtual interfaces on top of it. Settings come from the profiles the interface uses (`configuration`, `security`, `channel` and others) or from inline parameters such as `configuration.ssid`, and a value on the interface wins over a profile. Interfaces of a [network](/docs/cli-reference/interface/wifi/network) are dynamic and cannot be changed here. See [WiFi](../../../wireless/wifi/).
+Wi-Fi interfaces: one interface per radio (the master) and virtual interfaces on top of it. Settings come from the profiles the interface uses (`configuration`, `security`, `channel` and others) or from inline parameters such as `configuration.ssid`, and a value on the interface wins over a profile. Interfaces of a [network](/docs/cli-reference/interface/wifi/network) are dynamic and cannot be changed here. See [WiFi](/docs/cli-reference/interface/wifi).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="M" typ="master">Master interface: a radio interface of this router, or of a CAP that this CAPsMAN manages. Virtual interfaces do not have it.</ArgTableRow>
@@ -52,7 +52,7 @@ How the `running` flag is set.
 </ArgTableRow>
 <ArgTableRow arg="radio-mac" typ="macAddr" unset="1">MAC address of the radio. A master interface is bound to the radio with this MAC address.</ArgTableRow>
 <ArgTableRow arg="master-interface" typ="iface_enum" unset="1">Master interface of the radio this virtual interface runs on. A radio runs several interfaces, and its master interface decides the radio state (enabled, frequency and so on). Virtual interfaces are bound to the master interface. Default: none.</ArgTableRow>
-<ArgTableRow arg="mld-name" typ="string" unset="1">Unique name of the MLD (multi-link device) for this interface; an interface with `mld-name` is an MLD interface, which interfaces of the radios join with `mld-interface`. See [Multi-Link Operation](../../../wireless/wifi/multi-link-operation/).</ArgTableRow>
+<ArgTableRow arg="mld-name" typ="string" unset="1">Unique name of the MLD (multi-link device) for this interface; an interface with `mld-name` is an MLD interface, which interfaces of the radios join with `mld-interface`. See [Multi-Link Operation](/docs/wireless/wifi/multi-link-operation).</ArgTableRow>
 <ArgTableRow arg="mld-interface" typ="iface_enum" unset="1">MLD interface this radio interface is a link of. Its SSID and security have to match the MLD interface.</ArgTableRow>
 <ArgTableRow arg="test.dfs.ignore-radar" typ="bool" unset="1" syscap="dfstest"></ArgTableRow>
 <ArgTableRow arg="test.dfs.ignore-cac" typ="bool" unset="1" syscap="dfstest"></ArgTableRow>

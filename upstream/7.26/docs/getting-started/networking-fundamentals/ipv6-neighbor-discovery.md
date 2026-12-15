@@ -40,7 +40,7 @@ RouterOS uses RADVD to send information about the link to all nodes on the link 
 - The link-local address of the default router.
 - Optional parameters, such as the link MTU, the default hop limit and the router lifetime.
 
-A host uses the advertisement to configure its global IPv6 address and its default router. The global address is built from the advertised [subnet prefix](../ipv6-addresses/) and an [interface identifier](../ipv6-addresses/#interface-identifier), for example an EUI-64 identifier.
+A host uses the advertisement to configure its global IPv6 address and its default router. The global address is built from the advertised [subnet prefix](./docs/getting-started/networking-fundamentals/ipv6-addresses/) and an [interface identifier](./docs/getting-started/networking-fundamentals/ipv6-addresses/#interface-identifier), for example an EUI-64 identifier.
 
 A host can ask for an advertisement right away by sending an ICMPv6 router solicitation packet. On Linux, the **rtsol** utility sends router solicitations. Mobile nodes should send router solicitations regularly.
 
@@ -81,16 +81,16 @@ Nodes use ND to:
 - Resolve the link-layer address of a neighboring node to which an IPv6 packet is being forwarded, and notice when that address changes.
 - Find out whether IPv6 packets can be sent to and received from a neighbor.
 
-RFC 4861 defines five ND message types: Router Solicitation (RS), Router Advertisement (RA), Neighbor Solicitation (NS), Neighbor Advertisement (NA) and Redirect. The router handles them as follows, and the [`/ipv6/nd`](../../../cli-reference/ipv6/nd/) menu controls its RS replies and RAs:
+RFC 4861 defines five ND message types: Router Solicitation (RS), Router Advertisement (RA), Neighbor Solicitation (NS), Neighbor Advertisement (NA) and Redirect. The router handles them as follows, and the [`/ipv6/nd`](./docs/cli-reference/ipv6/nd/) menu controls its RS replies and RAs:
 
 - Router Solicitation (RS): the router listens for RS messages from hosts and replies with a Router Advertisement.
-- Router Advertisement (RA): the router sends unsolicited RAs at regular intervals (`ra-interval`) and also responds to the RS messages it receives. The content of the RA (prefixes, flags, lifetimes, MTU, timer values) comes from the [`/ipv6/nd`](../../../cli-reference/ipv6/nd/) settings of the interface and from the [`/ipv6/nd/prefix`](../../../cli-reference/ipv6/nd/prefix/) entries. The `/ipv6/nd` list has an entry for the interface `all`. An entry for a specific interface takes priority over the `all` entry on that interface.
+- Router Advertisement (RA): the router sends unsolicited RAs at regular intervals (`ra-interval`) and also responds to the RS messages it receives. The content of the RA (prefixes, flags, lifetimes, MTU, timer values) comes from the [`/ipv6/nd`](./docs/cli-reference/ipv6/nd/) settings of the interface and from the [`/ipv6/nd/prefix`](./docs/cli-reference/ipv6/nd/prefix/) entries. The `/ipv6/nd` list has an entry for the interface `all`. An entry for a specific interface takes priority over the `all` entry on that interface.
 - Neighbor Solicitation (NS), not controlled by `/ipv6/nd`: the router sends NS messages to resolve the link-layer addresses of its neighbors, and replies with a Neighbor Advertisement when it receives an NS for one of its own addresses on the interface (link-local, SLAAC or static). This includes duplicate address detection (DAD) for the addresses of the router.
 - Neighbor Advertisement (NA): sent in response to an NS, as described in the previous item.
 
 The NS and NA messages between hosts are handled by the hosts themselves.
 
-A router advertisement carries more than the prefix: the hop limit, the managed address configuration and other configuration flags, the router lifetime and preference, the reachable time and retransmit timer, the source link-layer address, the MTU, the DNS servers and the NAT64 prefix. They are all set per interface in [`/ipv6/nd`](../../../cli-reference/ipv6/nd/), and the advertised prefixes in [`/ipv6/nd/prefix`](../../../cli-reference/ipv6/nd/prefix/).
+A router advertisement carries more than the prefix: the hop limit, the managed address configuration and other configuration flags, the router lifetime and preference, the reachable time and retransmit timer, the source link-layer address, the MTU, the DNS servers and the NAT64 prefix. They are all set per interface in [`/ipv6/nd`](./docs/cli-reference/ipv6/nd/), and the advertised prefixes in [`/ipv6/nd/prefix`](./docs/cli-reference/ipv6/nd/prefix/).
 
 ## Examples
 
@@ -106,7 +106,7 @@ Columns: ADDRESS, INTERFACE, VRF, ADVERTISE, VALID, PREFERRED
 1 G 2001:db8::2/64  ether2     main  yes        forever  forever
 ```
 
-Because of the [`advertise`](../../../cli-reference/ipv6/address/#advertise_) setting, the router added a dynamic [`/ipv6/nd/prefix`](../../../cli-reference/ipv6/nd/prefix/) entry, which it advertises on `ether2`:
+Because of the [`advertise`](./docs/cli-reference/ipv6/address/#advertise_) setting, the router added a dynamic [`/ipv6/nd/prefix`](./docs/cli-reference/ipv6/nd/prefix/) entry, which it advertises on `ether2`:
 
 ```ros
 [admin@MikroTik] > /ipv6/nd/prefix/print
@@ -164,7 +164,7 @@ The advertised lifetimes count down in real time, each by its own remaining time
 
 ### Advertising DNS servers
 
-RADVD can also send [DNS](../../../network-management/dns/) servers to the hosts:
+RADVD can also send [DNS](./docs/network-management/dns/) servers to the hosts:
 
 ```ros
 /ipv6/nd/set [find where interface=all] \
@@ -177,7 +177,7 @@ Or it can send the link-local address of the router itself as the DNS server, so
 /ipv6/nd/set [find where interface=all] dns="" advertise-dns=self
 ```
 
-A DNS server list and `advertise-dns=self` cannot be set together, so the command clears the list. For the router to answer the DNS queries of the hosts, enable `allow-remote-requests` in [`/ip/dns`](../../../cli-reference/ip/dns/).
+A DNS server list and `advertise-dns=self` cannot be set together, so the command clears the list. For the router to answer the DNS queries of the hosts, enable `allow-remote-requests` in [`/ip/dns`](./docs/cli-reference/ip/dns/).
 
 When you advertise specific servers, every RA also carries the link-local address of the router as a DNS server, with a lifetime of 0, which means that it is no longer valid. If the router advertised itself earlier (`advertise-dns=self`), this tells the hosts to stop using it. A client that handles RA DNS options correctly ignores this server, or removes it if it was in use.
 

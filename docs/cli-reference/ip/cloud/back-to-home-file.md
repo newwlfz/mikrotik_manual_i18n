@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/cloud/back-to-home-file"
 title: "back-to-home-file"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/cloud/back-to-home-file
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Syscap:** cloud-vpn
 **Type:** Directory
 
-Directories and files shared with File Share. Each share gets a secret link under `<serial>.routingthecloud.net`, and the service runs while at least one share exists. For examples, see [File Share](../../../../network-management/cloud/file-share/). The service state is in [`settings`](/docs/cli-reference/ip/cloud/back-to-home-file/settings).
+Directories and files shared with File Share. Each share gets a secret link under `<serial>.routingthecloud.net`, and the service runs while at least one share exists. For examples, see [File Share](/docs/network-management/cloud/file-share). The service state is in [`settings`](/docs/cli-reference/ip/cloud/back-to-home-file/settings).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The share is disabled, and its link returns HTTP 404.</ArgTableRow>

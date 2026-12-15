@@ -8,7 +8,7 @@
 **Conditions:** !smips
 **Type:** Directory
 
-Ethernet segments of the bonding interfaces that have `esi` set, for EVPN multihoming (read-only). See the [EVPN](../../../../../user-guides/routing-and-networking-protocols/unicast/evpn/) page.
+Ethernet segments of the bonding interfaces that have `esi` set, for EVPN multihoming (read-only). See the [EVPN](./docs/user-guides/routing-and-networking-protocols/unicast/evpn/) page.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="inactive">The Ethernet segment entry is inactive.</ArgTableRow>

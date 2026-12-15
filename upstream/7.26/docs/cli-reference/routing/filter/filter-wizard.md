@@ -7,7 +7,7 @@
 ## routing/filter/filter-wizard 
 **Type:** Command
 
-Builds a routing filter rule from parameters and adds it at the end of the chain with the comment `added by filter-wizard`. The command prints the rule it added, or the error, which is also logged with the `route` and `error` topics. A `!` before a value negates the matcher, for example `dst=!192.0.2.0/24` gives `dst != 192.0.2.0/24`. See [Route Selection and Filtering](../../../../user-guides/routing-and-networking-protocols/route-selection-and-filtering/).
+Builds a routing filter rule from parameters and adds it at the end of the chain with the comment `added by filter-wizard`. The command prints the rule it added, or the error, which is also logged with the `route` and `error` topics. A `!` before a value negates the matcher, for example `dst=!192.0.2.0/24` gives `dst != 192.0.2.0/24`. See [Route Selection and Filtering](./docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering/).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="chain" typ="enum">Chain the rule is added to.</ArgTableRow>

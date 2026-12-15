@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ppp/secret"
 sidebar_position: 5
 title: "secret"
 source: https://manual.mikrotik.com/docs/cli-reference/ppp/secret
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ppp/secret 
 **Type:** Directory
 
-PPP users of the router. All PPP servers use this list. See [PPP AAA](../../../authentication-authorization-accounting/ppp-aaa/) for the full guide.
+PPP users of the router. All PPP servers use this list. See [PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa) for the full guide.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The secret is disabled and cannot be used to log in.</ArgTableRow>
@@ -21,7 +21,7 @@ PPP users of the router. All PPP servers use this list. See [PPP AAA](../../../a
 <ArgTableRow arg="name" typ="string" mandatory="1">Name of the user.</ArgTableRow>
 <ArgTableRow arg="service" typ="enum (any | async | pptp | pppoe | l2tp | ovpn | sstp) { any:0, async:1, pptp:2, pppoe:3, l2tp:5, ovpn:6, sstp:7 }">PPP server that the user can log in to: `async`, `pptp`, `pppoe`, `l2tp`, `ovpn` or `sstp`. A login to another server is refused. Default: any.</ArgTableRow>
 <ArgTableRow arg="caller-id" typ="string">Address the user must connect from. For L2TP and PPTP it is the IP address of the client, for PPPoE the MAC address in capital letters. A login from another address is refused. Default: empty, any address.</ArgTableRow>
-<ArgTableRow arg="password" typ="string">Password of the user. This is a [sensitive](../../../getting-started/configuration-management/list-of-menus-with-sensitive-parameters/) parameter.</ArgTableRow>
+<ArgTableRow arg="password" typ="string">Password of the user. This is a [sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters) parameter.</ArgTableRow>
 <ArgTableRow arg="profile" typ="enum">[Profile](/docs/cli-reference/ppp/profile) of the user. Default: default.</ArgTableRow>
 <ArgTableRow arg="local-address" typ="super { address: ipAddr
  }">Address of the router inside the tunnel for this user. Takes precedence over the profile.</ArgTableRow>

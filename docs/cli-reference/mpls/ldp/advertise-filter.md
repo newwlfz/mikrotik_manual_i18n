@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/mpls/ldp/advertise-filter"
 sidebar_position: 2
 title: "advertise-filter"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/ldp/advertise-filter
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -12,7 +12,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Conditions:** !smips
 **Type:** Directory
 
-Ordered list of rules that decide which label bindings the router advertises to LDP neighbors. A binding that matches no rule is advertised. Changes apply to the mappings that neighbors already have only after the LDP instance restarts. See [LDP](../../../../user-guides/routing-and-networking-protocols/mpls/ldp/).
+Ordered list of rules that decide which label bindings the router advertises to LDP neighbors. A binding that matches no rule is advertised. Changes apply to the mappings that neighbors already have only after the LDP instance restarts. See [LDP](/docs/user-guides/routing-and-networking-protocols).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

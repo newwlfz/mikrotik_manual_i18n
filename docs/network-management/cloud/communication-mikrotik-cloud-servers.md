@@ -7,24 +7,24 @@ tags:
   - 'cloud'
   - 'backup'
 source: https://manual.mikrotik.com/docs/network-management/cloud/communication-mikrotik-cloud-servers
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 RouterOS connects to MikroTik servers only for the services in the following table. By default, the router asks the cloud server for the time and time zone when it starts, and a Cloud Hosted Router (CHR) checks its license. Everything else runs only after you enable it or run the command.
 
 | Menu | Server | On by default | How to turn it off |
 | :-- | :-- | :-- | :-- |
-| `/system/clock` `time-zone-autodetect` | `cloud2.mikrotik.com` | Yes | `/system/clock/set time-zone-autodetect=no` (see [Clock](../../../system-information-and-utilities/clock/)) |
-| `/ip/cloud` `update-time` | `cloud2.mikrotik.com` | Yes | `/ip/cloud/set update-time=no` (see [Time update](/docs/network-management#time-update)) |
-| `/ip/cloud` `ddns-enabled` | `cloud2.mikrotik.com` | No | `/ip/cloud/set ddns-enabled=auto`, with Back To Home off (see [DDNS](/docs/network-management#ddns)) |
+| `/system/clock` `time-zone-autodetect` | `cloud2.mikrotik.com` | Yes | `/system/clock/set time-zone-autodetect=no` (see [Clock](/docs/system-information-and-utilities/clock)) |
+| `/ip/cloud` `update-time` | `cloud2.mikrotik.com` | Yes | `/ip/cloud/set update-time=no` (see [Time update](/docs/network-management/cloud/docs/network-management/cloud#time-update)) |
+| `/ip/cloud` `ddns-enabled` | `cloud2.mikrotik.com` | No | `/ip/cloud/set ddns-enabled=auto`, with Back To Home off (see [DDNS](/docs/network-management/cloud/docs/network-management/cloud#ddns)) |
 | `/ip/cloud` `back-to-home-vpn` | `cloud2.mikrotik.com` and relay servers | No | `/ip/cloud/set back-to-home-vpn=revoked-and-disabled` (see [Back To Home](/docs/network-management/cloud/back-to-home)) |
 | `/ip/cloud/back-to-home-file` | `cloud2.mikrotik.com` and relay servers | No | Remove all file shares (see [File Share](/docs/network-management/cloud/file-share)) |
 | `/system/backup/cloud` | `cloud2.mikrotik.com` | No | Runs only for the `print`, `upload-file`, `download-file` and `remove-file` commands (see [Cloud backup](/docs/network-management/cloud/cloud-backup)) |
-| `/system/license` | `licence.mikrotik.com` | Only on CHR | Cannot be turned off on CHR (see [CHR licensing](../../../getting-started/routeros-licensing/chr/chr-licensing/)) |
-| `/interface/lte` `firmware-upgrade` | `upgrade.mikrotik.com` | No | Runs only for the `firmware-upgrade` command (see [LTE firmware upgrade](../../../mobile-networking/lte-5g/#modem-firmware-upgrade-command)) |
-| `/interface/detect-internet` | `cloud.mikrotik.com` | No | `/interface/detect-internet/set detect-interface-list=none` (see [Detect Internet](../../../diagnostics-monitoring-and-troubleshooting/detect-internet/)) |
-| `/system/package/update` | `upgrade.mikrotik.com` | No | Runs only for the `check-for-updates` command and package downloads (see [Packages](../../../getting-started/installation-and-upgrade/packages/)) |
-| `/system/swos` `upgrade` | `upgrade.mikrotik.com` | No | Runs only for the `upgrade` command (see [SwOS upgrade](../../../bridging-and-switching/marvell-prestera-switch-chip-features/#configuring-swos-using-routeros)) |
+| `/system/license` | `licence.mikrotik.com` | Only on CHR | Cannot be turned off on CHR (see [CHR licensing](/docs/getting-started/routeros-licensing/chr/chr-licensing)) |
+| `/interface/lte` `firmware-upgrade` | `upgrade.mikrotik.com` | No | Runs only for the `firmware-upgrade` command (see [LTE firmware upgrade](/docs/mobile-networking/lte-5g#modem-firmware-upgrade-command)) |
+| `/interface/detect-internet` | `cloud.mikrotik.com` | No | `/interface/detect-internet/set detect-interface-list=none` (see [Detect Internet](/docs/diagnostics-monitoring-and-troubleshooting/detect-internet)) |
+| `/system/package/update` | `upgrade.mikrotik.com` | No | Runs only for the `check-for-updates` command and package downloads (see [Packages](/docs/getting-started/installation-and-upgrade/packages)) |
+| `/system/swos` `upgrade` | `upgrade.mikrotik.com` | No | Runs only for the `upgrade` command (see [SwOS upgrade](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#configuring-swos-using-routeros)) |
 
 ## Technical details
 

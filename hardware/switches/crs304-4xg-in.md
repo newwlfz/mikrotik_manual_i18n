@@ -2,7 +2,7 @@
 title: "CRS304-4XG-IN"
 slug: /crs304-4xg-in
 source: https://manual.mikrotik.com/hardware/crs304-4xg-in
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 ![CRS304-4XG-IN](/img/def6acc060d0060a.jpg)
@@ -65,9 +65,9 @@ Full documentation for RouterOS is available at [https://mt.lv/help](https://mt.
 
 Open `http://192.168.88.1` in a web browser to start setup. If the IP address is unavailable, use **WinBox** and choose the "**Neighbors**" tab to find the device. Proceed to connect using the MAC address. The username is "**admin**", and there is no password (or, for some models, check user and wireless passwords on the sticker).
 
-The device is equipped with an RS-232 serial port, set by default to 115200 bit/s, 8 data bits, 1 stop bit, no parity. For recovery purposes, it is possible to reinstall the device from the network, see the [Reset button](#reset-button).
+The device is equipped with an RS-232 serial port, set by default to 115200 bit/s, 8 data bits, 1 stop bit, no parity. For recovery purposes, it is possible to reinstall the device from the network, see the [Reset button](./hardware/crs304-4xg-in/#reset-button).
 
-The Marvell Prestera switch chip features are described in the [Marvell Prestera switch chip features](/docs/bridging-and-switching/marvell-prestera-switch-chip-features) manual.
+The Marvell Prestera switch chip features are described in the [Marvell Prestera switch chip features](./docs/bridging-and-switching/marvell-prestera-switch-chip-features/) manual.
 
 ## Extension slots and ports
 

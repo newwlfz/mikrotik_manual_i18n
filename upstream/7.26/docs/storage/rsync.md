@@ -5,12 +5,12 @@
 # Rsync
 
 :::info
-This feature requires the `rose-storage` package; see [Storage](./index.md).
+This feature requires the `rose-storage` package; see [Storage](./docs/storage.md).
 :::
 
 `/file/sync` keeps a file or folder in sync with another RouterOS device. When a file changes, only the changes are transferred.
 
-A sync entry on one router (the host) connects to the other router (the remote device) and logs in with `user` and `password`, like WinBox: it needs the remote device's WinBox [service](../system-information-and-utilities/services.md) port, TCP 8291, and a user on the remote device. The rsync daemon in `/file/rsync-daemon` is not needed for a sync between RouterOS devices. When a `password` is set, RouterOS also creates dynamic IPsec entries and encrypts the transfer.
+A sync entry on one router (the host) connects to the other router (the remote device) and logs in with `user` and `password`, like WinBox: it needs the remote device's WinBox [service](./docs/system-information-and-utilities/services.md) port, TCP 8291, and a user on the remote device. The rsync daemon in `/file/rsync-daemon` is not needed for a sync between RouterOS devices. When a `password` is set, RouterOS also creates dynamic IPsec entries and encrypts the transfer.
 
 :::warning
 If the remote device's TCP port 8291 is not reachable, the status in `/file/sync/print` stays at `making control connection to <ip>`. With a password, the IPsec connection also needs UDP port 500 and IPsec ESP (protocol 50) between the devices.

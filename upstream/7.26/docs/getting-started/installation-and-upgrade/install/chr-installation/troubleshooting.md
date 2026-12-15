@@ -34,7 +34,7 @@ CHR does not control VLAN tagging outside the virtual machine. It processes only
 it receives from the virtual network adapter. On some hypervisors, configure the VLANs on the
 hypervisor side before you use them in the CHR:
 
-- VMware ESXi: enable promiscuous mode (see [CHR: VMware ESXi Installation](../esxi/)).
+- VMware ESXi: enable promiscuous mode (see [CHR: VMware ESXi Installation](./docs/getting-started/installation-and-upgrade/install/chr-installation/esxi/)).
 - Hyper-V: Microsoft documentation,
   [Configure virtual local area networks for Hyper-V](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/configure-virtual-local-area-networks-for-hyper-v),
   and for a VLAN trunk to the virtual machine,

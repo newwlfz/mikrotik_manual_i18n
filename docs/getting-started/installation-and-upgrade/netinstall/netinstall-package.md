@@ -6,11 +6,11 @@ description: 'The netinstall package makes a RouterOS router the Netinstall serv
 tags:
   - 'netinstall'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/netinstall/netinstall-package
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 The `netinstall` package is an extra RouterOS package that makes a router a
-[Netinstall](/docs/getting-started/installation-and-upgrade) server: the router reinstalls RouterOS on other devices in the same Layer 2
+[Netinstall](/docs/getting-started/installation-and-upgrade/netinstall) server: the router reinstalls RouterOS on other devices in the same Layer 2
 network. The package exists for all architectures except SMIPS.
 
 Unlike the Windows and Linux versions, the netinstall package downloads the packages it installs
@@ -35,7 +35,7 @@ from the MikroTik download server, so the router needs Internet access.
        ip-range=192.168.99.10-192.168.99.20 install-once=yes
    ```
 
-2. Start the device in Etherboot mode (see [Netinstall](/docs/getting-started/installation-and-upgrade)).
+2. Start the device in Etherboot mode (see [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall)).
 3. Netinstall downloads the packages it needs for the device's architecture into its cache, installs
    them and reboots the device.
 
@@ -73,7 +73,7 @@ configuration instead of keeping the old one:
 | Parameter | Description |
 | :-- | :-- |
 | **allow-etherboot** (yes / no; Default: **yes**) | Answer the BOOTP requests of devices in Etherboot mode on this interface. With `no`, Netinstall ignores them. |
-| **allow-flashfig** (yes / no; Default: **yes**) | Enable the [FlashFig](../../../../management-tools/flashfig/) function on this interface. |
+| **allow-flashfig** (yes / no; Default: **yes**) | Enable the [FlashFig](/docs/management-tools/flashfig) function on this interface. |
 | **apply-default-configuration** (yes / no; Default: **no**) | Apply the default configuration script after the installation. See `/system/default-configuration/script/print`. |
 | **auto-reboot** (none / reboot / shutdown; Default: **reboot**) | What the device does after a successful installation. |
 | **branding-and-custom-packages** (file) | Files on the Netinstall router, such as a branding package, to install on the device. |
@@ -147,7 +147,7 @@ but the downloaded files stay in the cache directory. Delete them in `/file` if 
 ## Remote recovery with Preboot Etherboot
 
 A router with the netinstall package can serve as a recovery server for other devices with
-[Preboot Etherboot](/hardware/routerboard#preboot-etherboot). On the device, set
+[Preboot Etherboot](/docs/hardware/routerboard#preboot-etherboot). On the device, set
 `preboot-etherboot-server` to the IP address of the Netinstall router. When the device has a
 problem, enable a Netinstall entry on the server and reboot the device to reinstall RouterOS
 remotely. Configure an `ip-range` on the Netinstall server for these Etherboot requests.
@@ -159,7 +159,7 @@ done. Otherwise the device is reinstalled on every reboot.
 
 ## FlashFig with the netinstall package
 
-The netinstall package includes the [FlashFig](../../../../management-tools/flashfig/) function,
+The netinstall package includes the [FlashFig](/docs/management-tools/flashfig) function,
 which makes configuring many devices simpler. A common setup uses a PoE switch with bridged ports:
 
 - Connect the Netinstall router (for example its `ether2`) to a port of the PoE switch.

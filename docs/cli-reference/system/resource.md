@@ -2,14 +2,14 @@
 sidebar_key: "cli-reference/system/resource"
 title: "resource"
 source: https://manual.mikrotik.com/docs/cli-reference/system/resource
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
 
 ## system/resource 
 **Type:** Settings Directory
-Overall resource usage and identity of the router: uptime, memory, disk, version, board. See the [Resource](../../../diagnostics-monitoring-and-troubleshooting/resource/) guide.
+Overall resource usage and identity of the router: uptime, memory, disk, version, board. See the [Resource](/docs/cli-reference/system/resource) guide.
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="uptime" typ="time">Time interval passed since boot-up</ArgTableRow>

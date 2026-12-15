@@ -7,7 +7,7 @@
 The Cloud Router Switch series is highly integrated switches with a high-performance MIPS CPU and feature-rich packet processors. The CRS switches can be designed into various Ethernet applications including unmanaged switch, Layer 2 managed switch, carrier switch, and wireless/wired unified packet processing.
 
 :::danger
-This article applies to CRS1xx and CRS2xx series switches and not to MikroTik devices with Marvell Prestera switch (e.g. CRS3xx). For MikroTik devices with Marvell Prestera switch, see the [Marvell Prestera switch chip features](../marvell-prestera-switch-chip-features.md) manual.
+This article applies to CRS1xx and CRS2xx series switches and not to MikroTik devices with Marvell Prestera switch (e.g. CRS3xx). For MikroTik devices with Marvell Prestera switch, see the [Marvell Prestera switch chip features](./docs/bridging-and-switching/marvell-prestera-switch-chip-features.md) manual.
 :::
 
 | Features | Description |
@@ -66,7 +66,7 @@ Drop precedence - an internal CRS switch QoS attribute used for packet enqueuing
 
 ---
 
-To set up port switching on CRS1xx/2xx series switches, check the [Bridge Hardware Offloading](../../#bridge-hardware-offloading) page.
+To set up port switching on CRS1xx/2xx series switches, check the [Bridge Hardware Offloading](./docs/bridging-and-switching/#bridge-hardware-offloading) page.
 
 :::warning
 Dynamic reserved VLAN entries (VLAN4091; VLAN4090; VLAN4089; etc.) are created in the CRS switch when switched port groups are added when a hardware offloaded bridge is created. These VLANs are necessary for internal operation and have lower precedence than user-configured VLANs.
@@ -179,7 +179,7 @@ Using multiple hardware-offloaded bridges is a fast way to achieve simple port i
 ### Port Based VLAN
 
 :::warning
-For CRS3xx series devices, you must use bridge VLAN filtering; you can read more about it in the [Bridge VLAN Filtering](../index.md#bridge-vlan-filtering) section.
+For CRS3xx series devices, you must use bridge VLAN filtering; you can read more about it in the [Bridge VLAN Filtering](./docs/bridging-and-switching.md#bridge-vlan-filtering) section.
 :::
 
 #### Example 1 (Trunk and Access ports)
@@ -424,7 +424,7 @@ add name=VLAN400 interface=bridge1 vlan-id=400
 ```
 
 :::danger
-Make sure the VLAN interfaces are created on top of the bridge interface instead of any of the physical interfaces. If the VLAN interfaces are created on a slave interface, then the packet might not be received correctly, and therefore routing might fail. More detailed information can be found in the [VLAN interface on a slave interface](layer2-misconfiguration.md#vlan-interface-on-a-slave-interface) manual page.
+Make sure the VLAN interfaces are created on top of the bridge interface instead of any of the physical interfaces. If the VLAN interfaces are created on a slave interface, then the packet might not be received correctly, and therefore routing might fail. More detailed information can be found in the [VLAN interface on a slave interface](./docs/bridging-and-switching/user-guides/layer2-misconfiguration.md#vlan-interface-on-a-slave-interface) manual page.
 :::
 
 Add IP addresses on created VLAN interfaces. In this example, three 192.168.x.1 addresses are added to VLAN200, VLAN300, and VLAN400 interfaces:
@@ -1077,10 +1077,10 @@ add port=ether5 rate=5k meter-unit=packet packet-types=broadcast,arp-or-nd,unreg
 
 ---
 
-- [Basic VLAN switching](./basic-vlan-switching.md)
-- [Bridge Hardware Offloading](../../#bridge-hardware-offloading)
-- [Spanning Tree Protocol](./spanning-tree-protocol.md)
-- [IGMP Snooping](./bridge-igmp-mld-snooping.md)
-- [DHCP Snooping and Option 82](../../#dhcp-snooping-and-dhcp-option-82)
-- [MTU on RouterBOARD](../../hardware/mtu-in-routeros.md)
-- [Layer2 misconfiguration](./layer2-misconfiguration.md)
+- [Basic VLAN switching](./docs/bridging-and-switching/user-guides/basic-vlan-switching.md)
+- [Bridge Hardware Offloading](./docs/bridging-and-switching/#bridge-hardware-offloading)
+- [Spanning Tree Protocol](./docs/bridging-and-switching/user-guides/spanning-tree-protocol.md)
+- [IGMP Snooping](./docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md)
+- [DHCP Snooping and Option 82](./docs/bridging-and-switching/#dhcp-snooping-and-dhcp-option-82)
+- [MTU on RouterBOARD](./docs/hardware/mtu-in-routeros.md)
+- [Layer2 misconfiguration](./docs/bridging-and-switching/user-guides/layer2-misconfiguration.md)

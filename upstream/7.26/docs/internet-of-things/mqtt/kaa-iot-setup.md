@@ -4,9 +4,9 @@
 
 # Kaa IoT setup
 
-[MQTT](./index.md) and [HTTP](../../system-information-and-utilities/fetch.md) are among the most popular protocols that are used for transferring all kinds of data. Both protocols are heavily utilized in different IoT setups, and they both are supported by [RouterOS](../../getting-started/software-specifications/index.md).
+[MQTT](./docs/internet-of-things/mqtt.md) and [HTTP](./docs/system-information-and-utilities/fetch.md) are among the most popular protocols that are used for transferring all kinds of data. Both protocols are heavily utilized in different IoT setups, and they both are supported by [RouterOS](./docs/getting-started/software-specifications.md).
 
-What kind of data, you might ask? Pretty much anything... RouterOS [scripting](../../developer-guides/scripting/index.md) is a very powerful tool that can help you automate your devices with the help of [scheduling](../../system-information-and-utilities/scheduler.md).
+What kind of data, you might ask? Pretty much anything... RouterOS [scripting](./docs/developer-guides/scripting.md) is a very powerful tool that can help you automate your devices with the help of [scheduling](./docs/system-information-and-utilities/scheduler.md).
 
 For example, you can check your system's resource information with the help of the command `/system/resource/print` :
 
@@ -32,9 +32,9 @@ For example, you can check your system's resource information with the help of t
                  platform: MikroTik
 ```
 
-This command shows you useful information, like CPU usage, RAM-memory usage, device's uptime and its firmware version. Another command will print out [GPS](../../mobile-networking/gps/index.md) coordinates (if the device has a GPS chip built-in) and so on...
+This command shows you useful information, like CPU usage, RAM-memory usage, device's uptime and its firmware version. Another command will print out [GPS](./docs/mobile-networking/gps.md) coordinates (if the device has a GPS chip built-in) and so on...
 
-What this means, essentially, is that anything that can be "printed out" into the RouterOS [terminal](../../management-tools/console.md), can be scripted to be structured into JSON format messages and sent out with a configured interval. We will showcase a more detailed example later on in the guide.
+What this means, essentially, is that anything that can be "printed out" into the RouterOS [terminal](./docs/management-tools/console.md), can be scripted to be structured into JSON format messages and sent out with a configured interval. We will showcase a more detailed example later on in the guide.
 
 In other words, you are able to send the data from your MikroTik to any MQTT or HTTP server of your choice. [Kaa IoT](https://www.kaaiot.com/) is one such server.
 
@@ -60,9 +60,9 @@ All that is left is to connect our router to the server using MQTT or HTTP, post
 
 ## RouterOS configuration
 
-First things first, the device should have internet access. Check our [First Time Configuration](../../getting-started/first-time-configuration.md) guide.
+First things first, the device should have internet access. Check our [First Time Configuration](./docs/getting-started/first-time-configuration.md) guide.
 
-Once you have the Internet up and running, if you are planning to use [MQTT](./index.md) protocol, make sure you have the **iot** package installed. You can download it from our [download page](https://mikrotik.com/download), under the "Extra packages" file (for your device's respective architecture). Unzip the "Extra packages" file and upload the **iot** package to the "[Files](../../system-information-and-utilities/files.md)" (reboot the device after that). If you are planning on only using [HTTP posting](../../system-information-and-utilities/fetch.md), there is no need for the iot package installation.
+Once you have the Internet up and running, if you are planning to use [MQTT](./docs/internet-of-things/mqtt.md) protocol, make sure you have the **iot** package installed. You can download it from our [download page](https://mikrotik.com/download), under the "Extra packages" file (for your device's respective architecture). Unzip the "Extra packages" file and upload the **iot** package to the "[Files](./docs/system-information-and-utilities/files.md)" (reboot the device after that). If you are planning on only using [HTTP posting](./docs/system-information-and-utilities/fetch.md), there is no need for the iot package installation.
 
 Before going further, visit Kaa IoT [MQTT](https://www.kaaiot.com/docs/device-connectivity/mqtt-device-api) and [HTTP](https://www.kaaiot.com/docs/device-connectivity/http-device-api) device API guides.
 
@@ -248,4 +248,4 @@ Select a widget type (we will use "**Device management**"), and a pre-set widget
 
 ![Kaa IoT Home dashboard with an Endpoint metadata widget](./img/kaa-iot-setup-04.webp)
 
-And so, you can create your own scripts that collect information that is important to you instead, and then just apply a [scheduler](../../system-information-and-utilities/scheduler.md) to run the script with an interval of your choice. Maybe you want to collect GPS coordinates from your [LTAP](https://mikrotik.com/product/ltap#fndtn-specifications) and visualize them using the "map" widget? It is only up to you!
+And so, you can create your own scripts that collect information that is important to you instead, and then just apply a [scheduler](./docs/system-information-and-utilities/scheduler.md) to run the script with an interval of your choice. Maybe you want to collect GPS coordinates from your [LTAP](https://mikrotik.com/product/ltap#fndtn-specifications) and visualize them using the "map" widget? It is only up to you!

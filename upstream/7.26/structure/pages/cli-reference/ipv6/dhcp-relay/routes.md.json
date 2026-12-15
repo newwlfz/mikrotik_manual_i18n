@@ -4,8 +4,8 @@
   "local_path": "cli-reference/ipv6/dhcp-relay/routes.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-relay/routes.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-relay/routes",
-  "md_sha256": "a72c36d8a4448542b61c387007153c26e8cf8e7b72d835334f847d7a1280fa66",
-  "html_sha256": "3a3fb68065d3f47d7959ff51308ebb3d543e33c365854241f0d56b835f6cd96e",
+  "md_sha256": "75bcf9c11e6560dfabdc528e76d9f7619384806e70bdd3128ee096bd6d34b1fc",
+  "html_sha256": "bb94e3ecf7b83711ab1323e91cced29978a892c78c7f936389d6db3feef57e54",
   "body": {
     "html": {
       "lists": 0,

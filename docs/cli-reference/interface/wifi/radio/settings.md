@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/radio/settings"
 sidebar_position: 3
 title: "settings"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/radio/settings
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/wifi/radio/settings 
 **Type:** Settings Directory
 
-Settings shared by all radios of the device. See [WiFi](../../../../../wireless/wifi/).
+Settings shared by all radios of the device. See [WiFi](/docs/cli-reference/interface/wireless).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="external-antenna" typ="bool" unset="1">Whether the device uses its external antenna connector instead of the internal antenna, on devices with both, such as LtAP ax. Default: no.</ArgTableRow>

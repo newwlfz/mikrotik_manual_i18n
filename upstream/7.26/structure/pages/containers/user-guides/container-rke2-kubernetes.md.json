@@ -4,8 +4,8 @@
   "local_path": "containers/user-guides/container-rke2-kubernetes.md",
   "source_url": "https://manual.mikrotik.com/docs/containers/user-guides/container-rke2-kubernetes.md",
   "html_url": "https://manual.mikrotik.com/docs/containers/user-guides/container-rke2-kubernetes",
-  "md_sha256": "3bc9d7b19179fec2a336f1358a1d70a8b8083af8ae74371df798dc741198fab9",
-  "html_sha256": "dce6a9e1a5a11593ac7cc0472f2ab737abae91b181ee8ab4b4645d3fa881736c",
+  "md_sha256": "36c3e8748a6f1d5cc178a514f34a04b2f94533d9b5de02f5e80985e01cba4422",
+  "html_sha256": "734ee37e4bb7a02d9f41e46a2181c033133a2532c59ad6295aa41b4975333c9b",
   "body": {
     "html": {
       "lists": 3,

@@ -2,7 +2,7 @@
 title: "CCR2004-1G-12S+2XS"
 slug: /ccr2004-1g-12s-plus-2xs
 source: https://manual.mikrotik.com/hardware/ccr2004-1g-12s-plus-2xs
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/ccr2004-1g-12s-plus-2xs-36704d1a98cc36a878dee14427dc2b2c.pdf" target="_blank" rel="noopener">PDF file</a>.
@@ -45,7 +45,7 @@ The device has dual integrated power supply units AC **⏦** 110-240V (5 A) with
 ## Configuration
 
 The Ethernet port 1 has a default IP address for connecting: 192.168.88.1. The username is admin and there is no password. The device doesn't have any other configuration applied by default, please set up WAN IP addresses, user password, and update the device. RouterOS includes many configuration options in addition to what is described in this document. We suggest starting here to get yourself accustomed to the possibilities: https://mt.lv/help In case the IP connection is not available, the WinBox tool (https://mt.lv/winbox) can be used to connect to the MAC address of the device from the LAN side
-For recovery purposes, it is possible to boot the device for reinstallation, see the [Reset button](#reset-button).
+For recovery purposes, it is possible to boot the device for reinstallation, see the [Reset button](./hardware/ccr2004-1g-12s-plus-2xs/#reset-button).
 
 ## Specifications
 
@@ -56,7 +56,7 @@ Size of RAM notice - RouterOS v6 will support 1792MB ECC / to fully utilize plea
 **Reset button**:
 
 - Hold this button during boot time until the USER LED light starts flashing, release the button to reset RouterOS configuration.
-- Hold the Reset button and power on your device (wait until the "USER" LED is blinking then stable "On", and when the "USER" LED is "Off" - release the Reset button) - the device is booting in BOOTP mode to reinstall RouterOS using [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall/). **The MGMT/BOOT Ethernet port is used for the Netinstall process.** See RouterOS documentation about using the Netinstall recovery utility.
+- Hold the Reset button and power on your device (wait until the "USER" LED is blinking then stable "On", and when the "USER" LED is "Off" - release the Reset button) - the device is booting in BOOTP mode to reinstall RouterOS using [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/). **The MGMT/BOOT Ethernet port is used for the Netinstall process.** See RouterOS documentation about using the Netinstall recovery utility.
 
 Regardless of the above option used, the system will load the backup RouterBOOT loader if the button is pressed before power is applied to the device. Release the button before LED begins to flash, to only load backup RouterBOOT without resetting. This is useful for RouterBOOT debugging and recovery.
 

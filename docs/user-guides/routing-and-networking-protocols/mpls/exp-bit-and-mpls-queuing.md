@@ -6,7 +6,7 @@ description: 'The EXP bits of an MPLS label and how RouterOS handles them: prior
 tags:
   - 'mpls'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 An MPLS label adds 32 bits (4 bytes) to the packet. The 32 bits are:
@@ -30,7 +30,7 @@ the top label. When RouterOS adds a label, it sets the EXP bits to the priority 
 priority). When RouterOS switches an MPLS packet, it copies the ingress priority to the priority. This way,
 label switching carries the priority along the whole label switched path.
 
-More on priority and ingress priority is on the [WMM and VLAN priority](../../../../bridging-and-switching/user-guides/wmm-and-vlan-priority/)
+More on priority and ingress priority is on the [WMM and VLAN priority](/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority)
 page.
 
 The EXP field depends on what the router does with the packet:
@@ -63,7 +63,7 @@ label for the last hop by default.
 The IP firewall works only on IP traffic: it cannot mark MPLS packets for queues. Queue IP traffic on the
 ingress edge router before it adds the label, or on the egress edge router after it removes the label.
 
-[`/mpls/mangle`](../../../../cli-reference/mpls/mangle/) works on MPLS packets. It matches the EXP bits of
+[`/mpls/mangle`](/docs/cli-reference/mpls/mangle) works on MPLS packets. It matches the EXP bits of
 the packet and can add a packet mark, change the EXP bits, or both:
 
 - In the `forward` chain, on label switching (P) routers, for packets the router switches.

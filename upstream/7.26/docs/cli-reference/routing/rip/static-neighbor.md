@@ -7,7 +7,7 @@
 ## routing/rip/static-neighbor 
 **Type:** Directory
 
-Neighbors that receive the updates as unicast, for links where multicast does not reach the neighbor. Without `mode`, the interface sends the multicast updates too. An interface with `mode=strict` sends updates only to its static neighbors. A passive interface sends nothing. See [RIP](../../../../user-guides/routing-and-networking-protocols/unicast/rip/).
+Neighbors that receive the updates as unicast, for links where multicast does not reach the neighbor. Without `mode`, the interface sends the multicast updates too. An interface with `mode=strict` sends updates only to its static neighbors. A passive interface sends nothing. See [RIP](./docs/user-guides/routing-and-networking-protocols/unicast/rip/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

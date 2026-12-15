@@ -7,7 +7,7 @@ tags:
   - 'radius'
   - 'access-list'
 source: https://manual.mikrotik.com/docs/wireless/abgn/capsman
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 **Package:** `wireless`
@@ -31,4 +31,4 @@ Access points with the `wifi-qcom` or `wifi-qcom-ac` package (`/interface/wifi`)
 
 <DocCardList />
 
-The settings of all `/caps-man` menus are in the CLI reference: [`/caps-man/manager`](../../../cli-reference/caps-man/manager/) and the other `/caps-man` menus.
+The settings of all `/caps-man` menus are in the CLI reference: [`/caps-man/manager`](/docs/cli-reference/caps-man/manager) and the other `/caps-man` menus.

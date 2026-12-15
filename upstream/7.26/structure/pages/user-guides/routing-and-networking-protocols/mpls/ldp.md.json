@@ -4,8 +4,8 @@
   "local_path": "user-guides/routing-and-networking-protocols/mpls/ldp.md",
   "source_url": "https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls/ldp.md",
   "html_url": "https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls/ldp",
-  "md_sha256": "dff4b505245b92e632130340660329be3dacad2e6f2715079af305d53ce4344e",
-  "html_sha256": "e43790a377ca17acdc6aa12f5ee26ecae7bd1ca0a62d87af76d54425f5f01a54",
+  "md_sha256": "51dc8e3b2dc822a79fe545223c69cbb775076dd98bf3b64ea503a36c78281c38",
+  "html_sha256": "6bb66432f1cd862ce82f00a729a41e4cbccc0d8f01c02e987d59141a163412d0",
   "body": {
     "html": {
       "lists": 13,

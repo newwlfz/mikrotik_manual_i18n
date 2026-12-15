@@ -47,7 +47,7 @@ Columns: NAME, FALLBACK-TO, VERSION, SIZE
 ```
 
 :::warning
-Starting from RouterOS version 7.17, you need to update the [device-mode](./device-mode.md) to use the partitions.
+Starting from RouterOS version 7.17, you need to update the [device-mode](./docs/system-information-and-utilities/device-mode.md) to use the partitions.
 :::
 
 ## Inspect partitions in WinBox

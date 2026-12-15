@@ -8,14 +8,14 @@ tags:
   - 'pfc'
   - 'mtu'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/nvidia-dgx-spark
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 NVIDIA DGX Spark is a desktop AI computer with 128 GB of memory. Connect several units into a cluster to run a model too large for one unit, or to share a local AI assistant with a team. A model that fits on one unit can also answer faster when several units share the work.
 
 A MikroTik switch configured as on this page runs a model across several units as fast as direct cables between the units, and adds what direct cables cannot. Every unit reaches every other unit through one high-speed cable, so you can add units or split them into separate model servers without recabling. The same network can distribute model files, carry other transfers while the model runs, and connect the units to a storage server or router if you leave ports available.
 
-This page helps you choose the number of units and a switch. It then walks through two four-unit networks: a CRS504 at 100 Gbit/s per unit and a CRS804 at 200 Gbit/s per unit. The [example setups](#example-setups) run DeepSeek V4.1 Flash on either network as a coding assistant for a small team, with the source code kept in the office.
+This page helps you choose the number of units and a switch. It then walks through two four-unit networks: a CRS504 at 100 Gbit/s per unit and a CRS804 at 200 Gbit/s per unit. The [example setups](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#example-setups) run DeepSeek V4.1 Flash on either network as a coding assistant for a small team, with the source code kept in the office.
 
 ## Plan the cluster
 
@@ -28,7 +28,7 @@ Choose enough units to hold the model you want to run, then decide how to share 
 | Increase total throughput with many users | 4 | CRS504 or CRS804 | Consider two servers of two units each, for a model that fits two units |
 | Copy large files between units while the model runs | 4 | CRS804 | Keep the model's traffic separate from bulk traffic |
 
-For example, DeepSeek V4 Flash (167 GB) runs on two units. The larger DeepSeek V4.1 Flash (510 GB) does not fit on two; the [example setups](#example-setups) use four units, with a copy of the model on each unit's disk.
+For example, DeepSeek V4 Flash (167 GB) runs on two units. The larger DeepSeek V4.1 Flash (510 GB) does not fit on two; the [example setups](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#example-setups) use four units, with a copy of the model on each unit's disk.
 
 ### Cluster size and server layout
 
@@ -54,7 +54,7 @@ The examples on this page use four units on a CRS504 or CRS804. The table lists 
 - **Text generation:** the model server of the [DeepSeek V4.1 Flash example](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash) runs at similar speeds at 100 and 200 Gbit/s. A faster network link does not by itself mean faster answers. The faster [spark-ds41f](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/spark-ds41f) server reads long prompts about 13% faster at 200 Gbit/s, and serves 16 requests at the same time 8 to 13% faster.
 - **Network capacity:** a 200 Gbit/s link gives twice the capacity for model loading, storage traffic and long prompts. How much faster a task finishes depends on the workload. NVIDIA's switched DGX Spark setup specifies 200 Gbit/s per unit.
 - **Other devices:** count a port for a storage server or a link to another switch. Four units use all four QSFP ports of a CRS504.
-- **Cables:** one QSFP cable from each unit to the switch, at the speed of the switch port (see [Cables and links](#cables-and-links)). The breakout options in the table split one 400 Gbit/s switch port into two 200 Gbit/s connections, one per unit. Also allow for each unit's separate Ethernet connection to the office network and access to the switch's management port.
+- **Cables:** one QSFP cable from each unit to the switch, at the speed of the switch port (see [Cables and links](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#cables-and-links)). The breakout options in the table split one 400 Gbit/s switch port into two 200 Gbit/s connections, one per unit. Also allow for each unit's separate Ethernet connection to the office network and access to the switch's management port.
 - **Shared traffic:** both the CRS504 and CRS804 support Priority-based Flow Control (PFC), which protects model traffic on a network shared with bulk transfers. A 100 Gbit/s network for the cluster alone needs no flow control, as in the CRS504 example. The CRS804 example uses PFC. The CRS812 has the same switch chip as the CRS804 (98DX7335). See [QoS device support](/docs/bridging-and-switching/quality-of-service#qos-device-support) for support across switch models.
 
 ## Example setups
@@ -120,13 +120,13 @@ The switch and the units bring up the links by themselves. After cabling, check 
 /interface/ethernet/monitor qsfp28-1-1 once
 ```
 
-A working link shows `status: link-ok` and `rate: 100Gbps`, or `200Gbps` on the CRS804. The `sfp-vendor-part-number` line names the cable. On the unit, `ethtool enp1s0f0np0` shows the same speed and `Link detected: yes`. If a link does not come up, see [Troubleshoot](#troubleshoot).
+A working link shows `status: link-ok` and `rate: 100Gbps`, or `200Gbps` on the CRS804. The `sfp-vendor-part-number` line names the cable. On the unit, `ethtool enp1s0f0np0` shows the same speed and `Link detected: yes`. If a link does not come up, see [Troubleshoot](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#troubleshoot).
 
 ### How the cluster network works
 
 The units exchange data with remote direct memory access (RDMA) over Converged Ethernet version 2 (RoCEv2). RoCEv2 recovers lost packets, but slowly: when several units send bulk traffic to one at the same time, a switch without flow control drops packets and the transfer slows down sharply.
 
-A model server's own traffic stays far below the link rate (see [Network load of a model server](#network-load-of-a-model-server)), so a fabric that carries only the cluster's inference traffic needs no flow control. The CRS504 example uses jumbo frames alone. Priority-based Flow Control (PFC) pauses the senders of one traffic class instead of dropping their packets, and leaves other classes alone. The CRS804 example uses PFC with ECN to keep the inference traffic lossless and fast at 200 Gbit/s, also next to bulk transfers.
+A model server's own traffic stays far below the link rate (see [Network load of a model server](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#network-load-of-a-model-server)), so a fabric that carries only the cluster's inference traffic needs no flow control. The CRS504 example uses jumbo frames alone. Priority-based Flow Control (PFC) pauses the senders of one traffic class instead of dropping their packets, and leaves other classes alone. The CRS804 example uses PFC with ECN to keep the inference traffic lossless and fast at 200 Gbit/s, also next to bulk transfers.
 
 ## Connect four units to a CRS504 at 100 Gbit/s
 
@@ -193,7 +193,7 @@ On the switch, check that the four bridge ports have the `H` (hardware offloaded
 
 ## Connect four units to a CRS804 at 200 Gbit/s with PFC
 
-The same team also copies model files between the units and runs a second job on the cluster. The four units connect to a CRS804-4DDQ, one 200 Gbit/s cable each. PFC keeps the inference traffic lossless in traffic class 3 and pauses only the units that send to a busy port. Explicit Congestion Notification (ECN) makes those units slow down before the switch has to pause them, so the queues stay short and the inference traffic does not wait behind bulk data. Bulk RDMA transfers can share traffic class 3: they lose no packets, and text generation keeps most of its speed (see [Bulk transfers and text generation](#bulk-transfers-and-text-generation)). Leave other bulk traffic, such as file copies over TCP, in the default class: the switch drops it under congestion, and its protocols recover. All traffic still shares the link bandwidth and the units' network adapters. It costs a QoS configuration on the switch and on each unit, and the model servers must mark their RDMA traffic.
+The same team also copies model files between the units and runs a second job on the cluster. The four units connect to a CRS804-4DDQ, one 200 Gbit/s cable each. PFC keeps the inference traffic lossless in traffic class 3 and pauses only the units that send to a busy port. Explicit Congestion Notification (ECN) makes those units slow down before the switch has to pause them, so the queues stay short and the inference traffic does not wait behind bulk data. Bulk RDMA transfers can share traffic class 3: they lose no packets, and text generation keeps most of its speed (see [Bulk transfers and text generation](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#bulk-transfers-and-text-generation)). Leave other bulk traffic, such as file copies over TCP, in the default class: the switch drops it under congestion, and its protocols recover. All traffic still shares the link bandwidth and the units' network adapters. It costs a QoS configuration on the switch and on each unit, and the model servers must mark their RDMA traffic.
 
 PFC works in both directions. The switch pauses the units that send to a busy port, and a receiving unit pauses the switch: each of its two network interfaces takes about 100 Gbit/s, so it cannot always take a 200 Gbit/s burst on one interface. Without PFC, for example with ECN alone, the receiving unit drops packets in its network adapter. Use ECN together with PFC, not instead of it.
 
@@ -231,9 +231,9 @@ set [find traffic-class=3] ecn=yes
 set wred-threshold=high
 ```
 
-When the queue of traffic class 3 grows, the switch marks its packets with ECN. The receiving unit answers with congestion notification packets, and the senders slow down before their data reaches the pause threshold. PFC pauses a unit that sends to a busy port only when a burst comes faster: at 10% of the free lossless buffer, and it lets the unit send again 5% below that. The other units keep sending. PFC receive also needs the egress rate of queue 3, which the switch sets on these ports by itself. See [PFC thresholds and ECN](#pfc-thresholds-and-ecn) for other values.
+When the queue of traffic class 3 grows, the switch marks its packets with ECN. The receiving unit answers with congestion notification packets, and the senders slow down before their data reaches the pause threshold. PFC pauses a unit that sends to a busy port only when a burst comes faster: at 10% of the free lossless buffer, and it lets the unit send again 5% below that. The other units keep sending. PFC receive also needs the egress rate of queue 3, which the switch sets on these ports by itself. See [PFC thresholds and ECN](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#pfc-thresholds-and-ecn) for other values.
 
-The queue schedule stays at its default, which sends traffic class 3 before the default class and gives traffic class 6 strict priority (see [Traffic classes](#traffic-classes)).
+The queue schedule stays at its default, which sends traffic class 3 before the default class and gives traffic class 6 strict priority (see [Traffic classes](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#traffic-classes)).
 
 ### Configure the units
 
@@ -374,7 +374,7 @@ The two switch examples apply these settings:
 - **A switch port shows `status: no-link`:** check that the monitor output shows `sfp-module-present: yes`, and that the cable is in the unit's first QSFP port: `ip -br link` on the unit shows `NO-CARRIER` on the interfaces of the port without a cable. If the cable is in the other port (`enp1s0f1np1`), move it. If a 100 Gbit/s link still does not come up, set the link speed of the switch port by hand: `/interface/ethernet/set qsfp28-1-1 auto-negotiation=no speed=100G-baseCR4`. Keep auto-negotiation on for the 200 Gbit/s links of the CRS804.
 - **A CRS804 port runs at 100 Gbit/s:** the cable is a 100G QSFP28 cable. Use a 200G QSFP56 cable.
 - **The full-size ping fails:** a switch port has an `l2mtu` lower than 9000, or a unit has a different MTU.
-- **The pause counters stay at 0 on the CRS804:** pause frames appear only when several units send to one. Run the [PFC test](#test-pfc-under-load).
+- **The pause counters stay at 0 on the CRS804:** pause frames appear only when several units send to one. Run the [PFC test](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#test-pfc-under-load).
 - **`rx-fcs-error` grows on a 100 Gbit/s port:** set `fec-mode=fec91` on that port. Without forward error correction, the link comes up but corrupts some packets.
 - **A 200 Gbit/s link carries only about 100 Gbit/s:** the application uses one interface. Give it both RDMA devices (`NCCL_IB_HCA`, `NCCL_IB_MERGE_NICS`).
 - **NCCL finds no RoCE device after a link restart:** check with `ip -br addr` that each address is on its own interface. A NetworkManager profile that is not bound to its interface can come up on the other interface of the port; the MTU commands bind each profile.
@@ -443,4 +443,4 @@ With `lldp-dcbx=yes`, the default, the switch announces its PFC, ETS and RoCEv2 
 - [Bridges on a single switch chip](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#bridges-on-a-single-switch-chip)
 - [MTU in RouterOS](/docs/hardware/mtu-in-routeros)
 
-For all properties, see the CLI reference for [`/interface/ethernet/switch/qos/priority-flow-control`](../../../cli-reference/interface/ethernet/switch/qos/priority-flow-control/), [`/interface/ethernet/switch/qos/port`](../../../cli-reference/interface/ethernet/switch/qos/port/) and [`/interface/ethernet/switch/qos/profile`](../../../cli-reference/interface/ethernet/switch/qos/profile/).
+For all properties, see the CLI reference for [`/interface/ethernet/switch/qos/priority-flow-control`](/docs/cli-reference/interface/ethernet/switch/qos/priority-flow-control), [`/interface/ethernet/switch/qos/port`](/docs/cli-reference/interface/ethernet/switch/qos/port) and [`/interface/ethernet/switch/qos/profile`](/docs/cli-reference/interface/ethernet/switch/qos/profile).

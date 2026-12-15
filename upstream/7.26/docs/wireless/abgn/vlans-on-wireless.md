@@ -14,7 +14,7 @@ In this example, R2 is an access point with two SSIDs, `vlan111` and `vlan222`, 
 
 ![R1 ether1 carries VLAN 111 and VLAN 222 to R2 ether2, and R2 sends VLAN 111 untagged on wlan1 to R3 and VLAN 222 untagged on wlan2 to R4](./img/vlans-on-wireless-01.webp)
 
-R2 uses [bridge VLAN filtering](../../../bridging-and-switching/#bridge-vlan-filtering), which forwards frames by VLAN and adds and removes the VLAN tags in the bridge.
+R2 uses [bridge VLAN filtering](./docs/bridging-and-switching/#bridge-vlan-filtering), which forwards frames by VLAN and adds and removes the VLAN tags in the bridge.
 
 ### R1
 
@@ -61,7 +61,7 @@ add bridge=bridge1 tagged=ether2,wlan2 vlan-ids=222
 ```
 
 :::warning
-Some devices have a switch chip that switches packets between Ethernet ports at wire speed. On some devices, bridge VLAN filtering disables [hardware offloading](../../../bridging-and-switching/#bridge-hardware-offloading), so the switch chip no longer switches these packets. Wireless interfaces are not affected, as their traffic is never offloaded to the switch chip.
+Some devices have a switch chip that switches packets between Ethernet ports at wire speed. On some devices, bridge VLAN filtering disables [hardware offloading](./docs/bridging-and-switching/#bridge-hardware-offloading), so the switch chip no longer switches these packets. Wireless interfaces are not affected, as their traffic is never offloaded to the switch chip.
 :::
 
 :::tip
@@ -117,4 +117,4 @@ On R3, ping the address of R1 in VLAN 111:
 
 On R4, ping `192.168.2.1` in the same way. If a station does not connect, check `/interface/wireless/registration-table/print` on R2 and the security profile of the station.
 
-The `vlan-mode` and `vlan-id` settings are described in the [`/interface/wireless` CLI reference](../../../cli-reference/interface/wireless/). An access list rule can put a single client into another VLAN; see [VLAN tag override](../wireless-interface/#vlan-tag-override).
+The `vlan-mode` and `vlan-id` settings are described in the [`/interface/wireless` CLI reference](./docs/cli-reference/interface/wireless/). An access list rule can put a single client into another VLAN; see [VLAN tag override](./docs/wireless/abgn/wireless-interface/#vlan-tag-override).

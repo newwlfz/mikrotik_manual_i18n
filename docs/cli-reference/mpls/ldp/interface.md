@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/mpls/ldp/interface"
 sidebar_position: 3
 title: "interface"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/ldp/interface
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -12,7 +12,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Conditions:** !smips
 **Type:** Directory
 
-Interfaces where LDP sends hellos and discovers neighbors. Enable LDP on links to other LDP routers, not on links to customer networks. See [LDP](../../../../user-guides/routing-and-networking-protocols/mpls/ldp/).
+Interfaces where LDP sends hellos and discovers neighbors. Enable LDP on links to other LDP routers, not on links to customer networks. See [LDP](/docs/user-guides/routing-and-networking-protocols).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

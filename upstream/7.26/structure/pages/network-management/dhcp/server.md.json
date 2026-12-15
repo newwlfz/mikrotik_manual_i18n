@@ -4,8 +4,8 @@
   "local_path": "network-management/dhcp/server.md",
   "source_url": "https://manual.mikrotik.com/docs/network-management/dhcp/server.md",
   "html_url": "https://manual.mikrotik.com/docs/network-management/dhcp/server",
-  "md_sha256": "9761ed3278a2bd611de879e9a952a58e8918d46b6e4439d53c45f9101cb69b5c",
-  "html_sha256": "44d5b0a79e237cb01f37f5b8f8925906c340aabdc5e96e5067494160bfdd44ee",
+  "md_sha256": "54ac9b6fe076d097713dd1debc05cfc6ebe3df31ef1e588885cd837dd6f0d0ed",
+  "html_sha256": "d7a3baeff3a5278bca62f9e61899d46afc6e907f4f88bee164c28b78adb0cbe0",
   "body": {
     "html": {
       "lists": 9,

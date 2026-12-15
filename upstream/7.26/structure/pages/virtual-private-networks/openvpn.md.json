@@ -4,8 +4,8 @@
   "local_path": "virtual-private-networks/openvpn.md",
   "source_url": "https://manual.mikrotik.com/docs/virtual-private-networks/openvpn.md",
   "html_url": "https://manual.mikrotik.com/docs/virtual-private-networks/openvpn",
-  "md_sha256": "6e422ab18e684e6a3b34ae20b2281bad19ae0df089d96f3281bd8f0be14cfd15",
-  "html_sha256": "7d37043847c2fd3e6fc77434d8773a4a962c846e0b21e9c4d4cfd595b4108238",
+  "md_sha256": "c5eb23d5e9c0a7acac8f83cf8dbe67c74e6e9f32dd173dbc2af9d6725eb52364",
+  "html_sha256": "287b6f45b33724c142b658e188485d0a93296dc48b87fbab82cb089abc921661",
   "body": {
     "html": {
       "lists": 7,

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/packing"
 sidebar_position: 15
 title: "packing"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/packing
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/packing 
 **Type:** Directory
 
-Packing rules aggregate the outgoing packets of an interface into larger packets, optionally with compression, and unpack them on the receiving side. Both routers need neighbor discovery on the interface. TCP connections that the router opens over a packed link fail, see [IP Packing](../../../system-information-and-utilities/ip-packing/).
+Packing rules aggregate the outgoing packets of an interface into larger packets, optionally with compression, and unpack them on the receiving side. Both routers need neighbor discovery on the interface. TCP connections that the router opens over a packed link fail, see [IP Packing](/docs/system-information-and-utilities/ip-packing).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Packing rule is disabled.</ArgTableRow>

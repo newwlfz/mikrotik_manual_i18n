@@ -8,15 +8,15 @@ tags:
   - 'smart'
   - 'cli'
 source: https://manual.mikrotik.com/docs/hardware/disks/smart
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
-[*S.M.A.R.T. info CLI Reference*](../../../cli-reference/disk/smart-info/)
+[*S.M.A.R.T. info CLI Reference*](/docs/cli-reference/disk/smart-info)
 
 S.M.A.R.T. (Self-Monitoring, Analysis and Reporting Technology) is a monitoring system built into modern storage drives. It lets you read diagnostics of the drive: overall health, temperature, use, error counters and, for NVMe drives, the SMART/Health attributes.
 
 :::info
-S.M.A.R.T. information requires the [Storage](../../../storage/) package.
+S.M.A.R.T. information requires the [Storage](/docs/storage) package.
 :::
 
 For any attached storage device that supports S.M.A.R.T., read the diagnostics with the `/disk/smart-info` command:
@@ -104,4 +104,4 @@ Some USB enclosures cannot pass S.M.A.R.T. information through. If the drive is 
 
 ## Related
 
-- [Disks](/docs/hardware)  -  formatting, mounting and managing drives.
+- [Disks](/docs/hardware/disks)  -  formatting, mounting and managing drives.

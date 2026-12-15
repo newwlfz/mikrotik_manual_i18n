@@ -4,18 +4,18 @@
 
 # DeepSeek V4.1 Flash for a small team
 
-A team of four developers wants a coding assistant that runs in the office and keeps the source code there. Four DGX Spark units on one of the networks of [NVIDIA DGX Spark clusters](../) serve DeepSeek V4.1 Flash, and each developer connects a coding agent to it. Each developer gets 40 to 75 tok/s, depending on how many are active at once. The server runs on all four units, and each unit keeps a 510 GB copy of the model on its disk.
+A team of four developers wants a coding assistant that runs in the office and keeps the source code there. Four DGX Spark units on one of the networks of [NVIDIA DGX Spark clusters](./docs/bridging-and-switching/user-guides/nvidia-dgx-spark/) serve DeepSeek V4.1 Flash, and each developer connects a coding agent to it. Each developer gets 40 to 75 tok/s, depending on how many are active at once. The server runs on all four units, and each unit keeps a 510 GB copy of the model on its disk.
 
 ## What you need
 
-- Four DGX Spark units, each with one cable to a CRS504 at 100 Gbit/s or a CRS804 at 200 Gbit/s, connected, configured and checked as in [Connect four units to a CRS504 at 100 Gbit/s](../#connect-four-units-to-a-crs504-at-100-gbits) or [Connect four units to a CRS804 at 200 Gbit/s with PFC](../#connect-four-units-to-a-crs804-at-200-gbits-with-pfc).
+- Four DGX Spark units, each with one cable to a CRS504 at 100 Gbit/s or a CRS804 at 200 Gbit/s, connected, configured and checked as in [Connect four units to a CRS504 at 100 Gbit/s](./docs/bridging-and-switching/user-guides/nvidia-dgx-spark/#connect-four-units-to-a-crs504-at-100-gbits) or [Connect four units to a CRS804 at 200 Gbit/s with PFC](./docs/bridging-and-switching/user-guides/nvidia-dgx-spark/#connect-four-units-to-a-crs804-at-200-gbits-with-pfc).
 - Each unit has 540 GB of free disk space.
 - The commands use Docker with the NVIDIA Container Toolkit. DGX OS includes them. Your user is a member of the `docker` group.
 - Your user on unit 1 reaches the other units with an SSH key.
 
 The steps use the vLLM image `eugr/spark-vllm-b12x:nightly-20261015`, the model checkpoint `DeepSeek-V4.1-Flash-1017` and Pi 0.87.
 
-The model server exchanges data between the units with NVIDIA's RDMA all-reduce, which requires each unit to communicate directly with every other unit over the cluster network. The switch provides that connectivity through one cable per unit. The server runs at similar speeds on both switches. The CRS504 suits a network that carries only the model server; the CRS804 suits a network that also carries model copies and other bulk transfers (see [Bulk transfers and text generation](../#bulk-transfers-and-text-generation)).
+The model server exchanges data between the units with NVIDIA's RDMA all-reduce, which requires each unit to communicate directly with every other unit over the cluster network. The switch provides that connectivity through one cable per unit. The server runs at similar speeds on both switches. The CRS504 suits a network that carries only the model server; the CRS804 suits a network that also carries model copies and other bulk transfers (see [Bulk transfers and text generation](./docs/bridging-and-switching/user-guides/nvidia-dgx-spark/#bulk-transfers-and-text-generation)).
 
 ## What performance to expect
 
@@ -32,7 +32,7 @@ The model can generate internal reasoning ("thinking") before it answers. Turnin
 
 The first turn takes longer because the server must read the new prompt. For one user with 30,000 tokens of source code, the first token arrives after about 9 to 10 s. Later turns reuse the cached context and start after about 1 s. Very long prompts take longer and can slow the replies to other users.
 
-Both switch configurations give similar results for this example. See [Example results](#example-results) for more detail.
+Both switch configurations give similar results for this example. See [Example results](./docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash/#example-results) for more detail.
 
 ## Recommended settings
 
@@ -172,7 +172,7 @@ docker run -d --name vllm --network host --ipc host \
 - `-e VLLM_API_KEY` passes the key of unit 1 to the server. The other units have no key file.
 - Unit 1 serves the API on port 8000 of all its addresses. The API is plain HTTP, so the API key, the prompts and the source code in them cross the network unencrypted. Let only networks you trust reach the port, or connect through an SSH tunnel as described under "Connect the Pi coding agent".
 
-On the CRS804 configuration, replace the two lines that set `NCCL_IB_HCA` and `NCCL_IB_ADDR_RANGE` with the following lines. They add the settings of [Mark the traffic and use both interfaces](../#mark-the-traffic-and-use-both-interfaces), and the address range covers both networks.
+On the CRS804 configuration, replace the two lines that set `NCCL_IB_HCA` and `NCCL_IB_ADDR_RANGE` with the following lines. They add the settings of [Mark the traffic and use both interfaces](./docs/bridging-and-switching/user-guides/nvidia-dgx-spark/#mark-the-traffic-and-use-both-interfaces), and the address range covers both networks.
 
 ```bash
     -e NCCL_IB_HCA=rocep1s0f0,roceP2p1s0f0 -e NCCL_IB_MERGE_NICS=1 \
@@ -407,7 +407,7 @@ These working sessions start with 36,000 tokens of instructions and source code 
 
 ## Troubleshoot
 
-For problems with links, frame sizes or PFC, see [Troubleshoot in NVIDIA DGX Spark clusters](../#troubleshoot).
+For problems with links, frame sizes or PFC, see [Troubleshoot in NVIDIA DGX Spark clusters](./docs/bridging-and-switching/user-guides/nvidia-dgx-spark/#troubleshoot).
 
 - **The model server starts again after `docker rm -f vllm`:** the `vllm-watch` script starts it. Stop the script first with `sudo systemctl stop vllm-watch`.
 - **The first start of the model server takes half an hour:** the server compiles and tunes its GPU code on the first start, and keeps the result in `~/.cache` for later starts.
@@ -419,7 +419,7 @@ For problems with links, frame sizes or PFC, see [Troubleshoot in NVIDIA DGX Spa
 
 ## Technical details
 
-- **Precision:** the checkpoint is DeepSeek's own release, as published. The routed experts are in FP4 with a scale for every 32 values, the other weights in FP8, and a few small tensors in BF16. Neither this server nor [spark-ds41f](../spark-ds41f/) quantizes it further.
+- **Precision:** the checkpoint is DeepSeek's own release, as published. The routed experts are in FP4 with a scale for every 32 values, the other weights in FP8, and a few small tensors in BF16. Neither this server nor [spark-ds41f](./docs/bridging-and-switching/user-guides/nvidia-dgx-spark/spark-ds41f/) quantizes it further.
 - **Memory:** each unit keeps 74 GiB of the model's weights in GPU memory. The model's lookup tables, 203 GB, stay on disk, and each unit reads them from its own copy. That is why every unit stores the whole checkpoint.
 - **Two units cannot hold the model:** without the lookup tables its weights are 307 GB, more than the 256 GB of two units.
 - **Speculative decoding:** in each step, the draft model proposes 5 tokens and the model keeps the ones it agrees with, 3 to 4 on average. One user gets about 23 steps per second. Without the draft model, the same server generates 44 tok/s for one user.
@@ -428,5 +428,5 @@ For problems with links, frame sizes or PFC, see [Troubleshoot in NVIDIA DGX Spa
 
 ## Read more
 
-- [NVIDIA DGX Spark clusters](../): switch and unit configuration
-- [Faster DeepSeek V4.1 Flash with spark-ds41f](../spark-ds41f/)
+- [NVIDIA DGX Spark clusters](./docs/bridging-and-switching/user-guides/nvidia-dgx-spark/): switch and unit configuration
+- [Faster DeepSeek V4.1 Flash with spark-ds41f](./docs/bridging-and-switching/user-guides/nvidia-dgx-spark/spark-ds41f/)

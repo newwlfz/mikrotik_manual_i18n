@@ -7,7 +7,7 @@
 ## interface/wifi/channel 
 **Type:** Directory
 
-Channel profiles: the band, channel width and frequencies an interface uses. Assign a profile with `channel=` on an interface or a configuration profile, or set its parameters inline as `channel.<parameter>`. See [WiFi](../../../../wireless/wifi/).
+Channel profiles: the band, channel width and frequencies an interface uses. Assign a profile with `channel=` on an interface or a configuration profile, or set its parameters inline as `channel.<parameter>`. See [WiFi](./docs/wireless/wifi/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The profile is disabled.</ArgTableRow>

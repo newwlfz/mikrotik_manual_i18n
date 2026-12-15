@@ -9,20 +9,20 @@ tags:
   - 'security'
   - 'firewall'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Every public IP address receives a steady stream of automated login attempts. RouterOS delays its answer to each failed login, which slows guessing down, but it does not block the source address. If SSH on your router is reachable from the internet, a bot can keep guessing passwords for as long as it likes.
 
-The firewall rules on this page count the new SSH connections from each source address and block a source that opens too many in a short time. With the [default configuration](../../../getting-started/configuration-management/default-configurations/), the firewall drops all management access from the WAN side, and you do not need these rules.
+The firewall rules on this page count the new SSH connections from each source address and block a source that opens too many in a short time. With the [default configuration](/docs/getting-started/configuration-management/default-configurations), the firewall drops all management access from the WAN side, and you do not need these rules.
 
 ## Reduce the exposure first
 
 Rate limiting only slows an attacker down. The following measures remove the risk instead; consider them before you open SSH to the internet:
 
-- Reach the router through a VPN, for example [WireGuard](../../../virtual-private-networks/wireguard/), and keep SSH closed on the WAN side.
-- Allow SSH only from the addresses you manage the router from, as described in [Securing your router](../../../getting-started/securing-your-router/#management-service-ports).
-- Log in with [SSH keys](../../../management-tools/ssh/#log-in-with-a-public-key) and turn off password logins with `/ip/ssh/set password-authentication=no`. Password guessing then has nothing to find. With the default setting, `yes-if-no-key`, only users without a key can log in with a password.
+- Reach the router through a VPN, for example [WireGuard](/docs/virtual-private-networks/wireguard), and keep SSH closed on the WAN side.
+- Allow SSH only from the addresses you manage the router from, as described in [Securing your router](/docs/getting-started/securing-your-router#management-service-ports).
+- Log in with [SSH keys](/docs/management-tools/ssh#log-in-with-a-public-key) and turn off password logins with `/ip/ssh/set password-authentication=no`. Password guessing then has nothing to find. With the default setting, `yes-if-no-key`, only users without a key can log in with a password.
 - Hide the port behind [port knocking](/docs/firewall-and-quality-of-service/user-guides/port-knocking), so that SSH opens only for a client that knows the knock sequence.
 
 Use the rules on this page when SSH must stay reachable from the internet, or as an extra layer on top of these measures.
@@ -146,4 +146,4 @@ Even with these rules, a weak password can be guessed over time. Keys or long, u
 - [Port knocking](/docs/firewall-and-quality-of-service/user-guides/port-knocking) keeps SSH closed until a client sends the right sequence of connection attempts.
 - The [connection rate](/docs/firewall-and-quality-of-service/user-guides/connection-rate) matcher measures the throughput of a single connection; it does not count connections.
 
-For all rule properties, see [`/ip/firewall/filter`](../../../cli-reference/ip/firewall/filter/) and [`/ip/firewall/address-list`](../../../cli-reference/ip/firewall/address-list/) in the CLI reference.
+For all rule properties, see [`/ip/firewall/filter`](/docs/firewall-and-quality-of-service/firewall/filter) and [`/ip/firewall/address-list`](/docs/cli-reference/ip/firewall/address-list) in the CLI reference.

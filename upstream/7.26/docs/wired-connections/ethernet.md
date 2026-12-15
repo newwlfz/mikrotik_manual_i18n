@@ -7,7 +7,7 @@
 MikroTik RouterOS supports various types of Ethernet interfaces - ranging from 10Mbps to 10Gbps Ethernet over copper twisted pair, 1Gbps, 10Gbps, 25Gbps SFP/SFP+/SFP28 interfaces and 40Gbps, 100Gbps, 200Gbps, 400Gbps QSFP+/QSFP28/QSFP56/QSFP56-DD interfaces. Certain RouterBoard devices are equipped with a combo interface that simultaneously contains two interface types (e.g. Ethernet over twisted pair and SFP/SFP+ interface) allowing selection of the most suitable option or creation of a physical link failover. Through RouterOS, it is possible to control different Ethernet-related properties like link speed, auto-negotiation, duplex mode, etc, monitor transceiver diagnostic information and see a wide range of Ethernet-related statistics.
 
 :::info
-For additional information about MikroTik SFP and QSFP type of interfaces and their compatibility, please refer to the [wired interface compatibility](./mikrotik-wired-interface-compatibility.mdx) page.
+For additional information about MikroTik SFP and QSFP type of interfaces and their compatibility, please refer to the [wired interface compatibility](./docs/wired-connections/mikrotik-wired-interface-compatibility.md) page.
 :::
 
 ## Auto-negotiation and Forced Link Mode
@@ -17,7 +17,7 @@ Auto-negotiation lets the two ends of a link agree on a link mode: the speed and
 How the two ends agree depends on the interface and on the cable or module:
 
 - **Ethernet over twisted pair (RJ45):** both ends exchange the link modes they advertise and use the fastest mode that both support.
-- **Direct attach copper (DAC) cables at 25 Gbit/s and faster on CRS8xx switches:** the ports use IEEE 802.3 Clause 73 auto-negotiation. Both ends exchange the link modes and FEC modes they advertise, use the fastest link mode that both advertise, and then tune the link with link training. The two ends do not need the same fastest mode. With `fec-mode=auto`, they also agree on the FEC mode. These ports negotiate only link modes of 25 Gbit/s and faster: for a 10 Gbit/s link, use forced mode on both ends (see [Forced Mode](#forced-mode)).
+- **Direct attach copper (DAC) cables at 25 Gbit/s and faster on CRS8xx switches:** the ports use IEEE 802.3 Clause 73 auto-negotiation. Both ends exchange the link modes and FEC modes they advertise, use the fastest link mode that both advertise, and then tune the link with link training. The two ends do not need the same fastest mode. With `fec-mode=auto`, they also agree on the FEC mode. These ports negotiate only link modes of 25 Gbit/s and faster: for a 10 Gbit/s link, use forced mode on both ends (see [Forced Mode](./docs/wired-connections/ethernet/#forced-mode)).
 - **Other SFP and QSFP links, and optical modules:** the two ends exchange no advertised link modes. Each end tries its fastest advertised link mode, so the link comes up only when both ends have the same fastest advertised mode.
 
 On a CRS8xx DAC link, negotiation and link training take a few seconds, longer for link modes with 50 Gbit/s per lane, such as `200G-baseCR4`. When no link follows, the port starts auto-negotiation again by itself.
@@ -178,7 +178,7 @@ Modules with bad EEPROM checksum do not output any EEPROM information to the Eth
 
 FEC (Forward Error Correction) is a digital signal processing method that improves the bit error rate of SFP28, QSFP+, and QSFP28 links by adding information (parity bits) to the data at the transmitter side. The receiver side then uses this information to detect and correct errors that may have been introduced during transmission.
 
-To ensure a successful link, the same *fec-mode* should be used on both ends of the link. The default, *auto*, disables FEC, except where the two ends negotiate the FEC mode: on DAC links at 25 Gbit/s and faster on CRS8xx switches (see [Auto-negotiation and Forced Link Mode](#auto-negotiation-and-forced-link-mode)). It can be changed to *fec74* (also known as FC-FEC) or *fec91* (also known as RS-FEC). For more information on FEC mode options, refer to the [property](./ethernet.md#properties) description. The table below shows link modes and supported FEC modes:
+To ensure a successful link, the same *fec-mode* should be used on both ends of the link. The default, *auto*, disables FEC, except where the two ends negotiate the FEC mode: on DAC links at 25 Gbit/s and faster on CRS8xx switches (see [Auto-negotiation and Forced Link Mode](./docs/wired-connections/ethernet/#auto-negotiation-and-forced-link-mode)). It can be changed to *fec74* (also known as FC-FEC) or *fec91* (also known as RS-FEC). For more information on FEC mode options, refer to the [property](./docs/wired-connections/ethernet.md#properties) description. The table below shows link modes and supported FEC modes:
 
 | Link Modes (for advertise and speed properties) | Supported FEC modes |
 | :-- | :-- |
@@ -211,12 +211,12 @@ This section describes the Ethernet interface configuration options.
 
 | Property | Description |
 | :-- | :-- |
-| **advertise** (*link modes, see [Advertise](#advertise)*; Default: ) | Link modes that the interface offers, only applies when auto-negotiation is enabled. How the two ends use them depends on the interface and the cable or module (see [Auto-negotiation and Forced Link Mode](#auto-negotiation-and-forced-link-mode)). Advertising higher speeds than the actual interface supported speed can result in undefined behavior. Multiple options are allowed. |
+| **advertise** (*link modes, see [Advertise](./docs/wired-connections/ethernet/#advertise)*; Default: ) | Link modes that the interface offers, only applies when auto-negotiation is enabled. How the two ends use them depends on the interface and the cable or module (see [Auto-negotiation and Forced Link Mode](./docs/wired-connections/ethernet/#auto-negotiation-and-forced-link-mode)). Advertising higher speeds than the actual interface supported speed can result in undefined behavior. Multiple options are allowed. |
 | **arp** (*disabled \| enabled \| local-proxy-arp \| proxy-arp \| reply-only*; Default: **enabled**) | Address Resolution Protocol mode:disabled - the interface will not use ARPenabled - the interface will use ARPlocal-proxy-arp - the router performs proxy ARP on the interface and sends replies to the same interfaceproxy-arp - the router performs proxy ARP on the interface and sends replies to other interfacesreply-only - the interface will only reply to requests originated from matching IP address/MAC address combinations which are entered as static entries in the ARP table. No dynamic entries will be automatically stored in the ARP table. Therefore for communications to be successful, a valid static entry must already exist. |
 | **arp-timeout** (*auto \| integer*; Default: **auto**) | How long the ARP record is kept in the ARP table after no packets are received from IP. Value `auto` equals the value of `arp-timeout` in IP/Settings, default is 30s. |
 | **arp-accept** (*yes \| no*; Default: **no**) | Defines the behavior for accepting gratuitous ARP (GARP) frames received from devices that are not already present in the ARP table:no - new entries are not created in the ARP tableyes - new entries are created in the ARP table The setting is available since RouterOS version 7.25.1. |
-| **auto-negotiation** (*yes \| no*; Default: **yes**) | When enabled, the interface agrees on a link mode with the other end from the modes in `advertise` (see [Auto-negotiation and Forced Link Mode](#auto-negotiation-and-forced-link-mode)). When disabled, the interface uses only the link mode set in `speed`.Note1: Auto-negotiation should not be disabled on one end only, otherwise Ethernet Interfaces may not work properly.Note2: Gigabit Ethernet and NBASE-T Ethernet links cannot work with auto-negotiation disabled. |
-| **bandwidth** (*integer/integer*; Default: **unlimited/unlimited**) | Sets max rx/tx bandwidth in kbps that will be handled by an interface. TX limit is supported on all Atheros [switch-chip](../bridging-and-switching/switch-chip-features.md) ports. RX limit is supported only on Atheros8327/QCA8337 switch-chip ports. |
+| **auto-negotiation** (*yes \| no*; Default: **yes**) | When enabled, the interface agrees on a link mode with the other end from the modes in `advertise` (see [Auto-negotiation and Forced Link Mode](./docs/wired-connections/ethernet/#auto-negotiation-and-forced-link-mode)). When disabled, the interface uses only the link mode set in `speed`.Note1: Auto-negotiation should not be disabled on one end only, otherwise Ethernet Interfaces may not work properly.Note2: Gigabit Ethernet and NBASE-T Ethernet links cannot work with auto-negotiation disabled. |
+| **bandwidth** (*integer/integer*; Default: **unlimited/unlimited**) | Sets max rx/tx bandwidth in kbps that will be handled by an interface. TX limit is supported on all Atheros [switch-chip](./docs/bridging-and-switching/switch-chip-features.md) ports. RX limit is supported only on Atheros8327/QCA8337 switch-chip ports. |
 | **cable-setting** (*default \| short \| standard*; Default: **default**) | Changes the cable length setting (only applicable to NS DP83815/6 cards) |
 | **combo-mode** (*auto \| copper \| sfp*; Default: **auto**) | When auto mode is selected, the port that was first connected will establish the link. In case this link fails, the other port will try to establish a new link. In case of a reboot, any of the two ports can be running, it depends on which port will successfully establish the link first. When sfp mode is selected, the interface will only work through SFP/SFP+ cage. When copper mode is selected, the interface will only work through RJ45 Ethernet port. |
 | **comment** (*string*; Default: ) | Descriptive name of an item |
@@ -224,25 +224,25 @@ This section describes the Ethernet interface configuration options.
 | **fec-mode**(*auto \| fec74 \| fec91 \| off;* Default: **auto**) | Changes Forward Error Correction (FEC) mode for SFP28, QSFP+ and QSFP28 interfaces. The same mode should be used on both link ends, otherwise FEC mismatch could result in non-working link or even false link-ups.  **It is recommended to enable FEC, particularly when creating a link between CRS3xx, CRS5xx series switches. Some optical modules might rely on FEC functionality in MACs.** auto - the two ends negotiate the FEC mode on DAC links at 25 Gbit/s and faster on CRS8xx switches. Elsewhere, the same as offfec74 - enables IEEE 802.3 clause 74 FEC (aka FC-FEC), can be used with 25Gbps, 40Gbps and 50Gbps link modesfec91 - enables IEEE 802.3 clause 91 FEC (aka RS-FEC), can be used with 25Gbps, 50Gbps, 100Gbps, 200Gbps and 400Gbps link modesoff - disables FEC. |
 | **tx-flow-control** (*on \| off \| auto*; Default: **off**) | When set to on, the port will generate pause frames to the upstream device to temporarily stop the packet transmission. Pause frames are only generated when some router's output interface is congested and packets cannot be transmitted anymore. **auto** is the same as **on** except when auto-negotiation=yes flow control status is resolved by taking into account what the other end advertises. |
 | **rx-flow-control** (*on \| off \| auto*; Default: **off**) | When set to on, the port will process received pause frames and suspend transmission if required. **auto** is the same as **on** except when auto-negotiation=yes flow control status is resolved by taking into account what other end advertises. |
-| **l2mtu** (*integer [0..65536]*; Default: ) | Layer2 Maximum transmission unit. [Read more](../hardware/mtu-in-routeros.md). |
+| **l2mtu** (*integer [0..65536]*; Default: ) | Layer2 Maximum transmission unit. [Read more](./docs/hardware/mtu-in-routeros.md). |
 | **mac-address** (*MAC*; Default: ) | Media Access Control number of an interface. |
 | **mdix-enable** (*yes \| no*; Default: **yes**) | Whether the MDI/X auto cross over cable correction feature is enabled for the port (Hardware specific, e.g. ether1 on RB500 can be set to yes/no. Fixed to 'yes' on other hardware.) |
 | **mtu** (*integer [0..65536]*; Default: **1500**) | Layer3 Maximum transmission unit |
 | **name** (*string*; Default: ) | Name of an interface |
 | **orig-mac-address** (*read-only: MAC*; Default: ) | Original Media Access Control number of an interface. |
 | **passthrough-interface** (*interface*; Default: ) | Sets an interface in passthrough mode on the CCR2004-1G-2XS-PCIe device. By default, the PCIe interface will show up as four virtual Ethernet interfaces. Two interfaces in passthrough mode to the 25G SFP28 cages. The remaining two virtual Ethernet-PCIe interfaces are bridged with the Gigabit Ethernet port for management access. |
-| **poe-out** (*auto-on \| forced-on \| off*; Default: **off**) | Poe Out settings. [`Read more`](../hardware/poe-out.mdx). |
-| **poe-priority** (*integer [0..99]*; Default: ) | Poe Out settings. [`Read more`](../hardware/poe-out.mdx). |
+| **poe-out** (*auto-on \| forced-on \| off*; Default: **off**) | Poe Out settings. [`Read more`](./docs/hardware/poe-out.md). |
+| **poe-priority** (*integer [0..99]*; Default: ) | Poe Out settings. [`Read more`](./docs/hardware/poe-out.md). |
 | **sfp-shutdown-temperature** (*integer*; Default: **95** \| **80**) | The temperature in Celsius at which the interface will be temporarily turned off due to too high detected SFP module temperature (introduced v6.48). The default value for SFP/SFP+/SFP28 interfaces is 95, and for QSFP+/QSFP28 interfaces 80 (introduced v7.6). |
 | **sfp-rate-select**(*high \| low*; Default: **high**) | Allows control of the rate select pin for SFP ports. |
-| **speed** (*link mode, see [Advertise](#advertise)*; Default: ) | Sets the link mode of the interface, only applies when auto-negotiation is disabled. Setting higher speeds than the actual interface supported speed can result in undefined behavior. Single option is allowed. |
+| **speed** (*link mode, see [Advertise](./docs/wired-connections/ethernet/#advertise)*; Default: ) | Sets the link mode of the interface, only applies when auto-negotiation is disabled. Setting higher speeds than the actual interface supported speed can result in undefined behavior. Single option is allowed. |
 
 **Read-only properties**
 
 | Property | Description |
 | :-- | :-- |
 | **running** (*yes \| no*) | Whether the interface is running. Note that some interfaces do not have running check and they are always reported as "running". |
-| **slave** (*yes \| no*) | Whether the interface is configured as a slave of another interface (for example [Bonding](../high-availability-solutions/bonding.md) or [Bridge](../bridging-and-switching/index.md) |
+| **slave** (*yes \| no*) | Whether the interface is configured as a slave of another interface (for example [Bonding](./docs/high-availability-solutions/bonding.md) or [Bridge](./docs/bridging-and-switching.md) |
 | **switch** (*integer*) | ID to which the switch chip interface belongs. |
 
 ## Menu specific commands
@@ -250,10 +250,10 @@ This section describes the Ethernet interface configuration options.
 | Property | Description |
 | :-- | :-- |
 | **blink** (*[id, name]*) | Blink Ethernet leds |
-| **monitor** (*[id, name]*) | Monitor ethernet status. [Read more](./ethernet.md#monitor). |
-| **reset-counters** (*[id, name]*) | Reset stats counters. [Read more](./ethernet.md#stats). |
+| **monitor** (*[id, name]*) | Monitor ethernet status. [Read more](./docs/wired-connections/ethernet.md#monitor). |
+| **reset-counters** (*[id, name]*) | Reset stats counters. [Read more](./docs/wired-connections/ethernet.md#stats). |
 | **reset-mac-address** (*[id, name]*) | Reset MAC address to manufacturer's default. |
-| **cable-test** (*string*) | Shows detected problems with cable pairs. [`Read More`](./ethernet.md#detect-cable-problems). |
+| **cable-test** (*string*) | Shows detected problems with cable pairs. [`Read More`](./docs/wired-connections/ethernet.md#detect-cable-problems). |
 
 ## Monitor
 
@@ -420,7 +420,7 @@ Currently `cable-test` is not supported on Combo ports.
 
 ## Stats
 
-Using the `/interface/ethernet/print stats` command, it is possible to see a wide range of Ethernet-related statistics. The list of statistics can differ between RouterBoard devices due to different Ethernet drivers. The list below contains all available counters across all RouterBoard devices. Most of the Ethernet statistics can be remotely monitored using [SNMP](../diagnostics-monitoring-and-troubleshooting/snmp.md) and MIKROTIK-MIB.
+Using the `/interface/ethernet/print stats` command, it is possible to see a wide range of Ethernet-related statistics. The list of statistics can differ between RouterBoard devices due to different Ethernet drivers. The list below contains all available counters across all RouterBoard devices. Most of the Ethernet statistics can be remotely monitored using [SNMP](./docs/diagnostics-monitoring-and-troubleshooting/snmp.md) and MIKROTIK-MIB.
 
 | Property | Description |
 | :-- | :-- |

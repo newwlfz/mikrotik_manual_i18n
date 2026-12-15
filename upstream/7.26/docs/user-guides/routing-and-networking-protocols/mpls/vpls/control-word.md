@@ -12,7 +12,7 @@ Each Ethernet chipset has a hardware limit on the largest packet it can send. So
 support only one VLAN tag: their maximum packet size without the Ethernet header and checksum (L2MTU) is
 1504 bytes. That is not enough for a VPLS-encapsulated full-size Ethernet frame: 1500 bytes of payload,
 14 bytes of Ethernet header, 4 bytes of control word and 8 bytes of two labels make 1526 bytes. See
-[MTU in RouterOS](../../../../../hardware/mtu-in-routeros/) for the L2MTU of RouterBOARD devices.
+[MTU in RouterOS](./docs/hardware/mtu-in-routeros/) for the L2MTU of RouterBOARD devices.
 
 Not all RouterBOARD devices support an L2MTU large enough for an encapsulated packet without fragmentation.
 For these cases, RouterOS supports pseudowire fragmentation and reassembly
@@ -29,8 +29,8 @@ remote router reassembles them.
 RouterOS does not reorder fragments that arrive out of order. Out-of-order fragments are dropped.
 :::
 
-The `pw-control-word` parameter of [`/interface/vpls`](../../../../../cli-reference/interface/vpls/) and
-[`/routing/bgp/vpls`](../../../../../cli-reference/routing/bgp/vpls/) controls the control word:
+The `pw-control-word` parameter of [`/interface/vpls`](./docs/cli-reference/interface/vpls/) and
+[`/routing/bgp/vpls`](./docs/cli-reference/routing/bgp/vpls/) controls the control word:
 
 - `default`: LDP-signalled and BGP-signalled VPLS use the control word. Cisco-style VPLS
   (`cisco-static-id`) does not.
@@ -60,7 +60,7 @@ pseudowire.
 
 ## Example: VPLS over a path with a 1500-byte MPLS MTU
 
-The example continues the LDP-signalled part of the [VPLS example](./), without its BGP-signalled part: it
+The example continues the LDP-signalled part of the [VPLS example](./docs/user-guides/routing-and-networking-protocols/mpls/vpls/control-word/), without its BGP-signalled part: it
 uses the pseudowire of customer A between R2 and R4 (`a-r4` on R2, `a-r2` on R4), with the test addresses
 192.168.10.2 on R2 and 192.168.10.4 on R4. The path from R2 to R4 goes through R3.
 

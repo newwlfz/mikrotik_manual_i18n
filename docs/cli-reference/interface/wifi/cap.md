@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/cap"
 sidebar_position: 3
 title: "cap"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/cap
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/wifi/cap 
 **Type:** Settings Directory
 
-CAP settings of an access point managed by CAPsMAN. See [WiFi CAPsMAN](../../../../wireless/wifi/capsman/).
+CAP settings of an access point managed by CAPsMAN. See [WiFi CAPsMAN](/docs/cli-reference/interface/wifi/capsman).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="enum (yes | no)">Whether the access point works as a CAP. CAP mode (`/system/reset-configuration caps-mode=yes`) turns it on. Default: no.</ArgTableRow>

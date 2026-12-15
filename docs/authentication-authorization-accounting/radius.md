@@ -8,12 +8,12 @@ tags:
   - 'authentication'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/radius
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 RADIUS (Remote Authentication Dial-In User Service) keeps user accounts on a central server. The RouterOS RADIUS client asks the server whether a user is allowed to connect, applies the settings that the server returns for the user (an address, a rate limit, a session time), and reports the session to the server for accounting. One server can manage the users of many routers.
 
-The `/radius` menu holds the list of servers. Each entry names the router services that use it: `ppp`, `login` ([router users](/docs/authentication-authorization-accounting/user)), `hotspot` ([HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal)), `dhcp` ([DHCP server](../../network-management/dhcp/server/)), `dot1x` ([Dot1X](/docs/authentication-authorization-accounting/dot1x)), `ipsec` ([IPsec](../../virtual-private-networks/ipsec/)) and `wireless`. The `ppp` service covers all PPP servers: PPPoE, L2TP, SSTP and the others. Each service also has its own setting that turns RADIUS on.
+The `/radius` menu holds the list of servers. Each entry names the router services that use it: `ppp`, `login` ([router users](/docs/authentication-authorization-accounting/user)), `hotspot` ([HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal)), `dhcp` ([DHCP server](/docs/network-management/dhcp/server)), `dot1x` ([Dot1X](/docs/authentication-authorization-accounting/dot1x)), `ipsec` ([IPsec](/docs/virtual-private-networks/ipsec)) and `wireless`. The `ppp` service covers all PPP servers: PPPoE, L2TP, SSTP and the others. Each service also has its own setting that turns RADIUS on.
 
 A PPP secret or a router user that exists on the router is checked on the router. The router does not ask the server about that name.
 
@@ -21,7 +21,7 @@ On the server, add the router as a client with the same shared secret, and load 
 
 ## Authenticate PPP users
 
-This example sends the logins of a PPP server, for example a [PPPoE server](../../virtual-private-networks/pppoe/), to the RADIUS server at 192.0.2.10. Add the server and turn RADIUS on for PPP:
+This example sends the logins of a PPP server, for example a [PPPoE server](/docs/virtual-private-networks/pppoe), to the RADIUS server at 192.0.2.10. Add the server and turn RADIUS on for PPP:
 
 ```ros
 /radius/add service=ppp address=192.0.2.10 secret=Example-secret-1
@@ -57,7 +57,7 @@ Flags: D - DYNAMIC
     bucket-size=0.1/0.1
 ```
 
-The default configuration has a FastTrack rule, and simple queues do not limit FastTracked connections. See [Simple queue](../../firewall-and-quality-of-service/queues/simple-queue/) before you rely on these queues.
+The default configuration has a FastTrack rule, and simple queues do not limit FastTracked connections. See [Simple queue](/docs/firewall-and-quality-of-service/queues/simple-queue) before you rely on these queues.
 
 Framed-IP-Address or Framed-Pool from the server replaces `remote-address` of the PPP profile. Settings that the server does not send come from the default profile of the PPP server (`default-profile` in the settings of the server). `Mikrotik-Group` in the reply selects another PPP profile for the user.
 
@@ -97,7 +97,7 @@ The router does not ask the server about names that exist in `/user`, so keep a 
 
 ## Authorize DHCP clients
 
-With RADIUS, the [DHCP server](../../network-management/dhcp/server/) asks the RADIUS server before it gives a lease. The server can set the address, the lease time and a rate limit for each device. The example uses the DHCP server of the default configuration, `defconf`:
+With RADIUS, the [DHCP server](/docs/network-management/dhcp/server) asks the RADIUS server before it gives a lease. The server can set the address, the lease time and a rate limit for each device. The example uses the DHCP server of the default configuration, `defconf`:
 
 ```ros
 /radius/set [find address=192.0.2.10] service=ppp,login,dhcp
@@ -132,7 +132,7 @@ Add `hotspot` to the services of the entry and set `use-radius=yes` in the HotSp
 
 ## Authenticate IPsec users
 
-An IKEv2 server can pass the EAP authentication of its clients to RADIUS. [IPsec](../../virtual-private-networks/ipsec/) has the complete server setup; this example shows the RADIUS part. The server certificate is `ike-server`. Add `ipsec` to the services of the entry and set `auth-method=eap-radius` in the identity:
+An IKEv2 server can pass the EAP authentication of its clients to RADIUS. [IPsec](/docs/virtual-private-networks/ipsec) has the complete server setup; this example shows the RADIUS part. The server certificate is `ike-server`. Add `ipsec` to the services of the entry and set `auth-method=eap-radius` in the identity:
 
 ```ros
 /radius/set [find address=192.0.2.10] \
@@ -780,11 +780,11 @@ The vendor ID of MikroTik is 14988.
 
 ## Read more
 
-- [`/radius`](../../cli-reference/radius/), [`/radius/monitor`](../../cli-reference/radius/monitor/), [`/radius/incoming`](../../cli-reference/radius/incoming/), [`/radius/incoming/monitor`](../../cli-reference/radius/incoming/monitor/)
+- [`/radius`](/docs/authentication-authorization-accounting/radius), [`/radius/monitor`](/docs/authentication-authorization-accounting/docs/cli-reference/radius/monitor), [`/radius/incoming`](/docs/cli-reference/radius/incoming), [`/radius/incoming/monitor`](/docs/cli-reference/radius/incoming/monitor)
 - [User](/docs/authentication-authorization-accounting/user)
 - [PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa)
 - [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal)
 - [Dot1X](/docs/authentication-authorization-accounting/dot1x)
-- [IPsec](../../virtual-private-networks/ipsec/)
+- [IPsec](/docs/virtual-private-networks/ipsec)
 - [User Manager](/docs/authentication-authorization-accounting/user-manager)
 - [Certificates](/docs/authentication-authorization-accounting/certificates)

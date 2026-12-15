@@ -10,13 +10,13 @@ With containers, RouterOS can run servers that would otherwise need a separate d
 
 This guide shows how to run the [eclipse-mosquitto](https://mosquitto.org/) MQTT broker in a container. MQTT is a lightweight publish-subscribe protocol, an OASIS and ISO standard, widely used in IoT networks. A typical setup has publishers (devices that send messages), a broker (the server that receives the messages and passes them on), and subscribers (devices that receive the messages for the topics they subscribed to).
 
-RouterOS can [publish and subscribe](../../internet-of-things/mqtt/index.md) over MQTT itself; with a container, the router can also run the broker. The guide uses this to test the broker from the router.
+RouterOS can [publish and subscribe](./docs/internet-of-things/mqtt.md) over MQTT itself; with a container, the router can also run the broker. The guide uses this to test the broker from the router.
 
 The image is [eclipse-mosquitto on Docker Hub](https://hub.docker.com/_/eclipse-mosquitto). Check its [tags](https://hub.docker.com/_/eclipse-mosquitto/tags) for the architectures it is available for.
 
 ## Summary
 
-Read the [container](../../) guide first, especially the [disclaimer](../../#disclaimer) and the [requirements](../../#requirements): the `container` package must be installed and containers enabled in device-mode.
+Read the [container](./docs/containers/) guide first, especially the [disclaimer](./docs/containers/#disclaimer) and the [requirements](./docs/containers/#requirements): the `container` package must be installed and containers enabled in device-mode.
 
 The example uses the router's own storage. The mosquitto image is small, so a device with 128 MB of storage, such as the [RB1100AHx4](https://mikrotik.com/product/rb1100ahx4), has room for it.
 
@@ -24,7 +24,7 @@ The example uses the router's own storage. The mosquitto image is small, so a de
 
 This guide shows **a very basic** configuration. See the [mosquitto documentation](https://mosquitto.org/documentation/) for other options and settings. Before using the broker in production, **harden its security**:
 
-- Use the [firewall](../../cli-reference/ip/firewall/filter/filter.md) to allow access to the container only from trusted addresses.
+- Use the [firewall](./docs/cli-reference/ip/firewall/filter.md) to allow access to the container only from trusted addresses.
 - Configure the broker with strong passwords and without anonymous access.
 - Use MQTT over TLS, as shown in the SSL MQTT section.
 
@@ -67,7 +67,7 @@ The broker reads its configuration from `/mosquitto/config/mosquitto.conf`. Moun
 
 ### Image
 
-This example downloads the image from Docker Hub (see [Registry](../../#registry)); you can also import it from a [.tar](../../#option-b-import-image-from-pc) file. Set the directory where the downloaded image is extracted:
+This example downloads the image from Docker Hub (see [Registry](./docs/containers/#registry)); you can also import it from a [.tar](./docs/containers/#option-b-import-image-from-pc) file. Set the directory where the downloaded image is extracted:
 
 ```routeros
 /container/config/set tmpdir=pull
@@ -89,7 +89,7 @@ RouterOS downloads and extracts the image. Check the progress with `/container/p
 /container/start [find where name=mosquitto]
 ```
 
-On the first start, RouterOS creates the `mosquitto_mounted` folder and copies the image's default `mosquitto.conf` into it. With container logging enabled, the [log](../../diagnostics-monitoring-and-troubleshooting/log/index.md) shows the broker start (`/log/print where topics~"container"`, some lines left out):
+On the first start, RouterOS creates the `mosquitto_mounted` folder and copies the image's default `mosquitto.conf` into it. With container logging enabled, the [log](./docs/diagnostics-monitoring-and-troubleshooting/log.md) shows the broker start (`/log/print where topics~"container"`, some lines left out):
 
 ```text
  2026-11-23 14:49:51 container,info,debug mosquitto: 1795445391: mosquitto version 2.1.4 starting
@@ -105,7 +105,7 @@ This default file comes with the image. To control what the broker listens on, r
 
 ### Mosquitto configuration file
 
-The configuration file is in the mounted folder, `mosquitto_mounted/mosquitto.conf`. Download it with SFTP or FTP (the SSH or FTP [service](../../system-information-and-utilities/services.md) must be enabled), edit it, and upload it back.
+The configuration file is in the mounted folder, `mosquitto_mounted/mosquitto.conf`. Download it with SFTP or FTP (the SSH or FTP [service](./docs/system-information-and-utilities/services.md) must be enabled), edit it, and upload it back.
 
 :::warning
 
@@ -146,7 +146,7 @@ Changing any setting of a running container with `/container/set`, even its name
 
 ## MQTT publish and subscribe
 
-To test the broker from the router, use the [MQTT](../../internet-of-things/mqtt/index.md) client of RouterOS. It needs the `iot` package.
+To test the broker from the router, use the [MQTT](./docs/internet-of-things/mqtt.md) client of RouterOS. It needs the `iot` package.
 
 Add the broker:
 
@@ -187,7 +187,7 @@ The container log shows the router's connection:
 
 ## SSL MQTT
 
-Using MQTT without TLS in production **is not secure**: anyone who can [capture](../../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md) the traffic between the broker and its clients can read the credentials and the messages.
+Using MQTT without TLS in production **is not secure**: anyone who can [capture](./docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer.md) the traffic between the broker and its clients can read the credentials and the messages.
 
 The first step is to create the certificates. This example uses a simple root CA setup, without client certificates. Follow the official [mosquitto-tls guide](https://mosquitto.org/man/mosquitto-tls-7.html) to create:
 
@@ -297,4 +297,4 @@ If the router does not trust the CA, the connection fails, and the router logs:
  2026-11-23 14:52:20 mqtt,error ssl failure [ssl: no trusted CA certificate found]
 ```
 
-For the commands used in this guide, see [`/container`](../../cli-reference/container/container.md), [`/container/mounts`](../../../cli-reference/container/mounts/) and [`/container/config`](../../../cli-reference/container/config/).
+For the commands used in this guide, see [`/container`](./docs/cli-reference/container.md), [`/container/mounts`](./docs/cli-reference/container/mounts/) and [`/container/config`](./docs/cli-reference/container/config/).

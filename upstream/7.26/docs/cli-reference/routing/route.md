@@ -77,7 +77,7 @@ c - connect, s - static, r - rip, b - bgp, o - ospf, d - dhcp, v - vpn, m - mode
 <ArgTableRow arg="c" typ="connect">connect</ArgTableRow>
 <ArgTableRow arg="s" typ="static">static</ArgTableRow>
 <ArgTableRow arg="r" typ="rip">rip</ArgTableRow>
-<ArgTableRow arg="b" typ="bgp">A flag indicates whether this route was added by the [BGP](../../user-guides/routing-and-networking-protocols/unicast/bgp/index.md) protocol.</ArgTableRow>
+<ArgTableRow arg="b" typ="bgp">A flag indicates whether this route was added by the [BGP](./docs/user-guides/routing-and-networking-protocols/unicast/bgp.md) protocol.</ArgTableRow>
 <ArgTableRow arg="n" typ="bgp-net">bgp-net</ArgTableRow>
 <ArgTableRow arg="o" typ="ospf">ospf</ArgTableRow>
 <ArgTableRow arg="i" typ="isis">isis</ArgTableRow>
@@ -90,7 +90,7 @@ c - connect, s - static, r - rip, b - bgp, o - ospf, d - dhcp, v - vpn, m - mode
 <ArgTableRow arg="y" typ="bgp-mpls-vpn">A flag indicates a copy of the route to be redistributed as the L3VPN route. VPNv4/6 related attributes are attached to this route.</ArgTableRow>
 <ArgTableRow arg="e" typ="evpn">evpn</ArgTableRow>
 <ArgTableRow arg="H" typ="hw-offloaded">Indicates whether the route is eligible to be hardware offloaded on supported hardware.</ArgTableRow>
-<ArgTableRow arg="+" typ="ecmp">A flag indicates whether the route is added as an [Equal-Cost Multi-Path](../../user-guides/routing-and-networking-protocols/routing-decision.md#multipath-ecmp-routes) route in the FIB</ArgTableRow>
+<ArgTableRow arg="+" typ="ecmp">A flag indicates whether the route is added as an [Equal-Cost Multi-Path](./docs/user-guides/routing-and-networking-protocols/routing-decision.md#multipath-ecmp-routes) route in the FIB</ArgTableRow>
 <ArgTableRow arg="B" typ="blackhole">A flag indicates whether it is a blackhole route.</ArgTableRow>
 </ArgTable>
 
@@ -110,16 +110,16 @@ c - connect, s - static, r - rip, b - bgp, o - ospf, d - dhcp, v - vpn, m - mode
  }">Shows actual (resolved) gateway and interface that will be used for packet forwarding. Displayed in format `[ip%interface]`.</ArgTableRow>
 <ArgTableRow arg="check-gateway" typ="enum (none | arp | ping | bfd)" unset="1">Currently used check-gateway option.</ArgTableRow>
 <ArgTableRow arg="distance" typ="num" unset="1"></ArgTableRow>
-<ArgTableRow arg="scope" typ="num" unset="1">Scope used in the next-hop lookup process. [Read more>>](../../user-guides/routing-and-networking-protocols/routing-decision.md#nexthop-lookup)</ArgTableRow>
-<ArgTableRow arg="target-scope" typ="num" unset="1">Target scope used in next-hop lookup process. [Read more>>](../../user-guides/routing-and-networking-protocols/routing-decision.md#nexthop-lookup).</ArgTableRow>
+<ArgTableRow arg="scope" typ="num" unset="1">Scope used in the next-hop lookup process. [Read more>>](./docs/user-guides/routing-and-networking-protocols/routing-decision.md#nexthop-lookup)</ArgTableRow>
+<ArgTableRow arg="target-scope" typ="num" unset="1">Target scope used in next-hop lookup process. [Read more>>](./docs/user-guides/routing-and-networking-protocols/routing-decision.md#nexthop-lookup).</ArgTableRow>
 <ArgTableRow arg="vrf-interface" typ="iface_enum" unset="1">Internal use only parameter which allows identifying to which VRF route should be added. Used by services that add routes dynamically, for example, DHCP client. Shown for debugging purposes.</ArgTableRow>
 <ArgTableRow arg="belongs-to" typ="string">Descriptive info showing from where the route was received.</ArgTableRow>
 <ArgTableRow arg="local-address" typ="address (flags=46iv)">Local IP address of the connected network.</ArgTableRow>
 <ArgTableRow arg="route-cost" typ="num"></ArgTableRow>
 <ArgTableRow arg="total-cost" typ="num"></ArgTableRow>
-<ArgTableRow arg="rpki" typ="enum (unknown | valid | invalid)" unset="1">Prefix origin validation status from the [RPKI](../../user-guides/routing-and-networking-protocols/unicast/rpki.md) process.</ArgTableRow>
-<ArgTableRow arg="rpki-aspa" typ="enum (unknown | valid | invalid)" unset="1">ASPA validation status of the route AS path from the [RPKI](../../../user-guides/routing-and-networking-protocols/unicast/rpki/#aspa-validation) process. `valid` means the ASPA data authorizes every hop of the AS path for the direction the route comes from, `invalid` means the ASPA data proves the path is a route leak (an AS that is not an authorized provider where the path must go up, or a path from a provider that goes down and then up again), and `unknown` means the path is neither proven valid nor invalid because ASes of the path have no ASPA object. The attribute is not shown when ASPA validation has not run.</ArgTableRow>
-<ArgTableRow arg="bgp.session" typ="enum">[BGP](../../user-guides/routing-and-networking-protocols/unicast/bgp/index.md) session that installed the route. See `/routing/bgp/session` menu.</ArgTableRow>
+<ArgTableRow arg="rpki" typ="enum (unknown | valid | invalid)" unset="1">Prefix origin validation status from the [RPKI](./docs/user-guides/routing-and-networking-protocols/unicast/rpki.md) process.</ArgTableRow>
+<ArgTableRow arg="rpki-aspa" typ="enum (unknown | valid | invalid)" unset="1">ASPA validation status of the route AS path from the [RPKI](./docs/user-guides/routing-and-networking-protocols/unicast/rpki/#aspa-validation) process. `valid` means the ASPA data authorizes every hop of the AS path for the direction the route comes from, `invalid` means the ASPA data proves the path is a route leak (an AS that is not an authorized provider where the path must go up, or a path from a provider that goes down and then up again), and `unknown` means the path is neither proven valid nor invalid because ASes of the path have no ASPA object. The attribute is not shown when ASPA validation has not run.</ArgTableRow>
+<ArgTableRow arg="bgp.session" typ="enum">[BGP](./docs/user-guides/routing-and-networking-protocols/unicast/bgp.md) session that installed the route. See `/routing/bgp/session` menu.</ArgTableRow>
 <ArgTableRow arg="bgp.aggregator" typ="string"></ArgTableRow>
 <ArgTableRow arg="bgp.as-path" typ="string">Value of the **`AS_PATH`** BGP attribute.</ArgTableRow>
 <ArgTableRow arg="bgp.cluster-list" typ="string"></ArgTableRow>
@@ -130,7 +130,7 @@ c - connect, s - static, r - rip, b - bgp, o - ospf, d - dhcp, v - vpn, m - mode
 <ArgTableRow arg="bgp.large-communities" typ="multi { value: string
  }">Value of the **`LARGE_COMMUNITIES`** BGP attribute.</ArgTableRow>
 <ArgTableRow arg="bgp.unknown" typ="multi { value: string
- }">Hex blob of unknown [BGP](../../user-guides/routing-and-networking-protocols/unicast/bgp/index.md) attributes.</ArgTableRow>
+ }">Hex blob of unknown [BGP](./docs/user-guides/routing-and-networking-protocols/unicast/bgp.md) attributes.</ArgTableRow>
 <ArgTableRow arg="bgp.originator-id" typ="address (flags=4)"></ArgTableRow>
 <ArgTableRow arg="bgp.nexthop" typ="multi { gw: address (flags=4)
  }"></ArgTableRow>

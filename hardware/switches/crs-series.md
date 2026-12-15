@@ -2,7 +2,7 @@
 title: "CRS-series"
 slug: /crs-series
 source: https://manual.mikrotik.com/hardware/crs-series
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 ![CRS109-8G-1S-2HnD-IN front panel with two antennas, eight Ethernet ports and one SFP port](/img/7da2e3c29d053a0a.webp) ![Front of a CRS-series switch](/img/ef6feece3b9368b4.webp)
@@ -49,7 +49,7 @@ Except for CRS212-1G-10S-1+IN, which only accepts 8-30V direct input, with no Po
 - For CRS210: Two SFP+ cages, SFP+1 compatible with 1.25G and 10G, SFP+2 compatible 10G SFPmodules only.
 - For CRS212: Ten SFP cages, one SFP+ cage, one Gigabit Ethernet port.
 The device is equipped with an RJ45 serial port, set by default to 115200bit/s, 8 data bits, 1 stop bit, no
-parity. Standard RJ45 to COM cable can be used, pinout can be found in the [Serial Console manual](/docs/management-tools/serial-console#rj45-type-serial-port)
+parity. Standard RJ45 to COM cable can be used, pinout can be found in the [Serial Console manual](./docs/management-tools/serial-console/#rj45-type-serial-port)
 
 ## Configuration
 
@@ -68,7 +68,7 @@ For recovery purposes, it is possible to boot the device from the network, see a
 - All other models all the ports are switched.
 Both models can be accessed through the IP 192.168.88.1, the username is admin and there is no password.
 Please connect with your web browser to this IP address to configure it. See this page for connection and
-configuration guides: [RouterOS documentation](/docs/introduction)
+configuration guides: [RouterOS documentation](./docs/introduction/)
 
 ## Reset button
 

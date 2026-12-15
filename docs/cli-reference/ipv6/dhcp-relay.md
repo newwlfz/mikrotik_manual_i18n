@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ipv6/dhcp-relay"
 title: "dhcp-relay"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-relay
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ipv6/dhcp-relay 
 **Type:** Directory
 
-The DHCPv6 relay forwards DHCPv6 messages from clients on its interface to DHCPv6 servers, wrapped in Relay-Forward messages, and delivers the servers' Relay-Reply messages back to the clients. For an overview, see [DHCP Relay](../../../network-management/dhcp/relay/).
+The DHCPv6 relay forwards DHCPv6 messages from clients on its interface to DHCPv6 servers, wrapped in Relay-Forward messages, and delivers the servers' Relay-Reply messages back to the clients. For an overview, see [DHCP Relay](/docs/network-management/dhcp/relay).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The relay is disabled.</ArgTableRow>

@@ -7,7 +7,7 @@
 ## mpls/mangle 
 **Type:** Directory
 
-Rules that match MPLS packets by their EXP bits, add a packet mark for a queue tree and change the EXP bits. For an EXP value and chain, all matching rules apply at once, based on the EXP value the packet arrived with, and each action can be set by one rule only. See [EXP bit and MPLS queuing](../../../user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing).
+Rules that match MPLS packets by their EXP bits, add a packet mark for a queue tree and change the EXP bits. For an EXP value and chain, all matching rules apply at once, based on the EXP value the packet arrived with, and each action can be set by one rule only. See [EXP bit and MPLS queuing](./docs/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

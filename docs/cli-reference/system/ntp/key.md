@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/ntp/key"
 sidebar_position: 2
 title: "key"
 source: https://manual.mikrotik.com/docs/cli-reference/system/ntp/key
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## system/ntp/key 
 **Type:** Directory
 
-Symmetric keys for NTP authentication, selected by their key ID in [`/system/ntp/client/servers`](/docs/cli-reference/system/ntp/client/servers) and [`/system/ntp/server`](/docs/cli-reference/system/ntp/server). The key value is sensitive: it is not shown in `print` or saved in `export` output. See the [NTP](../../../../system-information-and-utilities/ntp/) guide.
+Symmetric keys for NTP authentication, selected by their key ID in [`/system/ntp/client/servers`](/docs/cli-reference/system/ntp/client/servers) and [`/system/ntp/server`](/docs/cli-reference/system/ntp/server). The key value is sensitive: it is not shown in `print` or saved in `export` output. See the [NTP](/docs/system-information-and-utilities) guide.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="key-id" typ="num" mandatory="1">Key identifier, referenced by `auth-key` in the client and server configuration.</ArgTableRow>

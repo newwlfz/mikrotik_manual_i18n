@@ -8,10 +8,10 @@ tags:
   - 'mqtt'
   - 'thingsboard'
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
-Bluetooth interface implementation in RouterOS allows the device to capture Bluetooth advertising packets that are broadcasted over 37, 38, and 39 advertising channels. More information can be found in the [guide here](/docs/internet-of-things/bluetooth).
+Bluetooth interface implementation in RouterOS allows the device to capture Bluetooth advertising packets that are broadcasted over 37, 38, and 39 advertising channels. More information can be found in the [guide here](/docs/internet-of-things/bluetooth/user-guides/docs/internet-of-things/bluetooth).
 
 Bluetooth tags like, for example, [TG-BT5-IN](https://mikrotik.com/product/tg_bt5_in) and [TG-BT5-OUT](https://mikrotik.com/product/tg_bt5_out), do exactly that. They broadcast advertising payloads over the mentioned channels. To understand what kind of information is stored in the payload, see [MikroTik PDU Payload structure](/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats#mikrotik-pdu-payload-structure). The tags can be configured (using the [MikroTik Beacon Manager](https://help.mikrotik.com/docs/display/UM/MikroTik+Beacon+Manager) app) to broadcast the payloads automatically, with an interval and/or when a movement, tilt, or free-fall trigger is detected. In simple terms, the tag will "tell" (broadcast to) all the surrounding Bluetooth scanners (like the [KNOT](https://mikrotik.com/product/knot)) information about itself periodically.
 
@@ -57,7 +57,7 @@ Logically, if the Bluetooth operating ranges overlap and the tag is within the o
 
 Additionally, **the tag's output power can be reduced using the [Tx power](https://help.mikrotik.com/docs/display/UM/MikroTik+Beacon+Manager+for+Android+devices#heading-TxPower) parameter**. Meaning that even if the tag's payloads are broadcasted way too far and they are caught by other KNOTs that are not supposed to see those payloads (at longer distances) → you can reduce the output power of the tag, which will reduce the distance at which the KNOT is able to capture them. That way, you can "tweak" the "range" of reception and also avoid "interfering" with the signal in other zones.
 
-The scripts we've prepared also allow you to set up a filter (that will be shown later on), which will make the KNOT ignore the payloads that the scanner captures unless the signal strength (RSSI) is stronger than the specified value. In the Bluetooth scanner example print shown above under the "[Introduction](/docs/internet-of-things/bluetooth)" section, we can see that the KNOT sees one of the tags with an **RSSI** signal strength of **-51 dBm** (tag with a MAC address "**DC:2C:6E:0F:C0:3D**") and the other one with an **RSSI** signal strength of **-49 dBm** (tag with a MAC address "**2C:C8:1B:4B:BB:0A**"). So, **if we** apply a filter to the script to **ignore** all payloads that are received with signal strength (**RSSI**) **weaker than -50 dBm**, our **KNOT would report that only tag "2C:C8:1B:4B:BB:0A" is within the Bluetooth range**, because its RSSI is -49 dBm, and the second tag (with RSSI -51 dBm) will be ignored. What this means, essentially, is a second way of "tweaking" the "range" of reception. The actual signal strength will vary between different locations (as mentioned before, because of interference and surrounding materials), so it needs to be tested on site.
+The scripts we've prepared also allow you to set up a filter (that will be shown later on), which will make the KNOT ignore the payloads that the scanner captures unless the signal strength (RSSI) is stronger than the specified value. In the Bluetooth scanner example print shown above under the "[Introduction](/docs/internet-of-things/bluetooth/user-guides/docs/internet-of-things/bluetooth)" section, we can see that the KNOT sees one of the tags with an **RSSI** signal strength of **-51 dBm** (tag with a MAC address "**DC:2C:6E:0F:C0:3D**") and the other one with an **RSSI** signal strength of **-49 dBm** (tag with a MAC address "**2C:C8:1B:4B:BB:0A**"). So, **if we** apply a filter to the script to **ignore** all payloads that are received with signal strength (**RSSI**) **weaker than -50 dBm**, our **KNOT would report that only tag "2C:C8:1B:4B:BB:0A" is within the Bluetooth range**, because its RSSI is -49 dBm, and the second tag (with RSSI -51 dBm) will be ignored. What this means, essentially, is a second way of "tweaking" the "range" of reception. The actual signal strength will vary between different locations (as mentioned before, because of interference and surrounding materials), so it needs to be tested on site.
 
 ### Example #1
 
@@ -278,7 +278,7 @@ Payload content/data line. It allows you to filter the list, per specific payloa
 :local advertisingDataRegex "15ff4f09"
 ```
 
-RSSI signal strength filtering option. This filtering option was mentioned in the "[Scenario explanation](#scenario-explanation)" section. This filter allows you to ignore any payload that has RSSI weaker than the configured value. For example, "-40" would only include Bluetooth advertisements that have signal strength stronger than -40dBm:
+RSSI signal strength filtering option. This filtering option was mentioned in the "[Scenario explanation](/docs/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard#scenario-explanation)" section. This filter allows you to ignore any payload that has RSSI weaker than the configured value. For example, "-40" would only include Bluetooth advertisements that have signal strength stronger than -40dBm:
 
 ```ros
 :local rssiThreshold "-40"
@@ -607,7 +607,7 @@ Payload content/data line. Allows you to filter the list, per specific payload c
 :local advertisingDataRegex "15ff4f09"
 ```
 
-RSSI signal strength filtering option. This filtering option was mentioned in the "[Scenario explanation](#scenario-explanation)" section. This filter allows you to ignore any payload that has RSSI weaker than the configured value. For example, "-40" would only include Bluetooth advertisements that have signal strength stronger than -40dBm:
+RSSI signal strength filtering option. This filtering option was mentioned in the "[Scenario explanation](/docs/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard#scenario-explanation)" section. This filter allows you to ignore any payload that has RSSI weaker than the configured value. For example, "-40" would only include Bluetooth advertisements that have signal strength stronger than -40dBm:
 
 ```ros
 :local rssiThreshold "-40"
@@ -1068,7 +1068,7 @@ Now you have an additional graph that indicates how the tag's temperature change
 
 ##### GPS coordinate visualization (optional)
 
-Per the script in the [Script that includes GPS data](#script-that-includes-gps-data-optional) section, the script sends x2 MQTT messages. Each message is sent to a different MQTT topic. The GPS coordinate message will be posted to a topic named "v1/devices/me/telemetry", while Bluetooth data will be posted to a topic named "v1/gateway/telemetry". Coordinates will be available to you under the ThingsBoard device list, under the specific gateway:
+Per the script in the [Script that includes GPS data](/docs/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard#script-that-includes-gps-data-optional) section, the script sends x2 MQTT messages. Each message is sent to a different MQTT topic. The GPS coordinate message will be posted to a topic named "v1/devices/me/telemetry", while Bluetooth data will be posted to a topic named "v1/gateway/telemetry". Coordinates will be available to you under the ThingsBoard device list, under the specific gateway:
 
 ![ThingsBoard device KNOT_2, Latest telemetry with the latitude and longitude keys selected](/img/60ce4ad341008aa9.webp)
 

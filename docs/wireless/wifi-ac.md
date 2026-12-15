@@ -8,7 +8,7 @@ tags:
   - 'wireless'
   - '802-11ac'
 source: https://manual.mikrotik.com/docs/wireless/wifi-ac
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 This section covers MikroTik **802.11ac (Wi-Fi 5)** ARM-based devices. These products are special: the **same hardware can be configured through either of two RouterOS menus**, depending on which driver package is installed. Pick the one that matches the features you need.
@@ -40,4 +40,4 @@ The following 802.11ac ARM models can run either `wifi-qcom-ac` (new `/interface
 The `wifi-qcom-ac` drivers are meant for indoor devices. They can be installed on the outdoor models (LDF 5 ac, LHG XL 5 ac, LHG XL 52 ac, NetMetal ac², mANTBox 52 15s, SXTsq 5 ac), but they do not support the **distance** setting, which links longer than 2 km need. Use the `wireless` drivers on all outdoor devices.
 :::
 
-For choosing packages by device type and CAPsMAN scenario, see the decision tables on the [Wireless overview](/docs).
+For choosing packages by device type and CAPsMAN scenario, see the decision tables on the [Wireless overview](/docs/wireless/docs/wireless).

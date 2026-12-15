@@ -7,7 +7,7 @@ tags:
   - 'ike'
   - 'diffie-hellman'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Internet Protocol Security (IPsec) is a set of protocols of the Internet Engineering Task Force (IETF) that protect IP packets on networks that are not trusted, such as the internet. It encrypts and authenticates the traffic between two routers, or between a router and a remote device, and it works with the devices of most vendors.
@@ -38,15 +38,15 @@ An IPsec connection in RouterOS is built from several entries under `/ip/ipsec`:
 
 | Menu | What it has |
 | :-- | :-- |
-| [`profile`](../../cli-reference/ip/ipsec/profile/) | The algorithms and timers of the IKE connection (phase 1). |
-| [`proposal`](../../cli-reference/ip/ipsec/proposal/) | The algorithms and the lifetime of the encrypted traffic (phase 2). |
-| [`peer`](../../cli-reference/ip/ipsec/peer/) | The other side: its address, the IKE version (`exchange-mode`) and the profile. A peer with `passive=yes` waits for connections. |
-| [`identity`](../../cli-reference/ip/ipsec/identity/) | How the two sides authenticate each other: a pre-shared key, certificates or EAP. It also selects the mode config and the policy group for the peer. |
-| [`policy`](../../cli-reference/ip/ipsec/policy/) | Which traffic is encrypted: source and destination addresses, and the peer. A policy with `template=yes` is a pattern for the policies that are made dynamically. |
-| [`policy/group`](../../cli-reference/ip/ipsec/policy/group/) | A name that connects policy templates to identities. |
-| [`mode-config`](../../cli-reference/ip/ipsec/mode-config/) | Addresses, DNS servers and networks that a server gives to remote clients, or that a client asks for. |
-| [`active-peers`](../../cli-reference/ip/ipsec/active-peers/) | The IKE connections that exist now. |
-| [`installed-sa`](../../cli-reference/ip/ipsec/installed-sa/) | The security associations (SAs) that encrypt traffic now. |
+| [`profile`](/docs/cli-reference/ip/ipsec/profile) | The algorithms and timers of the IKE connection (phase 1). |
+| [`proposal`](/docs/cli-reference/ip/ipsec/proposal) | The algorithms and the lifetime of the encrypted traffic (phase 2). |
+| [`peer`](/docs/cli-reference/ip/ipsec/peer) | The other side: its address, the IKE version (`exchange-mode`) and the profile. A peer with `passive=yes` waits for connections. |
+| [`identity`](/docs/cli-reference/ip/ipsec/identity) | How the two sides authenticate each other: a pre-shared key, certificates or EAP. It also selects the mode config and the policy group for the peer. |
+| [`policy`](/docs/cli-reference/ip/ipsec/policy) | Which traffic is encrypted: source and destination addresses, and the peer. A policy with `template=yes` is a pattern for the policies that are made dynamically. |
+| [`policy/group`](/docs/cli-reference/ip/ipsec/policy/group) | A name that connects policy templates to identities. |
+| [`mode-config`](/docs/cli-reference/ip/ipsec/mode-config) | Addresses, DNS servers and networks that a server gives to remote clients, or that a client asks for. |
+| [`active-peers`](/docs/cli-reference/ip/ipsec/active-peers) | The IKE connections that exist now. |
+| [`installed-sa`](/docs/cli-reference/ip/ipsec/installed-sa) | The security associations (SAs) that encrypt traffic now. |
 
 The entries `default` of the profile, the proposal and the policy template exist after installation. The examples add their own entries, so that a change for one connection does not affect another.
 

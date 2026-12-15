@@ -7,7 +7,7 @@
 ## routing/rpki/session 
 **Type:** Directory
 
-State of the RTR sessions of the RPKI groups: one line for each `/routing/rpki` entry that is enabled. See [RPKI](../../../../user-guides/routing-and-networking-protocols/unicast/rpki/).
+State of the RTR sessions of the RPKI groups: one line for each `/routing/rpki` entry that is enabled. See [RPKI](./docs/user-guides/routing-and-networking-protocols/unicast/rpki/).
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="group" typ="enum">RPKI group of the session.</ArgTableRow>

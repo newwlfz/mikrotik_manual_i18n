@@ -7,7 +7,7 @@
 ## routing/stats/process 
 **Type:** Directory
 
-Routing processes: one entry for each process, with the routing tasks it runs, its memory use and its CPU time. BGP sessions appear as `bgp-IP-<address>` (input) and `bgp-output-<address>` (output) tasks, in `bgp-remote-<n>` processes or, depending on the BGP affinity settings, in the main process. The full list has many columns: on a narrow terminal, `print` shows only the first ones, and `print detail` shows all of them. See [Routing Protocol Multi-core Support](../../../../user-guides/routing-and-networking-protocols/routing-protocol-multi-core-support/) for the list of tasks and a sample output.
+Routing processes: one entry for each process, with the routing tasks it runs, its memory use and its CPU time. BGP sessions appear as `bgp-IP-<address>` (input) and `bgp-output-<address>` (output) tasks, in `bgp-remote-<n>` processes or, depending on the BGP affinity settings, in the main process. The full list has many columns: on a narrow terminal, `print` shows only the first ones, and `print detail` shows all of them. See [Routing Protocol Multi-core Support](./docs/user-guides/routing-and-networking-protocols/routing-protocol-multi-core-support/) for the list of tasks and a sample output.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="A" typ="abandoned">abandoned</ArgTableRow>
@@ -22,7 +22,7 @@ Routing processes: one entry for each process, with the routing tasks it runs, i
 <ArgTableRow arg="rss" typ="num"></ArgTableRow>
 <ArgTableRow arg="vms" typ="num"></ArgTableRow>
 <ArgTableRow arg="retired" typ="num"></ArgTableRow>
-<ArgTableRow arg="id" typ="enum ()">Name of the process: `main`, `fib`, `policy`, `static`, `bfd`, `ospf`, `pim`, `mpls`, `rip`, `bgp`, `fantasy`, `bgp-remote-<n>` for BGP session processes, or a number. [`/routing/bgp/session`](../../bgp/session/) shows the process of each session as a number in `input.procid` and `output.procid` (1 is the main process).</ArgTableRow>
+<ArgTableRow arg="id" typ="enum ()">Name of the process: `main`, `fib`, `policy`, `static`, `bfd`, `ospf`, `pim`, `mpls`, `rip`, `bgp`, `fantasy`, `bgp-remote-<n>` for BGP session processes, or a number. [`/routing/bgp/session`](./docs/cli-reference/routing/bgp/session/) shows the process of each session as a number in `input.procid` and `output.procid` (1 is the main process).</ArgTableRow>
 <ArgTableRow arg="pid" typ="num">Operating system process ID.</ArgTableRow>
 <ArgTableRow arg="rpid" typ="num"></ArgTableRow>
 <ArgTableRow arg="task-count" typ="num"></ArgTableRow>

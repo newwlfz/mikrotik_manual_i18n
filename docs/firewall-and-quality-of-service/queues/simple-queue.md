@@ -8,7 +8,7 @@ tags:
   - 'simple-queue'
   - 'qos'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 A simple queue limits the traffic of a target in both directions with one entry. The target is an IP address, a network or an interface. Simple queues are in `/queue/simple`.
@@ -209,4 +209,4 @@ A CAKE queue type can buffer more traffic in a simple queue than in an equivalen
 
 - [Queue tree](/docs/firewall-and-quality-of-service/queues/queue-tree) - limits by packet mark and by interface.
 - [Queue types](/docs/firewall-and-quality-of-service/queues/queue-types) - the queuing algorithms and their examples.
-- [`/queue/simple` CLI reference](../../../cli-reference/queue/simple/) - all properties.
+- [`/queue/simple` CLI reference](/docs/cli-reference/queue/simple) - all properties.

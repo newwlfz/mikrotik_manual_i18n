@@ -13,10 +13,10 @@ HWMP+ is a MikroTik layer 2 routing protocol for wireless mesh networks. It is b
 The mesh does not need a Wireless Distribution System (WDS). HWMP+ supports both WDS interfaces and Ethernet interfaces as mesh ports, so the distribution system can be Ethernet, WDS, or both.
 
 :::warning
-HWMP+ does not work on [`/interface/wifi`](../../wifi/) interfaces. It works on interfaces of the `wireless` package.
+HWMP+ does not work on [`/interface/wifi`](./docs/wireless/wifi/) interfaces. It works on interfaces of the `wireless` package.
 :::
 
-A mesh interface (`/interface/mesh`) has ports (`/interface/mesh/port`), as a bridge does. The forwarding database (`/interface/mesh/fdb`) shows the MAC addresses the mesh knows and how to reach them, and `/interface/mesh/traceroute` shows the path to a MAC address. The settings and fields are in the CLI reference: [`mesh`](../../../cli-reference/interface/mesh/), [`port`](../../../cli-reference/interface/mesh/port/), [`fdb`](../../../cli-reference/interface/mesh/fdb/) and [`traceroute`](../../../cli-reference/interface/mesh/traceroute/).
+A mesh interface (`/interface/mesh`) has ports (`/interface/mesh/port`), as a bridge does. The forwarding database (`/interface/mesh/fdb`) shows the MAC addresses the mesh knows and how to reach them, and `/interface/mesh/traceroute` shows the path to a MAC address. The settings and fields are in the CLI reference: [`mesh`](./docs/cli-reference/interface/mesh/), [`port`](./docs/cli-reference/interface/mesh/port/), [`fdb`](./docs/cli-reference/interface/mesh/fdb/) and [`traceroute`](./docs/cli-reference/interface/mesh/traceroute/).
 
 ## Example
 
@@ -262,7 +262,7 @@ The protocol does not take into account how much of the link bandwidth is in use
 A. WDS networks usually are bridged, not routed. The ability to self-configure is important for mesh networks, and routing generally requires much more configuration than bridging. Of course, you can always run any L3 routing protocol over a bridged network, but for mesh networks that usually makes little sense.
 
 :::warning
-Since optimized layer-2 multicast forwarding is not included in the mesh protocol, it is better to avoid forwarding any multicast traffic (including OSPF) over meshed networks. If you need OSPF, then you have to configure [OSPF NBMA](../../../user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/#discovery-on-nbma-subnets) neighbors that use unicast mode instead.
+Since optimized layer-2 multicast forwarding is not included in the mesh protocol, it is better to avoid forwarding any multicast traffic (including OSPF) over meshed networks. If you need OSPF, then you have to configure [OSPF NBMA](./docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/#discovery-on-nbma-subnets) neighbors that use unicast mode instead.
 :::
 
 **Q. What about performance/CPU requirements?**

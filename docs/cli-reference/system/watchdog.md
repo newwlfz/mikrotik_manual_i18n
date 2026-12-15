@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/watchdog"
 sidebar_position: 37
 title: "watchdog"
 source: https://manual.mikrotik.com/docs/cli-reference/system/watchdog
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## system/watchdog 
 **Type:** Settings Directory
 
-Reboots the router when the system stops responding (the software watchdog timer) or when one IP address stops answering pings (the ping watchdog), and writes a support output file after a software failure. See [Watchdog](../../../diagnostics-monitoring-and-troubleshooting/watchdog/).
+Reboots the router when the system stops responding (the software watchdog timer) or when one IP address stops answering pings (the ping watchdog), and writes a support output file after a software failure. See [Watchdog](/docs/cli-reference/system/watchdog).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="watch-address" typ="alt { ip: ipAddr

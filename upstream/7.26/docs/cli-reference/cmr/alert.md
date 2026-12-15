@@ -8,7 +8,7 @@
 **Package:** cmr
 **Type:** Directory
 
-An alert rule defines conditions and runs its actions on the CMR controller. Device rules select devices with `labels`. State alerts remain active while all configured state conditions match and run actions once when they become active. They fire again only after their conditions stop matching and then match again. Event alerts run actions for each matching occurrence and never remain active or contribute to active-alert counters. A rule can contain multiple state conditions but at most one event condition. Most alerts apply per device; `upgrade-job-done` is a system event for a whole upgrade job. See [CMR - Alert rules](../../../management-tools/cmr/#alert-rules) for conditions, actions, and alert scope.
+An alert rule defines conditions and runs its actions on the CMR controller. Device rules select devices with `labels`. State alerts remain active while all configured state conditions match and run actions once when they become active. They fire again only after their conditions stop matching and then match again. Event alerts run actions for each matching occurrence and never remain active or contribute to active-alert counters. A rule can contain multiple state conditions but at most one event condition. Most alerts apply per device; `upgrade-job-done` is a system event for a whole upgrade job. See [CMR - Alert rules](./docs/management-tools/cmr/#alert-rules) for conditions, actions, and alert scope.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Alert rule is disabled.</ArgTableRow>

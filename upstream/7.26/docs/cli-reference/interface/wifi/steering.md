@@ -7,7 +7,7 @@
 ## interface/wifi/steering 
 **Type:** Directory
 
-Steering profiles: how an AP suggests better APs to its clients with 802.11k neighbor reports and 802.11v BSS transition management requests. Assign a profile with `steering=` on an interface or a configuration profile, or set its parameters inline as `steering.<parameter>`. See [WiFi](../../../../wireless/wifi/) and [Steering clients between access points](../../../../wireless/wifi/configuring-steering/).
+Steering profiles: how an AP suggests better APs to its clients with 802.11k neighbor reports and 802.11v BSS transition management requests. Assign a profile with `steering=` on an interface or a configuration profile, or set its parameters inline as `steering.<parameter>`. See [WiFi](./docs/wireless/wifi/) and [Steering clients between access points](./docs/wireless/wifi/configuring-steering/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The profile is disabled.</ArgTableRow>

@@ -2,7 +2,7 @@
 title: "FTC21"
 slug: /ftc21
 source: https://manual.mikrotik.com/hardware/ftc21
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/ftc21-dc1c278aa668074cb0e4860f0b811b57.pdf" target="_blank" rel="noopener">PDF file</a>.
@@ -30,7 +30,7 @@ A weatherproof IP55 Fiber-to-Copper converter with management features for fiber
 - Underneath the cover, there are Ethernet and SFP ports;
 - Set your IP for PC to `192.168.88.2/24`;
 - Connect your devices;
-- Choose your powering solution, see the [Powering](#powering) section;
+- Choose your powering solution, see the [Powering](./hardware/ftc21/#powering) section;
 - Open `http://192.168.88.1` in a web browser to start configuration. The username is "**admin**" and there is no password by default;
 - Download the latest SwOS Lite software version from https://mikrotik.com/download;
 - Upload the file in the "**Upgrade**" tab of the web browser, the device reboots after the upgrade;

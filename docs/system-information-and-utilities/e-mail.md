@@ -8,16 +8,16 @@ tags:
   - 'smtp'
   - 'tls'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/e-mail
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
-The router sends email through an SMTP server: the server of your email provider or your own mail server. Scripts and the [scheduler](/docs/system-information-and-utilities/scheduler) use it to send alerts, backups and configuration exports, and the [watchdog](../../diagnostics-monitoring-and-troubleshooting/watchdog/) uses it to send support output files.
+The router sends email through an SMTP server: the server of your email provider or your own mail server. Scripts and the [scheduler](/docs/system-information-and-utilities/scheduler) use it to send alerts, backups and configuration exports, and the [watchdog](/docs/diagnostics-monitoring-and-troubleshooting/watchdog) uses it to send support output files.
 
 The router logs in to the server with AUTH PLAIN. For encryption, it uses TLS from the start of the connection (`tls=yes`) or upgrades a plain connection with STARTTLS (`tls=starttls`). Without TLS, the user name and password cross the network unencrypted, so use TLS with every server that is not on your own network.
 
 ## Configure the SMTP server
 
-The server settings are in [`/tool/e-mail`](../../cli-reference/tool/e-mail/). Choose `tls` to match the port of the server:
+The server settings are in [`/tool/e-mail`](/docs/system-information-and-utilities/e-mail). Choose `tls` to match the port of the server:
 
 | Port | `tls` | Use |
 | :-- | :-- | :-- |
@@ -51,7 +51,7 @@ In WinBox, open **Tools > Email** to configure the SMTP connection:
 
 ## Send a message
 
-Send a message with [`/tool/e-mail/send`](../../cli-reference/tool/e-mail/send/):
+Send a message with [`/tool/e-mail/send`](/docs/cli-reference/tool/e-mail/send):
 
 ```ros
 /tool/e-mail/send to=admin@example.com subject="Router alert" \
@@ -86,7 +86,7 @@ Send the router's configuration export to an administrator every night.
    /tool/e-mail/set server=192.0.2.25 port=25 from=router@example.com
    ```
 
-2. Add a [script](../../developer-guides/scripting/) named `export-email` that writes the export and sends it:
+2. Add a [script](/docs/developer-guides/scripting) named `export-email` that writes the export and sends it:
 
    ```ros
    /export file=export
@@ -102,7 +102,7 @@ Send the router's configuration export to an administrator every night.
        start-time=00:00:00 interval=24h
    ```
 
-The export hides passwords and other sensitive values by default, see [Configuration export](../../getting-started/configuration-management/#export-the-configuration).
+The export hides passwords and other sensitive values by default, see [Configuration export](/docs/getting-started/configuration-management#export-the-configuration).
 
 ## Troubleshoot
 
@@ -134,4 +134,4 @@ A message without attachments has no MIME headers: the router sends the subject 
 
 `vrf` in `/tool/e-mail` selects the VRF in which the router opens the connection to the server.
 
-For all parameters, see the CLI reference for [`/tool/e-mail`](../../cli-reference/tool/e-mail/) and [`/tool/e-mail/send`](../../cli-reference/tool/e-mail/send/).
+For all parameters, see the CLI reference for [`/tool/e-mail`](/docs/system-information-and-utilities/e-mail) and [`/tool/e-mail/send`](/docs/cli-reference/tool/e-mail/send).

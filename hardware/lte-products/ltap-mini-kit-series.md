@@ -2,7 +2,7 @@
 title: "LtAP mini kit-series"
 slug: /ltap-mini-kit-series
 source: https://manual.mikrotik.com/hardware/ltap-mini-kit-series
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 :::info[This article covers]
@@ -128,7 +128,7 @@ https://mikrotik.com/product/acsmaufl
 To connect a GPS antenna, see "miniPCIe slot usage" step 10.
 **Supports - GPS, GLONASS, BeiDou, Galileo).**
 
-Configuration information: [GPS basic examples](/docs/mobile-networking/gps#basic-examples).
+Configuration information: [GPS basic examples](./docs/mobile-networking/gps/#basic-examples).
 
 The GPS uses an active antenna, connect only when power is turned off.
 

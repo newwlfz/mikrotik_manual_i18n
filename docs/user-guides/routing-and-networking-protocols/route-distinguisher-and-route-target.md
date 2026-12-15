@@ -8,7 +8,7 @@ tags:
   - 'routing'
   - 'vrf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 BGP VPN services use two values to keep the routes of different customers apart:
@@ -17,9 +17,9 @@ BGP VPN services use two values to keep the routes of different customers apart:
   ranges.
 - The route target (RT) decides which VRF or VPN instance imports a route.
 
-RouterOS uses them in [L3VPN](/docs/user-guides/routing-and-networking-protocols/vrf) ([`/routing/bgp/vpn`](../../../cli-reference/routing/bgp/vpn/)),
-[EVPN](/docs/user-guides/routing-and-networking-protocols/unicast/evpn) ([`/routing/bgp/evpn`](../../../cli-reference/routing/bgp/evpn/)) and
-[BGP VPLS](/docs/user-guides/routing-and-networking-protocols/mpls/vpls) ([`/routing/bgp/vpls`](../../../cli-reference/routing/bgp/vpls/)):
+RouterOS uses them in [L3VPN](/docs/user-guides/routing-and-networking-protocols/vrf) ([`/routing/bgp/vpn`](/docs/cli-reference/routing/bgp/vpn)),
+[EVPN](/docs/user-guides/routing-and-networking-protocols/unicast/evpn) ([`/routing/bgp/evpn`](/docs/user-guides/routing-and-networking-protocols/unicast/evpn)) and
+[BGP VPLS](/docs/user-guides/routing-and-networking-protocols/mpls/vpls) ([`/routing/bgp/vpls`](/docs/user-guides/routing-and-networking-protocols/mpls/vpls)):
 
 | Menu | Route distinguisher | Route targets |
 | :-- | :-- | :-- |

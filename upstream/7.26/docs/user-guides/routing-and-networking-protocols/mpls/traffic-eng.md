@@ -14,28 +14,28 @@ an LDP-signalled or BGP-signalled VPLS pseudowire to the router at the tunnel's 
 instead of the LDP path. A tunnel is not an interface, and routes cannot use it as a gateway: IP traffic to
 the tunnel's `to-address` keeps the LDP labels of the IGP path.
 
-The configuration is in [`/mpls/traffic-eng`](../../../../cli-reference/mpls/traffic-eng/):
+The configuration is in [`/mpls/traffic-eng`](./docs/cli-reference/mpls/traffic-eng/):
 
-- [`interface`](../../../../cli-reference/mpls/traffic-eng/interface/): the links where RSVP-TE runs, with their
+- [`interface`](./docs/cli-reference/mpls/traffic-eng/interface/): the links where RSVP-TE runs, with their
   reservable bandwidth and TE metric.
-- [`path`](../../../../cli-reference/mpls/traffic-eng/path/): a dynamic (CSPF) path or a list of explicit hops.
-- [`tunnel`](../../../../cli-reference/mpls/traffic-eng/tunnel/): the tunnel on the head-end router, with its
+- [`path`](./docs/cli-reference/mpls/traffic-eng/path/): a dynamic (CSPF) path or a list of explicit hops.
+- [`tunnel`](./docs/cli-reference/mpls/traffic-eng/tunnel/): the tunnel on the head-end router, with its
   destination, bandwidth, primary path and secondary paths.
-- [`flow`](../../../../cli-reference/mpls/traffic-eng/flow/): the RSVP sessions that pass through, start or end on
+- [`flow`](./docs/cli-reference/mpls/traffic-eng/flow/): the RSVP sessions that pass through, start or end on
   the router.
 
 Bandwidth settings, such as `bandwidth` of a TE interface or a tunnel, are in bits per second.
 
 ## Prerequisites
 
-- An MPLS network with loopback addresses and an IGP, as in the [LDP example](../ldp/).
+- An MPLS network with loopback addresses and an IGP, as in the [LDP example](./docs/user-guides/routing-and-networking-protocols/mpls/ldp/).
 - For CSPF, OSPF floods TE information in one area: set `mpls-te-area` (the area ID) and `mpls-te-address`
   (the loopback address) on the OSPF instance of every router.
 - A TE interface on every link the tunnels can use, on every router.
 
 ## Example setup
 
-The example extends the [LDP example](../ldp/) with a link between R1 and R4, which closes the four routers into
+The example extends the [LDP example](./docs/user-guides/routing-and-networking-protocols/mpls/ldp/) with a link between R1 and R4, which closes the four routers into
 a ring. R2 is the head end of a tunnel to R4. Two paths lead from R2 to R4: through R3 and through R1. The
 link between R1 and R4 has TE metric 20, so CSPF prefers the path through R3.
 
@@ -183,7 +183,7 @@ Columns: VRF, SESSION, SENDER, BW
 
 ### VPLS over the tunnel
 
-The [VPLS example](../vpls/) has an LDP-signalled pseudowire `b-r4` from R2 to R4. With the tunnel up, the
+The [VPLS example](./docs/user-guides/routing-and-networking-protocols/mpls/vpls/) has an LDP-signalled pseudowire `b-r4` from R2 to R4. With the tunnel up, the
 pseudowire uses it: `te-tunnel` shows the tunnel, and the transport label is the tunnel's label.
 
 ```text
@@ -249,4 +249,4 @@ The command has no argument to select a tunnel:
 /mpls/traffic-eng/tunnel/reoptimize
 ```
 
-All TE parameters are described in the [traffic engineering CLI reference](../../../../cli-reference/mpls/traffic-eng/).
+All TE parameters are described in the [traffic engineering CLI reference](./docs/cli-reference/mpls/traffic-eng/).

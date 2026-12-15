@@ -6,7 +6,7 @@
 
 Virtual eXtensible Local Area Network (VXLAN) carries Layer 2 frames over a routed IP network. It uses UDP and a 24-bit VXLAN Network Identifier (VNI) to distinguish overlay networks. The larger identifier space addresses the 4096-VLAN limit of IEEE 802.1Q. [RFC 7348](https://www.rfc-editor.org/rfc/rfc7348) defines the protocol.
 
-A VXLAN Tunnel Endpoint (VTEP) encapsulates and decapsulates frames. A VXLAN interface can have multiple remote VTEPs, so it forms a one-to-many overlay rather than a point-to-point link. Configure static remote VTEPs in `/interface/vxlan/vteps`, or use [EVPN](../../user-guides/routing-and-networking-protocols/unicast/evpn/) to discover VTEPs and distribute MAC reachability through BGP.
+A VXLAN Tunnel Endpoint (VTEP) encapsulates and decapsulates frames. A VXLAN interface can have multiple remote VTEPs, so it forms a one-to-many overlay rather than a point-to-point link. Configure static remote VTEPs in `/interface/vxlan/vteps`, or use [EVPN](./docs/user-guides/routing-and-networking-protocols/unicast/evpn/) to discover VTEPs and distribute MAC reachability through BGP.
 
 RouterOS supports IPv4 and IPv6 underlays. One VXLAN interface uses one underlay address family, not a dual-stack VTEP list. The underlay routing table selects the egress interface and, when `local-address` is unset, its source address. Set `vtep-vrf` to use an underlay in another VRF; the overlay bridge can remain in `main`.
 
@@ -105,7 +105,7 @@ This example continues the preceding topology with untagged VLAN 10 and tagged V
     tagged=bridge-vlan,vxlan10070
 ```
 
-The PVID creates the untagged VLAN 10 membership for the bridge and VXLAN port. The explicit VLAN 20 entry makes the bridge interface and VXLAN port tagged members, allowing the router's local `vlan20` interface and the remote VTEP to exchange tagged frames. See [bridge VLAN configuration](../user-guides/bridge-vlan-table/) for physical access and trunk port configuration.
+The PVID creates the untagged VLAN 10 membership for the bridge and VXLAN port. The explicit VLAN 20 entry makes the bridge interface and VXLAN port tagged members, allowing the router's local `vlan20` interface and the remote VTEP to exchange tagged frames. See [bridge VLAN configuration](./docs/bridging-and-switching/user-guides/bridge-vlan-table/) for physical access and trunk port configuration.
 
 Check both overlay subnets:
 
@@ -195,13 +195,13 @@ Prefer an MTU that avoids outer fragmentation. Besides adding processing overhea
 
 ## Hardware offloading
 
-Supported switch chips can offload VXLAN encapsulation and decapsulation when `hw=yes`. The `H` flag on VXLAN interfaces and VTEPs indicates hardware-offloaded entries. Consult the [L3HW device support matrix](../l3-hardware-offloading/#l3hw-device-support) before designing for offload; a hardware-offloaded bridge port alone does not prove that the complete VXLAN path is offloaded.
+Supported switch chips can offload VXLAN encapsulation and decapsulation when `hw=yes`. The `H` flag on VXLAN interfaces and VTEPs indicates hardware-offloaded entries. Consult the [L3HW device support matrix](./docs/bridging-and-switching/l3-hardware-offloading/#l3hw-device-support) before designing for offload; a hardware-offloaded bridge port alone does not prove that the complete VXLAN path is offloaded.
 
 The supported underlay is more restricted than software VXLAN:
 
 - Use a standalone routed Ethernet underlay. ECMP and bond, bridge or VLAN underlay interfaces are not supported.
 - Multicast underlay and IPv6 VTEP offload are not supported.
-- VXLAN-VRF offload is supported on switches that run the [switch-marvell package](../getting-started/installation-and-upgrade/packages.md#extra-packages). On other switch chips, keep the underlay in `main` unless the device support matrix explicitly lists VXLAN-VRF support. The software `vtep-vrf` property does not imply hardware support.
+- VXLAN-VRF offload is supported on switches that run the [switch-marvell package](./docs/getting-started/installation-and-upgrade/packages.md#extra-packages). On other switch chips, keep the underlay in `main` unless the device support matrix explicitly lists VXLAN-VRF support. The software `vtep-vrf` property does not imply hardware support.
 
 For the overlay, hardware supports static one-to-one untagged VLAN-to-VNI mappings and tagged VLAN-aware mappings within a VLAN-filtering bridge. The following restrictions apply:
 
@@ -241,4 +241,4 @@ On Router2, mirror the configuration with local addresses `192.0.2.2` and `198.5
 
 Static routes are shown for brevity. OSPF or BGP can distribute the loopback VTEP addresses when the underlay meets the hardware restrictions.
 
-For all interface, VTEP and FDB properties, see the [VXLAN CLI reference](../../cli-reference/interface/vxlan/).
+For all interface, VTEP and FDB properties, see the [VXLAN CLI reference](./docs/cli-reference/interface/vxlan/).

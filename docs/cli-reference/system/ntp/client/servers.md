@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/ntp/client/servers"
 sidebar_position: 2
 title: "servers"
 source: https://manual.mikrotik.com/docs/cli-reference/system/ntp/client/servers
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## system/ntp/client/servers 
 **Type:** Directory
 
-NTP servers of the client. Static entries are added here or with `servers` in [`/system/ntp/client`](/docs/system-information-and-utilities/ntp); entries learned from DHCP (when the DHCP client has `use-peer-ntp=yes`) are dynamic. See the [NTP](../../../../../system-information-and-utilities/ntp/) guide.
+NTP servers of the client. Static entries are added here or with `servers` in [`/system/ntp/client`](/docs/cli-reference/system/ntp/client/docs/cli-reference/system/ntp/client); entries learned from DHCP (when the DHCP client has `use-peer-ntp=yes`) are dynamic. See the [NTP](/docs/system-information-and-utilities) guide.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The entry is disabled.</ArgTableRow>

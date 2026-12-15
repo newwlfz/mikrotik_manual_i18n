@@ -2,7 +2,7 @@
 title: "CCR1009-7G-1C-1S+"
 slug: /ccr1009-7g-1c-1s-plus
 source: https://manual.mikrotik.com/hardware/ccr1009-7g-1c-1s-plus
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/ccr1009-7g-1c-1s-plus-3bf1aecfa3a87edff1392ee44ed0b07d.pdf" target="_blank" rel="noopener">PDF file</a>.
@@ -44,7 +44,7 @@ This guide can be downloaded as a <a href="/assets/files/ccr1009-7g-1c-1s-plus-3
 **Reset button**:
 
 - Hold this button during boot time until the USER LED light starts flashing, release the button to reset RouterOS configuration.
-- Hold the Reset button and power on your device (wait until the "USER" LED is blinking then stable "On", and when the "USER" LED is "Off" - release the Reset button) - the device is booting in BOOTP mode to reinstall RouterOS using [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall/). **The MGMT/BOOT Ethernet port is used for the Netinstall process.** See RouterOS documentation about using the Netinstall recovery utility.
+- Hold the Reset button and power on your device (wait until the "USER" LED is blinking then stable "On", and when the "USER" LED is "Off" - release the Reset button) - the device is booting in BOOTP mode to reinstall RouterOS using [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/). **The MGMT/BOOT Ethernet port is used for the Netinstall process.** See RouterOS documentation about using the Netinstall recovery utility.
 
 Regardless of the above option used, the system will load the backup RouterBOOT loader if the button is pressed before power is applied to the device. Release the button before LED begins to flash, to only load backup RouterBOOT without resetting. This is useful for RouterBOOT debugging and recovery.
 
@@ -56,7 +56,7 @@ Package includes the following accessories that come with the device:
 - Fastening set for rackmount case K-10.
 - Two Rackmount Case Side Brackets.
 - USB A Female to Micro B cable.
-Please see the [MikroTik SFP module compatibility table](/docs/wired-connections/mikrotik-wired-interface-compatibility).
+Please see the [MikroTik SFP module compatibility table](./docs/wired-connections/mikrotik-wired-interface-compatibility/).
 
 ## Specifications
 

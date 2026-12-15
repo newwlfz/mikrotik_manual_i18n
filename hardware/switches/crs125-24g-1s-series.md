@@ -2,7 +2,7 @@
 title: "CRS125-24G-1S-series"
 slug: /crs125-24g-1s-series
 source: https://manual.mikrotik.com/hardware/crs125-24g-1s-series
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 ![CRS125-24G-1S-IN front panel with 24 Ethernet ports and one SFP port](/img/16ae7547ab1e2421.webp) ![CRS125-24G-1S-2HnD-IN front panel with two antennas and 24 Ethernet ports](/img/ede41f114aaf4c55.webp)
@@ -16,7 +16,7 @@ captured_at: '2026-12-15T07:04:42.843Z'
 
 ## First use
 
-The device can be accessed through the IP 192.168.88.1, the username is admin and there is no password (or, for some models, check user and wireless passwords on the sticker). Please connect with your web browser to this IP address to configure it. See this page for connection and configuration guides: [RouterOS documentation](/docs/introduction)
+The device can be accessed through the IP 192.168.88.1, the username is admin and there is no password (or, for some models, check user and wireless passwords on the sticker). Please connect with your web browser to this IP address to configure it. See this page for connection and configuration guides: [RouterOS documentation](./docs/introduction/)
 The device comes preinstalled with RouterOS and is ready to use. The device is compatible with RouterOS v6 and newer.
 For the wireless model CRS125-24G-1S-2HnD-IN, ports are switched, wireless interface and switch are bridged, and the bridge contains a DHCP server. Eth1 and SFP1 have DHCP client configured. After connected choose your country, to apply country regulation settings.
 

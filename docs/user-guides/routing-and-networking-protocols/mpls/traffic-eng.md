@@ -8,7 +8,7 @@ tags:
   - 'reoptimization'
   - 'explicit-route'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls/traffic-eng
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 A traffic engineering (TE) tunnel is a label switched path that the head-end router sets up with RSVP-TE.
@@ -21,14 +21,14 @@ an LDP-signalled or BGP-signalled VPLS pseudowire to the router at the tunnel's 
 instead of the LDP path. A tunnel is not an interface, and routes cannot use it as a gateway: IP traffic to
 the tunnel's `to-address` keeps the LDP labels of the IGP path.
 
-The configuration is in [`/mpls/traffic-eng`](../../../../cli-reference/mpls/traffic-eng/):
+The configuration is in [`/mpls/traffic-eng`](/docs/user-guides/routing-and-networking-protocols/mpls/traffic-eng):
 
-- [`interface`](../../../../cli-reference/mpls/traffic-eng/interface/): the links where RSVP-TE runs, with their
+- [`interface`](/docs/cli-reference/mpls/traffic-eng/interface): the links where RSVP-TE runs, with their
   reservable bandwidth and TE metric.
-- [`path`](../../../../cli-reference/mpls/traffic-eng/path/): a dynamic (CSPF) path or a list of explicit hops.
-- [`tunnel`](../../../../cli-reference/mpls/traffic-eng/tunnel/): the tunnel on the head-end router, with its
+- [`path`](/docs/cli-reference/mpls/traffic-eng/path): a dynamic (CSPF) path or a list of explicit hops.
+- [`tunnel`](/docs/cli-reference/mpls/traffic-eng/tunnel): the tunnel on the head-end router, with its
   destination, bandwidth, primary path and secondary paths.
-- [`flow`](../../../../cli-reference/mpls/traffic-eng/flow/): the RSVP sessions that pass through, start or end on
+- [`flow`](/docs/cli-reference/mpls/traffic-eng/flow): the RSVP sessions that pass through, start or end on
   the router.
 
 Bandwidth settings, such as `bandwidth` of a TE interface or a tunnel, are in bits per second.
@@ -256,4 +256,4 @@ The command has no argument to select a tunnel:
 /mpls/traffic-eng/tunnel/reoptimize
 ```
 
-All TE parameters are described in the [traffic engineering CLI reference](../../../../cli-reference/mpls/traffic-eng/).
+All TE parameters are described in the [traffic engineering CLI reference](/docs/user-guides/routing-and-networking-protocols/mpls/traffic-eng).

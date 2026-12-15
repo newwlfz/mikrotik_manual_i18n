@@ -15,9 +15,9 @@ This guide sets up [Synapse](https://element-hq.github.io/synapse/latest/), one 
 
 ## Summary
 
-Read the [container](../../) guide first, especially the [disclaimer](../../#disclaimer) and the [requirements](../../#requirements): the `container` package must be installed and containers enabled in device-mode.
+Read the [container](./docs/containers/) guide first, especially the [disclaimer](./docs/containers/#disclaimer) and the [requirements](./docs/containers/#requirements): the `container` package must be installed and containers enabled in device-mode.
 
-All containers in this guide use the veth interface `veth1` (`172.17.0.2/24`) with NAT from the container guide's [Bridge with NAT](../../#bridge-with-nat) example; create it first. Containers on the same veth interface share its address, so each service listens on its own port:
+All containers in this guide use the veth interface `veth1` (`172.17.0.2/24`) with NAT from the container guide's [Bridge with NAT](./docs/containers/#bridge-with-nat) example; create it first. Containers on the same veth interface share its address, so each service listens on its own port:
 
 | Container | Port |
 | --- | --- |
@@ -26,7 +26,7 @@ All containers in this guide use the veth interface `veth1` (`172.17.0.2/24`) wi
 | `postgresql_discord` | 5434 |
 | `synapse_discord` | 29334 |
 
-The images are downloaded from their registries (see [Registry](../../#registry)) and extracted to an external disk, `disk1`; set the directory for the downloads:
+The images are downloaded from their registries (see [Registry](./docs/containers/#registry)) and extracted to an external disk, `disk1`; set the directory for the downloads:
 
 ```routeros
 /container/config/set tmpdir=disk1/pull
@@ -123,7 +123,7 @@ Clear the command, so that the container runs the server from now on:
 
 ### Configure the database
 
-Download `disk1/synapse-data/homeserver.yaml` with an SFTP client, such as `sftp` or WinSCP (the SSH [service](../../system-information-and-utilities/services.md) must be enabled). Replace its `database` section, which uses SQLite, with:
+Download `disk1/synapse-data/homeserver.yaml` with an SFTP client, such as `sftp` or WinSCP (the SSH [service](./docs/system-information-and-utilities/services.md) must be enabled). Replace its `database` section, which uses SQLite, with:
 
 ```yaml
 database:
@@ -185,7 +185,7 @@ The user ID is `@alice:matrix.example.com`.
 
 ### Access the server
 
-Synapse listens on HTTP port 8008. Devices in the router's LAN can reach it at `http://172.17.0.2:8008`. Matrix clients on the internet and federation with other Matrix servers need HTTPS on your server's domain name; see the [HAProxy](./container-haproxy.md) guide for a reverse proxy with HTTPS, with `172.17.0.2:8008` as the backend, and the Synapse documentation for the federation settings.
+Synapse listens on HTTP port 8008. Devices in the router's LAN can reach it at `http://172.17.0.2:8008`. Matrix clients on the internet and federation with other Matrix servers need HTTPS on your server's domain name; see the [HAProxy](./docs/containers/user-guides/container-haproxy.md) guide for a reverse proxy with HTTPS, with `172.17.0.2:8008` as the backend, and the Synapse documentation for the federation settings.
 
 ## Discord bridge
 
@@ -290,4 +290,4 @@ Containers start with the router only when they have `start-on-boot=yes`. When y
 /container/start [find where name=synapse_discord]
 ```
 
-For the commands used in this guide, see [`/container`](../../cli-reference/container/container.md), [`/container/config`](../../../cli-reference/container/config/), [`/container/mounts`](../../../cli-reference/container/mounts/) and [`/container/envs`](../../../cli-reference/container/envs/).
+For the commands used in this guide, see [`/container`](./docs/cli-reference/container.md), [`/container/config`](./docs/cli-reference/container/config/), [`/container/mounts`](./docs/cli-reference/container/mounts/) and [`/container/envs`](./docs/cli-reference/container/envs/).

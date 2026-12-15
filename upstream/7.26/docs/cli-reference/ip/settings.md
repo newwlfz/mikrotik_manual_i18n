@@ -26,13 +26,13 @@ Enable or disable source validation.
 If you use asymmetric routing, complex routing, or VRRP, then `strict` mode will cause problems, enable `loose` mode instead.
 </ArgTableRow>
 <ArgTableRow arg="ipv4-multipath-hash-policy" typ="enum (l3 | l4 | l3-inner) { l3:0, l4:1, l3-inner:2 }">
-IPv4 hash policy used for [ECMP](../../user-guides/routing-and-networking-protocols/routing-decision.md#multipath-ecmp-routes) routing.
+IPv4 hash policy used for [ECMP](./docs/user-guides/routing-and-networking-protocols/routing-decision.md#multipath-ecmp-routes) routing.
 
 - l3 - Layer-3 hashing of source and destination IP addresses.
 - l3-inner - Layer-3 hashing, or inner layer-3 hashing if available.
 - l4 - Layer-4 hashing of source and destination IP addresses, IP protocol, source port, and destination port.
 
-With [L3 hardware offloading](../../bridging-and-switching/l3-hardware-offloading.md) enabled, hardware-forwarded ECMP uses the switch chip's own hash mask, which includes L4 ports for TCP/UDP; the configured policy is ignored. FastTrack-offloaded connections follow the kernel FIB lookup and may select a different nexthop. [FastPath](../../firewall-and-quality-of-service/packet-flow-in-routeros.md#fast-path) caches routes by L3.
+With [L3 hardware offloading](./docs/bridging-and-switching/l3-hardware-offloading.md) enabled, hardware-forwarded ECMP uses the switch chip's own hash mask, which includes L4 ports for TCP/UDP; the configured policy is ignored. FastTrack-offloaded connections follow the kernel FIB lookup and may select a different nexthop. [FastPath](./docs/firewall-and-quality-of-service/packet-flow-in-routeros.md#fast-path) caches routes by L3.
 </ArgTableRow>
 <ArgTableRow arg="tcp-syncookies" typ="bool">Send syncookies when the SYN backlog queue of a socket overflows. This helps prevent SYN flood attacks. However, syncookies violate the TCP protocol and prevent the use of TCP extensions, which can degrade some services (for example, SMTP relaying). This degradation may be visible to your clients and relays contacting you.</ArgTableRow>
 <ArgTableRow arg="tcp-timestamps" typ="enum (disabled | random-offset | enabled) { disabled:0, random-offset:1, enabled:2 }">Enable or disable TCP timestamps, or add a random offset to TCP timestamps (default behavior). Disabling timestamps can help reduce performance drop spikes.</ArgTableRow>
@@ -65,7 +65,7 @@ The default value depends on the installed amount of RAM:
 </ArgTableRow>
 
 <ArgTableRow arg="ipv4-fragment-time" typ="num">Time in seconds to keep an IPv4 fragment in memory.</ArgTableRow>
-<ArgTableRow arg="allow-fast-path" typ="bool">Allows [Fast Path](../../../firewall-and-quality-of-service/packet-flow-in-routeros/#fast-path)</ArgTableRow>
+<ArgTableRow arg="allow-fast-path" typ="bool">Allows [Fast Path](./docs/firewall-and-quality-of-service/packet-flow-in-routeros/#fast-path)</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

@@ -4,8 +4,8 @@
   "local_path": "cli-reference/ipv6/firewall/raw/reset-counters-all.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/ipv6/firewall/raw/reset-counters-all.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/ipv6/firewall/raw/reset-counters-all",
-  "md_sha256": "b7ae308ffd05e2adbf4b5d8aa57e14fb173aa9088201d61c8e122bcc5a7ebdd3",
-  "html_sha256": "ae0a942f70c410f2c8179d102981dd01c8712294d2ae16f931cecd1e3853e1a1",
+  "md_sha256": "858b79dcca3e7818955c0c80266814ac5d797890115f69b1b21c28171f28be69",
+  "html_sha256": "2b4af86ef744517f73c9d2c8af0f9f490eddec9ecb88828faa8fbb2833e4a301",
   "body": {
     "html": {
       "lists": 0,

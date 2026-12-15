@@ -8,7 +8,7 @@
 **Package:** wireless-rep
 **Type:** Directory
 
-IEEE 802.11u interworking and Hotspot 2.0 information that an access point advertises. See [Interworking profiles](../../../../wireless/abgn/interworking-profiles/).
+IEEE 802.11u interworking and Hotspot 2.0 information that an access point advertises. See [Interworking profiles](./docs/wireless/abgn/interworking-profiles/).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string" mandatory="1">Name of the Interworking profile.</ArgTableRow>

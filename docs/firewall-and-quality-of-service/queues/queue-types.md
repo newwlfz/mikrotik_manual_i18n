@@ -7,7 +7,7 @@ tags:
   - 'queue-types'
   - 'qos'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 A queue type is a named set of settings for one queuing algorithm. The algorithm is the `kind` of the queue type. It decides which packet a queue sends next, how many packets the queue holds and which packets it drops.
@@ -16,7 +16,7 @@ Queue types are in `/queue/type`. A queue type processes no traffic until a queu
 
 - A [simple queue](/docs/firewall-and-quality-of-service/queues/simple-queue): the `queue` property takes two types, for upload and for download.
 - A [queue tree](/docs/firewall-and-quality-of-service/queues/queue-tree): the `queue` property takes one type.
-- An [interface queue](/docs/firewall-and-quality-of-service#interface-queue): the `queue` property of `/queue/interface` takes one type for the packets that the interface transmits.
+- An [interface queue](/docs/firewall-and-quality-of-service/queues#interface-queue): the `queue` property of `/queue/interface` takes one type for the packets that the interface transmits.
 
 ## Kinds
 
@@ -108,7 +108,7 @@ The delay of a FIFO queue follows from its size: 50 packets of 1500 bytes at 20 
 
 When the router translates the addresses of the devices with NAT, PCQ still classifies by the address of the device. CAKE does the same when `cake-nat=yes` is set.
 
-For the properties of each kind, see the [`/queue/type` CLI reference](../../../cli-reference/queue/type/).
+For the properties of each kind, see the [`/queue/type` CLI reference](/docs/cli-reference/queue/type).
 
 ## Related topics
 

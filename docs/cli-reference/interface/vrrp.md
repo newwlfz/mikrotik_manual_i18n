@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/vrrp"
 sidebar_position: 38
 title: "vrrp"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/vrrp
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -25,7 +25,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string">VRRP interface name.</ArgTableRow>
-<ArgTableRow arg="arp" typ="enum (disabled | enabled | proxy-arp | reply-only | local-proxy-arp) { disabled:0, enabled:1, proxy-arp:2, reply-only:3, local-proxy-arp:4 }">[Address Resolution Protocol](../../../getting-started/networking-fundamentals/#arp-and-tying-it-all-together) mode. Default: `enabled`.</ArgTableRow>
+<ArgTableRow arg="arp" typ="enum (disabled | enabled | proxy-arp | reply-only | local-proxy-arp) { disabled:0, enabled:1, proxy-arp:2, reply-only:3, local-proxy-arp:4 }">[Address Resolution Protocol](/docs/getting-started/networking-fundamentals#arp-and-tying-it-all-together) mode. Default: `enabled`.</ArgTableRow>
 <ArgTableRow arg="arp-timeout" typ="alt { arp-timeout: enum (auto) { auto:0 }
 , arp-timeout: time
  }">How long an ARP record is kept in the ARP table after no packets are received from that IP address. `auto` uses the `arp-timeout` value from IP/Settings, which is 30s by default. Default: `auto`.</ArgTableRow>

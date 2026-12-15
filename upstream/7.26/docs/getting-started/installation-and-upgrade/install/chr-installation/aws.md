@@ -13,7 +13,7 @@ There are two ways to deploy CHR on Amazon Web Services (AWS):
 
 Both ways start CHR on the free license level, which limits the upload speed of each interface to
 1 Mbit/s. See
-[CHR licensing](../../../../routeros-licensing/chr/chr-licensing/) for the paid levels and the trial.
+[CHR licensing](./docs/getting-started/routeros-licensing/chr/chr-licensing/) for the paid levels and the trial.
 
 ## Launch CHR from the AWS Marketplace
 
@@ -32,7 +32,7 @@ Both ways start CHR on the free license level, which limits the upload speed of 
 
 4. Select **Launch** on the listing. Choose the launch method, the region, the instance type, the
    VPC and the subnet. Choose an instance type with at least 512 MiB of memory, such as
-   t3.nano (see the system requirements in [CHR: Installation](../)). Create or select a
+   t3.nano (see the system requirements in [CHR: Installation](./docs/getting-started/installation-and-upgrade/install/chr-installation/)). Create or select a
    [security group](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html)
    that allows SSH (TCP port 22) from your management address only. Select the key pair from
    step 3.
@@ -71,7 +71,7 @@ Set a strong password for `admin` at the first login, and do not skip the passwo
 other management services (WinBox, WebFig, API, Telnet and FTP) do not use the key pair. Until you
 have set the password, keep them closed in the security group, and disable the services that you
 do not use with `/ip/service`
-(see [Securing your router](../../../../securing-your-router/)).
+(see [Securing your router](./docs/getting-started/securing-your-router/)).
 :::
 
 The instance gets its address on `ether1` from the AWS DHCP server (`/ip/dhcp-client/print`), and
@@ -88,7 +88,7 @@ RouterOS uses the whole root volume as its disk. Check the license level:
 
 The instance reaches the MikroTik upgrade server through the default route of the DHCP client,
 so `/system/package/update/check-for-updates` works without further configuration (see
-[Upgrade](../../../upgrade/)).
+[Upgrade](./docs/getting-started/installation-and-upgrade/upgrade/)).
 
 ## Import the raw disk image as an AMI
 
@@ -191,6 +191,6 @@ this is your new AMI.
    ```
 
 2. At the first login, set a strong password, then follow
-   [Securing your router](../../../../securing-your-router/).
+   [Securing your router](./docs/getting-started/securing-your-router/).
 3. Continue with the configuration. See
-   [First Time Configuration](../../../../first-time-configuration/) for the next steps.
+   [First Time Configuration](./docs/getting-started/first-time-configuration/) for the next steps.

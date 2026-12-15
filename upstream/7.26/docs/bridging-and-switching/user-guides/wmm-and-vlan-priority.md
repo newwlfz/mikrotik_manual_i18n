@@ -163,6 +163,6 @@ Complex networks and different situations can be handled by combining different 
 
 ---
 
-- [Packet Flow in RouterOS](../../firewall-and-quality-of-service/packet-flow-in-routeros.md)
-- [IP mangle](../../firewall-and-quality-of-service/firewall/mangle.md)
-- [Bridge firewall](../../#bridge-firewall)
+- [Packet Flow in RouterOS](./docs/firewall-and-quality-of-service/packet-flow-in-routeros.md)
+- [IP mangle](./docs/firewall-and-quality-of-service/firewall/mangle.md)
+- [Bridge firewall](./docs/bridging-and-switching/#bridge-firewall)

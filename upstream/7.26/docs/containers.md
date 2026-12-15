@@ -39,14 +39,14 @@ Container package is compatible with **arm, arm64** and **x86** architectures. U
 
 Before you add the first container:
 
-1. Install the `container` package, see [Installing packages](../getting-started/installation-and-upgrade/packages/#install-a-package-from-the-router).
+1. Install the `container` package, see [Installing packages](./docs/getting-started/installation-and-upgrade/packages/#install-a-package-from-the-router).
 2. Enable containers in device-mode, where they are off by default:
 
    ```routeros
    /system/device-mode/update container=yes
    ```
 
-3. Within 5 minutes, confirm the change by pressing the reset or mode button, or by turning the power off and on; on a CHR, stop and start the virtual machine. A regular reboot cancels the change. After the confirmation, the router reboots with containers enabled. See [Device-mode](../system-information-and-utilities/device-mode/).
+3. Within 5 minutes, confirm the change by pressing the reset or mode button, or by turning the power off and on; on a CHR, stop and start the virtual machine. A regular reboot cancels the change. After the confirmation, the router reboots with containers enabled. See [Device-mode](./docs/system-information-and-utilities/device-mode/).
 
 :::danger
 
@@ -61,20 +61,20 @@ Before you add the first container:
 
 #### Prerequisites
 
-   1. RouterOS device with the **container package installed** - [How to install packages](../getting-started/installation-and-upgrade/packages.md)
+   1. RouterOS device with the **container package installed** - [How to install packages](./docs/getting-started/installation-and-upgrade/packages.md)
    2. Physical access to the device to enable container mode (step 1)
-   3. Attached HDD, SSD or USB drive for storage - formatted with a filesystem supported by RouterOS - [How to format/manage disks](../hardware/disks/index.md)
+   3. Attached HDD, SSD or USB drive for storage - formatted with a filesystem supported by RouterOS - [How to format/manage disks](./docs/hardware/disks.md)
 
 #### Steps to run Pi-hole
 
-1. Enable Container mode and follow the instructions the command gives you (read more about [Device-mode](../system-information-and-utilities/device-mode.md). You will need to confirm the device-mode with a press of the [reset button](../getting-started/configuration-management/routeros-configuration-reset.md), or a cold reboot (if using Containers on x86):  
+1. Enable Container mode and follow the instructions the command gives you (read more about [Device-mode](./docs/system-information-and-utilities/device-mode.md). You will need to confirm the device-mode with a press of the [reset button](./docs/getting-started/configuration-management/routeros-configuration-reset.md), or a cold reboot (if using Containers on x86):  
 
    ```routeros
    /system/device-mode/update container=yes 
    ```
 
    :::danger
-   [Device-mode](../system-information-and-utilities/device-mode.md) limits container use by default, before granting container mode access - make sure your device is fully secured.
+   [Device-mode](./docs/system-information-and-utilities/device-mode.md) limits container use by default, before granting container mode access - make sure your device is fully secured.
    :::
 2. Create a new veth interface and assign an IP address in a range that is unique in your network:  
 
@@ -87,7 +87,7 @@ Before you add the first container:
 
    **Important:** One veth interface can be used for many Containers. You can create multiple veth interfaces to create isolated networks (see Isolated Containers) for different Containers.
    :::
-3. Create a new [bridge](../bridging-and-switching/index.md) that is going to be used for your Containers and assign the same IP address that was used for the veth interface's gateway:  
+3. Create a new [bridge](./docs/bridging-and-switching.md) that is going to be used for your Containers and assign the same IP address that was used for the veth interface's gateway:  
 
    ```routeros
    /interface/bridge/add name=containers
@@ -490,11 +490,11 @@ In this networking setup your Container will be able to communicate over IPv4 an
 ## Container settings
 
 All properties of a container, its status flags and the read-only values are in the
-[`/container` CLI reference](../cli-reference/container/). The settings for all containers
+[`/container` CLI reference](./docs/cli-reference/container/). The settings for all containers
 (registry, extraction directory, global memory limits) are in
-[`/container/config`](../cli-reference/container/config/), environment variable lists in
-[`/container/envs`](../cli-reference/container/envs/) and mount lists in
-[`/container/mounts`](../cli-reference/container/mounts/).
+[`/container/config`](./docs/cli-reference/container/config/), environment variable lists in
+[`/container/envs`](./docs/cli-reference/container/envs/) and mount lists in
+[`/container/mounts`](./docs/cli-reference/container/mounts/).
 
 By default, the container uses the DNS servers of the router (`/ip/dns`). If the router has no DNS
 server and the container has no `dns` setting, the container does not start.
@@ -533,7 +533,7 @@ The root directory layer together with additional parameters specified in ROS co
 /container/save <container> file=<archive> [name=<name>] [commit]
 ```
 
-For all parameters, see [`/container/save`](../cli-reference/container/save/).
+For all parameters, see [`/container/save`](./docs/cli-reference/container/save/).
 
 ### Save and re-import
 
@@ -626,15 +626,15 @@ Without `healthcheck-cmd`, the container uses the healthcheck defined in the ima
 the container has the `C` (starting with healthcheck) flag; then `H` (healthy) or `U` (unhealthy).
 With `stop-on-unhealthy=yes`, an unhealthy container is stopped. The timing settings
 (`healthcheck-interval`, `-timeout`, `-retries`, `-start-period`, `-start-interval`) are described in
-the [CLI reference](../cli-reference/container/).
+the [CLI reference](./docs/cli-reference/container/).
 
 ### Healthcheck example
 
 For this example we will be setting up a HomeAssistant container and set up a simple healthcheck on it.
 
-For a guide on setting up a HomeAssistant container, please refer to our [HomeAssistant setup guide](./user-guides/container-homeassistant.md)
+For a guide on setting up a HomeAssistant container, please refer to our [HomeAssistant setup guide](./docs/containers/user-guides/container-homeassistant.md)
 
-To set up the E-mail tool. Please refer to our [E-mail documentation page](../system-information-and-utilities/e-mail.md)
+To set up the E-mail tool. Please refer to our [E-mail documentation page](./docs/system-information-and-utilities/e-mail.md)
 
 1. Check your container name
 
@@ -718,7 +718,7 @@ Sets a soft upper limit for container RAM usage (in bytes). When the limit is re
 
 ### swap-max
 
-Defines the maximum amount of swap space (in bytes) that a container may use. Works together with `memory-max` — once a container hits its `memory-max` limit, the excess memory will be swapped out up to the `swap-max` limit. For example, if a container has a `memory-max` of 600MB and a process is trying to use 800MB, the remaining 200MB will be pushed into swap. Swap must be enabled on the device (see [Swap space](../hardware/disks/index.md)).
+Defines the maximum amount of swap space (in bytes) that a container may use. Works together with `memory-max` — once a container hits its `memory-max` limit, the excess memory will be swapped out up to the `swap-max` limit. For example, if a container has a `memory-max` of 600MB and a process is trying to use 800MB, the remaining 200MB will be pushed into swap. Swap must be enabled on the device (see [Swap space](./docs/hardware/disks.md)).
 
 ## Tips and tricks
 

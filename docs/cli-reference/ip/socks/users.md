@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/socks/users"
 sidebar_position: 3
 title: "users"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/socks/users
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/socks/users 
 **Type:** Directory
 
-Users for SOCKS5 username/password authentication, used when [`/ip/socks`](/docs/cli-reference/ip) has `auth-method=password`. New users are created enabled. For more information, see [SOCKS](../../../../network-management/socks/).
+Users for SOCKS5 username/password authentication, used when [`/ip/socks`](/docs/cli-reference/ip/socks/docs/cli-reference/ip/socks) has `auth-method=password`. New users are created enabled. For more information, see [SOCKS](/docs/network-management).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled. The user cannot authenticate. New users are created enabled.</ArgTableRow>

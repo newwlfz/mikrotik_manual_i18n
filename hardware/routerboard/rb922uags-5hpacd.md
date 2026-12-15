@@ -2,7 +2,7 @@
 title: "RB922UAGS-5HPacD"
 slug: /rb922uags-5hpacd
 source: https://manual.mikrotik.com/hardware/rb922uags-5hpacd
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 ![RB922UAGS-5HPacD](/img/480374f204f382a6.jpg)
@@ -50,7 +50,7 @@ The power consumption under maximum load can reach 17 W.
 
 Once logged in, we recommend clicking the "Check for updates" button in the QuickSet menu, as updating your RouterOS software to the latest version ensures the best performance and stability. For wireless models, make sure you have selected the country where the device will be used, to conform with local regulations.
 RouterOS includes many configuration options in addition to what is described in this document. We suggest starting here to get yourself accustomed to the possibilities: https://mt.lv/help In case an IP connection is not available, the WinBox tool (https://mt.lv/winbox) can be used to connect to the MAC address of the device from the LAN side (all access is blocked from the Internet port by default).
-For recovery purposes, it is possible to boot the device from the network, see the [Reset button](#reset-button).
+For recovery purposes, it is possible to boot the device from the network, see the [Reset button](./hardware/rb922uags-5hpacd/#reset-button).
 
 ## Extension slots and ports
 

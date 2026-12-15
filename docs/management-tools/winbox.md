@@ -9,7 +9,7 @@ tags:
   - 'v4'
   - 'native'
 source: https://manual.mikrotik.com/docs/management-tools/winbox
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 ## Summary
@@ -22,7 +22,7 @@ WinBox connects to the router's `winbox` service on TCP port 8291. To move WinBo
 /ip/service/set winbox port=9999
 ```
 
-To limit which addresses can connect, see [Services](../../system-information-and-utilities/services/#limit-who-can-use-a-service).
+To limit which addresses can connect, see [Services](/docs/system-information-and-utilities/services#limit-who-can-use-a-service).
 
 The following security features are used:
 
@@ -137,7 +137,7 @@ Login section is used for entering device credentials and connecting to the devi
 
 | Element | Description |
 | :-- | :-- |
-| ![Connect to](/img/ba6119c88366e59f.webp) | **Connect to** - Address field. Supported address formats are: MAC, IPv4, [IPv6], domain name. (IPv6 should specifically be used in square brackets) You can also enter a custom port after the IP address, separated by a colon (e.g., `192.168.88.1:9999`). The port can be changed in the RouterOS [Services](../../system-information-and-utilities/services/) menu.|
+| ![Connect to](/img/ba6119c88366e59f.webp) | **Connect to** - Address field. Supported address formats are: MAC, IPv4, [IPv6], domain name. (IPv6 should specifically be used in square brackets) You can also enter a custom port after the IP address, separated by a colon (e.g., `192.168.88.1:9999`). The port can be changed in the RouterOS [Services](/docs/system-information-and-utilities/services) menu.|
 | ![Login](/img/48b728812eb60cb5.webp) | **Login** - Username field. |
 | ![Password](/img/4c715bee1070dff3.webp) | **Password** - Password field. The Remember password check mark can be used to save passwords between sessions.|
 | ![Workspace](/img/12aefa4d5651b1ce.webp) | **Workspace** - Workspace selection dropdown menu. (see Workspaces section)|
@@ -157,7 +157,7 @@ Device list section is used for navigating lists of saved and discovered devices
 
 Save frequently accessed routers in the **Saved** tab. Each entry can include:
 
-- **Address** - Address field. Supported address formats are: MAC, IPv4, [IPv6], domain name. (IPv6 should specifically be used in square brackets) You can also enter a custom port after the IP address, separated by a colon (e.g., `192.168.88.1:9999`). The port can be changed in the RouterOS [Services](../../system-information-and-utilities/services/) menu.
+- **Address** - Address field. Supported address formats are: MAC, IPv4, [IPv6], domain name. (IPv6 should specifically be used in square brackets) You can also enter a custom port after the IP address, separated by a colon (e.g., `192.168.88.1:9999`). The port can be changed in the RouterOS [Services](/docs/system-information-and-utilities/services) menu.
 - **User** - username for authentication.
 - **Password** - password for authentication. (not shown in the table for security reasons)
 - **Group** - group the entry belongs to.
@@ -217,7 +217,7 @@ After entering router credentials or using saved ones and connecting through the
 | ![Workspace](/img/82d638632d765377.webp) | **Workspace** - Workspace selection dropdown menu. (see Workspaces section) |
 | ![Opened windows list](/img/c5590c05291411a9.webp) | **Opened windows list** - list of all currently opened internal WinBox windows. This list allows to easily select the necessary window or close the unnecessary ones.  **Sub-menu:**  ![Opened windows list with the open windows](/img/31a6ee2e3745027e.webp) |
 | ![Menu search](/img/ca4dde25f5a3d02f.webp) | **Menu search** - Allows to search for the menu using its name. For search to work you need to enter **at least three symbols**.  **Sub-menu:**  ![Menu search with results](/img/e8cfa85a2dbd7ae0.webp) |
-| ![Undo](/img/1a16e9dba6871eee.webp) | **Undo** and **Redo** - **Undo** (left button) reverts the last change, **Redo** (right button) adds this change back. Maximum possible amount of the commands that can be undone is 100. For more information you can see [**Configuration Management** documentation](../../getting-started/configuration-management/#undo-and-redo-changes). |
+| ![Undo](/img/1a16e9dba6871eee.webp) | **Undo** and **Redo** - **Undo** (left button) reverts the last change, **Redo** (right button) adds this change back. Maximum possible amount of the commands that can be undone is 100. For more information you can see [**Configuration Management** documentation](/docs/getting-started/configuration-management#undo-and-redo-changes). |
 | ![Safe Mode toggle](/img/7772d6a7b2259bff.webp) | **Safe Mode toggle** - allows to enable **Safe Mode** to prevent accidental session disconnects. For more information please see [**Safe Mode** documentation](/docs/management-tools/console#safe-mode). |
 | ![Disconnect](/img/73de7b2a545bddb3.webp) | **Disconnect** - end current session and return to **Login interface**. |
 
@@ -296,7 +296,7 @@ This section covers WinBox GUI settings and miscellaneous elements that are not 
 | ![Create new session](/img/656345c7a9ef49c4.webp) | **Create new session** - Located on the top right. This button opens new WinBox window. |
 | ![Settings/App information](/img/07c12793af5f66be.webp) | <strong>Settings/App information</strong> - Located on the top right. Opens dropdown menu with the following elements: <br/> - <strong>Settings</strong> - GUI Settings menu <br/> - <strong>Shortcuts</strong> - information about available shortcut combinations <br/> - <strong>About</strong> - application information such as version, useful links, licenses information <br/> - <strong>Quit</strong> - close WinBox application |
 | ![WinBox update notification](/img/2c3ee497272e4f8b.webp) | **WinBox update notification** - Located on the top right. **Appears only when WinBox update is available**, allows to download latest version of WinBox without accessing [MikroTik website](https://mikrotik.com/winbox). |
-| ![RouterOS update notification](/img/8ce5670532f5a0cd.webp) | **RouterOS update notification** - Located on the top right. **Appears only in configuration interface when RouterOS update is available**, allows to download latest version of RouterOS without accessing [package menu](../../getting-started/installation-and-upgrade/packages/#install-a-package-from-the-router) or manually uploading packages. |
+| ![RouterOS update notification](/img/8ce5670532f5a0cd.webp) | **RouterOS update notification** - Located on the top right. **Appears only in configuration interface when RouterOS update is available**, allows to download latest version of RouterOS without accessing [package menu](/docs/getting-started/installation-and-upgrade/packages#install-a-package-from-the-router) or manually uploading packages. |
 
 ### GUI Settings menu
 
@@ -308,7 +308,7 @@ WinBox v4 features an advanced GUI customization menu that allows to change mult
 
 | Element | Description |
 | :-- | :-- |
-| ![Hide password](/img/0071d3c081c5a292.webp) | **Hide password** - replaces contents of RouterOS sensitive fields with asterisks. ([list of sensitive parameters](../../getting-started/configuration-management/list-of-menus-with-sensitive-parameters/)) |
+| ![Hide password](/img/0071d3c081c5a292.webp) | **Hide password** - replaces contents of RouterOS sensitive fields with asterisks. ([list of sensitive parameters](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)) |
 | ![Comment Type](/img/06422c69914305bc.webp) | **Comment Type** - selects whether comments are displayed as a header for the entry or as a separate column. |
 | ![Comment column in front](/img/e67aafe2f19cae6f.webp) | **Comment column in front** - when column Comment type is selected ensures that comment is placed before all other columns. |
 | ![Table tools position](/img/73aae9524b6ca127.webp) | **Table tools position** - selects whether tools for the specific table are displayed on the right side of the internal WinBox window or as a single button with dropdown menu in the toolbar of the internal WinBox window. |

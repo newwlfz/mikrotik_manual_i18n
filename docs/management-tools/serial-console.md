@@ -8,7 +8,7 @@ tags:
   - 'null-modem-cables'
   - 'rs232'
 source: https://manual.mikrotik.com/docs/management-tools/serial-console
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 The Serial Console and Serial Terminal are tools used to communicate with devices and other systems that are interconnected through the serial port. The serial terminal is used to monitor and configure many devices - including modems, network devices (including MikroTik routers), and any device that can be connected to a serial (asynchronous) port.
@@ -142,7 +142,7 @@ Here is the pin-out of that connector:
 
 ## Serial Terminal Usage
 
-RouterOS allows communication with devices and other systems that are connected to the router through the serial port by using a [`/system/serial-terminal`](../../cli-reference/system/serial-terminal/) command. All keyboard input is forwarded to the serial port and all data from the port is output to the connected device.
+RouterOS allows communication with devices and other systems that are connected to the router through the serial port by using a [`/system/serial-terminal`](/docs/cli-reference/system/serial-terminal) command. All keyboard input is forwarded to the serial port and all data from the port is output to the connected device.
 
 First, you must have a free serial port. If the device has only one serial port (like all RouterBoards, WRAP/ALIX boards, and so on), you must disable the system console on this serial port to be able to use it as **Serial Terminal** for connection to other equipment (switches, modems, for example):
 
@@ -162,7 +162,7 @@ Caveats to be aware of when connecting a device to a serial port on a RouterBoar
 
   You can reconfigure RouterBOOT to enter the RouterBOOT menu only when a <kbd>Delete</kbd> character is received - use this to reduce the chance of getting a router that's stuck when rebooting!
 
-  Or, for newer versions, the ["Silent boot"](../../getting-started/installation-and-upgrade/routerboot/) feature can be used to suppress any output on the serial interface, including the removal of booting sounds.
+  Or, for newer versions, the ["Silent boot"](/docs/getting-started/installation-and-upgrade/routerboot) feature can be used to suppress any output on the serial interface, including the removal of booting sounds.
 
 :::
 
@@ -206,7 +206,7 @@ Routers R1 and R2 are connected with a serial cable and a PC is connected to R1 
 By default console is bound to the serial port.
 :::
 
-First, unbind the console from serial by disabling the entry in the [`/system/console`](../../cli-reference/system/console/) menu:
+First, unbind the console from serial by disabling the entry in the [`/system/console`](/docs/management-tools/console) menu:
 
 ```routeros
 /system/console/disable 0

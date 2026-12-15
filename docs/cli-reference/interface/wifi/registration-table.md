@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/registration-table"
 sidebar_position: 20
 title: "registration-table"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/registration-table
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/wifi/registration-table 
 **Type:** Directory
 
-Clients associated with the Wi-Fi interfaces, with signal, rates and counters. Removing an entry de-authenticates the client, which then reassociates. See [WiFi](../../../../wireless/wifi/).
+Clients associated with the Wi-Fi interfaces, with signal, rates and counters. Removing an entry de-authenticates the client, which then reassociates. See [WiFi](/docs/cli-reference/interface/wireless).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="A" typ="authorized">The client has authenticated successfully.</ArgTableRow>

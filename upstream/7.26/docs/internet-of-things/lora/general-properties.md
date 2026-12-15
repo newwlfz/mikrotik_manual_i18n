@@ -41,7 +41,7 @@ This menu is used to apply settings to the LoRa interface.
 | **spoof-gps** (*bool \| lat \| long \| alt*; Default: ) | Set custom GPS location. Use `lat`, `long`, `alt` to specify latitude, longitude, and altitude values. |
 
 :::info
-Once the server is selected and the LoRa interface is enabled using the `/iot/lora/enable [find]` command, the device will start operating as a LoRaWAN gateway. It will start forwarding LoRa payloads from the [`/iot/lora/traffic`](./general-properties.md#traffic) tab to the configured server.
+Once the server is selected and the LoRa interface is enabled using the `/iot/lora/enable [find]` command, the device will start operating as a LoRaWAN gateway. It will start forwarding LoRa payloads from the [`/iot/lora/traffic`](./docs/internet-of-things/lora/general-properties.md#traffic) tab to the configured server.
 :::
 
 ## Channels
@@ -102,7 +102,7 @@ To configure custom channels, select "custom" channel profile with the help of t
 
 The gateway will forward to the server every single LoRaWAN payload it receives. That includes neighboring LoRaWAN node's payloads as well. It might not be ideal to forward everything, as, for example, it can increase the data amount used (and directly impact ISP plan cost).
 
-The Join EUI menu allows you to specify a blacklisted or a whitelisted range of JOIN EUIs that the gateway should forward (if it is "whitelisted") or should block (if it is "blacklisted"). After adding the range, make sure to apply it to the [server](./general-properties.md#servers) settings.
+The Join EUI menu allows you to specify a blacklisted or a whitelisted range of JOIN EUIs that the gateway should forward (if it is "whitelisted") or should block (if it is "blacklisted"). After adding the range, make sure to apply it to the [server](./docs/internet-of-things/lora/general-properties.md#servers) settings.
 
 The filters work using the following principle:
 
@@ -158,7 +158,7 @@ As a result, we will only allow "JOIN EUI=**E0 E1 E2 01 02 03 04 05**" node payl
 
 The gateway will forward to the server every single LoRaWAN payload it receives. That includes neighboring LoRaWAN nodes' payloads as well. It might not be ideal to forward everything, as, for example, it can increase the data amount used (and directly impact ISP plan cost).
 
-The NetID menu allows you to specify a blacklisted or a whitelisted range of NetIDs that the gateway should forward (if it is "whitelisted") or should block (if it is "blacklisted"). After adding the list, make sure to apply it to the [server](./general-properties.md#servers) settings.
+The NetID menu allows you to specify a blacklisted or a whitelisted range of NetIDs that the gateway should forward (if it is "whitelisted") or should block (if it is "blacklisted"). After adding the list, make sure to apply it to the [server](./docs/internet-of-things/lora/general-properties.md#servers) settings.
 
 The filters work using the following principle:
 
@@ -240,9 +240,9 @@ Custom servers can be added as well. Data forwarding to multiple servers can wor
 | **netid**(*list of string*; Default: ) | Parameter that is used when UDP protocol is selected. Applies a filter to only send LoRaWAN payloads that match the Network ID (Net ID) filter configured. |
 | **joineui** (*list of string*; Default: ) | Parameter that is used when UDP protocol is selected. Applies a filter to only send LoRaWAN payloads that match the Join EUI filter configured. |
 | **port** (*integer [0..65535]*; Default: **8887**) | Parameter that is used when LNS or CUPS protocol is selected. For LNS, defines the WSS (WebSocket) port and, for CUPS, defines the HTTPS port. |
-| **key** (*string*; Default: ) *[sensitive](../../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | Parameter that is used when LNS or CUPS protocol is selected. Specifies the LoRa Basics Station LNS Authentication Key or CUPS API KEY (both generated on the server). |
-| **ssl** (*yes or no*; Default: no) | Parameter that is used when LNS or CUPS protocol is selected. Specifies whether to use or not to use SSL (if the server supports TLS server authentication). When this option is chosen, root SSL certificate(s) must be uploaded under the [certificates](../../authentication-authorization-accounting/certificates.md) menu. |
-| **certificate** (*list of string*; Default: **none**) | Parameter that is used when LNS or CUPS protocol is selected. Selects client [certificate from certificate store](../../authentication-authorization-accounting/certificates.md) (if the server awaits TLS client authentication). If TLS client authentication is not required by the server, use the default "**none**" setting. |
+| **key** (*string*; Default: ) *[sensitive](./docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | Parameter that is used when LNS or CUPS protocol is selected. Specifies the LoRa Basics Station LNS Authentication Key or CUPS API KEY (both generated on the server). |
+| **ssl** (*yes or no*; Default: no) | Parameter that is used when LNS or CUPS protocol is selected. Specifies whether to use or not to use SSL (if the server supports TLS server authentication). When this option is chosen, root SSL certificate(s) must be uploaded under the [certificates](./docs/authentication-authorization-accounting/certificates.md) menu. |
+| **certificate** (*list of string*; Default: **none**) | Parameter that is used when LNS or CUPS protocol is selected. Selects client [certificate from certificate store](./docs/authentication-authorization-accounting/certificates.md) (if the server awaits TLS client authentication). If TLS client authentication is not required by the server, use the default "**none**" setting. |
 | **interval**(*integer [0..65535]*; Default: ) | Parameter that is used when CUPS protocol is selected. Specifies the interval with which the LoRa Basics Station will query the CUPS server for configuration updates/changes. |
 
 There are a few pre-configured The Things default servers. If you deleted one and want to recover default servers, you can use the command:
@@ -287,7 +287,7 @@ To clear the list (to remove all entries), issue the `clear` command:
 
 The Traffic tab displays "LoRa" payloads. As soon as the LoRa interface is enabled with the `/iot/lora/enable [find]` command, all the payloads from the list will be converted into TCP/UDP packets (depending on whether you use UDP 1700 or LNS/CUPS protocol) and forwarded to the configured server.
 
-If you do not wish to use LoRaWAN topology, and if you wish to forward "raw" LoRa payloads to your own server, you have an option to do so, using [MQTT](../mqtt/index.md) or [Fetch](../../system-information-and-utilities/fetch.md) to run the script with an interval of your choice to constantly send the data.
+If you do not wish to use LoRaWAN topology, and if you wish to forward "raw" LoRa payloads to your own server, you have an option to do so, using [MQTT](./docs/internet-of-things/mqtt.md) or [Fetch](./docs/system-information-and-utilities/fetch.md) to run the script with an interval of your choice to constantly send the data.
 
 A basic example (first step in the script) on how to convert traffic payloads into a variable called "traffic":
 
@@ -324,4 +324,4 @@ A successful connection would look like this:
  13:50:52 lora,info gateway-0 forwarder is ready
 ```
 
-More logging information can be found in our [Log](../../diagnostics-monitoring-and-troubleshooting/log/index.md) guide.
+More logging information can be found in our [Log](./docs/diagnostics-monitoring-and-troubleshooting/log.md) guide.

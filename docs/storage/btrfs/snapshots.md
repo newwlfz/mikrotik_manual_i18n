@@ -8,11 +8,11 @@ tags:
   - 'btrfs'
   - 'snapshots'
 source: https://manual.mikrotik.com/docs/storage/btrfs/snapshots
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 :::info
-This feature requires the `rose-storage` package; see [Storage](/docs).
+This feature requires the `rose-storage` package; see [Storage](/docs/storage).
 :::
 
 ## Create subvolumes
@@ -155,7 +155,7 @@ While you can create snapshots of a root subvolume, it is recommended to create 
 
 ## Transfer your snapshots
 
-[`/disk/btrfs/transfer`](../../../cli-reference/disk/btrfs/transfer/) sends a read-only snapshot as a stream and receives it on another Btrfs file system. In this example, `RouterA` (10.99.0.1) has the snapshots, and `RouterB` (10.99.0.2) keeps the backups on a Btrfs file system labelled `BackupBtrfsDisk`.
+[`/disk/btrfs/transfer`](/docs/cli-reference/disk/btrfs/transfer) sends a read-only snapshot as a stream and receives it on another Btrfs file system. In this example, `RouterA` (10.99.0.1) has the snapshots, and `RouterB` (10.99.0.2) keeps the backups on a Btrfs file system labelled `BackupBtrfsDisk`.
 
 ### Between RouterOS devices
 

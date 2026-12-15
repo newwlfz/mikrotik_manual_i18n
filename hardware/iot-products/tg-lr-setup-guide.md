@@ -2,7 +2,7 @@
 title: "TG-LR82 / TG-LR92 User Manual"
 slug: /tg-lr-setup-guide
 source: https://manual.mikrotik.com/hardware/tg-lr-setup-guide
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 <Anchor id="tg-lr" />
@@ -11,25 +11,25 @@ captured_at: '2026-12-15T07:04:42.843Z'
 
 - Register device on LoRaWAN network server. Use [`tg-lrx2-2.0-ul-dec.js`](pathname:///assets/tg-lrx2-2.0-ul-dec.js) payload decoder script if device model not supported.
 
-- Activate the device: new devices start in [SHUTDOWN](#shutdown). Hold the magnet near the
+- Activate the device: new devices start in [SHUTDOWN](./hardware/tg-lr-setup-guide/#shutdown). Hold the magnet near the
 switch for about 1.5 s to enter digit 2, then remove it. The device confirms
-the command with short LED blinks and restarts in [RUN](#run) mode.
+the command with short LED blinks and restarts in [RUN](./hardware/tg-lr-setup-guide/#run) mode.
 
-- Wait for network join. Default profile 0 sends [current-state](#current-state) and
-[device-orientation](#device-orientation) every 5 minutes. The first uplink after join can also
-contain [version](#version), [serial-number](#serial-number), [cfg-state](#cfg-state), and [dev-health](#dev-health) frames.
+- Wait for network join. Default profile 0 sends [current-state](./hardware/tg-lr-setup-guide/#current-state) and
+[device-orientation](./hardware/tg-lr-setup-guide/#device-orientation) every 5 minutes. The first uplink after join can also
+contain [version](./hardware/tg-lr-setup-guide/#version), [serial-number](./hardware/tg-lr-setup-guide/#serial-number), [cfg-state](./hardware/tg-lr-setup-guide/#cfg-state), and [dev-health](./hardware/tg-lr-setup-guide/#dev-health) frames.
 
 - Decode the first uplink to verify temperature, humidity, orientation, battery,
 and device identity data. Use downlink commands as the primary method for
-configuration and management; see [Device Commands](#device-commands) and [Command Encoding](#command-encoding).
+configuration and management; see [Device Commands](./hardware/tg-lr-setup-guide/#device-commands) and [Command Encoding](./hardware/tg-lr-setup-guide/#command-encoding).
 Magnet switch commands remain available for activation and local operations
-such as profile or region selection; see [Magnet Switch](#magnet-switch).
+such as profile or region selection; see [Magnet Switch](./hardware/tg-lr-setup-guide/#magnet-switch).
 
 ## Functionality
 
 :::note
 
-New device is in [SHUTDOWN](#shutdown) mode. To activate use [magnet switch commands](#mag-sw-cmd).
+New device is in [SHUTDOWN](./hardware/tg-lr-setup-guide/#shutdown) mode. To activate use [magnet switch commands](./hardware/tg-lr-setup-guide/#mag-sw-cmd).
 
 :::
 
@@ -55,7 +55,7 @@ regulatory information, see the [TG-LR82 hardware page](https://manual.mikrotik.
 
 | Numeric code | Name | Description |
 | --- | --- | --- |
-| 1 | <Anchor id="band-1ghz" />BAND_1GHz | Sub-GHz operating band. Frequency range is based on device [Model](#model). |
+| 1 | <Anchor id="band-1ghz" />BAND_1GHz | Sub-GHz operating band. Frequency range is based on device [Model](./hardware/tg-lr-setup-guide/#model). |
 | 2 | <Anchor id="band-2ghz" />BAND_2GHz | 2.4GHz ISM band. Supported by both models; uses the LoRaWAN ISM2400 region automatically when active. |
 
 <Anchor id="id44" />
@@ -71,7 +71,7 @@ regulatory information, see the [TG-LR82 hardware page](https://manual.mikrotik.
 
 **<Anchor id="supported-regions" />Supported regions**
 
-| [X-Y](#x-y) Code | [downlink](#lora-set-region) | Common Name | [TG-LR82](#tg-lr82) | [TG-LR92](#tg-lr92) |
+| [X-Y](./hardware/tg-lr-setup-guide/#x-y) Code | [downlink](./hardware/tg-lr-setup-guide/#lora-set-region) | Common Name | [TG-LR82](./hardware/tg-lr-setup-guide/#tg-lr82) | [TG-LR92](./hardware/tg-lr-setup-guide/#tg-lr92) |
 | --- | --- | --- | --- | --- |
 | 1-1 | 1 | <Anchor id="eu868" />EU868 | Yes |  |
 | 2-1 | 2 | <Anchor id="as923-grp1" />AS923_GRP1 |  | Yes |
@@ -84,37 +84,37 @@ regulatory information, see the [TG-LR82 hardware page](https://manual.mikrotik.
 | 9-1 | 10 | <Anchor id="kr920" />KR920 |  | Yes |
 
 The *X-Y* code is the magnet switch sequence. The numeric *downlink* value is
-used by [lora set-region](#lora-set-region).
+used by [lora set-region](./hardware/tg-lr-setup-guide/#lora-set-region).
 
 *ISM2400* is the LoRaWAN 2.4 GHz region. It is supported by both models and is
-used automatically whenever [BAND_2GHz](#band-2ghz) is active. [BAND_2GHz](#band-2ghz) can be the
-primary or secondary band ([lora primary-band](#lora-primary-band), [lora second-band](#lora-second-band)).
+used automatically whenever [BAND_2GHz](./hardware/tg-lr-setup-guide/#band-2ghz) is active. [BAND_2GHz](./hardware/tg-lr-setup-guide/#band-2ghz) can be the
+primary or secondary band ([lora primary-band](./hardware/tg-lr-setup-guide/#lora-primary-band), [lora second-band](./hardware/tg-lr-setup-guide/#lora-second-band)).
 
-[lora set-region](#lora-set-region) configures only the sub-GHz region. It cannot select
-*ISM2400*, and *ISM2400* is not available while only [BAND_1GHz](#band-1ghz) is active.
+[lora set-region](./hardware/tg-lr-setup-guide/#lora-set-region) configures only the sub-GHz region. It cannot select
+*ISM2400*, and *ISM2400* is not available while only [BAND_1GHz](./hardware/tg-lr-setup-guide/#band-1ghz) is active.
 There is currently no independent *ISM2400* region selection or runtime region
 switch; change the active band to use it.
 
 ### LoRaWAN
 
-Device supports Class A and B, and can operate in two frequency bands: [BAND_1GHz](#band-1ghz) and [BAND_2GHz](#band-2ghz).
+Device supports Class A and B, and can operate in two frequency bands: [BAND_1GHz](./hardware/tg-lr-setup-guide/#band-1ghz) and [BAND_2GHz](./hardware/tg-lr-setup-guide/#band-2ghz).
 User can configure periodic link check, MAC time synchronization (DeviceTimeReq) and network ADR.
 
 #### Join Procedure
 
-Once activated ([RUN](#run)) device will attempt to join network. Device sends Join-Request on primary band
+Once activated ([RUN](./hardware/tg-lr-setup-guide/#run)) device will attempt to join network. Device sends Join-Request on primary band
 and if Join-Accept is not received it will wait back-off interval and send next Join-Request on secondary
 band if enabled, otherwise primary-band again.
 
 :::note
 
 Join attempt interval depends on time on air for last Join-Request and total join time.
-See [1](#id40) section 7. If last join request used slower data rate - expect longer interval.
+See [1](./hardware/tg-lr-setup-guide/#id40) section 7. If last join request used slower data rate - expect longer interval.
 
 :::
 
-Join configuration commands: [lora primary-band](#lora-primary-band), [lora second-band](#lora-second-band), [lora join-cfg](#lora-join-cfg).
-See [Command Encoding](#command-encoding) on how to convert text commands to binary encoding for downlink.
+Join configuration commands: [lora primary-band](./hardware/tg-lr-setup-guide/#lora-primary-band), [lora second-band](./hardware/tg-lr-setup-guide/#lora-second-band), [lora join-cfg](./hardware/tg-lr-setup-guide/#lora-join-cfg).
+See [Command Encoding](./hardware/tg-lr-setup-guide/#command-encoding) on how to convert text commands to binary encoding for downlink.
 
 #### Link Check
 
@@ -122,7 +122,7 @@ Link check lets the end device verify that the network is still reachable. Most 
 so they do not prove that the network received them. Use periodic link check or confirmed uplinks when the
 device must detect a lost network.
 
-Link check can be configured specifically for each band using [lora link-chk](#lora-link-chk). If link check fails, the
+Link check can be configured specifically for each band using [lora link-chk](./hardware/tg-lr-setup-guide/#lora-link-chk). If link check fails, the
 device leaves the network and restarts the join procedure. A failed confirmed uplink has the same effect.
 
 :::note
@@ -138,48 +138,48 @@ can be stored locally and sent later, so absolute time lets the application know
 occurred. This is useful when the device is outside network coverage and reports the collected data after
 it returns to coverage.
 
-Device supports optional time synchronization using DeviceTimeReq MAC command. See command [lora clk-sync](#lora-clk-sync)
+Device supports optional time synchronization using DeviceTimeReq MAC command. See command [lora clk-sync](./hardware/tg-lr-setup-guide/#lora-clk-sync)
 for configuration parameters or to request immediate synchronization.
 
 #### Class B
 
 Device supports Class B operation. Class B operation can be either manually requested using
-[lora class](#lora-class) or device can be configured to automatically switch to class B on network join using
-[lora cfg-class-b](#lora-cfg-class-b).
+[lora class](./hardware/tg-lr-setup-guide/#lora-class) or device can be configured to automatically switch to class B on network join using
+[lora cfg-class-b](./hardware/tg-lr-setup-guide/#lora-cfg-class-b).
 
 #### ADR Configuration
 
-It is possible to disable network ADR and set fixed data rate using [lora adr-cfg](#lora-adr-cfg).
+It is possible to disable network ADR and set fixed data rate using [lora adr-cfg](./hardware/tg-lr-setup-guide/#lora-adr-cfg).
 
 :::warning
 
 In FW 2.0.1, ADR changes made while the device is joined may not
-take effect until the device rejoins or restarts ([LORA-281](#lora-281)). With network
-ADR disabled, only DR0 works as a fixed data rate ([LORA-282](#lora-282)). Reset the
+take effect until the device rejoins or restarts ([LORA-281](./hardware/tg-lr-setup-guide/#lora-281)). With network
+ADR disabled, only DR0 works as a fixed data rate ([LORA-282](./hardware/tg-lr-setup-guide/#lora-282)). Reset the
 device after changing ADR; when network ADR is disabled, use DR0.
 
 :::
 
 #### Leaving Network
 
-In case of [Link Check](#link-check) or confirmed uplink failure device leaves network and restarts join procedure.
+In case of [Link Check](./hardware/tg-lr-setup-guide/#link-check) or confirmed uplink failure device leaves network and restarts join procedure.
 
 #### Credentials
 
-Device has factory configured default credentials that come with each device: [DevEUI](#deveui), [JoinEUI](#joineui), [AppKey](#appkey).
+Device has factory configured default credentials that come with each device: [DevEUI](./hardware/tg-lr-setup-guide/#deveui), [JoinEUI](./hardware/tg-lr-setup-guide/#joineui), [AppKey](./hardware/tg-lr-setup-guide/#appkey).
 
-<Anchor id="deveui" />DevEUI and <Anchor id="joineui" />JoinEUI are IEEE 64-bit EUI ([2](#id41)) written MSB first.
-On air byte order is LSB first. See [1](#id40) section 6.2.5.
+<Anchor id="deveui" />DevEUI and <Anchor id="joineui" />JoinEUI are IEEE 64-bit EUI ([2](./hardware/tg-lr-setup-guide/#id41)) written MSB first.
+On air byte order is LSB first. See [1](./hardware/tg-lr-setup-guide/#id40) section 6.2.5.
 
 <Anchor id="appkey" />AppKey is 16 byte AES128 encryption key and is written as stored in device memory. AppKey must be kept secret!
 
-To change [JoinEUI](#joineui) and [AppKey](#appkey) use commands: [lora join-eui](#lora-join-eui), [lora net-key](#lora-net-key) and [lora cred](#lora-cred).
-Commands [lora join-eui](#lora-join-eui) and [lora net-key](#lora-net-key) can be issued in any order and multiple times to write new pending
+To change [JoinEUI](./hardware/tg-lr-setup-guide/#joineui) and [AppKey](./hardware/tg-lr-setup-guide/#appkey) use commands: [lora join-eui](./hardware/tg-lr-setup-guide/#lora-join-eui), [lora net-key](./hardware/tg-lr-setup-guide/#lora-net-key) and [lora cred](./hardware/tg-lr-setup-guide/#lora-cred).
+Commands [lora join-eui](./hardware/tg-lr-setup-guide/#lora-join-eui) and [lora net-key](./hardware/tg-lr-setup-guide/#lora-net-key) can be issued in any order and multiple times to write new pending
 join credentials.
 
-Once new pending credentials are written “[lora cred](#lora-cred) 600,1” or “[app reset](#app-reset) 0” can be executed to attempt join
+Once new pending credentials are written “[lora cred](./hardware/tg-lr-setup-guide/#lora-cred) 600,1” or “[app reset](./hardware/tg-lr-setup-guide/#app-reset) 0” can be executed to attempt join
 with new credentials. If new credentials are not confirmed by join accept device will revert to previous.
-See [LORA-275](#lora-275), [LORA-276](#lora-276) for known issues!
+See [LORA-275](./hardware/tg-lr-setup-guide/#lora-275), [LORA-276](./hardware/tg-lr-setup-guide/#lora-276) for known issues!
 
 Example sequence where JoinEUI and AppKey are written and join is attempted:
 
@@ -192,7 +192,7 @@ app reset 0
 ```
 
 JoinEUI from previous example can be copy/pasted as is 00 16 C0 01 FF FE 00 00 to register new device.
-[lora join-eui](#lora-join-eui) parameters are MSB first.
+[lora join-eui](./hardware/tg-lr-setup-guide/#lora-join-eui) parameters are MSB first.
 
 :::warning
 
@@ -203,7 +203,7 @@ verification join attempt! You may lose access to device!
 
 ### Uplink Messages
 
-Each LoRaWAN uplink can carry one or more pending [Data Frames](#data-frames). Frames are added in ascending
+Each LoRaWAN uplink can carry one or more pending [Data Frames](./hardware/tg-lr-setup-guide/#data-frames). Frames are added in ascending
 frame-ID order. The first frame-type delta is encoded in the FPort field; additional type deltas
 are encoded at the start of FRMPayload, followed by the frame contents. The FPort value therefore
 depends on the first frame type and is not a fixed application port.
@@ -226,7 +226,7 @@ application server payload decoders.
 
 Device has 6 configurable profiles. Each profile stores independent sensor and uplink send configuration.
 This allows device to quickly change operating characteristics without requiring costly downlink configuration messages.
-Profile can be switched using [Device Commands](#device-commands), [magnet](#mag-sw-cmd) or even based on evaluated [Data Rules](#data-rules).
+Profile can be switched using [Device Commands](./hardware/tg-lr-setup-guide/#device-commands), [magnet](./hardware/tg-lr-setup-guide/#mag-sw-cmd) or even based on evaluated [Data Rules](./hardware/tg-lr-setup-guide/#data-rules).
 For instance switching between periodic keepalive mode with uplinks few times per day to more rapid telemetry every few minutes.
 
 :::note
@@ -243,11 +243,11 @@ Devices come preconfigured with evaluation configuration to showcase some of pos
 
 | <Anchor id="profile-number" />Profile Number | Name | Description |
 | --- | --- | --- |
-| 0 | Sensor Telemetry | Send [current-state](#current-state), [device-orientation](#device-orientation) every 5 minutes. Send remaining telemetry every 60 minutes. |
-| 1 | Activity Monitor | Send [activity](#activity), [full-activity](#full-activity), [current-state](#current-state) every 60 min and generate [activity_state](#activity-state) events on LOW and IDLE state changes. |
-| 2 | Magnet Switch | Send [mag-switch](#mag-switch), [current-state](#current-state), [device-events](#device-events) every 60 minutes and generate a [mag_sw_cnt](#mag-sw-cnt) event when the magnet has been removed for at least 20 seconds. Save up to 10 events. |
-| 3 | Orientation | Send [current-state](#current-state), [device-events](#device-events), [device-orientation](#device-orientation) every 60 minutes. Generate a [device-orientation](#device-orientation) frame when the rotation angle exceeds 30 degrees. Generate [angle_1](#angle-1) and [meta_rule_id](#meta-rule-id) events when the device is close to reference vector V=(0,1,1). Save up to 3 events. |
-| 4 | Asset Monitor | Send [dev-health](#dev-health), [device-orientation](#device-orientation), histograms, [ema-temp](#ema-temp), [ema-humid](#ema-humid), [motion-events](#motion-events), [impact-count](#impact-count), and *device-events* every 3 hours. Additional frames and events are generated by the factory rules for orientation, impact, free fall, temperature, humidity, and magnet removal. Save up to 10 events. |
+| 0 | Sensor Telemetry | Send [current-state](./hardware/tg-lr-setup-guide/#current-state), [device-orientation](./hardware/tg-lr-setup-guide/#device-orientation) every 5 minutes. Send remaining telemetry every 60 minutes. |
+| 1 | Activity Monitor | Send [activity](./hardware/tg-lr-setup-guide/#activity), [full-activity](./hardware/tg-lr-setup-guide/#full-activity), [current-state](./hardware/tg-lr-setup-guide/#current-state) every 60 min and generate [activity_state](./hardware/tg-lr-setup-guide/#activity-state) events on LOW and IDLE state changes. |
+| 2 | Magnet Switch | Send [mag-switch](./hardware/tg-lr-setup-guide/#mag-switch), [current-state](./hardware/tg-lr-setup-guide/#current-state), [device-events](./hardware/tg-lr-setup-guide/#device-events) every 60 minutes and generate a [mag_sw_cnt](./hardware/tg-lr-setup-guide/#mag-sw-cnt) event when the magnet has been removed for at least 20 seconds. Save up to 10 events. |
+| 3 | Orientation | Send [current-state](./hardware/tg-lr-setup-guide/#current-state), [device-events](./hardware/tg-lr-setup-guide/#device-events), [device-orientation](./hardware/tg-lr-setup-guide/#device-orientation) every 60 minutes. Generate a [device-orientation](./hardware/tg-lr-setup-guide/#device-orientation) frame when the rotation angle exceeds 30 degrees. Generate [angle_1](./hardware/tg-lr-setup-guide/#angle-1) and [meta_rule_id](./hardware/tg-lr-setup-guide/#meta-rule-id) events when the device is close to reference vector V=(0,1,1). Save up to 3 events. |
+| 4 | Asset Monitor | Send [dev-health](./hardware/tg-lr-setup-guide/#dev-health), [device-orientation](./hardware/tg-lr-setup-guide/#device-orientation), histograms, [ema-temp](./hardware/tg-lr-setup-guide/#ema-temp), [ema-humid](./hardware/tg-lr-setup-guide/#ema-humid), [motion-events](./hardware/tg-lr-setup-guide/#motion-events), [impact-count](./hardware/tg-lr-setup-guide/#impact-count), and *device-events* every 3 hours. Additional frames and events are generated by the factory rules for orientation, impact, free fall, temperature, humidity, and magnet removal. Save up to 10 events. |
 | 5 | Empty |  |
 
 See [`default-cfg.txt`](pathname:///assets/tg-lrx2-default-cfg.txt) for exact factory default configuration commands.
@@ -266,7 +266,7 @@ need those rules, remove all rules at once before adding the new ones:
 data del-rule
 ```
 
-[data del-rule](#data-del-rule) without a rule number removes every rule, including the
+[data del-rule](./hardware/tg-lr-setup-guide/#data-del-rule) without a rule number removes every rule, including the
 factory rules. Rule numbers can then be used for the new configuration without
 mixing it with the factory examples.
 
@@ -286,31 +286,31 @@ configurations.
 
 ##### Sampling Intervals
 
-Periodic temperature, humidity and battery voltage sampling can be configured for specific use cases using [data poll-cfg](#data-poll-cfg) command.
+Periodic temperature, humidity and battery voltage sampling can be configured for specific use cases using [data poll-cfg](./hardware/tg-lr-setup-guide/#data-poll-cfg) command.
 Device can sample data at a higher rate than uplink frames are sent. This gives opportunity to send average values or to perform
 rule based decisions. Since sampling interval influences device power consumption this can be leveraged to improve lifetime.
 
 ##### Frame-Triggered Sensor Refresh
 
-[data poll-cfg](#data-poll-cfg) includes the *on-ul-stale* option. It is enabled by default in
+[data poll-cfg](./hardware/tg-lr-setup-guide/#data-poll-cfg) includes the *on-ul-stale* option. It is enabled by default in
 the factory configuration. Its intended use is to keep sensor data reasonably
 fresh and aligned with uplink timing when the normal polling interval is longer
 than the frame interval. In that configuration, frame scheduling acts as an
 additional sensor-polling trigger.
 
-When *on-ul-stale* is enabled, scheduling [current-state](#current-state),
-[device-orientation](#device-orientation), [last-temp](#last-temp), [ema-temp](#ema-temp), [last-humid](#last-humid), [ema-humid](#ema-humid),
-or [dev-health](#dev-health) causes the device to check the age of the temperature/humidity,
+When *on-ul-stale* is enabled, scheduling [current-state](./hardware/tg-lr-setup-guide/#current-state),
+[device-orientation](./hardware/tg-lr-setup-guide/#device-orientation), [last-temp](./hardware/tg-lr-setup-guide/#last-temp), [ema-temp](./hardware/tg-lr-setup-guide/#ema-temp), [last-humid](./hardware/tg-lr-setup-guide/#last-humid), [ema-humid](./hardware/tg-lr-setup-guide/#ema-humid),
+or [dev-health](./hardware/tg-lr-setup-guide/#dev-health) causes the device to check the age of the temperature/humidity,
 battery, and orientation samples. Any sensor group older than the stale timeout
 is flagged for a forced sample.
 The request is handled asynchronously by the data service and does not block
 frame scheduling. The check covers all three groups regardless of which fields
-the scheduled frame contains. For example, scheduling [current-state](#current-state) can also
-refresh battery and orientation data, and scheduling [dev-health](#dev-health) can refresh
+the scheduled frame contains. For example, scheduling [current-state](./hardware/tg-lr-setup-guide/#current-state) can also
+refresh battery and orientation data, and scheduling [dev-health](./hardware/tg-lr-setup-guide/#dev-health) can refresh
 temperature, humidity, and orientation.
 
 The current stale timeout is 15 seconds. It is a fixed firmware value and is not
-configurable through [data poll-cfg](#data-poll-cfg). The device uses a strict “older than”
+configurable through [data poll-cfg](./hardware/tg-lr-setup-guide/#data-poll-cfg). The device uses a strict “older than”
 comparison, so a sample that is exactly 15 seconds old is not refreshed. A
 forced sample does not shift the normal periodic sampling schedule. If frames
 are scheduled less than 15 seconds apart, not every frame triggers a new sample.
@@ -324,9 +324,9 @@ frame set-cfg 32,300,0,0,current-state
 ```
 
 In this example temperature/humidity have a one-hour periodic interval and
-battery has a six-hour interval, while [current-state](#current-state) is scheduled every five
+battery has a six-hour interval, while [current-state](./hardware/tg-lr-setup-guide/#current-state) is scheduled every five
 minutes. Each scheduled frame refreshes any of the three sensor groups that is
-older than 15 seconds. Because all groups are checked, a frequent [current-state](#current-state)
+older than 15 seconds. Because all groups are checked, a frequent [current-state](./hardware/tg-lr-setup-guide/#current-state)
 frame can also keep battery and orientation sampling active; include this in the
 power budget.
 
@@ -344,25 +344,25 @@ is not repeated while the frame is pending.
 
 ##### Averaging
 
-Device also tracks average of sampled values in: [temperature_ema](#temperature-ema), [humidity_ema](#humidity-ema), [battery_mv_ema](#battery-mv-ema), [angle_ema](#angle-ema). Command
-[data ema-cfg](#data-ema-cfg) configures exponential moving average (<Anchor id="ema" />EMA) period and optionally can send [EMA](#ema) values in [current-state](#current-state),
-[dev-health](#dev-health), [device-orientation](#device-orientation) if *send-ema-** is enabled.
+Device also tracks average of sampled values in: [temperature_ema](./hardware/tg-lr-setup-guide/#temperature-ema), [humidity_ema](./hardware/tg-lr-setup-guide/#humidity-ema), [battery_mv_ema](./hardware/tg-lr-setup-guide/#battery-mv-ema), [angle_ema](./hardware/tg-lr-setup-guide/#angle-ema). Command
+[data ema-cfg](./hardware/tg-lr-setup-guide/#data-ema-cfg) configures exponential moving average (<Anchor id="ema" />EMA) period and optionally can send [EMA](./hardware/tg-lr-setup-guide/#ema) values in [current-state](./hardware/tg-lr-setup-guide/#current-state),
+[dev-health](./hardware/tg-lr-setup-guide/#dev-health), [device-orientation](./hardware/tg-lr-setup-guide/#device-orientation) if *send-ema-** is enabled.
 
-Count parameters *temp-cnt*, *humid-cnt*, *bat-cnt*, *orient-cnt* in [data ema-cfg](#data-ema-cfg) determine coefficient *a* used for moving
+Count parameters *temp-cnt*, *humid-cnt*, *bat-cnt*, *orient-cnt* in [data ema-cfg](./hardware/tg-lr-setup-guide/#data-ema-cfg) determine coefficient *a* used for moving
 average calculation. Moving EMA is calculated based on previous value *ema* and new value *sample* as:
 
 ```none
 ema(t) = sample(t) * a + ema(t-1) * (1 - a)
 ```
 
-To get approximate time constant *t* of EMA you need to use sampling intervals configured by [data poll-cfg](#data-poll-cfg) and [data orient-cfg](#data-orient-cfg)
+To get approximate time constant *t* of EMA you need to use sampling intervals configured by [data poll-cfg](./hardware/tg-lr-setup-guide/#data-poll-cfg) and [data orient-cfg](./hardware/tg-lr-setup-guide/#data-orient-cfg)
 (*interval*) and respective count parameter (*N*):
 
 ```none
 t ~ (N + 1) * interval / 2
 ```
 
-To get required count parameter value for [data ema-cfg](#data-ema-cfg):
+To get required count parameter value for [data ema-cfg](./hardware/tg-lr-setup-guide/#data-ema-cfg):
 
 ```none
 N ~ 2 * t / interval - 1
@@ -370,7 +370,7 @@ N ~ 2 * t / interval - 1
 
 Example:
 
-Temperature sampling interval *th-poll-int* is configured to 30s using [data poll-cfg](#data-poll-cfg). To configure EMA with time constant t ~ 60 minutes:
+Temperature sampling interval *th-poll-int* is configured to 30s using [data poll-cfg](./hardware/tg-lr-setup-guide/#data-poll-cfg). To configure EMA with time constant t ~ 60 minutes:
 
 ```none
 temp-cnt = 2 * 3600 / 30 - 1 = 239
@@ -385,8 +385,8 @@ data ema-cfg 1,239
 ##### Histogram
 
 All periodic samples are added to temperature and humidity histograms. Histograms can be used in addition to regular telemetry
-or simply stand alone to monitor temperature and humidity distribution. Configure bins and epoch intervals using [data temp-histo-cfg](#data-temp-histo-cfg),
-[data humid-histo-cfg](#data-humid-histo-cfg) commands and/or enable [temp-histogram](#temp-histogram), [humid-histogram](#humid-histogram) frames. All histogram frames contain epoch
+or simply stand alone to monitor temperature and humidity distribution. Configure bins and epoch intervals using [data temp-histo-cfg](./hardware/tg-lr-setup-guide/#data-temp-histo-cfg),
+[data humid-histo-cfg](./hardware/tg-lr-setup-guide/#data-humid-histo-cfg) commands and/or enable [temp-histogram](./hardware/tg-lr-setup-guide/#temp-histogram), [humid-histogram](./hardware/tg-lr-setup-guide/#humid-histogram) frames. All histogram frames contain epoch
 number to detect histogram counter reset. Since frame size is limited to 1B per bin, if internal bin counter value is above 255 histogram
 will be normalized (probability type) for uplink.
 
@@ -401,15 +401,15 @@ data humid-histo-cfg 1,86400,0,0,1,1,10,20,30,40,50,60,70,80,90
 
 *Device accelerometer axis.*
 
-Periodic device 3D orientation sampling relative to Earth can be configured using command: [data orient-cfg](#data-orient-cfg). In addition 3 user
-orientation vectors ref-1, ref-2, ref-3 can be configured to detect specific device orientations. User variables [angle_1](#angle-1), [angle_2](#angle-2),
-[angle_3](#angle-3) contain current angle between device last sampled orientation and user defined vector. These variables can be used
-in [Data Rules](#data-rules) to trigger on specific orientation. [angle_ema](#angle-ema) is angle between last sampled device orientation and [EMA](#ema) value of
-samples. In addition coarse orientation is also available with [major_axis_orientation](#major-axis-orientation) variable.
+Periodic device 3D orientation sampling relative to Earth can be configured using command: [data orient-cfg](./hardware/tg-lr-setup-guide/#data-orient-cfg). In addition 3 user
+orientation vectors ref-1, ref-2, ref-3 can be configured to detect specific device orientations. User variables [angle_1](./hardware/tg-lr-setup-guide/#angle-1), [angle_2](./hardware/tg-lr-setup-guide/#angle-2),
+[angle_3](./hardware/tg-lr-setup-guide/#angle-3) contain current angle between device last sampled orientation and user defined vector. These variables can be used
+in [Data Rules](./hardware/tg-lr-setup-guide/#data-rules) to trigger on specific orientation. [angle_ema](./hardware/tg-lr-setup-guide/#angle-ema) is angle between last sampled device orientation and [EMA](./hardware/tg-lr-setup-guide/#ema) value of
+samples. In addition coarse orientation is also available with [major_axis_orientation](./hardware/tg-lr-setup-guide/#major-axis-orientation) variable.
 
 <Anchor id="id48" />
 
-**[major_axis_orientation](#major-axis-orientation) description**
+**[major_axis_orientation](./hardware/tg-lr-setup-guide/#major-axis-orientation) description**
 
 | Value | Numeric code | Description |
 | --- | --- | --- |
@@ -421,15 +421,15 @@ samples. In addition coarse orientation is also available with [major_axis_orien
 | ZL | 5 | Z down |
 | DISABLED | 7 | sensor disabled |
 
-Coarse orientation has advantage that it is sent in [current-state](#current-state) frame.
+Coarse orientation has advantage that it is sent in [current-state](./hardware/tg-lr-setup-guide/#current-state) frame.
 
 ##### Activity Monitor
 
 Device has activity monitoring service based on accelerometer. This service will automatically manage simple state machine that
-determines movement/activity. [activity_s](#activity-s), [high_activity_s](#high-activity-s), [total_activity_s](#total-activity-s) count accumulated time in each state
-[activity_state](#activity-state), [activity_state_etm](#activity-state-etm) hold state information.
+determines movement/activity. [activity_s](./hardware/tg-lr-setup-guide/#activity-s), [high_activity_s](./hardware/tg-lr-setup-guide/#high-activity-s), [total_activity_s](./hardware/tg-lr-setup-guide/#total-activity-s) count accumulated time in each state
+[activity_state](./hardware/tg-lr-setup-guide/#activity-state), [activity_state_etm](./hardware/tg-lr-setup-guide/#activity-state-etm) hold state information.
 
-Command [data activity-cfg](#data-activity-cfg) can be used to configure mode and thresholds for activity monitoring. [data activity-cal](#data-activity-cal) can be used to
+Command [data activity-cfg](./hardware/tg-lr-setup-guide/#data-activity-cfg) can be used to configure mode and thresholds for activity monitoring. [data activity-cal](./hardware/tg-lr-setup-guide/#data-activity-cal) can be used to
 automatically perform calibration for specific mode.
 
 *level1-th* and *level2-th* units are *1/64 * 2G* irrespective of other accelerometer settings (like in *data acc-cfg*).
@@ -441,7 +441,7 @@ level2-cnt = 7 + round((1 - ((level2-th - level1-th - 1) / 61)) * 8)
 
 <Anchor id="id49" />
 
-**[activity_state](#activity-state) description**
+**[activity_state](./hardware/tg-lr-setup-guide/#activity-state) description**
 
 | Numeric code | Value |
 | --- | --- |
@@ -452,7 +452,7 @@ level2-cnt = 7 + round((1 - ((level2-th - level1-th - 1) / 61)) * 8)
 
 ###### Single Mode
 
-Mode in [data activity-cfg](#data-activity-cfg) is set to single.
+Mode in [data activity-cfg](./hardware/tg-lr-setup-guide/#data-activity-cfg) is set to single.
 
 - If accelerometer sample value in any axis is above *level1-th* device transitions from IDLE to LOW state.
 
@@ -462,7 +462,7 @@ Mode in [data activity-cfg](#data-activity-cfg) is set to single.
 
 The 1.3 s LOW-to-IDLE timing applies to single-level mode. In dual
 mode the accelerometer and state machine use different timing; use the 5 s
-transitions in the [Dual Mode](#dual-mode) table only for dual mode.
+transitions in the [Dual Mode](./hardware/tg-lr-setup-guide/#dual-mode) table only for dual mode.
 
 :::
 
@@ -474,14 +474,14 @@ data activity-cfg 1,1,8,63
 
 ###### Dual Mode
 
-Mode in [data activity-cfg](#data-activity-cfg) is set to dual.
+Mode in [data activity-cfg](./hardware/tg-lr-setup-guide/#data-activity-cfg) is set to dual.
 
 In dual mode LOW state has two sub states: LOW1 and LOW2 that both represent LOW. Device will report LOW state during both of
 these and actvity counter values are incremented as if in LOW state. Only difference is transition logic between these states.
 
 <Anchor id="id50" />
 
-**[activity_state](#activity-state) dual mode state transitions**
+**[activity_state](./hardware/tg-lr-setup-guide/#activity-state) dual mode state transitions**
 
 | Current | Next | Condition |
 | --- | --- | --- |
@@ -501,7 +501,7 @@ data activity-cfg 1,2,8,16
 ###### Calibration
 
 In addition to manually configuring *level1-th* and *level2-th* there is activity calibration functionality.
-Executing command [data activity-cal](#data-activity-cal) will perform auto calibration of *cal-level*. *level-one* will calibrate *level1-th* and
+Executing command [data activity-cal](./hardware/tg-lr-setup-guide/#data-activity-cal) will perform auto calibration of *cal-level*. *level-one* will calibrate *level1-th* and
 *level-two* will calibrate *level2-th* for all profiles selected in *profile-mask*. For dual mode you can run *level-one* and
 *level-two* in sequence. Calibration time is 15s. This functionality is mostly suited for periodic motion/vibration.
 
@@ -516,7 +516,7 @@ Example to calibrate profile #0 with single level activity monitor:
 :::warning
 
 Activity calibration with orientation enabled causes fault and device reboot.
-Disable using [data orient-cfg](#data-orient-cfg) before calibration and re-enable after finished. See [LORA-279](#lora-279).
+Disable using [data orient-cfg](./hardware/tg-lr-setup-guide/#data-orient-cfg) before calibration and re-enable after finished. See [LORA-279](./hardware/tg-lr-setup-guide/#lora-279).
 
 :::
 
@@ -572,39 +572,39 @@ Example to calibrate profile #0 with dual level activity monitor:
 
 :::note
 
-After calibration *level1-th* and *level2-th* can be manually changed using command [data activity-cfg](#data-activity-cfg).
+After calibration *level1-th* and *level2-th* can be manually changed using command [data activity-cfg](./hardware/tg-lr-setup-guide/#data-activity-cfg).
 
 :::
 
 ##### Impact and Free fall
 
-Command [data acc-cfg](#data-acc-cfg) can be used to configure device accelerometer for basic impact and free-fall detection.
-Frames: [motion-events](#motion-events), [impact-count](#impact-count) contain relevant data fields. [current-state](#current-state) contains [impact_evnt](#impact-evnt),
-[free_fall_evnt](#free-fall-evnt) flags that indicate new event. These can be used if explicit read is preferred.
+Command [data acc-cfg](./hardware/tg-lr-setup-guide/#data-acc-cfg) can be used to configure device accelerometer for basic impact and free-fall detection.
+Frames: [motion-events](./hardware/tg-lr-setup-guide/#motion-events), [impact-count](./hardware/tg-lr-setup-guide/#impact-count) contain relevant data fields. [current-state](./hardware/tg-lr-setup-guide/#current-state) contains [impact_evnt](./hardware/tg-lr-setup-guide/#impact-evnt),
+[free_fall_evnt](./hardware/tg-lr-setup-guide/#free-fall-evnt) flags that indicate new event. These can be used if explicit read is preferred.
 
-Variables [impact_cnt](#impact-cnt), [impact_cnt_x](#impact-cnt-x), [impact_cnt_y](#impact-cnt-y), [impact_cnt_z](#impact-cnt-z), [impact_etm](#impact-etm), [free_fall_cnt](#free-fall-cnt),
-[free_fall_etm](#free-fall-etm) allow rule based logic.
+Variables [impact_cnt](./hardware/tg-lr-setup-guide/#impact-cnt), [impact_cnt_x](./hardware/tg-lr-setup-guide/#impact-cnt-x), [impact_cnt_y](./hardware/tg-lr-setup-guide/#impact-cnt-y), [impact_cnt_z](./hardware/tg-lr-setup-guide/#impact-cnt-z), [impact_etm](./hardware/tg-lr-setup-guide/#impact-etm), [free_fall_cnt](./hardware/tg-lr-setup-guide/#free-fall-cnt),
+[free_fall_etm](./hardware/tg-lr-setup-guide/#free-fall-etm) allow rule based logic.
 
 :::warning
 
-If [Activity Monitor](#activity-monitor) is enabled impact and free fall detection can’t be used and will be ignored.
+If [Activity Monitor](./hardware/tg-lr-setup-guide/#activity-monitor) is enabled impact and free fall detection can’t be used and will be ignored.
 
 :::
 
 #### Data Rules
 
-Up to 32 user rules can be stored using [data set-rule](#data-set-rule) and [data del-rule](#data-del-rule).
+Up to 32 user rules can be stored using [data set-rule](./hardware/tg-lr-setup-guide/#data-set-rule) and [data del-rule](./hardware/tg-lr-setup-guide/#data-del-rule).
 A rule contains a test expression, optional input expressions, and optional actions.
-If &lt;rule-num&gt; is omitted, the first free rule slot is used. [data del-rule](#data-del-rule)
+If &lt;rule-num&gt; is omitted, the first free rule slot is used. [data del-rule](./hardware/tg-lr-setup-guide/#data-del-rule)
 without a rule number deletes all rules; with a rule number it deletes one rule.
 Rule configuration persists across reboots; rule evaluation state is reset on
 reboot.
 
 :::note
 
-When building a different use case, [data del-rule](#data-del-rule) without a rule
+When building a different use case, [data del-rule](./hardware/tg-lr-setup-guide/#data-del-rule) without a rule
 number removes all factory example rules at once. See [Factory Defaults and
-Custom Configuration](#factory-defaults-and-custom-configuration).
+Custom Configuration](./hardware/tg-lr-setup-guide/#factory-defaults-and-custom-configuration).
 
 :::
 
@@ -616,11 +616,11 @@ data set-rule [<rule-num>],<test-expr>,[<input-expr>],[<switch-profile>],[<make-
 
 ##### Rule Model
 
-The test expression is evaluated against one value from [User Variables](#user-variables) and
+The test expression is evaluated against one value from [User Variables](./hardware/tg-lr-setup-guide/#user-variables) and
 produces the rule <Anchor id="local-state" />local state. The local state combined with optional input
 rules produces the rule <Anchor id="combined-state" />combined state.
 
-An action is executed only when [combined state](#combined-state) changes from false to true.
+An action is executed only when [combined state](./hardware/tg-lr-setup-guide/#combined-state) changes from false to true.
 While it remains true, actions are not repeated. When it changes back to false,
 no action is executed.
 
@@ -636,7 +636,7 @@ depends on itself directly or through other rules is not evaluated.
 | Element | Description |
 | --- | --- |
 | [^] | use the absolute value of the variable in the expression |
-| [variable-type](#variable-type) | variable name or numeric ID from [User Variables](#user-variables) |
+| [variable-type](./hardware/tg-lr-setup-guide/#variable-type) | variable name or numeric ID from [User Variables](./hardware/tg-lr-setup-guide/#user-variables) |
 | &lt;operator&gt; | &gt;, &gt;=, &lt;, &lt;=, ==, !=, % |
 | &lt;argument&gt; | numeric value |
 
@@ -648,9 +648,9 @@ arguments where possible because fractional values increase rule encoding size.
 Use *==* and *!=* only for exact-value variables; for measured analog values,
 prefer threshold comparisons.
 
-Time values such as [mag_sw_etm](#mag-sw-etm), [impact_etm](#impact-etm), [timer_1](#timer-1), [profile_etm](#profile-etm),
-and [activity_state_etm](#activity-state-etm) are in seconds. [daytime_tm](#daytime-tm) and [unix_time](#unix-time) are
-only useful after [Time Synchronization](#time-synchronization).
+Time values such as [mag_sw_etm](./hardware/tg-lr-setup-guide/#mag-sw-etm), [impact_etm](./hardware/tg-lr-setup-guide/#impact-etm), [timer_1](./hardware/tg-lr-setup-guide/#timer-1), [profile_etm](./hardware/tg-lr-setup-guide/#profile-etm),
+and [activity_state_etm](./hardware/tg-lr-setup-guide/#activity-state-etm) are in seconds. [daytime_tm](./hardware/tg-lr-setup-guide/#daytime-tm) and [unix_time](./hardware/tg-lr-setup-guide/#unix-time) are
+only useful after [Time Synchronization](./hardware/tg-lr-setup-guide/#time-synchronization).
 
 Example:
 
@@ -677,7 +677,7 @@ This allows constructing logic based on multiple test expressions.
 | [\|] | OR input with the current combined value |
 | [!] | invert the input value |
 | &lt;input-rule&gt; | rule number whose state is used |
-| [&lt;] | use the input rule [combined state](#combined-state), otherwise its [local state](#local-state). |
+| [&lt;] | use the input rule [combined state](./hardware/tg-lr-setup-guide/#combined-state), otherwise its [local state](./hardware/tg-lr-setup-guide/#local-state). |
 
 The first input term is combined with the rule local state. Each additional term
 is applied to the result. There are no parentheses and no operator precedence.
@@ -690,8 +690,8 @@ expressions.
 
 :::
 
-Following configuration will send [current-state](#current-state) data frame if magnet switch changed state less than 15s ago
-and [temperature](#temperature) or [humidity](#humidity) are out of range (-5..55 and 10..90%):
+Following configuration will send [current-state](./hardware/tg-lr-setup-guide/#current-state) data frame if magnet switch changed state less than 15s ago
+and [temperature](./hardware/tg-lr-setup-guide/#temperature) or [humidity](./hardware/tg-lr-setup-guide/#humidity) are out of range (-5..55 and 10..90%):
 
 ```none
 data del-rule
@@ -718,22 +718,22 @@ the evaluation order.
 
 ##### Actions
 
-If [combined state](#combined-state) changes to true, actions are executed once for that
+If [combined state](./hardware/tg-lr-setup-guide/#combined-state) changes to true, actions are executed once for that
 transition. Actions execute in this order: generate events, schedule frames, reset
 user timers. The optional profile switch is applied after all rules in the current
 evaluation pass. Rules in the same pass therefore still see the previous profile;
 the new profile is used from the next evaluation pass.
 
 If &lt;switch-profile&gt; parameter is given, the active profile is changed. The value
-range is 0..5. This does not make the profile the default; use [app profile](#app-profile)
+range is 0..5. This does not make the profile the default; use [app profile](./hardware/tg-lr-setup-guide/#app-profile)
 with *make-default* or a magnet profile command to persist it. For example if
-temperature drops below 15 C device will switch to profile 5 ([Device Profiles](#device-profiles)):
+temperature drops below 15 C device will switch to profile 5 ([Device Profiles](./hardware/tg-lr-setup-guide/#device-profiles)):
 
 ```none
 data set-rule 1,temperature < 15,,5
 ```
 
-Up to 4 different [Data Frames](#data-frames) can be scheduled per rule. Scheduled frames
+Up to 4 different [Data Frames](./hardware/tg-lr-setup-guide/#data-frames) can be scheduled per rule. Scheduled frames
 are sent as soon as the network stack has air time; they do not wait for the
 configured periodic uplink interval:
 
@@ -748,34 +748,34 @@ Rule chaining can be used if more than 4 frames should be sent.
 :::
 
 Up to 4 different events can be generated per rule. Events are captured when the
-action executes and are described in [Events](#events):
+action executes and are described in [Events](./hardware/tg-lr-setup-guide/#events):
 
 ```none
 data set-rule 0,impact_cnt % 10,,,temperature_ema,humidity_ema,activity_state,timer_1
 ```
 
 The optional &lt;clr-timer-mask&gt; resets user timers when the action executes. See
-[Timers and Rule ID Events](#timers-and-rule-id-events).
+[Timers and Rule ID Events](./hardware/tg-lr-setup-guide/#timers-and-rule-id-events).
 
 ##### Events
 
-[Actions](#actions) can optionally generate events. Events are stored in device memory and
-sent in the [device-events](#device-events) frame. Event storage is configured per profile using
-[data event-cfg](#data-event-cfg):
+[Actions](./hardware/tg-lr-setup-guide/#actions) can optionally generate events. Events are stored in device memory and
+sent in the [device-events](./hardware/tg-lr-setup-guide/#device-events) frame. Event storage is configured per profile using
+[data event-cfg](./hardware/tg-lr-setup-guide/#data-event-cfg):
 
 | Option | Description |
 | --- | --- |
 | max-count | Maximum stored events (0 disables event storage, range 1..100). |
-| send-th | Schedule [device-events](#device-events) when the pending count is at least this value. 0 schedules a frame after every new event. |
+| send-th | Schedule [device-events](./hardware/tg-lr-setup-guide/#device-events) when the pending count is at least this value. 0 schedules a frame after every new event. |
 | discard | Select oldest or newest event when storage is full. |
-| send-all | After a [device-events](#device-events) frame is sent, schedule another frame while events remain. |
+| send-all | After a [device-events](./hardware/tg-lr-setup-guide/#device-events) frame is sent, schedule another frame while events remain. |
 
-Events are sent when the [device-events](#device-events) frame is scheduled periodically using
-[frame set-cfg](#frame-set-cfg), immediately using [frame send](#frame-send), by a rule send-frame
-action, or automatically by the send-th threshold. Use [data erase-events](#data-erase-events) to
+Events are sent when the [device-events](./hardware/tg-lr-setup-guide/#device-events) frame is scheduled periodically using
+[frame set-cfg](./hardware/tg-lr-setup-guide/#frame-set-cfg), immediately using [frame send](./hardware/tg-lr-setup-guide/#frame-send), by a rule send-frame
+action, or automatically by the send-th threshold. Use [data erase-events](./hardware/tg-lr-setup-guide/#data-erase-events) to
 erase all events or a selected number of oldest events.
 
-Each event record in the [device-events](#device-events) frame contains:
+Each event record in the [device-events](./hardware/tg-lr-setup-guide/#device-events) frame contains:
 
 - a length byte; bit 7 set means more records follow;
 
@@ -785,9 +785,9 @@ Each event record in the [device-events](#device-events) frame contains:
 
 - an optional value.
 
-The timestamp is UNIX time after [Time Synchronization](#time-synchronization), otherwise device uptime.
+The timestamp is UNIX time after [Time Synchronization](./hardware/tg-lr-setup-guide/#time-synchronization), otherwise device uptime.
 Event codes 0..99 are user-variable events and carry the variable value. Event
-codes 100..229 are reserved for rule events; [meta_rule_id](#meta-rule-id) uses code
+codes 100..229 are reserved for rule events; [meta_rule_id](./hardware/tg-lr-setup-guide/#meta-rule-id) uses code
 *100 + rule-number* and carries no value. The supplied payload decoder
 interprets these records.
 
@@ -800,16 +800,16 @@ data erase-events 10
 ```
 
 The first command configures profile 0 to store at most 50 events, schedule
-[device-events](#device-events) when at least 10 events are pending, discard the oldest event
+[device-events](./hardware/tg-lr-setup-guide/#device-events) when at least 10 events are pending, discard the oldest event
 when full, and keep sending while events remain. The second command erases all
 events; the third erases the 10 oldest events.
 
 ##### Timers and Rule ID Events
 
-[timer_1](#timer-1), [timer_2](#timer-2), [timer_3](#timer-3), and [timer_4](#timer-4) are free-running user timers.
+[timer_1](./hardware/tg-lr-setup-guide/#timer-1), [timer_2](./hardware/tg-lr-setup-guide/#timer-2), [timer_3](./hardware/tg-lr-setup-guide/#timer-3), and [timer_4](./hardware/tg-lr-setup-guide/#timer-4) are free-running user timers.
 They count seconds from the last reset and are reset on device reboot.
 
-[data timer](#data-timer) sets the elapsed value of selected timers. Omitted parameters are
+[data timer](./hardware/tg-lr-setup-guide/#data-timer) sets the elapsed value of selected timers. Omitted parameters are
 left unchanged:
 
 ```none
@@ -818,14 +818,14 @@ data timer ,0
 data timer ,,,0
 ```
 
-The first command resets [timer_1](#timer-1), the second resets [timer_2](#timer-2), and the third
-resets [timer_4](#timer-4).
+The first command resets [timer_1](./hardware/tg-lr-setup-guide/#timer-1), the second resets [timer_2](./hardware/tg-lr-setup-guide/#timer-2), and the third
+resets [timer_4](./hardware/tg-lr-setup-guide/#timer-4).
 
-The &lt;clr-timer-mask&gt; action parameter is a 4-bit mask: bit 0 resets [timer_1](#timer-1),
-bit 1 resets [timer_2](#timer-2), bit 2 resets [timer_3](#timer-3), and bit 3 resets [timer_4](#timer-4).
+The &lt;clr-timer-mask&gt; action parameter is a 4-bit mask: bit 0 resets [timer_1](./hardware/tg-lr-setup-guide/#timer-1),
+bit 1 resets [timer_2](./hardware/tg-lr-setup-guide/#timer-2), bit 2 resets [timer_3](./hardware/tg-lr-setup-guide/#timer-3), and bit 3 resets [timer_4](./hardware/tg-lr-setup-guide/#timer-4).
 
-[meta_rule_id](#meta-rule-id) is a special event-action value. It cannot be used as a normal
-test variable. When an action generates an event for [meta_rule_id](#meta-rule-id), the event
+[meta_rule_id](./hardware/tg-lr-setup-guide/#meta-rule-id) is a special event-action value. It cannot be used as a normal
+test variable. When an action generates an event for [meta_rule_id](./hardware/tg-lr-setup-guide/#meta-rule-id), the event
 code is *100 + rule-number* and the event has no value. The decoder reports this
 event as *data_rule*. This identifies which rule fired when several rules send
 the same frame. For example:
@@ -835,13 +835,13 @@ data set-rule 0,temperature > 30,,,temperature,meta_rule_id,,,current-state
 data set-rule 1,humidity > 90,,,humidity,meta_rule_id,,,current-state
 ```
 
-When either rule fires, [current-state](#current-state) is scheduled and the event identifies
+When either rule fires, [current-state](./hardware/tg-lr-setup-guide/#current-state) is scheduled and the event identifies
 the rule that triggered it.
 
 ### Magnet Switch
 
 Device has magnet switch that can be used for command input or as magnetic field sensor. If
-unused, command input can be completely disabled or [PIN](#pin) protected using [mag svc](#mag-svc) command.
+unused, command input can be completely disabled or [PIN](./hardware/tg-lr-setup-guide/#pin) protected using [mag svc](./hardware/tg-lr-setup-guide/#mag-svc) command.
 
 :::note
 
@@ -857,7 +857,7 @@ executed command is indicated with 3x 0.2s LED blinks and failure is 1s long LED
 commands are ignored.
 
 When magnetic field is applied to device, LED starts blinking with interval 500ms ON, 500ms OFF
-(or according to [mag cfg](#mag-cfg) configured blink-mode). When LED is switched on, internal counter is incremented
+(or according to [mag cfg](./hardware/tg-lr-setup-guide/#mag-cfg) configured blink-mode). When LED is switched on, internal counter is incremented
 starting from 0. When magnetic field is removed counter value is latched as user input digit. If magnetic
 field is applied again, next digit in input sequence is started. If interval after applying digit is larger than
 2.5s, sequence is evaluated.
@@ -870,9 +870,9 @@ must be less than 2.5s, but more than 200ms.
 
 :::
 
-Some commands require [PIN](#pin) mode to be entered and some can be optionally protected by [PIN](#pin) mode. See table
-[Magnet switch commands](#mag-sw-cmd). To enter [PIN](#pin) mode, user must apply sequence of [PIN](#pin) digits provided
-with the device. Once [PIN](#pin) mode is entered it will expire after configurable time and device will return
+Some commands require [PIN](./hardware/tg-lr-setup-guide/#pin) mode to be entered and some can be optionally protected by [PIN](./hardware/tg-lr-setup-guide/#pin) mode. See table
+[Magnet switch commands](./hardware/tg-lr-setup-guide/#mag-sw-cmd). To enter [PIN](./hardware/tg-lr-setup-guide/#pin) mode, user must apply sequence of [PIN](./hardware/tg-lr-setup-guide/#pin) digits provided
+with the device. Once [PIN](./hardware/tg-lr-setup-guide/#pin) mode is entered it will expire after configurable time and device will return
 back to normal mode.
 
 :::warning
@@ -889,33 +889,33 @@ and no user commands are expected or allowed.
 
 | Sequence | PIN mode | Command description |
 | --- | --- | --- |
-| 2 | optional | Activate - enable [RUN](#run) mode. |
-| 3-1 | optional | Trigger [current-state](#current-state) frame uplink. |
-| 4-1-X | optional | Switch device profile, where X is [Profile Number](#profile-number) + 1 [1..6]. |
-| 4-2-1 | optional | Set primary band to [BAND_1GHz](#band-1ghz). |
-| 4-2-2 | optional | Set primary band to [BAND_2GHz](#band-2ghz). |
+| 2 | optional | Activate - enable [RUN](./hardware/tg-lr-setup-guide/#run) mode. |
+| 3-1 | optional | Trigger [current-state](./hardware/tg-lr-setup-guide/#current-state) frame uplink. |
+| 4-1-X | optional | Switch device profile, where X is [Profile Number](./hardware/tg-lr-setup-guide/#profile-number) + 1 [1..6]. |
+| 4-2-1 | optional | Set primary band to [BAND_1GHz](./hardware/tg-lr-setup-guide/#band-1ghz). |
+| 4-2-2 | optional | Set primary band to [BAND_2GHz](./hardware/tg-lr-setup-guide/#band-2ghz). |
 | 4-3-1 | optional | Enable secondary band. |
 | 4-3-9 | optional | Disable secondary band. |
 | 6-1 | optional | Device restart. |
-| 6-2-9 | optional | Deactivate device - [SHUTDOWN](#shutdown) mode. |
-| 9-<Anchor id="x-y" />X-Y | optional | Set region for sub GHz band as per [Supported regions](#supported-regions). |
+| 6-2-9 | optional | Deactivate device - [SHUTDOWN](./hardware/tg-lr-setup-guide/#shutdown) mode. |
+| 9-<Anchor id="x-y" />X-Y | optional | Set region for sub GHz band as per [Supported regions](./hardware/tg-lr-setup-guide/#supported-regions). |
 | 6-9-9 | mandatory | Device factory reset. |
 | 3-1-5 | mandatory | Exit PIN mode. |
-| A-B-C-D | – | Enter PIN mode. A-B-C-D are digits of device factory [PIN](#pin) code. |
+| A-B-C-D | – | Enter PIN mode. A-B-C-D are digits of device factory [PIN](./hardware/tg-lr-setup-guide/#pin) code. |
 | 5-3-1 | optional | Reserved. |
 
 :::note
 
 LED indications during digit input can be changed based on device configuration. It is possible
-to change or completely disable LED indications using [mag cfg](#mag-cfg).
+to change or completely disable LED indications using [mag cfg](./hardware/tg-lr-setup-guide/#mag-cfg).
 
 :::
 
 #### Magnet Sensor
 
 Magnetic sensor is always operational (even when commands are applied). This sensor can be utilized to detect
-switching events [mag_sw_flag](#mag-sw-flag) or to count number of these events [mag_sw_cnt](#mag-sw-cnt). Device can report current
-switch state, number of state changes and last time stamp (UNIX/uptime) [mag_switch_ts](#mag-switch-ts).
+switching events [mag_sw_flag](./hardware/tg-lr-setup-guide/#mag-sw-flag) or to count number of these events [mag_sw_cnt](./hardware/tg-lr-setup-guide/#mag-sw-cnt). Device can report current
+switch state, number of state changes and last time stamp (UNIX/uptime) [mag_switch_ts](./hardware/tg-lr-setup-guide/#mag-switch-ts).
 Additionally you can create rules based on these attributes.
 
 ### Command Encoding
@@ -929,16 +929,16 @@ Install from [PyPI](https://pypi.org/project/tg-lrx2-utils/) with *pip install t
 
 | Port | Purpose |
 | --- | --- |
-| 2 | Binary command message. After the commands are processed, the device schedules a [cfg-state](#cfg-state) uplink with the current configuration checksums. |
+| 2 | Binary command message. After the commands are processed, the device schedules a [cfg-state](./hardware/tg-lr-setup-guide/#cfg-state) uplink with the current configuration checksums. |
 | 3 | Binary command message. |
 
 *tg-lrx2-encode* places all encoded messages on the command port except the last
-message, which is placed on the configuration port to trigger the [cfg-state](#cfg-state)
+message, which is placed on the configuration port to trigger the [cfg-state](./hardware/tg-lr-setup-guide/#cfg-state)
 response. Send all generated messages in file order. If *–max-len* splits a
 script into several messages, the order is required.
 
-Example configuration to set [current-state](#current-state) and [activity](#activity) frame uplink every 600 seconds and
-[mag-switch](#mag-switch) every 43200 seconds as confirmed message:
+Example configuration to set [current-state](./hardware/tg-lr-setup-guide/#current-state) and [activity](./hardware/tg-lr-setup-guide/#activity) frame uplink every 600 seconds and
+[mag-switch](./hardware/tg-lr-setup-guide/#mag-switch) every 43200 seconds as confirmed message:
 
 ```none
 # lora-script.txt
@@ -1015,14 +1015,14 @@ Each parameter has a valid input range and format. Some parameters allow only a 
 values or a choice between ranges.
 
 Most parameters accept integer values. *%f* indicates that parameter accepts fractional value. Use of these values
-results in larger downlink payload so if possible integer values should be preferred. [variable-type](#variable-type) indicates
-that parameter accepts either user variable name or respective integer ID. [frame-type](#frame-type) indicates that parameter
+results in larger downlink payload so if possible integer values should be preferred. [variable-type](./hardware/tg-lr-setup-guide/#variable-type) indicates
+that parameter accepts either user variable name or respective integer ID. [frame-type](./hardware/tg-lr-setup-guide/#frame-type) indicates that parameter
 accepts either data frame name or integer ID. *tg-lrx2-encode* automatically converts these names to numeric ID.
 
-The reference includes advanced manual commands such as [data sample](#data-sample) and
-[data next-epoch](#data-next-epoch). See [Advanced Operations](#advanced-operations).
+The reference includes advanced manual commands such as [data sample](./hardware/tg-lr-setup-guide/#data-sample) and
+[data next-epoch](./hardware/tg-lr-setup-guide/#data-next-epoch). See [Advanced Operations](./hardware/tg-lr-setup-guide/#advanced-operations).
 
-[frame set-cfg](#frame-set-cfg) accepts multiple frame IDs after the shared period, confirmed,
+[frame set-cfg](./hardware/tg-lr-setup-guide/#frame-set-cfg) accepts multiple frame IDs after the shared period, confirmed,
 and on-join settings. If several frames use the same settings, list them in one
 command instead of repeating the command:
 
@@ -1046,8 +1046,8 @@ app set-mode <mode>
 
 | Parameter | Range | Description |
 | --- | --- | --- |
-| mode | 0 | [SHUTDOWN](#shutdown) |
-|  | 1 | [RUN](#run) |
+| mode | 0 | [SHUTDOWN](./hardware/tg-lr-setup-guide/#shutdown) |
+|  | 1 | [RUN](./hardware/tg-lr-setup-guide/#run) |
 
 #### app profile
 
@@ -1367,7 +1367,7 @@ frame send <frame-id>,...
 
 | Parameter | Range | Description |
 | --- | --- | --- |
-| frame-id | [frame-type](#frame-type) |  |
+| frame-id | [frame-type](./hardware/tg-lr-setup-guide/#frame-type) |  |
 
 #### frame set-cfg
 
@@ -1388,7 +1388,7 @@ frame set-cfg <profile-mask>,[],[<confirmed>],[<on-join>],<frame-id>,...
 |  | 1 | yes |
 | on-join | 0 | no |
 |  | 1 | yes |
-| frame-id | [frame-type](#frame-type) |  |
+| frame-id | [frame-type](./hardware/tg-lr-setup-guide/#frame-type) |  |
 
 #### frame clear-cfg
 
@@ -1757,14 +1757,14 @@ data set-rule [<rule-num>],<test-expr>,[<input-expr>],[<switch-profile>],[<make-
 | test-expr | test expression |  |
 | input-expr | input expression |  |
 | switch-profile | 0..5 |  |
-| make-event-0 | [variable-type](#variable-type) |  |
-| make-event-1 | [variable-type](#variable-type) |  |
-| make-event-2 | [variable-type](#variable-type) |  |
-| make-event-3 | [variable-type](#variable-type) |  |
-| send-frame-0 | [frame-type](#frame-type) |  |
-| send-frame-1 | [frame-type](#frame-type) |  |
-| send-frame-2 | [frame-type](#frame-type) |  |
-| send-frame-3 | [frame-type](#frame-type) |  |
+| make-event-0 | [variable-type](./hardware/tg-lr-setup-guide/#variable-type) |  |
+| make-event-1 | [variable-type](./hardware/tg-lr-setup-guide/#variable-type) |  |
+| make-event-2 | [variable-type](./hardware/tg-lr-setup-guide/#variable-type) |  |
+| make-event-3 | [variable-type](./hardware/tg-lr-setup-guide/#variable-type) |  |
+| send-frame-0 | [frame-type](./hardware/tg-lr-setup-guide/#frame-type) |  |
+| send-frame-1 | [frame-type](./hardware/tg-lr-setup-guide/#frame-type) |  |
+| send-frame-2 | [frame-type](./hardware/tg-lr-setup-guide/#frame-type) |  |
+| send-frame-3 | [frame-type](./hardware/tg-lr-setup-guide/#frame-type) |  |
 | clr-timer-mask | 0..15 | bit0=timer_1 bit1=timer_2 bit2=timer_3 bit3=timer_4 |
 
 #### data timer
@@ -1779,10 +1779,10 @@ data timer [<timer_1>],[<timer_2>],[<timer_3>],[<timer_4>]
 
 | Parameter | Range | Description |
 | --- | --- | --- |
-| timer_1 | 0..4294967295 | [timer_1](#timer-1) |
-| timer_2 | 0..4294967295 | [timer_2](#timer-2) |
-| timer_3 | 0..4294967295 | [timer_3](#timer-3) |
-| timer_4 | 0..4294967295 | [timer_4](#timer-4) |
+| timer_1 | 0..4294967295 | [timer_1](./hardware/tg-lr-setup-guide/#timer-1) |
+| timer_2 | 0..4294967295 | [timer_2](./hardware/tg-lr-setup-guide/#timer-2) |
+| timer_3 | 0..4294967295 | [timer_3](./hardware/tg-lr-setup-guide/#timer-3) |
+| timer_4 | 0..4294967295 | [timer_4](./hardware/tg-lr-setup-guide/#timer-4) |
 
 #### data activity-cal
 
@@ -1804,38 +1804,38 @@ data activity-cal <profile-mask>,<cal-level>,<cal-led>
 
 ### Data Frames
 
-Frames are packed into LoRaWAN uplinks as described in [Uplink Messages](#uplink-messages).
-Configuration export frames 25-30 are described in [Advanced Operations](#advanced-operations).
+Frames are packed into LoRaWAN uplinks as described in [Uplink Messages](./hardware/tg-lr-setup-guide/#uplink-messages).
+Configuration export frames 25-30 are described in [Advanced Operations](./hardware/tg-lr-setup-guide/#advanced-operations).
 
 <Anchor id="frame-type" />
 
 | ID | Size [B] | Name | Data Fields |
 | --- | --- | --- | --- |
-| 1 | 5 | <Anchor id="current-state" />current-state | [temperature](#temperature), [humidity](#humidity), [mag_sw_cnt_u8](#mag-sw-cnt-u8), [major_axis_orientation](#major-axis-orientation), [activity_state](#activity-state), [free_fall_evnt](#free-fall-evnt), [impact_evnt](#impact-evnt), [pending_evnt](#pending-evnt) |
-| 2 | variable | <Anchor id="device-events" />device-events | [event-list](#event-list) |
-| 3 | 11 | <Anchor id="temp-histogram" />temp-histogram | [temp_histo_epoch](#temp-histo-epoch), [temp_histo_bin[10]](#temp-histo-bin-10) |
-| 4 | 11 | <Anchor id="humid-histogram" />humid-histogram | [humid_histo_epoch](#humid-histo-epoch), [humid_histo_bin[10]](#humid-histo-bin-10) |
-| 5 | 3 | <Anchor id="device-orientation" />device-orientation | [orientation_x](#orientation-x), [orientation_y](#orientation-y), [orientation_z](#orientation-z) |
-| 6 | 9 | <Anchor id="full-activity" />full-activity | [activity_state](#activity-state), [activity_s](#activity-s), [high_activity_s](#high-activity-s) |
-| 7 | 8 | <Anchor id="motion-events" />motion-events | [impact_cnt](#impact-cnt), [free_fall_cnt](#free-fall-cnt) |
-| 8 | 8 | <Anchor id="mag-switch" />mag-switch | [mag_sw_cnt](#mag-sw-cnt), [mag_switch_ts](#mag-switch-ts) |
-| 9 | 8 | <Anchor id="impact-count" />impact-count | [impact_cnt_u16](#impact-cnt-u16), [impact_cnt_x_u16](#impact-cnt-x-u16), [impact_cnt_y_u16](#impact-cnt-y-u16), [impact_cnt_z_u16](#impact-cnt-z-u16) |
-| 10 | 2 | <Anchor id="last-temp" />last-temp | [temperature](#temperature) |
-| 11 | 2 | <Anchor id="ema-temp" />ema-temp | [temperature_ema](#temperature-ema) |
-| 12 | 1 | <Anchor id="last-humid" />last-humid | [humidity](#humidity) |
-| 13 | 1 | <Anchor id="ema-humid" />ema-humid | [humidity_ema](#humidity-ema) |
-| 14 | 5 | <Anchor id="activity" />activity | [activity_state](#activity-state), [total_activity_s](#total-activity-s) |
-| 20 | 8 | <Anchor id="dev-time" />dev-time | [uptime_s](#uptime-s), [unix_time](#unix-time) |
-| 21 | 2 | <Anchor id="dev-health" />dev-health | [battery_mv](#battery-mv) |
-| 22 | 11 | <Anchor id="version" />version | [version_pid](#version-pid), [version_maj](#version-maj), [version_min](#version-min), [version_rev](#version-rev), [version_hash[6]](#version-hash-6) |
-| 23 | 11 | <Anchor id="serial-number" />serial-number | [serial_number[11]](#serial-number-11) |
-| 24 | 10 | <Anchor id="cfg-state" />cfg-state | [cfg_app_crc](#cfg-app-crc), [cfg_net_crc](#cfg-net-crc), [cfg_frames_crc](#cfg-frames-crc), [cfg_data_crc](#cfg-data-crc), [cfg_rules_crc](#cfg-rules-crc) |
-| 25 | variable | <Anchor id="full-cfg" />full-cfg | [content-offset](#content-offset), [content-final](#content-final), [content-len](#content-len), [content-binary-blob](#content-binary-blob) |
-| 26 | variable | <Anchor id="app-cfg" />app-cfg | [content-offset](#content-offset), [content-final](#content-final), [content-len](#content-len), [content-binary-blob](#content-binary-blob) |
-| 27 | variable | <Anchor id="net-cfg" />net-cfg | [content-offset](#content-offset), [content-final](#content-final), [content-len](#content-len), [content-binary-blob](#content-binary-blob) |
-| 28 | variable | <Anchor id="frame-cfg" />frame-cfg | [content-offset](#content-offset), [content-final](#content-final), [content-len](#content-len), [content-binary-blob](#content-binary-blob) |
-| 29 | variable | <Anchor id="data-cfg" />data-cfg | [content-offset](#content-offset), [content-final](#content-final), [content-len](#content-len), [content-binary-blob](#content-binary-blob) |
-| 30 | variable | <Anchor id="rules-cfg" />rules-cfg | [content-offset](#content-offset), [content-final](#content-final), [content-len](#content-len), [content-binary-blob](#content-binary-blob) |
+| 1 | 5 | <Anchor id="current-state" />current-state | [temperature](./hardware/tg-lr-setup-guide/#temperature), [humidity](./hardware/tg-lr-setup-guide/#humidity), [mag_sw_cnt_u8](./hardware/tg-lr-setup-guide/#mag-sw-cnt-u8), [major_axis_orientation](./hardware/tg-lr-setup-guide/#major-axis-orientation), [activity_state](./hardware/tg-lr-setup-guide/#activity-state), [free_fall_evnt](./hardware/tg-lr-setup-guide/#free-fall-evnt), [impact_evnt](./hardware/tg-lr-setup-guide/#impact-evnt), [pending_evnt](./hardware/tg-lr-setup-guide/#pending-evnt) |
+| 2 | variable | <Anchor id="device-events" />device-events | [event-list](./hardware/tg-lr-setup-guide/#event-list) |
+| 3 | 11 | <Anchor id="temp-histogram" />temp-histogram | [temp_histo_epoch](./hardware/tg-lr-setup-guide/#temp-histo-epoch), [temp_histo_bin[10]](./hardware/tg-lr-setup-guide/#temp-histo-bin-10) |
+| 4 | 11 | <Anchor id="humid-histogram" />humid-histogram | [humid_histo_epoch](./hardware/tg-lr-setup-guide/#humid-histo-epoch), [humid_histo_bin[10]](./hardware/tg-lr-setup-guide/#humid-histo-bin-10) |
+| 5 | 3 | <Anchor id="device-orientation" />device-orientation | [orientation_x](./hardware/tg-lr-setup-guide/#orientation-x), [orientation_y](./hardware/tg-lr-setup-guide/#orientation-y), [orientation_z](./hardware/tg-lr-setup-guide/#orientation-z) |
+| 6 | 9 | <Anchor id="full-activity" />full-activity | [activity_state](./hardware/tg-lr-setup-guide/#activity-state), [activity_s](./hardware/tg-lr-setup-guide/#activity-s), [high_activity_s](./hardware/tg-lr-setup-guide/#high-activity-s) |
+| 7 | 8 | <Anchor id="motion-events" />motion-events | [impact_cnt](./hardware/tg-lr-setup-guide/#impact-cnt), [free_fall_cnt](./hardware/tg-lr-setup-guide/#free-fall-cnt) |
+| 8 | 8 | <Anchor id="mag-switch" />mag-switch | [mag_sw_cnt](./hardware/tg-lr-setup-guide/#mag-sw-cnt), [mag_switch_ts](./hardware/tg-lr-setup-guide/#mag-switch-ts) |
+| 9 | 8 | <Anchor id="impact-count" />impact-count | [impact_cnt_u16](./hardware/tg-lr-setup-guide/#impact-cnt-u16), [impact_cnt_x_u16](./hardware/tg-lr-setup-guide/#impact-cnt-x-u16), [impact_cnt_y_u16](./hardware/tg-lr-setup-guide/#impact-cnt-y-u16), [impact_cnt_z_u16](./hardware/tg-lr-setup-guide/#impact-cnt-z-u16) |
+| 10 | 2 | <Anchor id="last-temp" />last-temp | [temperature](./hardware/tg-lr-setup-guide/#temperature) |
+| 11 | 2 | <Anchor id="ema-temp" />ema-temp | [temperature_ema](./hardware/tg-lr-setup-guide/#temperature-ema) |
+| 12 | 1 | <Anchor id="last-humid" />last-humid | [humidity](./hardware/tg-lr-setup-guide/#humidity) |
+| 13 | 1 | <Anchor id="ema-humid" />ema-humid | [humidity_ema](./hardware/tg-lr-setup-guide/#humidity-ema) |
+| 14 | 5 | <Anchor id="activity" />activity | [activity_state](./hardware/tg-lr-setup-guide/#activity-state), [total_activity_s](./hardware/tg-lr-setup-guide/#total-activity-s) |
+| 20 | 8 | <Anchor id="dev-time" />dev-time | [uptime_s](./hardware/tg-lr-setup-guide/#uptime-s), [unix_time](./hardware/tg-lr-setup-guide/#unix-time) |
+| 21 | 2 | <Anchor id="dev-health" />dev-health | [battery_mv](./hardware/tg-lr-setup-guide/#battery-mv) |
+| 22 | 11 | <Anchor id="version" />version | [version_pid](./hardware/tg-lr-setup-guide/#version-pid), [version_maj](./hardware/tg-lr-setup-guide/#version-maj), [version_min](./hardware/tg-lr-setup-guide/#version-min), [version_rev](./hardware/tg-lr-setup-guide/#version-rev), [version_hash[6]](./hardware/tg-lr-setup-guide/#version-hash-6) |
+| 23 | 11 | <Anchor id="serial-number" />serial-number | [serial_number[11]](./hardware/tg-lr-setup-guide/#serial-number-11) |
+| 24 | 10 | <Anchor id="cfg-state" />cfg-state | [cfg_app_crc](./hardware/tg-lr-setup-guide/#cfg-app-crc), [cfg_net_crc](./hardware/tg-lr-setup-guide/#cfg-net-crc), [cfg_frames_crc](./hardware/tg-lr-setup-guide/#cfg-frames-crc), [cfg_data_crc](./hardware/tg-lr-setup-guide/#cfg-data-crc), [cfg_rules_crc](./hardware/tg-lr-setup-guide/#cfg-rules-crc) |
+| 25 | variable | <Anchor id="full-cfg" />full-cfg | [content-offset](./hardware/tg-lr-setup-guide/#content-offset), [content-final](./hardware/tg-lr-setup-guide/#content-final), [content-len](./hardware/tg-lr-setup-guide/#content-len), [content-binary-blob](./hardware/tg-lr-setup-guide/#content-binary-blob) |
+| 26 | variable | <Anchor id="app-cfg" />app-cfg | [content-offset](./hardware/tg-lr-setup-guide/#content-offset), [content-final](./hardware/tg-lr-setup-guide/#content-final), [content-len](./hardware/tg-lr-setup-guide/#content-len), [content-binary-blob](./hardware/tg-lr-setup-guide/#content-binary-blob) |
+| 27 | variable | <Anchor id="net-cfg" />net-cfg | [content-offset](./hardware/tg-lr-setup-guide/#content-offset), [content-final](./hardware/tg-lr-setup-guide/#content-final), [content-len](./hardware/tg-lr-setup-guide/#content-len), [content-binary-blob](./hardware/tg-lr-setup-guide/#content-binary-blob) |
+| 28 | variable | <Anchor id="frame-cfg" />frame-cfg | [content-offset](./hardware/tg-lr-setup-guide/#content-offset), [content-final](./hardware/tg-lr-setup-guide/#content-final), [content-len](./hardware/tg-lr-setup-guide/#content-len), [content-binary-blob](./hardware/tg-lr-setup-guide/#content-binary-blob) |
+| 29 | variable | <Anchor id="data-cfg" />data-cfg | [content-offset](./hardware/tg-lr-setup-guide/#content-offset), [content-final](./hardware/tg-lr-setup-guide/#content-final), [content-len](./hardware/tg-lr-setup-guide/#content-len), [content-binary-blob](./hardware/tg-lr-setup-guide/#content-binary-blob) |
+| 30 | variable | <Anchor id="rules-cfg" />rules-cfg | [content-offset](./hardware/tg-lr-setup-guide/#content-offset), [content-final](./hardware/tg-lr-setup-guide/#content-final), [content-len](./hardware/tg-lr-setup-guide/#content-len), [content-binary-blob](./hardware/tg-lr-setup-guide/#content-binary-blob) |
 
 ### User Variables
 
@@ -1849,8 +1849,8 @@ Configuration export frames 25-30 are described in [Advanced Operations](#advanc
 | 3 | 4 | u32 | <Anchor id="unix-time" />unix_time | current UNIX time or device uptime if unknown |
 | 4 | 4 | u32 | <Anchor id="net-frame-etm" />net_frame_etm | elapsed time since last network uplink |
 | 5 | 1 | bool | <Anchor id="net-joined-flag" />net_joined_flag | network join state |
-| 6 | 1 | u8 | <Anchor id="net-class" />net_class | currently selected LoRaWAN [class](#lora-class) |
-| 7 | 1 | u8 | <Anchor id="net-region" />net_region | currently used LoRaWAN [region code](#lora-set-region) |
+| 6 | 1 | u8 | <Anchor id="net-class" />net_class | currently selected LoRaWAN [class](./hardware/tg-lr-setup-guide/#lora-class) |
+| 7 | 1 | u8 | <Anchor id="net-region" />net_region | currently used LoRaWAN [region code](./hardware/tg-lr-setup-guide/#lora-set-region) |
 | 8 | 2 | f8.8 | <Anchor id="temperature" />temperature | last measured temperature |
 | 9 | 2 | f8.8 | <Anchor id="temperature-ema" />temperature_ema | EMA of measured temperature |
 | 10 | 1 | u8 | <Anchor id="humidity" />humidity | last measured humidity |
@@ -1866,14 +1866,14 @@ Configuration export frames 25-30 are described in [Advanced Operations](#advanc
 | 20 | 4 | u32 | <Anchor id="impact-cnt-y" />impact_cnt_y | Y axis impact event counter |
 | 21 | 4 | u32 | <Anchor id="impact-cnt-z" />impact_cnt_z | Z axis impact event counter |
 | 22 | 4 | u32 | <Anchor id="impact-cnt" />impact_cnt | impact event counter |
-| 23 | 1 | bool | <Anchor id="impact-evnt" />impact_evnt | impact event flag, cleared by [current-state](#current-state), [motion-events](#motion-events), [impact-count](#impact-count) frames |
+| 23 | 1 | bool | <Anchor id="impact-evnt" />impact_evnt | impact event flag, cleared by [current-state](./hardware/tg-lr-setup-guide/#current-state), [motion-events](./hardware/tg-lr-setup-guide/#motion-events), [impact-count](./hardware/tg-lr-setup-guide/#impact-count) frames |
 | 24 | 4 | u32 | <Anchor id="impact-etm" />impact_etm | elapsed time since last impact event [s] |
 | 25 | 4 | u32 | <Anchor id="free-fall-cnt" />free_fall_cnt | free-fall event counter |
-| 26 | 1 | bool | <Anchor id="free-fall-evnt" />free_fall_evnt | free-fall event flag, cleared by [current-state](#current-state), [motion-events](#motion-events) frames |
+| 26 | 1 | bool | <Anchor id="free-fall-evnt" />free_fall_evnt | free-fall event flag, cleared by [current-state](./hardware/tg-lr-setup-guide/#current-state), [motion-events](./hardware/tg-lr-setup-guide/#motion-events) frames |
 | 27 | 4 | u32 | <Anchor id="free-fall-etm" />free_fall_etm | elapsed time since last free-fall event [s] |
-| 28 | 1 | u8 | <Anchor id="angle-1" />angle_1 | angle between current orientation and user ref-1 vector, see [data orient-cfg](#data-orient-cfg) |
-| 29 | 1 | u8 | <Anchor id="angle-2" />angle_2 | angle between current orientation and user ref-2 vector, see [data orient-cfg](#data-orient-cfg) |
-| 30 | 1 | u8 | <Anchor id="angle-3" />angle_3 | angle between current orientation and user ref-3 vector, see [data orient-cfg](#data-orient-cfg) |
+| 28 | 1 | u8 | <Anchor id="angle-1" />angle_1 | angle between current orientation and user ref-1 vector, see [data orient-cfg](./hardware/tg-lr-setup-guide/#data-orient-cfg) |
+| 29 | 1 | u8 | <Anchor id="angle-2" />angle_2 | angle between current orientation and user ref-2 vector, see [data orient-cfg](./hardware/tg-lr-setup-guide/#data-orient-cfg) |
+| 30 | 1 | u8 | <Anchor id="angle-3" />angle_3 | angle between current orientation and user ref-3 vector, see [data orient-cfg](./hardware/tg-lr-setup-guide/#data-orient-cfg) |
 | 31 | 1 | u8 | <Anchor id="angle-ema" />angle_ema | angle between current orientation and EMA of device orientation |
 | 32 | 2 | u16 | <Anchor id="battery-mv" />battery_mv | last measured battery voltage [mV] |
 | 33 | 2 | u16 | <Anchor id="battery-mv-ema" />battery_mv_ema | EMA of battery voltage [mV] |
@@ -1882,13 +1882,13 @@ Configuration export frames 25-30 are described in [Advanced Operations](#advanc
 | 36 | 4 | u32 | <Anchor id="timer-2" />timer_2 | user timer elapsed time [s], reset by rule action or data timer |
 | 37 | 4 | u32 | <Anchor id="timer-3" />timer_3 | user timer elapsed time [s], reset by rule action or data timer |
 | 38 | 4 | u32 | <Anchor id="timer-4" />timer_4 | user timer elapsed time [s], reset by rule action or data timer |
-| 39 | 4 | u32 | <Anchor id="activity-state-etm" />activity_state_etm | time since [activity_state](#activity-state) state change [s] |
+| 39 | 4 | u32 | <Anchor id="activity-state-etm" />activity_state_etm | time since [activity_state](./hardware/tg-lr-setup-guide/#activity-state) state change [s] |
 
 ### Frame Data Fields
 
 | Size [B] | Encoding | Name | Description |
 | --- | --- | --- | --- |
-| 1 | u8 | <Anchor id="mag-sw-cnt-u8" />mag_sw_cnt_u8 | LSB of internal magnet switch counter [mag_sw_cnt](#mag-sw-cnt) |
+| 1 | u8 | <Anchor id="mag-sw-cnt-u8" />mag_sw_cnt_u8 | LSB of internal magnet switch counter [mag_sw_cnt](./hardware/tg-lr-setup-guide/#mag-sw-cnt) |
 | 1/8 | bool | <Anchor id="pending-evnt" />pending_evnt | indicates device has stored events |
 | 0 |  | <Anchor id="event-list" />event-list | variable length list of: event time stamp, code and optional value |
 | 1 | u8 | <Anchor id="temp-histo-epoch" />temp_histo_epoch | temperature histogram epoch number |
@@ -1940,15 +1940,15 @@ frame set-cfg 32,21600,0,0,dev-health
 app profile 5,1
 ```
 
-The [current-state](#current-state) frame carries temperature, humidity, and the remaining
-device state fields. Battery voltage is sent in the [dev-health](#dev-health) frame. Profile
+The [current-state](./hardware/tg-lr-setup-guide/#current-state) frame carries temperature, humidity, and the remaining
+device state fields. Battery voltage is sent in the [dev-health](./hardware/tg-lr-setup-guide/#dev-health) frame. Profile
 5 is empty by default, so orientation and activity monitoring are not needed.
 
 <Anchor id="door-window-switch" />
 
 #### Door/Window Switch
 
-Use profile 5. The device sends [current-state](#current-state) every 6 hours and reports
+Use profile 5. The device sends [current-state](./hardware/tg-lr-setup-guide/#current-state) every 6 hours and reports
 immediately when the magnet switch changes state:
 
 ```none
@@ -1964,8 +1964,8 @@ app profile 5,1
 events continue to work normally; the PIN is supplied with the device.
 
 The rule uses the elapsed time since the last magnet switch change, so either
-opening or closing triggers [current-state](#current-state) and [mag-switch](#mag-switch). The latter
-contains the full counter and last-change timestamp. Bit 0 of [mag_sw_cnt_u8](#mag-sw-cnt-u8)
+opening or closing triggers [current-state](./hardware/tg-lr-setup-guide/#current-state) and [mag-switch](./hardware/tg-lr-setup-guide/#mag-switch). The latter
+contains the full counter and last-change timestamp. Bit 0 of [mag_sw_cnt_u8](./hardware/tg-lr-setup-guide/#mag-sw-cnt-u8)
 is the current switch state.
 
 #### Threshold Alarm With Cooldown
@@ -1985,8 +1985,8 @@ app profile 5,1
 ```
 
 The timer is preset so the first alarm can trigger immediately. After each
-alarm, [timer_1](#timer-1) is reset and the gate closes for five minutes. The expected uplink
-is [current-state](#current-state) plus a [device-events](#device-events) frame containing the temperature and
+alarm, [timer_1](./hardware/tg-lr-setup-guide/#timer-1) is reset and the gate closes for five minutes. The expected uplink
+is [current-state](./hardware/tg-lr-setup-guide/#current-state) plus a [device-events](./hardware/tg-lr-setup-guide/#device-events) frame containing the temperature and
 *data_rule* 1.
 
 #### Impact and Free Fall Profile Switch
@@ -2003,13 +2003,13 @@ data set-rule 1,free_fall_etm < 15,,,meta_rule_id,,,,motion-events
 app profile 5,1
 ```
 
-The expected uplink is [impact-count](#impact-count) or [motion-events](#motion-events) plus a
-[device-events](#device-events) frame that identifies rule 0 or 1.
+The expected uplink is [impact-count](./hardware/tg-lr-setup-guide/#impact-count) or [motion-events](./hardware/tg-lr-setup-guide/#motion-events) plus a
+[device-events](./hardware/tg-lr-setup-guide/#device-events) frame that identifies rule 0 or 1.
 
 :::warning
 
 Impact and free-fall detection cannot be used while [Activity
-Monitor](#activity-monitor) is enabled.
+Monitor](./hardware/tg-lr-setup-guide/#activity-monitor) is enabled.
 
 :::
 
@@ -2027,15 +2027,15 @@ data set-rule 0,angle_ema >= 20,,,angle_ema,meta_rule_id,,,device-orientation
 app profile 5,1
 ```
 
-The expected uplink is [device-orientation](#device-orientation) plus a [device-events](#device-events) frame with
-the measured [angle_ema](#angle-ema) and *data_rule* 1. *orient-cnt* 20 sets the EMA time
+The expected uplink is [device-orientation](./hardware/tg-lr-setup-guide/#device-orientation) plus a [device-events](./hardware/tg-lr-setup-guide/#device-events) frame with
+the measured [angle_ema](./hardware/tg-lr-setup-guide/#angle-ema) and *data_rule* 1. *orient-cnt* 20 sets the EMA time
 constant to approximately 30 seconds at the 3-second orientation polling
 interval. The example makes profile 5 the default.
 
 #### Magnet-Only Setup
 
 Use case: prepare a TG-LR device for a door/window installation without any
-downlinks. The device starts in [SHUTDOWN](#shutdown), so the settings are applied first
+downlinks. The device starts in [SHUTDOWN](./hardware/tg-lr-setup-guide/#shutdown), so the settings are applied first
 and the device is activated last.
 
 <Anchor id="id52" />
@@ -2046,11 +2046,11 @@ and the device is activated last.
 | --- | --- | --- |
 | 1 | `4-3-9` | Disable the secondary band (2.4 GHz). The device will use the 1 GHz band only. |
 | 2 | `4-1-3` | Switch to profile 2 (Magnet Switch) and make it the default. |
-| 3 | `2` | Activate the device and start it in [RUN](#run) mode. The device restarts and joins the network. |
+| 3 | `2` | Activate the device and start it in [RUN](./hardware/tg-lr-setup-guide/#run) mode. The device restarts and joins the network. |
 
 After the device joins, it uses profile 2 by default and sends
-[current-state](#current-state), [mag-switch](#mag-switch), and [device-events](#device-events) every 60 minutes. A
-[mag_sw_cnt](#mag-sw-cnt) event is generated when the magnet has been removed for at least
+[current-state](./hardware/tg-lr-setup-guide/#current-state), [mag-switch](./hardware/tg-lr-setup-guide/#mag-switch), and [device-events](./hardware/tg-lr-setup-guide/#device-events) every 60 minutes. A
+[mag_sw_cnt](./hardware/tg-lr-setup-guide/#mag-sw-cnt) event is generated when the magnet has been removed for at least
 20 seconds. The secondary band remains disabled and profile 2 remains the
 default after reboot.
 
@@ -2071,16 +2071,16 @@ app profile 5,1
 ```
 
 Temperature and humidity are sampled and stored every 60 seconds. Battery
-voltage is sampled and stored every 120 seconds. The first rule uses [timer_1](#timer-1)
-and resets it; the second rule uses [timer_2](#timer-2) and resets it. *data timer 0,0*
+voltage is sampled and stored every 120 seconds. The first rule uses [timer_1](./hardware/tg-lr-setup-guide/#timer-1)
+and resets it; the second rule uses [timer_2](./hardware/tg-lr-setup-guide/#timer-2) and resets it. *data timer 0,0*
 clears both timers, so the first temperature/humidity event is generated after
 60 seconds and the first battery event after 120 seconds.
 
-[data event-cfg](#data-event-cfg) stores up to 100 events. The send threshold is set to 101,
+[data event-cfg](./hardware/tg-lr-setup-guide/#data-event-cfg) stores up to 100 events. The send threshold is set to 101,
 which is above the maximum stored event count, so automatic event flushing is
-effectively disabled. Events are sent when the [device-events](#device-events) frame is
-scheduled by [frame set-cfg](#frame-set-cfg) every six minutes or on network join. *send-all*
-drains the remaining events after a frame. The [device-events](#device-events) frame is
+effectively disabled. Events are sent when the [device-events](./hardware/tg-lr-setup-guide/#device-events) frame is
+scheduled by [frame set-cfg](./hardware/tg-lr-setup-guide/#frame-set-cfg) every six minutes or on network join. *send-all*
+drains the remaining events after a frame. The [device-events](./hardware/tg-lr-setup-guide/#device-events) frame is
 confirmed, so pending events are sent after a normal leave/rejoin recovery.
 Event timestamps become absolute after the default time synchronization
 completes.
@@ -2108,7 +2108,7 @@ data set-rule 2,daytime_tm < 28800,,5
 ```
 
 Profile 0 is not reconfigured and keeps its factory polling and frame settings.
-Profile 5 sends [current-state](#current-state) and [dev-health](#dev-health) every hour. Profile selection
+Profile 5 sends [current-state](./hardware/tg-lr-setup-guide/#current-state) and [dev-health](./hardware/tg-lr-setup-guide/#dev-health) every hour. Profile selection
 is what changes the daytime and nighttime uplink rate.
 
 The third rule handles the midnight boundary. At 00:00, rules 0 and 1 become
@@ -2119,15 +2119,15 @@ configuration is applied at midnight. At 08:00, rule 0 switches back to profile
 *data del-rule* removes all user and factory rules, which is required so the
 existing profile rules do not override this schedule. Profile 0 frame
 configuration remains at its factory defaults. Profile 5 is not made the
-default; profile switching is performed only by these rules. [daytime_tm](#daytime-tm) is
+default; profile switching is performed only by these rules. [daytime_tm](./hardware/tg-lr-setup-guide/#daytime-tm) is
 seconds since midnight GMT, and this example does not distinguish weekdays.
 Time synchronization is already enabled in the default configuration.
 
 #### Vehicle Activity Tracking
 
 Use profile 5 to report movement start and stop events for a car or other
-vehicle, together with the accumulated activity time. The [activity](#activity) and
-[device-events](#device-events) frames are confirmed; [dev-health](#dev-health) is a periodic unconfirmed
+vehicle, together with the accumulated activity time. The [activity](./hardware/tg-lr-setup-guide/#activity) and
+[device-events](./hardware/tg-lr-setup-guide/#device-events) frames are confirmed; [dev-health](./hardware/tg-lr-setup-guide/#dev-health) is a periodic unconfirmed
 uplink.
 
 ```none
@@ -2151,19 +2151,19 @@ testing is complete, disable the LED with:
 data activity-cfg 32,,,,0
 ```
 
-Rule 2 resets [timer_1](#timer-1) when the activity state becomes idle. Rule 0 then
-requires [timer_1](#timer-1) to be at least 60 seconds, so rule 4 generates a start event
+Rule 2 resets [timer_1](./hardware/tg-lr-setup-guide/#timer-1) when the activity state becomes idle. Rule 0 then
+requires [timer_1](./hardware/tg-lr-setup-guide/#timer-1) to be at least 60 seconds, so rule 4 generates a start event
 only when movement resumes after at least 60 seconds of idle. Rule 1 requires the
 idle state to have lasted 60 seconds, after which rule 3 generates the stop
 event. This suppresses start/stop flapping for short state changes.
 
-*data timer 500* presets [timer_1](#timer-1) so a tag that starts in motion can generate
+*data timer 500* presets [timer_1](./hardware/tg-lr-setup-guide/#timer-1) so a tag that starts in motion can generate
 an initial start event immediately. If it starts idle, rule 2 clears the timer
 and the first stop event is generated after 60 seconds of idle.
 
-Both transitions schedule the [activity](#activity) frame, which contains the accumulated
-[total_activity_s](#total-activity-s). The event carries [activity_state](#activity-state), which identifies
-whether the transition is a start or a stop. [dev-health](#dev-health) reports battery
+Both transitions schedule the [activity](./hardware/tg-lr-setup-guide/#activity) frame, which contains the accumulated
+[total_activity_s](./hardware/tg-lr-setup-guide/#total-activity-s). The event carries [activity_state](./hardware/tg-lr-setup-guide/#activity-state), which identifies
+whether the transition is a start or a stop. [dev-health](./hardware/tg-lr-setup-guide/#dev-health) reports battery
 voltage every hour.
 
 ### Known Issues
@@ -2173,47 +2173,47 @@ the user-facing contract.
 
 | ID | FW | Description |
 | --- | --- | --- |
-| [LORA-275](#lora-275) | 2.0.0 | No timeout changing credentials with secondary band disabled. |
-| [LORA-276](#lora-276) | 2.0.0 | Incorrect credential change command timeout. |
-| [LORA-279](#lora-279) | 2.0.0 | Activity calibration with orientation enabled causes fault. |
-| [LORA-281](#lora-281) | 2.0.0 - 2.0.1 | New ADR configuration is not applied until device rejoins or restarts. |
-| [LORA-282](#lora-282) | 2.0.0 - 2.0.1 | Only DR0 works as a configured fixed data rate. |
+| [LORA-275](./hardware/tg-lr-setup-guide/#lora-275) | 2.0.0 | No timeout changing credentials with secondary band disabled. |
+| [LORA-276](./hardware/tg-lr-setup-guide/#lora-276) | 2.0.0 | Incorrect credential change command timeout. |
+| [LORA-279](./hardware/tg-lr-setup-guide/#lora-279) | 2.0.0 | Activity calibration with orientation enabled causes fault. |
+| [LORA-281](./hardware/tg-lr-setup-guide/#lora-281) | 2.0.0 - 2.0.1 | New ADR configuration is not applied until device rejoins or restarts. |
+| [LORA-282](./hardware/tg-lr-setup-guide/#lora-282) | 2.0.0 - 2.0.1 | Only DR0 works as a configured fixed data rate. |
 
 #### LORA-275
 
 **Description:** If credential changes are initiated with secondary band disabled - device will not timeout join.
 Device will be stuck attempting join until either it succeeds or is restarted.
 
-**Workaround:** If new credentials are invalid restart device physically with [magnet switch command](#mag-sw-cmd).
+**Workaround:** If new credentials are invalid restart device physically with [magnet switch command](./hardware/tg-lr-setup-guide/#mag-sw-cmd).
 
 #### LORA-276
 
-**Description:** When [lora cred](#lora-cred) is executed device will timeout join procedure on next join attempt based on total
+**Description:** When [lora cred](./hardware/tg-lr-setup-guide/#lora-cred) is executed device will timeout join procedure on next join attempt based on total
 uptime instead of command execution time. If uptime is longer than *confirm-timeout-s* parameter device will timeout
 exactly after single failed join attempt.
 
-**Workaround:** Issue device reset command [app reset](#app-reset) before attempting to change credentials. Or manually retry credential
+**Workaround:** Issue device reset command [app reset](./hardware/tg-lr-setup-guide/#app-reset) before attempting to change credentials. Or manually retry credential
 change multiple times.
 
 #### LORA-279
 
 **Description:** If activity calibration is performed while orientation detection is enabled device may fault and restart.
 
-**Workaround:** Disable orientation detection with [data orient-cfg](#data-orient-cfg) before performing activity calibration and re-enable after.
+**Workaround:** Disable orientation detection with [data orient-cfg](./hardware/tg-lr-setup-guide/#data-orient-cfg) before performing activity calibration and re-enable after.
 
 #### LORA-281
 
-**Description:** Changing the ADR setting with [lora adr-cfg](#lora-adr-cfg) while the device is joined may not take effect
+**Description:** Changing the ADR setting with [lora adr-cfg](./hardware/tg-lr-setup-guide/#lora-adr-cfg) while the device is joined may not take effect
 until the device rejoins or restarts. Uplinks may continue using the previous ADR mode and data rate.
 
-**Workaround:** Reset the device with [app reset](#app-reset) after changing the ADR setting.
+**Workaround:** Reset the device with [app reset](./hardware/tg-lr-setup-guide/#app-reset) after changing the ADR setting.
 
 #### LORA-282
 
 **Description:** When network ADR is disabled, only DR0 works as a configured fixed data rate. Configuring any
 other fixed data rate may not take effect.
 
-**Workaround:** Enable network ADR with [lora adr-cfg](#lora-adr-cfg).
+**Workaround:** Enable network ADR with [lora adr-cfg](./hardware/tg-lr-setup-guide/#lora-adr-cfg).
 
 ## Related Documents
 
@@ -2228,23 +2228,23 @@ The operations below are public but not required for normal end-device operation
 
 #### Manual Sampling
 
-[data sample](#data-sample) forces one temperature, humidity, battery, and orientation
+[data sample](./hardware/tg-lr-setup-guide/#data-sample) forces one temperature, humidity, battery, and orientation
 sampling cycle. Forced samples update the last measured values and event flags,
 but do not update EMA or histogram counters except for the first sample. Use it
 for diagnostics or to refresh data before a manual read.
 
 #### Manual Histogram Epoch
 
-[data next-epoch](#data-next-epoch) immediately starts a new temperature and humidity histogram
+[data next-epoch](./hardware/tg-lr-setup-guide/#data-next-epoch) immediately starts a new temperature and humidity histogram
 epoch. Use *data next-epoch temp* or *data next-epoch humid* to reset only one
 histogram. The next histogram frame reports the new epoch number.
 
 #### Configuration Export Frames
 
-Frames [full-cfg](#full-cfg), [app-cfg](#app-cfg), [net-cfg](#net-cfg), [frame-cfg](#frame-cfg), [data-cfg](#data-cfg), and
-[rules-cfg](#rules-cfg) carry fragmented configuration data. They are intended for
+Frames [full-cfg](./hardware/tg-lr-setup-guide/#full-cfg), [app-cfg](./hardware/tg-lr-setup-guide/#app-cfg), [net-cfg](./hardware/tg-lr-setup-guide/#net-cfg), [frame-cfg](./hardware/tg-lr-setup-guide/#frame-cfg), [data-cfg](./hardware/tg-lr-setup-guide/#data-cfg), and
+[rules-cfg](./hardware/tg-lr-setup-guide/#rules-cfg) carry fragmented configuration data. They are intended for
 configuration backup and verification tooling, not for normal telemetry. The
-[cfg-state](#cfg-state) frame is the normal automatic checksum response after a
+[cfg-state](./hardware/tg-lr-setup-guide/#cfg-state) frame is the normal automatic checksum response after a
 configuration downlink.
 
 #### Optional Evaluation Stack

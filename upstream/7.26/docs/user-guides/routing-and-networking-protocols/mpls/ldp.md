@@ -7,7 +7,7 @@
 RouterOS implements the Label Distribution Protocol (LDP, [RFC 5036](https://www.rfc-editor.org/rfc/rfc5036)
 and [RFC 7552](https://www.rfc-editor.org/rfc/rfc7552)) for IPv4 and IPv6. LDP routers (label switching
 routers, LSRs) exchange labels for the routes in their routing tables and so build label switched paths (LSPs)
-along the paths of the routing protocol. See [MPLS](./) for how label switching works.
+along the paths of the routing protocol. See [MPLS](./docs/user-guides/routing-and-networking-protocols/mpls/ldp/) for how label switching works.
 
 ## Prerequisites for MPLS
 
@@ -31,8 +31,8 @@ add address=10.255.255.1/32 interface=lo
 
 LDP distributes labels for active routes, so IP routing must work first. By default, LDP distributes labels
 for active IGP routes: connected, static and routes learned from routing protocols, except BGP. Configure
-the IGP as described on its own page, for example [OSPF](../../unicast/ospf/) or
-[static routes](../../routing-decision/). LDP supports ECMP routes.
+the IGP as described on its own page, for example [OSPF](./docs/user-guides/routing-and-networking-protocols/unicast/ospf/) or
+[static routes](./docs/user-guides/routing-and-networking-protocols/routing-decision/). LDP supports ECMP routes.
 
 Before you configure LDP, check that each router reaches the loopback address of every other router, with a
 ping or a traceroute from loopback address to loopback address.
@@ -298,7 +298,7 @@ the label stack that was on the packet that caused it. The ICMP messages of inte
 Exceeded and Fragmentation Needed.
 
 A label carries a TTL field as well as the label value. With `propagate-ttl=yes` in
-[`/mpls/settings`](../../../../cli-reference/mpls/settings/) (the default), a router that adds a label to an IP
+[`/mpls/settings`](./docs/cli-reference/mpls/settings/) (the default), a router that adds a label to an IP
 packet copies the IP TTL to the label, and the router that removes the last label copies the label TTL back
 to the IP header. A traceroute that supports the MPLS extension therefore shows the routers inside the MPLS
 network and the labels they received. The traceroute from R1 to R4:
@@ -343,9 +343,9 @@ endpoints and the customer networks.
 Label binding filters reduce the bindings the routers distribute, and with them the resource usage and the
 network load. RouterOS has two filter lists:
 
-- [`/mpls/ldp/advertise-filter`](../../../../cli-reference/mpls/ldp/advertise-filter/): which label bindings the
+- [`/mpls/ldp/advertise-filter`](./docs/cli-reference/mpls/ldp/advertise-filter/): which label bindings the
   router advertises to LDP neighbors.
-- [`/mpls/ldp/accept-filter`](../../../../cli-reference/mpls/ldp/accept-filter/): which label bindings the router
+- [`/mpls/ldp/accept-filter`](./docs/cli-reference/mpls/ldp/accept-filter/): which label bindings the router
   accepts from LDP neighbors.
 
 Each list is ordered. A rule matches a binding when the rule's prefix includes the binding's prefix, and
@@ -466,4 +466,4 @@ lead to these results:
 5. ipv4,ipv6: use an IPv6 session and distribute IPv4 and IPv6 labels.
 6. ipv4,ipv6+ds6: use an IPv6 session and distribute IPv4 and IPv6 labels.
 
-All LDP parameters are described in the [LDP CLI reference](../../../../cli-reference/mpls/ldp/).
+All LDP parameters are described in the [LDP CLI reference](./docs/cli-reference/mpls/ldp/).

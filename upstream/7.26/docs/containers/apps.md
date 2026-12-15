@@ -6,20 +6,20 @@
 
 The Apps menu provides a catalog of applications you can run on RouterOS. An app can contain one or more containers, and RouterOS creates the required container configuration, VETH interface, bridge port, firewall rules, and reverse proxy entry. The catalog is maintained by MikroTik and sources images from Docker Hub, GCR, Quay, and other registries. You can edit an app's configuration before you enable it and view its YAML at any time.
 
-The [list of available Apps](available-apps/) shows the catalog. The same YAML format is used by catalog apps and custom apps.
+The [list of available Apps](./docs/containers/apps/available-apps/) shows the catalog. The same YAML format is used by catalog apps and custom apps.
 
 ## Prerequisites
 
 - Install the `container` package.
 - Use an arm64, arm32 or x86 device. Devices with an EN7562CT CPU such as hEX Refresh run only arm32v5 images, so only apps that list `arm_v5` in `supported-archs` are available.
-- Enable container mode with `/system/device-mode/update container=yes`. This requires physical access and a reset-button confirmation or a cold reboot on x86. See [Device mode](../../system-information-and-utilities/device-mode/).
+- Enable container mode with `/system/device-mode/update container=yes`. This requires physical access and a reset-button confirmation or a cold reboot on x86. See [Device mode](./docs/system-information-and-utilities/device-mode/).
 - Format a storage disk with ext4, btrfs, or xfs and mount it in `/disk`. External storage is recommended. Devices with 16 MB SPI flash need external storage for container images.
 - Provide enough RAM for the containers. The app's current memory use is shown as `memory-current` in `/app/print detail`.
-- Configure the app disk, router IP address, and LAN bridge in `/app/settings` or with the [setup wizard](#setup-wizard).
+- Configure the app disk, router IP address, and LAN bridge in `/app/settings` or with the [setup wizard](./docs/containers/apps/#setup-wizard).
 - For HTTPS app URLs, the router needs a working app certificate from the cloud service.
 
 :::warning
-Running third-party container images can expose the device to the same security risks as the images themselves. A compromised router can also use containers to install malicious software. Review [Container](../) before you enable container mode.
+Running third-party container images can expose the device to the same security risks as the images themselves. A compromised router can also use containers to install malicious software. Review [Container](./docs/containers/) before you enable container mode.
 :::
 
 ## Setup wizard
@@ -67,7 +67,7 @@ The first enable pulls and extracts the images, creates the network, and starts 
 
 While the app starts, `status` shows `downloading/extracting` or `starting`. When the app runs, `status` is empty, flag `R` appears, and `ui-url` contains the access URL.
 
-With `use-https=yes`, RouterOS creates a reverse proxy rule and uses the app certificate from `/app/settings`. The URL uses the cloud hostname. Without a working app certificate, an app with `use-https=yes` stays in `status=wait for reverse proxy`; set `use-https=no` on the app to use plain HTTP instead. With `use-https=no`, the URL is `http://<router-ip>:<port>`. An app with a port named `web` gets a UI URL. See [Container apps](../../network-management/proxy/reverse-proxy/#container-apps) for the reverse proxy details.
+With `use-https=yes`, RouterOS creates a reverse proxy rule and uses the app certificate from `/app/settings`. The URL uses the cloud hostname. Without a working app certificate, an app with `use-https=yes` stays in `status=wait for reverse proxy`; set `use-https=no` on the app to use plain HTTP instead. With `use-https=no`, the URL is `http://<router-ip>:<port>`. An app with a port named `web` gets a UI URL. See [Container apps](./docs/network-management/proxy/reverse-proxy/#container-apps) for the reverse proxy details.
 
 ## Manage apps
 
@@ -508,8 +508,8 @@ Set `router-ip` before enabling an app so that its generated URLs and environmen
 
 ## Related topics
 
-- [Container](../) for manual container configuration.
-- [VETH](../veth/) for virtual Ethernet interfaces.
-- [Reverse proxy](../../network-management/proxy/reverse-proxy/#container-apps) for HTTPS app URLs.
-- [Certificates](../../authentication-authorization-accounting/certificates/) for certificate management.
-- [List of available Apps](available-apps/).
+- [Container](./docs/containers/) for manual container configuration.
+- [VETH](./docs/containers/veth/) for virtual Ethernet interfaces.
+- [Reverse proxy](./docs/network-management/proxy/reverse-proxy/#container-apps) for HTTPS app URLs.
+- [Certificates](./docs/authentication-authorization-accounting/certificates/) for certificate management.
+- [List of available Apps](./docs/containers/apps/available-apps/).

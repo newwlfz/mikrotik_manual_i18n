@@ -7,7 +7,7 @@ tags:
   - 'chr'
   - 'aws'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/aws
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 There are two ways to deploy CHR on Amazon Web Services (AWS):
@@ -38,7 +38,7 @@ Both ways start CHR on the free license level, which limits the upload speed of 
 
 4. Select **Launch** on the listing. Choose the launch method, the region, the instance type, the
    VPC and the subnet. Choose an instance type with at least 512 MiB of memory, such as
-   t3.nano (see the system requirements in [CHR: Installation](/docs/cli-reference/system/package/update/install)). Create or select a
+   t3.nano (see the system requirements in [CHR: Installation](/docs/getting-started/installation-and-upgrade/install/chr-installation)). Create or select a
    [security group](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html)
    that allows SSH (TCP port 22) from your management address only. Select the key pair from
    step 3.

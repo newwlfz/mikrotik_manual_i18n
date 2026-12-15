@@ -3,14 +3,14 @@ sidebar_key: "cli-reference/tool/traffic-generator/raw-packet-template"
 sidebar_position: 6
 title: "raw-packet-template"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/traffic-generator/raw-packet-template
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
 
 ## tool/traffic-generator/raw-packet-template 
 **Type:** Directory
-Builds packet content from a raw header string. Use this when you need low-level packets that the packet-template builder cannot express. See the [Traffic Generator](../../../../diagnostics-monitoring-and-troubleshooting/traffic-generator/) guide.
+Builds packet content from a raw header string. Use this when you need low-level packets that the packet-template builder cannot express. See the [Traffic Generator](/docs/diagnostics-monitoring-and-troubleshooting) guide.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>

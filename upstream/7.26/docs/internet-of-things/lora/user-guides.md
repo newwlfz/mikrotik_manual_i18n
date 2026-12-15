@@ -8,8 +8,8 @@ This section covers LoRa user guides and setup examples. Use it to connect Route
 
 <DocCardList />
 
-## [Step by step installation](./step-by-step-installation.md)
+## [Step by step installation](./docs/internet-of-things/lora/user-guides/step-by-step-installation.md)
 
-## [AWS LoRaWAN configuration](./aws-lorawan-configuration.md)
+## [AWS LoRaWAN configuration](./docs/internet-of-things/lora/user-guides/aws-lorawan-configuration.md)
 
-## [The Things Stack](./the-things-stack.md)
+## [The Things Stack](./docs/internet-of-things/lora/user-guides/the-things-stack.md)

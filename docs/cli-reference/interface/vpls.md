@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/vpls"
 title: "vpls"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/vpls
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Conditions:** !smips
 **Type:** Directory
 
-List of all VPLS interfaces. This menu also shows the dynamic interfaces that BGP-based VPLS creates. See [VPLS](../../../user-guides/routing-and-networking-protocols/mpls/vpls/).
+List of all VPLS interfaces. This menu also shows the dynamic interfaces that BGP-based VPLS creates. See [VPLS](/docs/cli-reference/interface/vpls).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
@@ -36,7 +36,7 @@ List of all VPLS interfaces. This menu also shows the dynamic interfaces that BG
 <ArgTableRow arg="pw-type" typ="enum (tagged-ethernet | raw-ethernet | vpls)" unset="1">Pseudowire type (RFC 4447 Section 5.2). By default, `raw-ethernet` is used.</ArgTableRow>
 <ArgTableRow arg="pw-l2mtu" typ="num" unset="1">L2MTU value advertised to a remote peer (RFC 4447 Section 5.2).</ArgTableRow>
 <ArgTableRow arg="pw-control-word" typ="enum (default | enabled | disabled)" unset="1">
-Whether the pseudowire uses the control word (RFC 4623 Section 4), which lets the routers fragment and reassemble frames that do not fit the MPLS MTU. Read more in the [VPLS Control Word](../../../user-guides/routing-and-networking-protocols/mpls/vpls/control-word) article.
+Whether the pseudowire uses the control word (RFC 4623 Section 4), which lets the routers fragment and reassemble frames that do not fit the MPLS MTU. Read more in the [VPLS Control Word](/docs/user-guides/routing-and-networking-protocols/mpls/vpls/control-word) article.
 - `default` (default) - LDP-signalled and BGP-signalled VPLS use the control word. Cisco-style VPLS does not.
 - `enabled` - Use the control word.
 - `disabled` - Do not use the control word.
@@ -48,6 +48,6 @@ Whether the pseudowire uses the control word (RFC 4623 Section 4), which lets th
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="bgp-vpls" typ="enum">Name of the [BGP VPLS](/docs/routing/bgp/vpls) instance used to create a dynamic VPLS interface (RFC 4761 Section 3.2).</ArgTableRow>
-<ArgTableRow arg="bgp-vpls-prfx" typ="string">Prefix of the [BGP VPLS](/docs/routing/bgp/vpls) instance used to create a dynamic VPLS interface (RFC 4761 Section 3.2).</ArgTableRow>
+<ArgTableRow arg="bgp-vpls" typ="enum">Name of the [BGP VPLS](/docs/cli-reference/interface/vpls) instance used to create a dynamic VPLS interface (RFC 4761 Section 3.2).</ArgTableRow>
+<ArgTableRow arg="bgp-vpls-prfx" typ="string">Prefix of the [BGP VPLS](/docs/cli-reference/interface/vpls) instance used to create a dynamic VPLS interface (RFC 4761 Section 3.2).</ArgTableRow>
 </ArgTable>

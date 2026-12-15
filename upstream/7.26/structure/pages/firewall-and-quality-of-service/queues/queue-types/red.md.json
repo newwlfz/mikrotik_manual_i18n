@@ -4,8 +4,8 @@
   "local_path": "firewall-and-quality-of-service/queues/queue-types/red.md",
   "source_url": "https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/red.md",
   "html_url": "https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/red",
-  "md_sha256": "33240c7a1d99762d045942795e79b438d312076a107dd10cec8bc3519976b7f6",
-  "html_sha256": "3f319e28380121580c9375f585131bc7ed65b5e1249b9f07a16083302f9f1889",
+  "md_sha256": "ce77a22f8770a561387bafdbf2a2b6b0c80ac2b724c88bf8730a52f1c96b6a60",
+  "html_sha256": "aa8cd0139c411eee7eee573add979f0dec226d3fd94fe340d2c11c915bcbf3f0",
   "body": {
     "html": {
       "lists": 2,

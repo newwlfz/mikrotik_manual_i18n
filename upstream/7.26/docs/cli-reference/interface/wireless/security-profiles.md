@@ -8,7 +8,7 @@
 **Package:** wireless-rep
 **Type:** Directory
 
-Security settings that wireless interfaces and connect list rules refer to by name. See [Security profiles](../../../../wireless/abgn/wireless-interface/).
+Security settings that wireless interfaces and connect list rules refer to by name. See [Security profiles](./docs/wireless/abgn/wireless-interface/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default"></ArgTableRow>

@@ -10,7 +10,7 @@ tags:
   - 'management'
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/management-tools/winbox-legacy
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 :::warning
@@ -217,7 +217,7 @@ Each child window has its own toolbar. Most of the windows have the same set of 
 - ![Enable button (blue check mark)](/img/75ed54893c8f6bc2.png) **Enable** - enable the selected item (the same as **enable** command from console).
 - ![Disable button (red cross)](/img/d7e0e7b8749d2475.png) **Disable** - disable the selected item (the same as **disable** command from console).
 - ![Comment button (yellow note)](/img/d5c7e3b62122a731.png) **Comment** - add or edit a comment.
-- ![Sort button (funnel)](/img/53e2f89ba914e7ef.png)  **Sort** - allows you to sort out items depending on various parameters.  [Sorting out displayed items](#sorting-out-displayed-items)
+- ![Sort button (funnel)](/img/53e2f89ba914e7ef.png)  **Sort** - allows you to sort out items depending on various parameters.  [Sorting out displayed items](/docs/management-tools/winbox-legacy#sorting-out-displayed-items)
 
 Almost all windows have a quick search input field on the right side of the toolbar. Any text entered in this field is searched through all the items and highlighted as illustrated in the following screenshot.
 

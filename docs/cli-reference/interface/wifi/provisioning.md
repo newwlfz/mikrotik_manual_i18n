@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/provisioning"
 sidebar_position: 18
 title: "provisioning"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/provisioning
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/wifi/provisioning 
 **Type:** Directory
 
-Rules that give the radios of CAPs their interfaces. CAPsMAN uses the first rule that matches a radio. See [Provisioning in WiFi CAPsMAN](../../../../wireless/wifi/capsman/).
+Rules that give the radios of CAPs their interfaces. CAPsMAN uses the first rule that matches a radio. See [Provisioning in WiFi CAPsMAN](/docs/cli-reference/interface/wifi/capsman).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

@@ -7,7 +7,7 @@
 ## interface/wifi/capsman/remote-cap 
 **Type:** Directory
 
-CAPs connected to this CAPsMAN. See [WiFi CAPsMAN](../../../../../wireless/wifi/capsman/).
+CAPs connected to this CAPsMAN. See [WiFi CAPsMAN](./docs/wireless/wifi/capsman/).
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="address" typ="address (flags=46mi)">Address the CAP connected from: an IP address, or a MAC address and interface for a Layer 2 connection.</ArgTableRow>

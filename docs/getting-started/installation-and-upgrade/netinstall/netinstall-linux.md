@@ -6,10 +6,10 @@ description: 'netinstall-cli is the Linux command-line version of Netinstall: pr
 tags:
   - 'netinstall'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/netinstall/netinstall-linux
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
-`netinstall-cli` is the Linux version of [Netinstall](/docs/getting-started/installation-and-upgrade), a command-line program with almost the
+`netinstall-cli` is the Linux version of [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall), a command-line program with almost the
 same functions as the Windows version.
 
 `netinstall-cli` needs root privileges: run it as root or with `sudo`.
@@ -47,7 +47,7 @@ same functions as the Windows version.
    `-e` starts the device with an empty configuration. To keep the existing configuration, leave
    out `-e` (see the configuration options).
 
-5. Start the device in Etherboot mode (see [Netinstall](/docs/getting-started/installation-and-upgrade)).
+5. Start the device in Etherboot mode (see [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall)).
 
 `netinstall-cli` waits for the device, installs it and exits:
 
@@ -95,7 +95,7 @@ Run `netinstall-cli` without packages to print this syntax and a short help.
 | Option | Description |
 | :-- | :-- |
 | **-s \<userscript>** | Install a custom default configuration script. It replaces the default configuration script of RouterOS (see `/system/default-configuration/custom-script/print`). The script stays on the device through RouterOS upgrades and is used after each configuration reset, until the device is reinstalled with another script or without one. |
-| **-sm \<modescript>** | A script that runs once, on the first start after the installation, before the custom or default configuration script. Use it to set [device-mode](../../../../system-information-and-utilities/device-mode/), protected RouterBOOT and other settings during deployment. RouterOS removes the script after it has run. If the script changes device-mode, the device reboots immediately after the script. |
+| **-sm \<modescript>** | A script that runs once, on the first start after the installation, before the custom or default configuration script. Use it to set [device-mode](/docs/system-information-and-utilities/device-mode), protected RouterBOOT and other settings during deployment. RouterOS removes the script after it has run. If the script changes device-mode, the device reboots immediately after the script. |
 | **-k \<keyfile>** | Install a license key from a `.key` file. |
 
 ### Several devices

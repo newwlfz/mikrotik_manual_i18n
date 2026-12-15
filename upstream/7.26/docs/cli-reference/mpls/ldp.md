@@ -8,7 +8,7 @@
 **Conditions:** !smips
 **Type:** Directory
 
-LDP instances. An instance sets the LSR ID, the transport addresses and the address families. See [LDP](../../../user-guides/routing-and-networking-protocols/mpls/ldp).
+LDP instances. An instance sets the LSR ID, the transport addresses and the address families. See [LDP](./docs/user-guides/routing-and-networking-protocols/mpls/ldp/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

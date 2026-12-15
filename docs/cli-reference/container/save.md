@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/container/save"
 sidebar_position: 10
 title: "save"
 source: https://manual.mikrotik.com/docs/cli-reference/container/save
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -12,7 +12,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Package:** container
 **Type:** Command
 
-Saves a container as an OCI image archive. The command returns at once and the archive is written in the background; wait until the file stops growing before you copy it. See [Saving a container](../../../containers/#saving-a-container).
+Saves a container as an OCI image archive. The command returns at once and the archive is written in the background; wait until the file stops growing before you copy it. See [Saving a container](/docs/containers#saving-a-container).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="file" typ="file">Archive to write, for example `disk1/nginx.tar`.</ArgTableRow>

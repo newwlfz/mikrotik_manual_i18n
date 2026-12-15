@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/mpls/forwarding-table"
 sidebar_position: 1
 title: "forwarding-table"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/forwarding-table
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -12,7 +12,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Conditions:** !smips
 **Type:** Directory
 
-Label switching entries the router uses for received labeled packets. See [LDP](../../../user-guides/routing-and-networking-protocols/mpls/ldp/).
+Label switching entries the router uses for received labeled packets. See [LDP](/docs/cli-reference/mpls/ldp).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="L" typ="ldp">The entry comes from LDP.</ArgTableRow>

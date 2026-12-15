@@ -7,7 +7,7 @@
 ## routing/igmp-proxy 
 **Type:** Settings Directory
 
-Global IGMP proxy querier settings. The downstream interfaces in [`interface`](interface) use them unless the interface sets its own value. See the [IGMP Proxy](../../../user-guides/routing-and-networking-protocols/multicast/igmp-proxy) page.
+Global IGMP proxy querier settings. The downstream interfaces in [`interface`](./docs/cli-reference/routing/igmp-proxy/interface/) use them unless the interface sets its own value. See the [IGMP Proxy](./docs/user-guides/routing-and-networking-protocols/multicast/igmp-proxy/) page.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="robustness" typ="num">The robustness value of the IGMP proxy, used as the retransmission count for queries and the tolerance for lost packets. Interfaces without their own robustness setting inherit this value. Default: 2.</ArgTableRow>

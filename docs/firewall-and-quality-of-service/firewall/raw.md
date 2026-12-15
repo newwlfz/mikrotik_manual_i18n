@@ -7,7 +7,7 @@ tags:
   - 'firewall'
   - 'raw'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/raw
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 The firewall RAW table processes packets before [connection tracking](/docs/firewall-and-quality-of-service/connection-tracking). It has two uses:
@@ -258,4 +258,4 @@ An IPv4 packet that bypasses connection tracking with `action=notrack` is not as
 - [Connection tracking](/docs/firewall-and-quality-of-service/connection-tracking)
 - [Building advanced firewall](/docs/firewall-and-quality-of-service/user-guides/building-advanced-firewall)
 
-For all rule properties, see the CLI reference for [`/ip/firewall/raw`](../../../cli-reference/ip/firewall/raw/) and [`/ipv6/firewall/raw`](../../../cli-reference/ipv6/firewall/raw/).
+For all rule properties, see the CLI reference for [`/ip/firewall/raw`](/docs/firewall-and-quality-of-service/firewall/raw) and [`/ipv6/firewall/raw`](/docs/firewall-and-quality-of-service/firewall/raw).

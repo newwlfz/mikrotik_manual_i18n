@@ -4,8 +4,8 @@
   "local_path": "user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links.md",
   "source_url": "https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links.md",
   "html_url": "https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links",
-  "md_sha256": "d5a6b51d74d8726f37cb09e08fd30d8b988ef60e7d237bec5f4f72412f434dac",
-  "html_sha256": "87fb5aaee3235362b521796592dd821476c91163bc72a87107f7d6f93ced32f2",
+  "md_sha256": "50b7fbceafd6decf11fa4e1135f5bcc59025f9ccc0df9ab3bfa744a45a3a2bb8",
+  "html_sha256": "0f49e005b8b21216920907ce2769625cc1b8c8811b96cb88d69ec0e02bcbb1e1",
   "body": {
     "html": {
       "lists": 7,

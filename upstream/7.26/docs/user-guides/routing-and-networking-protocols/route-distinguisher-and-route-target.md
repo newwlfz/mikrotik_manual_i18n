@@ -10,9 +10,9 @@ BGP VPN services use two values to keep the routes of different customers apart:
   ranges.
 - The route target (RT) decides which VRF or VPN instance imports a route.
 
-RouterOS uses them in [L3VPN](../vrf/) ([`/routing/bgp/vpn`](../../../cli-reference/routing/bgp/vpn/)),
-[EVPN](../unicast/evpn/) ([`/routing/bgp/evpn`](../../../cli-reference/routing/bgp/evpn/)) and
-[BGP VPLS](../mpls/vpls/) ([`/routing/bgp/vpls`](../../../cli-reference/routing/bgp/vpls/)):
+RouterOS uses them in [L3VPN](./docs/user-guides/routing-and-networking-protocols/vrf/) ([`/routing/bgp/vpn`](./docs/cli-reference/routing/bgp/vpn/)),
+[EVPN](./docs/user-guides/routing-and-networking-protocols/unicast/evpn/) ([`/routing/bgp/evpn`](./docs/cli-reference/routing/bgp/evpn/)) and
+[BGP VPLS](./docs/user-guides/routing-and-networking-protocols/mpls/vpls/) ([`/routing/bgp/vpls`](./docs/cli-reference/routing/bgp/vpls/)):
 
 | Menu | Route distinguisher | Route targets |
 | :-- | :-- | :-- |
@@ -62,7 +62,7 @@ RouterOS chooses the type from the administrator subfield:
 A route target is a BGP extended community that controls the import and export of routing information between
 routing instances. A VRF or VPN instance adds its export route targets to the routes it exports. It imports the
 routes whose route target is in its import list, whatever their route distinguisher. An EVPN entry without route
-targets sets them automatically, see [EVPN](../unicast/evpn/).
+targets sets them automatically, see [EVPN](./docs/user-guides/routing-and-networking-protocols/unicast/evpn/).
 
 Route targets are written like route distinguishers, and the same rules decide the extended community type (RFC 4360,
 RFC 5668). The route target sub-type is 0x02 in all three:
@@ -84,7 +84,7 @@ route targets.
 
 PE1 connects two customers that both use 192.168.10.0/24: customer A on `ether5` and customer B on `ether6`. Each
 customer gets a VRF with its own route distinguisher and route target. PE1 already has the BGP instance `bgp1`
-(AS 65000) and a VPNv4 session with PE2. See [VRF](../vrf/) for a complete L3VPN configuration, including MPLS.
+(AS 65000) and a VPNv4 session with PE2. See [VRF](./docs/user-guides/routing-and-networking-protocols/vrf/) for a complete L3VPN configuration, including MPLS.
 
 On PE1, add the VRF of customer A:
 
@@ -148,5 +148,5 @@ If both VRFs on PE1 used the route distinguisher 65000:1, they would export the 
 receive only one route for 192.168.10.0/24.
 
 For a customer network connected to more than one PE, see
-[Route distinguisher per site or per customer](../vrf/#route-distinguisher-per-site-or-per-customer) on the VRF
+[Route distinguisher per site or per customer](./docs/user-guides/routing-and-networking-protocols/vrf/#route-distinguisher-per-site-or-per-customer) on the VRF
 page.

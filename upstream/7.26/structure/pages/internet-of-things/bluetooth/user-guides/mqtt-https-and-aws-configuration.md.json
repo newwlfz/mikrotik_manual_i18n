@@ -4,8 +4,8 @@
   "local_path": "internet-of-things/bluetooth/user-guides/mqtt-https-and-aws-configuration.md",
   "source_url": "https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/mqtt-https-and-aws-configuration.md",
   "html_url": "https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/mqtt-https-and-aws-configuration",
-  "md_sha256": "ecb5f9453e2235425616a67758d321a2d6687ce3ed2c176f3a80da45d94e028b",
-  "html_sha256": "579abf0c87e6d1ebebebcc74c6426be6b78e21f91898e554dff0992d4f06caa8",
+  "md_sha256": "b64e0488b301e4f1bca05361135e5f9bdb6b2a880dcae405927c175083814f57",
+  "html_sha256": "efb793917c685195ef9eec1a0f35290970eef437f19781880a2c23b52d10d47f",
   "body": {
     "html": {
       "lists": 0,

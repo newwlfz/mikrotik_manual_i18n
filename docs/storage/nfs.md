@@ -7,11 +7,11 @@ tags:
   - 'nfs'
   - 'storage'
 source: https://manual.mikrotik.com/docs/storage/nfs
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 :::info
-This feature requires the `rose-storage` package; see [Storage](/docs/storage/nfs).
+This feature requires the `rose-storage` package; see [Storage](/docs/storage).
 :::
 
 NFS shares the router's disks over the network, and mounts NFS shares of other devices as disks. The RouterOS NFS server supports NFS version 4 only; clients that use version 3 cannot mount it.

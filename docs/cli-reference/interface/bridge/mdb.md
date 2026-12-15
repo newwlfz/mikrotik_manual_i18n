@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/bridge/mdb"
 sidebar_position: 4
 title: "mdb"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/bridge/mdb
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------

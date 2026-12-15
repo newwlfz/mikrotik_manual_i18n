@@ -3,14 +3,14 @@ sidebar_key: "cli-reference/tool/traffic-generator/stream"
 sidebar_position: 10
 title: "stream"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/traffic-generator/stream
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
 
 ## tool/traffic-generator/stream 
 **Type:** Directory
-Defines the generated traffic flows: rate, packet size, packet template and CPU core binding. See the [Traffic Generator](../../../../diagnostics-monitoring-and-troubleshooting/traffic-generator/) guide.
+Defines the generated traffic flows: rate, packet size, packet template and CPU core binding. See the [Traffic Generator](/docs/diagnostics-monitoring-and-troubleshooting) guide.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

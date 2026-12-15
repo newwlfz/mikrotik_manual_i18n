@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/routing/stats/process"
 title: "process"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/stats/process
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## routing/stats/process 
 **Type:** Directory
 
-Routing processes: one entry for each process, with the routing tasks it runs, its memory use and its CPU time. BGP sessions appear as `bgp-IP-<address>` (input) and `bgp-output-<address>` (output) tasks, in `bgp-remote-<n>` processes or, depending on the BGP affinity settings, in the main process. The full list has many columns: on a narrow terminal, `print` shows only the first ones, and `print detail` shows all of them. See [Routing Protocol Multi-core Support](../../../../user-guides/routing-and-networking-protocols/routing-protocol-multi-core-support/) for the list of tasks and a sample output.
+Routing processes: one entry for each process, with the routing tasks it runs, its memory use and its CPU time. BGP sessions appear as `bgp-IP-<address>` (input) and `bgp-output-<address>` (output) tasks, in `bgp-remote-<n>` processes or, depending on the BGP affinity settings, in the main process. The full list has many columns: on a narrow terminal, `print` shows only the first ones, and `print detail` shows all of them. See [Routing Protocol Multi-core Support](/docs/user-guides/routing-and-networking-protocols/routing-protocol-multi-core-support) for the list of tasks and a sample output.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="A" typ="abandoned">abandoned</ArgTableRow>

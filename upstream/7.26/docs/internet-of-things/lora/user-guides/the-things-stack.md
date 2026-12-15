@@ -29,7 +29,7 @@ From here, there are two ways a gateway can connect to the server:
 ### UDP scenario
 
 :::warning
-[LNS/CUPS](/docs/internet-of-things/lora/user-guides/the-things-stack#lns-and-cups-scenario) is much more secure and we advise using it instead!
+[LNS/CUPS](./docs/internet-of-things/lora/user-guides/the-things-stack/#lns-and-cups-scenario) is much more secure and we advise using it instead!
 :::
 UDP is a legacy method of the communication between the server and the gateway.
 
@@ -79,9 +79,9 @@ Make sure that the correct TTN server is selected, that the correct port is conf
 
 ![The Things Stack gateway page above WinBox LoRa Servers and the TTN V3 server dialog with LNS, key and SSL highlighted](./img/the-things-stack-09.webp)
 
-In case you are using default settings, gateway's internal [**builtin-trust-store**](/docs/authentication-authorization-accounting/certificates#settings) should be enabled for the **lora** service and should already have required Root CA pre-installed. **You can skip to the next step**.
+In case you are using default settings, gateway's internal [**builtin-trust-store**](./docs/authentication-authorization-accounting/certificates/#settings) should be enabled for the **lora** service and should already have required Root CA pre-installed. **You can skip to the next step**.
 
-**Optionally**, if you have disabled [**builtin-trust-store**](/docs/authentication-authorization-accounting/certificates#settings) and if you want to upload certificates manually, download and import [Root Certificates](https://www.thethingsindustries.com/docs/reference/root-certificates/).
+**Optionally**, if you have disabled [**builtin-trust-store**](./docs/authentication-authorization-accounting/certificates/#settings) and if you want to upload certificates manually, download and import [Root Certificates](https://www.thethingsindustries.com/docs/reference/root-certificates/).
 
 After the certificate file was downloaded, drag and drop it into the RouterOS file menu and import the certificate list:
 
@@ -97,9 +97,9 @@ Make sure that the correct TTN server is selected, that the correct port is conf
 
 ![The Things Stack gateway page above WinBox LoRa server TTN V3 (eu1) with CUPS, port 443 and SSL set](./img/the-things-stack-12.webp)
 
-In case you are using default settings, gateway's internal [**builtin-trust-store**](/docs/authentication-authorization-accounting/certificates#settings) should be enabled for the **lora** service and should already have required Root CA pre-installed. **You can skip to the next step**.
+In case you are using default settings, gateway's internal [**builtin-trust-store**](./docs/authentication-authorization-accounting/certificates/#settings) should be enabled for the **lora** service and should already have required Root CA pre-installed. **You can skip to the next step**.
 
-**Optionally**, if you have disabled [**builtin-trust-store**](/docs/authentication-authorization-accounting/certificates#settings) and if you want to upload certificates manually, download and import [Root Certificates](https://www.thethingsindustries.com/docs/reference/root-certificates/).
+**Optionally**, if you have disabled [**builtin-trust-store**](./docs/authentication-authorization-accounting/certificates/#settings) and if you want to upload certificates manually, download and import [Root Certificates](https://www.thethingsindustries.com/docs/reference/root-certificates/).
 
 After the certificate file was downloaded, drag and drop it into the RouterOS file menu and import the certificate list:
 
@@ -171,15 +171,15 @@ You can input decoder script in the "[Payload formatters](https://www.thethingsi
 ![The Things Stack Payload formatters page with a custom JavaScript formatter](./img/payload_decoder.png)
 
 - Select "Custom Javascript formatter";
-- Copy/Paste the content of the [provided script **tg-lrx2-2.0-ul-dec.js**](/hardware/tg-lr-setup-guide#quickstart-guide) into the "Formatter code" field and "Save changes".
+- Copy/Paste the content of the [provided script **tg-lrx2-2.0-ul-dec.js**](./hardware/tg-lr-setup-guide/#quickstart-guide) into the "Formatter code" field and "Save changes".
 
 ### Power on the tag
 
-Please check our full guide on the [TG-LR options](/hardware/tg-lr-setup-guide).
+Please check our full guide on the [TG-LR options](./hardware/tg-lr-setup-guide/).
 
 From the get-go, the tag will be in the "Shutdown" mode (sleeping).
 
-To activate it, check our [Quickstart Guide](/hardware/tg-lr-setup-guide#quickstart-guide), and simply hold the magnet against the reed switch for about ~1.5 seconds until you see x2 LED blinks (after which remove the magnet).
+To activate it, check our [Quickstart Guide](./hardware/tg-lr-setup-guide/#quickstart-guide), and simply hold the magnet against the reed switch for about ~1.5 seconds until you see x2 LED blinks (after which remove the magnet).
 
 ### Node registration verification
 

@@ -7,7 +7,7 @@
 ## interface/wifi/radio 
 **Type:** Directory
 
-Radios of this router (and of CAPs on a CAPsMAN) and their capabilities: bands, channels, chains, ciphers and limits. The applied country changes the channel lists. Use `print detail` to see them all. See [WiFi](../../../../wireless/wifi/).
+Radios of this router (and of CAPs on a CAPsMAN) and their capabilities: bands, channels, chains, ciphers and limits. The applied country changes the channel lists. Use `print detail` to see them all. See [WiFi](./docs/wireless/wifi/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="L" typ="local">local</ArgTableRow>

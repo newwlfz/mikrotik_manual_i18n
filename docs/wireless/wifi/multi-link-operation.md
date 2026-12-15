@@ -8,7 +8,7 @@ tags:
   - 'wifi7'
   - 'mlo'
 source: https://manual.mikrotik.com/docs/wireless/wifi/multi-link-operation
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 **Package:** `wifi-qcom-be`
@@ -120,5 +120,5 @@ On the CAP, `mld-datapath` in `/interface/wifi/cap` adds the MLD interfaces to a
 ## Related pages
 
 - [First steps with the hAP be³ Media](/docs/wireless/wifi/first-steps-hap-be3-media)
-- [WiFi](/docs/wireless): the Network section and the MLD properties of `/interface/wifi`.
+- [WiFi](/docs/wireless/wifi/docs/wireless/wifi): the Network section and the MLD properties of `/interface/wifi`.
 - [WiFi CAPsMAN](/docs/wireless/wifi/capsman)

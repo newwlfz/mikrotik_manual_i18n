@@ -2,7 +2,7 @@
 title: "Quick Guide G19-b - LR mini PCIe card series"
 slug: /quick-guide-g19-b-lr-mini-pcie-card
 source: https://manual.mikrotik.com/hardware/quick-guide-g19-b-lr-mini-pcie-card
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g19-b-lr-mini-pcie-card-ddb4db5e4161a835a4ed054c1784d6c7.pdf" target="_blank" rel="noopener">PDF file</a>.

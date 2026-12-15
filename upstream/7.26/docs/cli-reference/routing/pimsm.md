@@ -8,4 +8,4 @@
 **Conditions:** !smips
 **Type:** Directory
 
-PIM-SM multicast routing: instances, PIM and IGMP/MLD interfaces, rendezvous points (static or bootstrap router), neighbors and the multicast group state. See the [PIM-SM](../../../user-guides/routing-and-networking-protocols/multicast/pim-sm) page.
+PIM-SM multicast routing: instances, PIM and IGMP/MLD interfaces, rendezvous points (static or bootstrap router), neighbors and the multicast group state. See the [PIM-SM](./docs/user-guides/routing-and-networking-protocols/multicast/pim-sm/) page.

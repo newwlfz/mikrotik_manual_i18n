@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/bfd/configuration"
 sidebar_position: 2
 title: "configuration"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/bfd/configuration
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## routing/bfd/configuration 
 **Type:** Directory
 
-Entries that allow or forbid BFD sessions and set their timers. A session that BGP, OSPF, RIP or a static route starts runs only when an entry allows it. The entries are checked in order and the first matching entry decides. A session that no entry matches is inactive. See [BFD](../../../../user-guides/routing-and-networking-protocols/unicast/bfd/).
+Entries that allow or forbid BFD sessions and set their timers. A session that BGP, OSPF, RIP or a static route starts runs only when an entry allows it. The entries are checked in order and the first matching entry decides. A session that no entry matches is inactive. See [BFD](/docs/user-guides/routing-and-networking-protocols/unicast).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

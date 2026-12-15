@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/policer-qos-map"
 sidebar_position: 13
 title: "policer-qos-map"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/policer-qos-map
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------

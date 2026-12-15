@@ -25,7 +25,7 @@ the top label. When RouterOS adds a label, it sets the EXP bits to the priority 
 priority). When RouterOS switches an MPLS packet, it copies the ingress priority to the priority. This way,
 label switching carries the priority along the whole label switched path.
 
-More on priority and ingress priority is on the [WMM and VLAN priority](../../../../bridging-and-switching/user-guides/wmm-and-vlan-priority/)
+More on priority and ingress priority is on the [WMM and VLAN priority](./docs/bridging-and-switching/user-guides/wmm-and-vlan-priority/)
 page.
 
 The EXP field depends on what the router does with the packet:
@@ -50,7 +50,7 @@ The EXP field depends on what the router does with the packet:
 
 Penultimate hop popping can lose the QoS information of the label switched path at the last hop. To keep it
 up to the egress router, use the explicit null label instead of the implicit null label for the last hop
-(`use-explicit-null=yes` on the egress router, see [LDP](../ldp/)). MPLS TE tunnels use the explicit null
+(`use-explicit-null=yes` on the egress router, see [LDP](./docs/user-guides/routing-and-networking-protocols/mpls/ldp/)). MPLS TE tunnels use the explicit null
 label for the last hop by default.
 
 ## MPLS mangle and queuing
@@ -58,7 +58,7 @@ label for the last hop by default.
 The IP firewall works only on IP traffic: it cannot mark MPLS packets for queues. Queue IP traffic on the
 ingress edge router before it adds the label, or on the egress edge router after it removes the label.
 
-[`/mpls/mangle`](../../../../cli-reference/mpls/mangle/) works on MPLS packets. It matches the EXP bits of
+[`/mpls/mangle`](./docs/cli-reference/mpls/mangle/) works on MPLS packets. It matches the EXP bits of
 the packet and can add a packet mark, change the EXP bits, or both:
 
 - In the `forward` chain, on label switching (P) routers, for packets the router switches.
@@ -66,7 +66,7 @@ the packet and can add a packet mark, change the EXP bits, or both:
 
 ### Mark and rewrite EXP on a P router
 
-In this example R2 is a P router in the [LDP example](../ldp/) network. It marks the switched packets that
+In this example R2 is a P router in the [LDP example](./docs/user-guides/routing-and-networking-protocols/mpls/ldp/) network. It marks the switched packets that
 have EXP 0, limits them with a queue tree on its link to R3 (`ether3`), and changes their EXP to 3:
 
 ```ros
@@ -82,7 +82,7 @@ interface as the parent.
 
 A traceroute from R1 to R4 shows the change: hop 1 is R3, which receives the packets with EXP 3. Hop 0 is
 R2, which applies the rule. R1 sends the packets with EXP 0, so the EXP value shown for hop 0 is not the
-value that R2 received. Label values can differ from the outputs on the [LDP](../ldp/) page, because each
+value that R2 received. Label values can differ from the outputs on the [LDP](./docs/user-guides/routing-and-networking-protocols/mpls/ldp/) page, because each
 router assigns its labels on its own.
 
 ```text

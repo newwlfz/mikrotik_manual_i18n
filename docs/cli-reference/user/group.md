@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/user/group"
 sidebar_position: 4
 title: "group"
 source: https://manual.mikrotik.com/docs/cli-reference/user/group
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## user/group 
 **Type:** Directory
 
-User groups define the rights (policies) granted to the group members. The built-in groups `read`, `write` and `full` cannot be removed. See [User](../../../authentication-authorization-accounting/user/) for the full guide.
+User groups define the rights (policies) granted to the group members. The built-in groups `read`, `write` and `full` cannot be removed. See [User](/docs/authentication-authorization-accounting) for the full guide.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string">Group name.</ArgTableRow>

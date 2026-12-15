@@ -8,10 +8,10 @@ tags:
   - 'aaa'
   - 'radius'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
-All PPP servers of RouterOS ([PPPoE](../../virtual-private-networks/pppoe/), [L2TP](../../virtual-private-networks/l2tp/), [SSTP](../../virtual-private-networks/sstp/), [OpenVPN](../../virtual-private-networks/openvpn/), [PPTP](../../virtual-private-networks/pptp/)) share one user database:
+All PPP servers of RouterOS ([PPPoE](/docs/virtual-private-networks/pppoe), [L2TP](/docs/virtual-private-networks/l2tp), [SSTP](/docs/virtual-private-networks/sstp), [OpenVPN](/docs/virtual-private-networks/openvpn), [PPTP](/docs/virtual-private-networks/pptp)) share one user database:
 
 - `/ppp/secret` has the users: a name, a password and the settings of one user.
 - `/ppp/profile` has the profiles: settings that many users share, such as the addresses, the DNS server, a rate limit and firewall chains.
@@ -48,7 +48,7 @@ The default firewall drops connections that come from the internet, so the users
     place-before=[find comment="defconf: drop all not coming from LAN"]
 ```
 
-[L2TP](../../virtual-private-networks/l2tp/) describes the server and IPsec for it.
+[L2TP](/docs/virtual-private-networks/l2tp) describes the server and IPsec for it.
 
 `dns-server` in the profile gives the clients one or two DNS servers when the link comes up (the IPCP DNS options of RFC 1877). A client uses them only if it asks for them: a RouterOS PPP client does with `use-peer-dns=yes`. When the address is the router itself, the router must answer DNS requests (`allow-remote-requests=yes` in `/ip/dns`) and its firewall must accept them from the PPP users.
 
@@ -113,7 +113,7 @@ Flags: D - DYNAMIC
     dropped=3219/2273 total-dropped=0
 ```
 
-The default configuration has a FastTrack rule, and simple queues do not limit FastTracked connections. See [Simple queue](../../firewall-and-quality-of-service/queues/simple-queue/) for how to make the queues work with it.
+The default configuration has a FastTrack rule, and simple queues do not limit FastTracked connections. See [Simple queue](/docs/firewall-and-quality-of-service/queues/simple-queue) for how to make the queues work with it.
 
 The value can also set bursts, a priority and a guaranteed rate; the [RADIUS](/docs/authentication-authorization-accounting/radius) page describes the format. `parent-queue` makes the queues of the users children of an existing simple queue, `queue-type` sets the queue types for upload and download, and `insert-queue-before` sets the place of the queue in the list.
 
@@ -149,7 +149,7 @@ When a limit is reached, the router disconnects the user. The limits count each 
 
 ## Put the addresses of users in an address list
 
-With `address-list`, the router adds the address of each connected user of the profile to a firewall [address list](../../firewall-and-quality-of-service/firewall/address-lists/). Firewall rules can then match all users of the profile:
+With `address-list`, the router adds the address of each connected user of the profile to a firewall [address list](/docs/firewall-and-quality-of-service/firewall/address-lists). Firewall rules can then match all users of the profile:
 
 ```ros
 /ppp/profile/set vpn address-list=vpn-users
@@ -248,7 +248,7 @@ Columns: ADDRESS, DUID, SERVER, STATUS
 0 D 2001:db8:20::/56  0x0003000102ffe1f54851  <l2tp-alice>  bound
 ```
 
-`remote-ipv6-prefix` in a secret gives one user a fixed prefix. [IPv6 PD over PPP](../../virtual-private-networks/pppoe/ipv6-pd-over-ppp/) has a complete example.
+`remote-ipv6-prefix` in a secret gives one user a fixed prefix. [IPv6 PD over PPP](/docs/virtual-private-networks/pppoe/ipv6-pd-over-ppp) has a complete example.
 
 ## Restrict where a user connects from
 
@@ -292,8 +292,8 @@ The Framed-MTU attribute of a RADIUS server is not applied: PPP negotiates the M
 
 ## Read more
 
-- [`/ppp/profile`](../../cli-reference/ppp/profile/), [`/ppp/secret`](../../cli-reference/ppp/secret/), [`/ppp/active`](../../cli-reference/ppp/active/), [`/ppp/aaa`](../../cli-reference/ppp/aaa/), [`/ppp/l2tp-secret`](../../cli-reference/ppp/l2tp-secret/)
+- [`/ppp/profile`](/docs/cli-reference/ppp/profile), [`/ppp/secret`](/docs/cli-reference/ppp/secret), [`/ppp/active`](/docs/cli-reference/ppp/active), [`/ppp/aaa`](/docs/cli-reference/ppp/aaa), [`/ppp/l2tp-secret`](/docs/cli-reference/ppp/l2tp-secret)
 - [RADIUS](/docs/authentication-authorization-accounting/radius)
-- [Simple queue](../../firewall-and-quality-of-service/queues/simple-queue/)
-- [PPPoE](../../virtual-private-networks/pppoe/)
-- [L2TP](../../virtual-private-networks/l2tp/)
+- [Simple queue](/docs/firewall-and-quality-of-service/queues/simple-queue)
+- [PPPoE](/docs/virtual-private-networks/pppoe)
+- [L2TP](/docs/virtual-private-networks/l2tp)

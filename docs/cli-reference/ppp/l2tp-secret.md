@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ppp/l2tp-secret"
 sidebar_position: 3
 title: "l2tp-secret"
 source: https://manual.mikrotik.com/docs/cli-reference/ppp/l2tp-secret
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ppp/l2tp-secret 
 **Type:** Directory
 
-Secrets of L2TP tunnels, by client address. See [PPP AAA](../../../authentication-authorization-accounting/ppp-aaa/) for the full guide.
+Secrets of L2TP tunnels, by client address. See [PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa) for the full guide.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="address" typ="alt { address: ipPrefix

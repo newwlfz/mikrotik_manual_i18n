@@ -8,8 +8,8 @@ A MACVLAN interface adds a virtual interface with its own MAC address on top of 
 interface. It shares the parent's Layer 2 segment, and its frames are not tagged. Use it to make
 one port appear as more than one host: an ISP that assigns an address per MAC, two DHCP client
 sessions on one link, or several PPPoE client sessions, each with its own MAC. For several VLANs
-over one port, use [VLAN](./vlan.md); to join segments at Layer 2, use
-[bridging](./index.md).
+over one port, use [VLAN](./docs/bridging-and-switching/vlan.md); to join segments at Layer 2, use
+[bridging](./docs/bridging-and-switching.md).
 
 A MACVLAN is configured like a physical interface: assign addresses and routes, or run a DHCP
 client or a PPPoE client on it. RouterOS generates the MAC address automatically when
@@ -158,4 +158,4 @@ VLAN: a VLAN interface adds an 802.1Q tag and separates broadcast domains, where
 a MAC address to the same segment.
 
 The menu and its arguments are described in the
-[`/interface/macvlan`](../../cli-reference/interface/macvlan/) CLI reference.
+[`/interface/macvlan`](./docs/cli-reference/interface/macvlan/) CLI reference.

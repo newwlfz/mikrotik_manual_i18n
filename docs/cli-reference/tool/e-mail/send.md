@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/e-mail/send"
 sidebar_position: 1
 title: "send"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/e-mail/send
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## tool/e-mail/send 
 **Type:** Command
 
-Sends one email message through the SMTP server in [`/tool/e-mail`](/docs/cli-reference/tool). Parameters given to the command override the server settings for this message. The result shows in `last-status` of `/tool/e-mail`. See [Email](../../../../system-information-and-utilities/e-mail/).
+Sends one email message through the SMTP server in [`/tool/e-mail`](/docs/cli-reference/tool/e-mail/docs/cli-reference/tool/e-mail). Parameters given to the command override the server settings for this message. The result shows in `last-status` of `/tool/e-mail`. See [Email](/docs/system-information-and-utilities).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="server" typ="alt { ipv6: ip6Addr

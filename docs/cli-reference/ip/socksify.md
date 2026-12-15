@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/socksify"
 sidebar_position: 24
 title: "socksify"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/socksify
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -13,7 +13,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 
 Service that forwards traffic redirected to it by a firewall NAT rule (`action=socksify`, typically in the `dstnat` chain) through an upstream SOCKS5 server. Changes to a record's properties apply after you disable and re-enable the record.
 
-See [Socksify](../../../network-management/socks/socksify/) for the full documentation.
+See [Socksify](/docs/cli-reference/ip/socksify) for the full documentation.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled (set by default)</ArgTableRow>

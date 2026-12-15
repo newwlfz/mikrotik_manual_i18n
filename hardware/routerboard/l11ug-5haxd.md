@@ -2,7 +2,7 @@
 title: "L11UG-5HaxD"
 slug: /l11ug-5haxd
 source: https://manual.mikrotik.com/hardware/l11ug-5haxd
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 ![L11UG-5HaxD](/img/ec8ebacd87b1d206.jpg)
@@ -125,7 +125,7 @@ The package includes the following accessories that come with the device:
 
 Connect and disconnect the antenna only when the device is turned off.
 
-See [Wireless Interface](/docs/wireless/abgn/wireless-interface) for configuration information.
+See [Wireless Interface](./docs/wireless/abgn/wireless-interface/) for configuration information.
 
 ## Compatible Enclosures
 

@@ -13,14 +13,14 @@ RouterOS uses VRFs in two ways:
 
 - VRF-lite: VRFs on one router, with static routes or routing protocols that run inside each VRF.
 - BGP/MPLS IP VPNs (L3VPN, [RFC 4364](https://www.rfc-editor.org/rfc/rfc4364)): PE routers exchange the routes of
-  their VRFs as VPNv4 routes over multi-protocol BGP, and forward the traffic over an [MPLS](../mpls/) network. Unlike
+  their VRFs as VPNv4 routes over multi-protocol BGP, and forward the traffic over an [MPLS](./docs/user-guides/routing-and-networking-protocols/mpls/) network. Unlike
   BGP VPLS, which carries Layer 2 frames, an L3VPN exchanges IP prefixes.
 
 BGP VPN also copies routes between VRFs on the same router, without a BGP session.
 
 ## Create a VRF
 
-A VRF is created in the [`/ip/vrf`](../../../cli-reference/ip/vrf/) menu with a name and a list of interfaces. Each
+A VRF is created in the [`/ip/vrf`](./docs/cli-reference/ip/vrf/) menu with a name and a list of interfaces. Each
 VRF gets a dynamic routing table with the same name and a virtual interface with the same name. The example creates
 two customer VRFs on a router whose `ether2` connects to the internet provider:
 
@@ -81,7 +81,7 @@ then add it to the VRF.
 :::warning
 The router's services stay in `main` (see the services section later on this page). A WinBox, SSH or web session through an
 interface you move into a VRF is cut, and you cannot connect through that interface again. Connect through another
-interface, or use [Safe Mode](../../../management-tools/console/#safe-mode), which undoes the change when the session is
+interface, or use [Safe Mode](./docs/management-tools/console/#safe-mode), which undoes the change when the session is
 lost.
 :::
 
@@ -98,7 +98,7 @@ Each VRF has its own routing table, which limits a router to 1024 VRFs.
 
 ## Add routes to a VRF
 
-Add a route to a VRF with the `routing-table` parameter of [`/ip/route`](../../../cli-reference/ip/route/). The
+Add a route to a VRF with the `routing-table` parameter of [`/ip/route`](./docs/cli-reference/ip/route/). The
 VRF's routing table exists only after the VRF is created: add the routes in a separate step, not in the same script
 as the VRF. In the same script, the route fails with `input does not match any value of routing-table`.
 
@@ -141,7 +141,7 @@ between VRFs (route leaking): see the route leaking examples later on this page.
 
 When the provider's gateway comes from a DHCP client, the client can add its default route to the VRF tables
 instead of `main`: set `default-route-tables=cust-a,cust-b` in
-[`/ip/dhcp-client`](../../../network-management/dhcp/client/). The default routes then use the gateway that the client
+[`/ip/dhcp-client`](./docs/network-management/dhcp/client/). The default routes then use the gateway that the client
 receives.
 
 ## Run services in a VRF
@@ -172,30 +172,30 @@ The services with VRF support and the parameter they use:
 
 | Service | Configuration |
 | :-- | :-- |
-| [BGP](../unicast/bgp/understanding-bgp/) | `/routing/bgp/template/add name=bgp-template1 vrf=vrf1``/routing/bgp/vpls/add name=bgp-vpls1 site-id=10 vrf=vrf1``/routing/bgp/vpn/add instance=bgp1 vrf=vrf1 ...` |
-| [DHCP relay](../../../network-management/dhcp/relay/) | `/ip/dhcp-relay/add dhcp-server-vrf=vrf1 ...`Not needed when the DHCP server is in the same VRF as the client. |
-| [DNS](../../../network-management/dns/) | `/ip/dns/set vrf=vrf1` sets the VRF where the router listens for DNS queries.`/ip/dns/set servers=8.8.8.8@vrf1` sets the VRF used to reach an upstream server. |
-| [Email](../../../system-information-and-utilities/e-mail/) | `/tool/e-mail/set server=192.168.88.1 vrf=vrf1` |
-| [EoIP](../../../virtual-private-networks/eoip/) | `/interface/eoip/add remote-address=192.168.1.1@vrf1 tunnel-id=1` |
-| [Fetch](../../../system-information-and-utilities/fetch/) | `/tool/fetch address=192.168.1.2@vrf1 mode=ftp src-path=file.txt` |
-| [GRE](../../../virtual-private-networks/gre/) | `/interface/gre/add remote-address=192.168.1.1@vrf1` |
-| [IP services](../../../system-information-and-utilities/services/) | `/ip/service/set ftp vrf=vrf1`Each service in `/ip/service` has its own `vrf`: `ftp`, `ssh`, `telnet`, `www`, `www-ssl`, `winbox`, `api`, `api-ssl` and `reverse-proxy`. |
-| [IPIP](../../../virtual-private-networks/ipip/) | `/interface/ipip/add remote-address=192.168.1.1@vrf1` |
-| [L2TP client](../../../virtual-private-networks/l2tp/) | `/interface/l2tp-client/add connect-to=192.168.88.1@vrf1 name=l2tp-out1 user=l2tp-client` |
-| [L2TP-ether](../../../virtual-private-networks/l2tp/) | `/interface/l2tp-ether/add connect-to=192.168.2.2@vrf1` |
-| [MPLS LDP](../mpls/ldp/) | `/mpls/ldp/add afi=ip vrf=vrf1 lsr-id=192.168.1.1` |
-| [Netwatch](../../../diagnostics-monitoring-and-troubleshooting/netwatch/) | `/tool/netwatch/add host=192.168.88.1@vrf1`The probe target accepts `@vrf`. The `dns` probe's `dns-server` field does not. Use a VRF-qualified upstream server in `/ip/dns`. |
-| [NTP](../../../system-information-and-utilities/ntp/) | `/system/ntp/client/set vrf=vrf1``/system/ntp/server/set vrf=vrf1` |
-| [OpenVPN server and client](../../../virtual-private-networks/openvpn/) | `/interface/ovpn-client/add connect-to=192.168.1.1@vrf1`The OpenVPN server has a `vrf` parameter in `/interface/ovpn-server/server`. |
-| [OSPF](../unicast/ospf/) | `/routing/ospf/instance/add name=ospf-instance-1 vrf=vrf1` |
-| [Ping](../../../diagnostics-monitoring-and-troubleshooting/ping/) | `/ping 192.168.88.1 vrf=vrf1` |
-| [RADIUS](../../../authentication-authorization-accounting/radius/) | `/radius/add address=192.168.88.1@vrf1``/radius/incoming/set vrf=vrf1` |
-| [Remote logging](../../../diagnostics-monitoring-and-troubleshooting/log/) | `/system/logging/action/add name=remote1 target=remote remote=192.168.1.1 vrf=vrf1` |
-| [RIP](../unicast/rip/) | `/routing/rip/instance/add name=rip-instance-1 vrf=vrf1` |
-| [RPKI](../unicast/rpki/) | `/routing/rpki/add group=rpki1 address=192.168.1.2 port=323 vrf=vrf1` |
-| [SNMP](../../../diagnostics-monitoring-and-troubleshooting/snmp/) | `/snmp/set vrf=vrf1` |
-| [SSTP client](../../../virtual-private-networks/sstp/) | `/interface/sstp-client/add connect-to=192.168.1.1@vrf1` |
-| [VXLAN](../../../bridging-and-switching/vxlan/) | `/interface/vxlan/add vni=10 vtep-vrf=vrf1 port=8472`VXLAN interfaces with different `vtep-vrf` values need different UDP ports. |
+| [BGP](./docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/) | `/routing/bgp/template/add name=bgp-template1 vrf=vrf1``/routing/bgp/vpls/add name=bgp-vpls1 site-id=10 vrf=vrf1``/routing/bgp/vpn/add instance=bgp1 vrf=vrf1 ...` |
+| [DHCP relay](./docs/network-management/dhcp/relay/) | `/ip/dhcp-relay/add dhcp-server-vrf=vrf1 ...`Not needed when the DHCP server is in the same VRF as the client. |
+| [DNS](./docs/network-management/dns/) | `/ip/dns/set vrf=vrf1` sets the VRF where the router listens for DNS queries.`/ip/dns/set servers=8.8.8.8@vrf1` sets the VRF used to reach an upstream server. |
+| [Email](./docs/system-information-and-utilities/e-mail/) | `/tool/e-mail/set server=192.168.88.1 vrf=vrf1` |
+| [EoIP](./docs/virtual-private-networks/eoip/) | `/interface/eoip/add remote-address=192.168.1.1@vrf1 tunnel-id=1` |
+| [Fetch](./docs/system-information-and-utilities/fetch/) | `/tool/fetch address=192.168.1.2@vrf1 mode=ftp src-path=file.txt` |
+| [GRE](./docs/virtual-private-networks/gre/) | `/interface/gre/add remote-address=192.168.1.1@vrf1` |
+| [IP services](./docs/system-information-and-utilities/services/) | `/ip/service/set ftp vrf=vrf1`Each service in `/ip/service` has its own `vrf`: `ftp`, `ssh`, `telnet`, `www`, `www-ssl`, `winbox`, `api`, `api-ssl` and `reverse-proxy`. |
+| [IPIP](./docs/virtual-private-networks/ipip/) | `/interface/ipip/add remote-address=192.168.1.1@vrf1` |
+| [L2TP client](./docs/virtual-private-networks/l2tp/) | `/interface/l2tp-client/add connect-to=192.168.88.1@vrf1 name=l2tp-out1 user=l2tp-client` |
+| [L2TP-ether](./docs/virtual-private-networks/l2tp/) | `/interface/l2tp-ether/add connect-to=192.168.2.2@vrf1` |
+| [MPLS LDP](./docs/user-guides/routing-and-networking-protocols/mpls/ldp/) | `/mpls/ldp/add afi=ip vrf=vrf1 lsr-id=192.168.1.1` |
+| [Netwatch](./docs/diagnostics-monitoring-and-troubleshooting/netwatch/) | `/tool/netwatch/add host=192.168.88.1@vrf1`The probe target accepts `@vrf`. The `dns` probe's `dns-server` field does not. Use a VRF-qualified upstream server in `/ip/dns`. |
+| [NTP](./docs/system-information-and-utilities/ntp/) | `/system/ntp/client/set vrf=vrf1``/system/ntp/server/set vrf=vrf1` |
+| [OpenVPN server and client](./docs/virtual-private-networks/openvpn/) | `/interface/ovpn-client/add connect-to=192.168.1.1@vrf1`The OpenVPN server has a `vrf` parameter in `/interface/ovpn-server/server`. |
+| [OSPF](./docs/user-guides/routing-and-networking-protocols/unicast/ospf/) | `/routing/ospf/instance/add name=ospf-instance-1 vrf=vrf1` |
+| [Ping](./docs/diagnostics-monitoring-and-troubleshooting/ping/) | `/ping 192.168.88.1 vrf=vrf1` |
+| [RADIUS](./docs/authentication-authorization-accounting/radius/) | `/radius/add address=192.168.88.1@vrf1``/radius/incoming/set vrf=vrf1` |
+| [Remote logging](./docs/diagnostics-monitoring-and-troubleshooting/log/) | `/system/logging/action/add name=remote1 target=remote remote=192.168.1.1 vrf=vrf1` |
+| [RIP](./docs/user-guides/routing-and-networking-protocols/unicast/rip/) | `/routing/rip/instance/add name=rip-instance-1 vrf=vrf1` |
+| [RPKI](./docs/user-guides/routing-and-networking-protocols/unicast/rpki/) | `/routing/rpki/add group=rpki1 address=192.168.1.2 port=323 vrf=vrf1` |
+| [SNMP](./docs/diagnostics-monitoring-and-troubleshooting/snmp/) | `/snmp/set vrf=vrf1` |
+| [SSTP client](./docs/virtual-private-networks/sstp/) | `/interface/sstp-client/add connect-to=192.168.1.1@vrf1` |
+| [VXLAN](./docs/bridging-and-switching/vxlan/) | `/interface/vxlan/add vni=10 vtep-vrf=vrf1 port=8472`VXLAN interfaces with different `vtep-vrf` values need different UDP ports. |
 
 ## Match VRF traffic in the firewall
 
@@ -463,7 +463,7 @@ the `forward` chain, with the VRF interface (`cust-a`) in `in-interface` or `out
 
 ### Dynamic leaking with BGP VPN
 
-[`/routing/bgp/vpn`](../../../cli-reference/routing/bgp/vpn/) exports the routes of a VRF with an export route target
+[`/routing/bgp/vpn`](./docs/cli-reference/routing/bgp/vpn/) exports the routes of a VRF with an export route target
 and imports the routes whose route target is in its import list. On one router this copies routes between VRFs
 without a BGP session. A BGP VPN needs a BGP instance. This example replaces the static routes of the previous
 example and leaks the connected IPv4 and IPv6 networks of the two VRFs:
@@ -541,7 +541,7 @@ own VRF. The host in `cust-b` reaches both the host and the router's address in 
 
 In this example, an MPLS backbone of two provider edge routers (PE1 and PE2) connects the two sites of the
 customer `cust-one`, CE1 and CE2. The links from the PEs to the customer routers are in the `cust-one` VRF. The
-PEs run [LDP](../mpls/ldp/) on the backbone link and exchange the VRF routes as VPNv4 routes over iBGP between their
+PEs run [LDP](./docs/user-guides/routing-and-networking-protocols/mpls/ldp/) on the backbone link and exchange the VRF routes as VPNv4 routes over iBGP between their
 loopback addresses.
 
 ```mermaid
@@ -624,7 +624,7 @@ add name=cust-one instance=bgp1 vrf=cust-one \
 ```
 
 In this example, a static route to the other PE's loopback address replaces an IGP. In a larger backbone, run
-[OSPF](../unicast/ospf/) or another IGP between the PEs and the P routers, as on the [LDP](../mpls/ldp/) page. Each PE
+[OSPF](./docs/user-guides/routing-and-networking-protocols/unicast/ospf/) or another IGP between the PEs and the P routers, as on the [LDP](./docs/user-guides/routing-and-networking-protocols/mpls/ldp/) page. Each PE
 uses its own route distinguisher (one per site, explained later on this page), and both use the same route target 1.1.1.1:111, so each PE imports the other PE's `cust-one` routes.
 
 ### Check the MPLS VPN
@@ -704,7 +704,7 @@ CE1 no longer reaches CE2.
 
 A customer network can be connected to more than one PE, for example a site with two uplinks. In this example, the
 network 10.12.0.0/24 is connected to PE1 (`ether5`, 10.12.0.1) and to PE2 (10.12.0.2), both in `cust-one`. The
-[route distinguisher](../route-distinguisher-and-route-target/) can be assigned in two ways:
+[route distinguisher](./docs/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target/) can be assigned in two ways:
 
 - Per customer: the VPN has the same route distinguisher on every PE.
 - Per site: each PE uses its own route distinguisher for the VPN.
@@ -778,7 +778,7 @@ Ab afi=vpnv4 contribution=active dst-address=10.12.0.0/24&1.1.1.2:111
    .origin=incomplete debug.fwp-ptr=0x202825A0
 ```
 
-To influence which of the routes is used, see [route selection and filtering](../route-selection-and-filtering/).
+To influence which of the routes is used, see [route selection and filtering](./docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering/).
 
 The next section adds a second customer whose VPN imports `cust-one`. Before you continue, remove the shared network
 from `cust-one` on both PEs:
@@ -1003,12 +1003,12 @@ the VRF's ports, and the gateway of routes that BGP VPN imports from another VRF
 ### Hardware offloading
 
 On devices with L3 hardware offloading, VRF routes can be offloaded: see
-[Hardware-offloaded VRF](../../../bridging-and-switching/l3-hardware-offloading/#hardware-offloaded-vrf).
+[Hardware-offloaded VRF](./docs/bridging-and-switching/l3-hardware-offloading/#hardware-offloaded-vrf).
 
 ## References
 
 - [RFC 4364: BGP/MPLS IP Virtual Private Networks (VPNs)](https://www.rfc-editor.org/rfc/rfc4364)
 - Luc De Ghein, *MPLS Fundamentals*, chapter 7, Cisco Press, 2006.
 
-For all properties, see the CLI reference of [`/ip/vrf`](../../../cli-reference/ip/vrf/) and
-[`/routing/bgp/vpn`](../../../cli-reference/routing/bgp/vpn/).
+For all properties, see the CLI reference of [`/ip/vrf`](./docs/cli-reference/ip/vrf/) and
+[`/routing/bgp/vpn`](./docs/cli-reference/routing/bgp/vpn/).

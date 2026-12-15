@@ -6,7 +6,7 @@ tags:
   - 'chr'
   - 'virtualization'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Cloud Hosted Router (CHR) is the edition of RouterOS that runs as a virtual machine or a cloud
@@ -92,7 +92,7 @@ hypervisor. Avoid the emulated E1000 adapter when the hypervisor offers a paravi
 one (virtio-net on KVM, vmxnet3 on VMware, the synthetic adapter on Hyper-V): those adapters
 perform better.
 
-In RouterOS v7, [Fast Path](../../../../firewall-and-quality-of-service/packet-flow-in-routeros/)
+In RouterOS v7, [Fast Path](/docs/firewall-and-quality-of-service/packet-flow-in-routeros)
 is supported with the vmxnet3 and virtio-net adapters. RouterOS v6 CHR does not support Fast Path.
 
 ## First login
@@ -121,5 +121,5 @@ Check the license level with `/system/license/print`. A new CHR shows `level: fr
 ```
 
 To start a 60-day trial of a paid level or to activate a purchased license, run
-[`/system/license/renew`](../../../../cli-reference/system/license/renew/) with your MikroTik
+[`/system/license/renew`](/docs/cli-reference/system/license/renew) with your MikroTik
 account (see [CHR licensing](/docs/getting-started/routeros-licensing/chr/chr-licensing)).

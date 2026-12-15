@@ -8,7 +8,7 @@ tags:
   - 'bfifo'
   - 'queues'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/pfifo-bfifo
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 A first-in, first-out (FIFO) queue sends packets in the order in which they arrive. When the queue is full, it drops every new packet until there is space again. A FIFO queue does not separate devices or connections.
@@ -108,6 +108,6 @@ Columns: INTERFACE, QUEUE, ACTIVE-QUEUE
 
 ## Read more
 
-- [Queue types](/docs/firewall-and-quality-of-service/queues) - all kinds and the default queue types.
+- [Queue types](/docs/firewall-and-quality-of-service/queues/queue-types) - all kinds and the default queue types.
 - [Queue size](/docs/firewall-and-quality-of-service/queues/queue-size) - the effect of the queue size on a rate limit.
-- [`/queue/type` CLI reference](../../../../cli-reference/queue/type/) - all properties.
+- [`/queue/type` CLI reference](/docs/cli-reference/queue/type) - all properties.

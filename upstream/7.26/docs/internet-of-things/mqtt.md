@@ -14,7 +14,7 @@ MQTT is an open OASIS and ISO standard lightweight, publish-subscribe network pr
 - An MQTT broker → a server where the data is stored.
 - An MQTT subscriber → a device that reads/monitors the data published on the server.
 
-RouterOS can act as an MQTT publisher and subscriber (starting with **7.11beta2**). You can also run an MQTT broker/server via the [container](../../containers/index.md) feature. For Mosquitto MQTT broker configuration visit the [link here](../../containers/user-guides/container-mosquitto-mqtt-server.md).
+RouterOS can act as an MQTT publisher and subscriber (starting with **7.11beta2**). You can also run an MQTT broker/server via the [container](./docs/containers.md) feature. For Mosquitto MQTT broker configuration visit the [link here](./docs/containers/user-guides/container-mosquitto-mqtt-server.md).
 
 You can find application examples for MQTT publish scenarios below:
 
@@ -22,7 +22,7 @@ a) [MQTT/HTTPS example with AWS cloud platform](https://help.mikrotik.com/docs/p
 
 b) [MQTT example with Azure cloud platform](https://help.mikrotik.com/docs/display/UM/MQTT+and+Azure+configuration)
 
-c) [MQTT and ThingsBoard configuration](./mqtt-and-thingsboard-configuration.md)
+c) [MQTT and ThingsBoard configuration](./docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md)
 
 Please note that AWS and Azure examples (scripts) showcase publishing Bluetooth tag data. Currently, only the [KNOT](https://mikrotik.com/product/knot) has a Bluetooth chip built-in.
 
@@ -60,12 +60,12 @@ Configurable properties are shown below:
 | :-- | :-- |
 | **address** (*IP\|hostname*; Default: ) | IP address or hostname of the broker. |
 | **auto-connect** (*yes \| no*; Default: **no**) | When enabled, after the connection with the MQTT broker goes down/gets interrupted, RouterOS will try to re-establish the connection over and over again. |
-| **certificate** (*string*; Default: ) | [Certificate from certificate store](../../authentication-authorization-accounting/certificates.md) that is going to be used for the SSL connection. |
+| **certificate** (*string*; Default: ) | [Certificate from certificate store](./docs/authentication-authorization-accounting/certificates.md) that is going to be used for the SSL connection. |
 | **client-id** (*string*; Default: ) | A unique ID used for the connection. The broker uses this ID to identify the client. |
 | **keep-alive** (*integer:30..64800*; Default: **60**) | A parameter that defines the time (in seconds), after which the client should "ping" the MQTT broker that it is "alive", to ensure the connection stays ongoing. This value should be set according to MQTT broker settings. |
 | **name** (*string*; Default: ) | Descriptive name of the broker. |
-| **parallel-scripts-limit**(*integer:3..1000;* Default: off) | A parameter that defines how many scripts the [on-message](#subscriptions) feature for this broker is allowed to run at the exact same time. Can be useful to reduce CPU, in cases when a large number of messages are constantly published. |
-| **password** (*string*; Default: ) *[sensitive](../../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | Password for the broker (if required by the broker). |
+| **parallel-scripts-limit**(*integer:3..1000;* Default: off) | A parameter that defines how many scripts the [on-message](./docs/internet-of-things/mqtt/#subscriptions) feature for this broker is allowed to run at the exact same time. Can be useful to reduce CPU, in cases when a large number of messages are constantly published. |
+| **password** (*string*; Default: ) *[sensitive](./docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | Password for the broker (if required by the broker). |
 | **port** (*integer:*0..4294967295**; Default: **1883**) | Network port used by the broker. |
 | **ssl** (*yes \| no*; Default: **no**) | Secure Socket Layer configuration. |
 | **username** (*string*; Default: ) | Username for the broker (if required by the broker). |
@@ -181,9 +181,9 @@ And, if you subscribe to `topic="my/test/+"`, you will be able to receive messag
 
 **Sub-menu:** `/iot/mqtt/subscriptions`
 
-This section is used to manage already-added subscriptions (that were previously added via the [Subscribe](./index.md#subscribe) section).
+This section is used to manage already-added subscriptions (that were previously added via the [Subscribe](./docs/internet-of-things/mqtt.md#subscribe) section).
 
-It has the same properties as the [Subscribe](./index.md#subscribe) section.
+It has the same properties as the [Subscribe](./docs/internet-of-things/mqtt.md#subscribe) section.
 
 :::info
 Starting with **v7.12beta9**, this menu allows you to add the "**on-message**" setting to your subscriptions.
@@ -191,7 +191,7 @@ Starting with **v7.12beta9**, this menu allows you to add the "**on-message**" s
 
 | Property | Description |
 | :-- | :-- |
-| **on-message** (*string*; Default: ) | Configure a [script](../../developer-guides/scripting/index.md) that will be automatically initiated/run whenever a new message is received in the subscribed topic. |
+| **on-message** (*string*; Default: ) | Configure a [script](./docs/developer-guides/scripting.md) that will be automatically initiated/run whenever a new message is received in the subscribed topic. |
 
 To check already subscribed topics, issue the command:
 
@@ -223,7 +223,7 @@ To clear stored messages, issue the command:
 /iot/mqtt/subscriptions/recv/clear
 ```
 
-To run a [script](../../developer-guides/scripting/index.md) (for example, a basic "log" script) whenever any new message appears in the subscribed topic, you can use the `on-message` feature:
+To run a [script](./docs/developer-guides/scripting.md) (for example, a basic "log" script) whenever any new message appears in the subscribed topic, you can use the `on-message` feature:
 
 ```ros
 /iot/mqtt/subscriptions/set on-message={:log info "Got data {$msgData} from topic {$msgTopic}"} broker=broker 0
@@ -234,7 +234,7 @@ The script can use **$msgData** and **$msgTopic** variables. **$msgData** define
 :::note
 
 - **$msgData** and **$msgTopic** variables will not work when used in the "**System>Script**" section-created scripts, meaning, they will not work inside "/iot/mqtt/subscriptions/set **on-message=\{`/system/script/run` x}**" added scripts. Both variables will work only when they are used inside the "**on-message=\{}**" written script, like, for example, "**on-message=\{:log info "Got data \{$msgData} from topic \{$msgTopic}"}**".
-- The same applies to [global](../../developer-guides/scripting/index.md#scopes) variable usage. If there are global variables that are "generated" using other scripts (variables that appear under the System>Script>Environment section), they will not work inside the "on-message" script.
+- The same applies to [global](./docs/developer-guides/scripting.md#scopes) variable usage. If there are global variables that are "generated" using other scripts (variables that appear under the System>Script>Environment section), they will not work inside the "on-message" script.
 
 :::
 
@@ -245,7 +245,7 @@ After you publish a new MQTT message to the subscribed topic, a new log entry sh
 10:19:15 script,info Got data {test-message} from topic {my/test/topic}
 ```
 
-A second example shows how to run a script whenever a specific message (keywords from the message) appears. To achieve a scenario where we want to run a script only when the MQTT message has specific content or a keyword, we can utilize the **if** [condition statement](../../developer-guides/scripting/index.md#conditional-statement):
+A second example shows how to run a script whenever a specific message (keywords from the message) appears. To achieve a scenario where we want to run a script only when the MQTT message has specific content or a keyword, we can utilize the **if** [condition statement](./docs/developer-guides/scripting.md#conditional-statement):
 
 ```ros
 /iot/mqtt/subscriptions/set 0 on-message={:if ($msgData~"\\{\"test\":\"123\"\\}") do={:log info "Got data {$msgData} from topic {$msgTopic}"}}
@@ -309,7 +309,7 @@ An example of unsubscribing from the broker and the topic is shown below:
 
 ## Publishing RouterOS statistics using scripts
 
-You can also use [scripts](../../developer-guides/scripting/index.md) to structure MQTT messages that contain RouterOS statistics. Then, you can apply the [scheduler](../../system-information-and-utilities/scheduler.md) to run the script whenever you like.
+You can also use [scripts](./docs/developer-guides/scripting.md) to structure MQTT messages that contain RouterOS statistics. Then, you can apply the [scheduler](./docs/system-information-and-utilities/scheduler.md) to run the script whenever you like.
 
 For example, you can run a script like [mqttpublish.rsc](pathname:///assets/200573055_mqttpublish.rsc) (copy the content of the RouterOS code shown below into a new terminal and press <kbd>Enter</kbd>):
 

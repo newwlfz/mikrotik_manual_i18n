@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/dns"
 title: "dns"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dns
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/dns 
 **Type:** Settings Directory
 
-Settings of the DNS resolver and cache. The router uses them for its own lookups and, with `allow-remote-requests=yes`, answers DNS queries from clients. A change in this menu takes effect at once; a query that arrives at that moment can stay unanswered, and the client sends it again. The cache is kept. For an overview and examples, see [DNS](../../../network-management/dns/).
+Settings of the DNS resolver and cache. The router uses them for its own lookups and, with `allow-remote-requests=yes`, answers DNS queries from clients. A change in this menu takes effect at once; a query that arrives at that moment can stay unanswered, and the client sends it again. The cache is kept. For an overview and examples, see [DNS](/docs/cli-reference/ip/dns).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="servers" typ="multi { servers: address (flags=46v)

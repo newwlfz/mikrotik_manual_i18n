@@ -4,7 +4,7 @@
 
 # Faster DeepSeek V4.1 Flash with spark-ds41f
 
-[spark-ds41f](https://github.com/christopherowen/spark-ds41f) is an open-source project that tunes vLLM for DeepSeek V4.1 Flash on DGX Spark units: its own GPU kernels, larger prompt batches, and an RDMA data exchange over both interfaces of each unit's port. On the same four units and switches, it reads long prompts 2.5 to 3 times faster than the server of the [DeepSeek V4.1 Flash walkthrough](../deepseek-v4-1-flash/) and generates text about a fifth faster. It suits a team that wants the most from its units and accepts a more complex setup:
+[spark-ds41f](https://github.com/christopherowen/spark-ds41f) is an open-source project that tunes vLLM for DeepSeek V4.1 Flash on DGX Spark units: its own GPU kernels, larger prompt batches, and an RDMA data exchange over both interfaces of each unit's port. On the same four units and switches, it reads long prompts 2.5 to 3 times faster than the server of the [DeepSeek V4.1 Flash walkthrough](./docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash/) and generates text about a fifth faster. It suits a team that wants the most from its units and accepts a more complex setup:
 
 - **No ready-made image:** you build the image on unit 1 from source and copy it to the other units. The build downloads pinned components from GitHub, PyPI, NVIDIA and download.pytorch.org.
 - **Changes to every unit:** one user account with passwordless SSH and `sudo` on all four units, and units that start without a desktop session.
@@ -14,9 +14,9 @@ The project's [setup guide](https://github.com/christopherowen/spark-ds41f/blob/
 
 ## What you need
 
-The four units, the switch and the network settings of the [walkthrough](../deepseek-v4-1-flash/#what-you-need). The units keep the network configuration of the [CRS504](../#connect-four-units-to-a-crs504-at-100-gbits) or [CRS804](../#connect-four-units-to-a-crs804-at-200-gbits-with-pfc) example.
+The four units, the switch and the network settings of the [walkthrough](./docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash/#what-you-need). The units keep the network configuration of the [CRS504](./docs/bridging-and-switching/user-guides/nvidia-dgx-spark/#connect-four-units-to-a-crs504-at-100-gbits) or [CRS804](./docs/bridging-and-switching/user-guides/nvidia-dgx-spark/#connect-four-units-to-a-crs804-at-200-gbits-with-pfc) example.
 
-spark-ds41f gains most from the CRS804. At 200 Gbit/s it reads long prompts about 13% faster than at 100 Gbit/s, and through the switch it reaches the speed the project publishes for four units on direct cables. While it reads a prompt, every unit sends to all the others at once; the PFC and ECN settings of the CRS804 example carry these bursts without packet loss. [Speed with spark-ds41f](#speed-with-spark-ds41f) has the measurements.
+spark-ds41f gains most from the CRS804. At 200 Gbit/s it reads long prompts about 13% faster than at 100 Gbit/s, and through the switch it reaches the speed the project publishes for four units on direct cables. While it reads a prompt, every unit sends to all the others at once; the PFC and ECN settings of the CRS804 example carry these bursts without packet loss. [Speed with spark-ds41f](./docs/bridging-and-switching/user-guides/nvidia-dgx-spark/spark-ds41f/#speed-with-spark-ds41f) has the measurements.
 
 ## Configure spark-ds41f for the switch
 
@@ -120,7 +120,7 @@ find . -type f -not -path "./.cache/*" -not -name chat_template.jinja \
 
 The links take no disk space. They need the model folder and the home folder on the same file system, as on DGX OS.
 
-Stop the walkthrough's server as described in [Keep the server running](../deepseek-v4-1-flash/#keep-the-server-running), and start this one on unit 1:
+Stop the walkthrough's server as described in [Keep the server running](./docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash/#keep-the-server-running), and start this one on unit 1:
 
 ```bash
 cd ~/projects/spark-ds41f
@@ -133,7 +133,7 @@ The server answers at the same address and port, with the same model name and ke
 
 ## Speed with spark-ds41f
 
-The following examples use the same tests as the walkthrough's [results](../deepseek-v4-1-flash/#example-results), on the CRS504 and the CRS804:
+The following examples use the same tests as the walkthrough's [results](./docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash/#example-results), on the CRS504 and the CRS804:
 
 | | Walkthrough server | spark-ds41f |
 | :-- | --: | --: |
@@ -154,6 +154,6 @@ The following examples use the same tests as the walkthrough's [results](../deep
 
 ## Read more
 
-- [NVIDIA DGX Spark clusters](../): switch and unit configuration
-- [DeepSeek V4.1 Flash for a small team](../deepseek-v4-1-flash/)
-- [Troubleshoot the network](../#troubleshoot)
+- [NVIDIA DGX Spark clusters](./docs/bridging-and-switching/user-guides/nvidia-dgx-spark/): switch and unit configuration
+- [DeepSeek V4.1 Flash for a small team](./docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash/)
+- [Troubleshoot the network](./docs/bridging-and-switching/user-guides/nvidia-dgx-spark/#troubleshoot)

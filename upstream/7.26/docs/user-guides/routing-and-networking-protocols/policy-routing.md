@@ -16,7 +16,7 @@ RouterOS provides these components for policy routing:
 
 A router can have multiple routing tables, each with its own routes for the same destination and different gateways.
 
-See and configure tables in the [`/routing/table`](../../../cli-reference/routing/table/) menu.
+See and configure tables in the [`/routing/table`](./docs/cli-reference/routing/table/) menu.
 
 By default, RouterOS has only the **main** routing table:
 
@@ -51,10 +51,10 @@ As 8.8.8.8/32   172.16.2.1  ip   myTable        1     30  10  172.16.2.1%ether2
 
 The previous configuration alone does not send any traffic to the new table. RouterOS provides two options:
 
-- Firewall mangle gives more control over the criteria used to steer traffic, such as per-connection or per-packet balancing. For examples, see [Firewall Marking](../../../firewall-and-quality-of-service/firewall/mangle/).
+- Firewall mangle gives more control over the criteria used to steer traffic, such as per-connection or per-packet balancing. For examples, see [Firewall Marking](./docs/firewall-and-quality-of-service/firewall/mangle/).
 - Routing rules have a basic set of parameters for steering traffic quickly. This example uses routing rules.
 
-Do not use both methods at the same time unless necessary. If mangle and routing rules are used together, mangle has the higher priority with the default [`policy-rules`](../../../cli-reference/routing/settings/) order: traffic that a mangle rule marks for a table that can resolve it never reaches the routing rules. The order can be [changed](../routing-decision/#routing-table-lookup).
+Do not use both methods at the same time unless necessary. If mangle and routing rules are used together, mangle has the higher priority with the default [`policy-rules`](./docs/cli-reference/routing/settings/) order: traffic that a mangle rule marks for a table that can resolve it never reaches the routing rules. The order can be [changed](./docs/user-guides/routing-and-networking-protocols/routing-decision/#routing-table-lookup).
 
 :::warning
 Routing table count is limited to 4096 unique tables.
@@ -89,7 +89,7 @@ Routing rules can also act as a basic firewall. For example, to block a customer
 
 ## Example: Send one device through a second WAN
 
-The router has two internet connections: WAN1 on ether1, with the default route from its DHCP client, and WAN2 on ether2, with the gateway 10.20.0.1. All devices on the LAN, 192.168.88.0/24, use WAN1, except 192.168.88.50, which must use WAN2. Give the device a fixed address, so the rule keeps matching it (see [Give a device a fixed address](../../../network-management/dhcp/server/#give-a-device-a-fixed-address)).
+The router has two internet connections: WAN1 on ether1, with the default route from its DHCP client, and WAN2 on ether2, with the gateway 10.20.0.1. All devices on the LAN, 192.168.88.0/24, use WAN1, except 192.168.88.50, which must use WAN2. Give the device a fixed address, so the rule keeps matching it (see [Give a device a fixed address](./docs/network-management/dhcp/server/#give-a-device-a-fixed-address)).
 
 1. Create a routing table with a default route through WAN2. With `check-gateway=ping`, the route becomes inactive when the gateway stops answering:
 

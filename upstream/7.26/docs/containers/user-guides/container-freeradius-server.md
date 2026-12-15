@@ -8,13 +8,13 @@
 
 With containers, RouterOS can run servers that would otherwise need a separate device or machine on your network.
 
-[RADIUS](../../authentication-authorization-accounting/radius.md) (Remote Authentication Dial-In User Service) lets RouterOS check user names and passwords against a central server, for example for [PPP](../../mobile-networking/ppp.md), [PPPoE](../../virtual-private-networks/pppoe/index.md), [L2TP](../../virtual-private-networks/l2tp/index.md), HotSpot and router logins. This guide runs the [FreeRADIUS](https://www.freeradius.org/) server in a container on the router, adds one user, and logs in to the router with it.
+[RADIUS](./docs/authentication-authorization-accounting/radius.md) (Remote Authentication Dial-In User Service) lets RouterOS check user names and passwords against a central server, for example for [PPP](./docs/mobile-networking/ppp.md), [PPPoE](./docs/virtual-private-networks/pppoe.md), [L2TP](./docs/virtual-private-networks/l2tp.md), HotSpot and router logins. This guide runs the [FreeRADIUS](https://www.freeradius.org/) server in a container on the router, adds one user, and logs in to the router with it.
 
 The image is [freeradius/freeradius-server on Docker Hub](https://hub.docker.com/r/freeradius/freeradius-server). Check its [tags](https://hub.docker.com/r/freeradius/freeradius-server/tags) for the architectures it is available for; the `alpine` tags are smaller and use other configuration paths than this guide.
 
 ## Summary
 
-Read the [container](../../) guide first, especially the [disclaimer](../../#disclaimer) and the [requirements](../../#requirements): the `container` package must be installed and containers enabled in device-mode.
+Read the [container](./docs/containers/) guide first, especially the [disclaimer](./docs/containers/#disclaimer) and the [requirements](./docs/containers/#requirements): the `container` package must be installed and containers enabled in device-mode.
 
 The image takes about 90 MB to download and more after extraction, so this example extracts it to an external disk, `disk1`.
 
@@ -52,7 +52,7 @@ If the container needs internet access, add NAT for its outgoing traffic:
 
 ### Image
 
-This example downloads the image from Docker Hub (see [Registry](../../#registry)); you can also import it from a [.tar](../../#option-b-import-image-from-pc) file. Set the directory where the downloaded image is extracted:
+This example downloads the image from Docker Hub (see [Registry](./docs/containers/#registry)); you can also import it from a [.tar](./docs/containers/#option-b-import-image-from-pc) file. Set the directory where the downloaded image is extracted:
 
 ```routeros
 /container/config/set tmpdir=disk1/pull
@@ -76,7 +76,7 @@ RouterOS downloads and extracts the image. Check the progress with `/container/p
 /container/start [find where name=freeradius]
 ```
 
-With container logging enabled, the [log](../../diagnostics-monitoring-and-troubleshooting/log/index.md) shows the server start (`/log/print where topics~"container"`, some lines left out):
+With container logging enabled, the [log](./docs/diagnostics-monitoring-and-troubleshooting/log.md) shows the server start (`/log/print where topics~"container"`, some lines left out):
 
 ```text
 2026-11-24 07:11:43 container,info,debug freeradius: FreeRADIUS Version 3.2.10 
@@ -87,7 +87,7 @@ With container logging enabled, the [log](../../diagnostics-monitoring-and-troub
 
 ## Server configuration
 
-The server's configuration files are in the container's root directory, under `disk1/freeradius/etc/freeradius`. Download them with SFTP (the SSH [service](../../system-information-and-utilities/services.md) must be enabled), edit them, and upload them back. This guide changes two files:
+The server's configuration files are in the container's root directory, under `disk1/freeradius/etc/freeradius`. Download them with SFTP (the SSH [service](./docs/system-information-and-utilities/services.md) must be enabled), edit them, and upload them back. This guide changes two files:
 
 - `clients.conf` - the RADIUS clients (devices such as the router) that may send requests to the server;
 - `mods-config/files/authorize` - the users.
@@ -191,7 +191,7 @@ Columns: NAME, VIA, GROUP
 0 R bob   ssh  read 
 ```
 
-The `R` flag shows that RADIUS authenticated the session. `bob` has the group `read`, the `default-group` of `/user/aaa`, because the server does not send a group for this user. See [Log in to the router with RADIUS accounts](../../authentication-authorization-accounting/radius.md#log-in-to-the-router-with-radius-accounts) for how to set the group on the server, and what to keep in mind when RADIUS accounts can log in to the router.
+The `R` flag shows that RADIUS authenticated the session. `bob` has the group `read`, the `default-group` of `/user/aaa`, because the server does not send a group for this user. See [Log in to the router with RADIUS accounts](./docs/authentication-authorization-accounting/radius.md#log-in-to-the-router-with-radius-accounts) for how to set the group on the server, and what to keep in mind when RADIUS accounts can log in to the router.
 
 The container log shows the request and the answer:
 
@@ -223,6 +223,6 @@ The password is wrong; the server rejects the login:
  2026-11-24 07:12:56 container,info,debug freeradius: (7) Sent Access-Reject Id 5 from 172.20.0.2:1812 to 172.20.0.1:52158 length 121
 ```
 
-For more checks on the router side, see [Check and troubleshoot](../../authentication-authorization-accounting/radius.md#check-and-troubleshoot) on the RADIUS page.
+For more checks on the router side, see [Check and troubleshoot](./docs/authentication-authorization-accounting/radius.md#check-and-troubleshoot) on the RADIUS page.
 
-For the commands used in this guide, see [`/container`](../../cli-reference/container/container.md), [`/container/config`](../../../cli-reference/container/config/), [`/radius`](../../cli-reference/radius/radius.md) and [`/user/aaa`](../../../cli-reference/user/aaa/).
+For the commands used in this guide, see [`/container`](./docs/cli-reference/container.md), [`/container/config`](./docs/cli-reference/container/config/), [`/radius`](./docs/cli-reference/radius.md) and [`/user/aaa`](./docs/cli-reference/user/aaa/).

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/dhcp-server/setup"
 sidebar_position: 7
 title: "setup"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/setup
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/dhcp-server/setup 
 **Type:** Command
 
-Interactive setup that creates an IP pool, a DHCP network and a DHCP server in one step. It asks for each value in turn, and suggests the network, gateway and address range from the address of the interface and the lease time from the server default. For an example, see [DHCP Server](../../../../network-management/dhcp/server/).
+Interactive setup that creates an IP pool, a DHCP network and a DHCP server in one step. It asks for each value in turn, and suggests the network, gateway and address range from the address of the interface and the lease time from the server default. For an example, see [DHCP Server](/docs/cli-reference/ip/dhcp-server/docs/network-management/dhcp/server).
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="interface" typ="iface_enum">Interface to run the DHCP server on.</ArgTableRow>

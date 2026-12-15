@@ -12,7 +12,7 @@ another provider can draw the second provider's traffic through its own network.
 and OPEN Messages* gives each eBGP session a role that describes the relationship between the two peers. The
 peers check each other's role when the session starts, and an attribute in the routes, Only to Customer (OTC),
 stops routes from going back up to providers and peers. In RouterOS, the role is the
-[`local.role`](../../../../../cli-reference/routing/bgp/connection/#local.role) parameter of the connection,
+[`local.role`](./docs/cli-reference/routing/bgp/connection/#local.role) parameter of the connection,
 which every connection must have.
 
 ## Roles
@@ -42,7 +42,7 @@ The relationships:
   payment (settlement-free peering). Neither sends the other the routes it learned from its providers or other
   peers.
 
-The role is also the input of [ASPA validation](../../rpki/#aspa-validation): ASPA checks the AS path of a route
+The role is also the input of [ASPA validation](./docs/user-guides/routing-and-networking-protocols/unicast/rpki/#aspa-validation): ASPA checks the AS path of a route
 by the local role of the session.
 
 ## Role negotiation
@@ -67,11 +67,11 @@ On sessions with negotiated roles, the router applies these OTC rules when it se
 
 So a route that went down to a customer or across to a peer does not go back up or across again. A customer that
 also has a lateral peer passes neither its provider's routes to the peer nor the peer's routes to the provider,
-without an output filter for it. Prefix filters, [RPKI](../../rpki/) and ASPA are still needed.
+without an output filter for it. Prefix filters, [RPKI](./docs/user-guides/routing-and-networking-protocols/unicast/rpki/) and ASPA are still needed.
 
 ## Configure the roles
 
-Set `local.role` in [`/routing/bgp/connection`](../../../../../cli-reference/routing/bgp/connection/). In this
+Set `local.role` in [`/routing/bgp/connection`](./docs/cli-reference/routing/bgp/connection/). In this
 example R1 (AS 64500) is the transit provider of R2 (AS 64501), and R2 has a lateral peer, R3 (AS 64502). Each
 router advertises one prefix.
 
@@ -116,7 +116,7 @@ R3, the lateral peer of R2:
 
 ### Check the roles
 
-In [`/routing/bgp/session`](../../../../../cli-reference/routing/bgp/session/), `remote.capabilities` includes
+In [`/routing/bgp/session`](./docs/cli-reference/routing/bgp/session/), `remote.capabilities` includes
 `role` when the peer sent the Role capability, `remote.role` shows the peer's role and `local.role` the local one:
 
 ```ros
@@ -238,5 +238,5 @@ Flags: E - ESTABLISHED
 ### iBGP and route reflectors
 
 iBGP sessions use the `ibgp` role, and a route reflector uses `ibgp-rr` on the connection to its clients. These
-roles do not negotiate RFC 9234 roles. See [Peering sessions](../peering-sessions/) for iBGP and route reflector
+roles do not negotiate RFC 9234 roles. See [Peering sessions](./docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/) for iBGP and route reflector
 examples.

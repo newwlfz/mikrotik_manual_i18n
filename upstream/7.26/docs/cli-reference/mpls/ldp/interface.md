@@ -8,7 +8,7 @@
 **Conditions:** !smips
 **Type:** Directory
 
-Interfaces where LDP sends hellos and discovers neighbors. Enable LDP on links to other LDP routers, not on links to customer networks. See [LDP](../../../../user-guides/routing-and-networking-protocols/mpls/ldp/).
+Interfaces where LDP sends hellos and discovers neighbors. Enable LDP on links to other LDP routers, not on links to customer networks. See [LDP](./docs/user-guides/routing-and-networking-protocols/mpls/ldp/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

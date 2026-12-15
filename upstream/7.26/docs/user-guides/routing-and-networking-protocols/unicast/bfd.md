@@ -11,15 +11,15 @@ immediately, without waiting for its own hold or dead timer.
 
 BFD does not exchange routes. In RouterOS a BFD session is started by its user:
 
-- A BGP connection with [`use-bfd`](../../../../cli-reference/routing/bgp/connection/#use-bfd).
-- An OSPF interface template with [`use-bfd`](../../../../cli-reference/routing/ospf/interface-template/#use-bfd).
-- A static route with [`check-gateway=bfd`](../../../../cli-reference/ip/route/#check-gateway).
-- A RIP interface template with [`use-bfd`](../../../../cli-reference/routing/rip/interface-template/#use-bfd).
+- A BGP connection with [`use-bfd`](./docs/cli-reference/routing/bgp/connection/#use-bfd).
+- An OSPF interface template with [`use-bfd`](./docs/cli-reference/routing/ospf/interface-template/#use-bfd).
+- A static route with [`check-gateway=bfd`](./docs/cli-reference/ip/route/#check-gateway).
+- A RIP interface template with [`use-bfd`](./docs/cli-reference/routing/rip/interface-template/#use-bfd).
 
 Each user runs its own session: BGP and OSPF to the same neighbor make two BFD sessions. Sessions run
 over IPv4 and IPv6.
 
-A session runs only when an entry in [`/routing/bfd/configuration`](../../../../cli-reference/routing/bfd/configuration/)
+A session runs only when an entry in [`/routing/bfd/configuration`](./docs/cli-reference/routing/bfd/configuration/)
 allows it. Without a matching entry the session stays inactive.
 
 Standards:
@@ -62,7 +62,7 @@ A BGP connection with `use-bfd=yes` establishes its session only after the BFD s
 the `route,bgp,info` log shows `Cannot make BGP session. BFD session was not established`. When the BFD
 session goes down, the BGP session goes down with it, and BGP opens it again when BFD is back.
 
-On a router with the default firewall, also accept BFD control packets (UDP port 3784) on the BFD interfaces, see [Allow routing protocols](../../../../firewall-and-quality-of-service/firewall/filter/#allow-routing-protocols).
+On a router with the default firewall, also accept BFD control packets (UDP port 3784) on the BFD interfaces, see [Allow routing protocols](./docs/firewall-and-quality-of-service/firewall/filter/#allow-routing-protocols).
 
 ### Use BFD with multihop BGP
 
@@ -115,7 +115,7 @@ add name=to-r1 instance=bgp1 remote.address=10.255.0.1 \
 ```
 
 Multihop control packets use UDP port 4784. On a router with the default firewall, accept this port from
-the neighbor's address too, see [Allow routing protocols](../../../../firewall-and-quality-of-service/firewall/filter/#allow-routing-protocols).
+the neighbor's address too, see [Allow routing protocols](./docs/firewall-and-quality-of-service/firewall/filter/#allow-routing-protocols).
 
 Check both sessions on R1:
 
@@ -137,23 +137,23 @@ Flags: U - UP
 
 ## Use BFD with OSPF
 
-Set [`use-bfd`](../../../../cli-reference/routing/ospf/interface-template/#use-bfd) on the OSPF interface
+Set [`use-bfd`](./docs/cli-reference/routing/ospf/interface-template/#use-bfd) on the OSPF interface
 template and allow the interface in `/routing/bfd/configuration` on both neighbors. When the BFD session
 goes down, OSPF drops the neighbor immediately and logs `bfd down`. Unlike BGP, OSPF does not wait for BFD:
 when no configuration entry allows the session, the OSPF neighbor still reaches `Full` and the BFD
-session stays inactive. The [OSPF](../ospf/) page has a complete example.
+session stays inactive. The [OSPF](./docs/user-guides/routing-and-networking-protocols/unicast/ospf/) page has a complete example.
 
 ## Use BFD with RIP
 
-Set [`use-bfd`](../../../../cli-reference/routing/rip/interface-template/#use-bfd) on the RIP interface
+Set [`use-bfd`](./docs/cli-reference/routing/rip/interface-template/#use-bfd) on the RIP interface
 template and allow the interface in `/routing/bfd/configuration` on both neighbors.
-[`/routing/rip/interface`](../../../../cli-reference/routing/rip/interface/) then shows `bfd=yes`. When the BFD
+[`/routing/rip/interface`](./docs/cli-reference/routing/rip/interface/) then shows `bfd=yes`. When the BFD
 session goes down, the router removes the routes learned from that neighbor without waiting for
-`route-timeout`. See [RIP](../rip/).
+`route-timeout`. See [RIP](./docs/user-guides/routing-and-networking-protocols/unicast/rip/).
 
 ## Use BFD for a static route
 
-With [`check-gateway=bfd`](../../../../cli-reference/ip/route/#check-gateway), the router checks the gateway of
+With [`check-gateway=bfd`](./docs/cli-reference/ip/route/#check-gateway), the router checks the gateway of
 a static route with a BFD session. When the session is down, the route is inactive. Allow the
 gateway's address:
 
@@ -175,7 +175,7 @@ add dst-address=198.51.100.0/24 gateway=10.0.12.1 check-gateway=bfd
 ```
 
 The `check-gateway` session is a multihop session and uses UDP port 4784. On a router with the default
-firewall, accept this port from the gateway's address, see [Allow routing protocols](../../../../firewall-and-quality-of-service/firewall/filter/#allow-routing-protocols).
+firewall, accept this port from the gateway's address, see [Allow routing protocols](./docs/firewall-and-quality-of-service/firewall/filter/#allow-routing-protocols).
 
 ## Allow and forbid sessions
 
@@ -246,7 +246,7 @@ timers at both ends to get the same detection time in both directions.
 
 ## Check sessions
 
-[`/routing/bfd/session`](../../../../cli-reference/routing/bfd/session/) lists the sessions that BGP, OSPF,
+[`/routing/bfd/session`](./docs/cli-reference/routing/bfd/session/) lists the sessions that BGP, OSPF,
 RIP and static routes have started. The `state` field shows the BFD state:
 
 - `up`: both routers receive each other's packets.
@@ -291,5 +291,5 @@ BFD for this session (`use-bfd`, a configuration entry) and that no firewall dro
   and the neighbor's desired transmit interval (its `min-tx`).
 
 All properties are described in the CLI reference:
-[`/routing/bfd/configuration`](../../../../cli-reference/routing/bfd/configuration/) and
-[`/routing/bfd/session`](../../../../cli-reference/routing/bfd/session/).
+[`/routing/bfd/configuration`](./docs/cli-reference/routing/bfd/configuration/) and
+[`/routing/bfd/session`](./docs/cli-reference/routing/bfd/session/).

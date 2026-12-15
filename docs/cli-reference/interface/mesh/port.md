@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/mesh/port"
 sidebar_position: 2
 title: "port"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/mesh/port
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/mesh/port 
 **Type:** Directory
 
-Interfaces that belong to a mesh interface. See [HWMP+ mesh](../../../../wireless/abgn/hwmpplus-mesh/).
+Interfaces that belong to a mesh interface. See [HWMP+ mesh](/docs/wireless/abgn/hwmpplus-mesh).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

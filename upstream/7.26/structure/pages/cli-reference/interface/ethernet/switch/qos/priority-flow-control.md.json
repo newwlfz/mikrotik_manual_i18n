@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/ethernet/switch/qos/priority-flow-control.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/priority-flow-control.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/priority-flow-control",
-  "md_sha256": "ff398d8b791130b3b636404fa49b939652b94be3766398cde2e834e78fe4a8e8",
-  "html_sha256": "c1d67f80f0bc7307ab33e50c3561a2a5ec9a7102c872c084ed34bb90d54bed43",
+  "md_sha256": "b16c383c5176308bac914beeb639983a41c75f80a53bad9fd1955f9dcf43a24b",
+  "html_sha256": "8ac5210e57924bfdb4693af008b6e0f3bec59b404e501a1a02fb1860b69a34a8",
   "body": {
     "html": {
       "lists": 0,

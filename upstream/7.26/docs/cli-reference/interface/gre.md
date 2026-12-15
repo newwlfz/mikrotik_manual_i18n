@@ -7,7 +7,7 @@
 ## interface/gre 
 **Type:** Directory
 
-[Generic Routing Encapsulation (GRE)](../../virtual-private-networks/gre.md) is a tunneling protocol originally developed by Cisco to encapsulate a wide variety of network layer protocols over an IP network.
+[Generic Routing Encapsulation (GRE)](./docs/virtual-private-networks/gre.md) is a tunneling protocol originally developed by Cisco to encapsulate a wide variety of network layer protocols over an IP network.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>

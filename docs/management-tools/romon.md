@@ -8,7 +8,7 @@ tags:
   - 'mac-layer'
   - 'management'
 source: https://manual.mikrotik.com/docs/management-tools/romon
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 RoMON (Router Management Overlay Network) builds an independent MAC-layer peer discovery and data forwarding network between routers. RoMON packets use EtherType 0x88bf and destination multicast MAC 01:80:c2:00:88:bf and are handled independently of L2 or L3 configuration: a router stays reachable through RoMON even when its IP configuration, routing or firewall is broken. That makes RoMON a recovery path into misconfigured routers, one overlay hop at a time.
@@ -27,7 +27,7 @@ If the RoMON service is enabled and the switch chip supports ACL rules, dynamic 
 
 ## Enable RoMON
 
-Enable the service in the [`/tool/romon`](../../cli-reference/tool/romon/) menu:
+Enable the service in the [`/tool/romon`](/docs/management-tools/romon) menu:
 
 ```ros
 /tool/romon/set enabled=yes
@@ -44,7 +44,7 @@ When the ID is not configured, it is selected automatically:
 
 ## Choose ports
 
-Ports that participate in the RoMON network are configured in the [`/tool/romon/port`](../../cli-reference/tool/romon/port/) menu. Each entry matches one physical interface name (or the built-in wildcard `all`) and either forbids RoMON on it or allows it with a port cost. Bridge or other master interfaces are not accepted as RoMON ports — name the physical ports that talk to the network. More specific entries override the wildcard entry.
+Ports that participate in the RoMON network are configured in the [`/tool/romon/port`](/docs/cli-reference/tool/romon/port) menu. Each entry matches one physical interface name (or the built-in wildcard `all`) and either forbids RoMON on it or allows it with a port cost. Bridge or other master interfaces are not accepted as RoMON ports — name the physical ports that talk to the network. More specific entries override the wildcard entry.
 
 A default entry with the interface list `all` is preconfigured, so every interface participates with cost 100 until you change it:
 
@@ -112,7 +112,7 @@ A client whose secret does not match gets no answer:
 
 ## Find routers in the overlay
 
-Run [`/tool/romon/discover`](../../cli-reference/tool/romon/discover/) to list the reachable routers:
+Run [`/tool/romon/discover`](/docs/cli-reference/tool/romon/discover) to list the reachable routers:
 
 ```ros
 [admin@MikroTik] > /tool/romon/discover
@@ -137,7 +137,7 @@ The discovery table keeps refreshing; with `duration` it stops after the given t
 
 ## Open an SSH session over RoMON
 
-[`/tool/romon/ssh`](../../cli-reference/tool/romon/ssh/) opens an SSH session through the overlay, even when the remote router has no IP address:
+[`/tool/romon/ssh`](/docs/management-tools/ssh) opens an SSH session through the overlay, even when the remote router has no IP address:
 
 ```ros
 [admin@MikroTik] > /tool/romon/ssh F4:1E:57:46:89:89 user=admin
@@ -156,7 +156,7 @@ winbox.exe --romon 192.168.88.24 F4:1E:57:46:89:89 admin ""
 ## Technical details
 
 - Discovery, ping and RoMON SSH all run over raw Ethernet frames, so they keep working without any IP configuration.
-- The [packet sniffer](../../diagnostics-monitoring-and-troubleshooting/packet-sniffer/) and [Torch](../../diagnostics-monitoring-and-troubleshooting/torch/) show only the RoMON frames that the router sends; received RoMON frames are not shown.
+- The [packet sniffer](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer) and [Torch](/docs/diagnostics-monitoring-and-troubleshooting/torch) show only the RoMON frames that the router sends; received RoMON frames are not shown.
 - `hops`, `path` and `cost` in the discovery table describe the RoMON path: routers that run RoMON forward the overlay traffic, so a target several segments away shows the intermediate IDs in `path`.
 - A `[find default=yes]` wildcard port entry always exists: it cannot be removed, disabled or enabled — only its `cost`, `forbid` and `secrets` can be changed ("failure: only cost, forbid and secrets can be changed for preset"). Setting it to `forbid=yes` turns the default into "deny all".
 
@@ -176,4 +176,4 @@ Columns: TIME, DIRECTION, SRC-MAC, DST-MAC, PROTOCOL, SIZE
 
 To see both directions of a RoMON exchange, capture on a device between the two routers, for example through a mirror port of a switch.
 
-For all parameters, see the [`/tool/romon`](../../cli-reference/tool/romon/), [`/tool/romon/port`](../../cli-reference/tool/romon/port/), [`/tool/romon/discover`](../../cli-reference/tool/romon/discover/), [`/tool/romon/ping`](../../cli-reference/tool/romon/ping/) and [`/tool/romon/ssh`](../../cli-reference/tool/romon/ssh/) CLI reference pages.
+For all parameters, see the [`/tool/romon`](/docs/management-tools/romon), [`/tool/romon/port`](/docs/cli-reference/tool/romon/port), [`/tool/romon/discover`](/docs/cli-reference/tool/romon/discover), [`/tool/romon/ping`](/docs/cli-reference/tool/romon/ping) and [`/tool/romon/ssh`](/docs/management-tools/ssh) CLI reference pages.

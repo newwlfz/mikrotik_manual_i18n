@@ -21,7 +21,7 @@ account.
 | 60-day trial of P1, P10 or P-Unlimited | As the level on trial | Free |
 
 - **Free**: CHR runs at this level without time limit. Each interface sends at most 1 Mbit/s; received
-  traffic is not limited. The [cloud services](../../../../network-management/cloud/) need a paid
+  traffic is not limited. The [cloud services](./docs/network-management/cloud/) need a paid
   perpetual license and are not available at the free level or during a trial. To start, download the disk image and deploy
   it as a virtual machine or cloud instance.
 - **P1, P10 and P-Unlimited** are perpetual licenses: you buy one once and use it without time limit.
@@ -51,16 +51,16 @@ On the free level, the cloud services menu says that they are not available:
 ```
 
 The properties of the license menu are described in the
-[`/system/license`](../../../../cli-reference/system/license/) CLI reference.
+[`/system/license`](./docs/cli-reference/system/license/) CLI reference.
 
 ## Start a trial
 
 A new CHR instance runs at the free level. To get a trial of a paid level, register the instance with
 your MikroTik.com account: run
-[`/system/license/renew`](../../../../cli-reference/system/license/renew/) (or **Renew License** in
+[`/system/license/renew`](./docs/cli-reference/system/license/renew/) (or **Renew License** in
 WinBox) on the CHR. This links the CHR System ID to the account and starts a 60-day trial of the
 level you select; it does not start by itself. The command asks for the MikroTik.com account name and password (a
-[sensitive](../../../configuration-management/list-of-menus-with-sensitive-parameters/) parameter).
+[sensitive](./docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters/) parameter).
 
 ### Start a trial in WinBox
 
@@ -88,7 +88,7 @@ level you select; it does not start by itself. The command asks for the MikroTik
          level: free
    ```
 
-2. Run [`renew`](../../../../cli-reference/system/license/renew/) and enter your account name,
+2. Run [`renew`](./docs/cli-reference/system/license/renew/) and enter your account name,
    password and the level:
 
    ```text
@@ -137,7 +137,7 @@ level you select; it does not start by itself. The command asks for the MikroTik
 ## License renewal
 
 A CHR with a trial or paid license contacts the MikroTik license server, `licence.mikrotik.com`, to
-renew its license. The [`/system/license`](../../../../cli-reference/system/license/) menu shows two
+renew its license. The [`/system/license`](./docs/cli-reference/system/license/) menu shows two
 times:
 
 - **next-renewal-at**: the next time the router contacts the license server.
@@ -182,7 +182,7 @@ server for a certain time are removed from your MikroTik.com account.
    ![Pay using Prepaid key option](./img/payment03.png)
    ![Checkout with the credit card and PayPal options](./img/payment04.png)
 
-8. On the CHR, run [`renew`](../../../../cli-reference/system/license/renew/) (**Renew License** in
+8. On the CHR, run [`renew`](./docs/cli-reference/system/license/renew/) (**Renew License** in
    WinBox) with your account. The router applies the paid license only when it renews: a reboot does
    not apply it.
 
@@ -272,7 +272,7 @@ Before the transfer, you need:
 To transfer the license:
 
 1. Register the new CHR instance under the account of the old one with
-   [`renew`](../../../../cli-reference/system/license/renew/):
+   [`renew`](./docs/cli-reference/system/license/renew/):
 
    ```text
    /system/license/renew
@@ -336,7 +336,7 @@ Make the copies **before** you boot or register the image.
 
 Some cloud providers (for example, Linode) can give the same System ID to several machines deployed
 from one disk image. To prevent this, run
-[`/system/license/generate-new-id`](../../../../cli-reference/system/license/generate-new-id/) after
+[`/system/license/generate-new-id`](./docs/cli-reference/system/license/generate-new-id/) after
 the first boot and before you request a trial license.
 
 :::warning

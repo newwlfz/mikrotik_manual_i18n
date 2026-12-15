@@ -2,7 +2,7 @@
 title: "Quick Guide - TG-BT5-IN"
 slug: /quick-guide-tg-bt5-in
 source: https://manual.mikrotik.com/hardware/quick-guide-tg-bt5-in
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-tg-bt5-in-73ec36737245fa4be3514e21ad079c9b.pdf" target="_blank" rel="noopener">PDF file</a>.

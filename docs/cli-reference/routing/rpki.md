@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/routing/rpki"
 title: "rpki"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/rpki
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## routing/rpki 
 **Type:** Directory
 
-RTR connections to RPKI validators. Each entry is one validator in an RPKI group. Routing filters check routes against a group with `rpki-verify` and `rpki-aspa-verify`. The group uses one entry at a time. See [RPKI](../../../user-guides/routing-and-networking-protocols/unicast/rpki).
+RTR connections to RPKI validators. Each entry is one validator in an RPKI group. Routing filters check routes against a group with `rpki-verify` and `rpki-aspa-verify`. The group uses one entry at a time. See [RPKI](/docs/cli-reference/routing/rpki).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The entry is disabled. When the entry in use is disabled, the group connects to the next entry.</ArgTableRow>

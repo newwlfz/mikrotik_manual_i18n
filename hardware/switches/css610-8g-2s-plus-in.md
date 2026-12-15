@@ -2,7 +2,7 @@
 title: "CSS610-8G-2S+IN"
 slug: /css610-8g-2s-plus-in
 source: https://manual.mikrotik.com/hardware/css610-8g-2s-plus-in
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 ![CSS610-8G-2S+IN](/img/76ea017a3909dedc.jpg)
@@ -52,7 +52,7 @@ The device accepts power from the power jack or from the first Ethernet port (Pa
 
 SwOS includes many configuration options in addition to what is described in this document. We suggest starting here to get yourself accustomed to the possibilities: https://mt.lv/help For recovery purposes, it is possible to boot the device for reinstallation, see section Buttons and Jumpers.
 
-First-time configuration: [CSS610 series SwOS manual](/docs/bridging-and-switching/swos/css610);
+First-time configuration: [CSS610 series SwOS manual](./docs/bridging-and-switching/swos/css610/);
 
 The device upgrade https://mt.lv/upgrade;
 
@@ -63,7 +63,7 @@ The device upgrade https://mt.lv/upgrade;
 
 ## Specifications
 
-Please see the [MikroTik SFP module compatibility table](/docs/wired-connections/mikrotik-wired-interface-compatibility).
+Please see the [MikroTik SFP module compatibility table](./docs/wired-connections/mikrotik-wired-interface-compatibility/).
 
 ## Mounting
 

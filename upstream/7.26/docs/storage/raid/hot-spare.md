@@ -23,4 +23,4 @@ Add the disks and the spare to the array. In this example, `nvme5` is the spare:
 /disk/set raid-master=raid5 raid-role=spare nvme5
 ```
 
-When a member fails, the spare takes its `raid-role`, and the failed disk gets the `f` (`raid-member-failed`) flag and the role `spare`. During the rebuild, `state` of the array shows its progress, for example `degraded by 1, clean, sync:recover, recovery = 97.4%`, and `clean` when it is done. To put a new disk in place of the failed one, see [Replace a failed disk](./index.md#replace-a-failed-disk).
+When a member fails, the spare takes its `raid-role`, and the failed disk gets the `f` (`raid-member-failed`) flag and the role `spare`. During the rebuild, `state` of the array shows its progress, for example `degraded by 1, clean, sync:recover, recovery = 97.4%`, and `clean` when it is done. To put a new disk in place of the failed one, see [Replace a failed disk](./docs/storage/raid.md#replace-a-failed-disk).

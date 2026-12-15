@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/media"
 title: "media"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/media
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Conditions:** !smips
 **Type:** Directory
 
-DLNA media servers. Each entry shares the media files of a disk folder with the players on one interface: it announces itself there with SSDP and serves the files over HTTP on TCP port 2828. Entries flagged `D` are created by disk media sharing (`media-sharing` in `/disk`, `auto-media-sharing` in `/disk/settings`). See [DLNA Media Server](../../../storage/dlna/).
+DLNA media servers. Each entry shares the media files of a disk folder with the players on one interface: it announces itself there with SSDP and serves the files over HTTP on TCP port 2828. Entries flagged `D` are created by disk media sharing (`media-sharing` in `/disk`, `auto-media-sharing` in `/disk/settings`). See [DLNA Media Server](/docs/storage/dlna).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Disabled: the server does not run.</ArgTableRow>

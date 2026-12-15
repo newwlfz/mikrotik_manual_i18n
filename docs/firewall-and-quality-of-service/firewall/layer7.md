@@ -7,7 +7,7 @@ tags:
   - 'layer7'
   - 'firewall'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/layer7
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Layer7-protocol matches a regular expression against the payload of an IPv4 ICMP, TCP or UDP stream. Use it when the port does not identify the protocol reliably, for example when an application runs on non-standard ports, and the payload contains a recognizable signature. The examples use RDP and Telnet because both payloads contain distinctive strings.
@@ -95,4 +95,4 @@ The `regexp` value uses a regular expression syntax with these behaviors: hex es
 
 Patterns for common protocols are collected in the [l7-filter project](https://l7-filter.sourceforge.net/Pattern-HOWTO), but check each pattern on your traffic: the project's syntax and the RouterOS regexp engine may differ.
 
-All properties of the `/ip/firewall/layer7-protocol` menu are described in the [`/ip/firewall/layer7-protocol`](../../../cli-reference/ip/firewall/layer7-protocol/) CLI reference.
+All properties of the `/ip/firewall/layer7-protocol` menu are described in the [`/ip/firewall/layer7-protocol`](/docs/cli-reference/ip/firewall/layer7-protocol) CLI reference.

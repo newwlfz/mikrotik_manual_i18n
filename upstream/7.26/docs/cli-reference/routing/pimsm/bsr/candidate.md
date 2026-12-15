@@ -8,7 +8,7 @@
 **Conditions:** !smips
 **Type:** Directory
 
-Candidate bootstrap router (BSR) settings. The candidate with the highest priority becomes the BSR and distributes the RP set to all PIM routers. See the [PIM-SM](../../../../../user-guides/routing-and-networking-protocols/multicast/pim-sm/) page.
+Candidate bootstrap router (BSR) settings. The candidate with the highest priority becomes the BSR and distributes the RP set to all PIM routers. See the [PIM-SM](./docs/user-guides/routing-and-networking-protocols/multicast/pim-sm/) page.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The candidate is disabled.</ArgTableRow>

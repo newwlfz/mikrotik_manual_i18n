@@ -7,7 +7,7 @@
 ## system/backup/load 
 **Type:** Command
 
-Loads a configuration saved with `/system/backup/save` from a [backup file](../../../getting-started/configuration-management/backup.md), then reboots the router after confirmation.
+Loads a configuration saved with `/system/backup/save` from a [backup file](./docs/getting-started/configuration-management/backup.md), then reboots the router after confirmation.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="file">Name of the backup file, as given to `save` (without the `.backup` extension).</ArgTableRow>

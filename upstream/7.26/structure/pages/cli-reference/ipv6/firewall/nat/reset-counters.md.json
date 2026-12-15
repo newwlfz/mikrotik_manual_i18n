@@ -4,8 +4,8 @@
   "local_path": "cli-reference/ipv6/firewall/nat/reset-counters.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/ipv6/firewall/nat/reset-counters.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/ipv6/firewall/nat/reset-counters",
-  "md_sha256": "933ee8b643bb7fa5c70b889e75eee9ffec599e8112bb0deeab3bc9f6bd45db66",
-  "html_sha256": "6fe73766677dd54c92fda580003d3770f1cfc49813224f1768e1297bbbbd354a",
+  "md_sha256": "f2e0ca57dc4459f577517fb1f54b29ce6daa10e81ffc7f5025f64cf09b6e4b07",
+  "html_sha256": "3a916ecbeb07a851110a05f8cc9209d610a8a717d11d912946efabe19e4605ed",
   "body": {
     "html": {
       "lists": 0,

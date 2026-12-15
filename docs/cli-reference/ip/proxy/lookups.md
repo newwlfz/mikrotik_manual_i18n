@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/proxy/lookups"
 sidebar_position: 8
 title: "lookups"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/proxy/lookups
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/proxy/lookups 
 **Type:** Settings Directory
 
-Counters of the requests the proxy looks up in its cache. For an overview of caching, see [Web Proxy](../../../../network-management/proxy/web-proxy/).
+Counters of the requests the proxy looks up in its cache. For an overview of caching, see [Web Proxy](/docs/network-management/proxy/web-proxy).
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="successes" typ="num">Requests answered from the cache.</ArgTableRow>

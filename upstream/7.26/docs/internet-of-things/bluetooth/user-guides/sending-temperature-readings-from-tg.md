@@ -6,7 +6,7 @@
 
 Our [TG-BT5-OUT](https://mikrotik.com/product/tg_bt5_out) Bluetooth tag model has a temperature sensor built in. This means that it can be used to measure the surrounding temperature.
 
-The temperature's value is "written" into the advertising payload that the tag is going to broadcast over Bluetooth advertising channels. Based on how you configure the tag, the tag can broadcast the payload periodically or/and when a trigger is detected. You can find more information about the tag's configuration options in the [linked section](/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/).
+The temperature's value is "written" into the advertising payload that the tag is going to broadcast over Bluetooth advertising channels. Based on how you configure the tag, the tag can broadcast the payload periodically or/and when a trigger is detected. You can find more information about the tag's configuration options in the [linked section](./docs/internet-of-things/bluetooth/mikrotik-beacon-manager/).
 
 You can see/display the payloads using our [KNOT](https://mikrotik.com/product/knot) model under **IoT>Bluetooth>Advertising reports** tab:
 
@@ -37,11 +37,11 @@ With this knowledge, we can then utilize RouterOS scripting to structure a messa
 
 You will require to have a ThingsBoard server up and running. To set up your server, see the [ThingsBoard installation guide](https://thingsboard.io/docs/installation/). You can install the server locally onto a machine or use their cloud solution.
 
-After you have the server ready, you will need to configure it to be able to receive MQTT messages. Please follow the [ThingsBoard configuration](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration) link to set up your "device".
+After you have the server ready, you will need to configure it to be able to receive MQTT messages. Please follow the [ThingsBoard configuration](./docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration/) link to set up your "device".
 
 ## RouterOS configuration
 
-Please check the [link over here](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration) on how you can set up your MQTT broker depending on the device credential used by the ThingsBoard server.
+Please check the [link over here](./docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration/) on how you can set up your MQTT broker depending on the device credential used by the ThingsBoard server.
 
 After setting up your broker, confirm that the Bluetooth tag is broadcasting information as shown in the picture above under the **IoT>Bluetooth>Advertising reports** tab.
 

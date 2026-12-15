@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/romon/ping"
 sidebar_position: 2
 title: "ping"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/romon/ping
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## tool/romon/ping 
 **Type:** Command
 
-Ping a router over the [RoMON](../../../../management-tools/romon/) overlay by its RoMON ID, without any IP connectivity.
+Ping a router over the [RoMON](/docs/management-tools) overlay by its RoMON ID, without any IP connectivity.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="id" typ="macAddr">RoMON ID (MAC address) of the router to ping</ArgTableRow>

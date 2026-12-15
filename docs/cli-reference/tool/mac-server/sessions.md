@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/mac-server/sessions"
 sidebar_position: 3
 title: "sessions"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/mac-server/sessions
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## tool/mac-server/sessions 
 **Type:** Directory
 
-Open MAC Telnet sessions to this router. MAC WinBox connections are not listed. For examples, see [MAC server](../../../../management-tools/mac-server/).
+Open MAC Telnet sessions to this router. MAC WinBox connections are not listed. For examples, see [MAC server](/docs/management-tools).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="interface" typ="iface_enum">Interface the session arrived on.</ArgTableRow>

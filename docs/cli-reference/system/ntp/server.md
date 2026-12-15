@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/ntp/server"
 sidebar_position: 4
 title: "server"
 source: https://manual.mikrotik.com/docs/cli-reference/system/ntp/server
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## system/ntp/server 
 **Type:** Settings Directory
 
-NTP server settings. The server answers time queries from NTP clients on the network; it serves the time the router itself is synchronized to. See the [NTP](../../../../system-information-and-utilities/ntp/) guide.
+NTP server settings. The server answers time queries from NTP clients on the network; it serves the time the router itself is synchronized to. See the [NTP](/docs/system-information-and-utilities) guide.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="bool">Enable the NTP server. Default: no.</ArgTableRow>

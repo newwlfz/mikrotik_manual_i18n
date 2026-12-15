@@ -4,8 +4,8 @@
   "local_path": "firewall-and-quality-of-service/queues/queue-types/pcq.md",
   "source_url": "https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/pcq.md",
   "html_url": "https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/pcq",
-  "md_sha256": "6a190d39fc9585ebc91d4c233e373d47e68e22ee274805a1a6ffd3563a9c93f2",
-  "html_sha256": "c9ccbbc2584a92382637fd70f629320288bd40371b62911257d65c822724dca9",
+  "md_sha256": "e698dd22be4857b8825506b3841ea46dcf659e3caca2ee86824dbd56d2969fe6",
+  "html_sha256": "641760bd3f67f2c160d0d5f372f3258d94b2630a6e1274a0fa1f2a2984653865",
   "body": {
     "html": {
       "lists": 2,

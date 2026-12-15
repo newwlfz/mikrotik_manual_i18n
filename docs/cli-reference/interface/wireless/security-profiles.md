@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wireless/security-profiles"
 sidebar_position: 17
 title: "security-profiles"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/security-profiles
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -12,7 +12,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Package:** wireless-rep
 **Type:** Directory
 
-Security settings that wireless interfaces and connect list rules refer to by name. See [Security profiles](../../../../wireless/abgn/wireless-interface/).
+Security settings that wireless interfaces and connect list rules refer to by name. See [Security profiles](/docs/wireless/abgn/wireless-interface).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default"></ArgTableRow>

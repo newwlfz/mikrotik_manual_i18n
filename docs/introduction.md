@@ -6,7 +6,7 @@ description: 'MikroTik RouterOS is a powerful network operating system for Mikro
 tags:
   - 'cli-reference'
 source: https://manual.mikrotik.com/docs/introduction
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 pagination_prev: null
 ---
 
@@ -36,7 +36,7 @@ You have several ways to locate content:
 
 ## The CLI Reference
 
-The [CLI Reference](../cli-reference/) documents RouterOS command menus and properties by console path. Look up a feature by its menu, for example `/ip/address` or `/routing/bgp`, to find the available commands, the configuration objects, and every property with its type and default.
+The [CLI Reference](/docs/cli-reference) documents RouterOS command menus and properties by console path. Look up a feature by its menu, for example `/ip/address` or `/routing/bgp`, to find the available commands, the configuration objects, and every property with its type and default.
 
 This section is generated automatically from the RouterOS system itself rather than written by hand. The menus, commands, and argument types are extracted from the software, so the reference tracks what the system actually exposes. Each parameter lists an argument type, and the legend that explains those types is on the CLI Reference start page. Because the section is generated, look things up by console path and rely on search instead of expecting a hand-edited article for every topic.
 
@@ -52,10 +52,10 @@ Two separate sections track how things change over time:
 MikroTik handles help requests in a set order, from self-service resources to a ticket with the support team. Work through the steps until the problem is solved.
 
 1. **Contact the seller.** If you did not buy the device directly from MikroTik, ask your distributor first. The distributor provides support and handles warranty claims for the hardware it sells.
-2. **Check the documentation.** Most questions about a menu, a property, or a working configuration are already answered in this manual, including the [CLI Reference](../cli-reference/) and the configuration examples in each topic section.
+2. **Check the documentation.** Most questions about a menu, a property, or a working configuration are already answered in this manual, including the [CLI Reference](/docs/cli-reference) and the configuration examples in each topic section.
 3. **Search the community.** The [MikroTik forum](https://forum.mikrotik.com/) often describes the same problem and its solution.
 4. **Update RouterOS.** Reproduce the problem on the latest RouterOS version before you open a ticket. The issue may already be corrected.
-5. **Describe the setup and capture diagnostics.** Write a short description of the network setup and the steps to reproduce the problem. Create a [support output file](../getting-started/supout-rif/) (`supout.rif`) while the problem is present. The file holds the configuration, logs, process state, and crash data the support team needs.
+5. **Describe the setup and capture diagnostics.** Write a short description of the network setup and the steps to reproduce the problem. Create a [support output file](/docs/getting-started/supout-rif) (`supout.rif`) while the problem is present. The file holds the configuration, logs, process state, and crash data the support team needs.
 6. **Submit the request.** Open a ticket in the [MikroTik support system](https://help.mikrotik.com/servicedesk/servicedesk), or send the description and the `supout.rif` to [support@mikrotik.com](mailto:support@mikrotik.com). Sign up for a support system account to keep a history of your requests. If you have already exchanged email with support, use the password recovery on the login page to claim the account.
 
 [MikroTik Certified Consultants](https://mikrotik.com/consultants) provide immediate personal help with design and troubleshooting. They are independent specialists, not MikroTik employees, and their services are paid.

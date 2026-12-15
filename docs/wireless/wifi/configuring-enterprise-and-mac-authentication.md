@@ -10,14 +10,14 @@ tags:
   - 'radius'
   - 'user-manager'
 source: https://manual.mikrotik.com/docs/wireless/wifi/configuring-enterprise-and-mac-authentication
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 **Packages:** `wifi-qcom`, `wifi-qcom-ac`, `user-manager`
 
 With one shared Wi-Fi passphrase, everybody who leaves the company still knows it. With WPA2/WPA3-Enterprise each person logs in with their own user name and password, which User Manager checks. Devices that cannot log in this way, such as printers and sensors, join a separate SSID with a passphrase, and only the devices whose MAC address is on the list are let in.
 
-This guide sets up both on a CAPsMAN network, with [User Manager](../../../authentication-authorization-accounting/user-manager/) on the CAPsMAN router as the RADIUS server:
+This guide sets up both on a CAPsMAN network, with [User Manager](/docs/authentication-authorization-accounting/user-manager) on the CAPsMAN router as the RADIUS server:
 
 - the `Staff` SSID with WPA2/WPA3-Enterprise and the users `mario` and `normie`;
 - the `IoT` SSID with a passphrase and MAC address authentication.
@@ -119,9 +119,9 @@ What the settings do:
 - `action=query-radius` asks RADIUS about each client of `IoT`. A client whose MAC address User Manager does not know cannot connect, even with the right passphrase. Phones and laptops often use a private MAC address for each network; a device on the list has to use its own address.
 - `slave-name-format=%m-iot` names the `IoT` interface after the `Staff` interface of the same radio, for example `ap-meeting-5g-iot`.
 - `IoT` clients are in the same LAN as `Staff` clients. To put them in a network of their own, use a VLAN as in [Wi-Fi for an office with CAPsMAN](/docs/wireless/wifi/capsman/office-network).
-- `Staff` has no steering profile. The access points do not build a neighbor group for an SSID with EAP; see the [steering CLI reference](../../../cli-reference/interface/wifi/steering/).
+- `Staff` has no steering profile. The access points do not build a neighbor group for an SSID with EAP; see the [steering CLI reference](/docs/cli-reference/interface/wifi/steering).
 
-The format characters of `username-format` are described in the [AAA CLI reference](../../../cli-reference/interface/wifi/aaa/).
+The format characters of `username-format` are described in the [AAA CLI reference](/docs/cli-reference/interface/wifi/aaa).
 
 ## Connect a client
 

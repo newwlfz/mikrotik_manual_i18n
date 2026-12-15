@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/wireguard/wg-export.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wireguard/wg-export.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wireguard/wg-export",
-  "md_sha256": "9db92c6ee6bd7701eaa94229090d039aaf1d09464601d94f492c61cae68dcc2c",
-  "html_sha256": "abe259169082202ac1d96d5a9ab87714ae776254d0395f5af78182276d9e1f50",
+  "md_sha256": "56c7a5b2017ef3f5ccc0f6341bfccfe1c7fb1aed932e8b08c68f0b390b970b24",
+  "html_sha256": "cfb399666a61576f9551d025a33d2d6868b64c6855d9a8b16cce5062dfa93796",
   "body": {
     "html": {
       "lists": 0,

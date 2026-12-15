@@ -2,7 +2,7 @@
 title: "LAMP 5G R16"
 slug: /lamp-5g-r16
 source: https://manual.mikrotik.com/hardware/lamp-5g-r16
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 ![LAMP 5G R16 outdoor unit on a pole mounting bracket](/img/861b3d16ec018683.webp)
@@ -109,7 +109,7 @@ By default the device is configured to use the SIM slot. To use the on-board eSI
 
 A single eSIM chip can store multiple eSIM profiles, the maximum profile count depends on the eSIM chip used.
 
-See the [LTE eSIM](/docs/mobile-networking/lte-5g#lte-esim) page for details.
+See the [LTE eSIM](./docs/mobile-networking/lte-5g/#lte-esim) page for details.
 
 ## Reset button
 

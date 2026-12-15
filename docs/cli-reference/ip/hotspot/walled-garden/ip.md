@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/hotspot/walled-garden/ip"
 sidebar_position: 1
 title: "ip"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/walled-garden/ip
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/hotspot/walled-garden/ip 
 **Type:** Directory
 
-The `/ip/hotspot/walled-garden/ip` menu lists the packets that devices can send before login, by address, protocol, and port. Each rule is added to the firewall as dynamic rules. See the [HotSpot](../../../../../authentication-authorization-accounting/hotspot-captive-portal/) guide.
+The `/ip/hotspot/walled-garden/ip` menu lists the packets that devices can send before login, by address, protocol, and port. Each rule is added to the firewall as dynamic rules. See the [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) guide.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The rule is disabled.</ArgTableRow>

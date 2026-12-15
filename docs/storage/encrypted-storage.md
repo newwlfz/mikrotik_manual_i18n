@@ -8,11 +8,11 @@ tags:
   - 'encryption'
   - 'storage'
 source: https://manual.mikrotik.com/docs/storage/encrypted-storage
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 :::info
-This feature requires the `rose-storage` package; see [Storage](/docs/storage/encrypted-storage).
+This feature requires the `rose-storage` package; see [Storage](/docs/storage).
 :::
 
 RouterOS supports transparent block device encryption with `dm-crypt`. Add a disk item with `type=crypted` and point `crypted-backend` at the drive or partition to encrypt; decryption is done with `encryption-key`. The data written to the backend disk is encrypted, and the backend disk gets the `c` (encrypted) flag in `/disk/print`.

@@ -4,8 +4,8 @@
   "local_path": "containers/user-guides/container-mosquitto-mqtt-server.md",
   "source_url": "https://manual.mikrotik.com/docs/containers/user-guides/container-mosquitto-mqtt-server.md",
   "html_url": "https://manual.mikrotik.com/docs/containers/user-guides/container-mosquitto-mqtt-server",
-  "md_sha256": "7dd0b611f43ab812a0c6f0e4c3a481fb186eee9b74611b885ebe717b60ff04d2",
-  "html_sha256": "2afc5c6591a5990700fdd5fc6602546a3442f87ecde281ca0856ca9d6bbfa8b1",
+  "md_sha256": "13cf14315ca313861a957b10de0f3a90a3bf17eb96875fd3ce366e6a4ca8f376",
+  "html_sha256": "4c998472971f144024f0f216bf16baab3eed9f7ec201e981aa60bd13958df667",
   "body": {
     "html": {
       "lists": 4,

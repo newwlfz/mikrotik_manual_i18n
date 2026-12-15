@@ -7,7 +7,7 @@ tags:
   - 'ipsec'
   - 'troubleshooting'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/troubleshooting
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 ## Where to look
@@ -127,7 +127,7 @@ The XFRM interfaces of both routers must have the same MTU. Check `actual-mtu` w
 
 ## Read more
 
-- [IPsec](/docs/virtual-private-networks): how IKE works, the menus, the algorithms
+- [IPsec](/docs/virtual-private-networks/ipsec): how IKE works, the menus, the algorithms
 - [Site-to-site tunnel](/docs/virtual-private-networks/ipsec/site-to-site)
 - [Firewall and routing for IPsec](/docs/virtual-private-networks/ipsec/firewall-and-routing)
 - [Route-based IPsec with XFRM](/docs/virtual-private-networks/ipsec/route-based-ipsec-xfrm)

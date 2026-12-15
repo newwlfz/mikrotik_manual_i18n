@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/dhcp-server"
 title: "dhcp-server"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/dhcp-server 
 **Type:** Directory
 
-The DHCP server assigns IPv4 addresses and network settings to clients. It leases addresses from an IP pool, sends the settings of the matching entry in `/ip/dhcp-server/network`, and can also hand out static leases (`/ip/dhcp-server/lease`). For an overview and configuration examples, see [DHCP Server](../../../network-management/dhcp/server/). For how DHCP works, see [DHCP](../../../network-management/dhcp/).
+The DHCP server assigns IPv4 addresses and network settings to clients. It leases addresses from an IP pool, sends the settings of the matching entry in `/ip/dhcp-server/network`, and can also hand out static leases (`/ip/dhcp-server/lease`). For an overview and configuration examples, see [DHCP Server](/docs/cli-reference/ip/docs/network-management/dhcp/server). For how DHCP works, see [DHCP](/docs/network-management/dhcp).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="D" typ="dynamic">The DHCP server was created dynamically.</ArgTableRow>

@@ -5,7 +5,7 @@
 # Self-encrypting drives (SED)
 
 :::info
-This feature requires the [Storage](./index.md) package.
+This feature requires the [Storage](./docs/storage.md) package.
 :::
 
 For using SED, drives have to be [Opal](https://en.wikipedia.org/wiki/Opal_Storage_Specification)-compliant. Please consult the drive manufacturer's documentation to find out if a particular drive supports this feature before buying drives.

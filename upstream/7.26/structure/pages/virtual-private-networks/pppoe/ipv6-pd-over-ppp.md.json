@@ -4,8 +4,8 @@
   "local_path": "virtual-private-networks/pppoe/ipv6-pd-over-ppp.md",
   "source_url": "https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/ipv6-pd-over-ppp.md",
   "html_url": "https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/ipv6-pd-over-ppp",
-  "md_sha256": "efa8744810b16c30b70fe46e339afd5aed3b82d23639a67b626f000010872735",
-  "html_sha256": "d4fcbe7e6ac85ed28d254a7c2883a15f7da2ea7ad90f2c647303a08ca467298a",
+  "md_sha256": "ff5767edcd86562c9990220640ae9232f0da27536fbbdfdb94bc119cfcfb651b",
+  "html_sha256": "37c8603ef42aef69a86af4fb3ab0bc64a24f8475e5ba3497c351d588846913e6",
   "body": {
     "html": {
       "lists": 1,

@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/upnp"
 title: "upnp"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/upnp
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/upnp 
 **Type:** Settings Directory
 
-Universal Plug and Play (UPnP) service settings. The service answers SSDP discovery on UDP port 1900 and control connections on TCP port 2828 of each [internal interface](/docs/cli-reference/ip/interfaces). Any change in this menu restarts the service: all dynamic port mappings are removed and clients have to request them again. Configuration examples are on the [UPnP guide page](../../../firewall-and-quality-of-service/upnp/).
+Universal Plug and Play (UPnP) service settings. The service answers SSDP discovery on UDP port 1900 and control connections on TCP port 2828 of each [internal interface](/docs/cli-reference/ip/upnp/interfaces). Any change in this menu restarts the service: all dynamic port mappings are removed and clients have to request them again. Configuration examples are on the [UPnP guide page](/docs/cli-reference/ip/upnp).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="bool">Enable the UPnP service. Default: no.</ArgTableRow>

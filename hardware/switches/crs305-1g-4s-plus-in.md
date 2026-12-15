@@ -2,7 +2,7 @@
 title: "CRS305-1G-4S+IN"
 slug: /crs305-1g-4s-plus-in
 source: https://manual.mikrotik.com/hardware/crs305-1g-4s-plus-in
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 ![CRS305-1G-4S+IN](/img/7ff531321da06c88.jpg)
@@ -63,9 +63,9 @@ Full documentation for both RouterOS and SwOS is available at [https://mt.lv/hel
 
 Open `http://192.168.88.1` in a web browser to start setup. If the IP address is unavailable, use **WinBox** and choose the "**Neighbors**" tab to find the device. Proceed to connect using the MAC address. The username is "**admin**", and there is no password (or, for some models, check user and wireless passwords on the sticker).
 
-The device is equipped with an RS-232 serial port, set by default to 115200 bit/s, 8 data bits, 1 stop bit, no parity. For recovery purposes, it is possible to reinstall the device from the network, see the [Reset button](#reset-button).
+The device is equipped with an RS-232 serial port, set by default to 115200 bit/s, 8 data bits, 1 stop bit, no parity. For recovery purposes, it is possible to reinstall the device from the network, see the [Reset button](./hardware/crs305-1g-4s-plus-in/#reset-button).
 
-The Marvell Prestera switch chip features are described in the [Marvell Prestera switch chip features](/docs/bridging-and-switching/marvell-prestera-switch-chip-features) manual.
+The Marvell Prestera switch chip features are described in the [Marvell Prestera switch chip features](./docs/bridging-and-switching/marvell-prestera-switch-chip-features/) manual.
 
 The device supports booting either RouterOS (for full routing and switching functionality) or SwOS (for switch-only operation). By default, the device boots into RouterOS, but you can switch to the other operating system as follows:
 
@@ -117,7 +117,7 @@ Package includes the following accessories that come with the device:
 
 ![CRS305-1G-4S+IN accessories: 24V 0.8A power adapter](/img/501df1fa4bf174b9.webp)
 
-See the [MikroTik wired interface compatibility](/docs/wired-connections/mikrotik-wired-interface-compatibility) table for supported SFP modules.
+See the [MikroTik wired interface compatibility](./docs/wired-connections/mikrotik-wired-interface-compatibility/) table for supported SFP modules.
 
 ## Operating system support
 

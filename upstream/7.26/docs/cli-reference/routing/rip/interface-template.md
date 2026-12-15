@@ -7,7 +7,7 @@
 ## routing/rip/interface-template 
 **Type:** Directory
 
-Interface templates select the interfaces a RIP instance runs on and set how RIP uses them. `/routing/rip/interface` lists the interfaces that match. See [RIP](../../../../user-guides/routing-and-networking-protocols/unicast/rip/).
+Interface templates select the interfaces a RIP instance runs on and set how RIP uses them. `/routing/rip/interface` lists the interfaces that match. See [RIP](./docs/user-guides/routing-and-networking-protocols/unicast/rip/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

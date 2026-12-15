@@ -2,7 +2,7 @@
 title: "RB4011iGS+RM"
 slug: /rb4011igs-plus-rm
 source: https://manual.mikrotik.com/hardware/rb4011igs-plus-rm
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/rb4011igs-plus-rm-dc6d54426d19387266a22ea717f6244e.pdf" target="_blank" rel="noopener">PDF file</a>.
@@ -29,7 +29,7 @@ The device is already configured with basic settings, you can simply plug in you
 ## Quickstart
 
 - Connect your Internet cable to the first port, and local network computers to the other ports;
-- Choose your powering solution, please see [Powering](#powering);
+- Choose your powering solution, please see [Powering](./hardware/rb4011igs-plus-rm/#powering);
 - Connect the device to a power source;
 - Configure your network card settings to obtain the IP address automatically using DHCP;
 - Configuration should be made using **WebFig** in a web browser or the **WinBox** configuration tool https://mt.lv/winbox. **Multiple configuration methods are available to ensure accessibility;**
@@ -54,7 +54,7 @@ The power consumption under maximum load can reach 33 W. The device accepts powe
 
 ## Configuration
 
-RouterOS includes many configuration options in addition to what is described in this document. We suggest starting with the [RouterOS documentation](https://mt.lv/help) to get accustomed to the possibilities. In case an IP connection is not available, the **WinBox** tool (https://mt.lv/winbox) can be used to connect to the MAC address of the device from the LAN side (all access is blocked from the Internet port by default). For recovery purposes, it is possible to boot the device from the network, see the [Reset button](#reset-button).
+RouterOS includes many configuration options in addition to what is described in this document. We suggest starting with the [RouterOS documentation](https://mt.lv/help) to get accustomed to the possibilities. In case an IP connection is not available, the **WinBox** tool (https://mt.lv/winbox) can be used to connect to the MAC address of the device from the LAN side (all access is blocked from the Internet port by default). For recovery purposes, it is possible to boot the device from the network, see the [Reset button](./hardware/rb4011igs-plus-rm/#reset-button).
 
 ## Mounting
 
@@ -75,7 +75,7 @@ Operating humidity can be from 5% to 95% non-condensing.
 ## Extension slots and ports
 
 - The Ethernet ports are connected in two groups of five, each group is connected through a switch chip. The ports can be configured individually and support automatic cross/straight cable correction (Auto MDI/X), so you can use either straight or cross-over cables for connecting to other network devices.
-- SFP+ port accepts SFP and SFP+ modules. Refer to the [MikroTik wired interface compatibility](/docs/wired-connections/mikrotik-wired-interface-compatibility) table.
+- SFP+ port accepts SFP and SFP+ modules. Refer to the [MikroTik wired interface compatibility](./docs/wired-connections/mikrotik-wired-interface-compatibility/) table.
 - RJ45 console port for serial console access, set by default to 115200 bit/s, 8 data bits, 1 stop bit, no parity.
 
 ## Reset button
@@ -96,7 +96,7 @@ Package includes the following accessories that come with the device:
 - K-60 fastening set. DIN965, M3x6.
 - Mounting kit 4011 rm bracket.
 
-See the [MikroTik wired interface compatibility](/docs/wired-connections/mikrotik-wired-interface-compatibility) table for supported SFP modules.
+See the [MikroTik wired interface compatibility](./docs/wired-connections/mikrotik-wired-interface-compatibility/) table for supported SFP modules.
 
 ## Specifications
 

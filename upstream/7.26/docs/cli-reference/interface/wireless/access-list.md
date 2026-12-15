@@ -8,7 +8,7 @@
 **Package:** wireless-rep
 **Type:** Directory
 
-Rules that an access point checks when a client connects: accept or reject it, and set its connection parameters. See [Access list](../../../../wireless/abgn/wireless-interface/).
+Rules that an access point checks when a client connects: accept or reject it, and set its connection parameters. See [Access list](./docs/wireless/abgn/wireless-interface/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>

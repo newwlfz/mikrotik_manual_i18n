@@ -7,7 +7,7 @@
 ## routing/rip/keys 
 **Type:** Directory
 
-MD5 authentication key chains. Set a chain as `key-chain` of an interface template. See [RIP](../../../../user-guides/routing-and-networking-protocols/unicast/rip/).
+MD5 authentication key chains. Set a chain as `key-chain` of an interface template. See [RIP](./docs/user-guides/routing-and-networking-protocols/unicast/rip/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

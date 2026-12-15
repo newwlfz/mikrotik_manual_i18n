@@ -7,7 +7,7 @@
 ## interface/wifi/flat-snoop 
 **Type:** Command
 
-Surveys APs and stations: monitors frequency usage and shows which devices use each frequency. It gives more detail about nearby APs than `scan`, and an overview of station and AP counts per frequency. Takes the interface as the first argument, and `duration` and `freeze-frame-interval` (default 1s). See [WiFi](../../../../wireless/wifi/).
+Surveys APs and stations: monitors frequency usage and shows which devices use each frequency. It gives more detail about nearby APs than `scan`, and an overview of station and AP counts per frequency. Takes the interface as the first argument, and `duration` and `freeze-frame-interval` (default 1s). See [WiFi](./docs/wireless/wifi/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="M" typ="mikrotik-oui"></ArgTableRow>

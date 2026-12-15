@@ -30,7 +30,7 @@ You need:
 
 This guide shows two ways to configure RouterOS:
 
-- A graphical interface: [WinBox](../../management-tools/winbox/) or [WebFig](../../management-tools/webfig/). Where a task has graphical steps, they are in a **WinBox / WebFig** tab.
+- A graphical interface: [WinBox](./docs/management-tools/winbox/) or [WebFig](./docs/management-tools/webfig/). Where a task has graphical steps, they are in a **WinBox / WebFig** tab.
 - The command-line interface (CLI): the commands in the code blocks. You can paste them into **New Terminal** in WinBox or WebFig, or into an SSH session. Most tasks on this page are shown in the CLI.
 
 :::tip
@@ -41,12 +41,12 @@ Save a backup after each major step, so you can return to a working configuratio
 Configuration backup saved
 ```
 
-To return to a backup, select the file in the **Files** window and select **Restore**. The router loads the backup and reboots. The [Backup](../configuration-management/backup/) page has the details.
+To return to a backup, select the file in the **Files** window and select **Restore**. The router loads the backup and reboots. The [Backup](./docs/getting-started/configuration-management/backup/) page has the details.
 :::
 
 ## Accessing the router
 
-Most MikroTik routers ship with a default configuration that lets you connect right away. Some professional devices (such as the CCR series) ship with a minimal configuration or none. On such a device, set up the local network first, as described in [Manual Network Setup](../manual-network-setup/).
+Most MikroTik routers ship with a default configuration that lets you connect right away. Some professional devices (such as the CCR series) ship with a minimal configuration or none. On such a device, set up the local network first, as described in [Manual Network Setup](./docs/getting-started/manual-network-setup/).
 
 ### Step 1: Physical Connection
 
@@ -69,8 +69,8 @@ flowchart LR
 
 Use one of these tools:
 
-- A web browser: open `http://192.168.88.1` to reach [WebFig](../../management-tools/webfig/). This works when the router has the default configuration.
-- [WinBox](../../management-tools/winbox/), a desktop application for Windows, macOS and Linux. It also finds routers that have no IP address.
+- A web browser: open `http://192.168.88.1` to reach [WebFig](./docs/management-tools/webfig/). This works when the router has the default configuration.
+- [WinBox](./docs/management-tools/winbox/), a desktop application for Windows, macOS and Linux. It also finds routers that have no IP address.
 - The MikroTik mobile app for iOS and Android.
 
 To get WinBox, [download it](https://mt.lv/winbox) for your operating system:
@@ -87,7 +87,7 @@ WinBox needs no installation:
    - Linux: make the binary executable and run it.
    - macOS: open the `.dmg` and start WinBox.
 
-The [WinBox](../../management-tools/winbox/) page has more details.
+The [WinBox](./docs/management-tools/winbox/) page has more details.
 
 ### Step 3: Find Your Router Using Neighbor Discovery
 
@@ -97,7 +97,7 @@ The [WinBox](../../management-tools/winbox/) page has more details.
 4. Double-select the router to connect. Use the **MAC address** if the IP address is not reachable or shows `0.0.0.0`.
 5. Log in:
    - **Username:** `admin`.
-   - **Password:** the password printed on the label of the device. Older models have no password: leave the field empty. The [Default Configuration Passwords](../configuration-management/default-configuration-passwords/) page shows where to find the label.
+   - **Password:** the password printed on the label of the device. Older models have no password: leave the field empty. The [Default Configuration Passwords](./docs/getting-started/configuration-management/default-configuration-passwords/) page shows where to find the label.
 
 ### Step 4: Protecting the Router
 
@@ -138,7 +138,7 @@ confirm-new-password: ****************
 
 The `/password` command needs no backslash in front of a `$`.
 
-Users are managed in the [`/user`](../../cli-reference/user/) menu. This command adds an administrator with its own name:
+Users are managed in the [`/user`](./docs/cli-reference/user/) menu. This command adds an administrator with its own name:
 
 ```ros
 /user/add name=myname group=full \
@@ -156,7 +156,7 @@ Create your own administrator with a strong password, log in with it to check th
 
 ## Understanding Default Configuration
 
-When you first connect to your MikroTik router, it can show a prompt about the [default configuration](../configuration-management/default-configurations/):
+When you first connect to your MikroTik router, it can show a prompt about the [default configuration](./docs/getting-started/configuration-management/default-configurations/):
 
 - **For beginners:** keep the default configuration. It provides basic security and the essential services.
 - **What it includes:** on a home router, a firewall, a DHCP server for the local network, a DHCP client on the internet port, NAT, and Wi-Fi security settings (on wireless models).
@@ -168,9 +168,9 @@ When you first connect to your MikroTik router, it can show a prompt about the [
 Removing the default configuration removes all built-in security rules and services. Do this only if you plan to configure the router yourself.
 :::
 
-To get the default configuration back, reset the configuration as described in [RouterOS configuration reset](../configuration-management/routeros-configuration-reset/).
+To get the default configuration back, reset the configuration as described in [RouterOS configuration reset](./docs/getting-started/configuration-management/routeros-configuration-reset/).
 
-If your device has **no default configuration**, or you reset it to a clean state, set up the bridge, the LAN IP address and the DHCP server first, as described in [Manual Network Setup](../manual-network-setup/), and then continue here.
+If your device has **no default configuration**, or you reset it to a clean state, set up the bridge, the LAN IP address and the DHCP server first, as described in [Manual Network Setup](./docs/getting-started/manual-network-setup/), and then continue here.
 
 ## Configuring the Internet Connection (WAN)
 
@@ -357,7 +357,7 @@ Source NAT changes only the outgoing connections and the replies to them. It is 
 
 ### Port Forwarding
 
-Sometimes a local device must be reachable from the internet on a specific port. Give the device a [static DHCP lease](../../network-management/dhcp/server/#give-a-device-a-fixed-address), so that its address does not change. For example, a computer with the address `192.168.88.254` should accept Remote Desktop (RDP) connections, which use TCP port 3389. A destination NAT rule sends these connections to the computer:
+Sometimes a local device must be reachable from the internet on a specific port. Give the device a [static DHCP lease](./docs/network-management/dhcp/server/#give-a-device-a-fixed-address), so that its address does not change. For example, a computer with the address `192.168.88.254` should accept Remote Desktop (RDP) connections, which use TCP port 3389. A destination NAT rule sends these connections to the computer:
 
 ```ros
 /ip/firewall/nat/add chain=dstnat action=dst-nat protocol=tcp \
@@ -392,7 +392,7 @@ How you configure wireless depends on the wireless driver of your device:
 
 `/interface/print` shows which names your device has. Configure Wi-Fi from a computer that is connected with a cable: changes to the radios interrupt wireless connections.
 
-This guide sets up a basic secured access point: an SSID with a WPA2/WPA3 password. For more (Wi-Fi 6 and 7, multi-link operation, several radios, CAPsMAN, repeaters), see the [Wireless](../../wireless/) section.
+This guide sets up a basic secured access point: an SSID with a WPA2/WPA3 password. For more (Wi-Fi 6 and 7, multi-link operation, several radios, CAPsMAN, repeaters), see the [Wireless](./docs/wireless/) section.
 
 :::note
 The examples use the country `Latvia`, the SSID `MikroTik-12345`, WPA2/WPA3 where the device supports it, and WPS disabled. Set your own country: it decides which channels and transmit power the router may use.
@@ -466,7 +466,7 @@ set [ find default-name=wlan2 ] band=5ghz-a/n/ac \
 Every wireless interface that serves the local network must be a port of the LAN bridge. Otherwise wireless clients can connect to the Wi-Fi network, but they get no address from the DHCP server and cannot reach the local network or the internet.
 
 :::note
-With the **default configuration**, the wireless interfaces are already ports of the LAN bridge (named `bridge`), and you can skip this step. It is needed after a [manual network setup](../manual-network-setup/), which names the bridge `bridge1`.
+With the **default configuration**, the wireless interfaces are already ports of the LAN bridge (named `bridge`), and you can skip this step. It is needed after a [manual network setup](./docs/getting-started/manual-network-setup/), which names the bridge `bridge1`.
 :::
 
 ```ros
@@ -492,7 +492,7 @@ You can continue with VPNs, VLANs, routing, monitoring and network management.
 
 Before you put the router into production, protect it against unauthorized access: use a strong password and your own username, keep the default firewall rules, limit the management services, and disable the features you do not use.
 
-[Securing your router](../securing-your-router/) has the full checklist: firewall rules for the internet port, MAC access and neighbor discovery limits, management service ports, and SSH strong cryptography.
+[Securing your router](./docs/getting-started/securing-your-router/) has the full checklist: firewall rules for the internet port, MAC access and neighbor discovery limits, management service ports, and SSH strong cryptography.
 
 ## Troubleshooting
 
@@ -507,7 +507,7 @@ Ping only tells you that a destination is **unreachable**, not why. If a compute
 1. Can the router ping `www.google.com`? If not, check the IP address of the router, its default route and its DNS settings.
 2. Can the computer ping the IP address of the router? If not, check the IP address and default route of the computer, and the Ethernet cable.
 3. Can the computer ping `www.google.com`? If yes, the connection works.
-4. If not, check DNS: the computer needs a working DNS server, or the router must answer DNS requests (`allow-remote-requests=yes` in [`/ip/dns`](../../cli-reference/ip/dns/)). Then check that the router has a source NAT (masquerade) rule.
+4. If not, check DNS: the computer needs a working DNS server, or the router must answer DNS requests (`allow-remote-requests=yes` in [`/ip/dns`](./docs/cli-reference/ip/dns/)). Then check that the router has a source NAT (masquerade) rule.
 5. If DNS and NAT are in order, can the computer ping the gateway of the ISP? If not, go back to step 2.
 6. If it can, run `/tool/traceroute` to the destination. If the trace times out in the network of the ISP, contact your ISP.
 

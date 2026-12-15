@@ -6,7 +6,7 @@ description: 'Kid Control limits the internet access of the devices of a child: 
 tags:
   - 'kid-control'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/kid-control
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Kid Control is a parental control feature that limits the internet access of devices in the local network. You create a profile for each child with the hours of each day in which internet access is allowed, add the devices of the child to it, and the router blocks or limits these devices according to the profile.
@@ -183,4 +183,4 @@ A disabled profile (`disabled=yes`) does not restrict its devices.
 
 When you remove a profile, remove its devices from `/ip/kid-control/device` too: the router keeps the device entries, and they no longer belong to a profile.
 
-All properties are described in the CLI reference of [`/ip/kid-control`](../../cli-reference/ip/kid-control/) and [`/ip/kid-control/device`](../../cli-reference/ip/kid-control/device/).
+All properties are described in the CLI reference of [`/ip/kid-control`](/docs/firewall-and-quality-of-service/kid-control) and [`/ip/kid-control/device`](/docs/cli-reference/ip/kid-control/device).

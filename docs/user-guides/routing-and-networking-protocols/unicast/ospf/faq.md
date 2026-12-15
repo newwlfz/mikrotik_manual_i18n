@@ -7,7 +7,7 @@ tags:
   - 'routing'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 ## Check the neighbor state
@@ -39,17 +39,17 @@ warning names the reason, so read it first:
 
 | Log message | Cause |
 | :-- | :-- |
-| `dropping Hello from <address> - hello interval mismatch` | [`hello-interval`](../../../../../cli-reference/routing/ospf/interface-template/#hello-interval) differs. |
-| `dropping Hello from <address> - dead interval mismatch` | [`dead-interval`](../../../../../cli-reference/routing/ospf/interface-template/#dead-interval) differs. |
+| `dropping Hello from <address> - hello interval mismatch` | [`hello-interval`](/docs/cli-reference/routing/ospf/interface-template#hello-interval) differs. |
+| `dropping Hello from <address> - dead interval mismatch` | [`dead-interval`](/docs/cli-reference/routing/ospf/interface-template#dead-interval) differs. |
 | `dropping Hello from <address> - network mask mismatch` | The addresses on a broadcast or NBMA link have different prefix lengths. |
-| `dropping Hello from <address> - external capability mismatch` | The area types differ, for example a stub area on one router and a standard area on the other. Set the same area [`type`](../../../../../cli-reference/routing/ospf/area/#type) on all routers of the area. |
+| `dropping Hello from <address> - external capability mismatch` | The area types differ, for example a stub area on one router and a standard area on the other. Set the same area [`type`](/docs/cli-reference/routing/ospf/area#type) on all routers of the area. |
 | `dropping DD from <address> - mtu size too large` | The interface MTU differs. The neighbor stays in `ExStart`. |
 | `authentication failed from <address> message has no authentication` | Authentication is configured on one router only. |
-| `authentication failed from <address> wrong SA ID` | [`auth-id`](../../../../../cli-reference/routing/ospf/interface-template/#auth-id) differs. |
+| `authentication failed from <address> wrong SA ID` | [`auth-id`](/docs/cli-reference/routing/ospf/interface-template#auth-id) differs. |
 
 An area ID mismatch produces no warning. The neighbor disappears from the list, and the log shows only that
 the neighbor timed out. Compare the
-[`area-id`](../../../../../cli-reference/routing/ospf/area/#area-id) on both routers.
+[`area-id`](/docs/cli-reference/routing/ospf/area#area-id) on both routers.
 
 ## Allow OSPF in the firewall
 
@@ -74,12 +74,12 @@ add chain=input protocol=ospf in-interface=ether2 action=accept \
     place-before=[find comment="defconf: drop everything else not coming from LAN"]
 ```
 
-For BFD and the other routing protocols, see [Allow routing protocols](../../../../../firewall-and-quality-of-service/firewall/filter/#allow-routing-protocols).
+For BFD and the other routing protocols, see [Allow routing protocols](/docs/firewall-and-quality-of-service/firewall/filter#allow-routing-protocols).
 
 ## Use a unique Router ID
 
 Every router in the OSPF domain needs its own Router ID. Two neighbors with the same Router ID stay in
-`ExStart`. Set [`router-id`](../../../../../cli-reference/routing/ospf/instance/#router-id) explicitly, for
+`ExStart`. Set [`router-id`](/docs/cli-reference/routing/ospf/instance#router-id) explicitly, for
 example to a loopback address, instead of relying on the address RouterOS picks.
 
 ## Links that lose multicast

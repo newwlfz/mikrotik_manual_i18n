@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/neighbor"
 title: "neighbor"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/neighbor
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -37,7 +37,7 @@ The number of neighbor entries is limited to (total RAM in megabytes) * 16 per i
 <ArgTableRow arg="identity" typ="string">Configured system identity of the discovered device.</ArgTableRow>
 <ArgTableRow arg="platform" typ="string">Name of the platform, e.g. "MikroTik", "cisco".</ArgTableRow>
 <ArgTableRow arg="version" typ="string">Version number of installed software on the remote device.</ArgTableRow>
-<ArgTableRow arg="unpack" typ="enum (none | simple | uncompress-headers | uncompress-all) { none:0x00, simple:0x01, uncompress-headers:0x03, uncompress-all:0x07 }">The [IP packing](../../../system-information-and-utilities/ip-packing/) unpacking setting that the neighbor announces. A router packs toward the neighbor only when it announces unpacking. `simple`, `uncompress-headers` and `uncompress-all` correspond to the `unpacking` values `simple`, `compress-headers` and `compress-all`.</ArgTableRow>
+<ArgTableRow arg="unpack" typ="enum (none | simple | uncompress-headers | uncompress-all) { none:0x00, simple:0x01, uncompress-headers:0x03, uncompress-all:0x07 }">The [IP packing](/docs/system-information-and-utilities/ip-packing) unpacking setting that the neighbor announces. A router packs toward the neighbor only when it announces unpacking. `simple`, `uncompress-headers` and `uncompress-all` correspond to the `unpacking` values `simple`, `compress-headers` and `compress-all`.</ArgTableRow>
 <ArgTableRow arg="age" typ="time">Time interval since the last discovery packet was received.</ArgTableRow>
 <ArgTableRow arg="uptime" typ="time">Uptime of the remote device. Shown only for devices with RouterOS installed.</ArgTableRow>
 <ArgTableRow arg="software-id" typ="string">RouterOS software ID on the remote device. Applies only to devices with RouterOS installed.</ArgTableRow>

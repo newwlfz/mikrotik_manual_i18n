@@ -8,7 +8,7 @@ tags:
   - 'media-server'
   - 'upnp'
 source: https://manual.mikrotik.com/docs/storage/dlna
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 DLNA (Digital Living Network Alliance) is a set of network protocols that devices use to share digital media such as videos, photos and music. DLNA is built on UPnP (Universal Plug and Play), which gives devices discovery and control: devices find each other with SSDP (Simple Service Discovery Protocol), exchange control messages with SOAP (Simple Object Access Protocol), and describe themselves and their services in XML.
@@ -51,7 +51,7 @@ On routers where automatic media sharing is on, for example with the default con
 
 By default, every device on the interface can use a server. To limit a server to one device, set one of these:
 
-- `allowed-ip` - the IP address of the device. It takes one address; a subnet is refused. Give the device a static DHCP lease, so that its address does not change (see [Leases](../../network-management/dhcp/server/#leases)).
+- `allowed-ip` - the IP address of the device. It takes one address; a subnet is refused. Give the device a static DHCP lease, so that its address does not change (see [Leases](/docs/network-management/dhcp/server#leases)).
 - `allowed-hostname` - the host name of the device's DHCP lease on this router's DHCP server. The name must match exactly, including upper and lower case.
 
 A server takes only one of the two: setting both fails with `failure: can't set both allowed IP and allowed hostname`. The server refuses other devices, so they do not see its files.
@@ -155,4 +155,4 @@ A file named `folder.jpg` is then no longer listed as a picture, and becomes the
 
 A server serves requests that arrive on its interface, also from devices in another subnet whose traffic is routed to the router through that interface. The listeners accept connections on every interface, but a request for the server that arrives on another interface gets an HTTP 404 error, whichever router address it uses. The firewall is what keeps the WAN out: the default firewall drops input from the WAN.
 
-For all parameters, see the CLI reference for [`/ip/media`](../../cli-reference/ip/media/) and [`/ip/media/settings`](../../cli-reference/ip/media/settings/).
+For all parameters, see the CLI reference for [`/ip/media`](/docs/cli-reference/ip/media) and [`/ip/media/settings`](/docs/cli-reference/ip/media/settings).

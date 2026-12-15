@@ -7,7 +7,7 @@
 ## interface/ipip 
 **Type:** Directory
 
-[IPIP](../../virtual-private-networks/ipip.md) (IP-in-IP) is a tunneling protocol defined in RFC 2003 that carries IPv4 packets inside an outer IPv4 header. The outer header uses IP protocol 4, which the firewall matches as `protocol=ipencap`.
+[IPIP](./docs/virtual-private-networks/ipip.md) (IP-in-IP) is a tunneling protocol defined in RFC 2003 that carries IPv4 packets inside an outer IPv4 header. The outer header uses IP protocol 4, which the firewall matches as `protocol=ipencap`.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>

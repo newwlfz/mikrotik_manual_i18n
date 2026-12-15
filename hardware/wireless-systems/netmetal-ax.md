@@ -2,7 +2,7 @@
 title: "NetMetal ax"
 slug: /netmetal-ax
 source: https://manual.mikrotik.com/hardware/netmetal-ax
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 ![NetMetal ax](/img/968aa8d79379672b.jpg)
@@ -33,18 +33,18 @@ The configuration is the same as PTP Bridge in AP mode, wireless mode is set to 
 
 Please follow these quick steps to set up your device:
 
-- Open the upper cover (see [Removing upper and bottom covers](#removing-upper-and-bottom-covers));
-- Connect an external antenna to the SMA connector (see [Antenna usage](#antenna-usage));
-- Open the bottom cover (see [Removing upper and bottom covers](#removing-upper-and-bottom-covers));
+- Open the upper cover (see [Removing upper and bottom covers](./hardware/netmetal-ax/#removing-upper-and-bottom-covers));
+- Connect an external antenna to the SMA connector (see [Antenna usage](./hardware/netmetal-ax/#antenna-usage));
+- Open the bottom cover (see [Removing upper and bottom covers](./hardware/netmetal-ax/#removing-upper-and-bottom-covers));
 - Connect your ISP cable to the device, make sure the ISP is allowing hardware change and will issue an automatic IP address;
-- Connect the device to the power source (see [Powering](#powering));
+- Connect the device to the power source (see [Powering](./hardware/netmetal-ax/#powering));
 - Navigate to the network connections section on your computer and locate the wireless network named "*MikroTik-...*". Proceed to connect to it (check the wireless passwords on the sticker);
 - Configuration should be made via a wireless network using a mobile application or you can use the **WinBox** configuration tool [https://mt.lv/winbox](https://mt.lv/winbox);
 - Download and open **WinBox**, and choose the **Neighbors** tab to find the device;
 - Click on the MAC address. The username is "**admin**" and there is no password (or, for some models, check user and wireless passwords on the sticker);
 - For a manual update of the device, visit mikrotik.com, select your model, and locate the required packages in the "Downloads" section;
 - Upload downloaded packages to the **WinBox** "**Files**" menu and reboot the device. By upgrading your RouterOS software to the latest version, you can ensure optimal performance, stability, and security updates;
-- In the wifi-interface menu set up the following: Choose your country, to apply country regulation settings; SSID; mode; See the manual page: [WiFi](/docs/wireless/wifi)
+- In the wifi-interface menu set up the following: Choose your country, to apply country regulation settings; SSID; mode; See the manual page: [WiFi](./docs/wireless/wifi/)
 - Set up your wireless network security profile;
 - If you need to use a SIM card, open the case and install your desired modem into miniPCIe slot;
 - Insert a Nano SIM card into the slot.
@@ -117,7 +117,7 @@ Please secure all loose Ethernet cables and antenna cables to the pole or mast a
 
 ## Front status LED behavior
 
-RouterOS allows configuring each LED's activity the way that the user wishes. It is possible to configure the LEDs to display wireless strength, blink the LEDs on interface traffic activity and many other options. See the [LEDs](/docs/hardware/leds) page for further information.
+RouterOS allows configuring each LED's activity the way that the user wishes. It is possible to configure the LEDs to display wireless strength, blink the LEDs on interface traffic activity and many other options. See the [LEDs](./docs/hardware/leds/) page for further information.
 Default factory configuration for this device:
 
 ![Status LED panel: numbered LEDs 1 to 8 labeled PWR, USR, SFP, ETH and four signal strength bars](/img/526195de166b417d.webp)
@@ -132,7 +132,7 @@ Default factory configuration for this device:
 The device is configured as a wireless access point, with the Ethernet port configured as a DHCP client, for connecting to your ISP router or switch. A DHCP server is configured on the wireless interface.
 We recommend clicking the "Check for updates" button in the QuickSet menu, as updating your RouterOS software to the latest version ensures the best performance and stability. For wireless models, please make sure you have selected the country where the device will be used, to conform with local regulations.
 RouterOS includes many configuration options in addition to what is described in this document. We suggest starting here to get yourself accustomed to the possibilities: https://mt.lv/help In case IP connection is not available, the WinBox tool (https://mt.lv/winbox) can be used to connect to the MAC address of the device from the LAN side (all access is blocked from the Internet port by default).
-For recovery purposes, it is possible to boot the device for reinstallation, see a section [Reset button](#reset-button).
+For recovery purposes, it is possible to boot the device for reinstallation, see a section [Reset button](./hardware/netmetal-ax/#reset-button).
 
 ## Extension slots and ports
 
@@ -163,11 +163,11 @@ Package includes the following accessories that come with the device:
 - Gigabit PoE injector.
 - K-27 DIN rail bracket mounting set.
 - Hose clamp 40/60 w2 A2 9 mm.
-See the [MikroTik wired interface compatibility](/docs/wired-connections/mikrotik-wired-interface-compatibility) table for supported SFP modules.
+See the [MikroTik wired interface compatibility](./docs/wired-connections/mikrotik-wired-interface-compatibility/) table for supported SFP modules.
 
 ## MiniPCIe slot usage
 
-This NetMetal ax version does not have a modem installed. To install the module you will need to remove the upper cover and open bottom cover (see [Removing upper and bottom covers](#removing-upper-and-bottom-covers)). Installing a miniPCIe module should be done by a qualified person, please follow safety precautions when handling electrical equipment:
+This NetMetal ax version does not have a modem installed. To install the module you will need to remove the upper cover and open bottom cover (see [Removing upper and bottom covers](./hardware/netmetal-ax/#removing-upper-and-bottom-covers)). Installing a miniPCIe module should be done by a qualified person, please follow safety precautions when handling electrical equipment:
 
 - Use a wrist grounding strap when unpacking and working with electrical components to avoid electrical discharge (ESD) damage.
 - Use a screwdriver to remove the four screws.
@@ -204,7 +204,7 @@ LIST OF APPROVED 5GHz ANTENNAS:
 - 30 dBi Parabolic dish MTAD-5G-30D3
 - 19 dBi Sector MTAS-5G-19D120
 Antennas of the same type and lower gain than those listed above may be used in compliance with certification.
-More information on the WiFi interface: [WiFi](/docs/wireless/wifi)
+More information on the WiFi interface: [WiFi](./docs/wireless/wifi/)
 
 ## Specifications
 

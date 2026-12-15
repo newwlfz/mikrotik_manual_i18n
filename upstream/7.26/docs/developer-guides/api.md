@@ -8,7 +8,7 @@
 
 The API service must be enabled before you try to establish a connection — enable it with `/ip/service set api disabled=no`. By default, the API uses TCP ports **8728** and **8729** (secure).
 
-The **API-SSL** service can operate in two modes: with or without a certificate. Without a certificate configured for the service, the service offers only anonymous Diffie-Hellman ciphers, which current TLS clients do not accept, so the connection fails with a handshake error. With a certificate configured for the service, the client can establish a regular TLS session. For the service settings, see [the `ip/service` CLI reference](../../cli-reference/ip/service/).
+The **API-SSL** service can operate in two modes: with or without a certificate. Without a certificate configured for the service, the service offers only anonymous Diffie-Hellman ciphers, which current TLS clients do not accept, so the connection fails with a handshake error. With a certificate configured for the service, the client can establish a regular TLS session. For the service settings, see [the `ip/service` CLI reference](./docs/cli-reference/ip/service/).
 
 ## Protocol
 
@@ -54,7 +54,7 @@ The length of the word is encoded as follows:
 | `len >= 0x10000000`            |            5 | 0xF0 and len as four bytes        |
 
 In general, *words* can be described like this `<encoded-word-length><word-content>`.
-Word content can be separated into five parts: *[command word](#command-word)*, *[attribute word](#attribute-word)*, *[API attribute word](#api-attribute-word)*, *[query word](#query-word)*, and *[reply word](#reply-word)*
+Word content can be separated into five parts: *[command word](./docs/developer-guides/api/#command-word)*, *[attribute word](./docs/developer-guides/api/#attribute-word)*, *[API attribute word](./docs/developer-guides/api/#api-attribute-word)*, *[query word](./docs/developer-guides/api/#query-word)*, and *[reply word](./docs/developer-guides/api/#reply-word)*
 
 #### Command word
 
@@ -142,11 +142,11 @@ API attribute word structure is in the strict order:
 - equals (`=`) character as a name and value separator
 - attribute value
 
-Currently, the only such API attribute is the [`tag`](#tags).
+Currently, the only such API attribute is the [`tag`](./docs/developer-guides/api/#tags).
 
 #### Query word
 
-Sentences can have additional query parameters that restrict their scope. See the [query section](#queries) for details.
+Sentences can have additional query parameters that restrict their scope. See the [query section](./docs/developer-guides/api/#queries) for details.
 
 - Query words begin with `?`.
 - Currently, only the `print` command handles query words.
@@ -253,7 +253,7 @@ Note the distinction between the tag and an argument named `tag`: the tag is an 
 
 - `print`
   - The API `print` command differs from the CLI counterpart in the following ways:
-    - The `where` argument is not supported; items can be filtered using [query words](#queries).
+    - The `where` argument is not supported; items can be filtered using [query words](./docs/developer-guides/api/#queries).
     - The `.proplist` argument is a comma-separated list of property names to include in returned items.
       - Returned items may have additional properties.
       - The order of returned properties is not significant and cannot be relied on.
@@ -386,7 +386,7 @@ With `pretty`, the same object arrives indented inside the one sentence:
 
 A command that returns one record rather than a list gives one JSON object instead of an array, as `/system/resource/print` does. `monitor-traffic` also gives one object, not an array.
 
-The [REST API](../rest-api/) reaches the same console API, so the same attributes go in the request body and give the same types.
+The [REST API](./docs/developer-guides/rest-api/) reaches the same console API, so the same attributes go in the request body and give the same types.
 
 ### Queries
 
@@ -710,4 +710,4 @@ Stop listening — request cancelling the command with tag 2; `cancel` itself us
 
 ## Example client
 
-A simple [API client in Python3](./python3-example.md) that supports both login methods and prints the whole exchange on the terminal.
+A simple [API client in Python3](./docs/developer-guides/api/python3-example.md) that supports both login methods and prints the whole exchange on the terminal.

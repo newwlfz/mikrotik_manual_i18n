@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/dns/cache"
 title: "cache"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dns/cache
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/dns/cache 
 **Type:** Directory
 
-Answers the router can give from its cache: upstream answers and the static entries. For a complete list, including the PTR records made for static entries, see [`all`](/docs/cli-reference/ip/dns/cache/all). For an overview, see [DNS](../../../../network-management/dns/).
+Answers the router can give from its cache: upstream answers and the static entries. For a complete list, including the PTR records made for static entries, see [`all`](/docs/cli-reference/ip/dns/cache/all). For an overview, see [DNS](/docs/network-management).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="S" typ="static">The record comes from a static entry in [`/ip/dns/static`](/docs/cli-reference/ip/dns/static). Static records show a TTL of 0s here.</ArgTableRow>
@@ -33,5 +33,5 @@ Answers the router can give from its cache: upstream answers and the static entr
 , address6: ip6Addr
  }">Data of the record, for example the address of an `A` record.</ArgTableRow>
 <ArgTableRow arg="name" typ="string">Domain name of the record.</ArgTableRow>
-<ArgTableRow arg="ttl" typ="time">Remaining time before the record expires from the cache. It counts down, and it is never longer than `cache-max-ttl` in [`/ip/dns`](/docs/cli-reference/ip).</ArgTableRow>
+<ArgTableRow arg="ttl" typ="time">Remaining time before the record expires from the cache. It counts down, and it is never longer than `cache-max-ttl` in [`/ip/dns`](/docs/cli-reference/ip/dns/docs/cli-reference/ip/dns).</ArgTableRow>
 </ArgTable>

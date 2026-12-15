@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/ethernet/switch/qos/tx-manager/queue.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/tx-manager/queue.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/tx-manager/queue",
-  "md_sha256": "13ddf8a94615d79c8b7eadb7ab657f35f858b6bf7e1e8df536b6c209d1ddb9e1",
-  "html_sha256": "18a5d6b2982c25e78921edc07dddb299164832adcd7c0620466026b21c4b7e32",
+  "md_sha256": "ad009a759ee3915ff32ec179588afc4d0051e1218806933f67e03bdb2c8499a2",
+  "html_sha256": "ab72a6abb2dd70337557726cf8ad5d49cae25fca4c1e3f84f6d5fa15a701a6e8",
   "body": {
     "html": {
       "lists": 0,

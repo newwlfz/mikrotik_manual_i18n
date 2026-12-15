@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/network/radio"
 sidebar_position: 1
 title: "radio"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/network/radio
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/wifi/network/radio 
 **Type:** Directory
 
-Per-radio settings for networks: country, chains, power and channel settings for the radios that match `labels`, and extra labels for those radios. See [WiFi](../../../../../wireless/wifi/).
+Per-radio settings for networks: country, chains, power and channel settings for the radios that match `labels`, and extra labels for those radios. See [WiFi](/docs/cli-reference/interface/wireless).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="Y" typ="managed">managed</ArgTableRow>

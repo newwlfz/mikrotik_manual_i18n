@@ -96,7 +96,7 @@ These settings matter on both the access point and the client:
 - `nv2-preshared-key` - the pre-shared key. See Security in an Nv2 network.
 - `nv2-sync-secret` - the secret for Nv2 synchronization. The master and the slave access points need the same secret to synchronize.
 
-All Nv2 settings and their defaults are in the [`/interface/wireless` CLI reference](../../../cli-reference/interface/wireless/).
+All Nv2 settings and their defaults are in the [`/interface/wireless` CLI reference](./docs/cli-reference/interface/wireless/).
 
 ## Migrating to Nv2
 
@@ -197,8 +197,8 @@ The built-in QoS policy inspects each outgoing frame and selects the queue by th
 
 The queue is selected by the frame priority. The frame priority is not a header field: it is valid only while the packet is processed on this device. Firewall rules set it explicitly, or the forwarding process sets it from the ingress priority, for example from MPLS EXP bits. More about the frame priority:
 
-- [EXP bit and MPLS queuing](../../../user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing/)
-- [WMM and VLAN priority](../../../bridging-and-switching/user-guides/wmm-and-vlan-priority/)
+- [EXP bit and MPLS queuing](./docs/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing/)
+- [WMM and VLAN priority](./docs/bridging-and-switching/user-guides/wmm-and-vlan-priority/)
 
 The queue is selected by the 802.1D user priority to traffic class mapping, which depends on the number of queues (`nv2-queue-count`). With 4 queues, the mapping is similar to the one WMM uses:
 

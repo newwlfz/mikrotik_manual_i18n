@@ -65,7 +65,7 @@ For long chains, use 5 GHz for the mesh backhaul, fewer hops, or wired uplinks.
 ## Configuration
 
 :::warning
-Wi-Fi and bridge changes can interrupt the management connection. Connect through an Ethernet port or use the [Winbox](../../management-tools/winbox.md) Neighbors tab by MAC address.
+Wi-Fi and bridge changes can interrupt the management connection. Connect through an Ethernet port or use the [Winbox](./docs/management-tools/winbox.md) Neighbors tab by MAC address.
 :::
 
 A mesh gate can be the router with a DHCP server, or a Layer 2 access point that bridges the mesh to the LAN. A mesh node is an access point and bridges client traffic into the mesh through its MeshPoint Wi-Fi interface.

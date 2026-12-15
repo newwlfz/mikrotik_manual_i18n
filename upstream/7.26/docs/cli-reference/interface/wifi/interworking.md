@@ -7,7 +7,7 @@
 ## interface/wifi/interworking 
 **Type:** Directory
 
-Interworking profiles: IEEE 802.11u Interworking and Hotspot 2.0 (Release 1) information that the AP advertises. Beacons and probe responses carry the Interworking element (`network-type`, `internet`, `esr`, `uesa`, `venue`, `hessid`), the Roaming Consortium element and the Hotspot 2.0 Indication. The other parameters are ANQP elements, which clients query before they associate. Assign a profile with `interworking=` on an interface or a configuration profile, or set its parameters inline as `interworking.<parameter>`. See [Interworking for WiFi6](../../../../wireless/wifi/interworking-for-wifi6/).
+Interworking profiles: IEEE 802.11u Interworking and Hotspot 2.0 (Release 1) information that the AP advertises. Beacons and probe responses carry the Interworking element (`network-type`, `internet`, `esr`, `uesa`, `venue`, `hessid`), the Roaming Consortium element and the Hotspot 2.0 Indication. The other parameters are ANQP elements, which clients query before they associate. Assign a profile with `interworking=` on an interface or a configuration profile, or set its parameters inline as `interworking.<parameter>`. See [Interworking for WiFi6](./docs/wireless/wifi/interworking-for-wifi6/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The profile is disabled.</ArgTableRow>

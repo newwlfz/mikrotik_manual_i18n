@@ -7,7 +7,7 @@
 ## interface/ipipv6 
 **Type:** Directory
 
-[IPIP](../../virtual-private-networks/ipip.md) (IP-in-IP) carries IPv4 packets inside an outer IPv6 header. The outer header uses next header 4 (IPIP), and the inner packet is still IPv4.
+[IPIP](./docs/virtual-private-networks/ipip.md) (IP-in-IP) carries IPv4 packets inside an outer IPv6 header. The outer header uses next header 4 (IPIP), and the inner packet is still IPv4.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>

@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/system/device-mode"
 title: "device-mode"
 source: https://manual.mikrotik.com/docs/cli-reference/system/device-mode
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## system/device-mode 
 **Type:** Settings Directory
 
-Current device-mode settings. The mode and the per-feature switches apply at startup and can be changed only with [`update`](/docs/cli-reference/system/update), which requires physical confirmation. See the [Device mode](../../../system-information-and-utilities/device-mode/) guide.
+Current device-mode settings. The mode and the per-feature switches apply at startup and can be changed only with [`update`](/docs/cli-reference/system/device-mode/update), which requires physical confirmation. See the [Device mode](/docs/cli-reference/system/device-mode) guide.
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="mode" typ="enum">

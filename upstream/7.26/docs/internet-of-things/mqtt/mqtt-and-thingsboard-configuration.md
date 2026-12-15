@@ -91,7 +91,7 @@ Once the certificate is generated (for example, using OpenSSL), copy the RSA pub
 
 ## RouterOS configuration
 
-***note**: In order to configure MQTT, make sure that the **iot** [package](../../getting-started/installation-and-upgrade/packages.md) is installed beforehand.*
+***note**: In order to configure MQTT, make sure that the **iot** [package](./docs/getting-started/installation-and-upgrade/packages.md) is installed beforehand.*
 
 ### MQTT Broker
 

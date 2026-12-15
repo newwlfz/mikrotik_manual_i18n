@@ -2,7 +2,7 @@
 title: "Quick Guide GrooveA 52"
 slug: /quick-guide-groovea-52
 source: https://manual.mikrotik.com/hardware/quick-guide-groovea-52
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-groovea-52-b1dc163ccffef58fe38967556ecdd86c.pdf" target="_blank" rel="noopener">PDF file</a>.

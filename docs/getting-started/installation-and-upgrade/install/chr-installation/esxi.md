@@ -8,10 +8,10 @@ tags:
   - 'mtu'
   - 'jumbo-frames'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/esxi
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
-Create the virtual machine as described in [CHR: Installation](/docs/cli-reference/system/package/update/install), with the VMDK image or the OVA
+Create the virtual machine as described in [CHR: Installation](/docs/getting-started/installation-and-upgrade/install/chr-installation), with the VMDK image or the OVA
 appliance from the download page, and the network adapters and disk controller from this page.
 
 ## Supported network adapters and disk controllers

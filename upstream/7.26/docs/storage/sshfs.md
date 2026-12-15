@@ -4,7 +4,7 @@
 
 # SSHFS
 
-SSHFS (SSH Filesystem) mounts a remote folder over SSH as a local disk on the router. It is configured with `/disk/add type=sshfs`, and the remote directory then appears under `/file` like other mounted storage, so files can be browsed and copied locally. SSHFS is part of the base system; the [Storage](./index.md) package is not needed. The remote side can be any SSH server with SFTP, including another RouterOS device.
+SSHFS (SSH Filesystem) mounts a remote folder over SSH as a local disk on the router. It is configured with `/disk/add type=sshfs`, and the remote directory then appears under `/file` like other mounted storage, so files can be browsed and copied locally. SSHFS is part of the base system; the [Storage](./docs/storage.md) package is not needed. The remote side can be any SSH server with SFTP, including another RouterOS device.
 
 RouterOS tracks each sshfs item under `/disk` with the slot automatically derived from the address and path, for example `sshfs-192-168-88-1--srv-files` for address `192.168.88.1` and path `/srv/files`, and it exposes the mount as `sshfs://<user>@<address>:<port>//<path>`.
 

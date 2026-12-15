@@ -65,7 +65,7 @@ Each line shows one spectrogram bucket: the frequency, the average power, and a 
 
 ## The Dude
 
-[The Dude](../../../management-tools/dude/) can show a graphical spectral scan of any RouterOS device with a supported wireless card. Select the device on the Dude map, right-click it and choose **Tools** > **Spectral Scan**.
+[The Dude](./docs/management-tools/dude/) can show a graphical spectral scan of any RouterOS device with a supported wireless card. Select the device on the Dude map, right-click it and choose **Tools** > **Spectral Scan**.
 
 ![The Dude device context menu with Tools > Spectral Scan highlighted](./img/spectral-scan-03.webp)
 

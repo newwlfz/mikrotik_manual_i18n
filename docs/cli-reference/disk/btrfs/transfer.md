@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/disk/btrfs/transfer"
 sidebar_position: 3
 title: "transfer"
 source: https://manual.mikrotik.com/docs/cli-reference/disk/btrfs/transfer
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -19,7 +19,7 @@ Direction of the Btrfs transfer:
 - `receive` - receive a Btrfs send stream at `file`, for example the destination side of a snapshot backup between two RouterOS devices.
 - `send` - send subvolumes (snapshots) of the file system `fs` to a remote RouterOS device over SSH.
 
-Transfers use the SSH user key authentication of `/user/ssh-keys`. See [Btrfs subvolumes and snapshots](../../../../storage/btrfs/snapshots/) for a working send/receive example.
+Transfers use the SSH user key authentication of `/user/ssh-keys`. See [Btrfs subvolumes and snapshots](/docs/storage/btrfs/snapshots) for a working send/receive example.
 </ArgTableRow>
 <ArgTableRow arg="fs" typ="enum">Label of the Btrfs file system the transfer operates on, as shown in [`filesystem`](/docs/cli-reference/disk/btrfs/filesystem).</ArgTableRow>
 <ArgTableRow arg="send-parent" typ="enum">Snapshot of a previous successful send to base an incremental `send` on; only the changes since that snapshot are transferred.</ArgTableRow>

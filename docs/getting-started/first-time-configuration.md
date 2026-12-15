@@ -7,7 +7,7 @@ tags:
   - 'dhcp'
   - 'firewall'
 source: https://manual.mikrotik.com/docs/getting-started/first-time-configuration
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 This page sets up a new MikroTik router as the gateway of a home or office network: the internet connection on `ether1`, the local network on the other ports and Wi-Fi, and the address translation (NAT) that lets local devices reach the internet.
@@ -36,7 +36,7 @@ You need:
 
 This guide shows two ways to configure RouterOS:
 
-- A graphical interface: [WinBox](../../management-tools/winbox/) or [WebFig](../../management-tools/webfig/). Where a task has graphical steps, they are in a **WinBox / WebFig** tab.
+- A graphical interface: [WinBox](/docs/management-tools/winbox) or [WebFig](/docs/management-tools/webfig). Where a task has graphical steps, they are in a **WinBox / WebFig** tab.
 - The command-line interface (CLI): the commands in the code blocks. You can paste them into **New Terminal** in WinBox or WebFig, or into an SSH session. Most tasks on this page are shown in the CLI.
 
 :::tip
@@ -75,8 +75,8 @@ flowchart LR
 
 Use one of these tools:
 
-- A web browser: open `http://192.168.88.1` to reach [WebFig](../../management-tools/webfig/). This works when the router has the default configuration.
-- [WinBox](../../management-tools/winbox/), a desktop application for Windows, macOS and Linux. It also finds routers that have no IP address.
+- A web browser: open `http://192.168.88.1` to reach [WebFig](/docs/management-tools/webfig). This works when the router has the default configuration.
+- [WinBox](/docs/management-tools/winbox), a desktop application for Windows, macOS and Linux. It also finds routers that have no IP address.
 - The MikroTik mobile app for iOS and Android.
 
 To get WinBox, [download it](https://mt.lv/winbox) for your operating system:
@@ -93,7 +93,7 @@ WinBox needs no installation:
    - Linux: make the binary executable and run it.
    - macOS: open the `.dmg` and start WinBox.
 
-The [WinBox](../../management-tools/winbox/) page has more details.
+The [WinBox](/docs/management-tools/winbox) page has more details.
 
 ### Step 3: Find Your Router Using Neighbor Discovery
 
@@ -144,7 +144,7 @@ confirm-new-password: ****************
 
 The `/password` command needs no backslash in front of a `$`.
 
-Users are managed in the [`/user`](../../cli-reference/user/) menu. This command adds an administrator with its own name:
+Users are managed in the [`/user`](/docs/getting-started/docs/cli-reference/user) menu. This command adds an administrator with its own name:
 
 ```ros
 /user/add name=myname group=full \
@@ -363,7 +363,7 @@ Source NAT changes only the outgoing connections and the replies to them. It is 
 
 ### Port Forwarding
 
-Sometimes a local device must be reachable from the internet on a specific port. Give the device a [static DHCP lease](../../network-management/dhcp/server/#give-a-device-a-fixed-address), so that its address does not change. For example, a computer with the address `192.168.88.254` should accept Remote Desktop (RDP) connections, which use TCP port 3389. A destination NAT rule sends these connections to the computer:
+Sometimes a local device must be reachable from the internet on a specific port. Give the device a [static DHCP lease](/docs/network-management/dhcp/server#give-a-device-a-fixed-address), so that its address does not change. For example, a computer with the address `192.168.88.254` should accept Remote Desktop (RDP) connections, which use TCP port 3389. A destination NAT rule sends these connections to the computer:
 
 ```ros
 /ip/firewall/nat/add chain=dstnat action=dst-nat protocol=tcp \
@@ -398,7 +398,7 @@ How you configure wireless depends on the wireless driver of your device:
 
 `/interface/print` shows which names your device has. Configure Wi-Fi from a computer that is connected with a cable: changes to the radios interrupt wireless connections.
 
-This guide sets up a basic secured access point: an SSID with a WPA2/WPA3 password. For more (Wi-Fi 6 and 7, multi-link operation, several radios, CAPsMAN, repeaters), see the [Wireless](../../wireless/) section.
+This guide sets up a basic secured access point: an SSID with a WPA2/WPA3 password. For more (Wi-Fi 6 and 7, multi-link operation, several radios, CAPsMAN, repeaters), see the [Wireless](/docs/getting-started/docs/wireless) section.
 
 :::note
 The examples use the country `Latvia`, the SSID `MikroTik-12345`, WPA2/WPA3 where the device supports it, and WPS disabled. Set your own country: it decides which channels and transmit power the router may use.
@@ -513,7 +513,7 @@ Ping only tells you that a destination is **unreachable**, not why. If a compute
 1. Can the router ping `www.google.com`? If not, check the IP address of the router, its default route and its DNS settings.
 2. Can the computer ping the IP address of the router? If not, check the IP address and default route of the computer, and the Ethernet cable.
 3. Can the computer ping `www.google.com`? If yes, the connection works.
-4. If not, check DNS: the computer needs a working DNS server, or the router must answer DNS requests (`allow-remote-requests=yes` in [`/ip/dns`](../../cli-reference/ip/dns/)). Then check that the router has a source NAT (masquerade) rule.
+4. If not, check DNS: the computer needs a working DNS server, or the router must answer DNS requests (`allow-remote-requests=yes` in [`/ip/dns`](/docs/cli-reference/ip/dns)). Then check that the router has a source NAT (masquerade) rule.
 5. If DNS and NAT are in order, can the computer ping the gateway of the ISP? If not, go back to step 2.
 6. If it can, run `/tool/traceroute` to the destination. If the trace times out in the network of the ISP, contact your ISP.
 

@@ -6,8 +6,8 @@
 
 A computer network is built from many components and protocols that work together. This page explains the basics that the rest of the manual relies on: how the layers of a network fit together, how Ethernet and IPv4 address devices, how ARP connects the two, and how TCP carries data reliably. The IPv6 basics are on separate pages:
 
-- [IPv6 Addresses](ipv6-addresses/): address types, notation, link-local and EUI-64 addresses.
-- [IPv6 Neighbor Discovery](ipv6-neighbor-discovery/): router advertisements and stateless address autoconfiguration.
+- [IPv6 Addresses](./docs/getting-started/networking-fundamentals/ipv6-addresses/): address types, notation, link-local and EUI-64 addresses.
+- [IPv6 Neighbor Discovery](./docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery/): router advertisements and stateless address autoconfiguration.
 
 ## Network models
 
@@ -134,7 +134,7 @@ A point-to-point link is a layer 3 network with only two nodes, for example two 
 
 #### Address configuration
 
-IPv4 addresses are added in [`/ip/address`](../../cli-reference/ip/address/), with the netmask after the slash. This command gives the bridge of a local network the address `192.168.88.1` in the network `192.168.88.0/24`:
+IPv4 addresses are added in [`/ip/address`](./docs/cli-reference/ip/address/), with the netmask after the slash. This command gives the bridge of a local network the address `192.168.88.1` in the network `192.168.88.0/24`:
 
 ```ros
 /ip/address/add address=192.168.88.1/24 interface=bridge1
@@ -177,7 +177,7 @@ DAc 172.16.1.1/32  ether2   main                  0
 
 IP packets are addressed with IP addresses, but on an Ethernet network the frames that carry them are delivered by MAC address. The sender has to find out which MAC address belongs to the IP address it sends to.
 
-That is the job of the **Address Resolution Protocol (ARP)**, which maps the **IPv4** address of a host to its hardware (MAC) address. ARP is defined in [RFC 826](https://tools.ietf.org/html/rfc826). IPv6 does not use ARP: it resolves addresses with multicast [Neighbor Discovery](ipv6-neighbor-discovery/) messages instead.
+That is the job of the **Address Resolution Protocol (ARP)**, which maps the **IPv4** address of a host to its hardware (MAC) address. ARP is defined in [RFC 826](https://tools.ietf.org/html/rfc826). IPv6 does not use ARP: it resolves addresses with multicast [Neighbor Discovery](./docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery/) messages instead.
 
 Each network device keeps a table of the ARP entries it uses. By default, the table is built dynamically. To make the network more secure, part or all of it can be built from static entries instead.
 
@@ -215,7 +215,7 @@ To see this on routers, connect three RouterOS devices to the same Ethernet netw
 /ip/address/add address=192.168.99.3/24 interface=ether2
 ```
 
-On **Host A**, start the [packet sniffer](../../cli-reference/tool/sniffer/), which saves the packets to a file, ping **Host C** once, and stop the sniffer:
+On **Host A**, start the [packet sniffer](./docs/cli-reference/tool/sniffer/), which saves the packets to a file, ping **Host C** once, and stop the sniffer:
 
 ```ros
 /tool/sniffer/set file-name=arp.pcap filter-interface=ether2
@@ -237,7 +237,7 @@ Download `arp.pcap` from the router and open it in Wireshark or another packet a
 - **Host C** replies that `192.168.99.3` is at its MAC address.
 - Both hosts add each other to their **ARP** tables, and the ICMP (ping) packets can be sent.
 
-The ARP tables of both hosts ([`/ip/arp/print`](../../cli-reference/ip/arp/)) now hold the entry of the other host:
+The ARP tables of both hosts ([`/ip/arp/print`](./docs/cli-reference/ip/arp/)) now hold the entry of the other host:
 
 ```ros
 [admin@HostA] > /ip/arp/print where interface=ether2
@@ -367,14 +367,14 @@ From now on, **Host A** sends all packets for **Host D** to the MAC address of t
 
 ### Gratuitous ARP
 
-RouterOS can create gratuitous ARP requests with the [`/tool/traffic-generator/inject`](../../cli-reference/tool/traffic-generator/inject/) tool. This example sends a gratuitous ARP request that updates the ARP table on a remote device:
+RouterOS can create gratuitous ARP requests with the [`/tool/traffic-generator/inject`](./docs/cli-reference/tool/traffic-generator/inject/) tool. This example sends a gratuitous ARP request that updates the ARP table on a remote device:
 
 ```ros
 /tool/traffic-generator/inject interface=ether2 \
 data="ffffffffffff4c5e0c14ef78080600010800060400014c5e0c14ef780a057a01ffffffffffff0a057a01000000000000000000000000000000000000"
 ```
 
-Replace the MAC address (`4c5e0c14ef78`) and the IP address (`0a057a01`) with those of the device that wants the ARP tables updated, and `ether2` with the interface that sends the request. The receiving device must support gratuitous ARP requests. The traffic generator needs the `traffic-gen` feature of [device mode](../../system-information-and-utilities/device-mode/).
+Replace the MAC address (`4c5e0c14ef78`) and the IP address (`0a057a01`) with those of the device that wants the ARP tables updated, and `ether2` with the interface that sends the request. The receiving device must support gratuitous ARP requests. The traffic generator needs the `traffic-gen` feature of [device mode](./docs/system-information-and-utilities/device-mode/).
 
 ## Transport Layer
 
@@ -461,4 +461,4 @@ Note right of HostB: Closed
 
 - [RFC 6890](https://tools.ietf.org/html/rfc6890): all special-purpose IPv4 and IPv6 address ranges.
 - [RFC 3069](https://tools.ietf.org/html/rfc3069): VLAN aggregation.
-- CLI reference: [`/ip/address`](../../cli-reference/ip/address/), [`/ip/arp`](../../cli-reference/ip/arp/), [`/interface/ethernet`](../../cli-reference/interface/ethernet/), [`/tool/sniffer`](../../cli-reference/tool/sniffer/).
+- CLI reference: [`/ip/address`](./docs/cli-reference/ip/address/), [`/ip/arp`](./docs/cli-reference/ip/arp/), [`/interface/ethernet`](./docs/cli-reference/interface/ethernet/), [`/tool/sniffer`](./docs/cli-reference/tool/sniffer/).

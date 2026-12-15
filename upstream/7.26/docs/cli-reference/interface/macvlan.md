@@ -7,7 +7,7 @@
 ## interface/macvlan 
 **Type:** Directory
 
-[MACVLAN](../../bridging-and-switching/macvlan.md) interfaces add virtual interfaces with their own MAC addresses on a parent interface. Several MACVLAN interfaces can share one parent.
+[MACVLAN](./docs/bridging-and-switching/macvlan.md) interfaces add virtual interfaces with their own MAC addresses on a parent interface. Several MACVLAN interfaces can share one parent.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>
@@ -20,7 +20,7 @@
 <ArgTableRow arg="mtu" typ="num">Layer 3 maximum transmission unit. Default: `1500`. The value cannot be higher than the parent interface's MTU; if the parent's MTU is lower, set `mtu` when creating the interface.</ArgTableRow>
 <ArgTableRow arg="interface" typ="iface_enum">Parent interface. Any interface with a MAC address can be used, including an Ethernet, VLAN or bond interface. An active bridge port cannot be used: creation fails with `failed to create device` and the log reports a busy parent.</ArgTableRow>
 <ArgTableRow arg="mode" typ="enum (private | bridge) { private:1, bridge:4 }">Controls communication between MACVLAN interfaces on the same parent. `bridge`: the interfaces can communicate (default). `private`: they cannot; with either interface set to `private`, communication between them stops.</ArgTableRow>
-<ArgTableRow arg="arp" typ="enum (disabled | enabled | proxy-arp | reply-only | local-proxy-arp) { disabled:0, enabled:1, proxy-arp:2, reply-only:3, local-proxy-arp:4 }">[Address Resolution Protocol](../../getting-started/networking-fundamentals/index.md#arp-and-tying-it-all-together) mode. `disabled`: the interface does not use ARP. `enabled`: it uses ARP (default). `proxy-arp`: the router answers ARP requests on behalf of other interfaces. `local-proxy-arp`: it answers on the same interface. `reply-only`: the interface replies only for static entries in the IP/ARP table and does not learn dynamic entries.</ArgTableRow>
+<ArgTableRow arg="arp" typ="enum (disabled | enabled | proxy-arp | reply-only | local-proxy-arp) { disabled:0, enabled:1, proxy-arp:2, reply-only:3, local-proxy-arp:4 }">[Address Resolution Protocol](./docs/getting-started/networking-fundamentals.md#arp-and-tying-it-all-together) mode. `disabled`: the interface does not use ARP. `enabled`: it uses ARP (default). `proxy-arp`: the router answers ARP requests on behalf of other interfaces. `local-proxy-arp`: it answers on the same interface. `reply-only`: the interface replies only for static entries in the IP/ARP table and does not learn dynamic entries.</ArgTableRow>
 <ArgTableRow arg="arp-timeout" typ="alt { arp-timeout: enum (auto) { auto:0 }
 , arp-timeout: time
  }">How long an ARP record is kept after no packets are received from the address. `auto` uses the value from `/ip/settings`, which is 30s by default. Default: `auto`.</ArgTableRow>
@@ -31,6 +31,6 @@
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="l2mtu" typ="num">[Layer2 maximum transmission unit](../../hardware/mtu-in-routeros.md).</ArgTableRow>
+<ArgTableRow arg="l2mtu" typ="num">[Layer2 maximum transmission unit](./docs/hardware/mtu-in-routeros.md).</ArgTableRow>
 <ArgTableRow arg="loop-protect-status" typ="enum (off | on | disabled) { off:1, on:2, disabled:3 }">Current loop protect state: `off`, `on`, or `disabled`.</ArgTableRow>
 </ArgTable>

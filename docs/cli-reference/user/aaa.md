@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/user/aaa"
 sidebar_position: 1
 title: "aaa"
 source: https://manual.mikrotik.com/docs/cli-reference/user/aaa
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## user/aaa 
 **Type:** Settings Directory
 
-AAA settings for management logins: authentication against a RADIUS server and RADIUS accounting of management sessions. See [User](../../../authentication-authorization-accounting/user/) for the full guide.
+AAA settings for management logins: authentication against a RADIUS server and RADIUS accounting of management sessions. See [User](/docs/authentication-authorization-accounting) for the full guide.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="use-radius" typ="bool">Authenticate management logins against a RADIUS server; a [`/radius`](/docs/cli-reference/radius) entry with `service=login` must exist. The local user database is consulted first — RADIUS is used only for user names not found locally. A `Mikrotik-Group` attribute in the Access-Accept selects the local group. Password authentication over RADIUS for SSH logins uses MS-CHAPv2. Default: no.</ArgTableRow>

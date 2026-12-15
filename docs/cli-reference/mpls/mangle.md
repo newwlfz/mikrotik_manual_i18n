@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/mpls/mangle"
 title: "mangle"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/mangle
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## mpls/mangle 
 **Type:** Directory
 
-Rules that match MPLS packets by their EXP bits, add a packet mark for a queue tree and change the EXP bits. For an EXP value and chain, all matching rules apply at once, based on the EXP value the packet arrived with, and each action can be set by one rule only. See [EXP bit and MPLS queuing](../../../user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing).
+Rules that match MPLS packets by their EXP bits, add a packet mark for a queue tree and change the EXP bits. For an EXP value and chain, all matching rules apply at once, based on the EXP value the packet arrived with, and each action can be set by one rule only. See [EXP bit and MPLS queuing](/docs/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

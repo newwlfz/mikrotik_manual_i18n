@@ -146,7 +146,7 @@ Assume queue names use the format `some text.1` so you can search by the number 
 
 This script generates a backup file and sends it to a specified e-mail address. The mail subject contains the router's name, current date, and time.
 
-Note that the SMTP server must be configured before this script can be used. See [/tool e-mail](../../system-information-and-utilities/e-mail.md) for configuration options.
+Note that the SMTP server must be configured before this script can be used. See [/tool e-mail](./docs/system-information-and-utilities/e-mail.md) for configuration options.
 
 ```ros
 /system backup save name=email_backup

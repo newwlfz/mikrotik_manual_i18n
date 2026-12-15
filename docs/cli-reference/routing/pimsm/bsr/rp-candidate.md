@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/pimsm/bsr/rp-candidate"
 sidebar_position: 2
 title: "rp-candidate"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/pimsm/bsr/rp-candidate
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -12,7 +12,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Conditions:** !smips
 **Type:** Directory
 
-Candidate rendezvous point (RP) settings. A candidate RP announces itself to the bootstrap router (BSR), which puts it into the RP set it sends to all PIM routers. See the [PIM-SM](../../../../../user-guides/routing-and-networking-protocols/multicast/pim-sm/) page.
+Candidate rendezvous point (RP) settings. A candidate RP announces itself to the bootstrap router (BSR), which puts it into the RP set it sends to all PIM routers. See the [PIM-SM](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm) page.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The candidate is disabled.</ArgTableRow>

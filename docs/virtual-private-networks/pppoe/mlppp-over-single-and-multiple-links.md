@@ -8,7 +8,7 @@ tags:
   - 'ppp'
   - 'lcp'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/mlppp-over-single-and-multiple-links
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Multilink PPP (MP, MLPPP, [RFC 1990](https://tools.ietf.org/html/rfc1990)) splits packets into fragments, sends them over one or more PPP links, and joins them again on the other side. Both sides must support it: they agree on it with an LCP option when the link starts. RouterOS uses it in two ways:
@@ -64,9 +64,9 @@ Name all the interfaces in `interface` of the client:
 
 `active-links` in the output of `/interface/pppoe-client/monitor` shows how many links the connection uses. If it is 1 with two interfaces, the server does not support MLPPP over multiple links.
 
-The rest of the configuration is the same as for a client on one link: the PPPoE client interface is the WAN interface of the router. See [PPPoE](/docs/virtual-private-networks) and, for the firewall, [Filter](../../../firewall-and-quality-of-service/firewall/filter/).
+The rest of the configuration is the same as for a client on one link: the PPPoE client interface is the WAN interface of the router. See [PPPoE](/docs/virtual-private-networks/pppoe) and, for the firewall, [Filter](/docs/firewall-and-quality-of-service/firewall/filter).
 
 ## Read more
 
-- [`/interface/pppoe-client`](../../../cli-reference/interface/pppoe-client/), [`/interface/pppoe-server/server`](../../../cli-reference/interface/pppoe-server/server/)
-- [PPPoE](/docs/virtual-private-networks)
+- [`/interface/pppoe-client`](/docs/cli-reference/interface/pppoe-client), [`/interface/pppoe-server/server`](/docs/cli-reference/interface/pppoe-server/server)
+- [PPPoE](/docs/virtual-private-networks/pppoe)

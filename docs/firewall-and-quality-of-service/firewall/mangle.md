@@ -8,7 +8,7 @@ tags:
   - 'ip-header-modification'
   - 'packet-marking'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 The mangle table marks packets for later processing. Other facilities of RouterOS, such as queues, NAT and routing, find a packet by its mark and process it accordingly. There are three kinds of marks: packet marks, connection marks and routing marks. The marks exist only inside the router: they are not sent to the network.
@@ -178,4 +178,4 @@ Columns: CHAIN, ACTION, BYTES, PACKETS
 1 postrouting  change-dscp    255        5
 ```
 
-All actions and properties are described in the CLI reference of [`/ip/firewall/mangle`](../../../cli-reference/ip/firewall/mangle/) and [`/ipv6/firewall/mangle`](../../../cli-reference/ipv6/firewall/mangle/).
+All actions and properties are described in the CLI reference of [`/ip/firewall/mangle`](/docs/firewall-and-quality-of-service/firewall/mangle) and [`/ipv6/firewall/mangle`](/docs/firewall-and-quality-of-service/firewall/mangle).

@@ -7,7 +7,7 @@ tags:
   - 'routing'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 OSPF is an Interior Gateway Protocol (IGP) designed to distribute routing information between routers in the same Autonomous System (AS).
@@ -42,9 +42,9 @@ Review the following terms to understand how OSPF operates. You will encounter t
 - **NBMA**: Non-broadcast multi-access networks. These networks allow multi-access but have no broadcast capability. You must configure OSPF neighbors manually on these networks.
 - **Broadcast**: A network with broadcast capability. For example, Ethernet.
 - **Point-to-point**: A network type where DRs and BDRs are not required.
-- **Router-ID**: A 32-bit number written like an IPv4 address that identifies the OSPF router. Every router in the OSPF domain needs a unique Router ID. By default, the OSPF [`router-id`](../../../../../cli-reference/routing/ospf/instance/#router-id) is `main`, which takes the ID of the `main` entry in `/routing/id`, one of the router's own IP addresses. Set a fixed address, for example the address of a loopback interface, so that the ID does not change when addresses change.
+- **Router-ID**: A 32-bit number written like an IPv4 address that identifies the OSPF router. Every router in the OSPF domain needs a unique Router ID. By default, the OSPF [`router-id`](/docs/cli-reference/routing/ospf/instance#router-id) is `main`, which takes the ID of the `main` entry in `/routing/id`, one of the router's own IP addresses. Set a fixed address, for example the address of a loopback interface, so that the ID does not change when addresses change.
 - **Link State**: The status of a link between two routers. It defines the relationship between a router's interface and its neighboring routers.
-- **Cost**: A value assigned to each link by link-state protocols. Each router interface has an associated [`cost`](../../../../../cli-reference/routing/ospf/interface-template/#cost) on its output side, referred to as the interface output cost. In RouterOS, it is 1 on every interface unless you set it.
+- **Cost**: A value assigned to each link by link-state protocols. Each router interface has an associated [`cost`](/docs/cli-reference/routing/ospf/interface-template#cost) on its output side, referred to as the interface output cost. In RouterOS, it is 1 on every interface unless you set it.
 - **Autonomous System**: A group of routers that use a common routing protocol to exchange routing information.
 
 ## Supported standards

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/note"
 sidebar_position: 17
 title: "note"
 source: https://manual.mikrotik.com/docs/cli-reference/system/note
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## system/note 
 **Type:** Settings Directory
 
-A text that the router shows to administrators at login, for example the router's purpose, contacts or a warning. For examples, see [Note](../../../system-information-and-utilities/note/).
+A text that the router shows to administrators at login, for example the router's purpose, contacts or a warning. For examples, see [Note](/docs/cli-reference/system/note).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="show-at-login" typ="bool">Show the note after login: in interactive command-line sessions such as SSH or Telnet, right after the banner, and in WinBox. A command run over SSH without an interactive session does not show it. Default: yes.</ArgTableRow>

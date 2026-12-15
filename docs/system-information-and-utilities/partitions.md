@@ -7,7 +7,7 @@ tags:
   - 'partitions'
   - 'storage'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/partitions
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Partitioning is supported on ARM, ARM64, MIPS, TILE, and PowerPC RouterBOARD devices that use NAND flash.

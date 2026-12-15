@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/filter/chain"
 sidebar_position: 1
 title: "chain"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/filter/chain
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------

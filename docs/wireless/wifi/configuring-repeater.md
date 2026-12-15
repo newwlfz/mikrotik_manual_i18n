@@ -8,7 +8,7 @@ tags:
   - 'repeater'
   - 'station-mode'
 source: https://manual.mikrotik.com/docs/wireless/wifi/configuring-repeater
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 **Package:** `wifi-qcom`
@@ -23,7 +23,7 @@ A repeater sends every packet twice: from the main router to the repeater, and f
 
 If the repeater broadcasts the same network name, security and passphrase as the main router, clients see one network and can move between the two. The client alone decides when to move: some clients move well, others stay with a far access point with a poor signal. The standards that help clients move (802.11r, k and v) need access points managed together, which this setup does not have.
 
-This guide turns a MikroTik router with `wifi-qcom` and its [default configuration](../../../getting-started/first-time-configuration/) into a repeater for a MikroTik `wifi-qcom` main router.
+This guide turns a MikroTik router with `wifi-qcom` and its [default configuration](/docs/getting-started/first-time-configuration) into a repeater for a MikroTik `wifi-qcom` main router.
 
 ![Main router with SSIDs router.ssid.2 and router.ssid.5, and a repeater that connects to router.ssid.2 on wifi2 and re-broadcasts router.ssid.5 on wifi1 and router.ssid.2 on a virtual interface](/img/bc62e140b589d78a.webp)
 
@@ -31,7 +31,7 @@ This guide turns a MikroTik router with `wifi-qcom` and its [default configurati
 
 - The main router broadcasts `router.ssid.2` on 2.4 GHz and `router.ssid.5` on 5 GHz, and gives out addresses with its DHCP server.
 - The repeater has its default configuration: the ports except `ether1` and the Wi-Fi interfaces are in the bridge `bridge`, which has the address `192.168.88.1/24` and a DHCP server.
-- Connect your computer to a LAN port of the repeater and log in with [WinBox](../../../management-tools/winbox/) to its MAC address from the **Neighbors** tab. The last step removes the address `192.168.88.1` from the repeater, and a MAC connection keeps working when the address changes.
+- Connect your computer to a LAN port of the repeater and log in with [WinBox](/docs/management-tools/winbox) to its MAC address from the **Neighbors** tab. The last step removes the address `192.168.88.1` from the repeater, and a MAC connection keeps working when the address changes.
 
 ### Which band for the uplink
 
@@ -126,4 +126,4 @@ Columns: NAME, INTERFACE, USE-PEER-DNS, ADD-DEFAULT-ROUTE, STATUS, ADDRESS
 
 Clients of the repeater appear in its registration table on `wifi1` and `wifi3`, and get their addresses from the main router's DHCP server.
 
-See the [/interface/wifi CLI reference](../../../cli-reference/interface/wifi/) for all parameters.
+See the [/interface/wifi CLI reference](/docs/wireless/wifi/docs/cli-reference/interface/wifi) for all parameters.

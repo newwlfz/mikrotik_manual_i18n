@@ -5,7 +5,7 @@
 # NVMe over TCP
 
 :::info
-This feature requires the `rose-storage` package; see [Storage](./index.md).
+This feature requires the `rose-storage` package; see [Storage](./docs/storage.md).
 :::
 
 NVMe over TCP allows accessing storage over the network as an NVMe block device on the initiator (client) side. On the target (host) side the device can be an HDD/SSD/NVMe drive, a file, or a RAID array.
@@ -112,12 +112,12 @@ A file lets you give the **Client** a part of a disk instead of the whole disk. 
 3. The **Client** now has a new disk, `nvme-tcp1`, even though on the **Host** the storage device is a file.
 
 :::tip
-To mount the block device on a Linux **Client**, see the [Linux client](#linux-client) section.
+To mount the block device on a Linux **Client**, see the [Linux client](./docs/storage/nvme-over-tcp/#linux-client) section.
 :::
 
 ### Mount a RAID array
 
-In this example, the **Host** exports a [RAID](../raid/) array, so the **Client** gets a single disk with data redundancy.
+In this example, the **Host** exports a [RAID](./docs/storage/raid/) array, so the **Client** gets a single disk with data redundancy.
 
 1. Set up a RAID array on the **Host** and export it, for example:
 
@@ -144,7 +144,7 @@ In this example, the **Host** exports a [RAID](../raid/) array, so the **Client*
 3. The **Client** now sees a single disk that is a RAID array on the **Host**.
 
 :::tip
-To mount the block device on a Linux **Client**, see the [Linux client](#linux-client) section.
+To mount the block device on a Linux **Client**, see the [Linux client](./docs/storage/nvme-over-tcp/#linux-client) section.
 :::
 
 :::danger
@@ -162,4 +162,4 @@ Do not mount multiple disks from different RouterOS devices on a Linux Client an
 /disk/set nvme-tcp1 nvme-tcp-host-name=backup-client
 ```
 
-A client with another host name cannot use the disk; its `state` shows `I/O error`. For authentication with a secret, see `nvme-tcp-server-password` and `nvme-tcp-server-secret` in the [`/disk`](../cli-reference/disk/disk.md) reference.
+A client with another host name cannot use the disk; its `state` shows `I/O error`. For authentication with a secret, see `nvme-tcp-server-password` and `nvme-tcp-server-secret` in the [`/disk`](./docs/cli-reference/disk.md) reference.

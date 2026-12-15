@@ -8,7 +8,7 @@ tags:
   - 'radius'
   - 'authentication'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/dot1x
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Dot1X is the RouterOS implementation of IEEE 802.1X, port-based network access control. A device must authenticate before the Ethernet port that it is connected to passes its traffic. The authentication uses EAP over LAN (EAPOL). 802.1X has three roles:
@@ -73,7 +73,7 @@ While the port waits for authentication, its bridge port is inactive and both `/
 
 ## Assign a VLAN from RADIUS
 
-The RADIUS server can put the port of a device into a VLAN. The port must be in a bridge with VLAN filtering. On a router that already has a bridge, read [Bridge VLAN table](../../bridging-and-switching/user-guides/bridge-vlan-table/) before you turn VLAN filtering on: a wrong order of the steps can cut your access to the router.
+The RADIUS server can put the port of a device into a VLAN. The port must be in a bridge with VLAN filtering. On a router that already has a bridge, read [Bridge VLAN table](/docs/bridging-and-switching/user-guides/bridge-vlan-table) before you turn VLAN filtering on: a wrong order of the steps can cut your access to the router.
 
 ```ros
 /interface/bridge/add name=bridge1 vlan-filtering=yes
@@ -97,7 +97,7 @@ vlanuser  Cleartext-Password := "Example-pass-1"
           Tunnel-Private-Group-Id = "12"
 ```
 
-With the `radius,debug` [log](../../diagnostics-monitoring-and-troubleshooting/log/) topics, the attributes are in the log of the authenticator:
+With the `radius,debug` [log](/docs/diagnostics-monitoring-and-troubleshooting/log) topics, the attributes are in the log of the authenticator:
 
 ```ros
 /system/logging/add topics=radius,debug action=memory
@@ -203,10 +203,10 @@ A MAC address is easy to copy from another device. Give MAC-authenticated device
 
 ## Add switch rules for a device
 
-The RADIUS server can limit what an authenticated device can reach. It sends rules in the Mikrotik-Switching-Filter attribute, and the authenticator adds them as dynamic [switch rules](../../bridging-and-switching/switch-chip-features/) on the port of the device. The rules exist while the session is active and the interface is running.
+The RADIUS server can limit what an authenticated device can reach. It sends rules in the Mikrotik-Switching-Filter attribute, and the authenticator adds them as dynamic [switch rules](/docs/bridging-and-switching/switch-chip-features) on the port of the device. The rules exist while the session is active and the interface is running.
 
 :::warning
-Dynamic switch rules need a switch chip with rule support: MikroTik devices with a Marvell Prestera switch chip, and the QCA8337, Atheros8327 and Atheros8316 switch chips. CRS1xx and CRS2xx series switches do not support them. Each device has a maximum number of rules: see [MikroTik devices with Marvell Prestera switch](../../bridging-and-switching/marvell-prestera-switch-chip-features/) and the [switch chip table](../../bridging-and-switching/switch-chip-features/).
+Dynamic switch rules need a switch chip with rule support: MikroTik devices with a Marvell Prestera switch chip, and the QCA8337, Atheros8327 and Atheros8316 switch chips. CRS1xx and CRS2xx series switches do not support them. Each device has a maximum number of rules: see [MikroTik devices with Marvell Prestera switch](/docs/bridging-and-switching/marvell-prestera-switch-chip-features) and the [switch chip table](/docs/bridging-and-switching/switch-chip-features).
 :::
 
 The format of the attribute:
@@ -351,8 +351,8 @@ Keep RSTP or MSTP enabled on a bridge that has Dot1X ports: without a spanning t
 
 ## Read more
 
-- [`/interface/dot1x/server`](../../cli-reference/interface/dot1x/server/), [`/interface/dot1x/server/active`](../../cli-reference/interface/dot1x/server/active/), [`/interface/dot1x/server/state`](../../cli-reference/interface/dot1x/server/state/), [`/interface/dot1x/client`](../../cli-reference/interface/dot1x/client/)
+- [`/interface/dot1x/server`](/docs/cli-reference/interface/dot1x/server), [`/interface/dot1x/server/active`](/docs/cli-reference/interface/dot1x/server/active), [`/interface/dot1x/server/state`](/docs/cli-reference/interface/dot1x/server/state), [`/interface/dot1x/client`](/docs/cli-reference/interface/dot1x/client)
 - [RADIUS](/docs/authentication-authorization-accounting/radius)
 - [User Manager](/docs/authentication-authorization-accounting/user-manager)
 - [Certificates](/docs/authentication-authorization-accounting/certificates)
-- [Switch chip features](../../bridging-and-switching/switch-chip-features/)
+- [Switch chip features](/docs/bridging-and-switching/switch-chip-features)

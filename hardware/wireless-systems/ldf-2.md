@@ -2,7 +2,7 @@
 title: "LDF 2"
 slug: /ldf-2
 source: https://manual.mikrotik.com/hardware/ldf-2
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 ![LDF 2](/img/6c7660fdb10c5220.webp)

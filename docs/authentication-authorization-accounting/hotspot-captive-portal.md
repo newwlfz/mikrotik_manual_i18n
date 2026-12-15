@@ -7,7 +7,7 @@ tags:
   - 'firewall'
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 A HotSpot asks the users of a network to log in before they get network access. A device that connects to the HotSpot network gets an IP address and can resolve DNS names, but every web page that it opens over HTTP is replaced by the login page of the router, and all other traffic is rejected. After the user logs in, the device has network access until the user logs out or a limit is reached.
@@ -24,9 +24,9 @@ The HotSpot can:
 ## Before you start
 
 - HotSpot works with IPv4 only.
-- [Device-mode](../../system-information-and-utilities/device-mode/) can block HotSpot. Check that `hotspot` is `yes` in `/system/device-mode/print`.
+- [Device-mode](/docs/system-information-and-utilities/device-mode) can block HotSpot. Check that `hotspot` is `yes` in `/system/device-mode/print`.
 - One HotSpot server runs on one interface. To serve several ports, put them in a bridge and run the HotSpot on the bridge interface, not on a bridge port. Do not put the interface that leads to the Internet into this bridge.
-- A user rate limit creates a simple queue. Simple queues do not limit FastTracked connections, see [Simple queue](../../firewall-and-quality-of-service/queues/simple-queue/).
+- A user rate limit creates a simple queue. Simple queues do not limit FastTracked connections, see [Simple queue](/docs/firewall-and-quality-of-service/queues/simple-queue).
 - If you set up the HotSpot on the interface through which you manage the router, you lose access until you log in on the login page. Manage the router through another interface, or add an IP binding for your computer first, as described in the IP bindings section of this page.
 
 ## Set up a HotSpot
@@ -497,4 +497,4 @@ Each rule in `/ip/hotspot/walled-garden/ip` appears in the filter as two dynamic
 ## Read more
 
 - [HotSpot customisation](/docs/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation) - your own login page.
-- CLI reference: [`/ip/hotspot`](../../cli-reference/ip/hotspot/), [`/ip/hotspot/profile`](../../cli-reference/ip/hotspot/profile/), [`/ip/hotspot/user`](../../cli-reference/ip/hotspot/user/), [`/ip/hotspot/user/profile`](../../cli-reference/ip/hotspot/user/profile/), [`/ip/hotspot/active`](../../cli-reference/ip/hotspot/active/), [`/ip/hotspot/host`](../../cli-reference/ip/hotspot/host/), [`/ip/hotspot/walled-garden`](../../cli-reference/ip/hotspot/walled-garden/), [`/ip/hotspot/walled-garden/ip`](../../cli-reference/ip/hotspot/walled-garden/ip/), [`/ip/hotspot/ip-binding`](../../cli-reference/ip/hotspot/ip-binding/), [`/ip/hotspot/cookie`](../../cli-reference/ip/hotspot/cookie/), [`/ip/hotspot/setup`](../../cli-reference/ip/hotspot/setup/).
+- CLI reference: [`/ip/hotspot`](/docs/cli-reference/ip/hotspot), [`/ip/hotspot/profile`](/docs/authentication-authorization-accounting/docs/cli-reference/ip/hotspot/profile), [`/ip/hotspot/user`](/docs/authentication-authorization-accounting/user), [`/ip/hotspot/user/profile`](/docs/cli-reference/ip/hotspot/user/profile), [`/ip/hotspot/active`](/docs/cli-reference/ip/hotspot/active), [`/ip/hotspot/host`](/docs/cli-reference/ip/hotspot/host), [`/ip/hotspot/walled-garden`](/docs/cli-reference/ip/hotspot/walled-garden), [`/ip/hotspot/walled-garden/ip`](/docs/cli-reference/ip/hotspot/walled-garden), [`/ip/hotspot/ip-binding`](/docs/cli-reference/ip/hotspot/ip-binding), [`/ip/hotspot/cookie`](/docs/cli-reference/ip/hotspot/cookie), [`/ip/hotspot/setup`](/docs/cli-reference/ip/hotspot/setup).

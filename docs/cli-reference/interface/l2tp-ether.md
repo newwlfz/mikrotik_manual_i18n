@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/l2tp-ether"
 title: "l2tp-ether"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/l2tp-ether
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------

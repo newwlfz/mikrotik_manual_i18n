@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/ssh"
 title: "ssh"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/ssh
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/ssh 
 **Type:** Settings Directory
 
-SSH server settings (ciphers, forwarding, authentication) and the settings controlling how the router verifies remote servers when it connects as an SSH client. See [SSH](../../../management-tools/ssh/) for the full guide.
+SSH server settings (ciphers, forwarding, authentication) and the settings controlling how the router verifies remote servers when it connects as an SSH client. See [SSH](/docs/cli-reference/ip/ssh) for the full guide.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="ciphers" typ="multi { array-id, cipher: enum (aes-gcm | aes-ctr | aes-cbc | 3des-cbc | null | auto)

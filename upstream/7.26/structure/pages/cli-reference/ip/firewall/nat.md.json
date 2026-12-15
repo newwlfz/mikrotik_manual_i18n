@@ -4,8 +4,8 @@
   "local_path": "cli-reference/ip/firewall/nat.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat",
-  "md_sha256": "33715aba93f5042909d7701a0096bda8c02fecf932589cc2ffd1d0c4dc96e841",
-  "html_sha256": "de866fea44749a70a09e0cae1b9ef13f5de72c28311adf3ec1660d9cf2883b1c",
+  "md_sha256": "70a4ae39a6af4270c45d64f2a33494c4a50c5c45f77616adcc687df30ad13686",
+  "html_sha256": "df6618f426c9b16536b123e3be1c77a4cee27fc0907c5d766ac961261f317fd4",
   "body": {
     "html": {
       "lists": 0,

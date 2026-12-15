@@ -10,11 +10,11 @@
 
 **Package:** `wireless`
 
-The `/interface/wireless` menu configures the radios of devices that run the `wireless` package: 802.11a/b/g/n devices, and 802.11ac devices that use this package instead of `wifi-qcom-ac`. Besides the 802.11 access point and station, it provides WPA and WPA2 with a pre-shared key or EAP, WEP, the Wireless Distribution System (WDS), Dynamic Frequency Selection (DFS), virtual access points, and the MikroTik protocols Nstreme and [Nv2](../nv2/).
+The `/interface/wireless` menu configures the radios of devices that run the `wireless` package: 802.11a/b/g/n devices, and 802.11ac devices that use this package instead of `wifi-qcom-ac`. Besides the 802.11 access point and station, it provides WPA and WPA2 with a pre-shared key or EAP, WEP, the Wireless Distribution System (WDS), Dynamic Frequency Selection (DFS), virtual access points, and the MikroTik protocols Nstreme and [Nv2](./docs/wireless/abgn/nv2/).
 
-A wireless interface works as an access point (modes `ap-bridge`, `bridge` and `wds-slave`) or as a station. The station modes differ in how they carry layer 2 addresses over the link. [Wireless station modes](../../user-guides/wireless-station-modes/) explains which mode to use for a bridged link.
+A wireless interface works as an access point (modes `ap-bridge`, `bridge` and `wds-slave`) or as a station. The station modes differ in how they carry layer 2 addresses over the link. [Wireless station modes](./docs/wireless/user-guides/wireless-station-modes/) explains which mode to use for a bridged link.
 
-Every setting of the menus on this page is described in the CLI reference: [`/interface/wireless`](../../../cli-reference/interface/wireless/), [`security-profiles`](../../../cli-reference/interface/wireless/security-profiles/), [`access-list`](../../../cli-reference/interface/wireless/access-list/), [`connect-list`](../../../cli-reference/interface/wireless/connect-list/) and [`registration-table`](../../../cli-reference/interface/wireless/registration-table/). This page explains how they work together.
+Every setting of the menus on this page is described in the CLI reference: [`/interface/wireless`](./docs/cli-reference/interface/wireless/), [`security-profiles`](./docs/cli-reference/interface/wireless/security-profiles/), [`access-list`](./docs/cli-reference/interface/wireless/access-list/), [`connect-list`](./docs/cli-reference/interface/wireless/connect-list/) and [`registration-table`](./docs/cli-reference/interface/wireless/registration-table/). This page explains how they work together.
 
 ### Set up an access point
 
@@ -66,7 +66,7 @@ Columns: INTERFACE, MAC-ADDRESS, AP, SIGNAL-STRENGTH, TX-RATE, UPTIME
 
 **Sub-menu:** `/interface/wireless`
 
-The interface settings, with their defaults and value ranges, are in the [`/interface/wireless` CLI reference](../../../cli-reference/interface/wireless/). `/interface/wireless/print advanced` shows all of them for an interface. The sections below explain the settings that work together.
+The interface settings, with their defaults and value ranges, are in the [`/interface/wireless` CLI reference](./docs/cli-reference/interface/wireless/). `/interface/wireless/print advanced` shows all of them for an interface. The sections below explain the settings that work together.
 
 `reset-configuration` returns all wireless settings of an interface to their defaults and disables the interface. Do not run it on the wireless interface that you use to reach the router:
 
@@ -162,7 +162,7 @@ To enable RTS/CTS based protection on a client:
 
 ### Nv2
 
-Nv2 is a MikroTik wireless protocol based on TDMA (Time Division Multiple Access). It is described on the [Nv2](../nv2/) page.
+Nv2 is a MikroTik wireless protocol based on TDMA (Time Division Multiple Access). It is described on the [Nv2](./docs/wireless/abgn/nv2/) page.
 
 TDMA is a channel access method for shared medium networks. It allows several users to share the same frequency channel by dividing the signal into different time slots. The users transmit in rapid succession, one after the other, each using its own time slot. This allows multiple stations to share the same transmission medium (for example, a radio frequency channel) while each uses only a part of its capacity.
 
@@ -279,19 +279,19 @@ Columns: INTERFACE, MAC-ADDRESS, AP, SIGNAL-STRENGTH, TX-RATE, UPTIME
 0  wlan2      02:00:00:00:30:01  no  -52dBm@6Mbps     6Mbps    14s
 ```
 
-The rule settings and their defaults are in the [`access-list` CLI reference](../../../cli-reference/interface/wireless/access-list/).
+The rule settings and their defaults are in the [`access-list` CLI reference](./docs/cli-reference/interface/wireless/access-list/).
 
 ## Align
 
 **Sub-menu:** `/interface/wireless/align`
 
-The align tool helps to aim the antennas of two devices that both run it. One device sends frames, and the `monitor` command on the other shows the received signal; `test-audio` tests the beeper. The settings are in the [`align` CLI reference](../../../cli-reference/interface/wireless/align/).
+The align tool helps to aim the antennas of two devices that both run it. One device sends frames, and the `monitor` command on the other shows the received signal; `test-audio` tests the beeper. The settings are in the [`align` CLI reference](./docs/cli-reference/interface/wireless/align/).
 
 ## Connect list
 
 **Sub-menu:** `/interface/wireless/connect-list`
 
-The connect list assigns priority and security settings to connections with remote access points, and restricts allowed connections. It is an ordered list of rules. Each rule applies to one wireless interface, set in its `interface` property, unlike access list rules, which can apply to all interfaces. A rule can match the MAC address of a remote access point, its SSID, its signal strength and other parameters. The rule settings are in the [`connect-list` CLI reference](../../../cli-reference/interface/wireless/connect-list/).
+The connect list assigns priority and security settings to connections with remote access points, and restricts allowed connections. It is an ordered list of rules. Each rule applies to one wireless interface, set in its `interface` property, unlike access list rules, which can apply to all interfaces. A rule can match the MAC address of a remote access point, its SSID, its signal strength and other parameters. The rule settings are in the [`connect-list` CLI reference](./docs/cli-reference/interface/wireless/connect-list/).
 
 Operation:
 
@@ -375,13 +375,13 @@ The commands of this menu show what the radio and the regulatory settings allow:
   extra-info: pciinfo:0x0, cid:1, gain:6
 ```
 
-See the [`info` CLI reference](../../../cli-reference/interface/wireless/info/) for the commands.
+See the [`info` CLI reference](./docs/cli-reference/interface/wireless/info/) for the commands.
 
 ## Manual TX power table
 
 **Sub-menu:** `/interface/wireless/manual-tx-power-table`
 
-The table holds one entry for each wireless interface, with a transmit power for each data rate. The interface uses it with `tx-power-mode=manual-table`. See the [`manual-tx-power-table` CLI reference](../../../cli-reference/interface/wireless/manual-tx-power-table/).
+The table holds one entry for each wireless interface, with a transmit power for each data rate. The interface uses it with `tx-power-mode=manual-table`. See the [`manual-tx-power-table` CLI reference](./docs/cli-reference/interface/wireless/manual-tx-power-table/).
 
 ## Wireless hardware table
 
@@ -553,7 +553,7 @@ set wlan1 scan-list=20MHz-list,10MHz-list
 
 **Sub-menu:** `/interface/wireless/nstreme`
 
-This menu switches a wireless interface to the Nstreme protocol (`enable-nstreme=yes`) and sets its polling and framing. An interface in Nstreme mode works only with Nstreme clients. The settings are in the [`nstreme` CLI reference](../../../cli-reference/interface/wireless/nstreme/). The `wireless-protocol` interface setting also selects Nstreme (`nstreme`, `nv2-nstreme`, `nv2-nstreme-802.11`).
+This menu switches a wireless interface to the Nstreme protocol (`enable-nstreme=yes`) and sets its polling and framing. An interface in Nstreme mode works only with Nstreme clients. The settings are in the [`nstreme` CLI reference](./docs/cli-reference/interface/wireless/nstreme/). The `wireless-protocol` interface setting also selects Nstreme (`nstreme`, `nv2-nstreme`, `nv2-nstreme-802.11`).
 
 :::note
 The settings here, except for enabling Nstreme, are relevant only on the access point and are ignored on client devices. The client adapts to the AP settings.
@@ -573,7 +573,7 @@ Two radios in `nstreme-dual-slave` mode can be grouped together to make an Nstre
 - tx-power-mode
 - antenna-mode
 
-The settings are in the [`nstreme-dual` CLI reference](../../../cli-reference/interface/wireless/nstreme-dual/).
+The settings are in the [`nstreme-dual` CLI reference](./docs/cli-reference/interface/wireless/nstreme-dual/).
 
 :::warning
 WDS cannot be used on Nstreme dual links.
@@ -591,7 +591,7 @@ You can use different bands for RX and TX links. For example, transmit in 2ghz-g
 
 **Sub-menu:** `/interface/wireless/registration-table`
 
-The registration table shows the connected peers: on an access point, its clients and WDS peers; on a station, the access point it is connected to. `print` shows a summary, and `print stats` shows the counters, signal levels, rates and security of each peer. The fields are described in the [`registration-table` CLI reference](../../../cli-reference/interface/wireless/registration-table/). The `comment` of an entry comes from the access list rule that accepted the client.
+The registration table shows the connected peers: on an access point, its clients and WDS peers; on a station, the access point it is connected to. `print` shows a summary, and `print stats` shows the counters, signal levels, rates and security of each peer. The fields are described in the [`registration-table` CLI reference](./docs/cli-reference/interface/wireless/registration-table/). The `comment` of an entry comes from the access list rule that accepted the client.
 
 ```ros
 /interface/wireless/registration-table/print stats
@@ -610,7 +610,7 @@ The registration table shows the connected peers: on an access point, its client
    tx-rate-set="OFDM:6-54 BW:1x-2x SGI:1x-2x HT:0-15 VHTMCS:SS1=0-9,SS2=0-9"
 ```
 
-`frames` counts the frames that had to be sent, and `hw-frames` the frames the driver actually sent. The difference is the number of retransmissions; see the [troubleshooting page](../wireless-troubleshooting/).
+`frames` counts the frames that had to be sent, and `hw-frames` the frames the driver actually sent. The difference is the number of retransmissions; see the [troubleshooting page](./docs/wireless/abgn/wireless-troubleshooting/).
 
 ## Security profiles
 
@@ -626,7 +626,7 @@ A profile sets:
 - RADIUS MAC authentication and accounting, and the format of the MAC address sent to the RADIUS server.
 - Management frame protection.
 
-Every setting and its default is in the [`security-profiles` CLI reference](../../../cli-reference/interface/wireless/security-profiles/). The authentication types do not include WPA3 or fast roaming (802.11r); for those, use the `wifi` package on devices that support it.
+Every setting and its default is in the [`security-profiles` CLI reference](./docs/cli-reference/interface/wireless/security-profiles/). The authentication types do not include WPA3 or fast roaming (802.11r); for those, use the `wifi` package on devices that support it.
 
 :::note
 RouterOS also allows overriding the pre-shared key for specific clients, with either the `private-pre-shared-key` property of an access list rule, or the `Mikrotik-Wireless-Psk` attribute in the RADIUS MAC authentication response. This is a RouterOS extension.
@@ -719,7 +719,7 @@ The access point uses the following attributes from the Access-Accept response:
 - Session-Timeout - time after which the client is disconnected. The access point also remembers the authentication result: if the client reconnects during this time, it is authorized at once, without repeating the EAP authentication.
 - Acct-Interim-Interval - overrides the value of `interim-update`.
 
-A step-by-step setup with User Manager as the RADIUS server is in [Enterprise wireless security with User Manager](../../user-guides/enterprise-wireless-security-user/).
+A step-by-step setup with User Manager as the RADIUS server is in [Enterprise wireless security with User Manager](./docs/wireless/user-guides/enterprise-wireless-security-user/).
 
 #### Statically configured WEP keys
 
@@ -780,7 +780,7 @@ add master-interface=wlan1 name=wlan1-guests ssid=guests \
     security-profile=guests disabled=no
 ```
 
-[VLANs on wireless](../vlans-on-wireless/) puts a virtual AP in its own VLAN.
+[VLANs on wireless](./docs/wireless/abgn/vlans-on-wireless/) puts a virtual AP in its own VLAN.
 
 :::note
 You can create up to 127 virtual interfaces per physical interface. It is not recommended to create more than 30, since the performance starts to degrade.
@@ -806,7 +806,7 @@ Virtual interfaces always use the frequency of the master interface. If the mast
 
 **Sub-menu:** `/interface/wireless/sniffer`
 
-The wireless sniffer captures frames including the radio header, the 802.11 header and other wireless-related information. It saves them in memory, in a file, or streams them to a server. The settings are in the [`sniffer` CLI reference](../../../cli-reference/interface/wireless/sniffer/).
+The wireless sniffer captures frames including the radio header, the 802.11 header and other wireless-related information. It saves them in memory, in a file, or streams them to a server. The settings are in the [`sniffer` CLI reference](./docs/cli-reference/interface/wireless/sniffer/).
 
 :::note
 With `multiple-channels=yes`, the sniffer uses the channels of the interface's `scan-list`. Use `/interface/wireless/info/scan-list` to check them.
@@ -870,13 +870,13 @@ The snooper settings are `multiple-channels` (default `yes`), `channel-time` (de
 
 ## Spectral scan
 
-See the separate page [Spectral scan](../spectral-scan/).
+See the separate page [Spectral scan](./docs/wireless/abgn/spectral-scan/).
 
 ## WDS
 
 **Sub-menu:** `/interface/wireless/wds`
 
-A WDS interface is a point-to-point link from an access point to another access point (or to a station in `station-wds` mode), with its own MAC address handling for transparent bridging. The `wds-mode` setting of the master interface decides how the links are created: only from static entries in this menu (`static`, `static-mesh`), or also dynamically (`dynamic`, `dynamic-mesh`), when the other device connects. A static WDS interface sets `master-interface` and the remote MAC address in `wds-address`. `wds-default-bridge` adds the WDS interfaces to a bridge (or a mesh) when they come up. The settings are in the [`wds` CLI reference](../../../cli-reference/interface/wireless/wds/), and [HWMP+ mesh](../hwmpplus-mesh/) has an example.
+A WDS interface is a point-to-point link from an access point to another access point (or to a station in `station-wds` mode), with its own MAC address handling for transparent bridging. The `wds-mode` setting of the master interface decides how the links are created: only from static entries in this menu (`static`, `static-mesh`), or also dynamically (`dynamic`, `dynamic-mesh`), when the other device connects. A static WDS interface sets `master-interface` and the remote MAC address in `wds-address`. `wds-default-bridge` adds the WDS interfaces to a bridge (or a mesh) when they come up. The settings are in the [`wds` CLI reference](./docs/cli-reference/interface/wireless/wds/), and [HWMP+ mesh](./docs/wireless/abgn/hwmpplus-mesh/) has an example.
 
 ## WPS
 
@@ -896,7 +896,7 @@ The `wps-mode` setting of the wireless interface enables the WPS server:
 
 - `disabled`.
 - `push-button` - WPS is activated by pushing a physical button on the board (a few boards have such a button marked on the case or label).
-- `push-button-5s` - a further value of the setting; see the [`/interface/wireless` CLI reference](../../../cli-reference/interface/wireless/).
+- `push-button-5s` - a further value of the setting; see the [`/interface/wireless` CLI reference](./docs/cli-reference/interface/wireless/).
 - `push-button-virtual-only` - WPS is activated by the "WPS Accept" button in the RouterOS wireless interface menu, or the `/interface/wireless/wps-push-button` command.
 
 The physical or virtual button enables WPS on the AP. If no client starts the WPS process within 2 minutes, the AP stops accepting WPS.
@@ -973,9 +973,9 @@ Station roaming is available only for the 802.11 wireless protocol and only in s
 
 VLAN tagging separates the traffic of virtual APs on the Ethernet side of an access point that bridges its wireless interfaces with Ethernet, for example the "management" and "guest" networks.
 
-A VLAN is assigned to a wireless interface with `vlan-mode=use-tag` and `vlan-id`. The traffic that comes from the wireless clients gets this tag in the bridge, and only traffic with this tag is sent out over the wireless interface, untagged. Virtual APs need the 802.11 protocol; Nv2 has no virtual APs. `use-service-tag` uses an 802.1ad tag instead of 802.1Q. [VLANs on wireless](../vlans-on-wireless/) has a complete example with bridge VLAN filtering.
+A VLAN is assigned to a wireless interface with `vlan-mode=use-tag` and `vlan-id`. The traffic that comes from the wireless clients gets this tag in the bridge, and only traffic with this tag is sent out over the wireless interface, untagged. Virtual APs need the 802.11 protocol; Nv2 has no virtual APs. `use-service-tag` uses an 802.1ad tag instead of 802.1Q. [VLANs on wireless](./docs/wireless/abgn/vlans-on-wireless/) has a complete example with bridge VLAN filtering.
 
-A RADIUS server can assign users or groups of users to a VLAN when they authenticate to the network, with [RADIUS attributes](../../../authentication-authorization-accounting/radius/).
+A RADIUS server can assign users or groups of users to a VLAN when they authenticate to the network, with [RADIUS attributes](./docs/authentication-authorization-accounting/radius/).
 
 ### VLAN tag override
 
@@ -993,7 +993,7 @@ This way traffic can be separated between wireless clients even on the same inte
 
 ## WinBox
 
-[WinBox](../../../management-tools/winbox/) shows the wireless menus in the Wireless window.
+[WinBox](./docs/management-tools/winbox/) shows the wireless menus in the Wireless window.
 
 :::note
 Current Tx Power shows the transmit power used at a specific data rate. It is not supported for Atheros 802.11ac chips (for example QCA98xx).
@@ -1001,7 +1001,7 @@ Current Tx Power shows the transmit power used at a specific data rate. It is no
 
 ## Interworking realms
 
-The interworking profiles, including the `realms-raw` setting, are described on the [Interworking Profiles](../interworking-profiles/) page.
+The interworking profiles, including the `realms-raw` setting, are described on the [Interworking Profiles](./docs/wireless/abgn/interworking-profiles/) page.
 
 ## Migration notes
 

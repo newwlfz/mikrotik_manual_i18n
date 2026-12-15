@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/rip/static-neighbor"
 sidebar_position: 6
 title: "static-neighbor"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/rip/static-neighbor
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## routing/rip/static-neighbor 
 **Type:** Directory
 
-Neighbors that receive the updates as unicast, for links where multicast does not reach the neighbor. Without `mode`, the interface sends the multicast updates too. An interface with `mode=strict` sends updates only to its static neighbors. A passive interface sends nothing. See [RIP](../../../../user-guides/routing-and-networking-protocols/unicast/rip/).
+Neighbors that receive the updates as unicast, for links where multicast does not reach the neighbor. Without `mode`, the interface sends the multicast updates too. An interface with `mode=strict` sends updates only to its static neighbors. A passive interface sends nothing. See [RIP](/docs/user-guides/routing-and-networking-protocols/unicast).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

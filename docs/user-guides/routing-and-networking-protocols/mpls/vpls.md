@@ -7,10 +7,10 @@ tags:
   - 'ldp'
   - 'bgp'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls/vpls
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
-A Virtual Private LAN Service (VPLS) interface is a tunnel interface, like an [EoIP](../../../../virtual-private-networks/eoip)
+A Virtual Private LAN Service (VPLS) interface is a tunnel interface, like an [EoIP](/docs/virtual-private-networks/eoip)
 interface, that forwards a transparent Ethernet segment between customer sites over an MPLS network. Each
 VPLS interface is one pseudowire to one remote router. A bridge on each provider edge (PE) router connects the
 customer port with the pseudowires to the other sites.
@@ -58,7 +58,7 @@ customer's bridge directly with the `bridge` parameter.
 Customer A has three sites, so each of its PE routers has a pseudowire to the two others (a full mesh). The
 same `bridge-horizon` value on the pseudowires stops the bridge from forwarding frames from one pseudowire to
 another, which prevents loops between the three sites. See
-[bridge split horizon](../../../../bridging-and-switching/user-guides/layer2-misconfiguration#bridge-split-horizon-usage).
+[bridge split horizon](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#bridge-split-horizon-usage).
 
 R2:
 
@@ -295,7 +295,7 @@ Columns: NAME, PEER, VPLS-ID, BGP-VPLS
 ```
 
 All VPLS parameters are described in the CLI reference for
-[`/interface/vpls`](../../../../cli-reference/interface/vpls/) and
-[`/routing/bgp/vpls`](../../../../cli-reference/routing/bgp/vpls).
+[`/interface/vpls`](/docs/user-guides/routing-and-networking-protocols/mpls/vpls) and
+[`/routing/bgp/vpls`](/docs/user-guides/routing-and-networking-protocols/mpls/vpls).
 
 <DocCardList />

@@ -8,7 +8,7 @@
 **Conditions:** !smips
 **Type:** Directory
 
-Label switching entries the router uses for received labeled packets. See [LDP](../../../user-guides/routing-and-networking-protocols/mpls/ldp/).
+Label switching entries the router uses for received labeled packets. See [LDP](./docs/user-guides/routing-and-networking-protocols/mpls/ldp/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="L" typ="ldp">The entry comes from LDP.</ArgTableRow>

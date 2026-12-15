@@ -7,7 +7,7 @@
 ## interface/mesh 
 **Type:** Directory
 
-HWMP+ mesh interfaces. See [HWMP+ mesh](../../../wireless/abgn/hwmpplus-mesh/).
+HWMP+ mesh interfaces. See [HWMP+ mesh](./docs/wireless/abgn/hwmpplus-mesh/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

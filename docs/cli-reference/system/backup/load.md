@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/backup/load"
 sidebar_position: 2
 title: "load"
 source: https://manual.mikrotik.com/docs/cli-reference/system/backup/load
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## system/backup/load 
 **Type:** Command
 
-Loads a configuration saved with `/system/backup/save` from a [backup file](/docs/getting-started/configuration-management/backup), then reboots the router after confirmation.
+Loads a configuration saved with `/system/backup/save` from a [backup file](/docs/getting-started/configuration-management), then reboots the router after confirmation.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="file">Name of the backup file, as given to `save` (without the `.backup` extension).</ArgTableRow>

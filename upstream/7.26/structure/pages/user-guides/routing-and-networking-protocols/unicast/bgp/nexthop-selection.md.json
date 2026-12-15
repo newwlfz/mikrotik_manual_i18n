@@ -4,8 +4,8 @@
   "local_path": "user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection.md",
   "source_url": "https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection.md",
   "html_url": "https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection",
-  "md_sha256": "a74edf3df94d04747b154b84aa0762392a54c76e1e74bb79af2083965d828bd1",
-  "html_sha256": "a0fdb635b95cf0b07f53b8a7ae949533e7c82ac9fde059d77a95415a8b3ee5d3",
+  "md_sha256": "72e6e3b78582094ee8cac52593e445952c208fa7dbf3b77d329498cc92c3c64d",
+  "html_sha256": "fdadaba2788c8d4c75cd829855f4feca8bf3eea3d39181533b1b2158d6c6348d",
   "body": {
     "html": {
       "lists": 7,

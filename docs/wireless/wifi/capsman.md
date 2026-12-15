@@ -7,7 +7,7 @@ tags:
   - 'caps-man'
   - 'capsman'
 source: https://manual.mikrotik.com/docs/wireless/wifi/capsman
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 **Package:** `wifi-qcom`, `wifi-qcom-ac`
@@ -66,7 +66,7 @@ Provisioning gives each radio of a CAP its Wi-Fi interfaces. When a CAP connects
 
 1. If `/interface/wifi` already has a static interface for the radio's MAC address, CAPsMAN uses it.
 2. Otherwise, CAPsMAN goes through the rules in `/interface/wifi/provisioning` in order and uses the first rule that matches the radio.
-3. If no rule matches, a network in `/interface/wifi/network` whose `labels` match the radio provisions it. See [Network](/docs/wireless#network).
+3. If no rule matches, a network in `/interface/wifi/network` whose `labels` match the radio provisions it. See [Network](/docs/wireless/wifi/docs/wireless/wifi#network).
 4. If nothing matches, CAPsMAN creates a disabled static interface for the radio, named `cap-wifi1`, `cap-wifi2` and so on.
 
 CAPsMAN tells radios apart by their MAC address, so it cannot manage two radios with the same MAC address. A matching rule with `action=none` leaves the radio unprovisioned.
@@ -170,7 +170,7 @@ set ca-certificate=auto enabled=yes
 
 ## Example: OWE transition mode
 
-Opportunistic Wireless Encryption (OWE) encrypts the traffic of an open network. In transition mode, older clients use an open SSID and OWE clients a hidden OWE SSID on the same radio. See [Open AP with OWE transition mode](/docs/wireless#open-ap-with-owe-transition-mode):
+Opportunistic Wireless Encryption (OWE) encrypts the traffic of an open network. In transition mode, older clients use an open SSID and OWE clients a hidden OWE SSID on the same radio. See [Open AP with OWE transition mode](/docs/wireless/wifi/docs/wireless/wifi#open-ap-with-owe-transition-mode):
 
 ```ros
 /interface/wifi/configuration
@@ -196,4 +196,4 @@ set ca-certificate=auto enabled=yes
 - [Steering clients between access points](/docs/wireless/wifi/configuring-steering)
 - [Per-device passphrases and VLANs on one SSID](/docs/wireless/wifi/configuring-ppsk)
 - [Enterprise Wi-Fi and MAC authentication with User Manager](/docs/wireless/wifi/configuring-enterprise-and-mac-authentication)
-- CLI reference: [`/interface/wifi/capsman`](../../../cli-reference/interface/wifi/capsman/), [`/interface/wifi/capsman/remote-cap`](../../../cli-reference/interface/wifi/capsman/remote-cap/), [`/interface/wifi/provisioning`](../../../cli-reference/interface/wifi/provisioning/), [`/interface/wifi/cap`](../../../cli-reference/interface/wifi/cap/), [`/interface/wifi/datapath`](../../../cli-reference/interface/wifi/datapath/).
+- CLI reference: [`/interface/wifi/capsman`](/docs/wireless/wifi/capsman), [`/interface/wifi/capsman/remote-cap`](/docs/cli-reference/interface/wifi/capsman/remote-cap), [`/interface/wifi/provisioning`](/docs/cli-reference/interface/wifi/provisioning), [`/interface/wifi/cap`](/docs/cli-reference/interface/wifi/cap), [`/interface/wifi/datapath`](/docs/cli-reference/interface/wifi/datapath).

@@ -2,7 +2,7 @@
 title: "TG-LR92"
 slug: /tg-lr92
 source: https://manual.mikrotik.com/hardware/tg-lr92
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/tg-lr92-8a6d0117f62f9c262e34369cb2d654fe.pdf" target="_blank" rel="noopener">PDF file</a>.
@@ -15,12 +15,12 @@ temperature sensor node
 
 ## Documentation
 
-- [TG-LR82 / TG-LR92 User Manual](/hardware/tg-lr-setup-guide)
-- [Quick Start Guide](/hardware/tg-lr-setup-guide#quickstart-guide)
-- [Device Commands](/hardware/tg-lr-setup-guide#device-commands)
-- [Hardware Specifications](#overview)
-- [Safety Warnings](#safety-warnings)
-- [Regulatory Information](#federal-communication-commission-interference-statement)
+- [TG-LR82 / TG-LR92 User Manual](./hardware/tg-lr-setup-guide/)
+- [Quick Start Guide](./hardware/tg-lr-setup-guide/#quickstart-guide)
+- [Device Commands](./hardware/tg-lr-setup-guide/#device-commands)
+- [Hardware Specifications](./hardware/tg-lr92/#overview)
+- [Safety Warnings](./hardware/tg-lr92/#safety-warnings)
+- [Regulatory Information](./hardware/tg-lr92/#federal-communication-commission-interference-statement)
 
 ## Safety Warnings
 

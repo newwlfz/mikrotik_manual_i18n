@@ -7,7 +7,7 @@
 ## system/backup/save 
 **Type:** Command
 
-Saves the whole router configuration in a binary [backup file](../../../getting-started/configuration-management/backup.md). The backup file appears in the `/file` menu and can be copied off the router.
+Saves the whole router configuration in a binary [backup file](./docs/getting-started/configuration-management/backup.md). The backup file appears in the `/file` menu and can be copied off the router.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="file">Name of the backup file. The file is saved as `<name>.backup` and appears in the `/file` menu.</ArgTableRow>

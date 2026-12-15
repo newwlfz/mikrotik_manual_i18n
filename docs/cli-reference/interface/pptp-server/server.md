@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/pptp-server/server"
 sidebar_position: 2
 title: "server"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/pptp-server/server
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/pptp-server/server 
 **Type:** Settings Directory
 
-Global settings for the [PPTP](../../../../virtual-private-networks/pptp/) server. The server listens on TCP port 1723 when enabled.
+Global settings for the [PPTP](/docs/virtual-private-networks/pptp) server. The server listens on TCP port 1723 when enabled.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="bool">Defines whether the PPTP server is enabled. Default: `no`.</ArgTableRow>

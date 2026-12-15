@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/macsec/monitor"
 sidebar_position: 1
 title: "monitor"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/macsec/monitor
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -12,7 +12,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Conditions:** !smips
 **Type:** Command
 
-Display the key-server role and active cipher suite for a MACsec interface. See [MACsec](../../../../bridging-and-switching/macsec/) for negotiation and troubleshooting.
+Display the key-server role and active cipher suite for a MACsec interface. See [MACsec](/docs/bridging-and-switching) for negotiation and troubleshooting.
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="key-server" typ="bool">Whether this interface is the key server that generates and distributes Secure Association Keys for the point-to-point link.</ArgTableRow>

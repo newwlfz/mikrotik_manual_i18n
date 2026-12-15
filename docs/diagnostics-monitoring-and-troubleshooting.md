@@ -7,7 +7,7 @@ tags:
   - 'monitoring'
   - 'logging'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 This section covers RouterOS diagnostic and monitoring tools. Use it to inspect traffic, test connectivity, collect logs, monitor resources, analyze flow data, and investigate network or device issues.

@@ -4,25 +4,25 @@
   "local_path": "system-information-and-utilities/precision-time-protocol.md",
   "source_url": "https://manual.mikrotik.com/docs/system-information-and-utilities/precision-time-protocol.md",
   "html_url": "https://manual.mikrotik.com/docs/system-information-and-utilities/precision-time-protocol",
-  "md_sha256": "de5049e412e5d7fdab648cc295d81fcf44403a27eb58d6cc8bfb4b73e8273821",
-  "html_sha256": "a08821cf100b4959564f4cf84cacc38d170ca0ef921aa1390f77438a70c955e6",
+  "md_sha256": "8816fabdf77e0f5c83b8b472e13465b9b287f69b39498870014c5dfdc1d65cfb",
+  "html_sha256": "4d73a57898d60d241c0452560f3b42995286973b7b73c8ddadf81be95c09ddd9",
   "body": {
     "html": {
-      "lists": 3,
-      "listItems": 24,
+      "lists": 5,
+      "listItems": 23,
       "br": 0,
       "details": 0,
-      "tables": 1,
+      "tables": 4,
       "sup": 0,
-      "code": 31,
+      "code": 90,
       "wideTables": 0
     },
     "md": {
-      "lists": 24,
-      "listItems": 24,
+      "lists": 23,
+      "listItems": 23,
       "br": 0,
       "details": 0,
-      "tables": 1,
+      "tables": 4,
       "sup": 0,
       "code": 0,
       "wideTables": 0
@@ -37,12 +37,45 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        23,
+        24
+      ],
+      "tables": [
+        4,
+        1
+      ]
+    }
   },
   "kind": "page",
   "tables": [
     {
       "index": 0,
+      "rows": 6,
+      "cols": 3,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    },
+    {
+      "index": 1,
+      "rows": 7,
+      "cols": 2,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    },
+    {
+      "index": 2,
+      "rows": 19,
+      "cols": 3,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    },
+    {
+      "index": 3,
       "rows": 6,
       "cols": 6,
       "official_wide": false,

@@ -3,7 +3,7 @@ sidebar_key: "internet-of-things/bluetooth/user-guides/email-notification-mikrot
 sidebar_position: 2
 title: "Email notification on the MikroTik BLE tag's accelerometer triggers"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 ## Introduction
@@ -58,7 +58,7 @@ The configuration can be completed in 4 steps:
 
 ### Bluetooth Scanner
 
-Go to the [IoT>Bluetooth>Scanners](/docs/internet-of-things/bluetooth) tab and make sure that it is enabled:
+Go to the [IoT>Bluetooth>Scanners](/docs/internet-of-things/bluetooth/user-guides/docs/internet-of-things/bluetooth) tab and make sure that it is enabled:
 
 ![WinBox Bluetooth window on the Scanners tab with the bt1 passive scanner](/img/0f166b184bb52a00.webp)
 

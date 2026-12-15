@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/veth"
 sidebar_position: 35
 title: "veth"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/veth
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -13,7 +13,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Syscap:** container
 **Type:** Directory
 
-Virtual Ethernet interfaces that connect containers to RouterOS. One end of a veth is this RouterOS interface; the other end is the network interface of the container that uses it, with the veth's name and `container-mac-address`. The address, gateway and DHCP settings are applied inside the container. A veth runs only while a container that uses it runs. See [VETH](../../../containers/veth/).
+Virtual Ethernet interfaces that connect containers to RouterOS. One end of a veth is this RouterOS interface; the other end is the network interface of the container that uses it, with the veth's name and `container-mac-address`. The address, gateway and DHCP settings are applied inside the container. A veth runs only while a container that uses it runs. See [VETH](/docs/cli-reference/interface/veth).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Disabled: the veth is not used.</ArgTableRow>

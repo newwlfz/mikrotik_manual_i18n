@@ -7,7 +7,7 @@ tags:
   - 'storage'
   - 'tmpfs'
 source: https://manual.mikrotik.com/docs/storage/tmpfs
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 A tmpfs is a folder in RAM. RouterOS shows it as a disk, for example `tmp1`, and files go into it like into any other disk. Use it for files that are needed only for a while and should not wear out or fill the flash: packet captures, files that a script downloads and imports, and other temporary files. Tmpfs is part of the base RouterOS package and works on every device that has the `/disk` menu, which SMIPS devices do not have.
@@ -104,13 +104,13 @@ Stop the capture when it has the packets you need:
 /tool/sniffer/stop
 ```
 
-Download `tmp1/capture.pcap` before the router reboots, with the Files menu in WinBox or WebFig (see [Manage files in WinBox](../../system-information-and-utilities/files/#manage-files-in-winbox)) or with `scp` from your computer:
+Download `tmp1/capture.pcap` before the router reboots, with the Files menu in WinBox or WebFig (see [Manage files in WinBox](/docs/system-information-and-utilities/files#manage-files-in-winbox)) or with `scp` from your computer:
 
 ```bash
 scp admin@192.168.88.1:tmp1/capture.pcap .
 ```
 
-For filters and live streaming, see [Packet sniffer](../../diagnostics-monitoring-and-troubleshooting/packet-sniffer/).
+For filters and live streaming, see [Packet sniffer](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer).
 
 ## Check how full the folder is
 
@@ -168,4 +168,4 @@ failure: cannot format nfs/smb/tmpfs/sshfs file systems
 
 For RAM that works as a block device, for example as a RAID member, use a [Ramdisk](/docs/storage/ramdisk).
 
-For the parameters, see the [`/disk` CLI reference](../../cli-reference/disk/).
+For the parameters, see the [`/disk` CLI reference](/docs/cli-reference/disk).

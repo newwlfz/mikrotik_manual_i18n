@@ -4,8 +4,8 @@
   "local_path": "network-management/dhcp/relay.md",
   "source_url": "https://manual.mikrotik.com/docs/network-management/dhcp/relay.md",
   "html_url": "https://manual.mikrotik.com/docs/network-management/dhcp/relay",
-  "md_sha256": "ea7e44c4de026a6038d2246a1db06ca49bed783599deb580fef2780d88ac876f",
-  "html_sha256": "8a912ab4efbc69360df540acb81d07667d82042d7172335f12a938f8f1a2c386",
+  "md_sha256": "30d68517e94c95dfa470a1e378b2be38bedc054d747aa8ac8c1ca6f9288e226c",
+  "html_sha256": "82d9b783ae0cde0c10ea1f12cf7ea90dd443f5ccbe601582134ff73d11df10e4",
   "body": {
     "html": {
       "lists": 0,

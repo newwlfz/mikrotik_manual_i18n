@@ -6,14 +6,14 @@
 
 ## MikroTik SFP/SFP+/SFP28/QSFP+/QSFP28/QSFP56-DD compatibility
 
-This article shows the compatibility of MikroTik devices with SFP, SFP+, SFP28, QSFP+, QSFP28 and QSFP56-DD transceivers. It features detailed compatibility tables that provide valuable insights into which transceivers are suitable for use with MikroTik devices. Additionally, some practical configuration examples are provided using the RouterOS CLI to set different data transmission rates. For more detailed descriptions of properties, please refer to the [Ethernet](./ethernet.md) user manual.
+This article shows the compatibility of MikroTik devices with SFP, SFP+, SFP28, QSFP+, QSFP28 and QSFP56-DD transceivers. It features detailed compatibility tables that provide valuable insights into which transceivers are suitable for use with MikroTik devices. Additionally, some practical configuration examples are provided using the RouterOS CLI to set different data transmission rates. For more detailed descriptions of properties, please refer to the [Ethernet](./docs/wired-connections/ethernet.md) user manual.
 
 :::info
 MikroTik devices and SFP, SFP+, SFP28, QSFP+, QSFP28 and QSFP56-DD modules do not have any restrictions for other vendor equipment.
 
 While MikroTik cannot ensure full compatibility with modules from all manufacturers, as long as the other vendor modules and devices comply with the transceiver multi-source agreement (MSA) they should be compatible with MikroTik.
 
-**Warning:** RouterOS uses a disabled **FEC** mode as the default setting for SFP28 and QSFP28 interfaces. To ensure a successful link with other vendor devices, you may need to enable FEC mode by configuring it to either `fec74` or `fec91`. For more information please refer to the [Ethernet](./ethernet.md) user manual.
+**Warning:** RouterOS uses a disabled **FEC** mode as the default setting for SFP28 and QSFP28 interfaces. To ensure a successful link with other vendor devices, you may need to enable FEC mode by configuring it to either `fec74` or `fec91`. For more information please refer to the [Ethernet](./docs/wired-connections/ethernet.md) user manual.
 :::
 
 ### 1G SFP
@@ -296,7 +296,7 @@ Notes
 
 ### S+RJ10
 
-Use these modules **only in 10G SFP+ ports with auto-negotiation enabled**. Forced link speeds and configurable link speed advertisements are not supported. They will negotiate to correct duplex and highest possible rate. For proper S+RJ10 module installation and recommended use case scenarios, see [S+RJ10 general guidance](../hardware/s-plus-rj10-general-guidance.md).
+Use these modules **only in 10G SFP+ ports with auto-negotiation enabled**. Forced link speeds and configurable link speed advertisements are not supported. They will negotiate to correct duplex and highest possible rate. For proper S+RJ10 module installation and recommended use case scenarios, see [S+RJ10 general guidance](./docs/hardware/s-plus-rj10-general-guidance.md).
 
 | Speed | Cable type | S+RJ10 to Ethernet port |
 | :-- | :-- | :-- |
@@ -838,9 +838,9 @@ It's important to specify the correct link mode. For example, you might use **CR
 /interface/ethernet/set qsfp56-dd-1-8 auto-negotiation=no speed=10G-baseSR-LR
 ```
 
-## QSFP+/QSFP28 interface compatibility with breakout cables
+## QSFP+/QSFP28/QSFP56/QSFP56-DD interface compatibility with breakout cables
 
-MikroTik devices can establish links between QSFP+/QSFP28 and SFP+/SFP28 ports using breakout cables.
+MikroTik devices can establish links between QSFP+/QSFP28/QSFP56/QSFP56-DD and SFP+/SFP28/QSFP56 ports using breakout cables.
 
 ### Configuration Examples
 
@@ -883,6 +883,74 @@ It is also possible to use QSFP28 to 2x50G QSFP28 Breakout Cables:
 # 2x50G - Optical
 /interface/ethernet/set qsfp28-1-1 auto-negotiation=no speed=50G-baseSR2-LR2
 /interface/ethernet/set qsfp28-1-3 auto-negotiation=no speed=50G-baseSR2-LR2
+```
+
+And QSFP56 to 2x100G or 4x50G Breakout Cables:
+
+```routeros
+# QSFP56 200G to 2x100G - DAC
+/interface/ethernet/set qsfp56-1-1 auto-negotiation=no speed=100G-baseCR2
+/interface/ethernet/set qsfp56-1-3 auto-negotiation=no speed=100G-baseCR2
+
+# QSFP56 200G to 2x100G - Optical
+/interface/ethernet/set qsfp56-1-1 auto-negotiation=no speed=100G-baseSR2-LR2
+/interface/ethernet/set qsfp56-1-3 auto-negotiation=no speed=100G-baseSR2-LR2
+
+# QSFP56 200G to 4x50G - DAC
+/interface/ethernet/set qsfp56-1-1 auto-negotiation=no speed=50G-baseCR
+/interface/ethernet/set qsfp56-1-2 auto-negotiation=no speed=50G-baseCR
+/interface/ethernet/set qsfp56-1-3 auto-negotiation=no speed=50G-baseCR
+/interface/ethernet/set qsfp56-1-4 auto-negotiation=no speed=50G-baseCR
+
+# QSFP56 200G to 4x50G - Optical
+/interface/ethernet/set qsfp56-1-1 auto-negotiation=no speed=50G-baseSR-LR
+/interface/ethernet/set qsfp56-1-2 auto-negotiation=no speed=50G-baseSR-LR
+/interface/ethernet/set qsfp56-1-3 auto-negotiation=no speed=50G-baseSR-LR
+/interface/ethernet/set qsfp56-1-4 auto-negotiation=no speed=50G-baseSR-LR
+```
+
+And QSFP56-DD to 2x200G, 4x100G or 8x50G Breakout Cables:
+
+```routeros
+# QSFP56-DD 400G to 2x200G - DAC
+/interface/ethernet/set qsfp56-dd-1-1 auto-negotiation=no speed=200G-baseCR4
+/interface/ethernet/set qsfp56-dd-1-5 auto-negotiation=no speed=200G-baseCR4
+
+# QSFP56-DD 400G to 2x200G - Optical
+/interface/ethernet/set qsfp56-dd-1-1 auto-negotiation=no speed=200G-baseSR4-LR4
+/interface/ethernet/set qsfp56-dd-1-5 auto-negotiation=no speed=200G-baseSR4-LR4
+
+# QSFP56-DD 400G to 4x100G - DAC
+/interface/ethernet/set qsfp56-dd-1-1 auto-negotiation=no speed=100G-baseCR2
+/interface/ethernet/set qsfp56-dd-1-3 auto-negotiation=no speed=100G-baseCR2
+/interface/ethernet/set qsfp56-dd-1-5 auto-negotiation=no speed=100G-baseCR2
+/interface/ethernet/set qsfp56-dd-1-7 auto-negotiation=no speed=100G-baseCR2
+
+# QSFP56-DD 400G to 4x100G - Optical
+/interface/ethernet/set qsfp56-dd-1-1 auto-negotiation=no speed=100G-baseSR2-LR2
+/interface/ethernet/set qsfp56-dd-1-3 auto-negotiation=no speed=100G-baseSR2-LR2
+/interface/ethernet/set qsfp56-dd-1-5 auto-negotiation=no speed=100G-baseSR2-LR2
+/interface/ethernet/set qsfp56-dd-1-7 auto-negotiation=no speed=100G-baseSR2-LR2
+
+# QSFP56-DD 400G to 8x50G - DAC
+/interface/ethernet/set qsfp56-dd-1-1 auto-negotiation=no speed=50G-baseCR
+/interface/ethernet/set qsfp56-dd-1-2 auto-negotiation=no speed=50G-baseCR
+/interface/ethernet/set qsfp56-dd-1-3 auto-negotiation=no speed=50G-baseCR
+/interface/ethernet/set qsfp56-dd-1-4 auto-negotiation=no speed=50G-baseCR
+/interface/ethernet/set qsfp56-dd-1-5 auto-negotiation=no speed=50G-baseCR
+/interface/ethernet/set qsfp56-dd-1-6 auto-negotiation=no speed=50G-baseCR
+/interface/ethernet/set qsfp56-dd-1-7 auto-negotiation=no speed=50G-baseCR
+/interface/ethernet/set qsfp56-dd-1-8 auto-negotiation=no speed=50G-baseCR
+
+# QSFP56-DD 400G to 8x50G - Optical
+/interface/ethernet/set qsfp56-dd-1-1 auto-negotiation=no speed=50G-baseSR-LR
+/interface/ethernet/set qsfp56-dd-1-2 auto-negotiation=no speed=50G-baseSR-LR
+/interface/ethernet/set qsfp56-dd-1-3 auto-negotiation=no speed=50G-baseSR-LR
+/interface/ethernet/set qsfp56-dd-1-4 auto-negotiation=no speed=50G-baseSR-LR
+/interface/ethernet/set qsfp56-dd-1-5 auto-negotiation=no speed=50G-baseSR-LR
+/interface/ethernet/set qsfp56-dd-1-6 auto-negotiation=no speed=50G-baseSR-LR
+/interface/ethernet/set qsfp56-dd-1-7 auto-negotiation=no speed=50G-baseSR-LR
+/interface/ethernet/set qsfp56-dd-1-8 auto-negotiation=no speed=50G-baseSR-LR
 ```
 
 Or to configure different speed rates for each QSFP+/QSFP28 sub-interface:

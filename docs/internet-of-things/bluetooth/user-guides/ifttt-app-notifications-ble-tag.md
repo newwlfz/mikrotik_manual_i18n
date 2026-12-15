@@ -3,7 +3,7 @@ sidebar_key: "internet-of-things/bluetooth/user-guides/ifttt-app-notifications-b
 sidebar_position: 4
 title: "IFTTT app notifications on BLE tag appearance in KNOT's range"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/ifttt-app-notifications-ble-tag
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 ## Introduction

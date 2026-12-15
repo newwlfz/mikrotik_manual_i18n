@@ -2,14 +2,14 @@
 sidebar_key: "cli-reference/ip/traffic-flow"
 title: "traffic-flow"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/traffic-flow
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
 
 ## ip/traffic-flow 
 **Type:** Settings Directory
-Traffic-Flow (NetFlow/IPFIX-compatible) configuration. Turn it on with `enabled=yes` and add export destinations under [`target`](/docs/cli-reference/ip/traffic-flow/target). Flows pass only through the CPU path of the router, so HW-offloaded traffic cannot be exported. See the [Traffic Flow](../../../diagnostics-monitoring-and-troubleshooting/traffic-flow/) guide.
+Traffic-Flow (NetFlow/IPFIX-compatible) configuration. Turn it on with `enabled=yes` and add export destinations under [`target`](/docs/cli-reference/ip/traffic-flow/target). Flows pass only through the CPU path of the router, so HW-offloaded traffic cannot be exported. See the [Traffic Flow](/docs/cli-reference/ip/traffic-flow) guide.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="bool">Enable or disable the Traffic-Flow service</ArgTableRow>

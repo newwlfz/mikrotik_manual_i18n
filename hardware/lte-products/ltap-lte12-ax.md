@@ -2,7 +2,7 @@
 title: "LtAP LTE12 ax"
 slug: /ltap-lte12-ax
 source: https://manual.mikrotik.com/hardware/ltap-lte12-ax
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 ![LtAP LTE12 ax black outdoor case, front view](/img/1a1314d7c7747634.webp)
@@ -145,7 +145,7 @@ A valid SIM card must be inserted or an eSIM set up, along with an active Intern
 
 RouterOS provides a wide range of configuration options beyond what is described in this document. See the [RouterOS documentation](https://mt.lv/help) to explore these features.
 
-For recovery purposes, it is possible to boot the device for reinstallation. See the [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall/) documentation.
+For recovery purposes, it is possible to boot the device for reinstallation. See the [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/) documentation.
 
 ## MikroTik mobile app
 
@@ -176,7 +176,7 @@ Enable and configure GPS:
 /system gps print
 ```
 
-For configuration examples, see the [GPS manual](/docs/mobile-networking/gps/#basic-examples).
+For configuration examples, see the [GPS manual](./docs/mobile-networking/gps/#basic-examples).
 
 ## Powering
 

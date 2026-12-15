@@ -80,16 +80,16 @@ When the network already has a router with a DHCP server, connect the AP behind 
 
 ![Internet connected to a gateway router with a DHCP server, the AP as a DHCP client behind it and a station linked to the AP](./img/configuring-outdoor-cpe-to-ap-links-01.webp)
 
-1. Add the Ethernet and Wi-Fi interfaces of the AP to a [bridge](../../../bridging-and-switching/).
-2. Add a [DHCP client](../../../network-management/dhcp/client/) on the bridge, or a static [IP address](../../../cli-reference/ip/address/) and a default [route](../../../cli-reference/ip/route/).
-3. Change the [interface list members](../../../cli-reference/interface/list/member/) if needed.
+1. Add the Ethernet and Wi-Fi interfaces of the AP to a [bridge](./docs/bridging-and-switching/).
+2. Add a [DHCP client](./docs/network-management/dhcp/client/) on the bridge, or a static [IP address](./docs/cli-reference/ip/address/) and a default [route](./docs/cli-reference/ip/route/).
+3. Change the [interface list members](./docs/cli-reference/interface/list/member/) if needed.
 
 When the AP itself is the router and the DHCP server for the stations:
 
 ![Internet connected directly to the AP, which is the gateway router and DHCP server for the station](./img/configuring-outdoor-cpe-to-ap-links-02.webp)
 
-1. Use an Ethernet port as the uplink: add a [DHCP client](../../../network-management/dhcp/client/), or a static IP address and a default route, and add the port to the `WAN` [interface list](../../../cli-reference/interface/list/).
-2. Add an IP address and a [DHCP server](../../../network-management/dhcp/server/) on the Wi-Fi interface, or on the bridge that the Wi-Fi interface belongs to.
+1. Use an Ethernet port as the uplink: add a [DHCP client](./docs/network-management/dhcp/client/), or a static IP address and a default route, and add the port to the `WAN` [interface list](./docs/cli-reference/interface/list/).
+2. Add an IP address and a [DHCP server](./docs/network-management/dhcp/server/) on the Wi-Fi interface, or on the bridge that the Wi-Fi interface belongs to.
 
 ## Set up the station
 
@@ -107,7 +107,7 @@ The station uses the SSID, security and passphrase of the AP, and `channel.frequ
 
 ### Route the CPE's clients
 
-The CPE's Wi-Fi interface is the internet port, and the devices behind the CPE are hidden behind [NAT](../../../firewall-and-quality-of-service/firewall/nat/). This is the default configuration of most CPEs.
+The CPE's Wi-Fi interface is the internet port, and the devices behind the CPE are hidden behind [NAT](./docs/firewall-and-quality-of-service/firewall/nat/). This is the default configuration of most CPEs.
 
 ![AP with a DHCP server on 192.168.88.X/24, a station with a wifi DHCP client and an Ethernet DHCP server on 192.168.77.X/24, and a PC on 192.168.77.Y/24](./img/configuring-outdoor-cpe-to-ap-links-03.webp)
 
@@ -143,7 +143,7 @@ The CPE needs:
    set [ find default-name=wifi1 ] configuration.mode=station-bridge
    ```
 
-`station-bridge` works between MikroTik devices that use the `/interface/wifi` menu. For the station modes of the legacy `wireless` package, see [Wireless station modes](../../user-guides/wireless-station-modes/).
+`station-bridge` works between MikroTik devices that use the `/interface/wifi` menu. For the station modes of the legacy `wireless` package, see [Wireless station modes](./docs/wireless/user-guides/wireless-station-modes/).
 
 ## Check the link
 
@@ -189,4 +189,4 @@ A 02:00:00:00:01:00  Farm-Link  5660/ax  wpa2-psk  -24             0
                                          wpa3-psk                   
 ```
 
-See the [/interface/wifi CLI reference](../../../cli-reference/interface/wifi/) for all parameters.
+See the [/interface/wifi CLI reference](./docs/cli-reference/interface/wifi/) for all parameters.

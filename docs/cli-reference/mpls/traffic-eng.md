@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/mpls/traffic-eng"
 title: "traffic-eng"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/traffic-eng
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,4 +11,4 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Conditions:** !smips
 **Type:** Directory
 
-RSVP-TE traffic engineering: TE interfaces, paths, tunnels and RSVP flows. See [Traffic engineering](../../../user-guides/routing-and-networking-protocols/mpls/traffic-eng).
+RSVP-TE traffic engineering: TE interfaces, paths, tunnels and RSVP flows. See [Traffic engineering](/docs/cli-reference/mpls/traffic-eng).

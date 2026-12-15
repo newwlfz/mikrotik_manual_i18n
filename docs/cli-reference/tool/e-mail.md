@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/tool/e-mail"
 title: "e-mail"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/e-mail
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## tool/e-mail 
 **Type:** Settings Directory
 
-Settings of the SMTP server the router sends email through: the server and port, the TLS mode, certificate verification, the sender and the login. `/tool/e-mail/send` uses them for every message unless the command overrides them. See [Email](../../../system-information-and-utilities/e-mail/).
+Settings of the SMTP server the router sends email through: the server and port, the TLS mode, certificate verification, the sender and the login. `/tool/e-mail/send` uses them for every message unless the command overrides them. See [Email](/docs/cli-reference/tool/e-mail).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="server" typ="alt { ipv6: ip6Addr

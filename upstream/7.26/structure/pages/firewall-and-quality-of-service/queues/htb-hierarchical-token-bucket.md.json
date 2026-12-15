@@ -4,8 +4,8 @@
   "local_path": "firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "source_url": "https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "html_url": "https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket",
-  "md_sha256": "32213f52d6f7d3cb5763f1b80428f3ab420fcd354c33819686f402d31349b950",
-  "html_sha256": "889b9541923bb022f2c215914710d7275aaffe0b02b456d2af752b218dda72fc",
+  "md_sha256": "9ac204e1a02f6d94eb7146740cb91df9cb9c12080ef0d7854aa68626a6e4111e",
+  "html_sha256": "0bc0cc6b9e3d4d3eb3934d4ed1114eecc00d88620a422a3763962fb0ed9cadee",
   "body": {
     "html": {
       "lists": 17,

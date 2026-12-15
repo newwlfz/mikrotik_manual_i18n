@@ -5,7 +5,7 @@
 # Default configuration passwords
 
 MikroTik devices ship from the factory with a default configuration that includes a preset password
-for the `admin` user. A [configuration reset](../routeros-configuration-reset/) applies the same
+for the `admin` user. A [configuration reset](./docs/getting-started/configuration-management/routeros-configuration-reset/) applies the same
 password again, unless the reset keeps the users. You need this password for the first login.
 
 :::tip[Watch the official explainer]
@@ -15,11 +15,11 @@ password again, unless the reset keeps the users. You need this password for the
 Earlier MikroTik models typically used the username `admin` with no password: type `admin` for the login and press **Enter** when asked for the password. Later models are manufactured with a unique default password per device. On a device without a default password, RouterOS asks you to set a password at the first login.
 
 :::note[Custom-branded units]
-Custom-branded or OEM units can have a different default password. If you cannot locate a standard sticker, the device can still be reset with the **[Netinstall utility](../../installation-and-upgrade/netinstall/)**.
+Custom-branded or OEM units can have a different default password. If you cannot locate a standard sticker, the device can still be reset with the **[Netinstall utility](./docs/getting-started/installation-and-upgrade/netinstall/)**.
 :::
 
 If the password on the sticker does not work on a device that someone else configured before, reset
-the configuration with the [reset button](../routeros-configuration-reset/). The reset applies the
+the configuration with the [reset button](./docs/getting-started/configuration-management/routeros-configuration-reset/). The reset applies the
 default password again, unless a custom default configuration is installed.
 
 ## Where to find the password
@@ -48,7 +48,7 @@ Watch the video guide: [Secret CSV password file for seamless configuration](htt
 
 :::
 
-If you cannot reach the distributor or the password cannot be retrieved, you can still regain access by reinstalling RouterOS with [Netinstall](../../installation-and-upgrade/netinstall/). A [configuration reset](../routeros-configuration-reset/) helps only when the password was changed after delivery: it brings back the default password, not a different one.
+If you cannot reach the distributor or the password cannot be retrieved, you can still regain access by reinstalling RouterOS with [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/). A [configuration reset](./docs/getting-started/configuration-management/routeros-configuration-reset/) helps only when the password was changed after delivery: it brings back the default password, not a different one.
 
 ## Use the default password in a script
 

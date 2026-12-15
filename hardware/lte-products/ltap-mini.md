@@ -2,7 +2,7 @@
 title: "LtAP mini"
 slug: /ltap-mini
 source: https://manual.mikrotik.com/hardware/ltap-mini
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 ![LtAP mini](/img/ef26d7a069bd38f5.jpg)
@@ -130,7 +130,7 @@ To connect a GPS antenna, see "miniPCIe slot usage" step 10.
 
 **Supports - GPS, GLONASS, BeiDou, Galileo).**
 
-Configuration information - [GPS manual, basic examples](/docs/mobile-networking/gps/#basic-examples)
+Configuration information - [GPS manual, basic examples](./docs/mobile-networking/gps/#basic-examples)
 
 The GPS uses an active antenna, connect only when power is turned off.
 

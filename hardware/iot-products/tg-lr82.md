@@ -2,7 +2,7 @@
 title: "TG-LR82"
 slug: /tg-lr82
 source: https://manual.mikrotik.com/hardware/tg-lr82
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/tg-lr82-69720aecca1b4446c1872862e03183cb.pdf" target="_blank" rel="noopener">PDF file</a>.
@@ -15,12 +15,12 @@ temperature sensor node
 
 ## Documentation
 
-- [TG-LR82 / TG-LR92 User Manual](/hardware/tg-lr-setup-guide)
-- [Quick Start Guide](/hardware/tg-lr-setup-guide#quickstart-guide)
-- [Device Commands](/hardware/tg-lr-setup-guide#device-commands)
-- [Hardware Specifications](#overview)
-- [Safety Warnings](#safety-warnings)
-- [Regulatory Information](#ce-declaration-of-conformity)
+- [TG-LR82 / TG-LR92 User Manual](./hardware/tg-lr-setup-guide/)
+- [Quick Start Guide](./hardware/tg-lr-setup-guide/#quickstart-guide)
+- [Device Commands](./hardware/tg-lr-setup-guide/#device-commands)
+- [Hardware Specifications](./hardware/tg-lr82/#overview)
+- [Safety Warnings](./hardware/tg-lr82/#safety-warnings)
+- [Regulatory Information](./hardware/tg-lr82/#ce-declaration-of-conformity)
 
 ## Safety Warnings
 

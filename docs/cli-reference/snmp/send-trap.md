@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/snmp/send-trap"
 sidebar_position: 2
 title: "send-trap"
 source: https://manual.mikrotik.com/docs/cli-reference/snmp/send-trap
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## snmp/send-trap 
 **Type:** Command
 
-The `send-trap` command sends one SNMP trap to the configured trap target immediately, which is useful for testing that traps reach the collector. The trap uses the `trap-target`, `trap-community`, and `trap-version` settings of the SNMP service (with `trap-version=1` it is a classic v1 enterprise trap; otherwise it carries the OID and value under the MikroTik trap OID `1.3.6.1.4.1.14988.1.1.9.0.1`). See the [SNMP guide](../../../diagnostics-monitoring-and-troubleshooting/snmp/) for the trap configuration.
+The `send-trap` command sends one SNMP trap to the configured trap target immediately, which is useful for testing that traps reach the collector. The trap uses the `trap-target`, `trap-community`, and `trap-version` settings of the SNMP service (with `trap-version=1` it is a classic v1 enterprise trap; otherwise it carries the OID and value under the MikroTik trap OID `1.3.6.1.4.1.14988.1.1.9.0.1`). See the [SNMP guide](/docs/diagnostics-monitoring-and-troubleshooting) for the trap configuration.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="oid" typ="string">OID of the object the trap reports.</ArgTableRow>

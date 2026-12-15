@@ -84,7 +84,7 @@ Columns: NAME, PORT, PROTO, CERTIFICATE, VRF, MAX-SESSIONS
 0 www-ssl   443  tcp    router       main            20
 ```
 
-Other services refer to certificates in the same way. For browser access to the router, see [WebFig](../../management-tools/webfig/#enable-https).
+Other services refer to certificates in the same way. For browser access to the router, see [WebFig](./docs/management-tools/webfig/#enable-https).
 
 ## Export certificates
 
@@ -112,7 +112,7 @@ Columns: NAME, TYPE, SIZE, LAST-MODIFIED
 - With `type=pkcs12`, the command writes one `.p12` file with the certificate, its private key and the certificate of the authority, encrypted with the passphrase (AES-256).
 - Without `file-name`, the files are named `cert_export_<certificate name>`.
 
-The `export-certificate` command requires the `sensitive` user policy. Download the files with one of the methods in [Files](../../system-information-and-utilities/files/), and delete them from the router afterwards.
+The `export-certificate` command requires the `sensitive` user policy. Download the files with one of the methods in [Files](./docs/system-information-and-utilities/files/), and delete them from the router afterwards.
 
 ## Trust a certificate authority
 
@@ -399,7 +399,7 @@ A certificate issued by an authority that publishes a revocation list cannot be 
 
 ## Back up the certificate authority
 
-The private key of the authority, the certificates it issued and their revocations are kept only on the router. A [configuration export](../../getting-started/configuration-management/#export-the-configuration) does not contain certificates. For recovery on the same router, keep the authority in a binary [backup](../../getting-started/configuration-management/backup/), and encrypt the backup with a password, because it contains the private keys:
+The private key of the authority, the certificates it issued and their revocations are kept only on the router. A [configuration export](./docs/getting-started/configuration-management/#export-the-configuration) does not contain certificates. For recovery on the same router, keep the authority in a binary [backup](./docs/getting-started/configuration-management/backup/), and encrypt the backup with a password, because it contains the private keys:
 
 ```ros
 /system/backup
@@ -415,7 +415,7 @@ Columns: NAME, TYPE, SIZE, LAST-MODIFIED
 0 ca-backup.backup  backup  36.6KiB  2026-12-02 16:50:31
 ```
 
-Download the file and keep it off the router, see [Files](../../system-information-and-utilities/files/). Save a new backup after you sign or revoke certificates. A backup restores the private keys only on the router it was made on; for other hardware, also keep the exported keys described in the section Move the authority to another router.
+Download the file and keep it off the router, see [Files](./docs/system-information-and-utilities/files/). Save a new backup after you sign or revoke certificates. A backup restores the private keys only on the router it was made on; for other hardware, also keep the exported keys described in the section Move the authority to another router.
 
 To restore the authority on the same router, for example after the authority certificate was removed, upload the file to the router and load it. The router reboots with the whole configuration of the backup, so changes made after the backup are lost:
 
@@ -474,7 +474,7 @@ export-certificate router2 file-name=router2 \
     export-passphrase=Use-a-long-passphrase
 ```
 
-The command creates the files `ca.crt`, `ca.key`, `router2.crt` and `router2.key`. Download them, keep them with the backup and delete them from the router, see [Files](../../system-information-and-utilities/files/).
+The command creates the files `ca.crt`, `ca.key`, `router2.crt` and `router2.key`. Download them, keep them with the backup and delete them from the router, see [Files](./docs/system-information-and-utilities/files/).
 
 Upload the files to the new router. If the new router got its configuration from a backup of the old router, first remove the restored authority, whose private key is unusable. Removing the authority also removes the certificates it signed:
 
@@ -574,7 +574,7 @@ The ACME client gets a certificate from a public certificate authority and renew
 
 The `add-acme` command requests the certificate. Without `directory-url`, the client uses Let's Encrypt.
 
-For the [IP Cloud](../../network-management/cloud/#ddns) name of the router, the client proves the ownership of the name through DNS, so no port has to be open from the internet. Enable the IP Cloud DDNS service first, then request the certificate:
+For the [IP Cloud](./docs/network-management/cloud/#ddns) name of the router, the client proves the ownership of the name through DNS, so no port has to be open from the internet. Enable the IP Cloud DDNS service first, then request the certificate:
 
 ```ros
 /certificate
@@ -615,7 +615,7 @@ An open TCP port 80 also makes the WebFig login page of the router reachable fro
 
 ## Built-in trust store authorities
 
-RouterOS contains a list of public root certificate authorities. Services use the list to verify public servers without importing a certificate, for example [Fetch](../../system-information-and-utilities/fetch/) with `check-certificate=yes` or [DNS over HTTPS](../../network-management/dns/).
+RouterOS contains a list of public root certificate authorities. Services use the list to verify public servers without importing a certificate, for example [Fetch](./docs/system-information-and-utilities/fetch/) with `check-certificate=yes` or [DNS over HTTPS](./docs/network-management/dns/).
 
 The authorities are listed in `/certificate/builtin`.
 
@@ -679,6 +679,6 @@ SMIPS devices have a reduced built-in CA trust store:
 - An imported certificate is trusted unless the `import` command has `trusted=no`.
 - The `import` command reports how many certificates and private keys it imported.
 - A certificate with a weak RSA public exponent (7 or lower) continues to work. It is marked with the comment `key uses insecure RSA public exponent!` in `/certificate/print`. Replace such a certificate with one that has a stronger key.
-- Certificate checks compare the validity dates with the clock of the device. Set the clock, for example with the [NTP client](../../system-information-and-utilities/ntp/), before you rely on them.
+- Certificate checks compare the validity dates with the clock of the device. Set the clock, for example with the [NTP client](./docs/system-information-and-utilities/ntp/), before you rely on them.
 
-For all properties and commands, see [`/certificate`](../../cli-reference/certificate/), [`/certificate/settings`](../../cli-reference/certificate/settings/), [`/certificate/crl`](../../cli-reference/certificate/crl/), [`/certificate/builtin`](../../cli-reference/certificate/builtin/) and [`/certificate/scep-server`](../../cli-reference/certificate/scep-server/) in the CLI reference.
+For all properties and commands, see [`/certificate`](./docs/cli-reference/certificate/), [`/certificate/settings`](./docs/cli-reference/certificate/settings/), [`/certificate/crl`](./docs/cli-reference/certificate/crl/), [`/certificate/builtin`](./docs/cli-reference/certificate/builtin/) and [`/certificate/scep-server`](./docs/cli-reference/certificate/scep-server/) in the CLI reference.

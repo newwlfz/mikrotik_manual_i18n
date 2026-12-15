@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/hotspot/service-port"
 sidebar_position: 7
 title: "service-port"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/service-port
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------

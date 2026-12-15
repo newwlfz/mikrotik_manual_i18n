@@ -10,7 +10,7 @@ tags:
   - 'crs8xx'
   - 'prestera'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/marvell-prestera-switch-chip-features
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 ---
@@ -103,7 +103,7 @@ This table clarifies the main differences between Cloud Router Switch models and
 
 ---
 
-In order to set up port switching, check the [Bridge Hardware Offloading](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bridge-hardware-offloading) page.
+In order to set up port switching, check the [Bridge Hardware Offloading](/docs/bridging-and-switching#bridge-hardware-offloading) page.
 
 :::danger
 Currently, it is possible to create only one bridge with hardware offloading. Use the `hw=yes/no` parameter to select which bridge will use hardware offloading.
@@ -121,13 +121,13 @@ Since RouterOS version 6.41, a bridge provides VLAN aware Layer2 forwarding and 
 
 ### VLAN Filtering
 
-Detailed architectural concepts and configuration steps are covered in the main [Bridge VLAN Filtering](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bridge-vlan-filtering) section.
+Detailed architectural concepts and configuration steps are covered in the main [Bridge VLAN Filtering](/docs/bridging-and-switching#bridge-vlan-filtering) section.
 
 #### Supported VLAN Implementations
 
 Depending on your network design, you can implement several hardware-offloaded VLAN topologies:
 
-- **Port-Based VLAN:** See the step-by-step configuration guide in the [Bridge VLAN Filtering](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bridge-vlan-filtering) section.
+- **Port-Based VLAN:** See the step-by-step configuration guide in the [Bridge VLAN Filtering](/docs/bridging-and-switching#bridge-vlan-filtering) section.
 - **Protocol-Based VLAN:** Configured via the switch rule table to map specific network protocols.
 - **MAC-Based VLAN:** Maps specific source MAC addresses to a designated VLAN ID.
 
@@ -257,14 +257,14 @@ Enable bridge VLAN filtering:
 :::warning
 Bidirectional communication is limited only between two switch ports. Translating VLAN ID between more ports can cause traffic flooding or incorrect forwarding between the same VLAN ports.
 
-**Caution:** By enabling `vlan-filtering` you will be filtering out traffic destined to the CPU. Before enabling VLAN filtering you should make sure that you set up a [Management port](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#management-access-configuration).
+**Caution:** By enabling `vlan-filtering` you will be filtering out traffic destined to the CPU. Before enabling VLAN filtering you should make sure that you set up a [Management port](/docs/bridging-and-switching#management-access-configuration).
 :::
 
 ## (R/M)STP
 
 ---
 
-MikroTik devices with a Marvell Prestera switch are capable of running STP, RSTP, and MSTP on a hardware level. For more detailed information, you should check out the [Spanning Tree Protocol](/docs/bridging-and-switching/user-guides/spanning-tree-protocol) manual page and for relevant configuration/monitoring options see the [Bridging and Switching](/docs) page.
+MikroTik devices with a Marvell Prestera switch are capable of running STP, RSTP, and MSTP on a hardware level. For more detailed information, you should check out the [Spanning Tree Protocol](/docs/bridging-and-switching/user-guides/spanning-tree-protocol) manual page and for relevant configuration/monitoring options see the [Bridging and Switching](/docs/bridging-and-switching) page.
 
 ## Bonding
 
@@ -514,7 +514,7 @@ Double-check if port-based VLANs are set up properly. If a mistake is made, you 
 :::
 
 :::note
-VLAN filtering is described in greater detail in the [Bridge VLAN Filtering](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bridge-vlan-filtering) section.
+VLAN filtering is described in greater detail in the [Bridge VLAN Filtering](/docs/bridging-and-switching#bridge-vlan-filtering) section.
 :::
 
 #### Configure InterVLAN routing
@@ -645,7 +645,7 @@ MikroTik devices with Marvell Prestera switch are capable of using IGMP/MLD Snoo
 
 ---
 
-MikroTik devices with a Marvell Prestera switch are capable of using DHCP Snooping with custom Option 82 (Circuit ID, Remote ID) on a hardware level. The switch will create a dynamic ACL rule to capture the DHCP packets and redirect them to the main CPU for further processing. To see more detailed information, please visit the [DHCP Snooping and DHCP Option 82](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#dhcp-snooping-and-dhcp-option-82) manual page.
+MikroTik devices with a Marvell Prestera switch are capable of using DHCP Snooping with custom Option 82 (Circuit ID, Remote ID) on a hardware level. The switch will create a dynamic ACL rule to capture the DHCP packets and redirect them to the main CPU for further processing. To see more detailed information, please visit the [DHCP Snooping and DHCP Option 82](/docs/bridging-and-switching#dhcp-snooping-and-dhcp-option-82) manual page.
 
 :::info
 Starting from RouterOS v7.17, DHCP snooping is supported with hardware offloading bonding interfaces.
@@ -655,13 +655,13 @@ Starting from RouterOS v7.17, DHCP snooping is supported with hardware offloadin
 
 ---
 
-MikroTik devices with Marvell Prestera switch are capable of using DHCPv6 Snooping with custom Option 18 (Interface ID) and Option 37 (Remote ID) on a hardware level since RouterOS v7.23. The switch will create a dynamic ACL rule to capture the DHCPv6 packets and redirect them to the main CPU for further processing. To see more detailed information, please visit the [DHCPv6 Snooping / DHCPv6 Shield](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#dhcpv6-snooping--dhcpv6-shield) manual page.
+MikroTik devices with Marvell Prestera switch are capable of using DHCPv6 Snooping with custom Option 18 (Interface ID) and Option 37 (Remote ID) on a hardware level since RouterOS v7.23. The switch will create a dynamic ACL rule to capture the DHCPv6 packets and redirect them to the main CPU for further processing. To see more detailed information, please visit the [DHCPv6 Snooping / DHCPv6 Shield](/docs/bridging-and-switching#dhcpv6-snooping--dhcpv6-shield) manual page.
 
 ## RA Guard
 
 ---
 
-MikroTik devices with a Marvell Prestera switch are capable of using RA Guard on a hardware level since RouterOS v7.22. The switch will create a dynamic ACL rule to capture the relevant IPv6 packets and redirect them to the main CPU for further processing. To see more detailed information, please visit the [RA Guard](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#ra-guard) manual page.
+MikroTik devices with a Marvell Prestera switch are capable of using RA Guard on a hardware level since RouterOS v7.22. The switch will create a dynamic ACL rule to capture the relevant IPv6 packets and redirect them to the main CPU for further processing. To see more detailed information, please visit the [RA Guard](/docs/bridging-and-switching#ra-guard) manual page.
 
 ## Mirroring
 
@@ -695,7 +695,7 @@ set switch1 mirror-source=ether2 mirror-target=ether3
 
 #### VLAN Based Mirroring
 
-Using ACL rules, it is possible to mirror packets from multiple interfaces using the `ports` setting. Additionally, you can specify more detailed criteria such as VLAN ID, MAC/IP address or TCP/UDP port. Only **ingress** packets are mirrored to the `mirror-target` interface. This example will mirror incoming VLAN 11 traffic from the **ether2** interface, and send copies to the **ether3** interface. To use an ACL rule with a `vlan-id` matcher, you need to have [bridge vlan-filtering](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bridge-vlan-filtering) enabled.
+Using ACL rules, it is possible to mirror packets from multiple interfaces using the `ports` setting. Additionally, you can specify more detailed criteria such as VLAN ID, MAC/IP address or TCP/UDP port. Only **ingress** packets are mirrored to the `mirror-target` interface. This example will mirror incoming VLAN 11 traffic from the **ether2** interface, and send copies to the **ether3** interface. To use an ACL rule with a `vlan-id` matcher, you need to have [bridge vlan-filtering](/docs/bridging-and-switching#bridge-vlan-filtering) enabled.
 
 ```ros
 /interface/bridge
@@ -797,7 +797,7 @@ add ports=ether1 switch=switch1 vlan-id=11 rate=10M
 ```
 
 :::danger
-By enabling `vlan-filtering` you will be filtering out traffic destined to the CPU. Before enabling VLAN filtering you should make sure that you set up a [Management port](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#management-access-configuration).
+By enabling `vlan-filtering` you will be filtering out traffic destined to the CPU. Before enabling VLAN filtering you should make sure that you set up a [Management port](/docs/bridging-and-switching#management-access-configuration).
 :::
 
 ### Protocol-based traffic policer
@@ -1084,7 +1084,7 @@ Starting from RouterOS version 7.17, device-mode restricts SwOS/RouterOS transit
 
 [Basic VLAN switching](/docs/bridging-and-switching/user-guides/basic-vlan-switching)
 
-[Bridge Hardware Offloading](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bridge-hardware-offloading)
+[Bridge Hardware Offloading](/docs/bridging-and-switching#bridge-hardware-offloading)
 
 [L3HW Route Hardware Offloading](/docs/bridging-and-switching/l3-hardware-offloading)
 

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ppp/profile"
 sidebar_position: 4
 title: "profile"
 source: https://manual.mikrotik.com/docs/cli-reference/ppp/profile
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ppp/profile 
 **Type:** Directory
 
-PPP profiles: settings shared by the users in [`/ppp/secret`](/docs/cli-reference/ppp/secret) and by the PPP servers and clients that use the profile. See [PPP AAA](../../../authentication-authorization-accounting/ppp-aaa/) for the full guide.
+PPP profiles: settings shared by the users in [`/ppp/secret`](/docs/cli-reference/ppp/secret) and by the PPP servers and clients that use the profile. See [PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa) for the full guide.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default">Built-in profile (`default` or `default-encryption`). It cannot be removed.</ArgTableRow>
@@ -30,7 +30,7 @@ PPP profiles: settings shared by the users in [`/ppp/secret`](/docs/cli-referenc
 <ArgTableRow arg="dhcpv6-pd-pool" typ="enum ()">[IPv6 pool](/docs/cli-reference/ipv6/pool) for prefix delegation. When a user connects, the router adds a dynamic DHCPv6 server on the interface of the user that delegates a prefix from this pool.</ArgTableRow>
 <ArgTableRow arg="dhcpv6-use-radius" typ="bool">Value of `use-radius` of the dynamic DHCPv6 server. Default: no.</ArgTableRow>
 <ArgTableRow arg="dhcpv6-lease-time" typ="time">Lease time of the dynamic DHCPv6 server. Default: 1d.</ArgTableRow>
-<ArgTableRow arg="bridge" typ="iface_enum">Bridge to which the interface of the user is added as a port. Both ends of the tunnel must bridge the PPP interface; see [Bridging and switching](../../../bridging-and-switching/).</ArgTableRow>
+<ArgTableRow arg="bridge" typ="iface_enum">Bridge to which the interface of the user is added as a port. Both ends of the tunnel must bridge the PPP interface; see [Bridging and switching](/docs/bridging-and-switching).</ArgTableRow>
 <ArgTableRow arg="bridge-port-priority" typ="num">Priority of the dynamic bridge port, used by STP and RSTP to select the root port, and by MSTP to select the root port between regions. Has no effect when the bridge has `protocol-mode=none`. Range: 0..240.</ArgTableRow>
 <ArgTableRow arg="bridge-path-cost" typ="num">Path cost of the dynamic bridge port, used by STP and RSTP to select the best path, and by MSTP to select the best path between regions. Has no effect when the bridge has `protocol-mode=none`. Range: 1..200000000.</ArgTableRow>
 <ArgTableRow arg="bridge-horizon" typ="num">Split-horizon value of the dynamic bridge port. Ports with the same value do not forward frames to each other, which prevents bridging loops and isolates traffic. Range: 0..429496729.</ArgTableRow>
@@ -89,7 +89,7 @@ Whether UPnP is allowed on the interface of the user.
 - `no` - Off.
 - `yes` - On.
 </ArgTableRow>
-<ArgTableRow arg="rate-limit" typ="string">Rate limit of each user of the profile, applied as a dynamic simple queue when the user connects: `rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time] [priority [rx-rate-min[/tx-rate-min]]]]]]`. The rates are from the point of view of the router: `rx` is the upload of the user and `tx` the download. Rates are in bits per second, with an optional `k` or `M`. See [RADIUS](../../../authentication-authorization-accounting/radius/) for the details of the format.</ArgTableRow>
+<ArgTableRow arg="rate-limit" typ="string">Rate limit of each user of the profile, applied as a dynamic simple queue when the user connects: `rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time] [priority [rx-rate-min[/tx-rate-min]]]]]]`. The rates are from the point of view of the router: `rx` is the upload of the user and `tx` the download. Rates are in bits per second, with an optional `k` or `M`. See [RADIUS](/docs/cli-reference/radius) for the details of the format.</ArgTableRow>
 <ArgTableRow arg="insert-queue-before" typ="enum (bottom | first) { bottom:0xffffffff, first:0 }">Place of the dynamic queue in the simple queue list: `bottom`, `first`, or the name of a queue to put it before.</ArgTableRow>
 <ArgTableRow arg="parent-queue" typ="enum (none) { none:0 }">Simple queue that becomes the parent of the dynamic queues of the users. Default: none.</ArgTableRow>
 <ArgTableRow arg="queue-type" typ="composite { upload-queue: enum

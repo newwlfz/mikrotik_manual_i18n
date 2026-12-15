@@ -6,13 +6,13 @@
 
 In this guide, we will show a quick step-by-step on how you can set up your KNOT to send an e-mail notification, whenever it detects a "triggered" condition reported by the [TG-BT5-IN](https://mikrotik.com/product/tg_bt5_in) or [TG-BT5-OUT](https://mikrotik.com/product/tg_bt5_out) tag.
 
-Both tags have a built-in accelerometer that is able to detect free-falling, wakeup/movement, and tilted states. When the tag is set up to broadcast [MikroTik format](/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats) payloads and accelerometer triggers are enabled (using the MikroTik Beacon Manager app) → the tag will instantly broadcast an advertising payload/report whenever the trigger is going to be detected.
+Both tags have a built-in accelerometer that is able to detect free-falling, wakeup/movement, and tilted states. When the tag is set up to broadcast [MikroTik format](./docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats/) payloads and accelerometer triggers are enabled (using the MikroTik Beacon Manager app) → the tag will instantly broadcast an advertising payload/report whenever the trigger is going to be detected.
 
-For [iOS](/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices), the trigger setting looks like this (in a disabled state/default settings):
+For [iOS](./docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices/), the trigger setting looks like this (in a disabled state/default settings):
 
 ![Beacon Manager for iOS advertising settings with Tilt, Freefall and Impact detection switches highlighted](../../img/image2022-8-12_8-26-32.webp)
 
-For [Android](/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices), the trigger setting looks like this (in a disabled state/default settings):
+For [Android](./docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices/), the trigger setting looks like this (in a disabled state/default settings):
 
 ![Beacon Manager for Android MikroTik settings with Free-fall, Tilt and Impact detect switches highlighted](../../img/image2022-8-12_8-29-6.webp)
 
@@ -36,7 +36,7 @@ In other words, when the KNOT scans through the payloads and finds one where the
 
 In this specific example, we need to set up our tags to work in the **MikroTik format**. In the MikroTik format, the 21st octet of each payload will indicate the reason it was triggered.
 
-You can find a manual on how to enable the triggers by following the [iOS](/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices) and/or [Android](/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices) guides (**"Advertisement"/Beacon settings** sections).
+You can find a manual on how to enable the triggers by following the [iOS](./docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices/) and/or [Android](./docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices/) guides (**"Advertisement"/Beacon settings** sections).
 
 To easier "activate" the trigger, we can also alter the trigger's settings as per the iOS and/or Android guides (**Free Fall Threshold and Duration** sections). For the purpose of the test and to, basically, just "trigger" the detection much faster, we can change the "**Free Fall Duration**" parameter to "0" seconds (this will make sure that any acceleration that is within the threshold on all axis will be instantly detected as a "freefalling" event).
 
@@ -54,7 +54,7 @@ The configuration can be completed in 4 steps:
 
 ### Bluetooth Scanner
 
-Go to the [IoT>Bluetooth>Scanners](/docs/internet-of-things/bluetooth/) tab and make sure that it is enabled:
+Go to the [IoT>Bluetooth>Scanners](./docs/internet-of-things/bluetooth/) tab and make sure that it is enabled:
 
 ![WinBox Bluetooth window on the Scanners tab with the bt1 passive scanner](../../img/image2022-8-12_9-39-30.webp)
 
@@ -70,7 +70,7 @@ We have confirmed, that the tag is reporting the trigger properly.
 
 ### Email
 
-Navigate to the [Tools>Email](/docs/system-information-and-utilities/e-mail) section and set up an email server of your choice.
+Navigate to the [Tools>Email](./docs/system-information-and-utilities/e-mail/) section and set up an email server of your choice.
 
 We will be using shown **GMAIL** example in this guide.
 
@@ -82,7 +82,7 @@ Try sending a test email to make sure that it is set up correctly.
 
 #### Option (a)
 
-Navigate to [System>Scripts](/docs/developer-guides/scripting/) menu and add a new script there.
+Navigate to [System>Scripts](./docs/developer-guides/scripting/) menu and add a new script there.
 
 You can copy the script below. Copy the script below into a "notepad" and copy it again into the script "**Source:**" field.
 
@@ -239,7 +239,7 @@ AdditionallyIn this example, we are specifically showcasing an e-mail notificati
 
 You can change the `do={/tool e-mail...` part of the line to, for example, `do={/tool fetch...` or `do={/iot mqtt publish...`. That way, you can send out an HTTP post or MQTT publish message instead.
 
-If you would like to get a phone notification when the trigger is detected, you can also utilize IFTTT services (HTTP post to IFTTT webhook) as described in [IFTTT app notifications on BLE tag appearance](./ifttt-app-notifications-ble-tag.md).
+If you would like to get a phone notification when the trigger is detected, you can also utilize IFTTT services (HTTP post to IFTTT webhook) as described in [IFTTT app notifications on BLE tag appearance](./docs/internet-of-things/bluetooth/user-guides/ifttt-app-notifications-ble-tag.md).
 :::
 You can run the script manually via the command "**/system script run triggernotification**" or by clicking on the "**Run Script**" button under the **Script List** section.
 

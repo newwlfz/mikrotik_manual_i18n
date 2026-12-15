@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/nat-pmp/interfaces"
 sidebar_position: 1
 title: "interfaces"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/nat-pmp/interfaces
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/nat-pmp/interfaces 
 **Type:** Directory
 
-Interface assignments for the NAT-PMP service: the interface that connects to the Internet (`external`) and the interfaces the NAT-PMP clients are connected to (`internal`). The list accepts only one external interface (`only one external interface can be added to the list`). See the [NAT-PMP guide page](../../../../firewall-and-quality-of-service/nat-pmp/).
+Interface assignments for the NAT-PMP service: the interface that connects to the Internet (`external`) and the interfaces the NAT-PMP clients are connected to (`internal`). The list accepts only one external interface (`only one external interface can be added to the list`). See the [NAT-PMP guide page](/docs/firewall-and-quality-of-service).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled. The interface is not used by NAT-PMP. New entries are created enabled.</ArgTableRow>

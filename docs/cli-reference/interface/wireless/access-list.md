@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wireless/access-list"
 sidebar_position: 1
 title: "access-list"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/access-list
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -12,7 +12,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Package:** wireless-rep
 **Type:** Directory
 
-Rules that an access point checks when a client connects: accept or reject it, and set its connection parameters. See [Access list](../../../../wireless/abgn/wireless-interface/).
+Rules that an access point checks when a client connects: accept or reject it, and set its connection parameters. See [Access list](/docs/wireless/abgn/wireless-interface).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/proxy/inserts"
 sidebar_position: 7
 title: "inserts"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/proxy/inserts
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/proxy/inserts 
 **Type:** Settings Directory
 
-Counters of the objects the proxy writes to its cache. For an overview of caching, see [Web Proxy](../../../../network-management/proxy/web-proxy/).
+Counters of the objects the proxy writes to its cache. For an overview of caching, see [Web Proxy](/docs/network-management/proxy/web-proxy).
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="successes" typ="num">Objects stored in the cache.</ArgTableRow>

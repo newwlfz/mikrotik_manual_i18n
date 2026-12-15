@@ -11,7 +11,7 @@ Before submitting a device for warranty repair (RMA), work through the checks be
 | Symptom | What to try |
 | :-- | :-- |
 | Device does not power on | Use a different compatible power supply and/or PoE injector. |
-| Device does not boot | Load the backup RouterBOOT: hold the **Reset** button, power on the device, keep holding **Reset** for 2–3 seconds. If the device boots, upgrade the bootloader with `/system/routerboard/upgrade`. If it still fails, reinstall with [Netinstall](../getting-started/installation-and-upgrade/netinstall/index.md). |
+| Device does not boot | Load the backup RouterBOOT: hold the **Reset** button, power on the device, keep holding **Reset** for 2–3 seconds. If the device boots, upgrade the bootloader with `/system/routerboard/upgrade`. If it still fails, reinstall with [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall.md). |
 | Device reboots under load | Try a different power supply. Upgrade RouterOS to the latest Stable version. Reset the configuration with `/system/reset-configuration`. |
 | Device reboots without load | Upgrade RouterOS to the latest Stable version. Reset the configuration with `/system/reset-configuration`. |
 
@@ -20,7 +20,7 @@ Before submitting a device for warranty repair (RMA), work through the checks be
 | Symptom | What to try |
 | :-- | :-- |
 | Cannot connect to the device | Try a different port — you may be using the WAN port from the default configuration. Verify the cable and port are not physically damaged. |
-| Unable to [Netinstall](../getting-started/installation-and-upgrade/netinstall/index.md) | Ensure a direct Ethernet connection, same subnet, and disabled firewalls. Try placing a switch between the PC and the device. See the [Netinstall guide](../getting-started/installation-and-upgrade/netinstall/netinstall-windows.md) for details. |
+| Unable to [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall.md) | Ensure a direct Ethernet connection, same subnet, and disabled firewalls. Try placing a switch between the PC and the device. See the [Netinstall guide](./docs/getting-started/installation-and-upgrade/netinstall/netinstall-windows.md) for details. |
 | Ethernet port not linking | Try a different Ethernet cable. If PoE-in is used, try a different PoE injector. |
 | SFP / SFP+ / QSFP port not linking or low throughput | Ensure both ends of the link are compatible. Use the correct optical cable type (single-mode or multimode). Verify the SFP module is supported. |
 
@@ -42,5 +42,5 @@ Before submitting a device for warranty repair (RMA), work through the checks be
 | Case is bent or damaged | Inspect the packaging for damage. Shipping damage should be reported to the shipping company. |
 
 :::info
-If none of the above steps resolve the issue, contact [MikroTik support](https://mikrotik.com/support) with a description of the problem and a [support output file (`supout.rif`)](../../getting-started/supout-rif/).
+If none of the above steps resolve the issue, contact [MikroTik support](https://mikrotik.com/support) with a description of the problem and a [support output file (`supout.rif`)](./docs/getting-started/supout-rif/).
 :::

@@ -8,7 +8,7 @@ tags:
   - 'hotspot-20'
   - 'anqp'
 source: https://manual.mikrotik.com/docs/wireless/abgn/interworking-profiles
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 **Package:** `wireless`
@@ -31,7 +31,7 @@ This page describes interworking for the `wireless` package (`/interface/wireles
 
 ## Profile settings
 
-An interworking profile is assigned to a wireless interface with its `interworking-profile` setting. The profile settings and their defaults are in the [`interworking-profiles` CLI reference](../../../cli-reference/interface/wireless/interworking-profiles/). They form three groups:
+An interworking profile is assigned to a wireless interface with its `interworking-profile` setting. The profile settings and their defaults are in the [`interworking-profiles` CLI reference](/docs/wireless/abgn/interworking-profiles). They form three groups:
 
 - The interworking element in beacons and probe responses: `network-type`, `internet`, `asra`, `esr`, `uesa`, `venue` and `hessid`.
 - ANQP elements. Beacons and probe responses do not carry all the information a client needs. The access network query protocol (ANQP) lets a client query the access point only for the information it needs before it associates, which keeps the beacons and probe responses small. These elements are `3gpp-raw`, `3gpp-info`, `authentication-types`, `connection-capabilities`, `domain-names`, `ipv4-availability`, `ipv6-availability`, `realms`, `realms-raw`, `roaming-ois` and `venue-names`.
@@ -198,7 +198,7 @@ The RADIUS menu shows the RADIUS message counters:
 
 ![RADIUS server 216.239.32.91 Status tab with request, accept, reject and timeout counters](/img/69cd6d8993c7246c.webp)
 
-In the console, run `/radius/monitor 0`, where `0` is the number of the RADIUS client in `/radius/print`. For more detail, add a logging rule with `/system/logging/add topics=radius,debug,packet` and check the [log](../../../diagnostics-monitoring-and-troubleshooting/log/).
+In the console, run `/radius/monitor 0`, where `0` is the number of the RADIUS client in `/radius/print`. For more detail, add a logging rule with `/system/logging/add topics=radius,debug,packet` and check the [log](/docs/diagnostics-monitoring-and-troubleshooting/log).
 
 The registration table shows the connected clients, `/interface/wireless/registration-table/print`:
 

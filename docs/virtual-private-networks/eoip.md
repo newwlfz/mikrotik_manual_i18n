@@ -7,14 +7,14 @@ tags:
   - 'eoip'
   - 'bridging'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/eoip
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Ethernet over IP (EoIP) is a MikroTik RouterOS protocol that creates an Ethernet tunnel between two routers over an IP network. It is based on GRE encapsulation (RFC 1701 and RFC 1702) and transports full Ethernet frames across routed IP infrastructure, effectively extending one Layer 2 network between remote sites. EoIP uses its own GRE protocol type, so an EoIP tunnel does not interconnect with generic GRE or Ethernet-over-GRE tunnels. EoIP is a MikroTik protocol without a published specification. Some other systems include their own, unofficial implementation of it, for example the `eoip` interface in OpenBSD; MikroTik does not maintain these implementations and does not guarantee compatibility with them.
 
 The EoIP tunnel interface appears as a virtual Ethernet interface in RouterOS. Added to a bridge, it forwards all Ethernet traffic — broadcasts, multicast and non-IP protocols — as if the endpoints were connected by a physical Ethernet link. RouterOS connects the two endpoints over any IP transport (a direct link or the internet), so EoIP is typically used to bridge LAN segments across a routed network or a wireless link, and to extend a LAN across an encrypted tunnel when combined with IPsec.
 
-EoIP is configured in the [`/interface/eoip`](../../cli-reference/interface/eoip/) (over IPv4) and [`/interface/eoipv6`](../../cli-reference/interface/eoipv6/) (over IPv6) menus.
+EoIP is configured in the [`/interface/eoip`](/docs/virtual-private-networks/eoip) (over IPv4) and [`/interface/eoipv6`](/docs/cli-reference/interface/eoipv6) (over IPv6) menus.
 
 ## How the tunnel works
 
@@ -30,7 +30,7 @@ Each tunnel is identified by `tunnel-id` (any value from 0 to 65535). Both ends 
 EoIP adds 42 bytes to every tunneled frame it sends (8-byte GRE header with key, 14-byte inner Ethernet header, 20-byte outer IP header). With the default `mtu=auto` the router sizes the tunnel accordingly: `actual-mtu` is 1458 on a 1500-byte path for EoIP over IPv4. EoIP over IPv6 adds 56 bytes (2-byte EoIPv6 header, 14-byte inner Ethernet header, 40-byte IPv6 header), so its `actual-mtu` is 1444. In both cases `l2mtu` stays at 65535. With the default `dont-fragment=no`, a frame larger than the path can carry unfragmented is split into IP fragments on the outer packet (with `dont-fragment=inherit` and the DF bit set, the frame is dropped instead). The bridge forwards frames up to `l2mtu` (65535), so oversized frames reach the tunnel and are fragmented on the outer packet — keep the underlying path MTU large enough for the frames you bridge, and avoid relying on fragmentation where jumbo or full-size frames must cross the tunnel.
 :::
 
-All EoIP properties are described in the [`/interface/eoip`](../../cli-reference/interface/eoip/) and [`/interface/eoipv6`](../../cli-reference/interface/eoipv6/) CLI references.
+All EoIP properties are described in the [`/interface/eoip`](/docs/virtual-private-networks/eoip) and [`/interface/eoipv6`](/docs/cli-reference/interface/eoipv6) CLI references.
 
 ## MAC addresses
 

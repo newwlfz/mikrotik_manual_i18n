@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/wifi/steering"
 title: "steering"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/steering
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/wifi/steering 
 **Type:** Directory
 
-Steering profiles: how an AP suggests better APs to its clients with 802.11k neighbor reports and 802.11v BSS transition management requests. Assign a profile with `steering=` on an interface or a configuration profile, or set its parameters inline as `steering.<parameter>`. See [WiFi](../../../../wireless/wifi/) and [Steering clients between access points](../../../../wireless/wifi/configuring-steering/).
+Steering profiles: how an AP suggests better APs to its clients with 802.11k neighbor reports and 802.11v BSS transition management requests. Assign a profile with `steering=` on an interface or a configuration profile, or set its parameters inline as `steering.<parameter>`. See [WiFi](/docs/cli-reference/interface/wireless) and [Steering clients between access points](/docs/wireless/wifi/configuring-steering).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The profile is disabled.</ArgTableRow>

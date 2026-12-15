@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/romon/port"
 sidebar_position: 3
 title: "port"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/romon/port
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## tool/romon/port 
 **Type:** Directory
 
-Ports that participate in the [RoMON network](../../../../management-tools/romon/#choose-ports).
+Ports that participate in the [RoMON network](/docs/management-tools#choose-ports).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default">default</ArgTableRow>

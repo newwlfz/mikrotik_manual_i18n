@@ -34,7 +34,7 @@ The MikroTik video "CHR: installing on VirtualBox" shows the installation:
 ## Step 2: Set the memory and the CPUs
 
 - Give the virtual machine at least **256 MB** of memory; 512 MB is recommended (see the system
-  requirements in [CHR: Installation](../)).
+  requirements in [CHR: Installation](./docs/getting-started/installation-and-upgrade/install/chr-installation/)).
 - Choose the number of CPUs.
 
 ![The Specify virtual hardware part of the dialog with 512 MB base memory and 1 CPU](./img/chr_install_virtualbox_04.png)
@@ -91,8 +91,8 @@ password. RouterOS asks whether to show the software license, then asks you to s
 ![The console of the running virtual machine with the MikroTik login prompt](./img/chr_install_virtualbox_09.png)
 
 Continue with the configuration in the console, WinBox or WebFig (see
-[First Time Configuration](../../../../first-time-configuration/) and
-[Securing your router](../../../../securing-your-router/)).
+[First Time Configuration](./docs/getting-started/first-time-configuration/) and
+[Securing your router](./docs/getting-started/securing-your-router/)).
 
 ## Supported network adapters and disk controllers
 

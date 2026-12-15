@@ -81,7 +81,7 @@ The `route,rpki` log topic shows the session progress:
 An RPKI group can have several validators: add more entries with the same `group`. The group uses one
 session at a time. The other entries stay in the `idle` state.
 
-- The entry with the highest [`preference`](../../../../cli-reference/routing/rpki/#preference) is used.
+- The entry with the highest [`preference`](./docs/cli-reference/routing/rpki/#preference) is used.
   An entry with a preference is preferred over an entry without one.
 - Without preferences, the entry with the lowest address is used, and for the same address, the lowest
   port.
@@ -94,7 +94,7 @@ session at a time. The other entries stay in the `idle` state.
 
 ## Check a prefix
 
-[`rpki-check`](../../../../cli-reference/routing/rpki/rpki-check/) shows the prefix origin validation
+[`rpki-check`](./docs/cli-reference/routing/rpki/rpki-check/) shows the prefix origin validation
 state of a prefix and an origin AS in the data of a group. In this example the validator data has a ROA
 for 192.0.2.0/24 with origin AS 64497 and maximum length 24, a ROA for 198.51.100.0/24 with origin AS
 64511, and no ROA for 203.0.113.0/24:
@@ -110,7 +110,7 @@ for 192.0.2.0/24 with origin AS 64497 and maximum length 24, a ROA for 198.51.10
  unknown
 ```
 
-[`rpki-query`](../../../../cli-reference/routing/rpki/rpki-query/) lists the ROAs that cover a prefix:
+[`rpki-query`](./docs/cli-reference/routing/rpki/rpki-query/) lists the ROAs that cover a prefix:
 the ROA prefix, its maximum length and its origin AS. A ROA covers the prefix when the ROA prefix is
 the same or shorter. With `exact`, it lists only the ROAs for exactly that prefix.
 
@@ -138,7 +138,7 @@ add name=upstream instance=bgp1 remote.address=10.0.12.2 \
 Without `rpki-verify` in the chain, no `rpki` state matches, not even `unverified`. The selected group
 also applies across `jump` and `return`: in the chain the rule jumps to, and in the calling chain after
 the return. See the `rpki-verify` command on the
-[Route Selection and Filtering](../../route-selection-and-filtering/) page.
+[Route Selection and Filtering](./docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering/) page.
 
 Check the result. The `rpki` attribute of each route shows its state. The rejected routes stay in the
 table with the `F` (filtered) flag:
@@ -204,12 +204,12 @@ Prerequisites:
 
 - A validator that supports RTR protocol version 2 and serves validated ASPA data. The session `version` is
   `2`.
-- An RFC 9234 role set with [`local.role`](../../../../cli-reference/routing/bgp/connection/#local.role) on
+- An RFC 9234 role set with [`local.role`](./docs/cli-reference/routing/bgp/connection/#local.role) on
   the eBGP connection: `ebgp-provider`, `ebgp-customer`, `ebgp-peer`, `ebgp-rs` or `ebgp-rs-client`. The
   `ibgp`, `ibgp-rr` and `ebgp` roles do not provide the role information ASPA validation needs, so ASPA
   validation does not run for sessions that use them. ASPA validation uses the local role: the peer
   does not have to confirm it, and the session also comes up when the peer sends no role. See
-  [Route leak prevention](../bgp/route-leak-prevention/).
+  [Route leak prevention](./docs/user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention/).
 - `rpki-aspa-verify` in the input filter chain.
 
 The following example adds ASPA validation to the connection of the previous example. The new chain
@@ -233,7 +233,7 @@ and the peer is its provider.
 
 ### ASPA validation states
 
-The `rpki-aspa` filter property and the [`rpki-aspa`](../../../../cli-reference/routing/route/#rpki-aspa)
+The `rpki-aspa` filter property and the [`rpki-aspa`](./docs/cli-reference/routing/route/#rpki-aspa)
 route attribute have the following values:
 
 The check depends on the direction the route comes from, as given by the role. For a route from a
@@ -269,7 +269,7 @@ complete AS path and the BGP role, so use the `rpki-aspa` route attribute or a f
 
 ### Session states
 
-The `state` field of [`/routing/rpki/session`](../../../../cli-reference/routing/rpki/session/) shows:
+The `state` field of [`/routing/rpki/session`](./docs/cli-reference/routing/rpki/session/) shows:
 
 - `idle` - The session is not connected, for example another entry of the group is used.
 - `connecting` - The router opens the TCP connection to the validator.
@@ -304,11 +304,11 @@ waiting for the refresh interval.
 ### Where the connection goes
 
 The RTR session is a TCP connection from the router to the validator, in the routing table of the
-[`vrf`](../../../../cli-reference/routing/rpki/#vrf) parameter (default `main`). The
-[VRF](../../vrf/) page lists RPKI among the VRF-aware services. The connection is plain TCP: RouterOS has
+[`vrf`](./docs/cli-reference/routing/rpki/#vrf) parameter (default `main`). The
+[VRF](./docs/user-guides/routing-and-networking-protocols/vrf/) page lists RPKI among the VRF-aware services. The connection is plain TCP: RouterOS has
 no settings for an SSH, TLS or TCP-AO transport.
 
-Properties of all menus: [`/routing/rpki`](../../../../cli-reference/routing/rpki/),
-[`/routing/rpki/session`](../../../../cli-reference/routing/rpki/session/),
-[`rpki-check`](../../../../cli-reference/routing/rpki/rpki-check/),
-[`rpki-query`](../../../../cli-reference/routing/rpki/rpki-query/).
+Properties of all menus: [`/routing/rpki`](./docs/cli-reference/routing/rpki/),
+[`/routing/rpki/session`](./docs/cli-reference/routing/rpki/session/),
+[`rpki-check`](./docs/cli-reference/routing/rpki/rpki-check/),
+[`rpki-query`](./docs/cli-reference/routing/rpki/rpki-query/).

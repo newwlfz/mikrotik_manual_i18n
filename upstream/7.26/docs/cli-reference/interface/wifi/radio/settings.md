@@ -7,7 +7,7 @@
 ## interface/wifi/radio/settings 
 **Type:** Settings Directory
 
-Settings shared by all radios of the device. See [WiFi](../../../../../wireless/wifi/).
+Settings shared by all radios of the device. See [WiFi](./docs/wireless/wifi/).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="external-antenna" typ="bool" unset="1">Whether the device uses its external antenna connector instead of the internal antenna, on devices with both, such as LtAP ax. Default: no.</ArgTableRow>

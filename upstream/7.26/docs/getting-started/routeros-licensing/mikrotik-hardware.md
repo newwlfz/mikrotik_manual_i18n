@@ -12,9 +12,9 @@ device, and a license level upgrade applied to the router stays with that router
 
 ## RouterOS License Key Levels
 
-The [`/system/license`](../../../cli-reference/system/license/) menu shows the Software ID and the
+The [`/system/license`](./docs/cli-reference/system/license/) menu shows the Software ID and the
 license level number (`nlevel`); see
-[Check the license of a router](../#check-the-license-of-a-router) for an example.
+[Check the license of a router](./docs/getting-started/routeros-licensing/#check-the-license-of-a-router) for an example.
 
 Level 2 was a transitional license from the legacy (pre-2.8) license format. These licenses are no
 longer available. Existing Level 2 licenses keep working, but an upgrade needs a new license. Level 3
@@ -133,6 +133,6 @@ to the router.
 
 ## Related guides
 
-- [x86 installation](../../installation-and-upgrade/install/x86-installation/): x86 installation from
+- [x86 installation](./docs/getting-started/installation-and-upgrade/install/x86-installation/): x86 installation from
   a USB drive or with Netinstall.
-- [x86 licensing](../x86/) and [CHR licensing](../chr/chr-licensing/).
+- [x86 licensing](./docs/getting-started/routeros-licensing/x86/) and [CHR licensing](./docs/getting-started/routeros-licensing/chr/chr-licensing/).

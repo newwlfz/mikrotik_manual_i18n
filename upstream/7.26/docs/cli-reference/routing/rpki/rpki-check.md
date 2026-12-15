@@ -7,7 +7,7 @@
 ## routing/rpki/rpki-check 
 **Type:** Command
 
-Checks a prefix and an origin AS against the ROA data of an RPKI group (prefix origin validation) and prints the state. See [RPKI](../../../../user-guides/routing-and-networking-protocols/unicast/rpki/).
+Checks a prefix and an origin AS against the ROA data of an RPKI group (prefix origin validation) and prints the state. See [RPKI](./docs/user-guides/routing-and-networking-protocols/unicast/rpki/).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="prefix" typ="address (flags=46/)">IPv4 or IPv6 prefix to check.</ArgTableRow>

@@ -2,7 +2,7 @@
 title: "Quick Guide G1 CRS series"
 slug: /quick-guide-g1-crs-series
 source: https://manual.mikrotik.com/hardware/quick-guide-g1-crs-series
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g1-crs-series-426ba2130140d2c793666ae945b5e81a.pdf" target="_blank" rel="noopener">PDF file</a>.

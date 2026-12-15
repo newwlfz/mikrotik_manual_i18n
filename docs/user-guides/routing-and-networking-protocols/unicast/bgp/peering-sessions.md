@@ -7,35 +7,35 @@ tags:
   - 'routing'
   - 'bgp'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 A BGP session in RouterOS is built from three menus:
 
-- The instance ([`/routing/bgp/instance`](../../../../../cli-reference/routing/bgp/instance/)) holds the local
+- The instance ([`/routing/bgp/instance`](/docs/cli-reference/routing/bgp/instance)) holds the local
   AS number and the router ID.
-- The connection ([`/routing/bgp/connection`](../../../../../cli-reference/routing/bgp/connection/))
+- The connection ([`/routing/bgp/connection`](/docs/cli-reference/routing/bgp/connection))
   describes a peer: its address, the role of the session, the address families, the filters and what to
   advertise. A connection connects to the peer and accepts the peer's connection.
-- The session ([`/routing/bgp/session`](../../../../../cli-reference/routing/bgp/session/)) is the read-only
+- The session ([`/routing/bgp/session`](/docs/cli-reference/routing/bgp/session)) is the read-only
   state that RouterOS creates when the peer answers.
 
-Templates ([`/routing/bgp/template`](../../../../../cli-reference/routing/bgp/template/)) hold parameters that
+Templates ([`/routing/bgp/template`](/docs/cli-reference/routing/bgp/template)) hold parameters that
 several connections share. The connection menu has the template parameters too, so a simple setup needs no
 template.
 
 An eBGP session exchanges routes between autonomous systems. It usually runs between directly connected
 routers at the edge of the network. With the default settings, an eBGP session to a peer that is not on a
-connected network does not start: set [`multihop`](../../../../../cli-reference/routing/bgp/connection/#multihop)
+connected network does not start: set [`multihop`](/docs/cli-reference/routing/bgp/connection#multihop)
 to `yes` for such peers, for example for eBGP between loopback addresses.
 
 The AS_PATH attribute prevents routing loops: a router drops a route whose AS path contains its own AS
 number. Some setups accept such routes on purpose, for example an MPLS L3VPN customer site that receives routes of
-another site with the same AS number. The [`input.allow-as`](../../../../../cli-reference/routing/bgp/connection/#input.allow-as)
+another site with the same AS number. The [`input.allow-as`](/docs/cli-reference/routing/bgp/connection#input.allow-as)
 parameter sets how many times the own AS number is allowed in the path.
 
 By default, on eBGP sessions the router sends its own address as the next hop. Set
-[`nexthop-choice`](../../../../../cli-reference/routing/bgp/connection/#nexthop-choice) to `propagate` to keep
+[`nexthop-choice`](/docs/cli-reference/routing/bgp/connection#nexthop-choice) to `propagate` to keep
 the received next hop instead. The [Nexthop selection](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection) page describes the rules.
 
 ## Configure an eBGP session
@@ -66,13 +66,13 @@ Router2:
 
 What the parameters do:
 
-- [`local.role`](../../../../../cli-reference/routing/bgp/connection/#local.role) is mandatory. It is `ebgp`
+- [`local.role`](/docs/cli-reference/routing/bgp/connection#local.role) is mandatory. It is `ebgp`
   for a plain eBGP session, `ibgp` or `ibgp-rr` for iBGP. The other values are the eBGP roles of
   [route leak prevention](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention).
 - The connection needs no remote AS number: the router learns it from the peer's OPEN message. Set
-  [`remote.as`](../../../../../cli-reference/routing/bgp/connection/#remote.as) to accept only that AS: a peer
+  [`remote.as`](/docs/cli-reference/routing/bgp/connection#remote.as) to accept only that AS: a peer
   with another AS number is refused, and the log shows `Invalid remote AS (<received>), expected <remote.as>`.
-- [`output.network`](../../../../../cli-reference/routing/bgp/connection/#output.network) names an address
+- [`output.network`](/docs/cli-reference/routing/bgp/connection#output.network) names an address
   list with the prefixes to advertise. BGP advertises a prefix of the list only when the routing table has an
   active route with exactly the same prefix. `output.network-blackhole=yes` adds that route as a blackhole
   route with distance 255, so the prefix is advertised even when no other route for it exists. More specific
@@ -81,7 +81,7 @@ What the parameters do:
   network (see the local address section of this page).
 
 On a router with the default firewall, accept TCP port 179 from the peer, see
-[Allow routing protocols](../../../../../firewall-and-quality-of-service/firewall/filter/#allow-routing-protocols).
+[Allow routing protocols](/docs/firewall-and-quality-of-service/firewall/filter#allow-routing-protocols).
 
 ### Check the session
 
@@ -139,7 +139,7 @@ communities).
   the last one it received, in hex. For example, `FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0015030601` is error code 6
   (Cease), subcode 1 (maximum number of prefixes reached).
 - A received prefix limit
-  ([`input.limit-process-routes-ipv4`](../../../../../cli-reference/routing/bgp/connection/#input.limit-process-routes-ipv4))
+  ([`input.limit-process-routes-ipv4`](/docs/cli-reference/routing/bgp/connection#input.limit-process-routes-ipv4))
   closes the session with that Cease message when the peer sends more
   prefixes. The session gets the `limit-exceeded` flag and stays down, also when the limit is raised. Raise the
   limit if needed, then clear the flag:
@@ -153,13 +153,13 @@ communities).
 - `/routing/bgp/session/refresh <session> afi=ip` asks the peer to send all its routes again (ROUTE-REFRESH).
   `resend` sends the router's own routes to the peer again.
 - To keep a copy of the routes sent to a peer, set
-  [`output.keep-sent-attributes`](../../../../../cli-reference/routing/bgp/connection/#output.keep-sent-attributes)
+  [`output.keep-sent-attributes`](/docs/cli-reference/routing/bgp/connection#output.keep-sent-attributes)
   to `yes`. Then `/routing/bgp/session/dump-saved-advertisements <session> save-to=<file>` writes them to a
   PCAP file. Without the setting, the command fails with `output.keep-sent-attributes not enabled`.
 
 ## Choose the local address
 
-[`local.address`](../../../../../cli-reference/routing/bgp/connection/#local.address) is the address the
+[`local.address`](/docs/cli-reference/routing/bgp/connection#local.address) is the address the
 session uses (`update-source` on other vendors' routers). When it is not set, the router chooses one and shows
 it in the connection as `local.default-address`:
 
@@ -181,7 +181,7 @@ session is multihop by default (`multihop=yes` in the session) and usually runs 
 IGP such as [OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf) makes reachable. The router resolves the next hops of iBGP routes through the IGP
 routes. iBGP routes have distance 200.
 
-With [`nexthop-choice`](../../../../../cli-reference/routing/bgp/connection/#nexthop-choice) set to
+With [`nexthop-choice`](/docs/cli-reference/routing/bgp/connection#nexthop-choice) set to
 `force-self`, the router advertises its own address as the next hop instead. The peers then need no route to
 the original next hop, for example in a small network without an IGP where iBGP runs on directly connected
 addresses.
@@ -210,7 +210,7 @@ graph TB
 A connection with `local.role=ibgp-rr` makes the router a route reflector for the peers of that connection.
 Because reflection breaks this iBGP rule, the reflector adds two attributes that prevent loops: CLUSTER_LIST,
 with the reflector's cluster ID (the router ID when
-[`cluster-id`](../../../../../cli-reference/routing/bgp/instance/#cluster-id) is not set), and ORIGINATOR_ID. The
+[`cluster-id`](/docs/cli-reference/routing/bgp/instance#cluster-id) is not set), and ORIGINATOR_ID. The
 reflector does not send a route back to the client it came from, and it keeps the next hop of reflected routes.
 
 ### Dynamic sessions with a route reflector
@@ -252,7 +252,7 @@ only `ip` (the default), so these sessions carry IPv4 routes. With a range in
 :::warning
 A connection that listens to a range accepts sessions from any address in it. Do not use it where untrusted
 hosts can reach that range, and protect the router with the firewall: many incoming sessions can overload it.
-See the [`listen`](../../../../../cli-reference/routing/bgp/connection/#listen) parameter.
+See the [`listen`](/docs/cli-reference/routing/bgp/connection#listen) parameter.
 :::
 
 On each client, add its loopback address and a connection to the reflector's loopback. On R2:
@@ -329,8 +329,8 @@ RouterOS can establish a BGP session over a link that has no global IPv6 address
 ([RFC 8950](https://datatracker.ietf.org/doc/html/rfc8950)). This suits networks with many point-to-point links,
 for example an eBGP underlay for EVPN.
 
-A connection is unnumbered when [`remote.address`](../../../../../cli-reference/routing/bgp/connection/#remote.address)
-is empty and [`local.address`](../../../../../cli-reference/routing/bgp/connection/#local.address) is an interface.
+A connection is unnumbered when [`remote.address`](/docs/cli-reference/routing/bgp/connection#remote.address)
+is empty and [`local.address`](/docs/cli-reference/routing/bgp/connection#local.address) is an interface.
 It accepts one peer on that interface. The peer must send IPv6 router advertisements, so that the neighbor table lists it
 with the `R` (router) flag. A router without global IPv6 addresses sends them after this setting,
 on both routers:
@@ -407,8 +407,8 @@ Columns: DST-ADDRESS, GATEWAY, ROUTING-TABLE, DISTANCE
 DAb 203.0.113.0/24  fe80::4054:43ff:fe1c:5ad9%ether3  main                 20
 ```
 
-Properties of all menus: [`/routing/bgp/instance`](../../../../../cli-reference/routing/bgp/instance/),
-[`/routing/bgp/connection`](../../../../../cli-reference/routing/bgp/connection/),
-[`/routing/bgp/template`](../../../../../cli-reference/routing/bgp/template/),
-[`/routing/bgp/session`](../../../../../cli-reference/routing/bgp/session/),
-[`/routing/bgp/advertisements`](../../../../../cli-reference/routing/bgp/advertisements/).
+Properties of all menus: [`/routing/bgp/instance`](/docs/cli-reference/routing/bgp/instance),
+[`/routing/bgp/connection`](/docs/cli-reference/routing/bgp/connection),
+[`/routing/bgp/template`](/docs/cli-reference/routing/bgp/template),
+[`/routing/bgp/session`](/docs/cli-reference/routing/bgp/session),
+[`/routing/bgp/advertisements`](/docs/cli-reference/routing/bgp/advertisements).

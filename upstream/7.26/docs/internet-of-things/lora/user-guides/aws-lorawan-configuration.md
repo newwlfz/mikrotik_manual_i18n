@@ -53,10 +53,10 @@ You will be redirected to the page where your newly created gateway should appea
 ### Uploading and importing certificates
 
 :::info
-By default, **lora** service is trusted in the [certificate **trust-store**](/docs/authentication-authorization-accounting/certificates) and the build-in store already has required AWS Root certificate.
+By default, **lora** service is trusted in the [certificate **trust-store**](./docs/authentication-authorization-accounting/certificates/) and the build-in store already has required AWS Root certificate.
 The steps below shows how to get and install Root AWS certificate if you wish to do it manually.
 
-Skip importing AWS Root CA if **lora** service is enabled in the [certificate **trust-store**](/docs/authentication-authorization-accounting/certificates).
+Skip importing AWS Root CA if **lora** service is enabled in the [certificate **trust-store**](./docs/authentication-authorization-accounting/certificates/).
 You still need to import unique device certificates.
 :::
 

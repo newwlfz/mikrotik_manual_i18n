@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/disk/btrfs/subvolume"
 sidebar_position: 2
 title: "subvolume"
 source: https://manual.mikrotik.com/docs/cli-reference/disk/btrfs/subvolume
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -23,7 +23,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="fs" typ="enum" mandatory="1">Label of the Btrfs file system the subvolume belongs to, as shown in [`filesystem`](/docs/cli-reference/disk/btrfs/filesystem).</ArgTableRow>
-<ArgTableRow arg="parent" typ="enum">Subvolume the new subvolume is created from. With `parent`, the new subvolume becomes a snapshot of the parent and shares its content at the time of creation. See [Btrfs subvolumes and snapshots](../../../../storage/btrfs/snapshots/).</ArgTableRow>
+<ArgTableRow arg="parent" typ="enum">Subvolume the new subvolume is created from. With `parent`, the new subvolume becomes a snapshot of the parent and shares its content at the time of creation. See [Btrfs subvolumes and snapshots](/docs/storage/btrfs/snapshots).</ArgTableRow>
 <ArgTableRow arg="name" typ="string">Name of the subvolume. A path-like name, for example `Snapshots/backup-10`, places the subvolume inside another subvolume; `top-level` then shows the containing subvolume.</ArgTableRow>
 <ArgTableRow arg="read-only" typ="bool">Whether the subvolume is read-only (`r - READ-ONLY` flag). Default: no.</ArgTableRow>
 <ArgTableRow arg="mount" typ="bool">Whether the subvolume is mounted under its `mountpoint` (`M - MOUNTED` flag). Default: no.</ArgTableRow>

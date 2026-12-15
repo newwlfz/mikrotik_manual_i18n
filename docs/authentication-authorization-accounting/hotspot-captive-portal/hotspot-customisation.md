@@ -8,10 +8,10 @@ tags:
   - 'servlet-pages'
   - 'radius'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
-The pages that the [HotSpot](/docs/authentication-authorization-accounting) shows to its users are HTML files on the router. You can edit them, or give each HotSpot server profile its own set of pages. The pages contain variables, for example `$(username)`, which the router replaces with their values when it serves a page.
+The pages that the [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) shows to its users are HTML files on the router. You can edit them, or give each HotSpot server profile its own set of pages. The pages contain variables, for example `$(username)`, which the router replaces with their values when it serves a page.
 
 ## Where the pages are
 
@@ -21,7 +21,7 @@ To make your own pages:
 
 1. Download the `hotspot` directory from the files of the router to your computer, for example with WinBox, SFTP or FTP.
 2. Edit the pages. Use a text editor: an HTML editor can remove the variables and the other parts that the HotSpot needs.
-3. Upload the directory to the router under another name, for example `hs-custom`. If the file list of the router has a `flash` folder, upload the directory into `flash`: files outside it are lost on reboot. See [Files](../../../system-information-and-utilities/files/).
+3. Upload the directory to the router under another name, for example `hs-custom`. If the file list of the router has a `flash` folder, upload the directory into `flash`: files outside it are lost on reboot. See [Files](/docs/system-information-and-utilities/files).
 4. Set the directory in the server profile:
 
    ```ros

@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/proxy"
 title: "proxy"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/proxy
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/proxy 
 **Type:** Settings Directory
 
-Settings of the web proxy. The proxy forwards the requests of its clients, HTTP, HTTPS (`CONNECT`) and FTP, and of connections redirected to it with destination NAT, and it caches HTTP responses. Changing any setting in this menu clears the cache. For an overview and examples, see [Web Proxy](../../../network-management/proxy/web-proxy/).
+Settings of the web proxy. The proxy forwards the requests of its clients, HTTP, HTTPS (`CONNECT`) and FTP, and of connections redirected to it with destination NAT, and it caches HTTP responses. Changing any setting in this menu clears the cache. For an overview and examples, see [Web Proxy](/docs/network-management/proxy/web-proxy).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="bool">Whether the web proxy runs. Default: no.</ArgTableRow>
@@ -29,7 +29,7 @@ Whether the proxy tells the server about the client.
 , host6: ip6Addr
  }">IPv4 or IPv6 address of another proxy that receives the requests, HTTPS (`CONNECT`) requests included, except those that [`/ip/proxy/direct`](/docs/cli-reference/ip/proxy/direct) sends directly to the server. The parent proxy is used only when `parent-proxy-port` is not 0. When the parent proxy cannot be reached, the client gets an error page; the router does not fall back to a direct connection. Default: `::` (none).</ArgTableRow>
 <ArgTableRow arg="parent-proxy-port" typ="num">TCP port of the parent proxy. With 0, no parent proxy is used, even when `parent-proxy` is set. Default: 0.</ArgTableRow>
-<ArgTableRow arg="cache-administrator" typ="string">Name or email address shown on the error pages of the proxy as a `mailto:` link, the `$(admin)` variable of the error page template (see [`reset-html`](/docs/cli-reference/ip/reset-html)). Default: webmaster.</ArgTableRow>
+<ArgTableRow arg="cache-administrator" typ="string">Name or email address shown on the error pages of the proxy as a `mailto:` link, the `$(admin)` variable of the error page template (see [`reset-html`](/docs/cli-reference/ip/proxy/reset-html)). Default: webmaster.</ArgTableRow>
 <ArgTableRow arg="max-cache-size" typ="alt { special: enum (none | unlimited) { none:0, unlimited:0xffffffff }
 , value: num
  }">

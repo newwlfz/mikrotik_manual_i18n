@@ -8,7 +8,7 @@ tags:
   - 'multicast'
   - 'routing'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/multicast/igmp-proxy
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 The Internet Group Management Protocol (IGMP) proxy forwards IPv4 multicast from one upstream interface to downstream
@@ -25,7 +25,7 @@ interfaces, without a multicast routing protocol. It follows the IGMP-based forw
 A typical use is IPTV: the provider sends the TV channels (multicast groups) to the router's WAN interface, and the
 set-top boxes on the LAN join the channels they show. When the provider sends IPTV in a VLAN, the upstream interface
 is the VLAN interface. To limit the streams on the LAN to the bridge ports with receivers, also enable
-[IGMP snooping](../../../../bridging-and-switching/user-guides/bridge-igmp-mld-snooping/) on the bridge.
+[IGMP snooping](/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping) on the bridge.
 
 Compared to [PIM-SM](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm), the IGMP proxy is simpler to configure: it needs no multicast routing protocol and no
 rendezvous point. It is not suited for complex multicast
@@ -173,7 +173,7 @@ Flags: A - ACTIVE; D - DYNAMIC
 ```
 
 You can also add static forwarding entries for a source and group in
-[`/routing/igmp-proxy/mfc`](../../../../cli-reference/routing/igmp-proxy/mfc/).
+[`/routing/igmp-proxy/mfc`](/docs/cli-reference/routing/igmp-proxy/mfc).
 
 ## When the firewall drops IGMP or the streams
 
@@ -248,13 +248,13 @@ Columns: CHAIN, ACTION, BYTES, PACKETS
   with IGMPv2 reports. IGMPv2 reports carry no source addresses, so a receiver behind the IGMP proxy cannot ask for a
   group from specific sources.
 - Query timers: the downstream interfaces use the `robustness`, `query-interval`, `query-response-interval` and
-  `last-member-query-interval` values of [`/routing/igmp-proxy`](../../../../cli-reference/routing/igmp-proxy/), unless
+  `last-member-query-interval` values of [`/routing/igmp-proxy`](/docs/user-guides/routing-and-networking-protocols/multicast/igmp-proxy), unless
   the interface sets its own.
 - When the last receiver leaves a group, or a downstream interface is disabled, the router sends a leave report for
   the group on the upstream interface.
 - Log: the IGMP proxy logs under the `igmp-proxy` topic. The debug messages show each report and query it receives
   and sends, and each change of the MFC.
 
-For all properties, see [`/routing/igmp-proxy`](../../../../cli-reference/routing/igmp-proxy/),
-[`/routing/igmp-proxy/interface`](../../../../cli-reference/routing/igmp-proxy/interface/) and
-[`/routing/igmp-proxy/mfc`](../../../../cli-reference/routing/igmp-proxy/mfc/) in the CLI reference.
+For all properties, see [`/routing/igmp-proxy`](/docs/user-guides/routing-and-networking-protocols/multicast/igmp-proxy),
+[`/routing/igmp-proxy/interface`](/docs/cli-reference/routing/igmp-proxy/interface) and
+[`/routing/igmp-proxy/mfc`](/docs/cli-reference/routing/igmp-proxy/mfc) in the CLI reference.

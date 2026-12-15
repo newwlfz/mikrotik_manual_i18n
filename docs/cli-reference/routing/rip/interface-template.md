@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/rip/interface-template"
 sidebar_position: 2
 title: "interface-template"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/rip/interface-template
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## routing/rip/interface-template 
 **Type:** Directory
 
-Interface templates select the interfaces a RIP instance runs on and set how RIP uses them. `/routing/rip/interface` lists the interfaces that match. See [RIP](../../../../user-guides/routing-and-networking-protocols/unicast/rip/).
+Interface templates select the interfaces a RIP instance runs on and set how RIP uses them. `/routing/rip/interface` lists the interfaces that match. See [RIP](/docs/user-guides/routing-and-networking-protocols/unicast).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

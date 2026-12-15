@@ -4,8 +4,8 @@
   "local_path": "high-availability-solutions/vrrp.md",
   "source_url": "https://manual.mikrotik.com/docs/high-availability-solutions/vrrp.md",
   "html_url": "https://manual.mikrotik.com/docs/high-availability-solutions/vrrp",
-  "md_sha256": "cf80758640fdd50c6a29d025909a50e8efeac32345a4295f787f1f8f1219d030",
-  "html_sha256": "5fbf7033ad8c920e6f2d477c32faff851dca38b1e3e6bd6416dc1020712c0cae",
+  "md_sha256": "281b6af4ed6585d1f065b409e330195f99fad3a52eb2e487bd3330edc73a478d",
+  "html_sha256": "c82f25cb231e8f770751e3b58f71db6684f9fe79d5f3c323f5fba7b092c55c53",
   "body": {
     "html": {
       "lists": 6,

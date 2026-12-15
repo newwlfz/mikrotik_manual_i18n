@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/hotspot/walled-garden"
 title: "walled-garden"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/walled-garden
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/hotspot/walled-garden 
 **Type:** Directory
 
-The `/ip/hotspot/walled-garden` menu lists the HTTP requests that devices can make before login. The rules of `/ip/hotspot/walled-garden/ip` are shown here as dynamic entries. See the [HotSpot](../../../../authentication-authorization-accounting/hotspot-captive-portal/) guide.
+The `/ip/hotspot/walled-garden` menu lists the HTTP requests that devices can make before login. The rules of `/ip/hotspot/walled-garden/ip` are shown here as dynamic entries. See the [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) guide.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The rule is disabled.</ArgTableRow>

@@ -4,8 +4,8 @@
   "local_path": "virtual-private-networks/wireguard.md",
   "source_url": "https://manual.mikrotik.com/docs/virtual-private-networks/wireguard.md",
   "html_url": "https://manual.mikrotik.com/docs/virtual-private-networks/wireguard",
-  "md_sha256": "ff6d25845f9a59f333556ac262744be813b1cc83e0d8948cd25c73a502953646",
-  "html_sha256": "da5a1adccfaf9497abbe0b8c479efd318e69d074c4259b79bb3aa610c1ab50f5",
+  "md_sha256": "1146688e888e3dd10a934351758fb6b086d8792f4c6c07aedfb2d7fd43f28cb4",
+  "html_sha256": "78bde528639d98ec38d4b8a9f49e3c8defd6bd43563720fc2dae57a2515bec31",
   "body": {
     "html": {
       "lists": 1,

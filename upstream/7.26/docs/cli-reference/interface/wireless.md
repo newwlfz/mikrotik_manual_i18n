@@ -8,7 +8,7 @@
 **Package:** wireless-rep
 **Type:** Directory
 
-Wireless interfaces of the `wireless` package: the physical radios and the virtual interfaces added with `master-interface`. See [Wireless interface](../../../wireless/abgn/wireless-interface/) for how the modes, lists and security profiles work together.
+Wireless interfaces of the `wireless` package: the physical radios and the virtual interfaces added with `master-interface`. See [Wireless interface](./docs/wireless/abgn/wireless-interface/) for how the modes, lists and security profiles work together.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The interface is disabled. `reset-configuration` disables the interface.</ArgTableRow>
@@ -138,7 +138,7 @@ Controls how WDS links with other devices (APs and clients in *station-wds* mode
 <ArgTableRow arg="update-stats-interval" typ="alt { disabled: enum (disabled) { disabled:0 }
 , interval: time [10 .. 18000]
  }">How often to request update of signals strength and ccq values from clients. Access to registration-table also triggers update of these values. This is proprietary extension. Default: `disabled`.</ArgTableRow>
-<ArgTableRow arg="bridge-mode" typ="enum (enabled | disabled)">Allows clients in station-bridge mode. See [Wireless station modes](../../../wireless/user-guides/wireless-station-modes/). Default: `enabled`.</ArgTableRow>
+<ArgTableRow arg="bridge-mode" typ="enum (enabled | disabled)">Allows clients in station-bridge mode. See [Wireless station modes](./docs/wireless/user-guides/wireless-station-modes/). Default: `enabled`.</ArgTableRow>
 <ArgTableRow arg="default-authentication" typ="bool">For AP mode, this is the value of **authentication** for clients that do not match any entry in the access-list. For station mode, this is the value of **connect** for APs that do not match any entry in the connect-list. Default: `yes`.</ArgTableRow>
 <ArgTableRow arg="default-forwarding" typ="bool">This is the value of **forwarding** for clients that do not match any entry in the access-list. Default: `yes`.</ArgTableRow>
 <ArgTableRow arg="default-ap-tx-limit" typ="num">This is the value of **ap-tx-limit** for clients that do not match any entry in the access-list. 0 means no limit. Default: `0`.</ArgTableRow>
@@ -208,7 +208,7 @@ Setting affects the size of contention time slot that AP allocates for clients t
 <ArgTableRow arg="nv2-security" typ="enum (disabled | enabled) { disabled:0, enabled:1 }">Default: `disabled`.</ArgTableRow>
 <ArgTableRow arg="nv2-preshared-key" typ="string">Pre-shared key for Nv2 security (`nv2-security=enabled`). Both ends need the same key.</ArgTableRow>
 <ArgTableRow arg="nv2-mode" typ="enum (dynamic-downlink | fixed-downlink | sync-master | sync-slave)">
-Downlink/uplink ratio mode of an Nv2 access point. See [Nv2](../../../wireless/abgn/nv2/).
+Downlink/uplink ratio mode of an Nv2 access point. See [Nv2](./docs/wireless/abgn/nv2/).
 - `dynamic-downlink` (default) - the ratio follows the traffic.
 - `fixed-downlink` - uses `nv2-downlink-ratio`.
 - `sync-master` - works as `fixed-downlink` and lets other access points synchronize to it.

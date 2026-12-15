@@ -8,7 +8,7 @@ tags:
   - 'ikev2'
   - 'certificates'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/road-warrior-ikev2-certificates
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 A road warrior is a remote device, such as a laptop, a phone or a small router, that connects to the office from any place on the internet. This page sets up a RouterOS IKEv2 server that authenticates the clients with certificates, and the clients for RouterOS and other systems.
@@ -28,7 +28,7 @@ To let users log in with a user name and a password in place of a certificate fo
 
 ### Certificates
 
-The server needs a certificate, and each client needs one. This example makes them on the router with its own certificate authority (CA); you can also use a separate CA. [Certificates](../../../authentication-authorization-accounting/certificates/) explains the commands.
+The server needs a certificate, and each client needs one. This example makes them on the router with its own certificate authority (CA); you can also use a separate CA. [Certificates](/docs/authentication-authorization-accounting/certificates) explains the commands.
 
 The server certificate must meet these conditions, or some clients do not connect:
 
@@ -116,7 +116,7 @@ Add an identity that matches the certificate:
 ```
 
 :::warning
-If the ID that a client sends (ID\_i) does not match its certificate, the server finds no identity for it. See `remote-id` in the [identity reference](../../../cli-reference/ip/ipsec/identity/).
+If the ID that a client sends (ID\_i) does not match its certificate, the server finds no identity for it. See `remote-id` in the [identity reference](/docs/cli-reference/ip/ipsec/identity).
 :::
 
 ### Split tunnel and DNS
@@ -154,7 +154,7 @@ Most clients take a PKCS12 file, which has the certificate and its private key:
     export-passphrase=Example-p12-pass-1 file-name=rw-client1
 ```
 
-The file `rw-client1.p12` is now in the [files](../../../system-information-and-utilities/files/) of the router. A PKCS12 file also has the CA certificate, but some systems do not install it from there. Export the CA certificate separately for them:
+The file `rw-client1.p12` is now in the [files](/docs/system-information-and-utilities/files) of the router. A PKCS12 file also has the CA certificate, but some systems do not install it from there. Export the CA certificate separately for them:
 
 ```ros
 /certificate/export-certificate ca file-name=ca
@@ -449,7 +449,7 @@ RouterOS does not support IKEv2 reauthentication (RFC 4478). If strongSwan shows
 
 ## Read more
 
-- [IPsec](/docs/virtual-private-networks): how IKE works, the menus, the algorithms
+- [IPsec](/docs/virtual-private-networks/ipsec): how IKE works, the menus, the algorithms
 - [Road warrior with EAP and User Manager](/docs/virtual-private-networks/ipsec/road-warrior-ikev2-eap)
-- [Certificates](../../../authentication-authorization-accounting/certificates/)
+- [Certificates](/docs/authentication-authorization-accounting/certificates)
 - [Troubleshooting](/docs/virtual-private-networks/ipsec/troubleshooting)

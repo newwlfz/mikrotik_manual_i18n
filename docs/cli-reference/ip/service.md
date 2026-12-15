@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/service"
 title: "service"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/service
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/service 
 **Type:** Directory
 
-The management and service listeners of the router: WinBox, SSH, Telnet, FTP, the web server (`www` for HTTP, `www-ssl` for HTTPS), the API (`api`, `api-ssl`) and the reverse proxy. Each entry sets the port, the addresses and VRF a service accepts clients from, and the certificate of the TLS services. You cannot add services, only change and disable the existing ones. The list also shows dynamic entries: ports other features and containers listen on, and established connections to the services. For the web server parts (WebFig, REST API, graphs), see [`/ip/service/webserver`](/docs/cli-reference/ip/service/webserver). For an overview and the list of ports RouterOS uses, see [Services](../../../system-information-and-utilities/services/).
+The management and service listeners of the router: WinBox, SSH, Telnet, FTP, the web server (`www` for HTTP, `www-ssl` for HTTPS), the API (`api`, `api-ssl`) and the reverse proxy. Each entry sets the port, the addresses and VRF a service accepts clients from, and the certificate of the TLS services. You cannot add services, only change and disable the existing ones. The list also shows dynamic entries: ports other features and containers listen on, and established connections to the services. For the web server parts (WebFig, REST API, graphs), see [`/ip/service/webserver`](/docs/cli-reference/ip/service/webserver). For an overview and the list of ports RouterOS uses, see [Services](/docs/system-information-and-utilities/services).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="D" typ="dynamic">Dynamic entry created by RouterOS: a port that another feature or a container listens on (for example `btest`, `discover`, `resolver`, `dhcp`, `upnp`), or, together with the `c` flag, an established connection to a service.</ArgTableRow>

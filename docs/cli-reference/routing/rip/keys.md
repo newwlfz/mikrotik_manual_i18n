@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/rip/keys"
 sidebar_position: 4
 title: "keys"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/rip/keys
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## routing/rip/keys 
 **Type:** Directory
 
-MD5 authentication key chains. Set a chain as `key-chain` of an interface template. See [RIP](../../../../user-guides/routing-and-networking-protocols/unicast/rip/).
+MD5 authentication key chains. Set a chain as `key-chain` of an interface template. See [RIP](/docs/user-guides/routing-and-networking-protocols/unicast).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

@@ -8,7 +8,7 @@
 **Conditions:** !smips
 **Type:** Directory
 
-The IGMP interface template menu defines which interfaces run an IGMP/MLD querier and what querier parameters will be used. It is configured separately from the PIM [`interface-template`](../interface-template/), so an interface can run PIM, IGMP/MLD, or both. The querier sends IGMPv3 queries in an IPv4 instance and MLDv2 queries in an IPv6 instance, and the groups it learns appear in [`uib-g`](../uib-g/) and [`uib-sg`](../uib-sg/).
+The IGMP interface template menu defines which interfaces run an IGMP/MLD querier and what querier parameters will be used. It is configured separately from the PIM [`interface-template`](./docs/cli-reference/routing/pimsm/interface-template/), so an interface can run PIM, IGMP/MLD, or both. The querier sends IGMPv3 queries in an IPv4 instance and MLDv2 queries in an IPv6 instance, and the groups it learns appear in [`uib-g`](./docs/cli-reference/routing/pimsm/uib-g/) and [`uib-sg`](./docs/cli-reference/routing/pimsm/uib-sg/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The template is disabled.</ArgTableRow>

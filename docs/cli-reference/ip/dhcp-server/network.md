@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/dhcp-server/network"
 sidebar_position: 5
 title: "network"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/network
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/dhcp-server/network 
 **Type:** Directory
 
-Settings sent to DHCP clients. The server sends a client the settings of the network entry that contains the client's address. For details, see [DHCP Server](../../../../network-management/dhcp/server/).
+Settings sent to DHCP clients. The server sends a client the settings of the network entry that contains the client's address. For details, see [DHCP Server](/docs/cli-reference/ip/dhcp-server/docs/network-management/dhcp/server).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="D" typ="dynamic">The network was created dynamically.</ArgTableRow>

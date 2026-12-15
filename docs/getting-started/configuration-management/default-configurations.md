@@ -8,7 +8,7 @@ tags:
   - 'ap-router'
   - 'ltcpe'
 source: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 All MikroTik devices come with a default configuration. Each device uses one of these configuration types, depending on the board type:
@@ -51,7 +51,7 @@ The output shows these fields:
 - `caps-mode-script` is the CAP configuration, used instead of `script` when the device starts in CAP
   mode (see the CAP section of this page).
 - `custom-script` is a custom default configuration script installed with
-  [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall) or [TR-069](../../../management-tools/tr-069/).
+  [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall) or [TR-069](/docs/management-tools/tr-069).
   It replaces the script supplied with RouterOS and is empty when none is installed.
   `/system/default-configuration/custom-script/print` shows it on its own.
 
@@ -379,8 +379,8 @@ List of routers using this type of configuration:
 ## CAP
 
 This configuration type is used when a device needs to operate as an access point controlled by
-CAPsMAN: [WiFi CAPsMAN](../../../wireless/wifi/capsman/) for devices with a WiFi package
-(`wifi-qcom`, `wifi-qcom-ac`), [CAPsMAN](../../../wireless/abgn/capsman/) for devices with the
+CAPsMAN: [WiFi CAPsMAN](/docs/wireless/wifi/capsman) for devices with a WiFi package
+(`wifi-qcom`, `wifi-qcom-ac`), [CAPsMAN](/docs/wireless/abgn/capsman) for devices with the
 `wireless` package. The CAP script supports both packages. Devices such as cAP start with the AP router
 configuration. They get the CAP configuration only after a reset into CAPs mode.
 

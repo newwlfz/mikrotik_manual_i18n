@@ -7,7 +7,7 @@ tags:
   - 'mikrotik-hardware'
   - 'chr'
 source: https://manual.mikrotik.com/docs/getting-started/routeros-licensing
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Every RouterOS installation runs at a license level, which sets a few limits: on MikroTik hardware
@@ -29,9 +29,9 @@ How you get a license depends on the platform:
 
 ## Check the license of a router
 
-The [`/system/license`](../../cli-reference/system/license/) menu shows the identifier and the license
-level. The same information is in the License menu of [WinBox](../../management-tools/winbox/) and
-[WebFig](../../management-tools/webfig/).
+The [`/system/license`](/docs/cli-reference/system/license) menu shows the identifier and the license
+level. The same information is in the License menu of [WinBox](/docs/management-tools/winbox) and
+[WebFig](/docs/management-tools/webfig).
 
 On MikroTik hardware, `nlevel` is the license level number and `features` lists extra licensed
 features:

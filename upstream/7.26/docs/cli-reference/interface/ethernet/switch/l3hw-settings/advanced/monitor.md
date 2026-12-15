@@ -8,7 +8,7 @@
 **Syscap:** rbswitch and crs_prestera
 **Type:** Command
 
-An enhanced version of [Monitor](../monitor.md) with extra telemetry data for advanced users. Advanced Monitor contains all data from the basic monitor as well.
+An enhanced version of [Monitor](./docs/cli-reference/interface/ethernet/switch/l3hw-settings/monitor.md) with extra telemetry data for advanced users. Advanced Monitor contains all data from the basic monitor as well.
 
 ```ros
 /interface/ethernet/switch/l3hw-settings/advanced> monitor once

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/sniffer/start"
 sidebar_position: 7
 title: "start"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/start
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## tool/sniffer/start 
 **Type:** Command
 
-Starts the sniffer with the settings in [`/tool/sniffer`](/docs/cli-reference/tool). The filter arguments are the `filter-*` settings without the `filter-` prefix (`interface`, `ip-address`, `port`, `ip-protocol`), and `vlan-id` for `filter-vlan`. With filter arguments, the run uses only the filters given; the saved filters do not apply and do not change. While the sniffer runs, the router turns off IPv4 fast path, and with it FastTrack. The captured packets stay in memory after [`stop`](/docs/cli-reference/tool/sniffer/stop), for [`packet`](/docs/cli-reference/tool/sniffer/packet), [`protocol`](/docs/cli-reference/tool/sniffer/protocol), [`host`](/docs/cli-reference/tool/sniffer/host) and [`connection`](/docs/cli-reference/tool/sniffer/connection), for 10 minutes or until the next start. See [Packet sniffer](../../../../diagnostics-monitoring-and-troubleshooting/packet-sniffer/).
+Starts the sniffer with the settings in [`/tool/sniffer`](/docs/cli-reference/tool/sniffer/docs/cli-reference/tool/sniffer). The filter arguments are the `filter-*` settings without the `filter-` prefix (`interface`, `ip-address`, `port`, `ip-protocol`), and `vlan-id` for `filter-vlan`. With filter arguments, the run uses only the filters given; the saved filters do not apply and do not change. While the sniffer runs, the router turns off IPv4 fast path, and with it FastTrack. The captured packets stay in memory after [`stop`](/docs/cli-reference/tool/sniffer/stop), for [`packet`](/docs/cli-reference/tool/sniffer/packet), [`protocol`](/docs/cli-reference/tool/sniffer/protocol), [`host`](/docs/cli-reference/tool/sniffer/host) and [`connection`](/docs/cli-reference/tool/sniffer/connection), for 10 minutes or until the next start. See [Packet sniffer](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="interface" typ="object { interface: iface_enum

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ipv6/settings"
 sidebar_position: 10
 title: "settings"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/settings
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -48,7 +48,7 @@ Set the maximum number of IPv6 neighbor entries. As of RouterOS version 7.1, the
 
 Setting a value higher than the default increases the risk of out-of-memory conditions.
 </ArgTableRow>
-<ArgTableRow arg="allow-fast-path" typ="bool">Enable [Fast Path](../../../firewall-and-quality-of-service/packet-flow-in-routeros/#fast-path) for IPv6 traffic.</ArgTableRow>
+<ArgTableRow arg="allow-fast-path" typ="bool">Enable [Fast Path](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path) for IPv6 traffic.</ArgTableRow>
 </ArgTable>
 Fasttrack and fastpath values are cumulative since the feature was last enabled or since the system restarted.
 

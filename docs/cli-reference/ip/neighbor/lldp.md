@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/neighbor/lldp"
 sidebar_position: 2
 title: "lldp"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/neighbor/lldp
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -13,7 +13,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 
 This read-only menu lists neighbors discovered through Link Layer Discovery Protocol (LLDP) and shows the details of the LLDP type-length-values (TLVs) they sent. The field names follow the LLDP standard: chassis ID, chassis ID subtype, port ID, port ID subtype, port description, system name, system description, time-to-live, and system capabilities.
 
-The aggregated [`/ip/neighbor`](/docs/cli-reference/ip) menu lists neighbors found by any discovery protocol and shows the common summary fields. Use this menu when you need the full LLDP data for an LLDP neighbor.
+The aggregated [`/ip/neighbor`](/docs/cli-reference/ip/neighbor/docs/cli-reference/ip/neighbor) menu lists neighbors found by any discovery protocol and shows the common summary fields. Use this menu when you need the full LLDP data for an LLDP neighbor.
 
 :::note
 The `lldpRemTable` SNMP table contains the same LLDP-discovered entries as this menu. Entries discovered exclusively by CDP or MNDP are excluded from the SNMP LLDP-MIB.

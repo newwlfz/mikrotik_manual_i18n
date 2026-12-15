@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ipv6/dhcp-client"
 title: "dhcp-client"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-client
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ipv6/dhcp-client 
 **Type:** Directory
 
-The DHCPv6 client requests IPv6 addresses, delegated prefixes (DHCPv6-PD) or other settings from a DHCPv6 server. For an overview and configuration examples, see [DHCPv6 Client](../../../network-management/dhcp/dhcpv6-client/). For how DHCPv6 differs from DHCP for IPv4, see [DHCP](../../../network-management/dhcp/).
+The DHCPv6 client requests IPv6 addresses, delegated prefixes (DHCPv6-PD) or other settings from a DHCPv6 server. For an overview and configuration examples, see [DHCPv6 Client](/docs/network-management/dhcp/dhcpv6-client). For how DHCPv6 differs from DHCP for IPv4, see [DHCP](/docs/network-management/dhcp).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="D" typ="dynamic">The DHCPv6 client was created dynamically.</ArgTableRow>

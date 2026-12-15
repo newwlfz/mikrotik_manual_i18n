@@ -7,7 +7,7 @@
 ## interface/wifi/sniffer 
 **Type:** Command
 
-Captures 802.11 frames on the channel of a Wi-Fi interface, shows them, saves them to a pcap file or streams them with TZSP. Takes the interface as the first argument and `duration` to stop after a time. The radio needs the `sniffer` hardware capability. See [WiFi](../../../../wireless/wifi/).
+Captures 802.11 frames on the channel of a Wi-Fi interface, shows them, saves them to a pcap file or streams them with TZSP. Takes the interface as the first argument and `duration` to stop after a time. The radio needs the `sniffer` hardware capability. See [WiFi](./docs/wireless/wifi/).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="stream-address" typ="address (flags=46v)">Address to stream captured frames to with the TZSP protocol. Default: none (no streaming).</ArgTableRow>

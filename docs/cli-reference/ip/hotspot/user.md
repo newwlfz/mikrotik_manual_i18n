@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/hotspot/user"
 title: "user"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/user
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/hotspot/user 
 **Type:** Directory
 
-The `/ip/hotspot/user` menu lists the users that the HotSpot authenticates from the router itself, with their limits and counters. See the [HotSpot](../../../../authentication-authorization-accounting/hotspot-captive-portal/) guide.
+The `/ip/hotspot/user` menu lists the users that the HotSpot authenticates from the router itself, with their limits and counters. See the [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) guide.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default">The default entry, `default-trial`. It holds the counters and limits of trial users.</ArgTableRow>

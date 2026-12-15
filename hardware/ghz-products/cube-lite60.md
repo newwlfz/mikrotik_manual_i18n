@@ -2,7 +2,7 @@
 title: "Cube Lite60"
 slug: /cube-lite60
 source: https://manual.mikrotik.com/hardware/cube-lite60
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/cube-lite60-4d7ed9c7f2202d7a7a4f5a01d2a625ea.pdf" target="_blank" rel="noopener">PDF file</a>.

@@ -17,15 +17,15 @@ How you get a license depends on the platform:
 
 | Platform | Identifier | How it is licensed | Guide |
 | :-- | :-- | :-- | :-- |
-| MikroTik hardware | Software ID | License preinstalled; a higher level can be bought | [MikroTik hardware licensing](mikrotik-hardware/) |
-| x86 (PC) | Software ID | 24-hour trial, then a free demo license or a bought license key pasted into the router | [x86 licensing](x86/) |
-| CHR | System ID | Free level by default; trial and paid levels through a MikroTik.com account | [CHR licensing](chr/chr-licensing/) |
+| MikroTik hardware | Software ID | License preinstalled; a higher level can be bought | [MikroTik hardware licensing](./docs/getting-started/routeros-licensing/mikrotik-hardware/) |
+| x86 (PC) | Software ID | 24-hour trial, then a free demo license or a bought license key pasted into the router | [x86 licensing](./docs/getting-started/routeros-licensing/x86/) |
+| CHR | System ID | Free level by default; trial and paid levels through a MikroTik.com account | [CHR licensing](./docs/getting-started/routeros-licensing/chr/chr-licensing/) |
 
 ## Check the license of a router
 
-The [`/system/license`](../../cli-reference/system/license/) menu shows the identifier and the license
-level. The same information is in the License menu of [WinBox](../../management-tools/winbox/) and
-[WebFig](../../management-tools/webfig/).
+The [`/system/license`](./docs/cli-reference/system/license/) menu shows the identifier and the license
+level. The same information is in the License menu of [WinBox](./docs/management-tools/winbox/) and
+[WebFig](./docs/management-tools/webfig/).
 
 On MikroTik hardware, `nlevel` is the license level number and `features` lists extra licensed
 features:
@@ -47,9 +47,9 @@ On CHR, `level` is the CHR license level:
 
 ## Installation guides
 
-- [Netinstall](../installation-and-upgrade/netinstall/): reinstall or recover RouterOS on MikroTik
+- [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/): reinstall or recover RouterOS on MikroTik
   hardware.
-- [x86 installation](../installation-and-upgrade/install/x86-installation/): x86 installation from a
+- [x86 installation](./docs/getting-started/installation-and-upgrade/install/x86-installation/): x86 installation from a
   USB drive or with Netinstall.
-- [CHR installation](../installation-and-upgrade/install/chr-installation/): CHR on the supported
+- [CHR installation](./docs/getting-started/installation-and-upgrade/install/chr-installation/): CHR on the supported
   virtualization and cloud platforms.

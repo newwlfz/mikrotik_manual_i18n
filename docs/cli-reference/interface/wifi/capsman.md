@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/wifi/capsman"
 title: "capsman"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/capsman
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/wifi/capsman 
 **Type:** Settings Directory
 
-CAPsMAN settings of the router that manages the access points (CAPs). See [WiFi CAPsMAN](../../../../wireless/wifi/capsman/) and [Wi-Fi for an office with CAPsMAN](../../../../wireless/wifi/capsman/office-network/).
+CAPsMAN settings of the router that manages the access points (CAPs). See [WiFi CAPsMAN](/docs/cli-reference/interface/wifi/capsman) and [Wi-Fi for an office with CAPsMAN](/docs/wireless/wifi/capsman/office-network).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="enum (yes | no)">Whether CAPsMAN runs on this router. Default: no.</ArgTableRow>

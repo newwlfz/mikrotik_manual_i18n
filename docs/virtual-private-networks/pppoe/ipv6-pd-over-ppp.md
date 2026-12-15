@@ -8,10 +8,10 @@ tags:
   - 'dhcpv6'
   - 'ppp'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/ipv6-pd-over-ppp
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
-A PPP server can give each user an IPv6 prefix for the network behind the user's router. This is DHCPv6 prefix delegation (PD) over the PPP link: when a user connects, the server adds a dynamic [DHCPv6 server](../../../network-management/dhcp/dhcpv6-server/) on the interface of the user, and the router of the user asks it for a prefix with a DHCPv6 client.
+A PPP server can give each user an IPv6 prefix for the network behind the user's router. This is DHCPv6 prefix delegation (PD) over the PPP link: when a user connects, the server adds a dynamic [DHCPv6 server](/docs/network-management/dhcp/dhcpv6-server) on the interface of the user, and the router of the user asks it for a prefix with a DHCPv6 client.
 
 The example uses PPPoE.
 
@@ -30,7 +30,7 @@ Set the pool in `dhcpv6-pd-pool` of the PPP profile that the users have:
 /ppp/profile/set subscribers dhcpv6-pd-pool=pd-pool
 ```
 
-The setting applies to users that connect after the change. [PPPoE](/docs/virtual-private-networks) shows how to add the server, the profile and the users.
+The setting applies to users that connect after the change. [PPPoE](/docs/virtual-private-networks/pppoe) shows how to add the server, the profile and the users.
 
 ## Client
 
@@ -86,7 +86,7 @@ The LAN interface then has a /64 prefix from the pool, here 2001:db8:7501:ff00::
 
 ## Read more
 
-- [`/ppp/profile`](../../../cli-reference/ppp/profile/), [`/ipv6/dhcp-client`](../../../cli-reference/ipv6/dhcp-client/), [`/ipv6/pool`](../../../cli-reference/ipv6/pool/)
-- [PPP AAA](../../../authentication-authorization-accounting/ppp-aaa/)
-- [PPPoE](/docs/virtual-private-networks)
-- [DHCPv6 server](../../../network-management/dhcp/dhcpv6-server/)
+- [`/ppp/profile`](/docs/cli-reference/ppp/profile), [`/ipv6/dhcp-client`](/docs/cli-reference/ipv6/dhcp-client), [`/ipv6/pool`](/docs/cli-reference/ipv6/pool)
+- [PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa)
+- [PPPoE](/docs/virtual-private-networks/pppoe)
+- [DHCPv6 server](/docs/network-management/dhcp/dhcpv6-server)

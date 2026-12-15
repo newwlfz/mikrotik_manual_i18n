@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/socks/access"
 sidebar_position: 1
 title: "access"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/socks/access
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/socks/access 
 **Type:** Directory
 
-Access control list the server evaluates before it dials the requested destination. The rules are checked in order and the first matching rule decides. A request that matches no rule is allowed, so an empty list allows everything and a restrictive list needs a trailing `deny` rule. For more information, see [SOCKS](../../../../network-management/socks/).
+Access control list the server evaluates before it dials the requested destination. The rules are checked in order and the first matching rule decides. A request that matches no rule is allowed, so an empty list allows everything and a restrictive list needs a trailing `deny` rule. For more information, see [SOCKS](/docs/network-management).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled. The rule is not used.</ArgTableRow>

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/wps-client"
 sidebar_position: 29
 title: "wps-client"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/wps-client
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/wifi/wps-client 
 **Type:** Command
 
-Gets authentication information from a WPS-enabled AP and connects to it. Takes the interface as the first argument, `duration` (time out when no AP is found, unlimited by default) and `interval` (output update interval, default 1s). See [WiFi](../../../../wireless/wifi/).
+Gets authentication information from a WPS-enabled AP and connects to it. Takes the interface as the first argument, `duration` (time out when no AP is found, unlimited by default) and `interval` (output update interval, default 1s). See [WiFi](/docs/cli-reference/interface/wireless).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="ssid" typ="string">Connect only to APs with this SSID. Default: none.</ArgTableRow>

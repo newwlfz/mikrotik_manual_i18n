@@ -4,8 +4,8 @@
   "local_path": "cli-reference/ipv6/firewall/address-list.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/ipv6/firewall/address-list.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/ipv6/firewall/address-list",
-  "md_sha256": "4914ae5d9fea73f8bc5cbb4e63cbe6f29d9262cd051539c974e1abfb36d9675b",
-  "html_sha256": "3943ea70a6609d6da0fac70ca5ec704cc1a62e011387d7edecf71fa1555854f9",
+  "md_sha256": "51045cba5d3c1887564c2b839946a67d2006aab1adbd5d31f243cc0d57d7bea4",
+  "html_sha256": "162b65734306d061e64fd37f7efa85e7de1415626884ea06628e31105bac8e6f",
   "body": {
     "html": {
       "lists": 0,

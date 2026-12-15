@@ -2,7 +2,7 @@
 title: "LtAP LR8 LTE kit"
 slug: /ltap-lr8-lte-kit
 source: https://manual.mikrotik.com/hardware/ltap-lr8-lte-kit
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/ltap-lr8-lte-kit-eeb73bd200953b5a8ca3fc070627ae4b.pdf" target="_blank" rel="noopener">PDF file</a>.
@@ -87,11 +87,11 @@ Make sure that the GPS package is installed on your device. Check by following c
 - Enabling - /system gps set enable=yes;
 - Setting antenna to external - /system gps set gps-antenna-select=external;
 - Checking configuration - /system gps print.
-For more details, see the [GPS manual](/docs/mobile-networking/gps/).
+For more details, see the [GPS manual](./docs/mobile-networking/gps/).
 
 ## LR usage
 
-For interface configuration please visit the [LoRa manual](/docs/internet-of-things/lora/).
+For interface configuration please visit the [LoRa manual](./docs/internet-of-things/lora/).
 
 We recommend using our antenna kit, https://mikrotik.com/product/lora_antenna_kit
 

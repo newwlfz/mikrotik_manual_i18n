@@ -6,7 +6,7 @@ tags:
   - 'dhcp'
   - 'dhcpv6'
 source: https://manual.mikrotik.com/docs/network-management/dhcp
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Dynamic Host Configuration Protocol (DHCP) assigns IP addresses and other network settings to hosts automatically, so they do not need to be configured by hand. A DHCP server manages a range of addresses and leases them to clients for a limited time, together with settings such as the subnet mask, default gateway and DNS servers.
@@ -110,6 +110,6 @@ DHCPv6 (RFC 8415) serves the same purpose for IPv6, but works differently in sev
 - A client gets its configuration with Solicit, Advertise, Request and Reply messages. With Rapid Commit, Solicit and Reply are enough.
 - Each device has a DHCP Unique Identifier (DUID), and each identity association of a client has an identity association identifier (IAID). The server identifies a client binding by DUID and IAID, not by MAC address.
 - A client can request addresses (IA_NA) and delegated prefixes (IA_PD). With prefix delegation, a router receives a whole prefix, for example a /56 or /60 from an ISP, and uses it to number its own networks.
-- DHCPv6 does not provide a default gateway. Hosts learn their default router from router advertisements (RFC 4861). The managed (M) and other configuration (O) flags in the router advertisements tell hosts whether to use DHCPv6 for addresses or only for other settings. In RouterOS, these flags are the `managed-address-configuration` and `other-configuration` properties of [`/ipv6/nd`](../../cli-reference/ipv6/nd/). The RouterOS DHCPv6 client can optionally add a default route towards the server with `add-default-route`.
+- DHCPv6 does not provide a default gateway. Hosts learn their default router from router advertisements (RFC 4861). The managed (M) and other configuration (O) flags in the router advertisements tell hosts whether to use DHCPv6 for addresses or only for other settings. In RouterOS, these flags are the `managed-address-configuration` and `other-configuration` properties of [`/ipv6/nd`](/docs/cli-reference/ipv6/nd). The RouterOS DHCPv6 client can optionally add a default route towards the server with `add-default-route`.
 
-For address autoconfiguration without DHCPv6, see [IPv6 Neighbor Discovery](../../getting-started/networking-fundamentals/ipv6-neighbor-discovery/). For prefix delegation over PPPoE, see [IPv6 PD over PPP](../../virtual-private-networks/pppoe/ipv6-pd-over-ppp/).
+For address autoconfiguration without DHCPv6, see [IPv6 Neighbor Discovery](/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery). For prefix delegation over PPPoE, see [IPv6 PD over PPP](/docs/virtual-private-networks/pppoe/ipv6-pd-over-ppp).

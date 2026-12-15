@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/ssh"
 sidebar_position: 32
 title: "ssh"
 source: https://manual.mikrotik.com/docs/cli-reference/system/ssh
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## system/ssh 
 **Type:** Command
 
-[SSH client](../../../management-tools/ssh/#ssh-client) to connect to remote hosts.
+[SSH client](/docs/cli-reference/system/ssh#ssh-client) to connect to remote hosts.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="address" typ="alt { ip: ipAddr

@@ -2,7 +2,7 @@
 title: "L14G-2ax-BT5-HL9&EG800Q (KNOT Gateway HL9)"
 slug: /l14g-2ax-bt5-hl9-and-eg800q
 source: https://manual.mikrotik.com/hardware/l14g-2ax-bt5-hl9-and-eg800q
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/l14g-2ax-bt5-hl9-and-eg800q-87762c8938cbe57a3dcfaa63cee67b53.pdf" target="_blank" rel="noopener">PDF file</a>.
@@ -120,7 +120,7 @@ The maximum power consumption can reach up to 7 W.
 
 Sub-menu: `/interface lte`
 
-For band selection, roaming, or advanced options, please refer to the [LTE/5G manual](/docs/mobile-networking/lte-5g).
+For band selection, roaming, or advanced options, please refer to the [LTE/5G manual](./docs/mobile-networking/lte-5g/).
 
 ## Reset button
 
@@ -128,7 +128,7 @@ The reset button has three functions:
 
 - Hold this button during boot time until the green LED light starts flashing, release the button to reset RouterOS configuration.
 - Keep holding the reset button until the LED turns solid, then release it to enable CAP mode. The device will then start searching for a CAPsMAN server.
-- To reinstall RouterOS using the [Netinstall](/docs/tags/netinstall/) utility, enter the device into BOOTP mode. Two booter options are available: the **Regular Booter** and the **Backup Booter**. It is recommended to verify both options in case one does not work.
+- To reinstall RouterOS using the [Netinstall](./docs/tags/netinstall/) utility, enter the device into BOOTP mode. Two booter options are available: the **Regular Booter** and the **Backup Booter**. It is recommended to verify both options in case one does not work.
   - **Regular Booter:** To enter etherboot mode, press the **Reset** button after powering on the device and waiting 1–2 seconds.
   - **Backup Booter:** Power off the device. Press and hold the **Reset** button, then power on the device. Wait for the **LED** sequence (blinking → steady → off), then release the button. The device will boot into **BOOTP** mode, ready for RouterOS reinstallation via **Netinstall**.
 

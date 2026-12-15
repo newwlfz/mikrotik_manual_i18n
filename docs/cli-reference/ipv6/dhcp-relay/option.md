@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ipv6/dhcp-relay/option"
 sidebar_position: 2
 title: "option"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-relay/option
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ipv6/dhcp-relay/option 
 **Type:** Directory
 
-Options a DHCPv6 relay can add to the Relay-Forward messages it sends. A relay adds the options listed in its `dhcp-options` property. For details, see [DHCP Relay](../../../../network-management/dhcp/relay/).
+Options a DHCPv6 relay can add to the Relay-Forward messages it sends. A relay adds the options listed in its `dhcp-options` property. For details, see [DHCP Relay](/docs/network-management/dhcp/relay).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default">Predefined option.</ArgTableRow>

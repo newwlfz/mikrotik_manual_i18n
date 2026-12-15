@@ -8,7 +8,7 @@ tags:
   - 'diffserv'
   - 'flow-isolation'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/cake
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 CAKE (Common Applications Kept Enhanced) is a shaping-capable queue discipline that combines COBALT active queue management, a deficit-mode shaper, DRR++ flow isolation, simplified DiffServ handling, and link-layer overhead compensation.
@@ -33,7 +33,7 @@ Use FQ-CoDel when you require per-flow fairness and active queue management with
 
 ## Basic configuration
 
-CAKE is a queue type, not a complete traffic-matching rule. Creating a CAKE entry under `/queue/type` defines a reusable queue profile but does not process any traffic by itself. Assign that profile to a Simple Queue, Queue Tree, or Interface Queue. See the generated [`/queue/type` CLI reference](../../../../cli-reference/queue/type/) for the complete list of properties and accepted values.
+CAKE is a queue type, not a complete traffic-matching rule. Creating a CAKE entry under `/queue/type` defines a reusable queue profile but does not process any traffic by itself. Assign that profile to a Simple Queue, Queue Tree, or Interface Queue. See the generated [`/queue/type` CLI reference](/docs/cli-reference/queue/type) for the complete list of properties and accepted values.
 
 The following example applies the same CAKE profile to both directions of a Simple Queue. HTB supplies the upload and download limits, so CAKE's internal shaper remains unlimited:
 
@@ -105,7 +105,7 @@ Check that both queues count traffic:
 
 ## Memory limit
 
-The rate limit and the memory limit are different settings. Queue rate limits, described in [Queues](/docs/firewall-and-quality-of-service), use `max-limit` with HTB to control how fast packets leave the queue. `cake-memlimit` controls how much queued traffic the CAKE instance can hold in memory before it starts to drop packets.
+The rate limit and the memory limit are different settings. Queue rate limits, described in [Queues](/docs/firewall-and-quality-of-service/queues), use `max-limit` with HTB to control how fast packets leave the queue. `cake-memlimit` controls how much queued traffic the CAKE instance can hold in memory before it starts to drop packets.
 
 CAKE can either drop excess packets or keep them queued in memory. When the memory limit is reached, CAKE drops packets. The `cake-memlimit` property selects the memory bound. It belongs to the queue type in `/queue/type`, not to `/queue/simple`.
 

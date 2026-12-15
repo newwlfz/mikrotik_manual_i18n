@@ -8,7 +8,7 @@ tags:
   - 'wifi7'
   - 'hap'
 source: https://manual.mikrotik.com/docs/wireless/wifi/first-steps-hap-be3-media
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 **Package:** `wifi-qcom-be`
@@ -70,13 +70,13 @@ Columns: INTERFACE, STATUS
 159.148.172.205
 ```
 
-If the status stays `searching...`, check the cable and whether your provider gives addresses by DHCP; for other connection types, see [PPPoE](../../../virtual-private-networks/pppoe/).
+If the status stays `searching...`, check the cable and whether your provider gives addresses by DHCP; for other connection types, see [PPPoE](/docs/virtual-private-networks/pppoe).
 
 ## Set up your Wi-Fi network
 
 The `/interface/wifi/network` menu sets up Wi-Fi for all radios at once: one entry holds the network name, the security and the bridge, and RouterOS creates the interfaces for every radio. Its `radio` submenu holds the settings of the radios, such as the country.
 
-The default Wi-Fi is configured on each interface instead, and these settings take precedence over the networks. Create your network and the radio settings, then provision the radios (let RouterOS set them up again). Provisioning deletes the default Wi-Fi settings of `wifi1`, `wifi2`, `wifi3`, `mld1` and `iot-wifi`, and gives the radios your network, because the default configuration has no provisioning rules; see [Converting to/from network-managed Wi-Fi](/docs/wireless#converting-tofrom-network-managed-wi-fi).
+The default Wi-Fi is configured on each interface instead, and these settings take precedence over the networks. Create your network and the radio settings, then provision the radios (let RouterOS set them up again). Provisioning deletes the default Wi-Fi settings of `wifi1`, `wifi2`, `wifi3`, `mld1` and `iot-wifi`, and gives the radios your network, because the default configuration has no provisioning rules; see [Converting to/from network-managed Wi-Fi](/docs/wireless/wifi/docs/wireless/wifi#converting-tofrom-network-managed-wi-fi).
 
 Make this change from a computer on an Ethernet port: provisioning removes the default `MikroTik-…` networks, and a computer connected to them loses the connection. Afterwards, Wi-Fi devices connect to your new network. Smart-home devices that used the default IoT network go offline: add the network for them below, then connect each device to it again, usually in the device's own app. Set `country` in the radio entry to your country before you run the block:
 
@@ -187,7 +187,7 @@ A Wi-Fi 7 device connects to the MLD interface `mld1`. `/interface/wifi/registra
 
 ## Next steps
 
-- Keep RouterOS up to date: see [Packages](../../../getting-started/installation-and-upgrade/packages/) and [Upgrading RouterOS](../../../getting-started/installation-and-upgrade/upgrade/).
-- Protect the router: see [Securing your router](../../../getting-started/securing-your-router/).
-- The other Wi-Fi settings: see [WiFi](/docs/wireless).
-- CLI reference: [`/interface/wifi/network`](../../../cli-reference/interface/wifi/network/), [`/interface/wifi/network/radio`](../../../cli-reference/interface/wifi/network/radio/).
+- Keep RouterOS up to date: see [Packages](/docs/getting-started/installation-and-upgrade/packages) and [Upgrading RouterOS](/docs/cli-reference/interface/wifi/capsman/remote-cap/upgrade).
+- Protect the router: see [Securing your router](/docs/getting-started/securing-your-router).
+- The other Wi-Fi settings: see [WiFi](/docs/wireless/wifi/docs/wireless/wifi).
+- CLI reference: [`/interface/wifi/network`](/docs/cli-reference/interface/wifi/network), [`/interface/wifi/network/radio`](/docs/cli-reference/interface/wifi/network/radio).

@@ -8,15 +8,15 @@ tags:
   - 'mips'
   - 'x86'
 source: https://manual.mikrotik.com/docs/getting-started/software-specifications/feature-support-based-on-architecture
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 ## Feature Support by Architecture
 
 Most features work the same on every CPU architecture, with a few exceptions. The table shows which
 features each architecture does not support, and which features are supported only on the
-architectures that list them in the last column. BTH is [Back To Home](../../../network-management/cloud/back-to-home/);
-Cloud is the [cloud services](../../../network-management/cloud/).
+architectures that list them in the last column. BTH is [Back To Home](/docs/network-management/cloud/back-to-home);
+Cloud is the [cloud services](/docs/network-management/cloud).
 
 | Architecture | Not Supported | Exclusively Supported |
 | :-- | :-- | :-- |
@@ -37,7 +37,7 @@ separate package, `hotspot`.
 
 ## Find the architecture of a router
 
-`architecture-name` in [`/system/resource`](../../../cli-reference/system/resource/) shows the
+`architecture-name` in [`/system/resource`](/docs/cli-reference/system/resource) shows the
 architecture:
 
 ```text
@@ -51,11 +51,11 @@ A CHR on an x86_64 host shows `x86_64` and uses the `x86` packages.
 
 Besides the architecture, hardware capabilities differ by device model. See:
 
-- [WiFi](../../../wireless/wifi/): the driver for 802.11ax and 802.11be devices and the supported older
+- [WiFi](/docs/wireless/wifi): the driver for 802.11ax and 802.11be devices and the supported older
   devices.
-- [L3 hardware offloading](../../../bridging-and-switching/l3-hardware-offloading/): which devices
+- [L3 hardware offloading](/docs/bridging-and-switching/l3-hardware-offloading): which devices
   support it.
-- [Precision Time Protocol (PTP)](../../../system-information-and-utilities/precision-time-protocol/):
+- [Precision Time Protocol (PTP)](/docs/system-information-and-utilities/precision-time-protocol):
   overview and configuration.
-- [Switch chip features](../../../bridging-and-switching/switch-chip-features/): capabilities and
+- [Switch chip features](/docs/bridging-and-switching/switch-chip-features): capabilities and
   limitations.

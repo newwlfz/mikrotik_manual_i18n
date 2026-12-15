@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/vxlan"
 title: "vxlan"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/vxlan
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/vxlan 
 **Type:** Directory
 
-Create and configure Virtual eXtensible Local Area Network (VXLAN) interfaces for Layer 2 overlays over routed IPv4 or IPv6 underlays. Interfaces can carry a `comment`. See the [VXLAN guide](../../../bridging-and-switching/vxlan/) for forwarding, configuration examples, and hardware offload.
+Create and configure Virtual eXtensible Local Area Network (VXLAN) interfaces for Layer 2 overlays over routed IPv4 or IPv6 underlays. Interfaces can carry a `comment`. See the [VXLAN guide](/docs/cli-reference/interface/vxlan) for forwarding, configuration examples, and hardware offload.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether the VXLAN interface is disabled. New interfaces are enabled by default.</ArgTableRow>

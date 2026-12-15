@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/firewall/layer7-protocol"
 sidebar_position: 5
 title: "layer7-protocol"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/firewall/layer7-protocol
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------

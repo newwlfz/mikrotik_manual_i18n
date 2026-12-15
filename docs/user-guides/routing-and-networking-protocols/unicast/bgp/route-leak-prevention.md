@@ -8,7 +8,7 @@ tags:
   - 'bgp'
   - 'rfc-9234'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 A route leak happens when a BGP speaker advertises routes to a peer that, by the business relationship between
@@ -19,7 +19,7 @@ another provider can draw the second provider's traffic through its own network.
 and OPEN Messages* gives each eBGP session a role that describes the relationship between the two peers. The
 peers check each other's role when the session starts, and an attribute in the routes, Only to Customer (OTC),
 stops routes from going back up to providers and peers. In RouterOS, the role is the
-[`local.role`](../../../../../cli-reference/routing/bgp/connection/#local.role) parameter of the connection,
+[`local.role`](/docs/cli-reference/routing/bgp/connection#local.role) parameter of the connection,
 which every connection must have.
 
 ## Roles
@@ -78,7 +78,7 @@ without an output filter for it. Prefix filters, [RPKI](/docs/user-guides/routin
 
 ## Configure the roles
 
-Set `local.role` in [`/routing/bgp/connection`](../../../../../cli-reference/routing/bgp/connection/). In this
+Set `local.role` in [`/routing/bgp/connection`](/docs/cli-reference/routing/bgp/connection). In this
 example R1 (AS 64500) is the transit provider of R2 (AS 64501), and R2 has a lateral peer, R3 (AS 64502). Each
 router advertises one prefix.
 
@@ -123,7 +123,7 @@ R3, the lateral peer of R2:
 
 ### Check the roles
 
-In [`/routing/bgp/session`](../../../../../cli-reference/routing/bgp/session/), `remote.capabilities` includes
+In [`/routing/bgp/session`](/docs/cli-reference/routing/bgp/session), `remote.capabilities` includes
 `role` when the peer sent the Role capability, `remote.role` shows the peer's role and `local.role` the local one:
 
 ```ros

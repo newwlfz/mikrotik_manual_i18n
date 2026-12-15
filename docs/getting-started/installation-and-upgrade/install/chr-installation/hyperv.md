@@ -7,10 +7,10 @@ tags:
   - 'chr'
   - 'hyper-v'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/hyperv
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
-Create the virtual machine as described in [CHR: Installation](/docs/cli-reference/system/package/update/install), with the VHDX image from the
+Create the virtual machine as described in [CHR: Installation](/docs/getting-started/installation-and-upgrade/install/chr-installation), with the VHDX image from the
 download page. Only Generation 1 virtual machines are supported.
 
 ## Supported network adapters and disk controllers

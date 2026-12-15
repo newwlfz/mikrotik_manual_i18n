@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/pptp-server"
 title: "pptp-server"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/pptp-server
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/pptp-server 
 **Type:** Directory
 
-[PPTP](../../../virtual-private-networks/pptp/) server interfaces exist for each connected or configured client. Dynamic entries (`D`) are created for connected users; static entries keep a name for firewall rules.
+[PPTP](/docs/virtual-private-networks/pptp) server interfaces exist for each connected or configured client. Dynamic entries (`D`) are created for connected users; static entries keep a name for firewall rules.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>

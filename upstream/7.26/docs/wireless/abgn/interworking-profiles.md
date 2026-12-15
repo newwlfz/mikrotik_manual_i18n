@@ -19,12 +19,12 @@ Hotspot 2.0 is a specification of the Wi-Fi Alliance. It makes connecting to Wi-
 Interworking profiles follow the IEEE 802.11u and Hotspot 2.0 Release 1 specifications.
 
 :::info
-This page describes interworking for the `wireless` package (`/interface/wireless`). For the `wifi` package (`/interface/wifi`), see [Interworking for WiFi6](../../wifi/interworking-for-wifi6/).
+This page describes interworking for the `wireless` package (`/interface/wireless`). For the `wifi` package (`/interface/wifi`), see [Interworking for WiFi6](./docs/wireless/wifi/interworking-for-wifi6/).
 :::
 
 ## Profile settings
 
-An interworking profile is assigned to a wireless interface with its `interworking-profile` setting. The profile settings and their defaults are in the [`interworking-profiles` CLI reference](../../../cli-reference/interface/wireless/interworking-profiles/). They form three groups:
+An interworking profile is assigned to a wireless interface with its `interworking-profile` setting. The profile settings and their defaults are in the [`interworking-profiles` CLI reference](./docs/cli-reference/interface/wireless/interworking-profiles/). They form three groups:
 
 - The interworking element in beacons and probe responses: `network-type`, `internet`, `asra`, `esr`, `uesa`, `venue` and `hessid`.
 - ANQP elements. Beacons and probe responses do not carry all the information a client needs. The access network query protocol (ANQP) lets a client query the access point only for the information it needs before it associates, which keeps the beacons and probe responses small. These elements are `3gpp-raw`, `3gpp-info`, `authentication-types`, `connection-capabilities`, `domain-names`, `ipv4-availability`, `ipv6-availability`, `realms`, `realms-raw`, `roaming-ois` and `venue-names`.
@@ -191,7 +191,7 @@ The RADIUS menu shows the RADIUS message counters:
 
 ![RADIUS server 216.239.32.91 Status tab with request, accept, reject and timeout counters](./img/interworking-profiles-15.webp)
 
-In the console, run `/radius/monitor 0`, where `0` is the number of the RADIUS client in `/radius/print`. For more detail, add a logging rule with `/system/logging/add topics=radius,debug,packet` and check the [log](../../../diagnostics-monitoring-and-troubleshooting/log/).
+In the console, run `/radius/monitor 0`, where `0` is the number of the RADIUS client in `/radius/print`. For more detail, add a logging rule with `/system/logging/add topics=radius,debug,packet` and check the [log](./docs/diagnostics-monitoring-and-troubleshooting/log/).
 
 The registration table shows the connected clients, `/interface/wireless/registration-table/print`:
 

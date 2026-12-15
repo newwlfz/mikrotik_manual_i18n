@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/mac-telnet"
 sidebar_position: 13
 title: "mac-telnet"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/mac-telnet
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## tool/mac-telnet 
 **Type:** Command
 
-Opens a MAC Telnet session to a device on the same layer-2 segment, by its MAC address. The client asks for a user name and password. When the device does not answer or refuses the connection, the command returns to the prompt without an error message. For examples, see [MAC server](../../../management-tools/mac-server/).
+Opens a MAC Telnet session to a device on the same layer-2 segment, by its MAC address. The client asks for a user name and password. When the device does not answer or refuses the connection, the command returns to the prompt without an error message. For examples, see [MAC server](/docs/cli-reference/tool/mac-server).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="host" typ="enum ()">MAC address of the device to connect to.</ArgTableRow>

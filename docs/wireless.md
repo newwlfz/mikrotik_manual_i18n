@@ -5,7 +5,7 @@ description: 'Start here for wireless on MikroTik RouterOS: find the section for
 tags:
   - 'wireless'
 source: https://manual.mikrotik.com/docs/wireless
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 This section covers Wi-Fi (802.11) and 60 GHz (W60G) wireless in RouterOS: access points and clients for homes and offices, controllers for many access points, and point-to-point and point-to-multipoint links.
@@ -16,10 +16,10 @@ MikroTik wireless devices fall into families, and each family is configured in i
 
 | Device family | RouterOS menu | Driver package |
 | :-- | :-- | :-- |
-| [Wi-Fi 6 / 7 (802.11ax/be)](/docs/wifi) | `/interface/wifi` | `wifi-qcom`, `wifi-qcom-be`, `wifi-mediatek` |
+| [Wi-Fi 6 / 7 (802.11ax/be)](/docs/wireless/wifi) | `/interface/wifi` | `wifi-qcom`, `wifi-qcom-be`, `wifi-mediatek` |
 | [Wi-Fi 5 (802.11ac)](/docs/wireless/wifi-ac) | `/interface/wifi` *or* `/interface/wireless` | `wifi-qcom-ac` *or* `wireless` |
 | [802.11 a/b/g/n](/docs/wireless/abgn) | `/interface/wireless` | `wireless` |
-| [60 GHz (W60G)](/docs/w60g) | `/interface/w60g` *or* `/interface/wifi` | `wireless` |
+| [60 GHz (W60G)](/docs/wireless/w60g) | `/interface/w60g` *or* `/interface/wifi` | `wireless` |
 
 Among Wi-Fi devices, only 802.11ac ARM devices have a choice of driver package; the [Wi-Fi 5 (802.11ac)](/docs/wireless/wifi-ac) section explains how to choose.
 
@@ -31,18 +31,18 @@ The model name usually shows the standard. For example, **wAP ax** and **hAP axÂ
 
 | I want to... | `/interface/wifi` devices | `/interface/wireless` devices |
 | :-- | :-- | :-- |
-| Learn the menu, profiles and tools | [Wi-Fi](/docs/wifi) | [Wireless interface](/docs/wireless/abgn/wireless-interface) |
+| Learn the menu, profiles and tools | [Wi-Fi](/docs/wireless/wifi) | [Wireless interface](/docs/wireless/abgn/wireless-interface) |
 | Add an access point behind my router | [Standalone access point](/docs/wireless/wifi/configuring-standalone-access-point) | |
 | Extend my Wi-Fi without a cable | [Repeater](/docs/wireless/wifi/configuring-repeater), [EasyMesh](/docs/wireless/wifi/configuring-easymesh), [MeshPoint](/docs/wireless/wifi/configuring-meshpoint) | [HWMP+ mesh](/docs/wireless/abgn/hwmpplus-mesh) |
-| Manage many access points | [WiFi CAPsMAN](/docs/wifi/capsman) | [CAPsMAN](/docs/wireless/abgn/capsman) |
+| Manage many access points | [WiFi CAPsMAN](/docs/wireless/wifi/capsman) | [CAPsMAN](/docs/wireless/abgn/capsman) |
 | Help clients roam between access points | [Steering](/docs/wireless/wifi/configuring-steering) | |
 | Give devices their own passphrase or VLAN | [PPSK](/docs/wireless/wifi/configuring-ppsk) | [VLANs on wireless](/docs/wireless/abgn/vlans-on-wireless) |
 | Use 802.1X/EAP or MAC authentication | [Enterprise and MAC authentication](/docs/wireless/wifi/configuring-enterprise-and-mac-authentication) | [Enterprise wireless security](/docs/wireless/user-guides/enterprise-wireless-security-user) |
 | Build a long outdoor link | [Outdoor CPE to AP links](/docs/wireless/wifi/configuring-outdoor-cpe-to-ap-links) | [Nv2](/docs/wireless/abgn/nv2), [station modes](/docs/wireless/user-guides/wireless-station-modes) |
 | Advertise Hotspot 2.0 | [Interworking](/docs/wireless/wifi/interworking-for-wifi6) | [Interworking profiles](/docs/wireless/abgn/interworking-profiles) |
 | Set up a new hAP beÂ³ Media | [First steps](/docs/wireless/wifi/first-steps-hap-be3-media), [Multi-link operation](/docs/wireless/wifi/multi-link-operation) | |
-| Fix a wireless problem | [Scan the air](/docs/wifi#scan-the-air) | [Wireless troubleshooting](/docs/wireless/abgn/wireless-troubleshooting), [Spectral scan](/docs/wireless/abgn/spectral-scan) |
-| Build a 60 GHz link | [W60G](/docs/w60g) | [W60G](/docs/w60g) |
+| Fix a wireless problem | [Scan the air](/docs/wireless/wifi#scan-the-air) | [Wireless troubleshooting](/docs/wireless/abgn/wireless-troubleshooting), [Spectral scan](/docs/wireless/abgn/spectral-scan) |
+| Build a 60 GHz link | [W60G](/docs/wireless/w60g) | [W60G](/docs/wireless/w60g) |
 
 ## Choose the driver package
 
@@ -109,4 +109,4 @@ To connect buildings, client homes or other sites, decide on the distance, wheth
 - **PtP or PtMP:** a PtMP access point usually has a sector antenna, which covers a wider angle with less gain and less distance. The access point of a PtMP link needs RouterOS license level 4; the clients, and both ends of a PtP link, can have level 3 and a narrower beam.
 - **Speed:** for the most speed on short links, use 60 GHz; on longer links, use 5 GHz.
 
-For many access points, use CAPsMAN: [WiFi CAPsMAN](/docs/wifi/capsman) for `/interface/wifi` devices, or [CAPsMAN](/docs/wireless/abgn/capsman) for `/interface/wireless` devices. A CCR device can control hundreds of access points; for thousands, use CHR or an x86 machine.
+For many access points, use CAPsMAN: [WiFi CAPsMAN](/docs/wireless/wifi/capsman) for `/interface/wifi` devices, or [CAPsMAN](/docs/wireless/abgn/capsman) for `/interface/wireless` devices. A CCR device can control hundreds of access points; for thousands, use CHR or an x86 machine.

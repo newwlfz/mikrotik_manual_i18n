@@ -7,7 +7,7 @@
 ## routing/rip/interface 
 **Type:** Directory
 
-Interfaces RIP runs on, created from the interface templates. Read-only. See [RIP](../../../../user-guides/routing-and-networking-protocols/unicast/rip/).
+Interfaces RIP runs on, created from the interface templates. Read-only. See [RIP](./docs/user-guides/routing-and-networking-protocols/unicast/rip/).
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="instance" typ="enum">RIP instance of the interface.</ArgTableRow>

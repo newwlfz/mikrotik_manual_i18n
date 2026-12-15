@@ -8,10 +8,10 @@ tags:
   - 'monitor-traffic'
   - 'interface'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/interface-stats-and-monitor-traffic
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
-Every RouterOS interface contains various counters, for example the number of received and transmitted packets, [Fast Path](../../firewall-and-quality-of-service/packet-flow-in-routeros/#fast-path) bytes, the number of link downs on the physical side, and packets dropped by the interface queue. These statistics give real-time visibility into network utilization and hardware performance; the `monitor-traffic` command shows a live per-second rate view for verifying throughput and troubleshooting bottlenecks.
+Every RouterOS interface contains various counters, for example the number of received and transmitted packets, [Fast Path](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path) bytes, the number of link downs on the physical side, and packets dropped by the interface queue. These statistics give real-time visibility into network utilization and hardware performance; the `monitor-traffic` command shows a live per-second rate view for verifying throughput and troubleshooting bottlenecks.
 
 ## Inspect the counters
 
@@ -30,7 +30,7 @@ Columns: NAME, RX-BYTE, TX-BYTE, RX-PACKET, TX-PACKET, RX-DROP, TX-DROP,
 4   S ether5                0          0          0          0        0
 ```
 
-The values starting with `fp` are Fast Path counters; `tx-queue-drop` counts the packets dropped by the [interface queue](../../firewall-and-quality-of-service/queues/#interface-queue) (a congestion signal). `stats-detail` adds the link-up/down timestamps and the `link-downs` count, which are used to spot a flapping cable (when the number keeps rising, check the cable, SFP, or PoE; the interface-specific error counters live in the [Ethernet statistics](../../wired-connections/ethernet/#stats) menu):
+The values starting with `fp` are Fast Path counters; `tx-queue-drop` counts the packets dropped by the [interface queue](/docs/firewall-and-quality-of-service/queues#interface-queue) (a congestion signal). `stats-detail` adds the link-up/down timestamps and the `link-downs` count, which are used to spot a flapping cable (when the number keeps rising, check the cable, SFP, or PoE; the interface-specific error counters live in the [Ethernet statistics](/docs/wired-connections/ethernet#stats) menu):
 
 ```ros
 [admin@MikroTik] > /interface/print stats-detail
@@ -69,7 +69,7 @@ The view refreshes continuously until you stop it; use `duration` to bound it. U
 
 ## Trigger a script on a rate threshold
 
-The [`/tool/traffic-monitor`](../../cli-reference/tool/traffic-monitor/) menu runs a script when an interface's transmitted or received rate goes `above` a threshold, below it, or every poll (`always`):
+The [`/tool/traffic-monitor`](/docs/cli-reference/tool/traffic-monitor) menu runs a script when an interface's transmitted or received rate goes `above` a threshold, below it, or every poll (`always`):
 
 ```ros
 /system/script/add name=rate-alert \
@@ -80,7 +80,7 @@ The [`/tool/traffic-monitor`](../../cli-reference/tool/traffic-monitor/) menu ru
 ```
 
 :::warning
-The `/tool/traffic-monitor` menu runs scripts with the `ftp`, `reboot`, `read`, `write`, `test`, and `romon` policies. See [script permissions](../../developer-guides/scripting/#script-permissions) for more information.
+The `/tool/traffic-monitor` menu runs scripts with the `ftp`, `reboot`, `read`, `write`, `test`, and `romon` policies. See [script permissions](/docs/developer-guides/scripting#script-permissions) for more information.
 :::
 
 ## Technical details
@@ -89,4 +89,4 @@ The `/tool/traffic-monitor` menu runs scripts with the `ftp`, `reboot`, `read`, 
 - Interface drop/error counters (`rx-drop`, `tx-drop`, `rx-error`, `tx-error`) count the problems seen by the driver; `tx-queue-drop` belongs to the queueing system.
 - `link-downs` counts only the physical link drops; a rising number with no link-down timestamps on a VLAN member usually points to a physical issue on the member's parent interface.
 
-For all the counters and rate rows, see the [`/interface`](../../cli-reference/interface/) and [`/interface/monitor-traffic`](../../cli-reference/interface/monitor-traffic/) CLI references; the [Ethernet statistics](../../wired-connections/ethernet/#stats) menu adds hardware-level counters.
+For all the counters and rate rows, see the [`/interface`](/docs/diagnostics-monitoring-and-troubleshooting/docs/cli-reference/interface) and [`/interface/monitor-traffic`](/docs/cli-reference/interface/monitor-traffic) CLI references; the [Ethernet statistics](/docs/wired-connections/ethernet#stats) menu adds hardware-level counters.

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/channel"
 sidebar_position: 5
 title: "channel"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/channel
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/wifi/channel 
 **Type:** Directory
 
-Channel profiles: the band, channel width and frequencies an interface uses. Assign a profile with `channel=` on an interface or a configuration profile, or set its parameters inline as `channel.<parameter>`. See [WiFi](../../../../wireless/wifi/).
+Channel profiles: the band, channel width and frequencies an interface uses. Assign a profile with `channel=` on an interface or a configuration profile, or set its parameters inline as `channel.<parameter>`. See [WiFi](/docs/cli-reference/interface/wireless).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The profile is disabled.</ArgTableRow>

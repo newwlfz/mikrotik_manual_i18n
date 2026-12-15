@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/socks"
 title: "socks"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/socks
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/socks 
 **Type:** Settings Directory
 
-The SOCKS proxy server accepts SOCKS client connections on its TCP port and relays them to the requested destinations, applying the [`access`](/docs/cli-reference/ip/access) rules and, optionally, [`users`](/docs/cli-reference/ip/users) authentication. For more information, see [SOCKS](../../../network-management/socks/).
+The SOCKS proxy server accepts SOCKS client connections on its TCP port and relays them to the requested destinations, applying the [`access`](/docs/cli-reference/ip/socks/access) rules and, optionally, [`users`](/docs/cli-reference/ip/socks/users) authentication. For more information, see [SOCKS](/docs/cli-reference/ip/socks).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="bool">Whether the SOCKS proxy server runs. Default: `no`.</ArgTableRow>
@@ -26,6 +26,6 @@ SOCKS protocol version the server accepts.
 <ArgTableRow arg="auth-method" typ="enum (none | password)">
 Authentication the server requires from clients.
 - `none` (default) - No authentication.
-- `password` - Clients must authenticate with a username and password from [`users`](/docs/cli-reference/ip/users). If no users exist, every connection is rejected.
+- `password` - Clients must authenticate with a username and password from [`users`](/docs/cli-reference/ip/socks/users). If no users exist, every connection is rejected.
 </ArgTableRow>
 </ArgTable>

@@ -8,12 +8,12 @@ tags:
   - 'vpn'
   - 'tls'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/sstp
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 The Secure Socket Tunneling Protocol (SSTP) carries a PPP link inside a TLS session. It uses TCP port 443, the port of HTTPS, so it passes most firewalls, NAT devices and web proxies. Use SSTP where networks block other VPN protocols.
 
-- The users and their settings are in the PPP user database or on a RADIUS server: see [PPP AAA](../../authentication-authorization-accounting/ppp-aaa/).
+- The users and their settings are in the PPP user database or on a RADIUS server: see [PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa).
 - SSTP runs over TCP. It is reliable on a bad link, but it has more overhead than a VPN protocol that uses UDP.
 - Microsoft Windows has an SSTP client.
 
@@ -91,7 +91,7 @@ This tunnel has no certificates. It works only between two RouterOS devices, and
 
 ## Secure the tunnel with a server certificate
 
-With a certificate, the client can check that it talks to the right server. The server needs a certificate with its address or DNS name, and the client needs the certificate authority (CA) that signed it. [Certificates](../../authentication-authorization-accounting/certificates/) explains how to create, sign, export and import certificates. In this example the server certificate has the name `sstp-server` and contains the address 203.0.113.1.
+With a certificate, the client can check that it talks to the right server. The server needs a certificate with its address or DNS name, and the client needs the certificate authority (CA) that signed it. [Certificates](/docs/authentication-authorization-accounting/certificates) explains how to create, sign, export and import certificates. In this example the server certificate has the name `sstp-server` and contains the address 203.0.113.1.
 
 On the server, set the certificate:
 
@@ -176,7 +176,7 @@ When the client stays `disconnected` without a message, check that the CA certif
 
 ## Read more
 
-- [`/interface/sstp-server/server`](../../cli-reference/interface/sstp-server/server/), [`/interface/sstp-server`](../../cli-reference/interface/sstp-server/), [`/interface/sstp-client`](../../cli-reference/interface/sstp-client/)
-- [PPP AAA](../../authentication-authorization-accounting/ppp-aaa/)
-- [Certificates](../../authentication-authorization-accounting/certificates/)
+- [`/interface/sstp-server/server`](/docs/cli-reference/interface/sstp-server/server), [`/interface/sstp-server`](/docs/cli-reference/interface/sstp-server), [`/interface/sstp-client`](/docs/cli-reference/interface/sstp-client)
+- [PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa)
+- [Certificates](/docs/authentication-authorization-accounting/certificates)
 - [L2TP](/docs/virtual-private-networks/l2tp)

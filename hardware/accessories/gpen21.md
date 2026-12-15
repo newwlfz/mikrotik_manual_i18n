@@ -2,7 +2,7 @@
 title: "GPEN21"
 slug: /gpen21
 source: https://manual.mikrotik.com/hardware/gpen21
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/gpen21-f11734562c252e75353ee732b1f4b616.pdf" target="_blank" rel="noopener">PDF file</a>.
@@ -105,7 +105,7 @@ The package includes the following accessories:
 
 - K-62 screw kit, which includes four screws and dowels for mounting on the wall.
 
-You can check SFP module compatibility in the [MikroTik wired interface compatibility](/docs/wired-connections/mikrotik-wired-interface-compatibility) table.
+You can check SFP module compatibility in the [MikroTik wired interface compatibility](./docs/wired-connections/mikrotik-wired-interface-compatibility/) table.
 
 ## Specifications
 

@@ -19,7 +19,7 @@ To display this information, run the following command:
   upgrade-firmware: 7.22.2                          
 ```
 
-Detailed description of each parameter can be found in [CLI reference](../cli-reference/system/routerboard/routerboard.md).
+Detailed description of each parameter can be found in [CLI reference](./docs/cli-reference/system/routerboard.md).
 
 ## Upgrading RouterBOOT
 
@@ -52,7 +52,7 @@ After the reboot, verify that **current-firmware** matches **upgrade-firmware**.
 
 Preboot etherboot instructs a RouterOS device to search for a Netinstall server on every boot for a specified amount of time, before starting the regular boot process (for example, RouterOS).
 
-By default, Etherboot accepts addresses from any BOOTP/DHCP server, but it is possible to lock preboot-etherboot process to aspecific Netinstall server with a specific IP address with [`preboot-etherboot-server`](../../cli-reference/system/routerboard/settings/#preboot-etherboot-server) parameter.
+By default, Etherboot accepts addresses from any BOOTP/DHCP server, but it is possible to lock preboot-etherboot process to aspecific Netinstall server with a specific IP address with [`preboot-etherboot-server`](./docs/cli-reference/system/routerboard/settings/#preboot-etherboot-server) parameter.
 
 When both options are enabled, you can reinstall the device remotely without accessing RouterOS or pressing the reset button.
 
@@ -181,7 +181,7 @@ If you see this message, follow the steps for your RouterOS version.
 
 #### RouterOS v7 — Upgrade Steps
 
-1. [Upgrade or downgrade](../getting-started/installation-and-upgrade/upgrade.md#manual-upgrade) your device to RouterOS **7.19.3** specifically. You can find this release on the [MikroTik download page](https://mikrotik.com/download).
+1. [Upgrade or downgrade](./docs/getting-started/installation-and-upgrade/upgrade.md#manual-upgrade) your device to RouterOS **7.19.3** specifically. You can find this release on the [MikroTik download page](https://mikrotik.com/download).
 
 2. Upgrade the RouterBOOT firmware by running `/system/routerboard/upgrade`, then reboot the device. After rebooting, verify that the **current-firmware** value shown in `/system/routerboard/print` matches the installed RouterOS version shown in `/system/resource/print` — both should be **7.19.3**.
 
@@ -201,7 +201,7 @@ If your device is running RouterOS **v6** and you encounter the same message, fo
 All MikroTik devices running RouterOS support additional options for the **Reset** button. Select RouterBOARD devices also include a **Mode** button, which you can configure to run a custom script when pressed.
 
 :::warning
-Scripts triggered by the Mode or Reset button run with the `ftp`, `reboot`, `read`, `write`, `test`, and `romon` policies. See [script permissions](../../developer-guides/scripting/#script-permissions) for more information.
+Scripts triggered by the Mode or Reset button run with the `ftp`, `reboot`, `read`, `write`, `test`, and `romon` policies. See [script permissions](./docs/developer-guides/scripting/#script-permissions) for more information.
 :::
 
 ---
@@ -270,7 +270,7 @@ The Reset button is configured in the same way as the Mode button, but uses a di
 
 ### Example: Toggle LED Dark Mode with the Mode Button
 
-The following script toggles [LED dark mode](./leds.md#led-settings) on and off each time the Mode button is pressed:
+The following script toggles [LED dark mode](./docs/hardware/leds.md#led-settings) on and off each time the Mode button is pressed:
 
 ```ros
 /system/script/add name=dark-mode source={

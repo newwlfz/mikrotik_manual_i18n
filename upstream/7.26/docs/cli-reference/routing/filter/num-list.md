@@ -7,7 +7,7 @@
 ## routing/filter/num-list 
 **Type:** Directory
 
-Lists of numbers. AS path regexps use a list as `[[:list:]]`, for example `^[[:list:]]`, and numeric matchers as `in list`, for example `if (bgp-input-remote-as in list)`. See [Route Selection and Filtering](../../../../user-guides/routing-and-networking-protocols/route-selection-and-filtering/).
+Lists of numbers. AS path regexps use a list as `[[:list:]]`, for example `^[[:list:]]`, and numeric matchers as `in list`, for example `if (bgp-input-remote-as in list)`. See [Route Selection and Filtering](./docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

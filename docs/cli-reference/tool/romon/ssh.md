@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/romon/ssh"
 sidebar_position: 4
 title: "ssh"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/romon/ssh
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -12,7 +12,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Syscap:** security
 **Type:** Command
 
-Open an SSH session to a router over the [RoMON](../../../../management-tools/romon/) overlay, without any IP connectivity.
+Open an SSH session to a router over the [RoMON](/docs/management-tools) overlay, without any IP connectivity.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="address" typ="macAddr">RoMON ID (MAC address) of the router to connect to</ArgTableRow>

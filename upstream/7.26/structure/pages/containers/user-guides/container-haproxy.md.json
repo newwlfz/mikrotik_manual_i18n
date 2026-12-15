@@ -4,8 +4,8 @@
   "local_path": "containers/user-guides/container-haproxy.md",
   "source_url": "https://manual.mikrotik.com/docs/containers/user-guides/container-haproxy.md",
   "html_url": "https://manual.mikrotik.com/docs/containers/user-guides/container-haproxy",
-  "md_sha256": "51097f093031512c9ccdfbc6bf365f9abc4647b058905d122132340c9246c3dc",
-  "html_sha256": "4b68e75b9b002f12a3932c253da8bb744c9b46f6f71d1db3881ad35e7d482681",
+  "md_sha256": "74afe304aa732df94bbf8636aa8a62f740eb31025fa1ffd167c85c4481971de0",
+  "html_sha256": "f7d5e454ea36b2621b3283094e8033958a1fd717ccf1eec310d64e48bbf95821",
   "body": {
     "html": {
       "lists": 6,

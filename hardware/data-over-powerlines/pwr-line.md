@@ -2,7 +2,7 @@
 title: "PWR-LINE"
 slug: /pwr-line
 source: https://manual.mikrotik.com/hardware/pwr-line
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/pwr-line-26e90d94e90ff534db30648ef364a446.pdf" target="_blank" rel="noopener">PDF file</a>.
@@ -33,7 +33,7 @@ The PWR-LINE is a power adapter with a built-in USB cable and PWR-LINE support, 
 1. Plug one PWR-LINE device into a power socket;
 2. Connect the built-in USB cable to the microUSB port of a supported MikroTik router;
 3. Plug another PWR-LINE unit (or any other compatible device) somewhere in the same electrical circuit;
-4. Use the sync button to connect the devices, and your local network is extended automatically, see [PWR connection button](#pwr-connection-button-sync);
+4. Use the sync button to connect the devices, and your local network is extended automatically, see [PWR connection button](./hardware/pwr-line/#pwr-connection-button-sync);
 5. The device appears as an additional Ethernet interface in your router configuration interface.
 
 Give the connection time to establish. Devices on different electrical phases do not connect to each other.

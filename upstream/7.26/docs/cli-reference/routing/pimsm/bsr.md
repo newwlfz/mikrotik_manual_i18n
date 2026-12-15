@@ -8,7 +8,7 @@
 **Conditions:** !smips
 **Type:** Directory
 
-The bootstrap router (BSR) that this router knows for each scope: itself when it is the elected BSR, or the BSR learned from bootstrap messages. Read-only. Configure candidates in [`candidate`](candidate) and [`rp-candidate`](rp-candidate). See the [PIM-SM](../../../../user-guides/routing-and-networking-protocols/multicast/pim-sm) page.
+The bootstrap router (BSR) that this router knows for each scope: itself when it is the elected BSR, or the BSR learned from bootstrap messages. Read-only. Configure candidates in [`candidate`](./docs/cli-reference/routing/pimsm/bsr/candidate/) and [`rp-candidate`](./docs/cli-reference/routing/pimsm/bsr/rp-candidate/). See the [PIM-SM](./docs/user-guides/routing-and-networking-protocols/multicast/pim-sm/) page.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="D" typ="dynamic">The entry is dynamic. All entries in this menu are dynamic.</ArgTableRow>

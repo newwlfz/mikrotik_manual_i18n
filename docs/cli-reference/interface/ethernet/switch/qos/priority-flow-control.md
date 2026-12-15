@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/qos/priority-flow-control"
 sidebar_position: 4
 title: "priority-flow-control"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/priority-flow-control
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------

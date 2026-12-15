@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ipv6/firewall/connection"
 sidebar_position: 2
 title: "connection"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/firewall/connection
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ipv6/firewall/connection 
 **Type:** Directory
 
-List of the IPv6 connections that connection tracking holds. All properties are read-only. See [Connection tracking](../../../../firewall-and-quality-of-service/connection-tracking/).
+List of the IPv6 connections that connection tracking holds. All properties are read-only. See [Connection tracking](/docs/firewall-and-quality-of-service/connection-tracking).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="E" typ="expected">The connection was expected by a connection helper (`/ip/firewall/service-port`), for example the data connection of an FTP session.</ArgTableRow>

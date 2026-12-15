@@ -8,7 +8,7 @@ RouterOS includes a powerful scripting language for automating maintenance tasks
 
 You can store scripts in the Script repository or write them directly in the CLI. Common triggers include the System Scheduler, Traffic Monitoring Tool, and Netwatch Tool events.
 
-If you are already familiar with scripting in RouterOS, you might want to see our [Tips & Tricks](./scripting-tips-and-tricks.md).
+If you are already familiar with scripting in RouterOS, you might want to see our [Tips & Tricks](./docs/developer-guides/scripting/scripting-tips-and-tricks.md).
 
 ## Line structure
 
@@ -20,9 +20,9 @@ The RouterOS CLI uses the following command syntax:
 
 `[prefix] [path] command [uparam] [param=[value]] .. [param=[value]]`
 
-- [prefix] - `:` or `/` character indicates if following word is a [global command](#global-commands) or a path. Prefix is not required when called from root menu or from the menu relative to the called path/command.
+- [prefix] - `:` or `/` character indicates if following word is a [global command](./docs/developer-guides/scripting/#global-commands) or a path. Prefix is not required when called from root menu or from the menu relative to the called path/command.
 - [path] - relative path to the desired menu level. It may not be required.
-- command - one of the [commands](#commands) available at the specified menu level.
+- command - one of the [commands](./docs/developer-guides/scripting/#commands) available at the specified menu level.
 - [uparam] - unnamed parameter, must be specified if the command requires it.
 - [params] - a sequence of named parameters followed by values (if a parameter requires a value).
 
@@ -33,7 +33,7 @@ A command enclosed in `()`, `[]` or `{}` does not require any end-of-command ch
 :if ( true ) do={ :put "lala" }
 ```
 
-Each command line inside another command line starts and ends with square brackets `[]` [(command concatenation operator)](#other-operators).
+Each command line inside another command line starts and ends with square brackets `[]` [(command concatenation operator)](./docs/developer-guides/scripting/#other-operators).
 
 ```ros
 :put [/ip route get [find gateway=1.1.1.1]];
@@ -47,7 +47,7 @@ Notice that the code above contains three command lines:
 
 Notice that menu specific `find` command does not require a full path because the path is derived from the parent command's path.
 
-A command line can be constructed from more than one physical line by following [line joining rules](#line-joining).
+A command line can be constructed from more than one physical line by following [line joining rules](./docs/developer-guides/scripting/#line-joining).
 
 ### Physical Line
 
@@ -340,7 +340,7 @@ Or to do the opposite, you can use `<expression>=true`:
 
 ### Bitwise Operators
 
-Bitwise operators work on integer numbers and on IP and IPv6 address [data types](#data-types). The only exception is the bit inversion operator (`~`), which works only on IP and IPv6 address data types — inverting an integer number produces an error.
+Bitwise operators work on integer numbers and on IP and IPv6 address [data types](./docs/developer-guides/scripting/#data-types). The only exception is the bit inversion operator (`~`), which works only on IP and IPv6 address data types — inverting an integer number produces an error.
 
 | Operator   | Description      | Example                                      |
 |:--|:--|:--|
@@ -421,8 +421,8 @@ Using `$[]` and `$()` you can execute expressions and insert the resulting value
 
 The scripting language has two types of variables:
 
-- **global** - Accessible from all scripts created by the current user, defined by [`global`](#global-scope) keyword.
-- **local** - Accessible only within the current [scope](#local-scope), defined by `local` keyword.
+- **global** - Accessible from all scripts created by the current user, defined by [`global`](./docs/developer-guides/scripting/#global-scope) keyword.
+- **local** - Accessible only within the current [scope](./docs/developer-guides/scripting/#local-scope), defined by `local` keyword.
 
 Variables may be undefined. When that happens, the parser looks for built-in variables provided by the application. For example, the DHCP `lease-script` supplies several built-in variables:
 
@@ -466,7 +466,7 @@ Valid characters in variable names are letters and digits. If a variable name co
 :put $"my-var";
 ```
 
-If a variable is defined without a value, its type is `nothing`; otherwise, the scripting engine determines the data type automatically. Sometimes conversion from one data type to another is required. It can be achieved using [data conversion commands](#global-commands). Example:
+If a variable is defined without a value, its type is `nothing`; otherwise, the scripting engine determines the data type automatically. Sometimes conversion from one data type to another is required. It can be achieved using [data conversion commands](./docs/developer-guides/scripting/#global-commands). Example:
 
 ```ros
 #convert string to array
@@ -539,7 +539,7 @@ Every global command should start with the **`:`** token; otherwise it is treate
 | **grep**        | `:grep script=[str] pattern=[expression] after=[num] before=[num] filename=[str]` | Execute provided `script` in the terminal and print the lines matched by a given `pattern`. Parameters `after` and `before` sets how many lines to print additionaly before and after the matched line. Results can be directly saved into a file with `filename` parameter. | `:grep script="/interface print" pattern="ether" after=1 before=1 filename=results.txt` |
 | **jobname**     | :jobname   | Return current script name. | **Limit script execution to single instance**  ` :if ([/system script job print count-only as-value where script=[:jobname] ] > 1) do={  :error "script instance already running"  }`|
 | **len**         | `:len <expression>` | Return the string length or the array element count. | `:put [:len "length=8"];` |
-| **log**         | `:log <topic> <message>` | Write a message to the [system log](../../diagnostics-monitoring-and-troubleshooting/log/index.md). Available topics are `debug`, `error`, `info` and `warning`. | `:log info "Hello from script";` |
+| **log**         | `:log <topic> <message>` | Write a message to the [system log](./docs/diagnostics-monitoring-and-troubleshooting/log.md). Available topics are `debug`, `error`, `info` and `warning`. | `:log info "Hello from script";` |
 | **onerror**     | `:onerror <var_name> in={<command>} do={<expression>}` | Catch errors and get error details. The **`do={...}`** block is executed, when **`in={...}`** block has an error,  and error details are written in `<var_name>` variable.   Parameter order is important. The `error` parameter must be set before `do` block, otherwise `do` block will not see the local variable.  `:onerror` will return `false` (if there is no error) and `true` (if there is an error) unless otherwise specified (with commands such as `:return` or `:error`), so it can be used in **`:if`** condition statement scripts. | `:onerror errorName in={ :error "failure" } do={ :put "Critical $errorName" }` |
 | **parse**       | `:parse <expression>` | Parse the string and return parsed console commands. Can be used as a function. | `:global myFunc [:parse ":put hello!"]; $myFunc;` |
 | **pick**        | `:pick <var> <start> [<end>]`                                                     | Return a range of elements or a substring. With three arguments, the element at `end` is not included, and without `end` the result is the single element or character at `start`. `var` - value to pick elements from.`start` - element to start picking from (the first element index is 0).`end` - terminating index (element at this index is not included). | `[admin@MikroTik] > :put [:pick "abcde" 1 3]``bc``:put [:pick "abcde" 2]``c` |
@@ -584,8 +584,8 @@ The following commands are available from most sub-menus:
 | **disable** | `disable <id>`                              | Disable selected item.  |
 | **set**     | `set <id> <param>=<value>..<param>=<value>` | Change selected items parameter, more than one parameter can be specified at the time. The parameter can be unset by specifying '!' before the parameter.  Example: `/ip firewall filter add chain=blah action=accept protocol=tcp port=123 nth=4,2 print set 0 !port chain=blah2 !nth protocol=udp` |
 | **get**     | `get <id> <param>=<value>`                  | Get the selected item's parameter value. Does not display it in the terminal by default. If used in combination with the :put command, it displays the retrieved value in the terminal, for example: `:put [/system/resource/get version]` will show the version of RouterOS installed on the device. |
-| **print**   | `print <param><param>=[<value>]`            | Print menu items. Output depends on the [print parameters](#print-parameters) specified. Shows all information accessible from a particular command level. Thus, `/system/clock/print` shows the system date and time, `/ip/route/print` shows all routes, etc. If there's a list of items in the current level and they are not read-only, the print command also assigns numbers used by all commands that operate with items in this list. |
-| **export**  | `export [file=<value>]`                     | Export configuration from the current menu and its sub-menus (if present). If the `file` parameter is specified, then output will be written to the file with the extension '.rsc', otherwise the output will be printed to the terminal. Exported commands can be imported by [import command](#import). |
+| **print**   | `print <param><param>=[<value>]`            | Print menu items. Output depends on the [print parameters](./docs/developer-guides/scripting/#print-parameters) specified. Shows all information accessible from a particular command level. Thus, `/system/clock/print` shows the system date and time, `/ip/route/print` shows all routes, etc. If there's a list of items in the current level and they are not read-only, the print command also assigns numbers used by all commands that operate with items in this list. |
+| **export**  | `export [file=<value>]`                     | Export configuration from the current menu and its sub-menus (if present). If the `file` parameter is specified, then output will be written to the file with the extension '.rsc', otherwise the output will be printed to the terminal. Exported commands can be imported by [import command](./docs/developer-guides/scripting/#import). |
 | **edit**    | `edit <id> <param>`                         | Edit selected items property in the built-in text editor. Can be used to edit values of properties that contain a large amount of text, such as scripts, but it works with all editable properties. Depending on the capabilities of the terminal, either a fullscreen editor or a single-line editor is launched. The edit field for console scripts is limited to 30 thousand characters. |
 | **find**    | `find <expression>`                         | Returns a list of internal numbers for items that are matched by a given expression. Has the same arguments as **set**, plus the flag arguments like *disabled* or *active* that take values *yes* or *no* depending on the value of the respective flag. To see all flags and their names, look at the top of the **print** command's output. |
 | **move**    | `move <id> [<id>]`                          | Changes the order of items in the list. The first argument specifies the item(-s) being moved. The second argument specifies the item before which to place all items being moved (placed at the end of the list if the second argument is omitted). |
@@ -594,7 +594,7 @@ The following commands are available from most sub-menus:
 
 #### import
 
-The import command is available from the root menu and is used to import configuration from files created by an [export](#common-commands) command or written manually by hand.
+The import command is available from the root menu and is used to import configuration from files created by an [export](./docs/developer-guides/scripting/#common-commands) command or written manually by hand.
 
 ```ros
 [admin@admin] > do { import test.rsc } on-error={ :put "Failure" }
@@ -758,7 +758,7 @@ Output:
 9
 ```
 
-The called function must be defined before the calling function runs: earlier in the same script, or in another script of the same user that has already run. See [Scripting Tips and Tricks](./scripting-tips-and-tricks.md).
+The called function must be defined before the calling function runs: earlier in the same script, or in another script of the same user that has already run. See [Scripting Tips and Tricks](./docs/developer-guides/scripting/scripting-tips-and-tricks.md).
 
 ## Catch run-time errors
 
@@ -884,5 +884,5 @@ A caller cannot run a script whose policy includes permissions the caller does n
 
 ## See also
 
-- [Scripting Examples](./scripting-examples.md)
-- [Scripting Tips and Tricks](./scripting-tips-and-tricks.md)
+- [Scripting Examples](./docs/developer-guides/scripting/scripting-examples.md)
+- [Scripting Tips and Tricks](./docs/developer-guides/scripting/scripting-tips-and-tricks.md)

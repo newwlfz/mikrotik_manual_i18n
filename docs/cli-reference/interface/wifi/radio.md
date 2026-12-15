@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/wifi/radio"
 title: "radio"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/radio
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/wifi/radio 
 **Type:** Directory
 
-Radios of this router (and of CAPs on a CAPsMAN) and their capabilities: bands, channels, chains, ciphers and limits. The applied country changes the channel lists. Use `print detail` to see them all. See [WiFi](../../../../wireless/wifi/).
+Radios of this router (and of CAPs on a CAPsMAN) and their capabilities: bands, channels, chains, ciphers and limits. The applied country changes the channel lists. Use `print detail` to see them all. See [WiFi](/docs/cli-reference/interface/wireless).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="L" typ="local">local</ArgTableRow>

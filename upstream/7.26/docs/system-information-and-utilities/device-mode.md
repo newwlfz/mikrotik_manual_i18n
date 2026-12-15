@@ -8,7 +8,7 @@ The **device-mode** limits access to specific configuration options. It protects
 
 The available modes are `advanced`, `home`, `basic` and `rose`. New devices come with a mode configured at the factory: `advanced` (previously `enterprise`) on CCR and 1100 series devices, `home` on home routers and `basic` on other devices. Devices from before the factory modes were introduced use `advanced`, and upgrading RouterOS keeps it.
 
-Check the current settings in the [`/system/device-mode`](../../cli-reference/system/device-mode/) menu.
+Check the current settings in the [`/system/device-mode`](./docs/cli-reference/system/device-mode/) menu.
 
 ```ros
 [admin@MikroTik] > /system/device-mode/print 
@@ -53,7 +53,7 @@ The screenshot shows a router with an existing `rose` configuration; it is not a
 
 ## Change device-mode
 
-Change the mode or individual features with the [`update`](../../cli-reference/system/device-mode/update/) command.
+Change the mode or individual features with the [`update`](./docs/cli-reference/system/device-mode/update/) command.
 
 Change the mode to `home`:
 
@@ -134,7 +134,7 @@ Columns: NAME, INTERFACE, PROFILE, IDLE-TIMEOUT
 
 ### Confirm the change on a CHR in AWS
 
-A CHR has no buttons and no power cable. On an [AWS EC2 instance](../getting-started/installation-and-upgrade/install/chr-installation/aws.md), stop and start the instance to confirm the change. An EC2 **Reboot** does not confirm it.
+A CHR has no buttons and no power cable. On an [AWS EC2 instance](./docs/getting-started/installation-and-upgrade/install/chr-installation/aws.md), stop and start the instance to confirm the change. An EC2 **Reboot** does not confirm it.
 
 1. Request the change:
 
@@ -172,7 +172,7 @@ The public IPv4 address of the instance changes after a stop and start unless an
 
 Netinstall and FlashFig can set **device-mode**, **protected-routerboot** and other settings when they provision a device.
 
-See the [Netinstall](../../getting-started/installation-and-upgrade/netinstall/) and [FlashFig](../../management-tools/flashfig/) documentation for details.
+See the [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/) and [FlashFig](./docs/management-tools/flashfig/) documentation for details.
 
 ## Available device-mode modes
 
@@ -180,25 +180,25 @@ Four modes are available (`advanced` is the default); each disables a subset of 
 
 | Feature / Property | Actions/unavailable menus | Home | Basic | Advanced | ROSE |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| [**Bandwidth Test**](../diagnostics-monitoring-and-troubleshooting/bandwidth-test.md) | `/tool/bandwidth-test`, `/tool/bandwidth-server`, `/tool/speed-test` | No | No | Yes | Yes |
-| [**Containers**](../containers/index.md) | All container functionality. | No | No | No | Yes |
-| [**Email**](./e-mail.md) | `/tool/e-mail` | No | Yes | Yes | Yes |
-| [**Fetch**](./fetch.md) | `/tool/fetch` | No | Yes | Yes | Yes |
-| [**Hotspot**](../authentication-authorization-accounting/hotspot-captive-portal/index.md) | `/ip/hotspot` | No | No | Yes | Yes |
+| [**Bandwidth Test**](./docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test.md) | `/tool/bandwidth-test`, `/tool/bandwidth-server`, `/tool/speed-test` | No | No | Yes | Yes |
+| [**Containers**](./docs/containers.md) | All container functionality. | No | No | No | Yes |
+| [**Email**](./docs/system-information-and-utilities/e-mail.md) | `/tool/e-mail` | No | Yes | Yes | Yes |
+| [**Fetch**](./docs/system-information-and-utilities/fetch.md) | `/tool/fetch` | No | Yes | Yes | Yes |
+| [**Hotspot**](./docs/authentication-authorization-accounting/hotspot-captive-portal.md) | `/ip/hotspot` | No | No | Yes | Yes |
 | **Install Any Version** | RouterOS will no longer allow installation of versions outside the **allowed-versions** list. | No | No | No | No |
-| [**IPsec**](../virtual-private-networks/ipsec/index.md) | `/ip/ipsec` | Yes | Yes | Yes | Yes |
-| [**L2TP**](../virtual-private-networks/l2tp/index.md) | `/interface/l2tp-server`, `/interface/l2tp-client` | Yes | Yes | Yes | Yes |
-| [**Partitions**](./partitions.md) | `/partitions` — does not allow changing the count of partitions. If your router is unable to boot, it will still be able to boot into your other partitions. No restriction for crash recovery. | No | No | No | No |
-| [**PPTP**](../virtual-private-networks/pptp.md) | `/interface/pptp-server`, `/interface/pptp-client` | Yes | Yes | Yes | Yes |
-| [**Proxy**](../../network-management/proxy/web-proxy/) | `/ip/proxy` | No | No | Yes | Yes |
-| [**RoMon**](../management-tools/romon.md) | `/tool/romon` | No | Yes | Yes | Yes |
-| [**Routerboard Settings**](../hardware/routerboard.md) | `/system/routerboard/settings` (except auto-upgrade option) | No | No | No | No |
-| [**Scheduler**](./scheduler.md) | `/system/scheduler` | No | Yes | Yes | Yes |
-| [**SMB**](../storage/smb.md) | `/ip/smb` | Yes | Yes | Yes | Yes |
-| [**Sniffer**](../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md) | `/tool/sniffer` | No | Yes | Yes | Yes |
-| [**SOCKS Proxy**](../network-management/socks/index.md) | `/ip/socks` | No | No | Yes | Yes |
-| [**Traffic Generator**](../diagnostics-monitoring-and-troubleshooting/traffic-generator.md) | `/tool/traffic-generator`, `/tool/flood-ping`, `/tool/ping-speed` | No | No | No | No |
-| [**ZeroTier**](../virtual-private-networks/zerotier.md) | `/zerotier` | No | No | Yes | Yes |
+| [**IPsec**](./docs/virtual-private-networks/ipsec.md) | `/ip/ipsec` | Yes | Yes | Yes | Yes |
+| [**L2TP**](./docs/virtual-private-networks/l2tp.md) | `/interface/l2tp-server`, `/interface/l2tp-client` | Yes | Yes | Yes | Yes |
+| [**Partitions**](./docs/system-information-and-utilities/partitions.md) | `/partitions` — does not allow changing the count of partitions. If your router is unable to boot, it will still be able to boot into your other partitions. No restriction for crash recovery. | No | No | No | No |
+| [**PPTP**](./docs/virtual-private-networks/pptp.md) | `/interface/pptp-server`, `/interface/pptp-client` | Yes | Yes | Yes | Yes |
+| [**Proxy**](./docs/network-management/proxy/web-proxy/) | `/ip/proxy` | No | No | Yes | Yes |
+| [**RoMon**](./docs/management-tools/romon.md) | `/tool/romon` | No | Yes | Yes | Yes |
+| [**Routerboard Settings**](./docs/hardware/routerboard.md) | `/system/routerboard/settings` (except auto-upgrade option) | No | No | No | No |
+| [**Scheduler**](./docs/system-information-and-utilities/scheduler.md) | `/system/scheduler` | No | Yes | Yes | Yes |
+| [**SMB**](./docs/storage/smb.md) | `/ip/smb` | Yes | Yes | Yes | Yes |
+| [**Sniffer**](./docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer.md) | `/tool/sniffer` | No | Yes | Yes | Yes |
+| [**SOCKS Proxy**](./docs/network-management/socks.md) | `/ip/socks` | No | No | Yes | Yes |
+| [**Traffic Generator**](./docs/diagnostics-monitoring-and-troubleshooting/traffic-generator.md) | `/tool/traffic-generator`, `/tool/flood-ping`, `/tool/ping-speed` | No | No | No | No |
+| [**ZeroTier**](./docs/virtual-private-networks/zerotier.md) | `/zerotier` | No | No | Yes | Yes |
 
 Each feature controlled by device-mode can be enabled or disabled individually.
 

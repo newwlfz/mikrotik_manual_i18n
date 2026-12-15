@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/system/clock"
 title: "clock"
 source: https://manual.mikrotik.com/docs/cli-reference/system/clock
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## system/clock 
 **Type:** Settings Directory
 
-System clock settings: local date and time, time zone selection and automatic time zone detection. See the [Clock](../../../system-information-and-utilities/clock/) guide for time sources, daylight saving configuration and troubleshooting.
+System clock settings: local date and time, time zone selection and automatic time zone detection. See the [Clock](/docs/cli-reference/system/clock) guide for time sources, daylight saving configuration and troubleshooting.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="time" typ="date">HH:MM:SS, where HH - hour 00..23, MM - minutes 00..59, SS - seconds 00..59. Sets or shows the current local time on the router. When `date` and `time` are set in one command, the time is interpreted with the GMT offset that was in effect before the change.</ArgTableRow>

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/filter/select-rule"
 sidebar_position: 8
 title: "select-rule"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/filter/select-rule
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## routing/filter/select-rule 
 **Type:** Directory
 
-Select rules choose which candidate routes BGP sends to a peer. Set the select chain as `output.filter-select` of a BGP connection. Without a select chain, BGP sends the best route for each prefix. See [Route Selection and Filtering](../../../../user-guides/routing-and-networking-protocols/route-selection-and-filtering/).
+Select rules choose which candidate routes BGP sends to a peer. Set the select chain as `output.filter-select` of a BGP connection. Without a select chain, BGP sends the best route for each prefix. See [Route Selection and Filtering](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

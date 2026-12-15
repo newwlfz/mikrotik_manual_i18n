@@ -5,7 +5,7 @@
 # WinBox v3 (Legacy)
 
 :::warning
-This page documents the legacy WinBox v3 application, a Windows program that runs on Linux and macOS only with Wine. MikroTik now provides **WinBox v4**, a native cross-platform application for Windows, Linux, and macOS. See the [WinBox v4 documentation](./winbox.md) for the current version.
+This page documents the legacy WinBox v3 application, a Windows program that runs on Linux and macOS only with Wine. MikroTik now provides **WinBox v4**, a native cross-platform application for Windows, Linux, and macOS. See the [WinBox v4 documentation](./docs/management-tools/winbox.md) for the current version.
 
 :::
 
@@ -50,7 +50,7 @@ Neighbor discovery shows also devices that are not compatible with WinBox, like 
 #### Buttons/check-boxes and Other Fields
 
 - **Connect** - Connect to the router.
-- **Connect To RoMON** - Connect to  [RoMON](./romon.md) Agent.
+- **Connect To RoMON** - Connect to  [RoMON](./docs/management-tools/romon.md) Agent.
 - **Add/set** - Save/Edit any of the saved router entries in the **Managed** tab.
 - **Open In New Window** - Leaves the loader open in the background and opens new windows for each device to which connection is made.
 - **Connect To:** - Destination IP or MAC address of the router.
@@ -183,7 +183,7 @@ On the Main toolbar's left side is located:
 - **Safe Mode**
 - Currently loaded session
 
-More about Safe mode and undoing performed actions can be read [in this article](../getting-started/configuration-management/index.md).
+More about Safe mode and undoing performed actions can be read [in this article](./docs/getting-started/configuration-management.md).
 
 On the right side is located:
 
@@ -208,7 +208,7 @@ Each child window has its own toolbar. Most of the windows have the same set of 
 - ![Enable button (blue check mark)](./img/winbox-enable.png) **Enable** - enable the selected item (the same as **enable** command from console).
 - ![Disable button (red cross)](./img/winbox-disable.png) **Disable** - disable the selected item (the same as **disable** command from console).
 - ![Comment button (yellow note)](./img/winbox-comment.png) **Comment** - add or edit a comment.
-- ![Sort button (funnel)](./img/winbox-sort.png)  **Sort** - allows you to sort out items depending on various parameters.  [Sorting out displayed items](#sorting-out-displayed-items)
+- ![Sort button (funnel)](./img/winbox-sort.png)  **Sort** - allows you to sort out items depending on various parameters.  [Sorting out displayed items](./docs/management-tools/winbox-legacy/#sorting-out-displayed-items)
 
 Almost all windows have a quick search input field on the right side of the toolbar. Any text entered in this field is searched through all the items and highlighted as illustrated in the following screenshot.
 
@@ -338,7 +338,7 @@ After this Down/Up event this interface is Static:
 
 ## WinBox v4 Keyboard Shortcuts
 
-See [Keyboard Shortcuts](./winbox.md#keyboard-shortcuts) on the WinBox v4 page.
+See [Keyboard Shortcuts](./docs/management-tools/winbox.md#keyboard-shortcuts) on the WinBox v4 page.
 
 ## Troubleshooting
 

@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/macsec"
 title: "macsec"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/macsec
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Conditions:** !smips
 **Type:** Directory
 
-Create MACsec interfaces on Ethernet links and inspect their Secure Channel (SC) and Secure Association (SA) statistics. Interfaces can carry a `comment`, and new interfaces are enabled by default. RouterOS uses matching static CAK and CKN values on both peers; automatic dot1x key provisioning is not available. The `tx-sc-*` and `rx-sc-*` rows are aggregate counters for each SC, while the `tx-sa-*` and `rx-sa-*` rows are arrays for individual SA slots. See [MACsec](../../../bridging-and-switching/macsec/) for configuration, MTU, negotiation, and troubleshooting.
+Create MACsec interfaces on Ethernet links and inspect their Secure Channel (SC) and Secure Association (SA) statistics. Interfaces can carry a `comment`, and new interfaces are enabled by default. RouterOS uses matching static CAK and CKN values on both peers; automatic dot1x key provisioning is not available. The `tx-sc-*` and `rx-sc-*` rows are aggregate counters for each SC, while the `tx-sa-*` and `rx-sa-*` rows are arrays for individual SA slots. See [MACsec](/docs/cli-reference/interface/macsec) for configuration, MTU, negotiation, and troubleshooting.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="I" typ="inactive">The MACsec interface is inactive.</ArgTableRow>

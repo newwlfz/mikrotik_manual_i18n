@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/dns-update"
 sidebar_position: 5
 title: "dns-update"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/dns-update
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## tool/dns-update 
 **Type:** Command
 
-Sends one dynamic DNS update (RFC 2136), signed with a TSIG hmac-md5 key, to the authoritative DNS server of a zone, and points a name in the zone at an IPv4 address. The update replaces the A records of the name. The command prints nothing when the server accepts the update. See [DNS update](../../../diagnostics-monitoring-and-troubleshooting/dynamic-dns/).
+Sends one dynamic DNS update (RFC 2136), signed with a TSIG hmac-md5 key, to the authoritative DNS server of a zone, and points a name in the zone at an IPv4 address. The update replaces the A records of the name. The command prints nothing when the server accepts the update. See [DNS update](/docs/diagnostics-monitoring-and-troubleshooting/dynamic-dns).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="dns-server" typ="ipAddr">IPv4 address of the DNS server that is authoritative for `zone`. The update goes to its TCP port 53.</ArgTableRow>

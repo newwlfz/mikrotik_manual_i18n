@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/mpls/settings"
 sidebar_position: 5
 title: "settings"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/settings
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -12,7 +12,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Conditions:** !smips
 **Type:** Settings Directory
 
-Global MPLS settings: the range of dynamically assigned labels, TTL propagation and fast path. See [MPLS](../../../user-guides/routing-and-networking-protocols/mpls/).
+Global MPLS settings: the range of dynamically assigned labels, TTL propagation and fast path. See [MPLS](/docs/user-guides/routing-and-networking-protocols).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="dynamic-label-range" typ="range">Range of label numbers for dynamic allocation, within 16..1048575. Labels 0 to 15 are reserved for special purposes (RFC 3032). If you configure static labels, change the range so that it does not include them. Default: 16-1048575.</ArgTableRow>

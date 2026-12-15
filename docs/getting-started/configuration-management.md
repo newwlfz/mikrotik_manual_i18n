@@ -7,7 +7,7 @@ tags:
   - 'system-backup'
   - 'safe-mode'
 source: https://manual.mikrotik.com/docs/getting-started/configuration-management
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 RouterOS records every configuration change, so you can undo it, and offers safe mode, which
@@ -194,9 +194,9 @@ The export does not contain:
 - User accounts and their passwords. User groups and SSH public keys (`/user/ssh-keys`) are
   exported, so create the users on the new router before you import.
 - Certificates. Export and import them separately, see
-  [Certificates](../../authentication-authorization-accounting/certificates/#export-certificates).
-- The databases of [The Dude](../../management-tools/dude/) and
-  [User Manager](../../authentication-authorization-accounting/user-manager/).
+  [Certificates](/docs/authentication-authorization-accounting/certificates#export-certificates).
+- The databases of [The Dude](/docs/management-tools/dude) and
+  [User Manager](/docs/authentication-authorization-accounting/user-manager).
 
 Import the file on the same RouterOS version where possible: a command or parameter that does not
 exist in the other version stops the import.
@@ -395,7 +395,7 @@ The same in WinBox:
 
 ![WinBox Reset Configuration dialog with No Default Configuration and Do Not Backup selected](/img/a821560ff66c21e2.webp)
 
-For all arguments, see [`/system/reset-configuration`](../../cli-reference/system/reset-configuration/).
+For all arguments, see [`/system/reset-configuration`](/docs/cli-reference/system/reset-configuration).
 
 ## Related topics
 

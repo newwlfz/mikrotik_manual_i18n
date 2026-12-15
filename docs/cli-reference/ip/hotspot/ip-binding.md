@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/hotspot/ip-binding"
 sidebar_position: 4
 title: "ip-binding"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/ip-binding
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/hotspot/ip-binding 
 **Type:** Directory
 
-The `/ip/hotspot/ip-binding` menu sets how the HotSpot treats single devices: let them through without login, block them, or translate their address. See the [HotSpot](../../../../authentication-authorization-accounting/hotspot-captive-portal/) guide.
+The `/ip/hotspot/ip-binding` menu sets how the HotSpot treats single devices: let them through without login, block them, or translate their address. See the [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) guide.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The binding is disabled.</ArgTableRow>

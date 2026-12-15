@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/file/tail"
 sidebar_position: 6
 title: "tail"
 source: https://manual.mikrotik.com/docs/cli-reference/file/tail
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## file/tail 
 **Type:** Command
 
-Prints the last lines of a file's contents. With `as-value`, the lines are returned as an array of strings in `lines`. See the [Files](../../../system-information-and-utilities/files/#head-or-tail-a-file) guide.
+Prints the last lines of a file's contents. With `as-value`, the lines are returned as an array of strings in `lines`. See the [Files](/docs/system-information-and-utilities/files#head-or-tail-a-file) guide.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="n" typ="num" unset="1">Number of lines to output from the end of the file. Range: 1..1000. Default: 10.</ArgTableRow>

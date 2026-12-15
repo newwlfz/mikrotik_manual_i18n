@@ -12,7 +12,7 @@ The main difference between the *station* modes is how they process and forward 
 
 If the wireless link does not need layer 2 bridging, as in a routed or MPLS switched network, use `mode=station`. It is the most efficient mode.
 
-Which *station* modes are available depends on the `wireless-protocol` of the wireless network and on the installed package ([`wireless` or `wifi-qcom`](../../#which-section-is-for-my-device)). The applicability matrix shows which modes each protocol supports. A station can connect to an AP even if its mode is not supported for the protocol, but such a connection does not bridge layer 2 traffic as expected.
+Which *station* modes are available depends on the `wireless-protocol` of the wireless network and on the installed package ([`wireless` or `wifi-qcom`](./docs/wireless/#which-section-is-for-my-device)). The applicability matrix shows which modes each protocol supports. A station can connect to an AP even if its mode is not supported for the protocol, but such a connection does not bridge layer 2 traffic as expected.
 
 ## 802.11 limitations for L2 bridging
 

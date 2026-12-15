@@ -7,7 +7,7 @@
 ## interface/wifi/aaa 
 **Type:** Directory
 
-AAA profiles: how an access point talks to RADIUS servers for MAC address authentication and accounting. Assign a profile with `aaa=` on an interface or a configuration profile, or set its parameters inline as `aaa.<parameter>`. In the format parameters, `a` and `A` stand for one hex digit of the client MAC address in lower and upper case, `i` and `I` for one hex digit of the AP interface MAC address, `N` for the interface name and `S` for the SSID. All other characters are used as they are. See [WiFi](../../../../wireless/wifi/).
+AAA profiles: how an access point talks to RADIUS servers for MAC address authentication and accounting. Assign a profile with `aaa=` on an interface or a configuration profile, or set its parameters inline as `aaa.<parameter>`. In the format parameters, `a` and `A` stand for one hex digit of the client MAC address in lower and upper case, `i` and `I` for one hex digit of the AP interface MAC address, `N` for the interface name and `S` for the SSID. All other characters are used as they are. See [WiFi](./docs/wireless/wifi/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The profile is disabled.</ArgTableRow>

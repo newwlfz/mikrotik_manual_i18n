@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/tool/romon"
 title: "romon"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/romon
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## tool/romon 
 **Type:** Settings Directory
 
-Settings of the RoMON (Router Management Overlay Network) service. See the [RoMON](../../../management-tools/romon/) guide.
+Settings of the RoMON (Router Management Overlay Network) service. See the [RoMON](/docs/cli-reference/tool/romon) guide.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="bool">Disable or enable the RoMON feature.</ArgTableRow>

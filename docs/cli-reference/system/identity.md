@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/identity"
 sidebar_position: 12
 title: "identity"
 source: https://manual.mikrotik.com/docs/cli-reference/system/identity
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## system/identity 
 **Type:** Settings Directory
 
-The name of the router. For where it appears and examples, see [Identity](../../../system-information-and-utilities/identity/).
+The name of the router. For where it appears and examples, see [Identity](/docs/cli-reference/system/identity).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string">Name of the router, up to 64 characters; spaces and other characters are allowed, a longer name fails with `could not change identity: too long`. It appears in the CLI prompt and in WinBox, in neighbor discovery, as the SNMP `sysName`, as the host name the DHCP client sends, and as the default SSID of legacy wireless interfaces. SNMP can set it with a community that has write access. Default: MikroTik.</ArgTableRow>

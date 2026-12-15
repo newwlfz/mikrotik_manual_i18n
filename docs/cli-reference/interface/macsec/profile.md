@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/macsec/profile"
 sidebar_position: 2
 title: "profile"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/macsec/profile
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -12,7 +12,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Conditions:** !smips
 **Type:** Directory
 
-Configure MACsec profiles with an ordered cipher-suite list and a key-server election priority, then assign a profile to a MACsec interface. See [MACsec](../../../../bridging-and-switching/macsec/) for key provisioning, cipher selection, and election behavior.
+Configure MACsec profiles with an ordered cipher-suite list and a key-server election priority, then assign a profile to a MACsec interface. See [MACsec](/docs/bridging-and-switching) for key provisioning, cipher selection, and election behavior.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default">Marks the built-in default MACsec profile.</ArgTableRow>

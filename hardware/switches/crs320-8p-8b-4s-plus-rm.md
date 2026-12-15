@@ -2,7 +2,7 @@
 title: "CRS320-8P-8B-4S+RM"
 slug: /crs320-8p-8b-4s-plus-rm
 source: https://manual.mikrotik.com/hardware/crs320-8p-8b-4s-plus-rm
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 ![CRS320-8P-8B-4S+RM](/img/a9bb18c725c83d36.jpg)
@@ -66,9 +66,9 @@ The initial connection has to be done via an Ethernet cable, using **WebFig** in
 
 In case the IP connection is not available, the **WinBox** utility can also be used to connect to the MAC address of the device. This applies only when the device has booted RouterOS.
 
-For recovery purposes, it is possible to boot the device from the network, see the [Reset button](#reset-button).
+For recovery purposes, it is possible to boot the device from the network, see the [Reset button](./hardware/crs320-8p-8b-4s-plus-rm/#reset-button).
 
-The device is equipped with an RJ45 serial port, set by default to 115200 bit/s, 8 data bits, 1 stop bit, no parity. A standard RJ45 to COM cable can be used; the pinout can be found in the [RouterOS documentation](https://mt.lv/help). The Marvell Prestera switch chip features are described in the [Marvell Prestera switch chip features](/docs/bridging-and-switching/marvell-prestera-switch-chip-features) manual.
+The device is equipped with an RJ45 serial port, set by default to 115200 bit/s, 8 data bits, 1 stop bit, no parity. A standard RJ45 to COM cable can be used; the pinout can be found in the [RouterOS documentation](https://mt.lv/help). The Marvell Prestera switch chip features are described in the [Marvell Prestera switch chip features](./docs/bridging-and-switching/marvell-prestera-switch-chip-features/) manual.
 
 ## Power output
 
@@ -181,7 +181,7 @@ Package includes the following accessories that come with the device:
 
 ![CRS320-8P-8B-4S+RM accessories: IEC cord and rackmount ears](/img/185d3677850674bc.webp)
 
-See the [MikroTik wired interface compatibility](/docs/wired-connections/mikrotik-wired-interface-compatibility) table for supported SFP modules.
+See the [MikroTik wired interface compatibility](./docs/wired-connections/mikrotik-wired-interface-compatibility/) table for supported SFP modules.
 
 ## Operating system support
 

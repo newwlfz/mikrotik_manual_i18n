@@ -39,14 +39,14 @@ Action to take if a packet is matched by the rule:
 <ArgTableRow arg="jump-target" typ="enum ()">Name of the target chain to jump to. Applicable only if `action=jump`.</ArgTableRow>
 <ArgTableRow arg="new-packet-mark" typ="enum ()">Sets the new packet mark value.</ArgTableRow>
 <ArgTableRow arg="new-connection-mark" typ="enum ()">Sets the new connection mark value.</ArgTableRow>
-<ArgTableRow arg="new-routing-mark" typ="enum ()">Sets a new `routing-mark` value. In RouterOS v7 routing mark must be created beforehand as a new [Routing table](../../../../user-guides/routing-and-networking-protocols/policy-routing.md)</ArgTableRow>
+<ArgTableRow arg="new-routing-mark" typ="enum ()">Sets a new `routing-mark` value. In RouterOS v7 routing mark must be created beforehand as a new [Routing table](./docs/user-guides/routing-and-networking-protocols/policy-routing.md)</ArgTableRow>
 <ArgTableRow arg="new-mss" typ="alt { mss-action: enum (clamp-to-pmtu) { clamp-to-pmtu:65535 }
 , mss-value: num [40 .. 65534]
  }">Sets a new MSS for a packet. **Important:** Clamp-to-pmtu feature sets the DF bit in the IP header to dynamically discover the PMTU of a path. The host sends all datagrams on that path with the DF bit set until it receives ICMP Destination Unreachable messages with a code meaning "fragmentation needed and DF set". Upon receipt of such a message, the source host reduces its assumed PMTU for the path.</ArgTableRow>
 <ArgTableRow arg="new-dscp" typ="enum (from-priority-to-high-3-bits | from-priority) { from-priority-to-high-3-bits:254, from-priority:255 }">Sets the new DSCP value.</ArgTableRow>
 <ArgTableRow arg="new-priority" typ="alt { new-priority: enum (from-dscp | from-ingress | from-dscp-high-3-bits) { from-dscp:65536, from-ingress:65537, from-dscp-high-3-bits:65538 }
 , new-priority: num [0 .. 63]
- }">Sets a new priority for a packet. This can be the VLAN, WMM, DSCP or MPLS EXP priority [Read more](../../../../bridging-and-switching/user-guides/wmm-and-vlan-priority.md). This property can also be used to set an internal priority.</ArgTableRow>
+ }">Sets a new priority for a packet. This can be the VLAN, WMM, DSCP or MPLS EXP priority [Read more](./docs/bridging-and-switching/user-guides/wmm-and-vlan-priority.md). This property can also be used to set an internal priority.</ArgTableRow>
 <ArgTableRow arg="new-ttl" typ="super { mode: enum (set | increment | decrement) { set:0, increment:1, decrement:2 }
 , [value] :num [0 .. 255]
  }">Sets the new TTL value.</ArgTableRow>

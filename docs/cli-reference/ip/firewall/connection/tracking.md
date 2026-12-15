@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/firewall/connection/tracking"
 sidebar_position: 1
 title: "tracking"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/firewall/connection/tracking
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/firewall/connection/tracking 
 **Type:** Settings Directory
 
-Settings and state of connection tracking. See [Connection tracking](../../../../../firewall-and-quality-of-service/connection-tracking/).
+Settings and state of connection tracking. See [Connection tracking](/docs/firewall-and-quality-of-service/connection-tracking).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="enum (auto | yes | no) { auto:0, yes:1, no:2 }">

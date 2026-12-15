@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/igmp-proxy/interface"
 sidebar_position: 1
 title: "interface"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/igmp-proxy/interface
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## routing/igmp-proxy/interface 
 **Type:** Directory
 
-Configure what interfaces will participate as IGMP proxy interfaces on the router. If an interface is not configured as an IGMP proxy interface, then all IGMP traffic received on it will be ignored. The upstream interface sends IGMPv3 membership reports (IGMPv2 reports while an IGMPv2 querier is present upstream). The downstream interfaces are IGMP queriers and send IGMPv2 queries. See the [IGMP Proxy](../../../../user-guides/routing-and-networking-protocols/multicast/igmp-proxy/) page.
+Configure what interfaces will participate as IGMP proxy interfaces on the router. If an interface is not configured as an IGMP proxy interface, then all IGMP traffic received on it will be ignored. The upstream interface sends IGMPv3 membership reports (IGMPv2 reports while an IGMPv2 querier is present upstream). The downstream interfaces are IGMP queriers and send IGMPv2 queries. See the [IGMP Proxy](/docs/user-guides/routing-and-networking-protocols/multicast) page.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

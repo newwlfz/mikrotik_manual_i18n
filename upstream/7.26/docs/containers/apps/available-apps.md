@@ -4,11 +4,11 @@
 
 # List of available Apps
 
-This page lists the apps of the RouterOS [Apps](../) catalog. The router shows only the apps that support its CPU architecture, so the list in `/app` is shorter on some devices. The architecture of a device is shown as `architecture-name` in `/system/resource`. To see the catalog on your router, run `/app/print`.
+This page lists the apps of the RouterOS [Apps](./docs/containers/apps/) catalog. The router shows only the apps that support its CPU architecture, so the list in `/app` is shorter on some devices. The architecture of a device is shown as `architecture-name` in `/system/resource`. To see the catalog on your router, run `/app/print`.
 
 | App | Description | Architectures |
 | --- | --- | --- |
-| homeassistant-thread | Home Assistant with Matter and Thread support for hAP be³ Media. Previously named `ha-otbr-matter`. See [Pair Claire with Home Assistant](../../user-guides/claire-homeassistant/). | arm64, x86 |
+| homeassistant-thread | Home Assistant with Matter and Thread support for hAP be³ Media. Previously named `ha-otbr-matter`. See [Pair Claire with Home Assistant](./docs/containers/user-guides/claire-homeassistant/). | arm64, x86 |
 | backrest | Web-based backup solution with support for local and cloud storage backends | arm, arm64, x86 |
 | birdnet-go | Realtime BirdNET soundscape analyzer | arm64, x86 |
 | caddy | Caddy 2 is a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go. | arm, arm64, x86 |

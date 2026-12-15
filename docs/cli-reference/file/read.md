@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/file/read"
 sidebar_position: 3
 title: "read"
 source: https://manual.mikrotik.com/docs/cli-reference/file/read
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## file/read 
 **Type:** Command
 
-Reads a chunk of a file's contents and returns it as a string in `data`. Works with files of any size, unlike the `contents` property, which is limited to just under 60 KiB. See the [Files](../../../system-information-and-utilities/files/#read-file-contents) guide.
+Reads a chunk of a file's contents and returns it as a string in `data`. Works with files of any size, unlike the `contents` property, which is limited to just under 60 KiB. See the [Files](/docs/system-information-and-utilities/files#read-file-contents) guide.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="file" typ="file">Name of the file to read.</ArgTableRow>

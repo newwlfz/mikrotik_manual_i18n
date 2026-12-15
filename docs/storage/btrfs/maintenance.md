@@ -8,7 +8,7 @@ tags:
   - 'raid'
   - 'maintenance'
 source: https://manual.mikrotik.com/docs/storage/btrfs/maintenance
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Similar to other feature-rich filesystems, Btrfs needs periodic maintenance. This page covers the routine tasks relevant to Btrfs.
@@ -29,7 +29,7 @@ The interval of how often to run scrubbing is going to depend on each use case. 
 
 - Summary: Used to detect and correct data corruption
 - Recommended interval: 1 week
-- [Working example](/docs/storage/raid#monitor-the-array-with-the-braid-scripts)
+- [Working example](/docs/storage/btrfs/raid#monitor-the-array-with-the-braid-scripts)
 
 Example command:
 
@@ -55,7 +55,7 @@ In case you want to run balancing commands separately, you should use `data-usag
 - Summary: Used to restore free space and improve performance.
 - Recommended interval: twice a month.
 - Recommended `data-usage`: 50.
-- [Working example](/docs/storage/raid#monitor-the-array-with-the-braid-scripts).
+- [Working example](/docs/storage/btrfs/raid#monitor-the-array-with-the-braid-scripts).
 
 Example command:
 

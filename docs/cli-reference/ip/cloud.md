@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/cloud"
 title: "cloud"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/cloud
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/cloud 
 **Type:** Settings Directory
 
-Settings of the MikroTik cloud services: the DDNS name, the time update at startup and Back To Home. The router sends its requests to `cloud2.mikrotik.com` on UDP port 15252. For an overview and examples, see [Cloud](../../../network-management/cloud/) and [Back To Home](../../../network-management/cloud/back-to-home/).
+Settings of the MikroTik cloud services: the DDNS name, the time update at startup and Back To Home. The router sends its requests to `cloud2.mikrotik.com` on UDP port 15252. For an overview and examples, see [Cloud](/docs/cli-reference/ip/cloud) and [Back To Home](/docs/network-management/cloud/back-to-home).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="ddns-enabled" typ="enum (auto | yes)">

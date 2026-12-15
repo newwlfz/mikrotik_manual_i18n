@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/l3hw-settings/advanced/mon
 sidebar_position: 1
 title: "monitor"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/l3hw-settings/advanced/monitor
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -12,7 +12,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Syscap:** rbswitch and crs_prestera
 **Type:** Command
 
-An enhanced version of [Monitor](/docs/cli-reference/interface/ethernet/switch/l3hw-settings/monitor) with extra telemetry data for advanced users. Advanced Monitor contains all data from the basic monitor as well.
+An enhanced version of [Monitor](/docs/cli-reference/interface/ethernet/switch/l3hw-settings/advanced/monitor) with extra telemetry data for advanced users. Advanced Monitor contains all data from the basic monitor as well.
 
 ```ros
 /interface/ethernet/switch/l3hw-settings/advanced> monitor once

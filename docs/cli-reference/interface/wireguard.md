@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/wireguard"
 title: "wireguard"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireguard
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/wireguard 
 **Type:** Directory
 
-[WireGuard](../../../virtual-private-networks/wireguard/) creates encrypted IP tunnels between peers identified by public keys.
+[WireGuard](/docs/cli-reference/interface/wireguard) creates encrypted IP tunnels between peers identified by public keys.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>

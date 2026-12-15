@@ -2,7 +2,7 @@
 title: "MANTBox 52 15s"
 slug: /mantbox-52-15s
 source: https://manual.mikrotik.com/hardware/mantbox-52-15s
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 ![MANTBox 52 15s](/img/21d1564b6a37c38a.webp)
@@ -105,7 +105,7 @@ The package includes the following accessories that come with the device:
 - Fastening set K-41;
 - Gigabit POE injector cable with shielded connector;
 - Mounting bracket.
-Please see the [MikroTik SFP module compatibility table](/docs/wired-connections/mikrotik-wired-interface-compatibility).
+Please see the [MikroTik SFP module compatibility table](./docs/wired-connections/mikrotik-wired-interface-compatibility/).
 
 ## Operating system support
 

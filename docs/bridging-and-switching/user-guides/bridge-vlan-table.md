@@ -7,7 +7,7 @@ tags:
   - 'bridge-vlan-filtering'
   - 'vlan'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 ---
@@ -44,7 +44,7 @@ Before explaining bridge VLAN filtering in-depth, you should understand a few ba
 
 ---
 
-For the configuration of a trunk port and access ports without the explanations, see [VLAN Example: Trunk and Access Ports](/docs/user-guides#vlan-example-trunk-and-access-ports). This section builds such a setup step by step and explains the caveats along the way.
+For the configuration of a trunk port and access ports without the explanations, see [VLAN Example: Trunk and Access Ports](/docs/bridging-and-switching#vlan-example-trunk-and-access-ports). This section builds such a setup step by step and explains the caveats along the way.
 
 Below you can find a very common diagram for a very typical type of setup that consists of a trunk port and multiple access ports:
 

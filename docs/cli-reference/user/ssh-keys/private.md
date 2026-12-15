@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/user/ssh-keys/private"
 title: "private"
 source: https://manual.mikrotik.com/docs/cli-reference/user/ssh-keys/private
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## user/ssh-keys/private 
 **Type:** Directory
 
-Private SSH keys that identify the router in outgoing SSH connections to other devices, for example with [`/system/ssh`](/docs/cli-reference/system/ssh) or [`/tool/fetch`](/docs/cli-reference/tool/fetch). All properties are read-only; keys are added with [`/user/ssh-keys/private/import`](/docs/cli-reference/user/ssh-keys/import). See [User](../../../../authentication-authorization-accounting/user/) for the full guide.
+Private SSH keys that identify the router in outgoing SSH connections to other devices, for example with [`/system/ssh`](/docs/cli-reference/system/ssh) or [`/tool/fetch`](/docs/cli-reference/tool/fetch). All properties are read-only; keys are added with [`/user/ssh-keys/private/import`](/docs/cli-reference/user/ssh-keys/private/import). See [User](/docs/authentication-authorization-accounting) for the full guide.
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="user" typ="enum">System user that owns the key.</ArgTableRow>

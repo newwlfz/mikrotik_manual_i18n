@@ -7,7 +7,7 @@
 ## ip/vrf 
 **Type:** Directory
 
-Virtual Routing and Forwarding instances. Each VRF has a dynamic routing table and a virtual interface of type `vrf` with the VRF's name. The connected routes of its interfaces go to that table. An interface belongs to the first entry, from the top, that lists it. New entries are added at the top, and the built-in `main` entry is always the last one. See [VRF](../../../user-guides/routing-and-networking-protocols/vrf/).
+Virtual Routing and Forwarding instances. Each VRF has a dynamic routing table and a virtual interface of type `vrf` with the VRF's name. The connected routes of its interfaces go to that table. An interface belongs to the first entry, from the top, that lists it. New entries are added at the top, and the built-in `main` entry is always the last one. See [VRF](./docs/user-guides/routing-and-networking-protocols/vrf/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The VRF is disabled. Its routing table is removed, and its interfaces belong to the next entry that lists them.</ArgTableRow>

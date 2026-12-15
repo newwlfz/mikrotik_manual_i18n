@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/flat-snoop"
 sidebar_position: 11
 title: "flat-snoop"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/flat-snoop
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/wifi/flat-snoop 
 **Type:** Command
 
-Surveys APs and stations: monitors frequency usage and shows which devices use each frequency. It gives more detail about nearby APs than `scan`, and an overview of station and AP counts per frequency. Takes the interface as the first argument, and `duration` and `freeze-frame-interval` (default 1s). See [WiFi](../../../../wireless/wifi/).
+Surveys APs and stations: monitors frequency usage and shows which devices use each frequency. It gives more detail about nearby APs than `scan`, and an overview of station and AP counts per frequency. Takes the interface as the first argument, and `duration` and `freeze-frame-interval` (default 1s). See [WiFi](/docs/cli-reference/interface/wireless).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="M" typ="mikrotik-oui"></ArgTableRow>

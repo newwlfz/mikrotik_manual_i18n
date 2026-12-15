@@ -7,7 +7,7 @@
 Ethernet Virtual Private Network (EVPN) extends Layer 2 networks between sites or racks over a routed IP network.
 BGP is the control plane: the routers exchange the MAC addresses of the hosts behind them and the addresses of their
 tunnel endpoints in BGP updates, instead of learning them from flooded traffic. RouterOS carries the Ethernet frames
-in [VXLAN](../../../../bridging-and-switching/vxlan/).
+in [VXLAN](./docs/bridging-and-switching/vxlan/).
 
 [RFC 7432](https://www.rfc-editor.org/rfc/rfc7432) defines EVPN with BGP as the control plane for an MPLS data
 plane. [RFC 8365](https://www.rfc-editor.org/rfc/rfc8365) adds other data planes, VXLAN among them, and describes
@@ -32,11 +32,11 @@ The terms used on this page:
 - NVE (Network Virtualization Edge): the provider edge (PE) router of an NVO that encapsulates and decapsulates the
   VPN traffic. With VXLAN, the NVE is the VTEP (VXLAN tunnel endpoint).
 - VNI: the VXLAN network identifier of a Layer 2 segment.
-- EVI: an EVPN instance. In RouterOS, an entry in [`/routing/bgp/evpn`](../../../../cli-reference/routing/bgp/evpn/)
+- EVI: an EVPN instance. In RouterOS, an entry in [`/routing/bgp/evpn`](./docs/cli-reference/routing/bgp/evpn/)
   with its VNIs.
-- RD: the [route distinguisher](../../route-distinguisher-and-route-target/#route-distinguisher), a 64-bit value
+- RD: the [route distinguisher](./docs/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target/#route-distinguisher), a 64-bit value
   that makes the routes of each leaf and instance unique.
-- RT: the [route target](../../route-distinguisher-and-route-target/#route-targets), an extended BGP community that
+- RT: the [route target](./docs/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target/#route-targets), an extended BGP community that
   decides which instance imports a route.
 - MAC-VRF: the table of MAC addresses of one EVPN instance on a PE (VTEP).
 - BUM: broadcast, unknown unicast and multicast traffic, the multi-destination traffic of a Layer 2 segment.
@@ -84,7 +84,7 @@ Host1 has the address 192.168.10.11/24 and Host2 192.168.10.12/24, both untagged
 ### Underlay configuration
 
 The underlay routes the loopback addresses that the BGP sessions and the VXLAN tunnels use. It can be eBGP,
-[OSPF](../ospf/), IS-IS or static routes. The example uses OSPF.
+[OSPF](./docs/user-guides/routing-and-networking-protocols/unicast/ospf/), IS-IS or static routes. The example uses OSPF.
 
 Spine:
 
@@ -146,15 +146,15 @@ DAo 192.0.2.10/32  172.16.1.1%ether2  main                110
 
 ### BGP EVPN overlay
 
-The overlay is [multihop](../../../../cli-reference/routing/bgp/connection/#multihop) eBGP between the loopback
-addresses, with the EVPN address family only (see [BGP](../bgp/understanding-bgp/) and
-[peering sessions](../bgp/peering-sessions/)).
+The overlay is [multihop](./docs/cli-reference/routing/bgp/connection/#multihop) eBGP between the loopback
+addresses, with the EVPN address family only (see [BGP](./docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/) and
+[peering sessions](./docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/)).
 
-On the spine, a [template](../../../../cli-reference/routing/bgp/template/) holds the common settings, and one
-[connection](../../../../cli-reference/routing/bgp/connection/) listens on the whole loopback range. The spine accepts
+On the spine, a [template](./docs/cli-reference/routing/bgp/template/) holds the common settings, and one
+[connection](./docs/cli-reference/routing/bgp/connection/) listens on the whole loopback range. The spine accepts
 a new leaf from that range without a configuration change, whatever AS number the leaf uses.
 
-Set [`nexthop-choice`](../../../../cli-reference/routing/bgp/connection/#nexthop-choice) to `propagate` on an eBGP
+Set [`nexthop-choice`](./docs/cli-reference/routing/bgp/connection/#nexthop-choice) to `propagate` on an eBGP
 spine. Otherwise the spine sets itself as the next hop of the routes it passes on, and the leaves send the VXLAN
 traffic for remote MAC addresses to the spine, which has no VTEP and drops it. A spine of another vendor needs its
 setting that keeps the next hop of the EVPN routes unchanged. With an iBGP overlay the spine is a
@@ -195,7 +195,7 @@ add name=to-spine instance=evpn-overlay afi=evpn multihop=yes \
 ```
 
 Set `router-id` in the BGP instance: the automatic route distinguishers are made from it. Check the
-[session](../../../../cli-reference/routing/bgp/session/) on Leaf1:
+[session](./docs/cli-reference/routing/bgp/session/) on Leaf1:
 
 ```text
 [admin@MikroTik] > /routing/bgp/session/print
@@ -216,7 +216,7 @@ Each leaf has a VLAN-aware bridge with the host port in VLAN 10 and a VXLAN inte
 loopback address, the same address the BGP session uses.
 
 Set `learning=no` on VXLAN interfaces that EVPN controls: the MAC addresses behind the other leaves come from EVPN
-routes. The [`/routing/bgp/evpn`](../../../../cli-reference/routing/bgp/evpn/) entry links the BGP instance to the
+routes. The [`/routing/bgp/evpn`](./docs/cli-reference/routing/bgp/evpn/) entry links the BGP instance to the
 VNI. EVPN controls the VXLAN interface with the same VNI. A VXLAN interface whose VNI is in no EVPN entry gets no
 VTEPs from EVPN.
 
@@ -478,7 +478,7 @@ Ab [192.0.2.2:100]imet:1020|192.0.2.2           192.0.2.2  evpn   20  40  30
 
 A host can connect to two leaves with one LACP link aggregation, one link to each leaf (EVPN multihoming, also
 called ESI-LAG or EVPN-LAG). Each leaf puts its link in an `802.3ad`
-[bond](../../../../cli-reference/interface/bonding/) with the same `esi`. Give both bonds the same
+[bond](./docs/cli-reference/interface/bonding/) with the same `esi`. Give both bonds the same
 `lacp-system-id` as well, so that both leaves use the same LACP system ID towards the host. RouterOS accepts `esi`
 only on bonds in `802.3ad` mode.
 
@@ -496,7 +496,7 @@ The leaves find each other from the Ethernet segment routes and elect a designat
 the segment. The DF of a VLAN is the leaf at position
 `<VLAN ID> mod <number of leaves>` in the list of the segment's leaves ordered by VTEP address (counted from 0): with
 two leaves, the leaf with the lower address is the DF for even VLAN IDs, the other leaf for odd ones. The
-[`/routing/bgp/evpn/esi`](../../../../cli-reference/routing/bgp/evpn/esi/) menu shows the segment, the other leaf and the
+[`/routing/bgp/evpn/esi`](./docs/cli-reference/routing/bgp/evpn/esi/) menu shows the segment, the other leaf and the
 role per VLAN.
 
 Leaf1:
@@ -1105,7 +1105,7 @@ Ab [203.0.255.134:1010]ad:0|00:00:00:00:00:00:03:33:33:33           203.0.255.13
 
 ### EVPN routes in the routing table
 
-RouterOS shows local and received EVPN routes in [`/routing/route`](../../../../cli-reference/routing/route/) with
+RouterOS shows local and received EVPN routes in [`/routing/route`](./docs/cli-reference/routing/route/) with
 `afi=evpn`. Local routes have the `e` (EVPN) flag and distance 200. Routes received over eBGP have distance 20, over
 iBGP distance 200.
 
@@ -1140,4 +1140,4 @@ VXLAN adds an outer Ethernet, IP, UDP and VXLAN header to every frame (50 bytes 
 underlay MTU of 1500, ping packets of 1450 bytes with `do-not-fragment` pass between the hosts, packets of
 1500 bytes do not. Raise the underlay MTU, or lower the host MTU, when the hosts send full-size frames.
 
-All EVPN properties are in the [`/routing/bgp/evpn`](../../../../cli-reference/routing/bgp/evpn/) CLI reference.
+All EVPN properties are in the [`/routing/bgp/evpn`](./docs/cli-reference/routing/bgp/evpn/) CLI reference.

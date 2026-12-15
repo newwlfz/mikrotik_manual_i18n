@@ -9,7 +9,7 @@ information between autonomous systems: which prefixes can be reached through wh
 autonomous systems. BGP is a path-vector protocol. It does not describe the network topology, so it suits
 routing between autonomous systems, routing policy, and special cases such as route servers and
 informational feeds. Inside one network, an interior gateway protocol (IGP) such as
-[OSPF](../../ospf/) finds the paths between the routers, and BGP often runs on top of it.
+[OSPF](./docs/user-guides/routing-and-networking-protocols/unicast/ospf/) finds the paths between the routers, and BGP often runs on top of it.
 
 :::note
 BGP is not available on SMIPS devices (hAP lite, hAP lite TC and hAP mini).
@@ -26,7 +26,7 @@ BGP is not available on SMIPS devices (hAP lite, hAP lite TC and hAP mini).
 - **Path attributes**: information carried with a route (AS path, next hop, origin, local preference,
   MED, communities and others). Routing policy reads and changes them.
 - **Routing policy**: the rules that decide which routes a router accepts and advertises, and which of
-  several paths it prefers. In RouterOS, [routing filters](../../../route-selection-and-filtering/) hold the
+  several paths it prefers. In RouterOS, [routing filters](./docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering/) hold the
   policy.
 - **NLRI** (Network Layer Reachability Information): the prefixes carried in a BGP update.
 - **IGP** (interior gateway protocol): a routing protocol inside an AS, such as OSPF or IS-IS.
@@ -68,26 +68,26 @@ handled differently on eBGP and iBGP sessions: for example, LOCAL_PREF is sent o
 
 | Menu | What it holds |
 | :-- | :-- |
-| [`/routing/bgp/instance`](../../../../../cli-reference/routing/bgp/instance/) | The BGP speaker: AS number, router ID, best-path settings. |
-| [`/routing/bgp/connection`](../../../../../cli-reference/routing/bgp/connection/) | The peers: address, role, address families, filters, what to advertise. |
-| [`/routing/bgp/template`](../../../../../cli-reference/routing/bgp/template/) | Parameters that several connections share. |
-| [`/routing/bgp/session`](../../../../../cli-reference/routing/bgp/session/) | Read-only state of each session, and commands to stop, clear and refresh sessions. |
-| [`/routing/bgp/advertisements`](../../../../../cli-reference/routing/bgp/advertisements/) | Read-only list of the routes the router sends to each peer. |
+| [`/routing/bgp/instance`](./docs/cli-reference/routing/bgp/instance/) | The BGP speaker: AS number, router ID, best-path settings. |
+| [`/routing/bgp/connection`](./docs/cli-reference/routing/bgp/connection/) | The peers: address, role, address families, filters, what to advertise. |
+| [`/routing/bgp/template`](./docs/cli-reference/routing/bgp/template/) | Parameters that several connections share. |
+| [`/routing/bgp/session`](./docs/cli-reference/routing/bgp/session/) | Read-only state of each session, and commands to stop, clear and refresh sessions. |
+| [`/routing/bgp/advertisements`](./docs/cli-reference/routing/bgp/advertisements/) | Read-only list of the routes the router sends to each peer. |
 
-The [Peering sessions](../peering-sessions/) page shows how to configure them. BGP-based VPN services have
-their own menus: [L3VPN](../../../vrf/) in `/routing/bgp/vpn`, [EVPN](../../evpn/) in `/routing/bgp/evpn`
-and [VPLS](../../../mpls/vpls/) in `/routing/bgp/vpls`.
+The [Peering sessions](./docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/) page shows how to configure them. BGP-based VPN services have
+their own menus: [L3VPN](./docs/user-guides/routing-and-networking-protocols/vrf/) in `/routing/bgp/vpn`, [EVPN](./docs/user-guides/routing-and-networking-protocols/unicast/evpn/) in `/routing/bgp/evpn`
+and [VPLS](./docs/user-guides/routing-and-networking-protocols/mpls/vpls/) in `/routing/bgp/vpls`.
 
 ## Route origin
 
 The router that first advertises a route into BGP sets its ORIGIN attribute. There are three values:
 
 - `igp` (0): the route came from inside the AS. RouterOS sets it on networks advertised with the
-  connection's [`output.network`](../../../../../cli-reference/routing/bgp/connection/#output.network)
+  connection's [`output.network`](./docs/cli-reference/routing/bgp/connection/#output.network)
   address list.
 - `egp` (1): the route came from the historic EGP protocol.
 - `incomplete` (2): the origin is unknown. RouterOS sets it on routes advertised with
-  [`output.redistribute`](../../../../../cli-reference/routing/bgp/connection/#output.redistribute), for
+  [`output.redistribute`](./docs/cli-reference/routing/bgp/connection/#output.redistribute), for
   example redistributed connected routes.
 
 A routing filter can change the value with `set bgp-origin`.
@@ -101,10 +101,10 @@ lower distance exists. By default, BGP advertises the active route to its peers.
 Only valid routes take part. A route is not used when:
 
 - Its next hop is not reachable (the route shows the `U` unreachable flag). See
-  [Nexthop selection](../nexthop-selection/).
+  [Nexthop selection](./docs/user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection/).
 - Its AS path contains the AS number of the receiving router, unless
-  [`input.allow-as`](../../../../../cli-reference/routing/bgp/connection/#input.allow-as) allows it.
-- An input [routing filter](../../../route-selection-and-filtering/) rejects it.
+  [`input.allow-as`](./docs/cli-reference/routing/bgp/connection/#input.allow-as) allows it.
+- An input [routing filter](./docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering/) rejects it.
 
 BGP compares the valid paths of one BGP instance step by step. The first step where the paths differ
 decides:
@@ -114,22 +114,22 @@ decides:
 2. Prefer the path with the highest LOCAL_PREF. LOCAL_PREF is used only within an AS. A path without
    LOCAL_PREF counts as 100.
 3. Prefer the path with the shortest AS_PATH. This step is skipped when
-   [`ignore-as-path-len`](../../../../../cli-reference/routing/bgp/instance/#ignore-as-path-len) is set to
+   [`ignore-as-path-len`](./docs/cli-reference/routing/bgp/instance/#ignore-as-path-len) is set to
    `yes` on the instance. Each AS_SET counts as 1, whatever its size. AS_CONFED_SEQUENCE and AS_CONFED_SET
    are not counted.
 4. Prefer the path with the lowest ORIGIN: `igp` before `egp`, `egp` before `incomplete`.
 5. Prefer the path with the lowest multi-exit discriminator (MED). By default the router compares MED only
    between paths from the same neighboring AS (the leftmost AS in the path). With
-   [`always-compare-med`](../../../../../cli-reference/routing/bgp/instance/#always-compare-med) set to
+   [`always-compare-med`](./docs/cli-reference/routing/bgp/instance/#always-compare-med) set to
    `yes`, it compares the MED of all paths. Confederations are not considered when determining the
    neighboring AS. A path without MED counts as MED 0.
 6. Prefer eBGP paths over iBGP paths.
-7. When [`multipath`](../../../../../cli-reference/routing/bgp/instance/#multipath) is set on the instance,
+7. When [`multipath`](./docs/cli-reference/routing/bgp/instance/#multipath) is set on the instance,
    stop here: the paths that are still equal are all installed as
-   [ECMP](../../../routing-decision/#multipath-ecmp-routes) routes, up to the configured number.
+   [ECMP](./docs/user-guides/routing-and-networking-protocols/routing-decision/#multipath-ecmp-routes) routes, up to the configured number.
 8. Prefer the path with the lowest IGP metric to the next hop.
 9. Prefer the path from the BGP router with the lowest
-   [router ID](../../../../../cli-reference/routing/bgp/instance/#router-id). When a route carries the
+   [router ID](./docs/cli-reference/routing/bgp/instance/#router-id). When a route carries the
    ORIGINATOR_ID attribute, ORIGINATOR_ID is used instead of the router ID.
 10. Prefer the path with the shortest route reflection CLUSTER_LIST. A route without a cluster list counts as
     length 0.
@@ -138,19 +138,19 @@ decides:
 The installed path has the `A` (active) flag in the routing table; the other paths are candidates.
 `/routing/route/print detail where dst-address=<prefix>` shows the attributes the steps compare
 (`bgp.weight`, `.local-pref`, `.as-path`, `.origin`, `.med`). The
-[Route selection and filtering](../../../route-selection-and-filtering/) page shows how to change the
+[Route selection and filtering](./docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering/) page shows how to change the
 attributes with input filters and how to advertise other paths than the best one.
 
 ## Multiple instances
 
-A router can run more than one BGP instance in [`/routing/bgp/instance`](../../../../../cli-reference/routing/bgp/instance/),
+A router can run more than one BGP instance in [`/routing/bgp/instance`](./docs/cli-reference/routing/bgp/instance/),
 for example a separate instance for a VPN service. Two things work per instance:
 
 - Best-path selection compares only the paths of one instance. Paths for the same prefix from two instances
-  are compared by the general [route selection](../../../routing-decision/#route-selection): the lower distance
+  are compared by the general [route selection](./docs/user-guides/routing-and-networking-protocols/routing-decision/#route-selection): the lower distance
   wins, and with equal distances both are installed as ECMP routes.
 - A connection advertises the routes of its own instance. BGP routes received by another instance are not
-  sent, unless the connection has [`output.redistribute`](../../../../../cli-reference/routing/bgp/connection/#output.redistribute)
+  sent, unless the connection has [`output.redistribute`](./docs/cli-reference/routing/bgp/connection/#output.redistribute)
   set to `bgp`.
 
 ## Supported standards

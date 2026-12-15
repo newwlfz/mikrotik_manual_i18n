@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/cloud/back-to-home-user"
 title: "back-to-home-user"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/cloud/back-to-home-user
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Syscap:** cloud-vpn
 **Type:** Directory
 
-Back To Home users. Each user is a WireGuard client of the `back-to-home-vpn` interface with its own keys and addresses, and the router adds a dynamic peer for it. The Back To Home app creates a user for each tunnel it sets up: `name` is the model identifier of the phone, for example `iPhone18,1`, and the comment is the tunnel name shown in the app. Several users can have the same name. [`show-client-config`](/docs/cli-reference/ip/cloud/back-to-home-user/show-client-config) prints the client configuration of a user. Users can only be added while Back To Home runs (`vpn-status: running`); otherwise, `add` fails with `back-to-home vpn not enabled`. Revoking Back To Home (`back-to-home-vpn=revoked-and-disabled` in [`/ip/cloud`](/docs/cli-reference/ip)) deletes all users. For an overview, see [Back To Home](../../../../network-management/cloud/back-to-home/).
+Back To Home users. Each user is a WireGuard client of the `back-to-home-vpn` interface with its own keys and addresses, and the router adds a dynamic peer for it. The Back To Home app creates a user for each tunnel it sets up: `name` is the model identifier of the phone, for example `iPhone18,1`, and the comment is the tunnel name shown in the app. Several users can have the same name. [`show-client-config`](/docs/cli-reference/ip/cloud/back-to-home-user/show-client-config) prints the client configuration of a user. Users can only be added while Back To Home runs (`vpn-status: running`); otherwise, `add` fails with `back-to-home vpn not enabled`. Revoking Back To Home (`back-to-home-vpn=revoked-and-disabled` in [`/ip/cloud`](/docs/cli-reference/ip/cloud/docs/cli-reference/ip/cloud)) deletes all users. For an overview, see [Back To Home](/docs/network-management/cloud/back-to-home).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The user is disabled.</ArgTableRow>

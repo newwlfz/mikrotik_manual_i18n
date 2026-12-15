@@ -8,7 +8,7 @@ tags:
   - 'firewall'
   - 'fasttrack'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Connection tracking records the logical connections that pass through the router or end at it, and relates each packet to its connection. The stateful firewall and NAT are built on it:
@@ -43,7 +43,7 @@ Each entry is one connection. The command lists the connections that the host 19
 - The `A` (assured) flag is set on a TCP connection after the handshake, and on a UDP connection that has become a stream.
 - The `C` (confirmed) flag shows that the first packet of the connection has left the router.
 - The `s` and `d` flags show that the router applies source or destination NAT to the connection.
-- The `E` (expected) flag marks a connection that a connection helper created for a related connection, and the `h` (uses-helper) flag marks a connection that a helper handles. The `D` (dying) flag marks an entry that is being removed. The `F` (fasttrack) flag is described under [FastTrack](#fasttrack).
+- The `E` (expected) flag marks a connection that a connection helper created for a related connection, and the `h` (uses-helper) flag marks a connection that a helper handles. The `D` (dying) flag marks an entry that is being removed. The `F` (fasttrack) flag is described under [FastTrack](/docs/firewall-and-quality-of-service/connection-tracking#fasttrack).
 - `TCP-STATE` is the state of a TCP connection, for example `established`, or `time-wait` for a connection that is closed.
 - `TIMEOUT` is the time after which the router removes the entry if it sees no more packets of the connection.
 
@@ -74,7 +74,7 @@ The IPv6 connections are in the `/ipv6/firewall/connection` menu, with the same 
 /ipv6/firewall/connection/print
 ```
 
-All flags and properties are described in the CLI reference of [`/ip/firewall/connection`](../../cli-reference/ip/firewall/connection/) and [`/ipv6/firewall/connection`](../../cli-reference/ipv6/firewall/connection/).
+All flags and properties are described in the CLI reference of [`/ip/firewall/connection`](/docs/cli-reference/ip/firewall/connection) and [`/ipv6/firewall/connection`](/docs/cli-reference/ipv6/firewall/connection).
 
 ## Remove connections
 
@@ -217,7 +217,7 @@ With `enabled=no`, the router keeps no connection list, and the firewall feature
 
 `max-entries` is the number of connections that the list can hold. It depends on the amount of RAM. The router does not reserve the memory for all entries when it starts: the list grows when needed while free RAM is available, up to 1048576 entries. `total-entries` is the number of connections in the list now.
 
-All settings are described in the CLI reference of [`/ip/firewall/connection/tracking`](../../cli-reference/ip/firewall/connection/tracking/).
+All settings are described in the CLI reference of [`/ip/firewall/connection/tracking`](/docs/cli-reference/ip/firewall/connection/tracking).
 
 ## Features that need connection tracking
 

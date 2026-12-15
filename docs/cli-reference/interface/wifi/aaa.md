@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/aaa"
 sidebar_position: 1
 title: "aaa"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/aaa
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/wifi/aaa 
 **Type:** Directory
 
-AAA profiles: how an access point talks to RADIUS servers for MAC address authentication and accounting. Assign a profile with `aaa=` on an interface or a configuration profile, or set its parameters inline as `aaa.<parameter>`. In the format parameters, `a` and `A` stand for one hex digit of the client MAC address in lower and upper case, `i` and `I` for one hex digit of the AP interface MAC address, `N` for the interface name and `S` for the SSID. All other characters are used as they are. See [WiFi](../../../../wireless/wifi/).
+AAA profiles: how an access point talks to RADIUS servers for MAC address authentication and accounting. Assign a profile with `aaa=` on an interface or a configuration profile, or set its parameters inline as `aaa.<parameter>`. In the format parameters, `a` and `A` stand for one hex digit of the client MAC address in lower and upper case, `i` and `I` for one hex digit of the AP interface MAC address, `N` for the interface name and `S` for the SSID. All other characters are used as they are. See [WiFi](/docs/cli-reference/interface/wireless).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The profile is disabled.</ArgTableRow>

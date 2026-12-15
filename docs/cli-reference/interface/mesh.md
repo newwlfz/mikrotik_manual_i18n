@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/mesh"
 title: "mesh"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/mesh
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/mesh 
 **Type:** Directory
 
-HWMP+ mesh interfaces. See [HWMP+ mesh](../../../wireless/abgn/hwmpplus-mesh/).
+HWMP+ mesh interfaces. See [HWMP+ mesh](/docs/wireless/abgn/hwmpplus-mesh).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

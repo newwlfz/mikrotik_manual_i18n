@@ -7,12 +7,12 @@ tags:
   - 'ppp'
   - 'ipsec'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 The Layer Two Tunneling Protocol (L2TP, [RFC 2661](https://tools.ietf.org/html/rfc2661)) carries a PPP link over an IP network. RouterOS uses it in two ways:
 
-- An L2TP server gives remote users and remote routers a PPP connection into the network. The users and their settings are in the PPP user database or on a RADIUS server: see [PPP AAA](../../authentication-authorization-accounting/ppp-aaa/).
+- An L2TP server gives remote users and remote routers a PPP connection into the network. The users and their settings are in the PPP user database or on a RADIUS server: see [PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa).
 - L2TP Ether connects two sites at layer 2: it carries Ethernet frames with L2TPv3 ([RFC 3931](https://tools.ietf.org/html/rfc3931)).
 
 L2TP runs over IPv4 and IPv6. It uses UDP port 1701 for both the control and the data packets, so it passes most firewalls and NAT.
@@ -128,7 +128,7 @@ All three rules are needed: the client connects only when the last one is in pla
 
 For L2TP without IPsec, one rule accepts UDP port 1701, without `ipsec-policy`.
 
-A connected user can reach the devices of the LAN, but not the services of the router. [PPP AAA](../../authentication-authorization-accounting/ppp-aaa/) shows how to limit what the users reach.
+A connected user can reach the devices of the LAN, but not the services of the router. [PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa) shows how to limit what the users reach.
 
 ## Connect a branch office
 
@@ -234,7 +234,7 @@ Add the interface to the LAN bridge on each side (`l2tp-ether1` on the active si
 - The MTU of the interface is 1450 bytes. Check that the bridge and the devices behind it can work with this MTU.
 - `l2tp-proto-version=l2tpv3-ip` on the active side carries the tunnel directly over IP and not over UDP.
 - `use-ipsec` and `ipsec-secret` protect the tunnel in the same way as for an L2TP client, and the firewall rules for L2TP with IPsec apply. On the passive side, these settings and the cookie and digest settings are in `/interface/l2tp-server/server`, not in the interface.
-- A static tunnel without a control connection is also possible: `unmanaged-mode` with the tunnel IDs, session IDs and cookies set by hand. See the [CLI reference](../../cli-reference/interface/l2tp-ether/).
+- A static tunnel without a control connection is also possible: `unmanaged-mode` with the tunnel IDs, session IDs and cookies set by hand. See the [CLI reference](/docs/cli-reference/interface/l2tp-ether).
 
 ### Dynamic interfaces on the passive side
 
@@ -274,7 +274,7 @@ Log the `l2tp` topic on the passive side to see why a tunnel does not come up:
 
 ## Read more
 
-- [`/interface/l2tp-server/server`](../../cli-reference/interface/l2tp-server/server/), [`/interface/l2tp-server`](../../cli-reference/interface/l2tp-server/), [`/interface/l2tp-client`](../../cli-reference/interface/l2tp-client/), [`/interface/l2tp-ether`](../../cli-reference/interface/l2tp-ether/)
-- [PPP AAA](../../authentication-authorization-accounting/ppp-aaa/)
+- [`/interface/l2tp-server/server`](/docs/cli-reference/interface/l2tp-server/server), [`/interface/l2tp-server`](/docs/cli-reference/interface/l2tp-server), [`/interface/l2tp-client`](/docs/cli-reference/interface/l2tp-client), [`/interface/l2tp-ether`](/docs/cli-reference/interface/l2tp-ether)
+- [PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa)
 - [IPsec](/docs/virtual-private-networks/ipsec)
 - [LAC and LNS setup with Cisco as LAC](/docs/virtual-private-networks/l2tp/lac-and-lns-setup-with-cisco-as-lac)

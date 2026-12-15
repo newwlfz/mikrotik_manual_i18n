@@ -7,7 +7,7 @@
 ## routing/rpki 
 **Type:** Directory
 
-RTR connections to RPKI validators. Each entry is one validator in an RPKI group. Routing filters check routes against a group with `rpki-verify` and `rpki-aspa-verify`. The group uses one entry at a time. See [RPKI](../../../user-guides/routing-and-networking-protocols/unicast/rpki).
+RTR connections to RPKI validators. Each entry is one validator in an RPKI group. Routing filters check routes against a group with `rpki-verify` and `rpki-aspa-verify`. The group uses one entry at a time. See [RPKI](./docs/user-guides/routing-and-networking-protocols/unicast/rpki/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The entry is disabled. When the entry in use is disabled, the group connects to the next entry.</ArgTableRow>

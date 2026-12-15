@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/user-manager/database/migrate-legacy-db"
 sidebar_position: 2
 title: "migrate-legacy-db"
 source: https://manual.mikrotik.com/docs/cli-reference/user-manager/database/migrate-legacy-db
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -12,7 +12,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Package:** userman-5
 **Type:** Command
 
-Migrates the User Manager database of RouterOS v6 to the database of the current User Manager: users, profiles, limitations, the links between them, and routers. See [Upgrading to v7](../../../../getting-started/upgrading-to-v7/).
+Migrates the User Manager database of RouterOS v6 to the database of the current User Manager: users, profiles, limitations, the links between them, and routers. See [Upgrading to v7](/docs/getting-started/upgrading-to-v7).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="database-path" typ="file">Folder that holds the RouterOS v6 User Manager database, for example `user-manager`. The `found-legacy-db-path` value of `/user-manager/database` shows the folder that the router found.</ArgTableRow>

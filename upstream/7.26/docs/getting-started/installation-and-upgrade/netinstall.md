@@ -15,9 +15,9 @@ system storage and installs the packages you selected.
 
 ## Choose a Netinstall version
 
-- [Netinstall for Windows](./netinstall-windows/): a program with a graphical interface.
-- [Netinstall for Linux](./netinstall-linux/): `netinstall-cli`, a command-line program.
-- [Netinstall package](./netinstall-package/): a RouterOS package that makes a router the Netinstall
+- [Netinstall for Windows](./docs/getting-started/installation-and-upgrade/netinstall/netinstall-windows/): a program with a graphical interface.
+- [Netinstall for Linux](./docs/getting-started/installation-and-upgrade/netinstall/netinstall-linux/): `netinstall-cli`, a command-line program.
+- [Netinstall package](./docs/getting-started/installation-and-upgrade/netinstall/netinstall-package/): a RouterOS package that makes a router the Netinstall
   server for other devices. It exists for all architectures except SMIPS.
 
 Download Netinstall and the RouterOS packages from the [MikroTik download page](https://mikrotik.com/download).
@@ -51,7 +51,7 @@ cable, to avoid IP, DHCP or BOOTP conflicts with other devices.
 
 Etherboot mode is a boot state of MikroTik devices in which the device starts from the network and
 waits for Netinstall. An x86 computer uses network boot (PXE) in UEFI mode instead; see
-[x86 installation](../install/x86-installation/).
+[x86 installation](./docs/getting-started/installation-and-upgrade/install/x86-installation/).
 
 There are two ways to start Etherboot, with the regular RouterBOOT loader or with the backup loader.
 If one does not work, try the other.
@@ -59,14 +59,14 @@ If one does not work, try the other.
 - **Regular booter:** On the serial console, press and hold <kbd>Control</kbd>+<kbd>E</kbd> while
   the device starts. Alternatively, press the **Reset** button 1–2 seconds after you power on the
   device and hold it until the device enters Etherboot mode (see
-  [RouterBOOT](../routerboot/) for the button functions).
+  [RouterBOOT](./docs/getting-started/installation-and-upgrade/routerboot/) for the button functions).
 - **Backup booter:** Power off the device. Press and hold the **Reset** button, then power on the
   device. Wait for the LED sequence (blinking, then steady, then off), then release the button. The
   device starts in BOOTP mode, ready for Netinstall. Depending on the model, the **USR**, **USER**,
   **System** or **ACT** LED, or the SFP port LED, shows this.
 
 The device can also start Etherboot by itself on every boot for a few seconds, see
-[Preboot Etherboot](../../../hardware/routerboard/#preboot-etherboot).
+[Preboot Etherboot](./docs/hardware/routerboard/#preboot-etherboot).
 
 ### Install the device
 
@@ -75,7 +75,7 @@ scripts you need. The steps are on the page of each Netinstall version.
 
 ## Additional references
 
-- [RouterOS configuration management](../../configuration-management/)
-- [RouterOS packages](../packages/)
-- [RouterBOOT](../routerboot/)
+- [RouterOS configuration management](./docs/getting-started/configuration-management/)
+- [RouterOS packages](./docs/getting-started/installation-and-upgrade/packages/)
+- [RouterBOOT](./docs/getting-started/installation-and-upgrade/routerboot/)
 - [MikroTik download page](https://mikrotik.com/download)

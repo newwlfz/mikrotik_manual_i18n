@@ -2,7 +2,7 @@
 title: "SXT kit-series"
 slug: /sxt-kit-series
 source: https://manual.mikrotik.com/hardware/sxt-kit-series
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 ![SXT kit-series](/img/7b4d436fcd14582c.webp)
@@ -39,7 +39,7 @@ The SXT kit comes as a complete set and includes a built-in modem, connected to 
 
 - Open the bottom lid.
 - The IMEI number can be found on the case and packaging labels.
-- Insert the SIM cards into the micro-SIM slots (SIM A slot is a default).If using another slot, the configuration can be changed in RouterOS with the CLI command:/system routerboard modem set sim-slot=downAfter changing SIM slots, the LTE modem will be restarted. It can take some time (depending on the modem and board around 30 seconds) to fully initialize it, so make sure you test your modem. See [Dual SIM Application](/docs/mobile-networking/dual-sim-application) for configuration details.
+- Insert the SIM cards into the micro-SIM slots (SIM A slot is a default).If using another slot, the configuration can be changed in RouterOS with the CLI command:/system routerboard modem set sim-slot=downAfter changing SIM slots, the LTE modem will be restarted. It can take some time (depending on the modem and board around 30 seconds) to fully initialize it, so make sure you test your modem. See [Dual SIM Application](./docs/mobile-networking/dual-sim-application/) for configuration details.
 - Connect the device to the power source (see "").
 - Configure your device using a web browser through **WebFig** or the **WinBox** tool at https://mt.lv/winbox Access **WebFig** by opening http://192.168.188.1, and for **WinBox**, download the tool, navigate to the **Neighbors** tab, and select the MAC address. The username is "**admin**" with no password (or, for some models, check user and wireless passwords on the sticker);
 - Select the "Check for updates" button and update RouterOS to the latest version. Must have a valid SIM card inserted and active Internet connection;

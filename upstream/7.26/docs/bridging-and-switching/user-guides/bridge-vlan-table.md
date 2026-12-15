@@ -6,7 +6,7 @@
 
 ---
 
-It is possible to use a bridge to filter out VLANs in your network. To achieve this, you should use the [Bridge VLAN Filtering](../index.md#bridge-vlan-filtering) feature. This feature should be used instead of many known VLAN misconfigurations that are most likely causing you either performance issues or connectivity issues. You can read about one of the most popular misconfigurations in the [VLAN in a bridge with a physical interface](layer2-misconfiguration.md#vlan-in-a-bridge-with-a-physical-interface) section. The most important part of the bridge VLAN filtering feature is the bridge VLAN table, which specifies which VLANs are allowed on each port, but configuring it might get quite complex if you are trying to make a more advanced setup, for generic setups you should be able to configure your device using the [Trunk and Access ports](../index.md#vlan-example-trunk-and-access-ports) example, but the purpose of this guide is to provide an in-depth explanation and point out some of the behavior characteristics when using bridge VLAN Filtering.
+It is possible to use a bridge to filter out VLANs in your network. To achieve this, you should use the [Bridge VLAN Filtering](./docs/bridging-and-switching.md#bridge-vlan-filtering) feature. This feature should be used instead of many known VLAN misconfigurations that are most likely causing you either performance issues or connectivity issues. You can read about one of the most popular misconfigurations in the [VLAN in a bridge with a physical interface](./docs/bridging-and-switching/user-guides/layer2-misconfiguration.md#vlan-in-a-bridge-with-a-physical-interface) section. The most important part of the bridge VLAN filtering feature is the bridge VLAN table, which specifies which VLANs are allowed on each port, but configuring it might get quite complex if you are trying to make a more advanced setup, for generic setups you should be able to configure your device using the [Trunk and Access ports](./docs/bridging-and-switching.md#vlan-example-trunk-and-access-ports) example, but the purpose of this guide is to provide an in-depth explanation and point out some of the behavior characteristics when using bridge VLAN Filtering.
 
 ## Background
 
@@ -38,7 +38,7 @@ Before explaining bridge VLAN filtering in-depth, you should understand a few ba
 
 ---
 
-For the configuration of a trunk port and access ports without the explanations, see [VLAN Example: Trunk and Access Ports](../../#vlan-example-trunk-and-access-ports). This section builds such a setup step by step and explains the caveats along the way.
+For the configuration of a trunk port and access ports without the explanations, see [VLAN Example: Trunk and Access Ports](./docs/bridging-and-switching/#vlan-example-trunk-and-access-ports). This section builds such a setup step by step and explains the caveats along the way.
 
 Below you can find a very common diagram for a very typical type of setup that consists of a trunk port and multiple access ports:
 

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/rip/interface"
 sidebar_position: 3
 title: "interface"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/rip/interface
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## routing/rip/interface 
 **Type:** Directory
 
-Interfaces RIP runs on, created from the interface templates. Read-only. See [RIP](../../../../user-guides/routing-and-networking-protocols/unicast/rip/).
+Interfaces RIP runs on, created from the interface templates. Read-only. See [RIP](/docs/user-guides/routing-and-networking-protocols/unicast).
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="instance" typ="enum">RIP instance of the interface.</ArgTableRow>

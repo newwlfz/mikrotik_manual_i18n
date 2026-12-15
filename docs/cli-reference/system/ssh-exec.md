@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/ssh-exec"
 sidebar_position: 31
 title: "ssh-exec"
 source: https://manual.mikrotik.com/docs/cli-reference/system/ssh-exec
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## system/ssh-exec 
 **Type:** Command
 
-The [`ssh-exec`](../../../management-tools/ssh/#run-remote-commands-from-scripts) command is a non-interactive SSH command, allowing you to execute commands remotely on a device through scripts and scheduler.
+The [`ssh-exec`](/docs/cli-reference/system/ssh#run-remote-commands-from-scripts) command is a non-interactive SSH command, allowing you to execute commands remotely on a device through scripts and scheduler.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="address" typ="alt { ip: ipAddr

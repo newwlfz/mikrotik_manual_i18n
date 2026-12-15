@@ -8,10 +8,10 @@ tags:
   - 'http'
   - 'scripting'
 source: https://manual.mikrotik.com/docs/internet-of-things/mqtt/kaa-iot-setup
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
-[MQTT](/docs/internet-of-things/mqtt/kaa-iot-setup) and [HTTP](/docs/system-information-and-utilities/fetch) are among the most popular protocols that are used for transferring all kinds of data. Both protocols are heavily utilized in different IoT setups, and they both are supported by [RouterOS](/docs/getting-started/software-specifications).
+[MQTT](/docs/internet-of-things/mqtt/docs/internet-of-things/mqtt) and [HTTP](/docs/system-information-and-utilities/fetch) are among the most popular protocols that are used for transferring all kinds of data. Both protocols are heavily utilized in different IoT setups, and they both are supported by [RouterOS](/docs/getting-started/software-specifications).
 
 What kind of data, you might ask? Pretty much anything... RouterOS [scripting](/docs/developer-guides/scripting) is a very powerful tool that can help you automate your devices with the help of [scheduling](/docs/system-information-and-utilities/scheduler).
 
@@ -69,7 +69,7 @@ All that is left is to connect our router to the server using MQTT or HTTP, post
 
 First things first, the device should have internet access. Check our [First Time Configuration](/docs/getting-started/first-time-configuration) guide.
 
-Once you have the Internet up and running, if you are planning to use [MQTT](/docs/internet-of-things/mqtt/kaa-iot-setup) protocol, make sure you have the **iot** package installed. You can download it from our [download page](https://mikrotik.com/download), under the "Extra packages" file (for your device's respective architecture). Unzip the "Extra packages" file and upload the **iot** package to the "[Files](/docs/system-information-and-utilities/files)" (reboot the device after that). If you are planning on only using [HTTP posting](/docs/system-information-and-utilities/fetch), there is no need for the iot package installation.
+Once you have the Internet up and running, if you are planning to use [MQTT](/docs/internet-of-things/mqtt/docs/internet-of-things/mqtt) protocol, make sure you have the **iot** package installed. You can download it from our [download page](https://mikrotik.com/download), under the "Extra packages" file (for your device's respective architecture). Unzip the "Extra packages" file and upload the **iot** package to the "[Files](/docs/system-information-and-utilities/files)" (reboot the device after that). If you are planning on only using [HTTP posting](/docs/system-information-and-utilities/fetch), there is no need for the iot package installation.
 
 Before going further, visit Kaa IoT [MQTT](https://www.kaaiot.com/docs/device-connectivity/mqtt-device-api) and [HTTP](https://www.kaaiot.com/docs/device-connectivity/http-device-api) device API guides.
 

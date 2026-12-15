@@ -7,7 +7,7 @@
 ## routing/isis/instance 
 **Type:** Directory
 
-IS-IS instances. An instance holds the router's area and system ID and the settings for both levels. Interfaces join an instance through [`/routing/isis/interface-template`](../interface-template/). Changing a property of an instance restarts it: its adjacencies come up again and its routes are calculated again. See [IS-IS](../../../../user-guides/routing-and-networking-protocols/unicast/is-is/).
+IS-IS instances. An instance holds the router's area and system ID and the settings for both levels. Interfaces join an instance through [`/routing/isis/interface-template`](./docs/cli-reference/routing/isis/interface-template/). Changing a property of an instance restarts it: its adjacencies come up again and its routes are calculated again. See [IS-IS](./docs/user-guides/routing-and-networking-protocols/unicast/is-is/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

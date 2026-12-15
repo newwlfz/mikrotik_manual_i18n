@@ -7,7 +7,7 @@
 ## routing/rpki/rpki-query 
 **Type:** Command
 
-Lists the ROAs of an RPKI group that cover a prefix: the ROA prefix, its maximum length and its origin AS. See [RPKI](../../../../user-guides/routing-and-networking-protocols/unicast/rpki/).
+Lists the ROAs of an RPKI group that cover a prefix: the ROA prefix, its maximum length and its origin AS. See [RPKI](./docs/user-guides/routing-and-networking-protocols/unicast/rpki/).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="group" typ="enum">RPKI group whose data is used.</ArgTableRow>

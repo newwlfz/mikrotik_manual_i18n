@@ -8,7 +8,7 @@ tags:
   - 'elasticsearch'
   - 'kibana'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/syslog-with-elasticsearch
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 ## Introduction
@@ -463,7 +463,7 @@ Some steps might change over time. Refer to Elastic's manual to find the most up
 
 ### RouterOS
 
-1. Configure the [remote logging action](/docs/diagnostics-monitoring-and-troubleshooting#send-the-log-to-a-syslog-server) on your RouterOS device (10.0.0.1):
+1. Configure the [remote logging action](/docs/diagnostics-monitoring-and-troubleshooting/log/docs/diagnostics-monitoring-and-troubleshooting/log#send-the-log-to-a-syslog-server) on your RouterOS device (10.0.0.1):
 
    ```ros
    /system/logging/action
@@ -471,7 +471,7 @@ Some steps might change over time. Refer to Elastic's manual to find the most up
        remote=10.0.0.2 remote-port=5514 syslog-facility=syslog
    ```
 
-2. Add a rule for each of the [topics](/docs/diagnostics-monitoring-and-troubleshooting#topics) you want to receive from your RouterOS device (10.0.0.1), for example:
+2. Add a rule for each of the [topics](/docs/diagnostics-monitoring-and-troubleshooting/log/docs/diagnostics-monitoring-and-troubleshooting/log#topics) you want to receive from your RouterOS device (10.0.0.1), for example:
 
    ```ros
    /system/logging

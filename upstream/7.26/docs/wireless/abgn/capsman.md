@@ -9,7 +9,7 @@
 CAPsMAN (Controlled Access Point system Manager) manages many access points from one router. This section covers the CAPsMAN of the `wireless` package (`/caps-man`), for access points with `/interface/wireless`: 802.11a/b/g/n/ac access points that run the `wireless` package. `/system/package/print` shows the package of a device.
 
 :::info
-Access points with the `wifi-qcom` or `wifi-qcom-ac` package (`/interface/wifi`) use a different CAPsMAN: see [WiFi CAPsMAN](../../wifi/capsman/). A `wireless` CAP connects only to the CAPsMAN of the `wireless` package, and a WiFi CAP only to WiFi CAPsMAN. A router without Wi-Fi radios can have both packages and run both CAPsMANs.
+Access points with the `wifi-qcom` or `wifi-qcom-ac` package (`/interface/wifi`) use a different CAPsMAN: see [WiFi CAPsMAN](./docs/wireless/wifi/capsman/). A `wireless` CAP connects only to the CAPsMAN of the `wireless` package, and a WiFi CAP only to WiFi CAPsMAN. A router without Wi-Fi radios can have both packages and run both CAPsMANs.
 :::
 
 ## What runs where
@@ -25,4 +25,4 @@ Access points with the `wifi-qcom` or `wifi-qcom-ac` package (`/interface/wifi`)
 
 <DocCardList />
 
-The settings of all `/caps-man` menus are in the CLI reference: [`/caps-man/manager`](../../../cli-reference/caps-man/manager/) and the other `/caps-man` menus.
+The settings of all `/caps-man` menus are in the CLI reference: [`/caps-man/manager`](./docs/cli-reference/caps-man/manager/) and the other `/caps-man` menus.

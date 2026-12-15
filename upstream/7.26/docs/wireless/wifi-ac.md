@@ -14,13 +14,13 @@ This section covers MikroTik **802.11ac (Wi-Fi 5)** ARM-based devices. These pro
 
 | If you need… | Install package | Configure under | Documentation |
 | :-- | :-- | :-- | :-- |
-| WPA3, fast roaming (802.11r), the new CAPsMAN | `routeros` + `wifi-qcom-ac` | `/interface/wifi` | [Wi-Fi 6 / 7 (802.11ax/be)](../wifi/) - the `/interface/wifi` menu is shared |
-| Nstreme, Nv2, WDS, HWMP+ mesh, the old CAPsMAN | `routeros` + `wireless` | `/interface/wireless` | [802.11 a/b/g/n](../abgn/) - the `/interface/wireless` menu is shared |
+| WPA3, fast roaming (802.11r), the new CAPsMAN | `routeros` + `wifi-qcom-ac` | `/interface/wifi` | [Wi-Fi 6 / 7 (802.11ax/be)](./docs/wireless/wifi/) - the `/interface/wifi` menu is shared |
+| Nstreme, Nv2, WDS, HWMP+ mesh, the old CAPsMAN | `routeros` + `wireless` | `/interface/wireless` | [802.11 a/b/g/n](./docs/wireless/abgn/) - the `/interface/wireless` menu is shared |
 
-You cannot use both packages at the same time on the built-in radios. To switch, see [Replacing the 'wireless' package](../wifi/#replacing-wireless-package).
+You cannot use both packages at the same time on the built-in radios. To switch, see [Replacing the 'wireless' package](./docs/wireless/wifi/#replacing-wireless-package).
 
 :::info
-The new `/interface/wifi` menu manages **Wi-Fi 5 wave2 and newer** interfaces, so 802.11ac devices running `wifi-qcom-ac` use the same menu as the 802.11ax/be devices, with some exceptions such as the missing **distance** setting. The menu is documented under [Wi-Fi 6 / 7 (802.11ax/be)](../wifi/). This section links to that reference rather than duplicating it.
+The new `/interface/wifi` menu manages **Wi-Fi 5 wave2 and newer** interfaces, so 802.11ac devices running `wifi-qcom-ac` use the same menu as the 802.11ax/be devices, with some exceptions such as the missing **distance** setting. The menu is documented under [Wi-Fi 6 / 7 (802.11ax/be)](./docs/wireless/wifi/). This section links to that reference rather than duplicating it.
 :::
 
 ## Devices with a choice of driver
@@ -33,4 +33,4 @@ The following 802.11ac ARM models can run either `wifi-qcom-ac` (new `/interface
 The `wifi-qcom-ac` drivers are meant for indoor devices. They can be installed on the outdoor models (LDF 5 ac, LHG XL 5 ac, LHG XL 52 ac, NetMetal ac², mANTBox 52 15s, SXTsq 5 ac), but they do not support the **distance** setting, which links longer than 2 km need. Use the `wireless` drivers on all outdoor devices.
 :::
 
-For choosing packages by device type and CAPsMAN scenario, see the decision tables on the [Wireless overview](../).
+For choosing packages by device type and CAPsMAN scenario, see the decision tables on the [Wireless overview](./docs/wireless/).

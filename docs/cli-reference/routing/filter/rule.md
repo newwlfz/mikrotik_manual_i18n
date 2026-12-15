@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/filter/rule"
 sidebar_position: 7
 title: "rule"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/filter/rule
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## routing/filter/rule 
 **Type:** Directory
 
-Routing filter rules. A protocol uses a chain of rules by its name, for example `input.filter` and `output.filter-chain` of a BGP connection. The rule syntax, the properties and the operators are described in [Route Selection and Filtering](../../../../user-guides/routing-and-networking-protocols/route-selection-and-filtering/).
+Routing filter rules. A protocol uses a chain of rules by its name, for example `input.filter` and `output.filter-chain` of a BGP connection. The rule syntax, the properties and the operators are described in [Route Selection and Filtering](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

@@ -7,7 +7,7 @@
 ## routing/filter/select-rule 
 **Type:** Directory
 
-Select rules choose which candidate routes BGP sends to a peer. Set the select chain as `output.filter-select` of a BGP connection. Without a select chain, BGP sends the best route for each prefix. See [Route Selection and Filtering](../../../../user-guides/routing-and-networking-protocols/route-selection-and-filtering/).
+Select rules choose which candidate routes BGP sends to a peer. Set the select chain as `output.filter-select` of a BGP connection. Without a select chain, BGP sends the best route for each prefix. See [Route Selection and Filtering](./docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

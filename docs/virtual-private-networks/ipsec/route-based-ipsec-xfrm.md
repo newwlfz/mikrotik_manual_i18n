@@ -8,12 +8,12 @@ tags:
   - 'xfrm'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/route-based-ipsec-xfrm
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Policy-based IPsec selects traffic by the source and destination addresses of the policies. An XFRM interface adds a route-based mode: a policy group is bound to a virtual interface, and the traffic that is routed into this interface uses the policies of the group. The routing table then decides which traffic enters the tunnel, and dynamic routing protocols can run over it.
 
-An XFRM interface behaves like other interfaces: it has an IP address, an MTU and a running state. It is configured in [`/interface/xfrm`](../../../cli-reference/interface/xfrm/).
+An XFRM interface behaves like other interfaces: it has an IP address, an MTU and a running state. It is configured in [`/interface/xfrm`](/docs/cli-reference/interface/xfrm).
 
 Use it for:
 
@@ -179,7 +179,7 @@ Both routers must have the same MTU on the XFRM interface. With different values
 
 ## Read more
 
-- [IPsec](/docs/virtual-private-networks): how IKE works, the menus, the algorithms
+- [IPsec](/docs/virtual-private-networks/ipsec): how IKE works, the menus, the algorithms
 - [Site-to-site tunnel](/docs/virtual-private-networks/ipsec/site-to-site)
-- [OSPF](../../../user-guides/routing-and-networking-protocols/unicast/ospf/)
+- [OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf)
 - [Troubleshooting](/docs/virtual-private-networks/ipsec/troubleshooting)

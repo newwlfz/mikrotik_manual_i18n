@@ -129,7 +129,7 @@ Monitor status:
 /system/gps/set port=serial1 channel=0 enabled=yes
 ```
 
-We have also created an in-depth article about live GPS tracking, using scripting and a web server: [GPS-tracking](./gps-tracking-using-http-post.md).
+We have also created an in-depth article about live GPS tracking, using scripting and a web server: [GPS-tracking](./docs/mobile-networking/gps/gps-tracking-using-http-post.md).
 
 ### Troubleshooting
 

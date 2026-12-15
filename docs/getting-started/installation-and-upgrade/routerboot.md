@@ -8,7 +8,7 @@ tags:
   - 'configuration-management'
   - 'firmware-upgrade'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/routerboot
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 RouterBOOT is the boot loader of MikroTik hardware (routers, switches, access points and other
@@ -33,7 +33,7 @@ boot, set it in RouterOS:
 The backup loader also starts when you power on the device with the reset button pressed. Only the
 main RouterBOOT can be upgraded, so if an upgrade fails, start the device with the backup loader and
 downgrade the main loader. For the upgrade steps, see
-[Upgrading RouterBOOT](/hardware/routerboard#upgrading-routerboot).
+[Upgrading RouterBOOT](/docs/hardware/routerboard#upgrading-routerboot).
 
 ## Reset button
 
@@ -66,7 +66,7 @@ The reset button works as on other devices, with these hold times while the devi
 ## RouterBOOT setup menu
 
 On RouterBOARD devices with a serial console port, you can open the RouterBOOT setup menu. The cable
-is described in [Serial Console](../../../management-tools/serial-console/). The serial port is
+is described in [Serial Console](/docs/management-tools/serial-console). The serial port is
 configured to **115200 bit/s**, **8 data bits**, **1 stop bit** and **no parity**. Disabling hardware
 flow control is recommended.
 
@@ -124,7 +124,7 @@ The menu options:
 | z | extra kernel parameters |  |
 | r | reset booter configuration | Resets the settings in this menu. There is no confirmation. |
 | e | format storage | Destroys all data on the storage, including the RouterOS configuration and the license. Asks for confirmation (type `yes`). |
-| w | repartition nand | Sets the number of partitions, see [Partitions](../../../system-information-and-utilities/partitions/) |
+| w | repartition nand | Sets the number of partitions, see [Partitions](/docs/system-information-and-utilities/partitions) |
 | y | active partition | The partition from which RouterOS is loaded (on devices with partitions) |
 | g | upgrade firmware | Upgrades RouterBOOT over Ethernet or over the serial port (XModem) |
 | i | board info | Shows the board type, serial number, firmware version, CPU, memory, storage and MAC addresses |
@@ -311,4 +311,4 @@ Do you really want to upgrade firmware? [y/n]
 
 Each RouterOS version includes a RouterBOOT version. After a RouterOS upgrade, upgrade RouterBOOT as
 well. To do it automatically, set `auto-upgrade=yes` in
-[`/system/routerboard/settings`](../../../cli-reference/system/routerboard/settings/).
+[`/system/routerboard/settings`](/docs/cli-reference/system/routerboard/settings).

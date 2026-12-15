@@ -6,26 +6,26 @@
 
 **Packages:** `wifi-qcom`, `wifi-qcom-be`
 
-A Wi-Fi router, the device most homes have, connects the home network to the internet. It has a WAN port for the internet connection, LAN ports and Wi-Fi for the home devices, a firewall, and a [DHCP server](../../../network-management/dhcp/server/) that gives the home devices their IP addresses.
+A Wi-Fi router, the device most homes have, connects the home network to the internet. It has a WAN port for the internet connection, LAN ports and Wi-Fi for the home devices, a firewall, and a [DHCP server](./docs/network-management/dhcp/server/) that gives the home devices their IP addresses.
 
 An access point (AP) only adds Wi-Fi to an existing network. It is connected with an Ethernet cable to a LAN port of the main router, its Ethernet ports and Wi-Fi interfaces are bridged, and it runs no DHCP server: its Wi-Fi clients get their addresses from the main router, as if they were plugged into the router's switch. In other words, a Wi-Fi router is an access point with more functions.
 
 One access point does not always cover a whole home. 5 GHz gives more throughput and less range, 2.4 GHz more range and less throughput. An indoor access point has omnidirectional antennas that send the signal around it in a "donut" shape. In open space with no interference, it reaches up to about 100 meters, and much less inside buildings: walls, pipes, metal and water absorb, reflect and scatter the signal. Where the signal is weak, add an access point near that spot.
 
-This guide turns a MikroTik Wi-Fi router with its [default configuration](../../../getting-started/first-time-configuration/) into such an access point. Use it when the main router is from another vendor, a MikroTik Wi-Fi 5 router, or a router without Wi-Fi.
+This guide turns a MikroTik Wi-Fi router with its [default configuration](./docs/getting-started/first-time-configuration/) into such an access point. Use it when the main router is from another vendor, a MikroTik Wi-Fi 5 router, or a router without Wi-Fi.
 
 :::note[Roaming between standalone access points]
-If the access point uses the same network name, security and passphrase as the main router, clients see one network and can move between the two. The client alone decides when to move. Some clients move well, others stay with a far access point with a poor signal. The standards that help clients move (802.11r, k and v) need access points managed together: for several MikroTik access points with `wifi-qcom`, use [CAPsMAN](../capsman/) instead.
+If the access point uses the same network name, security and passphrase as the main router, clients see one network and can move between the two. The client alone decides when to move. Some clients move well, others stay with a far access point with a poor signal. The standards that help clients move (802.11r, k and v) need access points managed together: for several MikroTik access points with `wifi-qcom`, use [CAPsMAN](./docs/wireless/wifi/capsman/) instead.
 :::
 
 ## Before you begin
 
 - The device has its default configuration: `ether1` is the internet port (`WAN` list), the other ports and the Wi-Fi interfaces are in the bridge `bridge` (`LAN` list), with the address `192.168.88.1/24` and a DHCP server on it.
 - Connect one of the LAN ports (`ether2` and up) of the access point to a LAN port of the main router. `ether1` stays unused.
-- Connect your computer to another LAN port of the access point, and log in with [WinBox](../../../management-tools/winbox/) to its MAC address from the **Neighbors** tab. The last step removes the address `192.168.88.1` from the access point, and a MAC connection keeps working when the address changes.
+- Connect your computer to another LAN port of the access point, and log in with [WinBox](./docs/management-tools/winbox/) to its MAC address from the **Neighbors** tab. The last step removes the address `192.168.88.1` from the access point, and a MAC connection keeps working when the address changes.
 - Know the network name (SSID) and the passphrase of the main router's Wi-Fi.
 
-On devices whose default configuration uses the `/interface/wifi/network` menu, such as the hAP be³ Media, set the network name, the passphrase and any extra network in that menu instead of on the interfaces, see [First steps with the hAP be³ Media](../first-steps-hap-be3-media/).
+On devices whose default configuration uses the `/interface/wifi/network` menu, such as the hAP be³ Media, set the network name, the passphrase and any extra network in that menu instead of on the interfaces, see [First steps with the hAP be³ Media](./docs/wireless/wifi/first-steps-hap-be3-media/).
 
 ## Set up the Wi-Fi
 
@@ -140,4 +140,4 @@ set [ find default-name=wifi1 ] channel.frequency=5490-5730
 
 The country profile `Superchannel` has no software limit on the transmit power. Use it only in controlled environments, or with special permission for your region. You can combine it with a lower `configuration.tx-power` to set a power of your own.
 
-See the [/interface/wifi CLI reference](../../../cli-reference/interface/wifi/) for all parameters.
+See the [/interface/wifi CLI reference](./docs/cli-reference/interface/wifi/) for all parameters.

@@ -2,7 +2,7 @@
 title: "Metal 52 ac"
 slug: /metal-52-ac
 source: https://manual.mikrotik.com/hardware/metal-52-ac
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 ![Metal 52 ac](/img/fa3177f820e53e92.jpg)
@@ -26,9 +26,9 @@ The RBMetalG-52SHPacn Metal comes preinstalled in an outdoor case, with a built-
 
 ## Quickstart
 
-- Connect the antenna to the N-Male connector (see [Antenna usage](#antenna-usage));
-- Open the cover of the Ethernet port (see [Opening Ethernet cover](#opening-ethernet-cover));
-- Guide your cable through the cover and connect to the Ethernet port (see [Opening Ethernet cover](#opening-ethernet-cover));
+- Connect the antenna to the N-Male connector (see [Antenna usage](./hardware/metal-52-ac/#antenna-usage));
+- Open the cover of the Ethernet port (see [Opening Ethernet cover](./hardware/metal-52-ac/#opening-ethernet-cover));
+- Guide your cable through the cover and connect to the Ethernet port (see [Opening Ethernet cover](./hardware/metal-52-ac/#opening-ethernet-cover));
 - The device accepts 10-30 V Passive PoE from a PoE injector. The included injector should be connected with the "Data" end into a PC, the "Data + Power" port should be connected to the device, by using an Ethernet cable of the desired length (not included);
 - Use the provided rubber insulator to put on the Ethernet cable, and push it into the case opening, so that the opening is tightly closed;
 - Connect the device to the included PoE injector with an Ethernet cable to the data+power end;

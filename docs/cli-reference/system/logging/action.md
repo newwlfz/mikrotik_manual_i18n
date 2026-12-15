@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/system/logging/action"
 title: "action"
 source: https://manual.mikrotik.com/docs/cli-reference/system/logging/action
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## system/logging/action 
 **Type:** Directory
 
-Actions that store or send the messages selected by the rules in [`/system/logging`](/docs/cli-reference/system). The default actions are `memory` (the buffer `/log` shows), `disk` (files named `log`), `echo` (open terminal sessions) and `remote` (a syslog server, with no address set). Each memory action keeps its own buffer, which [`clear`](/docs/cli-reference/system/logging/action/clear) empties. See [Log](../../../../diagnostics-monitoring-and-troubleshooting/log/).
+Actions that store or send the messages selected by the rules in [`/system/logging`](/docs/cli-reference/system/logging). The default actions are `memory` (the buffer `/log` shows), `disk` (files named `log`), `echo` (open terminal sessions) and `remote` (a syslog server, with no address set). Each memory action keeps its own buffer, which [`clear`](/docs/cli-reference/system/logging/action/clear) empties. See [Log](/docs/cli-reference/system/logging/docs/diagnostics-monitoring-and-troubleshooting/log).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default">One of the default actions: `memory`, `disk`, `echo` and `remote`.</ArgTableRow>
@@ -18,7 +18,7 @@ Actions that store or send the messages selected by the rules in [`/system/loggi
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string" mandatory="1">Name of the action, letters and digits only. Rules refer to the action by this name, and for `target=memory` it is also the buffer name shown in the `buffer` field of [`/log`](/docs/log).</ArgTableRow>
+<ArgTableRow arg="name" typ="string" mandatory="1">Name of the action, letters and digits only. Rules refer to the action by this name, and for `target=memory` it is also the buffer name shown in the `buffer` field of [`/log`](/docs/cli-reference/system/logging/docs/cli-reference/log).</ArgTableRow>
 <ArgTableRow arg="target" typ="enum (memory | disk | echo | remote | email | script | cmr) { memory:0, disk:1, echo:2, remote:3, email:4, script:5, cmr:6 }" mandatory="1">
 Where the messages go:
 - `memory` - Keep them in a memory buffer named after the action, shown by `/log/print`. The buffer is empty after a reboot.
@@ -90,12 +90,12 @@ Severity in the `<PRI>` of `syslog` messages. A value other than `auto` sends ev
 - `info` (6) - Informational message.
 - `debug` (7) - Debug message.
 </ArgTableRow>
-<ArgTableRow arg="email-to" typ="string">Address the email action sends to. Each matching message is sent as its own email, with `<topics> <message>` as the subject and the body, through the SMTP server, port, TLS mode and sender set in [`/tool/e-mail`](/docs/cli-reference/tool/e-mail). See [Email](../../../../system-information-and-utilities/e-mail/).</ArgTableRow>
+<ArgTableRow arg="email-to" typ="string">Address the email action sends to. Each matching message is sent as its own email, with `<topics> <message>` as the subject and the body, through the SMTP server, port, TLS mode and sender set in [`/tool/e-mail`](/docs/cli-reference/tool/e-mail). See [Email](/docs/cli-reference/tool/e-mail).</ArgTableRow>
 <ArgTableRow arg="email-cc" typ="multi { array-id, cc: string
  }">Additional recipients of the email action, in the CC header. Several addresses are allowed.</ArgTableRow>
 <ArgTableRow arg="email-start-tls" typ="bool">Not used by the email action: STARTTLS follows the `tls` setting in [`/tool/e-mail`](/docs/cli-reference/tool/e-mail). Default: no.</ArgTableRow>
 <ArgTableRow arg="remember" typ="bool">For `target=echo`: keep the messages logged while no terminal session is open and print them at the next login, once. Default: yes.</ArgTableRow>
 <ArgTableRow arg="add-topics-string" typ="bool">For `remote-log-format=syslog`: put the topics in front of the message, `<PRI><time> <identity> <topics> <message>`. The `default` format always contains the topics. Default: no.</ArgTableRow>
-<ArgTableRow arg="script" typ="enum ()">For `target=script`: the script from [`/system/script`](/docs/cli-reference/script) to run for each matching message. The script gets the variables `$topics` (the topics as text, for example `system,error,critical`) and `$message`. Messages that match while the script is still running are skipped, and a message the script logs itself does not run it again.</ArgTableRow>
+<ArgTableRow arg="script" typ="enum ()">For `target=script`: the script from [`/system/script`](/docs/cli-reference/system/logging/docs/cli-reference/system/script) to run for each matching message. The script gets the variables `$topics` (the topics as text, for example `system,error,critical`) and `$message`. Messages that match while the script is still running are skipped, and a message the script logs itself does not run it again.</ArgTableRow>
 <ArgTableRow arg="vrf" typ="enum ()">VRF the remote action connects from. Default: main.</ArgTableRow>
 </ArgTable>

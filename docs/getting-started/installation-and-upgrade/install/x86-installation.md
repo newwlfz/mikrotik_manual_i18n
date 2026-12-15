@@ -8,7 +8,7 @@ tags:
   - 'installation'
   - 'boot-priority'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/x86-installation
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 RouterOS runs on x86 computers (PCs and servers) as well as on MikroTik hardware. There are two ways
@@ -174,7 +174,7 @@ Columns: ADDRESS, NETWORK, INTERFACE, VRF
 0 192.168.88.1/24  192.168.88.0  ether1     main
 ```
 
-Then connect to the router with [WinBox](../../../../management-tools/winbox/), SSH or WebFig and
+Then connect to the router with [WinBox](/docs/management-tools/winbox), SSH or WebFig and
 continue with the [first-time configuration](/docs/getting-started/first-time-configuration).
 
 ## Install with Netinstall

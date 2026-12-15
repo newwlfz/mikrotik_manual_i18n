@@ -2,7 +2,7 @@
 title: "LtAP"
 slug: /ltap
 source: https://manual.mikrotik.com/hardware/ltap
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 ## [LtAP](https://mikrotik.com/product/ltap) (RBLtAP-2HnD)
@@ -75,7 +75,7 @@ Make sure that the GPS package is installed on your device. Check by following c
 - Enabling - /system gps set enable=yes;
 - Setting antenna to external - /system gps set gps-antenna-select=external;
 - Checking configuration - /system gps print.
-Configuration information - [GPS manual, basic examples](/docs/mobile-networking/gps/#basic-examples)
+Configuration information - [GPS manual, basic examples](./docs/mobile-networking/gps/#basic-examples)
 
 ## Powering
 

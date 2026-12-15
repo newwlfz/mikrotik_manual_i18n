@@ -2,7 +2,7 @@
 title: "Intercell"
 slug: /intercell
 source: https://manual.mikrotik.com/hardware/intercell
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 ![Intercell 10 B38+B39 outdoor LTE base station.](/img/16dc8e4c820a14bb.jpg)
@@ -225,7 +225,7 @@ The package includes:
 - Installation bracket.
 - Large-pole installation accessories.
 
-See the [MikroTik wired interface compatibility table](/docs/wired-connections/mikrotik-wired-interface-compatibility/) for SFP module compatibility.
+See the [MikroTik wired interface compatibility table](./docs/wired-connections/mikrotik-wired-interface-compatibility/) for SFP module compatibility.
 
 ## Upgrade example
 

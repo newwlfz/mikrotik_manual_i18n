@@ -8,7 +8,7 @@ The CLI reference documents RouterOS command menus and properties by console pat
 
 ## Argument types
 
-- **address** — universal address parameter, rendered as `address (flags=...)`; see [address flags](#address-flags) below
+- **address** — universal address parameter, rendered as `address (flags=...)`; see [address flags](./docs/cli-reference/#address-flags) below
 - **alt** — alternative type, can accept one of several different value types
 - **as** — autonomous system number (used in BGP routing)
 - **bool** — boolean value (true/false, yes/no)

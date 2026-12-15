@@ -4,8 +4,8 @@
   "local_path": "user-guides/routing-and-networking-protocols/multicast/igmp-proxy.md",
   "source_url": "https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/multicast/igmp-proxy.md",
   "html_url": "https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/multicast/igmp-proxy",
-  "md_sha256": "5f77bd3baf2d6f46ec5fe6d7f7331eb78469c24e2a8b67c5b6368602984cfee0",
-  "html_sha256": "d016d2c887eea0b34b3601d6e4ca04788c7c715a4718fe29fe1cb6fc01d171c9",
+  "md_sha256": "d54122a6558d9248ba7ac178ebc8924d4016c5208f994a26d6c7dfa6b12393f0",
+  "html_sha256": "790f441115437382cf2378c86314f765785091d5e29000e4eb76be7990cd42de",
   "body": {
     "html": {
       "lists": 2,

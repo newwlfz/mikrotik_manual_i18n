@@ -7,13 +7,13 @@ tags:
   - 'routing'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/routing-calculation
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 The link-state database describes the routers and links that interconnect them and are appropriate for forwarding. It also contains the cost (metric) of each link. This metric is used to calculate the shortest path to the destination network.
 
 Each router can advertise a different cost for its own link direction. This creates asymmetric links where packets to the destination travel over one path, but the response travels a different path. Asymmetric paths complicate troubleshooting.
-Change the cost value in the [`/routing/ospf/interface-template`](../../../../../cli-reference/routing/ospf/interface-template/) menu, or create a static OSPF interface in the [`/routing/ospf/interface`](../../../../../cli-reference/routing/ospf/interface/) menu. For example, to match an ether2 interface and set a cost of 100:
+Change the cost value in the [`/routing/ospf/interface-template`](/docs/cli-reference/routing/ospf/interface-template) menu, or create a static OSPF interface in the [`/routing/ospf/interface`](/docs/cli-reference/routing/ospf/interface) menu. For example, to match an ether2 interface and set a cost of 100:
 
 ```ros
 /routing/ospf/interface-template

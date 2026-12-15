@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/reverse-proxy"
 sidebar_position: 18
 title: "reverse-proxy"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/reverse-proxy
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -12,7 +12,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Conditions:** !smips
 **Type:** Directory
 
-Each rule forwards the HTTPS requests for one host name to an HTTP server. The reverse proxy accepts HTTPS connections on the port of the `reverse-proxy` service in [`/ip/service`](/docs/cli-reference/ip/service), selects the rule whose `sni` matches the server name the client sends, terminates TLS with the certificate of that rule and forwards the requests as HTTP to `ip-address` and `port`. The service port is open only while at least one enabled rule exists. For an overview and examples, see [Reverse Proxy](../../../network-management/proxy/reverse-proxy/).
+Each rule forwards the HTTPS requests for one host name to an HTTP server. The reverse proxy accepts HTTPS connections on the port of the `reverse-proxy` service in [`/ip/service`](/docs/cli-reference/ip/service), selects the rule whose `sni` matches the server name the client sends, terminates TLS with the certificate of that rule and forwards the requests as HTTP to `ip-address` and `port`. The service port is open only while at least one enabled rule exists. For an overview and examples, see [Reverse Proxy](/docs/cli-reference/ip/reverse-proxy).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The rule is disabled. New rules are created enabled.</ArgTableRow>

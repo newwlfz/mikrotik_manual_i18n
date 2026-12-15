@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/socks/connections"
 sidebar_position: 2
 title: "connections"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/socks/connections
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/socks/connections 
 **Type:** Directory
 
-Read-only list of active proxied connections. An entry exists while a proxied connection is open. For more information, see [SOCKS](../../../../network-management/socks/).
+Read-only list of active proxied connections. An entry exists while a proxied connection is open. For more information, see [SOCKS](/docs/network-management).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="src-address" typ="composite { address: alt { addr-ipv4: ipAddr

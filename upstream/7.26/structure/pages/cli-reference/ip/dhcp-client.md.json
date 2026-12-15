@@ -4,8 +4,8 @@
   "local_path": "cli-reference/ip/dhcp-client.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client",
-  "md_sha256": "71a86bcff690525a0d5be8811133ba1032ad366bef4f8a7a053d2ac68f84fdfd",
-  "html_sha256": "e6d64fbd106f7c56b8d04b7496f1e92fb634daffbab142ddbc7b9d9455d3619c",
+  "md_sha256": "f43a8c3de89a52eef08b41f73245a20409ba1d2c1614cca2abf686248e8af03e",
+  "html_sha256": "68fa6ff094b611226614f727805168499268ea251922862b3cb4dbab7bf44d6d",
   "body": {
     "html": {
       "lists": 0,

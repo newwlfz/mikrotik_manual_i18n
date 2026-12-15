@@ -27,10 +27,10 @@ areas. A router can take part in L1, in L2 or in both (an L1/L2 router at the ed
 
 - **IS** (Intermediate System) - a router.
 - **LSP** (Link State PDU) - a router's description of its links, neighbors and prefixes. RouterOS shows
-  the database in [`/routing/isis/lsp`](../../../../cli-reference/routing/isis/lsp/).
+  the database in [`/routing/isis/lsp`](./docs/cli-reference/routing/isis/lsp/).
 - **SPF** (shortest path first) - the algorithm that computes routes from the LSP database.
 - **Adjacency** - a link to a neighbor router after the Hello exchange. RouterOS shows adjacencies in
-  [`/routing/isis/neighbor`](../../../../cli-reference/routing/isis/neighbor/).
+  [`/routing/isis/neighbor`](./docs/cli-reference/routing/isis/neighbor/).
 - **DIS** (Designated Intermediate System) - the router that represents a broadcast link in the
   database and keeps the routers on it synchronized. L1 and L2 elect separate DISs.
 - **Level 1 (L1) routing** - routing inside an area. L1 routers form adjacencies only with routers of
@@ -64,8 +64,8 @@ The address is written in hexadecimal, in groups separated by dots. For example,
 - The last dot separates the System ID from the N-selector.
 
 RouterOS splits the NET into two instance properties. The AFI and the Area ID (the first three bytes)
-go into [`areas`](../../../../cli-reference/routing/isis/instance/#areas), and the System ID goes into
-[`system-id`](../../../../cli-reference/routing/isis/instance/#system-id). The N-selector is always zero
+go into [`areas`](./docs/cli-reference/routing/isis/instance/#areas), and the System ID goes into
+[`system-id`](./docs/cli-reference/routing/isis/instance/#system-id). The N-selector is always zero
 and is not configured.
 
 AFI `49` is the private address space, like the IPv4 private ranges. Some other vendors' routers can
@@ -88,9 +88,9 @@ have a LAN, and every router has a loopback address.
                                 +-------------+
 ```
 
-Each router needs an instance in [`/routing/isis/instance`](../../../../cli-reference/routing/isis/instance/)
+Each router needs an instance in [`/routing/isis/instance`](./docs/cli-reference/routing/isis/instance/)
 with its area and system ID, and an interface template in
-[`/routing/isis/interface-template`](../../../../cli-reference/routing/isis/interface-template/) for each
+[`/routing/isis/interface-template`](./docs/cli-reference/routing/isis/interface-template/) for each
 group of interfaces. A template must set `levels`. Without it, RouterOS refuses the template with
 `levels must be configured`. Replace the interface names with your own.
 
@@ -214,7 +214,7 @@ one end only has no adjacency.
 
 The `ptp.hello-3way` switch adds the three-way handshake of RFC 5303 to the point-to-point Hellos. It is
 off by default. With the switch on at both ends,
-[`/routing/isis/interface`](../../../../cli-reference/routing/isis/interface/) shows `3way-state=up`. With the switch on at one end only, the adjacency still comes up and that end
+[`/routing/isis/interface`](./docs/cli-reference/routing/isis/interface/) shows `3way-state=up`. With the switch on at one end only, the adjacency still comes up and that end
 shows `3way-state=down`.
 
 `ptp`, `passive` and `ptp.hello-3way` are switches: write the name to turn them on and the name with `!`
@@ -241,7 +241,7 @@ interfaces are advertised with the metric 0.
 Each interface has a metric for each level: `ptp.l1.metric` and `ptp.l2.metric` on point-to-point links,
 `bcast.l1.metric` and `bcast.l2.metric` on broadcast links. The default is 20.
 
-[`metric-type`](../../../../cli-reference/routing/isis/instance/#metric-type) on the instance selects the
+[`metric-type`](./docs/cli-reference/routing/isis/instance/#metric-type) on the instance selects the
 TLVs that carry the metrics:
 
 - `old` - narrow metrics only (TLVs 2 and 128).
@@ -304,7 +304,7 @@ DAi 172.16.0.0/16  10.0.23.2%ether3  main                115
 `in-filter-chain` runs the IS-IS routes through a routing filter chain before the router installs
 them. The filter changes only this router's routing table: the LSPs are still flooded, so other routers
 keep the routes. The rule syntax is described in
-[Route Selection and Filtering](../../route-selection-and-filtering/).
+[Route Selection and Filtering](./docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering/).
 
 For example, R2 does not install R3's LAN:
 
@@ -376,11 +376,11 @@ On point-to-point links, see the troubleshooting entry about the three-way hands
 
 ## Monitor IS-IS
 
-- [`/routing/isis/neighbor`](../../../../cli-reference/routing/isis/neighbor/) - adjacencies and their
+- [`/routing/isis/neighbor`](./docs/cli-reference/routing/isis/neighbor/) - adjacencies and their
   state.
-- [`/routing/isis/interface`](../../../../cli-reference/routing/isis/interface/) - the interfaces the
+- [`/routing/isis/interface`](./docs/cli-reference/routing/isis/interface/) - the interfaces the
   templates created, with the timers and metrics in use.
-- [`/routing/isis/lsp`](../../../../cli-reference/routing/isis/lsp/) - the LSP database.
+- [`/routing/isis/lsp`](./docs/cli-reference/routing/isis/lsp/) - the LSP database.
 - `/ip/route/print where is-is` and `/routing/route/print where isis` - the IS-IS routes.
 
 The body of an LSP lists its contents: `areas`, the protocols (`nlpid`), the IS neighbors (`is-reach`,
@@ -415,7 +415,7 @@ Flags: D - DYNAMIC
   seconds, and 10 seconds for the DIS. The DIS sends a CSNP every 10 seconds. A point-to-point link sends
   CSNPs when the adjacency comes up. The interval for partial sequence number PDUs (PSNP), which
   acknowledge and request LSPs, is 2 seconds. The timers and metrics in use appear in
-  [`/routing/isis/interface`](../../../../cli-reference/routing/isis/interface/).
+  [`/routing/isis/interface`](./docs/cli-reference/routing/isis/interface/).
 - **LSP lifetime.** LSPs are sent with a remaining lifetime of 1200 seconds.
 - **Instance changes.** Changing a property of an instance restarts the instance: its adjacencies come
   up again and the routes are calculated again.
@@ -437,8 +437,8 @@ For example, on Cisco you must enable `isis three-way-handshake ietf` on the int
 
 ## Reference
 
-- [`/routing/isis/instance`](../../../../cli-reference/routing/isis/instance/)
-- [`/routing/isis/interface-template`](../../../../cli-reference/routing/isis/interface-template/)
-- [`/routing/isis/interface`](../../../../cli-reference/routing/isis/interface/)
-- [`/routing/isis/neighbor`](../../../../cli-reference/routing/isis/neighbor/)
-- [`/routing/isis/lsp`](../../../../cli-reference/routing/isis/lsp/)
+- [`/routing/isis/instance`](./docs/cli-reference/routing/isis/instance/)
+- [`/routing/isis/interface-template`](./docs/cli-reference/routing/isis/interface-template/)
+- [`/routing/isis/interface`](./docs/cli-reference/routing/isis/interface/)
+- [`/routing/isis/neighbor`](./docs/cli-reference/routing/isis/neighbor/)
+- [`/routing/isis/lsp`](./docs/cli-reference/routing/isis/lsp/)

@@ -4,8 +4,8 @@
   "local_path": "cli-reference/ip/dhcp-server/option/sets.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/option/sets.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/option/sets",
-  "md_sha256": "2289264ec797ca8c235cee69b8779d552188d8c3a6e119316b429d8d74e7c5d8",
-  "html_sha256": "c81e329473b2bb2b0ea639e6cf91b55d0cfcf0170fb5afeef48fb922fcf64513",
+  "md_sha256": "e8b0f28127d5920b89a727e511fefde14fb03c495870513f612ad70336538e37",
+  "html_sha256": "997ca3c3fce22eb1a30d84a1fcee0bdbf686e99512b230cabb0cd4665d1ee665",
   "body": {
     "html": {
       "lists": 0,

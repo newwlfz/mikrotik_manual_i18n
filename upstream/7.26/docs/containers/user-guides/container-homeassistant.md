@@ -14,9 +14,9 @@ The image is [homeassistant/home-assistant on Docker Hub](https://hub.docker.com
 
 ## Summary
 
-Read the [container](../../) guide first, especially the [disclaimer](../../#disclaimer) and the [requirements](../../#requirements): the `container` package must be installed and containers enabled in device-mode.
+Read the [container](./docs/containers/) guide first, especially the [disclaimer](./docs/containers/#disclaimer) and the [requirements](./docs/containers/#requirements): the `container` package must be installed and containers enabled in device-mode.
 
-Home Assistant needs more resources than most containers. The image takes about 650 MiB to download and about 2.3 GiB after extraction; keep about 3 GB free on the disk for the installation. This example extracts it to an external disk, `disk1`. When it runs without integrations, it uses about 500 MB of RAM (see [Resources](#resources)).
+Home Assistant needs more resources than most containers. The image takes about 650 MiB to download and about 2.3 GiB after extraction; keep about 3 GB free on the disk for the installation. This example extracts it to an external disk, `disk1`. When it runs without integrations, it uses about 500 MB of RAM (see [Resources](./docs/containers/user-guides/container-homeassistant/#resources)).
 
 ## Container configuration
 
@@ -60,7 +60,7 @@ Set the time zone with the `TZ` environment variable; use your own [time zone na
 
 ### Image
 
-This example downloads the image from Docker Hub (see [Registry](../../#registry)); you can also import it from a [.tar](../../#option-b-import-image-from-pc) file. Set the directory where the downloaded image is extracted:
+This example downloads the image from Docker Hub (see [Registry](./docs/containers/#registry)); you can also import it from a [.tar](./docs/containers/#option-b-import-image-from-pc) file. Set the directory where the downloaded image is extracted:
 
 ```routeros
 /container/config/set tmpdir=disk1/pull
@@ -118,6 +118,6 @@ Columns: NAME, MEMORY-CURRENT, CONTAINER-SIZE
 0 R homeassistant  478.2MiB        2318.3MiB     
 ```
 
-To limit the container's memory, set `memory-high` or `memory-max` (see [Memory](../../#memory)).
+To limit the container's memory, set `memory-high` or `memory-max` (see [Memory](./docs/containers/#memory)).
 
-For the commands used in this guide, see [`/container`](../../cli-reference/container/container.md), [`/container/config`](../../../cli-reference/container/config/), [`/container/mounts`](../../../cli-reference/container/mounts/) and [`/container/envs`](../../../cli-reference/container/envs/).
+For the commands used in this guide, see [`/container`](./docs/cli-reference/container.md), [`/container/config`](./docs/cli-reference/container/config/), [`/container/mounts`](./docs/cli-reference/container/mounts/) and [`/container/envs`](./docs/cli-reference/container/envs/).

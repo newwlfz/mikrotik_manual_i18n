@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ipip"
 sidebar_position: 12
 title: "ipip"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ipip
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/ipip 
 **Type:** Directory
 
-[IPIP](/docs/virtual-private-networks/ipip) (IP-in-IP) is a tunneling protocol defined in RFC 2003 that carries IPv4 packets inside an outer IPv4 header. The outer header uses IP protocol 4, which the firewall matches as `protocol=ipencap`.
+[IPIP](/docs/cli-reference/interface/ipip) (IP-in-IP) is a tunneling protocol defined in RFC 2003 that carries IPv4 packets inside an outer IPv4 header. The outer header uses IP protocol 4, which the firewall matches as `protocol=ipencap`.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>

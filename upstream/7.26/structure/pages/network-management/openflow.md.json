@@ -4,8 +4,8 @@
   "local_path": "network-management/openflow.md",
   "source_url": "https://manual.mikrotik.com/docs/network-management/openflow.md",
   "html_url": "https://manual.mikrotik.com/docs/network-management/openflow",
-  "md_sha256": "5789cec148992586c2fad13a5f623115a043e70a97d4bf6bf7720783e8e8b18a",
-  "html_sha256": "9d7591908b30cb1d61d6f0cb0f836e126647593051586a2b6c2e153188778429",
+  "md_sha256": "bafe6a565f591527cf4ea134298cd10bb883ae5454d1d48669046295a73c5187",
+  "html_sha256": "64145fe1ecd9742f26ea3637cdb64f0c95504d95c09094b9db6c0a45c5180cf1",
   "body": {
     "html": {
       "lists": 4,

@@ -2,14 +2,14 @@
 sidebar_key: "cli-reference/tool/traffic-generator"
 title: "traffic-generator"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/traffic-generator
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
 
 ## tool/traffic-generator 
 **Type:** Settings Directory
-Overall traffic generator settings and commands. See the [Traffic Generator](../../../diagnostics-monitoring-and-troubleshooting/traffic-generator/) guide.
+Overall traffic generator settings and commands. See the [Traffic Generator](/docs/cli-reference/tool/traffic-generator) guide.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="test-id" typ="num">ID of the test session. The `start` and `quick` commands accept `test-id` to override it. Default: 0.</ArgTableRow>

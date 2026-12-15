@@ -7,7 +7,7 @@
 ## routing/rip/neighbor 
 **Type:** Directory
 
-Routers from which this router receives RIP updates. Read-only. To send updates as unicast to a router, add it in `/routing/rip/static-neighbor`. See [RIP](../../../../user-guides/routing-and-networking-protocols/unicast/rip/).
+Routers from which this router receives RIP updates. Read-only. To send updates as unicast to a router, add it in `/routing/rip/static-neighbor`. See [RIP](./docs/user-guides/routing-and-networking-protocols/unicast/rip/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="D" typ="dynamic">Neighbors are dynamic: a router appears when its updates arrive.</ArgTableRow>

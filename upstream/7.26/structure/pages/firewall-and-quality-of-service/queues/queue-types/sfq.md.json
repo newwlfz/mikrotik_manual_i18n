@@ -4,8 +4,8 @@
   "local_path": "firewall-and-quality-of-service/queues/queue-types/sfq.md",
   "source_url": "https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/sfq.md",
   "html_url": "https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/sfq",
-  "md_sha256": "4db6698ac47ae8b04b43aebea06368ecb7fd5d6caec7fe95e18c653fe255880f",
-  "html_sha256": "8f7140a761ce515d9ba8776960f8a668cef8c55aec61a4772e0004c03f9c5e74",
+  "md_sha256": "db4ed05733f8decb30c09051b48a268ea10b6469c62ad3123c46e36d546bf8b2",
+  "html_sha256": "5fbabe78f75307718f10331cf46ac72ec38c2f3ee2fddb1f9de110e640f102f2",
   "body": {
     "html": {
       "lists": 2,

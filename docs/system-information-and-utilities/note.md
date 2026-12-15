@@ -7,7 +7,7 @@ tags:
   - 'system-note'
   - 'cli'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/note
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 The system note is a text that RouterOS shows to every administrator who logs in: in the command line right after the banner, and in WinBox in a window after login. Use it to say what the router does, whom to contact, or what not to do, for example during a maintenance window. The note is empty by default.
@@ -61,4 +61,4 @@ This works independently of `show-at-login`. Anyone who connects to the Telnet p
 
 A plain text file named `sys-note.txt` in the root of the router's file storage replaces the note at the next startup, and the router then removes the file. To set the note on a new router this way, upload the file, for example over SFTP or FTP, and reboot the router.
 
-For the parameters, see the [`/system/note` CLI reference](../../cli-reference/system/note/).
+For the parameters, see the [`/system/note` CLI reference](/docs/system-information-and-utilities/note).

@@ -4,8 +4,8 @@
   "local_path": "mobile-networking/gps/gps-tracking-using-mqtt-and-thingsboard.md",
   "source_url": "https://manual.mikrotik.com/docs/mobile-networking/gps/gps-tracking-using-mqtt-and-thingsboard.md",
   "html_url": "https://manual.mikrotik.com/docs/mobile-networking/gps/gps-tracking-using-mqtt-and-thingsboard",
-  "md_sha256": "3d7d00bf405a954e09801cb6d1c8d5f31edddd1fb9dbf185ca73a49b834407bf",
-  "html_sha256": "5e9c2197b3de7ea485615b5b3facf9a8e1ef349c4ae76f0891ac3b8d05c2d319",
+  "md_sha256": "a56f43937393c967ba85b341a12d5d307d5e15d5c8612b1352266af39546a1d7",
+  "html_sha256": "64b77d37b5e5b5cd0fb808fe38705946cd0a67f3d08a4f04b7dc3e2189a4da9d",
   "body": {
     "html": {
       "lists": 2,

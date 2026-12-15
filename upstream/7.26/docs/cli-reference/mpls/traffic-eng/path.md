@@ -8,7 +8,7 @@
 **Conditions:** !smips
 **Type:** Directory
 
-Paths for TE tunnels: a dynamic path that the head end calculates with CSPF, or a list of explicit hops. See [Traffic engineering](../../../../user-guides/routing-and-networking-protocols/mpls/traffic-eng/).
+Paths for TE tunnels: a dynamic path that the head end calculates with CSPF, or a list of explicit hops. See [Traffic engineering](./docs/user-guides/routing-and-networking-protocols/mpls/traffic-eng/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>

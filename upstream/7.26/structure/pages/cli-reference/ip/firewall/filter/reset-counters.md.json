@@ -4,8 +4,8 @@
   "local_path": "cli-reference/ip/firewall/filter/reset-counters.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/reset-counters.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/firewall/filter/reset-counters",
-  "md_sha256": "f29396cf13a338f21beda4490751d91710c7e89cf7c12a828c4b637b137e66a2",
-  "html_sha256": "30909af069979b5dcb040c204d5b3c1e7601afc07026a28c736b31b85cb4f697",
+  "md_sha256": "e3c6a982324d5a5da29cc5f3f8041ca8d8f6ad92a5b688b8b8598523ef96c547",
+  "html_sha256": "8a8f0762f19fdf653672f148bc48bce76b299ebe3f8de860aec46e9cbf70bdf6",
   "body": {
     "html": {
       "lists": 0,

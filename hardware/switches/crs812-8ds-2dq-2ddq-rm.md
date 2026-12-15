@@ -2,7 +2,7 @@
 title: "CRS812-8DS-2DQ-2DDQ-RM"
 slug: /crs812-8ds-2dq-2ddq-rm
 source: https://manual.mikrotik.com/hardware/crs812-8ds-2dq-2ddq-rm
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 ![CRS812-8DS-2DQ-2DDQ-RM](/img/0336e04dd1dd22e2.jpg)
@@ -106,7 +106,7 @@ Regardless of the above option used, the system will load the backup RouterBOOT 
 - Hot-swap cooling fans: Four.
 - Operating temperature: -10°C to +50°C.
 - IP: 20.
-See the [MikroTik wired interface compatibility](/docs/wired-connections/mikrotik-wired-interface-compatibility) table for supported SFP modules.
+See the [MikroTik wired interface compatibility](./docs/wired-connections/mikrotik-wired-interface-compatibility/) table for supported SFP modules.
 
 ## LED indicators
 

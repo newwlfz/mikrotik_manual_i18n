@@ -6,7 +6,7 @@ tags:
   - 'routing'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 OSPF (Open Shortest Path First) is a link-state Interior Gateway Protocol (IGP). RouterOS runs OSPF
@@ -15,19 +15,19 @@ neighbors and link-state database.
 
 An OSPF configuration in RouterOS has three parts:
 
-- An instance in [`/routing/ospf/instance`](../../../../cli-reference/routing/ospf/instance/) sets the
+- An instance in [`/routing/ospf/instance`](/docs/cli-reference/routing/ospf/instance) sets the
   version, the Router ID, redistribution, the default route and route filters.
-- Areas in [`/routing/ospf/area`](../../../../cli-reference/routing/ospf/area/) belong to an
+- Areas in [`/routing/ospf/area`](/docs/cli-reference/routing/ospf/area) belong to an
   instance and set the area ID and area type.
 - Interface templates in
-  [`/routing/ospf/interface-template`](../../../../cli-reference/routing/ospf/interface-template/) select
+  [`/routing/ospf/interface-template`](/docs/cli-reference/routing/ospf/interface-template) select
   interfaces by name or by network and put them into an area, with the network type, cost, timers and
   authentication.
 
 From the templates, RouterOS creates the dynamic entries in
-[`/routing/ospf/interface`](../../../../cli-reference/routing/ospf/interface/). Neighbors appear in
-[`/routing/ospf/neighbor`](../../../../cli-reference/routing/ospf/neighbor/) and the link-state
-database in [`/routing/ospf/lsa`](../../../../cli-reference/routing/ospf/lsa/).
+[`/routing/ospf/interface`](/docs/cli-reference/routing/ospf/interface). Neighbors appear in
+[`/routing/ospf/neighbor`](/docs/cli-reference/routing/ospf/neighbor) and the link-state
+database in [`/routing/ospf/lsa`](/docs/cli-reference/routing/ospf/lsa).
 
 The protocol itself is explained on the following pages:
 
@@ -37,7 +37,7 @@ The protocol itself is explained on the following pages:
 | [Neighbor Relationship](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship) | Packets, neighbor discovery on each network type, DR and BDR, database synchronization. |
 | [Routing Table Calculation](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/routing-calculation) | Cost, SPF calculation, forwarding address. |
 | [Areas and Virtual Links](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links) | Area types, LSA types, external routes, summarization, virtual links. |
-| [Troubleshooting](/docs/user-guides/routing-and-networking-protocols/unicast/faq) | Neighbors that do not come up, missing routes. |
+| [Troubleshooting](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq) | Neighbors that do not come up, missing routes. |
 
 ## Configure OSPF on three routers
 
@@ -240,7 +240,7 @@ DAo 192.168.3.0/24   10.0.12.2%ether4  main                110
    max-rtt=1ms208us
 ```
 
-If a neighbor does not reach the `Full` state, see [Troubleshooting](/docs/user-guides/routing-and-networking-protocols/unicast/faq).
+If a neighbor does not reach the `Full` state, see [Troubleshooting](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq).
 
 ## OSPFv3 for IPv6
 
@@ -350,7 +350,7 @@ applies to both instances. To change one instance only, add its area to the sele
 
 ## Change the cost of a link
 
-OSPF chooses the path with the lowest total cost. The [`cost`](../../../../cli-reference/routing/ospf/interface-template/#cost)
+OSPF chooses the path with the lowest total cost. The [`cost`](/docs/cli-reference/routing/ospf/interface-template#cost)
 of an interface is 1 by default, on every link speed, so without changes OSPF counts hops. The cost
 applies to traffic that leaves the interface, so set it at both ends of a link to change the path in both
 directions.
@@ -380,9 +380,9 @@ The metric of an OSPF route is in the `ospf.metric` field:
 ## Authenticate OSPF packets
 
 Authentication protects the adjacency against routers that send OSPF packets without the key. Set the
-same [`auth`](../../../../cli-reference/routing/ospf/interface-template/#auth) type,
-[`auth-key`](../../../../cli-reference/routing/ospf/interface-template/#auth-key) and
-[`auth-id`](../../../../cli-reference/routing/ospf/interface-template/#auth-id) on both ends of the link.
+same [`auth`](/docs/cli-reference/routing/ospf/interface-template#auth) type,
+[`auth-key`](/docs/cli-reference/routing/ospf/interface-template#auth-key) and
+[`auth-id`](/docs/cli-reference/routing/ospf/interface-template#auth-id) on both ends of the link.
 On R1:
 
 ```ros
@@ -404,7 +404,7 @@ when the dead interval expires. The interface print shows `auth` and `auth-id`, 
 
 OSPF declares a neighbor down when no Hello arrives for the dead interval, 40 seconds by default.
 [BFD](/docs/user-guides/routing-and-networking-protocols/unicast/bfd) detects a failed link in about a second. BFD runs only on interfaces that a
-[`/routing/bfd/configuration`](../../../../cli-reference/routing/bfd/configuration/) entry allows.
+[`/routing/bfd/configuration`](/docs/cli-reference/routing/bfd/configuration) entry allows.
 On R2:
 
 ```ros
@@ -441,7 +441,7 @@ When the BFD session goes down, OSPF drops the neighbor without waiting for the 
 ## Redistribute routes and originate a default route
 
 A router that advertises routes from outside OSPF is an autonomous system boundary router (ASBR).
-[`redistribute`](../../../../cli-reference/routing/ospf/instance/#redistribute) advertises active routes
+[`redistribute`](/docs/cli-reference/routing/ospf/instance#redistribute) advertises active routes
 of the listed types as external routes. They get metric 1 and external type 1. For example, to advertise
 R3's static routes:
 
@@ -452,7 +452,7 @@ set [find name=ospf-v2] redistribute=static
 
 A static default route is a static route too, so this also advertises R3's default route. Control the
 default route with
-[`originate-default`](../../../../cli-reference/routing/ospf/instance/#originate-default):
+[`originate-default`](/docs/cli-reference/routing/ospf/instance#originate-default):
 
 - `never` keeps the default route out, also when a redistributed protocol has one.
 - `always` advertises `0.0.0.0/0`, also when the router has no default route.
@@ -467,7 +467,7 @@ set [find name=ospf-v2] redistribute=static \
 ```
 
 To change the metric or the external type, use a routing filter in
-[`out-filter-chain`](../../../../cli-reference/routing/ospf/instance/#out-filter-chain). The following
+[`out-filter-chain`](/docs/cli-reference/routing/ospf/instance#out-filter-chain). The following
 filter advertises the external routes as type 2 with metric 50:
 
 ```ros
@@ -496,4 +496,4 @@ The backbone then gets 192.168.0.0/23 instead of 192.168.1.0/24. While at least 
 range, R2 installs a blackhole route for it, so traffic to an unused part of the range is dropped on R2. With `advertise=no`, nothing from the
 range is advertised out of the area.
 
-The CLI reference lists all OSPF parameters: [`/routing/ospf`](../../../../cli-reference/routing/ospf/instance/).
+The CLI reference lists all OSPF parameters: [`/routing/ospf`](/docs/cli-reference/routing/ospf/instance).

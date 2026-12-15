@@ -8,14 +8,14 @@ tags:
   - 'ip-addresses'
   - 'settings'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/tftp
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 RouterOS includes a TFTP server. Trivial File Transfer Protocol (TFTP) is a simple file transfer protocol over UDP, without authentication, that network devices use at startup: IP phones and access points fetch their configuration or firmware with it, network-booting computers load a boot loader, and switches upload configuration backups. The server serves files from the router's storage and accepts uploads when a rule allows them.
 
 The server runs while `/ip/tftp` holds at least one enabled access rule. Each request is checked against the rules in order: the first rule that matches the client address and the requested file name decides, and a request that no rule matches is refused. To download a file from another TFTP server, use [`/tool/fetch`](/docs/system-information-and-utilities/fetch) with `mode=tftp`.
 
-Devices usually learn the TFTP server and the file name from DHCP. On a RouterOS DHCP server, set `next-server` (the TFTP server address) and `boot-file-name` in [`/ip/dhcp-server/network`](../../cli-reference/ip/dhcp-server/network/); devices that expect DHCP options 66 or 150 get them from [DHCP options](../../network-management/dhcp/server/).
+Devices usually learn the TFTP server and the file name from DHCP. On a RouterOS DHCP server, set `next-server` (the TFTP server address) and `boot-file-name` in [`/ip/dhcp-server/network`](/docs/cli-reference/ip/dhcp-server/network); devices that expect DHCP options 66 or 150 get them from [DHCP options](/docs/network-management/dhcp/server).
 
 :::warning
 TFTP has no passwords: every client in a rule's `ip-addresses` can read, and with `read-only=no` write, every name the rule's `req-filename` matches. Limit `ip-addresses` to the devices that need the rule, and write `req-filename` so that it matches only the names you serve: in a rule that serves a folder or the requested name, a pattern such as `.*`, or an empty `req-filename`, also matches names that lead out of the served folder. The examples on this page use `[^/.][^/]*`, a name without a slash that does not start with a dot.
@@ -113,7 +113,7 @@ The client receives the same TFTP error:
 | No answer | The router has no enabled TFTP rule, or the firewall drops UDP port 69: the default firewall accepts it only from interfaces in the `LAN` interface list. |
 
 :::tip
-If the router receives the requests but the client runs into a timeout during the transfer, check the block size: some embedded clients request a large block size and then fail to handle fragmented packets. Set the client's block size to the smallest MTU on the path minus 32 bytes (20 bytes for the IP header, 8 for UDP and 4 for TFTP), less if the network uses IP options: 1468 bytes for a 1500-byte MTU. On the router, set `max-block-size` to the next lower value it offers, for example `/ip/tftp/settings/set max-block-size=1454`, or `512`, which also fits IPv6 and tunnels. A smaller block size lowers the largest file a transfer can carry; see [Large files](#large-files).
+If the router receives the requests but the client runs into a timeout during the transfer, check the block size: some embedded clients request a large block size and then fail to handle fragmented packets. Set the client's block size to the smallest MTU on the path minus 32 bytes (20 bytes for the IP header, 8 for UDP and 4 for TFTP), less if the network uses IP options: 1468 bytes for a 1500-byte MTU. On the router, set `max-block-size` to the next lower value it offers, for example `/ip/tftp/settings/set max-block-size=1454`, or `512`, which also fits IPv6 and tunnels. A smaller block size lowers the largest file a transfer can carry; see [Large files](/docs/system-information-and-utilities/tftp#large-files).
 :::
 
 ## How rules match
@@ -156,4 +156,4 @@ TFTP numbers the blocks of a transfer with 16 bits, so a transfer ends at 65535 
 /ip/tftp/set [find real-filename=tftp] allow-rollover=yes
 ```
 
-For all properties, see [`/ip/tftp`](../../cli-reference/ip/tftp/) and [`/ip/tftp/settings`](../../cli-reference/ip/tftp/settings/) in the CLI reference.
+For all properties, see [`/ip/tftp`](/docs/system-information-and-utilities/tftp) and [`/ip/tftp/settings`](/docs/cli-reference/ip/tftp/settings) in the CLI reference.

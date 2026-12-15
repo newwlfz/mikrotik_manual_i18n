@@ -2,7 +2,7 @@
 title: "CRS804-4DDQ-hRM"
 slug: /crs804-4ddq-hrm
 source: https://manual.mikrotik.com/hardware/crs804-4ddq-hrm
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 ![CRS804 DDQ](/img/061c0cdafc4d6be6.jpg)
@@ -53,7 +53,7 @@ This is a Class A product. In a domestic environment, this product might cause r
 - Operating system RouterOS: v7, License level 6.
 - Operating temperature: -10°C to +60°C.
 - IP: 20
-See the [MikroTik wired interface compatibility](/docs/wired-connections/mikrotik-wired-interface-compatibility) table for supported SFP modules.
+See the [MikroTik wired interface compatibility](./docs/wired-connections/mikrotik-wired-interface-compatibility/) table for supported SFP modules.
 
 ## LED indicators
 

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wireless/connect-list"
 sidebar_position: 5
 title: "connect-list"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/connect-list
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -12,7 +12,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Package:** wireless-rep
 **Type:** Directory
 
-Rules that a station checks when it chooses an access point, and that an access point checks before it sets up a WDS link. See [Connect list](../../../../wireless/abgn/wireless-interface/).
+Rules that a station checks when it chooses an access point, and that an access point checks before it sets up a WDS link. See [Connect list](/docs/wireless/abgn/wireless-interface).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/sniffer"
 sidebar_position: 25
 title: "sniffer"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/sniffer
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/wifi/sniffer 
 **Type:** Command
 
-Captures 802.11 frames on the channel of a Wi-Fi interface, shows them, saves them to a pcap file or streams them with TZSP. Takes the interface as the first argument and `duration` to stop after a time. The radio needs the `sniffer` hardware capability. See [WiFi](../../../../wireless/wifi/).
+Captures 802.11 frames on the channel of a Wi-Fi interface, shows them, saves them to a pcap file or streams them with TZSP. Takes the interface as the first argument and `duration` to stop after a time. The radio needs the `sniffer` hardware capability. See [WiFi](/docs/cli-reference/interface/wireless).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="stream-address" typ="address (flags=46v)">Address to stream captured frames to with the TZSP protocol. Default: none (no streaming).</ArgTableRow>

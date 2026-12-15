@@ -8,10 +8,10 @@ tags:
   - 'https'
   - 'cloud'
 source: https://manual.mikrotik.com/docs/network-management/cloud/file-share
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
-File Share makes a directory or a single file on the router's storage, for example a USB drive, available on the internet through a link. The router serves each share over HTTPS at `https://<serial>.routingthecloud.net/s/<key>`, where `<serial>` is the router's serial number and `<key>` is the random key of the share. The router gets a Let's Encrypt certificate for the name by itself. When the router cannot be reached from the internet directly, the connection goes through a MikroTik relay server (see [How the router reaches the cloud](/docs/network-management#how-the-router-reaches-the-cloud)). Visitors need only the link, and you can let them upload files as well.
+File Share makes a directory or a single file on the router's storage, for example a USB drive, available on the internet through a link. The router serves each share over HTTPS at `https://<serial>.routingthecloud.net/s/<key>`, where `<serial>` is the router's serial number and `<key>` is the random key of the share. The router gets a Let's Encrypt certificate for the name by itself. When the router cannot be reached from the internet directly, the connection goes through a MikroTik relay server (see [How the router reaches the cloud](/docs/network-management/cloud/docs/network-management/cloud#how-the-router-reaches-the-cloud)). Visitors need only the link, and you can let them upload files as well.
 
 ## Share a directory or file
 
@@ -98,4 +98,4 @@ The router asks the relay server to test whether the router can be reached from 
 - The certificate is stored in `/certificate` as `fileshare-<serial>.routingthecloud.net`. It is managed by the ACME client, and the router schedules its renewal; the `certificate,info` log shows when it was created, imported and when the next update is due.
 - After the last share is removed, `enabled` in `/ip/cloud/back-to-home-file/settings` is `no`, but `dns-name` stays in the settings.
 
-For all properties, see [`/ip/cloud/back-to-home-file`](../../../cli-reference/ip/cloud/back-to-home-file/) and [`/ip/cloud/back-to-home-file/settings`](../../../cli-reference/ip/cloud/back-to-home-file/settings/) in the CLI reference.
+For all properties, see [`/ip/cloud/back-to-home-file`](/docs/cli-reference/ip/cloud/back-to-home-file) and [`/ip/cloud/back-to-home-file/settings`](/docs/cli-reference/ip/cloud/back-to-home-file/settings) in the CLI reference.

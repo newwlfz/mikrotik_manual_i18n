@@ -33,7 +33,7 @@ RouterBoards with multiple USB buses also require a bus to be specified in order
 - bus (*integer*; Default: 1) - USB bus where power reset is applied.
 
 :::warning
-**RB953GS**: The miniPCIe slot closer to Ethernet ports on the RB953GS board is the one which is shared with USB port and has configurable  [USB port type](#usb-port-type), its USB bus number is 1. Depending on  [USB port type](#usb-port-type) the power reset is done on USB port or miniPCIe slot. The other miniPCIe slot closer to SFP slots has independent bus - 2.
+**RB953GS**: The miniPCIe slot closer to Ethernet ports on the RB953GS board is the one which is shared with USB port and has configurable  [USB port type](./docs/hardware/usb-features/#usb-port-type), its USB bus number is 1. Depending on  [USB port type](./docs/hardware/usb-features/#usb-port-type) the power reset is done on USB port or miniPCIe slot. The other miniPCIe slot closer to SFP slots has independent bus - 2.
 
 :::
 
@@ -63,7 +63,7 @@ USB-type-A     auto     mini-PCIe
 | **mini-PCIe** | Route USB lines to corresponding mini-PCIe slot |
 
 :::warning
-**RB953GS:** The miniPCIe slot closer to Ethernet ports on the RB953GS board is the one which is shared with the USB port and has a configurable  [USB port type](#usb-port-type), its USB bus number is 1. Depending on the  [USB port type](#usb-port-type) the power reset is done on the USB port or the miniPCIe slot. The other miniPCIe slot closer to SFP slots has an independent bus - 2.
+**RB953GS:** The miniPCIe slot closer to Ethernet ports on the RB953GS board is the one which is shared with the USB port and has a configurable  [USB port type](./docs/hardware/usb-features/#usb-port-type), its USB bus number is 1. Depending on the  [USB port type](./docs/hardware/usb-features/#usb-port-type) the power reset is done on the USB port or the miniPCIe slot. The other miniPCIe slot closer to SFP slots has an independent bus - 2.
 
 :::
 

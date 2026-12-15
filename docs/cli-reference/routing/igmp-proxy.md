@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/routing/igmp-proxy"
 title: "igmp-proxy"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/igmp-proxy
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## routing/igmp-proxy 
 **Type:** Settings Directory
 
-Global IGMP proxy querier settings. The downstream interfaces in [`interface`](/docs/cli-reference/routing/interface) use them unless the interface sets its own value. See the [IGMP Proxy](../../../user-guides/routing-and-networking-protocols/multicast/igmp-proxy) page.
+Global IGMP proxy querier settings. The downstream interfaces in [`interface`](/docs/cli-reference/routing/igmp-proxy/interface) use them unless the interface sets its own value. See the [IGMP Proxy](/docs/cli-reference/routing/igmp-proxy) page.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="robustness" typ="num">The robustness value of the IGMP proxy, used as the retransmission count for queries and the tolerance for lost packets. Interfaces without their own robustness setting inherit this value. Default: 2.</ArgTableRow>

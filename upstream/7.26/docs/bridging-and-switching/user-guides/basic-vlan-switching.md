@@ -33,7 +33,7 @@ add address=192.168.99.1/24 interface=MGMT
 set bridge1 vlan-filtering=yes
 ```
 
-More detailed examples are in [Bridge VLAN Filtering](../index.md#bridge-vlan-filtering).
+More detailed examples are in [Bridge VLAN Filtering](./docs/bridging-and-switching.md#bridge-vlan-filtering).
 
 :::info
 RTL8367, 88E6393X, 88E6191X, 88E6190, MT7621, MT7531, and EN7523 switch chips can use hardware-offloaded VLAN filtering starting in RouterOS v7.
@@ -73,7 +73,7 @@ add address=192.168.99.1/24 interface=MGMT
 set drop-if-invalid-or-src-port-not-member-of-vlan-on-ports=ether1,ether2,ether3
 ```
 
-More detailed examples are in the [VLAN section of the CRS1xx/2xx series switch examples](./crs1xx-2xx-series-switches-examples.md#vlan).
+More detailed examples are in the [VLAN section of the CRS1xx/2xx series switch examples](./docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md#vlan).
 
 ## Other devices with a built-in switch chip
 
@@ -101,19 +101,19 @@ set ether3 vlan-mode=secure vlan-header=always-strip default-vlan-id=30
 set switch1-cpu vlan-header=leave-as-is vlan-mode=secure
 ```
 
-More detailed examples are in the [Switch Chip Features setup examples](../switch-chip-features.md#setup-examples).
+More detailed examples are in the [Switch Chip Features setup examples](./docs/bridging-and-switching/switch-chip-features.md#setup-examples).
 
 :::info Applicability & Scope
 This configuration is intended for RouterBOARD series devices (RB4xx, RB9xx, RB2011, RB3011, hAP, hEX, cAP, etc.).
 
-Not all devices with a switch chip support hardware-level VLAN switching. If a device has `VLAN table` support, it can use the built-in switch chip. Check your chip's capability using `/interface/ethernet/switch/print` or the [compatibility table](../switch-chip-features.md).
+Not all devices with a switch chip support hardware-level VLAN switching. If a device has `VLAN table` support, it can use the built-in switch chip. Check your chip's capability using `/interface/ethernet/switch/print` or the [compatibility table](./docs/bridging-and-switching/switch-chip-features.md).
 :::
 
 :::warning Hardware Limitations & Configuration Rules
 
 * **Multiple Switch Chips:** On devices with multiple chips (e.g., RB2011, RB3011, RB1100), VLAN traffic is only hardware-switched between ports on the *same* chip. Bridging ports across different chips means VLANs will not be filtered at the hardware level. To bypass this, either connect a physical cable between the chips, or use Bridge VLAN Filtering (which disables hardware offloading).
 * **QCA8337 & Atheros8327 Chips:** You must leave the default `vlan-header=leave-as-is` property. The switch chip uses the `default-vlan-id` property (which should only be applied to access/hybrid ports) to assign untagged ingress traffic to a VLAN.
-* **RSTP Conflict:** By default, bridge interfaces use `protocol-mode=rstp`. On certain devices, this disables hardware offloading. Check the [Bridge Hardware Offloading](../../#bridge-hardware-offloading) section for supported features.
+* **RSTP Conflict:** By default, bridge interfaces use `protocol-mode=rstp`. On certain devices, this disables hardware offloading. Check the [Bridge Hardware Offloading](./docs/bridging-and-switching/#bridge-hardware-offloading) section for supported features.
 :::
 
 ## Other devices without a built-in switch chip
@@ -141,4 +141,4 @@ add address=192.168.99.1/24 interface=MGMT
 set bridge1 vlan-filtering=yes
 ```
 
-More detailed examples are in [Bridge VLAN Filtering](../index.md#bridge-vlan-filtering).
+More detailed examples are in [Bridge VLAN Filtering](./docs/bridging-and-switching.md#bridge-vlan-filtering).

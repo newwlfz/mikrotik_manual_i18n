@@ -6,7 +6,7 @@ description: 'The RouterOS traceroute tool: list the routers on the path to a ho
 tags:
   - 'traceroute'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Traceroute lists the routers that packets pass on their way to a remote host, and shows for each of them how many probes it answered and how long the answers took. Use it to find where a connection fails or slows down: in your own network, at the ISP gateway or further away. To test only whether one host answers, use [ping](/docs/diagnostics-monitoring-and-troubleshooting/ping).
@@ -42,7 +42,7 @@ The packets pass two routers, 203.0.113.1 and 203.0.113.6, before they reach the
 
 ## Show host names
 
-With `use-dns=yes`, traceroute shows the host name of each hop instead of its address. The router looks the names up with reverse DNS queries through its own [DNS resolver](../../network-management/dns/), so a hop without a reverse DNS record keeps its address. The destination can also be a host name:
+With `use-dns=yes`, traceroute shows the host name of each hop instead of its address. The router looks the names up with reverse DNS queries through its own [DNS resolver](/docs/network-management/dns), so a hop without a reverse DNS record keeps its address. The destination can also be a host name:
 
 ```ros
 /tool/traceroute server.example.com count=3 use-dns=yes
@@ -161,7 +161,7 @@ The router 203.0.113.6 has the smaller link. To find the MTU of the path, see [F
 
 ## Trace from a VRF or a specific source
 
-By default, traceroute sends the probes by the main routing table, from the address of the outgoing interface. On a provider router, a customer's network is often in a [VRF](../../user-guides/routing-and-networking-protocols/vrf/); `vrf` traces the path the customer's traffic takes:
+By default, traceroute sends the probes by the main routing table, from the address of the outgoing interface. On a provider router, a customer's network is often in a [VRF](/docs/user-guides/routing-and-networking-protocols/vrf); `vrf` traces the path the customer's traffic takes:
 
 ```ros
 /tool/traceroute 198.51.100.10 vrf=customer1
@@ -169,7 +169,7 @@ By default, traceroute sends the probes by the main routing table, from the addr
 
 `vrf` accepts only VRFs. A routing table created for policy routing is not a VRF, and the command refuses it.
 
-To trace the path as traffic from a particular network sees it, for example from the LAN address instead of the WAN address, set the source address of the probes. [Routing rules](../../user-guides/routing-and-networking-protocols/policy-routing/) that match the source address apply to the probes too, so `src-address` also traces the path of a policy-routing table:
+To trace the path as traffic from a particular network sees it, for example from the LAN address instead of the WAN address, set the source address of the probes. [Routing rules](/docs/user-guides/routing-and-networking-protocols/policy-routing) that match the source address apply to the probes too, so `src-address` also traces the path of a policy-routing table:
 
 ```ros
 /tool/traceroute 198.51.100.10 src-address=192.168.88.1
@@ -188,6 +188,6 @@ To trace the path as traffic from a particular network sees it, for example from
 
 ### Host names in WinBox and WebFig
 
-When you enter a host name in Tools > Traceroute in WinBox or in WebFig, the router resolves the name with its own [DNS resolver](../../network-management/dns/). The legacy WinBox 3 client resolves the name on the computer it runs on.
+When you enter a host name in Tools > Traceroute in WinBox or in WebFig, the router resolves the name with its own [DNS resolver](/docs/network-management/dns). The legacy WinBox 3 client resolves the name on the computer it runs on.
 
-For all parameters, see [`/tool/traceroute`](../../cli-reference/tool/traceroute/) in the CLI reference.
+For all parameters, see [`/tool/traceroute`](/docs/diagnostics-monitoring-and-troubleshooting/traceroute) in the CLI reference.

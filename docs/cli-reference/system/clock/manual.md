@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/clock/manual"
 sidebar_position: 1
 title: "manual"
 source: https://manual.mikrotik.com/docs/cli-reference/system/clock/manual
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## system/clock/manual 
 **Type:** Settings Directory
 
-Manual GMT offset and daylight saving settings, applied while `time-zone-name` in [`/system/clock`](/docs/cli-reference/system) is `manual`. See the [Clock](../../../../system-information-and-utilities/clock/) guide.
+Manual GMT offset and daylight saving settings, applied while `time-zone-name` in [`/system/clock`](/docs/cli-reference/system/clock/docs/cli-reference/system/clock) is `manual`. See the [Clock](/docs/system-information-and-utilities) guide.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="time-zone" typ="timezone">GMT offset while daylight saving time is not active. Has an effect only when `time-zone-name` is `manual`. Default: +00:00.</ArgTableRow>

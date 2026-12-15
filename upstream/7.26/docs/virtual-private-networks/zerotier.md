@@ -16,7 +16,7 @@ MikroTik has added ZeroTier to RouterOS v7.1rc2 as a separate package for the **
 - Using your local Pi-Hole setup from anywhere over the Internet.
 
 :::info
-ZeroTier functionality can be blocked by `device-mode`. Before configuring ZeroTier, make sure it is enabled in `system/device-mode`. ([more info](../system-information-and-utilities/device-mode.md))
+ZeroTier functionality can be blocked by `device-mode`. Before configuring ZeroTier, make sure it is enabled in `system/device-mode`. ([more info](./docs/system-information-and-utilities/device-mode.md))
 :::
 
 ## Video tutorial
@@ -111,4 +111,4 @@ You should specify routes to specific internal subnets in the [ZeroTier cloud co
 
 ## Self-hosted controller
 
-A RouterOS router can host a ZeroTier network itself: the controller of the `zerotier` package admits the members and gives them their addresses and routes, without ZeroTier Central. The members still reach the controller through ZeroTier's root servers, so they need internet access. For a configuration example, see [Self-hosted ZeroTier controller on a hAP ax³](../zerotier-controller/).
+A RouterOS router can host a ZeroTier network itself: the controller of the `zerotier` package admits the members and gives them their addresses and routes, without ZeroTier Central. The members still reach the controller through ZeroTier's root servers, so they need internet access. For a configuration example, see [Self-hosted ZeroTier controller on a hAP ax³](./docs/virtual-private-networks/zerotier-controller/).

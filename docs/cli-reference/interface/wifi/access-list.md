@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/access-list"
 sidebar_position: 2
 title: "access-list"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/access-list
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/wifi/access-list 
 **Type:** Directory
 
-Access list rules: which clients may connect, and with which settings. RouterOS checks each new connection against the rules in list order, and applies the actions of the first rule that matches. Accepted connections are checked again over time and disconnected when they leave the `time`, `days` or `signal-range` of the rule. See [WiFi](../../../../wireless/wifi/).
+Access list rules: which clients may connect, and with which settings. RouterOS checks each new connection against the rules in list order, and applies the actions of the first rule that matches. Accepted connections are checked again over time and disconnected when they leave the `time`, `days` or `signal-range` of the rule. See [WiFi](/docs/cli-reference/interface/wireless).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The rule is disabled.</ArgTableRow>

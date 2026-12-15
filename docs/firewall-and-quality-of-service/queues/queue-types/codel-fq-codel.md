@@ -9,7 +9,7 @@ tags:
   - 'queues'
   - 'queue-types'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Controlled Delay (CoDel) controls the time that packets wait in the queue, not the number of packets in it. When packets wait longer than the target time for a whole interval, CoDel starts to drop packets. The senders then slow down and the queue gets shorter.
@@ -110,5 +110,5 @@ Columns: NAME, TARGET, BYTES, TOTAL-BYTES
 ## Read more
 
 - [CAKE](/docs/firewall-and-quality-of-service/queues/queue-types/cake) - flow and host fairness with a built-in shaper.
-- [Queue types](/docs/firewall-and-quality-of-service/queues) - all kinds and the default queue types.
-- [`/queue/type` CLI reference](../../../../cli-reference/queue/type/) - all properties.
+- [Queue types](/docs/firewall-and-quality-of-service/queues/queue-types) - all kinds and the default queue types.
+- [`/queue/type` CLI reference](/docs/cli-reference/queue/type) - all properties.

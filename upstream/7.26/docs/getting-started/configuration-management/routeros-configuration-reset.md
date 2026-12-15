@@ -5,10 +5,10 @@
 # RouterOS configuration reset
 
 A configuration reset removes the current configuration, including users and their passwords (unless
-you keep them with `keep-users=yes`), and starts the device with its [default configuration](../default-configurations/)
+you keep them with `keep-users=yes`), and starts the device with its [default configuration](./docs/getting-started/configuration-management/default-configurations/)
 (or with the custom default configuration, if one is installed). The `admin` user
 gets its default password back: the one printed on the device, or none on devices without one (see
-[Default configuration passwords](../default-configuration-passwords/)).
+[Default configuration passwords](./docs/getting-started/configuration-management/default-configuration-passwords/)).
 
 - If you can still log in, reset from RouterOS.
 - If you cannot log in, for example because you lost the password, use the reset button.
@@ -18,11 +18,11 @@ gets its default password back: the one printed on the device, or none on device
 If you still have access to the device, you can restore the default configuration directly from RouterOS:
 
 - Run `/system/reset-configuration` in the terminal.
-- Or open **System → Reset Configuration** in [WinBox](../../../management-tools/winbox/) or [WebFig](../../../management-tools/webfig/).
+- Or open **System → Reset Configuration** in [WinBox](./docs/management-tools/winbox/) or [WebFig](./docs/management-tools/webfig/).
 
 The command resets users and the `admin` password, saves a backup first, and has options to keep
 users, skip the default configuration or run your own script. See [Reset the
-configuration](../#reset-the-configuration).
+configuration](./docs/getting-started/configuration-management/#reset-the-configuration).
 
 ## Reset with the reset button
 
@@ -59,7 +59,7 @@ Press and hold the reset button while you power on the device, until the LED sta
 
 ### Enable CAPs mode
 
-Continue holding the button for approximately **5 additional seconds** after the LED begins flashing. When the LED becomes solid, release the button to enable CAPs mode (see [WiFi CAPsMAN](../../../wireless/wifi/capsman/) or, for the `wireless` package, [CAPsMAN](../../../wireless/abgn/capsman/)).
+Continue holding the button for approximately **5 additional seconds** after the LED begins flashing. When the LED becomes solid, release the button to enable CAPs mode (see [WiFi CAPsMAN](./docs/wireless/wifi/capsman/) or, for the `wireless` package, [CAPsMAN](./docs/wireless/abgn/capsman/)).
 
 **CAPs mode** can also be enabled from the command line: `/system/reset-configuration caps-mode=yes`
 
@@ -73,7 +73,7 @@ The device enters Netinstall mode and searches for a Netinstall server on the ne
 Watch the official MikroTips series: [Netinstall](https://youtu.be/gzlLbIf3Dbk).
 :::
 
-For the Netinstall steps, see [Netinstall](../../installation-and-upgrade/netinstall/).
+For the Netinstall steps, see [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/).
 
 ## Reset jumper on older models
 
@@ -94,4 +94,4 @@ Remove the jumper after the configuration has been reset. Otherwise the configur
 ## WPS button
 
 Some devices have a WPS button, or a reset button that also works as a WPS button. WPS connects wireless clients without typing the password. Some models also support WPS synchronization between devices.
-For the WPS and reset button functions of a model, see the [user manual](../../../../hardware/) of your device.
+For the WPS and reset button functions of a model, see the [user manual](./hardware/) of your device.

@@ -7,7 +7,7 @@
 ## interface/wifi/security/multi-passphrase 
 **Type:** Directory
 
-Private pre-shared keys (PPSK): passphrases in named groups, each with its own VLAN, isolation and expiry. Use a group with `multi-passphrase-group` in a security profile or an access list rule. All interfaces share a limit of 10000 passphrases. An interface caches the passphrases of its group, and authentication is slower until caching completes, which can take minutes for thousands of entries. With an access list rule, caching starts at the first match of the group. Multi-passphrase does not work with WPA3-PSK. See [WiFi](../../../../../wireless/wifi/) and [Per-device passphrases and VLANs on one SSID](../../../../../wireless/wifi/configuring-ppsk/).
+Private pre-shared keys (PPSK): passphrases in named groups, each with its own VLAN, isolation and expiry. Use a group with `multi-passphrase-group` in a security profile or an access list rule. All interfaces share a limit of 10000 passphrases. An interface caches the passphrases of its group, and authentication is slower until caching completes, which can take minutes for thousands of entries. With an access list rule, caching starts at the first match of the group. Multi-passphrase does not work with WPA3-PSK. See [WiFi](./docs/wireless/wifi/) and [Per-device passphrases and VLANs on one SSID](./docs/wireless/wifi/configuring-ppsk/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The entry is disabled.</ArgTableRow>

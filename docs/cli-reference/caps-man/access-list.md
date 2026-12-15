@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/caps-man/access-list"
 sidebar_position: 2
 title: "access-list"
 source: https://manual.mikrotik.com/docs/cli-reference/caps-man/access-list
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------

@@ -8,7 +8,7 @@
 **Conditions:** !smips
 **Type:** Directory
 
-TE tunnels on the head-end router. VPLS pseudowires to the tunnel's `to-address` use the tunnel. See [Traffic engineering](../../../../user-guides/routing-and-networking-protocols/mpls/traffic-eng).
+TE tunnels on the head-end router. VPLS pseudowires to the tunnel's `to-address` use the tunnel. See [Traffic engineering](./docs/user-guides/routing-and-networking-protocols/mpls/traffic-eng/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>

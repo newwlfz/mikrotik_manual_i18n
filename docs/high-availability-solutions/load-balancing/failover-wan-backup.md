@@ -6,7 +6,7 @@ description: 'WAN failover in RouterOS: use a second internet link when the firs
 tags:
   - 'failover'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 A router with two internet links can use the second link when the first one fails. This page shows two ways to do it with routes only:
@@ -47,7 +47,7 @@ add distance=1 gateway=10.111.0.1 check-gateway=ping
 add distance=2 gateway=10.112.0.1 check-gateway=ping
 ```
 
-With `check-gateway=ping`, the router pings the gateway of the route. When the gateway does not answer, the route becomes inactive, and the route with the next distance takes over. When the gateway answers again, the first route becomes active again. [Routing decision](../../../user-guides/routing-and-networking-protocols/routing-decision/) describes the timing of the check.
+With `check-gateway=ping`, the router pings the gateway of the route. When the gateway does not answer, the route becomes inactive, and the route with the next distance takes over. When the gateway answers again, the first route becomes active again. [Routing decision](/docs/user-guides/routing-and-networking-protocols/routing-decision) describes the timing of the check.
 
 In `/ip/route/print`, the route of ISP1 has the flag `A` (active). After the gateway of ISP1 stops answering, this route gets the flag `I` (inactive) and the route of ISP2 becomes active. The router pings the gateway every 10 seconds and needs three failed checks in a row, so this takes about 20 seconds with the default timing.
 
@@ -69,7 +69,7 @@ add distance=2 gateway=8.8.4.4 target-scope=11 check-gateway=ping
 
 These are recursive routes: the gateway of a default route is not directly connected, and the router finds the way to it through another route. `scope` and `target-scope` decide which routes may be used for this: a route resolves its gateway through routes whose `scope` is not greater than its `target-scope`. The host routes have `scope=10`, and the default routes have `target-scope=11`.
 
-The `scope=10` counts. A static route has the default scope of 30, and a host route that kept the default could not resolve the gateway of the route with `target-scope=11`: the default route would then have no valid next hop and stays inactive. [Routing decision](../../../user-guides/routing-and-networking-protocols/routing-decision/) lists the default `scope` and `target-scope` of connected, IGP, static and BGP routes.
+The `scope=10` counts. A static route has the default scope of 30, and a host route that kept the default could not resolve the gateway of the route with `target-scope=11`: the default route would then have no valid next hop and stays inactive. [Routing decision](/docs/user-guides/routing-and-networking-protocols/routing-decision) lists the default `scope` and `target-scope` of connected, IGP, static and BGP routes.
 
 The detail output shows the real next hop of each default route in `immediate-gw`:
 
@@ -121,7 +121,7 @@ To use both links at the same time, see [Per connection classifier](/docs/high-a
 
 ## Read more
 
-- [`/ip/route`](../../../cli-reference/ip/route/)
-- [Routing decision](../../../user-guides/routing-and-networking-protocols/routing-decision/)
-- [Load Balancing](/docs/high-availability-solutions)
+- [`/ip/route`](/docs/cli-reference/ip/route)
+- [Routing decision](/docs/user-guides/routing-and-networking-protocols/routing-decision)
+- [Load Balancing](/docs/high-availability-solutions/load-balancing)
 - [Per connection classifier](/docs/high-availability-solutions/load-balancing/per-connection-classifier)

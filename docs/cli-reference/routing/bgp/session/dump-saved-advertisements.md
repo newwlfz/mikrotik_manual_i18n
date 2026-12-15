@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/bgp/session/dump-saved-advertisements"
 sidebar_position: 2
 title: "dump-saved-advertisements"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/bgp/session/dump-saved-advertisements
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------

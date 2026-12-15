@@ -7,12 +7,12 @@ tags:
   - 'pptp'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/pptp
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 PPTP (Point-to-Point Tunneling Protocol) is a legacy VPN protocol that carries a PPP session
-between a client and a server. RouterOS can be either end: [`/interface/pptp-client`](../../cli-reference/interface/pptp-client/)
-connects to a remote server, and [`/interface/pptp-server`](../../cli-reference/interface/pptp-server/)
+between a client and a server. RouterOS can be either end: [`/interface/pptp-client`](/docs/cli-reference/interface/pptp-client)
+connects to a remote server, and [`/interface/pptp-server`](/docs/cli-reference/interface/pptp-server)
 accepts clients. PPTP is built into Windows and many older devices, so it is still used where
 compatibility is the main requirement.
 
@@ -29,10 +29,10 @@ and IPv6 traffic, according to the PPP profile.
 
 Authentication, encryption and accounting come from PPP. Users are configured in `/ppp/secret` or
 on a RADIUS server, and the session options come from a
-[PPP profile](../../authentication-authorization-accounting/ppp-aaa/).
+[PPP profile](/docs/authentication-authorization-accounting/ppp-aaa).
 The default `default-encryption` profile enables MPPE encryption, which requires MSCHAP
 authentication; the `default` profile does not encrypt. See
-[PPP AAA](../../authentication-authorization-accounting/ppp-aaa/) for RADIUS.
+[PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa) for RADIUS.
 
 ## How PPTP works
 
@@ -224,6 +224,6 @@ Because PPTP runs over IPv4 GRE, the outer packets cannot use IPv6. The PPP sess
 IPv6 traffic when the PPP profile enables it.
 
 The menu and its arguments are described in the
-[`/interface/pptp-client`](../../cli-reference/interface/pptp-client/),
-[`/interface/pptp-server`](../../cli-reference/interface/pptp-server/) and
-[`/interface/pptp-server/server`](../../cli-reference/interface/pptp-server/server/) CLI references.
+[`/interface/pptp-client`](/docs/cli-reference/interface/pptp-client),
+[`/interface/pptp-server`](/docs/cli-reference/interface/pptp-server) and
+[`/interface/pptp-server/server`](/docs/cli-reference/interface/pptp-server/server) CLI references.

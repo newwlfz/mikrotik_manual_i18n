@@ -6,7 +6,7 @@
 
 User Manager authenticates users with the Extensible Authentication Protocol (EAP). This guide sets up User Manager as the authentication server for standalone MikroTik access points, and offers the users the PEAP and EAP-TLS methods. One access point runs the `wireless` package and the other the `wifi-qcom` package.
 
-For access points managed by CAPsMAN, and for MAC address authentication, see [Enterprise Wi-Fi and MAC authentication with User Manager](../../wifi/configuring-enterprise-and-mac-authentication/). That guide also shows how to check the authentication on the client and in User Manager.
+For access points managed by CAPsMAN, and for MAC address authentication, see [Enterprise Wi-Fi and MAC authentication with User Manager](./docs/wireless/wifi/configuring-enterprise-and-mac-authentication/). That guide also shows how to check the authentication on the client and in User Manager.
 
 The guide uses one router that runs User Manager at `192.168.99.10`, and two access points: ap1 at `192.168.99.11` and ap2 at `192.168.99.12`.
 
@@ -79,7 +79,7 @@ Columns: NAME, TRUST-STORE, COMMON-NAME, SUBJECT-ALT-NAME
 4 K  I  mario-client-cert  all  mario@example.net   email:mario@example.net
 ```
 
-The export creates the files `radius-ca.crt` and `cert_export_mario-client-cert.p12`. Copy them to the client device, for example with [Files](../../../system-information-and-utilities/files/).
+The export creates the files `radius-ca.crt` and `cert_export_mario-client-cert.p12`. Copy them to the client device, for example with [Files](./docs/system-information-and-utilities/files/).
 
 ## Configure User Manager
 
@@ -135,7 +135,7 @@ add name=radius mode=dynamic-keys authentication-types=wpa2-eap
 set [find] security-profile=radius
 ```
 
-The default `eap-methods` of the security profile is `passthrough`: the access point relays the EAP authentication to User Manager. See [Security profiles](../../abgn/wireless-interface/#security-profiles) for the other settings. `set [find]` puts the profile on every wireless interface of the access point; name the interfaces instead if some of them must keep another profile. `/radius/incoming accept=yes` lets User Manager send disconnect and change-of-authorization requests to the access point. Check that the access point interfaces use the profile:
+The default `eap-methods` of the security profile is `passthrough`: the access point relays the EAP authentication to User Manager. See [Security profiles](./docs/wireless/abgn/wireless-interface/#security-profiles) for the other settings. `set [find]` puts the profile on every wireless interface of the access point; name the interfaces instead if some of them must keep another profile. `/radius/incoming accept=yes` lets User Manager send disconnect and change-of-authorization requests to the access point. Check that the access point interfaces use the profile:
 
 ```ros
 /interface/wireless/print proplist=name,ssid,security-profile

@@ -2,7 +2,7 @@
 title: "L009UiGS-2HaxD-IN"
 slug: /l009uigs-2haxd-in
 source: https://manual.mikrotik.com/hardware/l009uigs-2haxd-in
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/l009uigs-2haxd-in-a04e8f2961f6f827cbafcc86089cbd66.pdf" target="_blank" rel="noopener">PDF file</a>.
@@ -66,7 +66,7 @@ For wireless models, make sure you have selected the country where the device wi
 
 RouterOS includes many configuration options in addition to what is described in this document. See the [RouterOS documentation](https://mt.lv/help) for an overview. If an IP connection is not available, use the **WinBox** tool (https://mt.lv/winbox) to connect to the MAC address of the device from the LAN side. All access from the Internet port is blocked by default.
 
-For recovery, boot the device from the network, see [Buttons and jumpers](#buttons-and-jumpers).
+For recovery, boot the device from the network, see [Buttons and jumpers](./hardware/l009uigs-2haxd-in/#buttons-and-jumpers).
 
 ## Mounting
 
@@ -102,7 +102,7 @@ The reset button has three functions:
 
 - Hold this button during boot time until the green LED light starts flashing, release the button to reset RouterOS configuration.
 - Keep holding the reset button until the LED turns solid, then release it to enable CAP mode. The device will then start searching for a CAPsMAN server.
-- To reinstall RouterOS using the [Netinstall](/docs/tags/netinstall/) utility, enter the device into BOOTP mode. Two booter options are available: the **Regular Booter** and the **Backup Booter**. It is recommended to verify both options in case one does not work.
+- To reinstall RouterOS using the [Netinstall](./docs/tags/netinstall/) utility, enter the device into BOOTP mode. Two booter options are available: the **Regular Booter** and the **Backup Booter**. It is recommended to verify both options in case one does not work.
   - **Regular Booter:** To enter etherboot mode, press the **Reset** button after powering on the device and waiting 1–2 seconds.
   - **Backup Booter:** Power off the device. Press and hold the **Reset** button, then power on the device. Wait for the **LED** sequence (blinking → steady → off), then release the button. The device will boot into **BOOTP** mode, ready for RouterOS reinstallation with **Netinstall**. Depending on the model, this may be indicated by the **USR, USER, System**, or **ACT** LED, or by the SFP port LED.
 
@@ -125,7 +125,7 @@ The package includes the following accessories that come with the device:
 - ADAPT1_EU/US switching power supply, 24 V, 1.5 A, 36 W.
 - SET1_ K-55 fastening set
 - PAD1_ 4 pcs Pad D=7; H=1.5 mm, one side adhesive 3M988T
-See the [MikroTik wired interface compatibility](/docs/wired-connections/mikrotik-wired-interface-compatibility) table for supported SFP modules.
+See the [MikroTik wired interface compatibility](./docs/wired-connections/mikrotik-wired-interface-compatibility/) table for supported SFP modules.
 
 ## Specifications
 

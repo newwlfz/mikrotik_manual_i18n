@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/lcd/interface/default-wireless"
 sidebar_position: 1
 title: "default-wireless"
 source: https://manual.mikrotik.com/docs/cli-reference/lcd/interface/default-wireless
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------

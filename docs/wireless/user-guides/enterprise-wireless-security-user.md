@@ -8,7 +8,7 @@ tags:
   - 'tls-certificates'
   - 'eap'
 source: https://manual.mikrotik.com/docs/wireless/user-guides/enterprise-wireless-security-user
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 User Manager authenticates users with the Extensible Authentication Protocol (EAP). This guide sets up User Manager as the authentication server for standalone MikroTik access points, and offers the users the PEAP and EAP-TLS methods. One access point runs the `wireless` package and the other the `wifi-qcom` package.
@@ -86,7 +86,7 @@ Columns: NAME, TRUST-STORE, COMMON-NAME, SUBJECT-ALT-NAME
 4 K  I  mario-client-cert  all  mario@example.net   email:mario@example.net
 ```
 
-The export creates the files `radius-ca.crt` and `cert_export_mario-client-cert.p12`. Copy them to the client device, for example with [Files](../../../system-information-and-utilities/files/).
+The export creates the files `radius-ca.crt` and `cert_export_mario-client-cert.p12`. Copy them to the client device, for example with [Files](/docs/system-information-and-utilities/files).
 
 ## Configure User Manager
 

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/dhcp-server/matcher"
 sidebar_position: 4
 title: "matcher"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/matcher
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/dhcp-server/matcher 
 **Type:** Directory
 
-Assigns addresses from a specific IP pool to clients whose request contains a matching DHCP option, for example a vendor class identifier or host name. Clients with a static lease keep their static lease even when a matcher matches them. For examples, see [DHCP Server](../../../../network-management/dhcp/server/).
+Assigns addresses from a specific IP pool to clients whose request contains a matching DHCP option, for example a vendor class identifier or host name. Clients with a static lease keep their static lease even when a matcher matches them. For examples, see [DHCP Server](/docs/cli-reference/ip/dhcp-server/docs/network-management/dhcp/server).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The matcher is disabled.</ArgTableRow>

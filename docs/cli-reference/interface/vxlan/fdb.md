@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/vxlan/fdb"
 sidebar_position: 1
 title: "fdb"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/vxlan/fdb
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/vxlan/fdb 
 **Type:** Directory
 
-Inspect the VXLAN forwarding database (FDB), which maps learned inner MAC addresses to remote VTEP addresses for unicast forwarding. See the [VXLAN guide](../../../../bridging-and-switching/vxlan/) for learning and forwarding details.
+Inspect the VXLAN forwarding database (FDB), which maps learned inner MAC addresses to remote VTEP addresses for unicast forwarding. See the [VXLAN guide](/docs/bridging-and-switching) for learning and forwarding details.
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="remote-ip" typ="alt { address: ipAddr

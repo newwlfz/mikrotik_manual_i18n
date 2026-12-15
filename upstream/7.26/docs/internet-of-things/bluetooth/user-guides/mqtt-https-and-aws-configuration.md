@@ -292,7 +292,7 @@ To run the script, you can use the command line:
 
 ### HTTPS post with a script
 
-Another protocol that can be used to post the data from the gateway to the cloud is - HTTPS. This can be achieved using the [fetch tool](/docs/system-information-and-utilities/fetch). Until 7.1beta6 RouterOS version, fetch did not have an option to select a client certificate for the authentication (meaning HTTPS posting with client certificate was not supported) and in 7.1beta6 a new feature was added that enables this setting/support. HTTPS post examples using CURL and Python (as well as other useful information) are shown in the [AWS HTTPS manual](https://docs.aws.amazon.com/iot/latest/developerguide/http.html).
+Another protocol that can be used to post the data from the gateway to the cloud is - HTTPS. This can be achieved using the [fetch tool](./docs/system-information-and-utilities/fetch/). Until 7.1beta6 RouterOS version, fetch did not have an option to select a client certificate for the authentication (meaning HTTPS posting with client certificate was not supported) and in 7.1beta6 a new feature was added that enables this setting/support. HTTPS post examples using CURL and Python (as well as other useful information) are shown in the [AWS HTTPS manual](https://docs.aws.amazon.com/iot/latest/developerguide/http.html).
 
 In order to post the data from the Bluetooth tag (in our example, TG-BT5-IN) to AWS, we will be using the script. Script example is shown below.
 

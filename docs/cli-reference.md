@@ -3,14 +3,14 @@ sidebar_key: "cli-reference"
 title: "CLI Reference"
 description: 'The CLI reference documents RouterOS command menus and properties by console path. Use this section to look up command syntax, configuration objects, and operational commands for RouterOS features.'
 source: https://manual.mikrotik.com/docs/cli-reference
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 The CLI reference documents RouterOS command menus and properties by console path. Use this section to look up command syntax, configuration objects, and operational commands for RouterOS features.
 
 ## Argument types
 
-- **address** — universal address parameter, rendered as `address (flags=...)`; see [address flags](#address-flags) below
+- **address** — universal address parameter, rendered as `address (flags=...)`; see [address flags](/docs/cli-reference#address-flags) below
 - **alt** — alternative type, can accept one of several different value types
 - **as** — autonomous system number (used in BGP routing)
 - **bool** — boolean value (true/false, yes/no)

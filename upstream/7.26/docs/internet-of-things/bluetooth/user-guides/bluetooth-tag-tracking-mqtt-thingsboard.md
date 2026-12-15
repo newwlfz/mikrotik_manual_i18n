@@ -4,9 +4,9 @@
 
 # Bluetooth tag-tracking using MQTT and ThingsBoard
 
-Bluetooth interface implementation in RouterOS allows the device to capture Bluetooth advertising packets that are broadcasted over 37, 38, and 39 advertising channels. More information can be found in the [guide here](../index.md).
+Bluetooth interface implementation in RouterOS allows the device to capture Bluetooth advertising packets that are broadcasted over 37, 38, and 39 advertising channels. More information can be found in the [guide here](./docs/internet-of-things/bluetooth.md).
 
-Bluetooth tags like, for example, [TG-BT5-IN](https://mikrotik.com/product/tg_bt5_in) and [TG-BT5-OUT](https://mikrotik.com/product/tg_bt5_out), do exactly that. They broadcast advertising payloads over the mentioned channels. To understand what kind of information is stored in the payload, see [MikroTik PDU Payload structure](../mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md#mikrotik-pdu-payload-structure). The tags can be configured (using the [MikroTik Beacon Manager](https://help.mikrotik.com/docs/display/UM/MikroTik+Beacon+Manager) app) to broadcast the payloads automatically, with an interval and/or when a movement, tilt, or free-fall trigger is detected. In simple terms, the tag will "tell" (broadcast to) all the surrounding Bluetooth scanners (like the [KNOT](https://mikrotik.com/product/knot)) information about itself periodically.
+Bluetooth tags like, for example, [TG-BT5-IN](https://mikrotik.com/product/tg_bt5_in) and [TG-BT5-OUT](https://mikrotik.com/product/tg_bt5_out), do exactly that. They broadcast advertising payloads over the mentioned channels. To understand what kind of information is stored in the payload, see [MikroTik PDU Payload structure](./docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md#mikrotik-pdu-payload-structure). The tags can be configured (using the [MikroTik Beacon Manager](https://help.mikrotik.com/docs/display/UM/MikroTik+Beacon+Manager) app) to broadcast the payloads automatically, with an interval and/or when a movement, tilt, or free-fall trigger is detected. In simple terms, the tag will "tell" (broadcast to) all the surrounding Bluetooth scanners (like the [KNOT](https://mikrotik.com/product/knot)) information about itself periodically.
 
 When the payload is broadcasted by the tag, and the tag is within the KNOT's Bluetooth operating range, the KNOT will capture and display the payload under its "scanner" Bluetooth interface section. It would look like this:
 
@@ -24,13 +24,13 @@ The example above shows us that the KNOT sees two Bluetooth tags within its oper
 When testing locally to see how many payloads the KNOT can handle, we've achieved the following results →  with 300 tags (in factory settings), scattered around the KNOT and using a Bluetooth filter "keep-newest" (which overwrites previously received payloads for each unique MAC address with the newest one, so that the Bluetooth list would display 1 payload per 1 unique tag's MAC address at all times), all 300 MAC addresses appeared in the KNOT's range after 30-40 seconds. This is where you need to keep in mind that all 300 tags broadcasting over the same channels at the same time will cause interference (delay in the reception). When we "cleared" the Bluetooth payload list, each second the list got 20 new entries and after about ~15 seconds, the list had 250-290 payloads. Then after ~15 seconds more, the list displayed all 300 unique tag payloads. **The actual number of tags your KNOT is able to handle is heavily dependent on the environment, so it is better to test it on site.**
 :::
 
-With the help of RouterOS [scripting](../../../developer-guides/scripting/index.md) and [scheduling](../../../system-information-and-utilities/scheduler.md), we can make the KNOT automatically periodically scan the payload list and, in case a specific payload or a specific tag's MAC address is found on the list, we can make the KNOT structure an MQTT message (out of the printed information shown in the example above) and send it to the configured server via [MQTT](../../mqtt/index.md), [e-mail](../../../system-information-and-utilities/e-mail.md) or [HTTP](../../../system-information-and-utilities/fetch.md) post. Script examples will be shown later on in the guide.
+With the help of RouterOS [scripting](./docs/developer-guides/scripting.md) and [scheduling](./docs/system-information-and-utilities/scheduler.md), we can make the KNOT automatically periodically scan the payload list and, in case a specific payload or a specific tag's MAC address is found on the list, we can make the KNOT structure an MQTT message (out of the printed information shown in the example above) and send it to the configured server via [MQTT](./docs/internet-of-things/mqtt.md), [e-mail](./docs/system-information-and-utilities/e-mail.md) or [HTTP](./docs/system-information-and-utilities/fetch.md) post. Script examples will be shown later on in the guide.
 
 As the title suggests, the goal is to implement a **Bluetooth tag-tracking solution** and the idea is quite simple. **When you have 2 KNOTs** (KNOT-A and KNOT-B), running the same script on a scheduler, **and the tag moves between their Bluetooth operating ranges**, the data on **the server will indicate** **whether** it was **KNOT-A or KNOT-B** that **has sent** **the** tag's **payload**. That will help you figure out the proximity of the tag, whether the tag is broadcasting payloads in the KNOT-A zone, or in the KNOT-B zone.
 
 You will need a server where the data is going to be stored and visualized. In this guide, we will showcase a platform called [ThingsBoard](https://thingsboard.io/) and how to communicate with it using the MQTT protocol.
 
-ThingsBoard has a cloud solution and different local installation options (on different OS). Since we've added a [container](../../../containers/index.md) feature, it became possible to also run the platform within RouterOS. In order to do that, you will need a RouterOS device that has at least 2 GB RAM to spare or 1 GB RAM to spare with minimal load, has the option to increase storage (for example, an additional USB port), and is either ARM64 or AMD64 architecture. Consider using a [CHR](../../../getting-started/routeros-licensing/chr/index.md) machine, as it could be a good fit.
+ThingsBoard has a cloud solution and different local installation options (on different OS). Since we've added a [container](./docs/containers.md) feature, it became possible to also run the platform within RouterOS. In order to do that, you will need a RouterOS device that has at least 2 GB RAM to spare or 1 GB RAM to spare with minimal load, has the option to increase storage (for example, an additional USB port), and is either ARM64 or AMD64 architecture. Consider using a [CHR](./docs/getting-started/routeros-licensing/chr.md) machine, as it could be a good fit.
 
 ## Setup requirements
 
@@ -50,7 +50,7 @@ Logically, if the Bluetooth operating ranges overlap and the tag is within the o
 
 Additionally, **the tag's output power can be reduced using the [Tx power](https://help.mikrotik.com/docs/display/UM/MikroTik+Beacon+Manager+for+Android+devices#heading-TxPower) parameter**. Meaning that even if the tag's payloads are broadcasted way too far and they are caught by other KNOTs that are not supposed to see those payloads (at longer distances) → you can reduce the output power of the tag, which will reduce the distance at which the KNOT is able to capture them. That way, you can "tweak" the "range" of reception and also avoid "interfering" with the signal in other zones.
 
-The scripts we've prepared also allow you to set up a filter (that will be shown later on), which will make the KNOT ignore the payloads that the scanner captures unless the signal strength (RSSI) is stronger than the specified value. In the Bluetooth scanner example print shown above under the "[Introduction](../index.md)" section, we can see that the KNOT sees one of the tags with an **RSSI** signal strength of **-51 dBm** (tag with a MAC address "**DC:2C:6E:0F:C0:3D**") and the other one with an **RSSI** signal strength of **-49 dBm** (tag with a MAC address "**2C:C8:1B:4B:BB:0A**"). So, **if we** apply a filter to the script to **ignore** all payloads that are received with signal strength (**RSSI**) **weaker than -50 dBm**, our **KNOT would report that only tag "2C:C8:1B:4B:BB:0A" is within the Bluetooth range**, because its RSSI is -49 dBm, and the second tag (with RSSI -51 dBm) will be ignored. What this means, essentially, is a second way of "tweaking" the "range" of reception. The actual signal strength will vary between different locations (as mentioned before, because of interference and surrounding materials), so it needs to be tested on site.
+The scripts we've prepared also allow you to set up a filter (that will be shown later on), which will make the KNOT ignore the payloads that the scanner captures unless the signal strength (RSSI) is stronger than the specified value. In the Bluetooth scanner example print shown above under the "[Introduction](./docs/internet-of-things/bluetooth.md)" section, we can see that the KNOT sees one of the tags with an **RSSI** signal strength of **-51 dBm** (tag with a MAC address "**DC:2C:6E:0F:C0:3D**") and the other one with an **RSSI** signal strength of **-49 dBm** (tag with a MAC address "**2C:C8:1B:4B:BB:0A**"). So, **if we** apply a filter to the script to **ignore** all payloads that are received with signal strength (**RSSI**) **weaker than -50 dBm**, our **KNOT would report that only tag "2C:C8:1B:4B:BB:0A" is within the Bluetooth range**, because its RSSI is -49 dBm, and the second tag (with RSSI -51 dBm) will be ignored. What this means, essentially, is a second way of "tweaking" the "range" of reception. The actual signal strength will vary between different locations (as mentioned before, because of interference and surrounding materials), so it needs to be tested on site.
 
 ### Example #1
 
@@ -72,12 +72,12 @@ In this example, we will showcase a basic topology, when two KNOTs are used and 
 
 ##### ThingsBoard preparation
 
-To set up ThingsBoard and RouterOS for MQTT communication, see [MQTT and ThingsBoard configuration](../../mqtt/mqtt-and-thingsboard-configuration.md).
+To set up ThingsBoard and RouterOS for MQTT communication, see [MQTT and ThingsBoard configuration](./docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md).
 
 :::tip
-This example will showcase an [access-token](../../mqtt/mqtt-and-thingsboard-configuration.md#access-token-scenario-1) scenario for simplicity reasons, but you can use other available options as well. For the production environment, it is suggested to use SSL-MQTT, as non-SSL-MQTT can be easily packet captured and inspected.
+This example will showcase an [access-token](./docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md#access-token-scenario-1) scenario for simplicity reasons, but you can use other available options as well. For the production environment, it is suggested to use SSL-MQTT, as non-SSL-MQTT can be easily packet captured and inspected.
 
-To understand how to implement SSL-MQTT communication on the instance that is run with the [container](../../../containers/index.md), see [HTTPS and MQTT over TLS](../../../containers/user-guides/container-thingsboard-mqtt-http-server.md#https-and-mqtt-over-tls) in the ThingsBoard container guide.
+To understand how to implement SSL-MQTT communication on the instance that is run with the [container](./docs/containers.md), see [HTTPS and MQTT over TLS](./docs/containers/user-guides/container-thingsboard-mqtt-http-server.md#https-and-mqtt-over-tls) in the ThingsBoard container guide.
 :::
 
 Create 2 KNOTs under the ThingsBoard GUI and make them "gateways".
@@ -113,7 +113,7 @@ Before we proceed, we need to confirm that our Bluetooth tag actually appears in
  3 bt1        adv-noconn-ind  2023-03-08 12:35:45 public       2C:C8:1B:4B:BB:0A        -50dBm         22 15ff4f090100e607faffffff03000319f48d2300005d   
 ```
 
-Or you can check it using [Webfig](../../../management-tools/webfig.md) or [Winbox](../../../management-tools/winbox.md) under the IoT>Bluetooth>Advertising reports tab.
+Or you can check it using [Webfig](./docs/management-tools/webfig.md) or [Winbox](./docs/management-tools/winbox.md) under the IoT>Bluetooth>Advertising reports tab.
 
 The list can be chaotic. Random payloads can appear on the list as the scanner captures everything around it. To help reduce the list, you can filter it using the tag's MAC address `/iot/bluetooth/scanners/advertisements/print where address=DC:2C:6E:0F:C0:3D`:
 
@@ -126,7 +126,7 @@ The list can be chaotic. Random payloads can appear on the list as the scanner c
  3 bt1       adv-noconn-ind  2023-03-08 12:41:46 public       DC:2C:6E:0F:C0:3D        -43dBm         22 15ff4f090100b88cffffffffffff401709c42c000064   
 ```
 
-To decode the payload, see [Script for decoding](../mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md#script-for-decoding).
+To decode the payload, see [Script for decoding](./docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md#script-for-decoding).
 
 ###### MQTT broker
 
@@ -271,7 +271,7 @@ Payload content/data line. It allows you to filter the list, per specific payloa
 :local advertisingDataRegex "15ff4f09"
 ```
 
-RSSI signal strength filtering option. This filtering option was mentioned in the "[Scenario explanation](#scenario-explanation)" section. This filter allows you to ignore any payload that has RSSI weaker than the configured value. For example, "-40" would only include Bluetooth advertisements that have signal strength stronger than -40dBm:
+RSSI signal strength filtering option. This filtering option was mentioned in the "[Scenario explanation](./docs/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard/#scenario-explanation)" section. This filter allows you to ignore any payload that has RSSI weaker than the configured value. For example, "-40" would only include Bluetooth advertisements that have signal strength stronger than -40dBm:
 
 ```ros
 :local rssiThreshold "-40"
@@ -406,12 +406,12 @@ In this example, we will showcase a basic topology with 2 warehouses, 1 vehicle/
 
 ##### ThingsBoard preparation
 
-To set up ThingsBoard and RouterOS for MQTT communication, see [MQTT and ThingsBoard configuration](../../mqtt/mqtt-and-thingsboard-configuration.md).
+To set up ThingsBoard and RouterOS for MQTT communication, see [MQTT and ThingsBoard configuration](./docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md).
 
 :::tip
-This example will showcase the [access-token](../../mqtt/mqtt-and-thingsboard-configuration.md#access-token-scenario-1) scenario for simplicity reasons, but you can use other available options as well. For the production environment, it is suggested to use SSL-MQTT, as non-SSL-MQTT can be easily packet captured and inspected.
+This example will showcase the [access-token](./docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md#access-token-scenario-1) scenario for simplicity reasons, but you can use other available options as well. For the production environment, it is suggested to use SSL-MQTT, as non-SSL-MQTT can be easily packet captured and inspected.
 
-To understand how to implement SSL-MQTT communication on the instance that is run with the [container](../../../containers/index.md), see [HTTPS and MQTT over TLS](../../../containers/user-guides/container-thingsboard-mqtt-http-server.md#https-and-mqtt-over-tls) in the ThingsBoard container guide.
+To understand how to implement SSL-MQTT communication on the instance that is run with the [container](./docs/containers.md), see [HTTPS and MQTT over TLS](./docs/containers/user-guides/container-thingsboard-mqtt-http-server.md#https-and-mqtt-over-tls) in the ThingsBoard container guide.
 :::
 
 Create 3 KNOTs under the ThingsBoard GUI and make them "gateways".
@@ -447,7 +447,7 @@ Before we proceed, we need to confirm that our Bluetooth tag actually appears in
  3 bt1        adv-noconn-ind  2023-03-08 12:35:45 public       2C:C8:1B:4B:BB:0A        -50dBm         22 15ff4f090100e607faffffff03000319f48d2300005d   
 ```
 
-Or you can check it using [Webfig](../../../management-tools/webfig.md) or [Winbox](../../../management-tools/winbox.md) under the IoT>Bluetooth>Advertising reports tab.
+Or you can check it using [Webfig](./docs/management-tools/webfig.md) or [Winbox](./docs/management-tools/winbox.md) under the IoT>Bluetooth>Advertising reports tab.
 
 The list can be chaotic. Random payloads can appear on the list as the scanner captures everything around it. To help reduce the list, you can filter it using the tag's MAC address `/iot/bluetooth/scanners/advertisements/print where address=DC:2C:6E:0F:C0:3D`:
 
@@ -460,7 +460,7 @@ The list can be chaotic. Random payloads can appear on the list as the scanner c
  3 bt1       adv-noconn-ind  2023-03-08 12:41:46 public       DC:2C:6E:0F:C0:3D        -43dBm         22 15ff4f090100b88cffffffffffff401709c42c000064   
 ```
 
-To decode the payload, see [Script for decoding](../mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md#script-for-decoding).
+To decode the payload, see [Script for decoding](./docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md#script-for-decoding).
 
 ###### MQTT broker
 
@@ -600,7 +600,7 @@ Payload content/data line. Allows you to filter the list, per specific payload c
 :local advertisingDataRegex "15ff4f09"
 ```
 
-RSSI signal strength filtering option. This filtering option was mentioned in the "[Scenario explanation](#scenario-explanation)" section. This filter allows you to ignore any payload that has RSSI weaker than the configured value. For example, "-40" would only include Bluetooth advertisements that have signal strength stronger than -40dBm:
+RSSI signal strength filtering option. This filtering option was mentioned in the "[Scenario explanation](./docs/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard/#scenario-explanation)" section. This filter allows you to ignore any payload that has RSSI weaker than the configured value. For example, "-40" would only include Bluetooth advertisements that have signal strength stronger than -40dBm:
 
 ```ros
 :local rssiThreshold "-40"
@@ -1061,7 +1061,7 @@ Now you have an additional graph that indicates how the tag's temperature change
 
 ##### GPS coordinate visualization (optional)
 
-Per the script in the [Script that includes GPS data](#script-that-includes-gps-data-optional) section, the script sends x2 MQTT messages. Each message is sent to a different MQTT topic. The GPS coordinate message will be posted to a topic named "v1/devices/me/telemetry", while Bluetooth data will be posted to a topic named "v1/gateway/telemetry". Coordinates will be available to you under the ThingsBoard device list, under the specific gateway:
+Per the script in the [Script that includes GPS data](./docs/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard/#script-that-includes-gps-data-optional) section, the script sends x2 MQTT messages. Each message is sent to a different MQTT topic. The GPS coordinate message will be posted to a topic named "v1/devices/me/telemetry", while Bluetooth data will be posted to a topic named "v1/gateway/telemetry". Coordinates will be available to you under the ThingsBoard device list, under the specific gateway:
 
 ![ThingsBoard device KNOT_2, Latest telemetry with the latitude and longitude keys selected](./img/bluetooth-tag-tracking-mqtt-thingsboard-25.webp)
 

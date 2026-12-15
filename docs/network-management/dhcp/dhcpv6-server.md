@@ -7,7 +7,7 @@ tags:
   - 'dhcpv6'
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-server
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 **Sub-menu:** `/ipv6/dhcp-server`
@@ -18,7 +18,7 @@ The DHCPv6 server delegates IPv6 prefixes (DHCPv6-PD) and assigns IPv6 addresses
 
 Each binding is identified by the client's DUID and IAID. When a client is bound to a prefix, the server adds a dynamic route to that prefix through the client (`route-distance`), so traffic for the delegated prefix reaches the client router.
 
-Most hosts only request addresses with DHCPv6 when the router advertisements on their network have the managed flag set, as shown in the address delegation example that follows. RouterOS uses the same DUID for its DHCPv6 server and client. For how DHCPv6 works, see [DHCP concepts](/docs/network-management).
+Most hosts only request addresses with DHCPv6 when the router advertisements on their network have the managed flag set, as shown in the address delegation example that follows. RouterOS uses the same DUID for its DHCPv6 server and client. For how DHCPv6 works, see [DHCP concepts](/docs/network-management/dhcp).
 
 ## Configuration Example
 
@@ -166,7 +166,7 @@ Clients behave differently with this configuration. For example, macOS gets an a
 
 ### Send DNS servers, a domain search list and NTP servers
 
-The server sends other settings as DHCPv6 options, defined in [`/ipv6/dhcp-server/option`](../../../cli-reference/ipv6/dhcp-server/option/). An option value is written like a [DHCP (IPv4) option value](../../../cli-reference/ip/dhcp-server/option/): an IPv6 address in quotes becomes 16 bytes, text in quotes is sent as text, and `0x` starts a hex string. Parts written next to each other are joined, so `"'2001:db8:1::53''2001:db8:1::54'"` sends two DNS servers.
+The server sends other settings as DHCPv6 options, defined in [`/ipv6/dhcp-server/option`](/docs/cli-reference/ipv6/dhcp-server/option). An option value is written like a [DHCP (IPv4) option value](/docs/cli-reference/ip/dhcp-server/option): an IPv6 address in quotes becomes 16 bytes, text in quotes is sent as text, and `0x` starts a hex string. Parts written next to each other are joined, so `"'2001:db8:1::53''2001:db8:1::54'"` sends two DNS servers.
 
 This example gives out addresses on ether2 and sends three options:
 
@@ -271,7 +271,7 @@ The same check as before now shows the NTP server `2001:db8:1::124` in option 56
 
 ## Properties
 
-All properties of the DHCPv6 server are described in the [`/ipv6/dhcp-server`](../../../cli-reference/ipv6/dhcp-server/) CLI reference. The following behavior needs more explanation.
+All properties of the DHCPv6 server are described in the [`/ipv6/dhcp-server`](/docs/cli-reference/ipv6/dhcp-server) CLI reference. The following behavior needs more explanation.
 
 ### Server-initiated renewal
 
@@ -285,7 +285,7 @@ With `add-dns-entries=yes`, the server adds a dynamic DNS entry (type AAAA) for 
 
 **Sub-menu:** `/ipv6/dhcp-server/binding`
 
-A dynamic binding is tied to the DUID of the client, so a client whose DUID changes gets a different prefix than before. A static binding gives a client, identified by its DUID and IAID, a fixed prefix or address. All binding properties, status values and commands are described in the [`/ipv6/dhcp-server/binding`](../../../cli-reference/ipv6/dhcp-server/binding/) CLI reference.
+A dynamic binding is tied to the DUID of the client, so a client whose DUID changes gets a different prefix than before. A static binding gives a client, identified by its DUID and IAID, a fixed prefix or address. All binding properties, status values and commands are described in the [`/ipv6/dhcp-server/binding`](/docs/cli-reference/ipv6/dhcp-server/binding) CLI reference.
 
 For example, dynamically assigned /62 prefix
 

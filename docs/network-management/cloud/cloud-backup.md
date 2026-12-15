@@ -7,10 +7,10 @@ tags:
   - 'backup'
   - 'cloud'
 source: https://manual.mikrotik.com/docs/network-management/cloud/cloud-backup
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
-Cloud backup stores an encrypted [backup](../../../getting-started/configuration-management/backup/) of the router's configuration on the MikroTik cloud server. You can download it later to the same router, or with its secret download key to another router, for example a replacement device. Each device has one backup slot.
+Cloud backup stores an encrypted [backup](/docs/getting-started/configuration-management/backup) of the router's configuration on the MikroTik cloud server. You can download it later to the same router, or with its secret download key to another router, for example a replacement device. Each device has one backup slot.
 
 ## Upload a backup
 
@@ -57,7 +57,7 @@ To download this router's backup to its storage:
 /system/backup/cloud/download-file action=download number=0
 ```
 
-The router saves the file as `<name>.backup`, or under the name you give in `dst-file`. To restore the configuration from it, use [`/system/backup/load`](../../../getting-started/configuration-management/backup/#restore-a-backup).
+The router saves the file as `<name>.backup`, or under the name you give in `dst-file`. To restore the configuration from it, use [`/system/backup/load`](/docs/getting-started/configuration-management/backup#restore-a-backup).
 
 To download and restore in one step, give the backup password. The router restores the configuration and reboots:
 
@@ -71,7 +71,7 @@ On another router, for example a replacement device, download the backup with th
 /system/backup/cloud/download-file action=download secret-download-key=Xy3kP9qLm2Rt7vWz8Bn4Cd5
 ```
 
-Anyone who has the key can download the backup file, but cannot read it without the password. Keep the key private and use a strong password. A backup also contains the MAC addresses of the device it was made on (see [Backup](../../../getting-started/configuration-management/backup/)).
+Anyone who has the key can download the backup file, but cannot read it without the password. Keep the key private and use a strong password. A backup also contains the MAC addresses of the device it was made on (see [Backup](/docs/getting-started/configuration-management/backup)).
 
 ## Technical details
 
@@ -80,4 +80,4 @@ Anyone who has the key can download the backup file, but cannot read it without 
 - `upload-file` checks the file on the router before it connects: without a password, `create-and-upload` fails with `missing password`, and `upload` refuses an unencrypted file with `src file must be AES encrypted`.
 - `download-file` saves the file also with `download-and-apply`, so the downloaded backup stays in `/file` after the restore.
 
-For all commands and properties, see [`/system/backup/cloud`](../../../cli-reference/system/backup/cloud/) in the CLI reference.
+For all commands and properties, see [`/system/backup/cloud`](/docs/getting-started/configuration-management/backup) in the CLI reference.

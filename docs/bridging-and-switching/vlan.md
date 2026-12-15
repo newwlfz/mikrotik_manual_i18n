@@ -8,7 +8,7 @@ tags:
   - 'ieee-802-1q'
   - 'arp'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/vlan
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 **Sub-menu:** `/interface/vlan`
@@ -59,7 +59,7 @@ If any packet is sent over the 'vlan2' interface, two VLAN tags will be added to
 | **disabled** (*yes \| no*; Default: **no**) | Changes whether the interface is disabled. |
 | **interface** (*name*; Default: ) | Name of the interface on top of which VLAN will work. <br/><br/><strong>Important:</strong> Adding a VLAN interface to a <a href="/docs/bridging-and-switching#bridge-vlan-filtering">bridge with vlan-filtering</a> enabled will automatically tag the bridge interface as a member port. A dynamic entry with the comment "added by vlan on bridge" will appear under the <code>/interface/bridge/vlan</code> menu. <br/> |
 | **l3-hw-offloading** (*yes \| no*; Default: **yes**) | Enables or disables [L3HW](/docs/bridging-and-switching/l3-hardware-offloading) on a per-VLAN interface. This setting is only applicable to devices that support L3HW offloading and is available starting from RouterOS v7.21. More details - [Per-VLAN offloading](/docs/bridging-and-switching/l3-hardware-offloading#per-vlan-offloading). |
-| **mvrp** (*yes \| no*; Default: **no**) | Specifies whether this VLAN should declare its attributes through Multiple VLAN Registration Protocol (MVRP) as an applicant. Its main use case is for VLANs that are created on Ethernet interface (such as a "router on a stick" setup) that is connected to a bridge supporting [MVRP](/docs/bridging-and-switching/vlan#mvrp). Enabling this option on a VLAN interface that is already part of an MVRP-enabled bridge has no effect, as the bridge manages MVRP in that case. This property only has an effect when `use-service-tag` is disabled. |
+| **mvrp** (*yes \| no*; Default: **no**) | Specifies whether this VLAN should declare its attributes through Multiple VLAN Registration Protocol (MVRP) as an applicant. Its main use case is for VLANs that are created on Ethernet interface (such as a "router on a stick" setup) that is connected to a bridge supporting [MVRP](/docs/bridging-and-switching#mvrp). Enabling this option on a VLAN interface that is already part of an MVRP-enabled bridge has no effect, as the bridge manages MVRP in that case. This property only has an effect when `use-service-tag` is disabled. |
 | **mtu** (*integer: 68..65535*; Default: **1500**) | Layer3 Maximum transmission unit |
 | **name** (*string*; Default: ) | Interface name |
 | **use-service-tag** (*yes \| no*; Default: ) | IEEE 802.1ad compatible Service Tag |
@@ -81,7 +81,7 @@ MTU should be set to 1500 bytes, the same as on Ethernet interfaces. But this ma
 
 There are multiple possible configurations that you can use, but each configuration type is designed for a special set of devices since some configuration methods will give you the benefits of the built-in switch chip and gain larger throughput. Check the [Basic VLAN switching](/docs/bridging-and-switching/user-guides/basic-vlan-switching) guide to see which configuration to use for each type of device to gain maximum possible throughput and compatibility. The guide shows how to set up a very basic VLAN trunk/access port configuration.
 
-There are some other ways to set up VLAN tagging or VLAN switching, but the recommended way is to use [Bridge VLAN Filtering](/docs/bridging-and-switching/vlan#bridge-vlan-filtering). Make sure you have not used any [known Layer2 misconfigurations](/docs/bridging-and-switching/user-guides/layer2-misconfiguration).
+There are some other ways to set up VLAN tagging or VLAN switching, but the recommended way is to use [Bridge VLAN Filtering](/docs/bridging-and-switching#bridge-vlan-filtering). Make sure you have not used any [known Layer2 misconfigurations](/docs/bridging-and-switching/user-guides/layer2-misconfiguration).
 
 ### Layer3 VLAN examples
 

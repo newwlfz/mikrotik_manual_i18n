@@ -8,7 +8,7 @@
 **Conditions:** !smips
 **Type:** Directory
 
-BGP sessions: read-only state of each session, already established, not yet connected or disconnected. RouterOS creates an entry when the peer answers and names it after the connection, `<connection>-<n>`. When a session goes down, the entry stays without the `E` flag and the routes received on it are removed. Disabling the connection removes the entry. Most values copy the connection parameters in effect for the session. See [Peering sessions](../../../../user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/).
+BGP sessions: read-only state of each session, already established, not yet connected or disconnected. RouterOS creates an entry when the peer answers and names it after the connection, `<connection>-<n>`. When a session goes down, the entry stays without the `E` flag and the routes received on it are removed. Disabling the connection removes the entry. Most values copy the connection parameters in effect for the session. See [Peering sessions](./docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="E" typ="established">The session is established.</ArgTableRow>
@@ -36,8 +36,8 @@ BGP sessions: read-only state of each session, already established, not yet conn
 <ArgTableRow arg="remote.gr-afi" typ="ubit (ip, ipv6, l2vpn, l2vpn-cisco, vpnv4, vpnv6)"></ArgTableRow>
 <ArgTableRow arg="remote.gr-afi-fwp" typ="ubit (ip, ipv6, l2vpn, l2vpn-cisco, vpnv4, vpnv6)"></ArgTableRow>
 <ArgTableRow arg="remote.eor" typ="ubit (ip, ipv6, l2vpn, l2vpn-cisco, vpnv4, vpnv6, evpn)">List of address families that received end-of-rib from remote peer.</ArgTableRow>
-<ArgTableRow arg="remote.role" typ="enum (provider | route-server | route-server-client | customer | peer)">Role received from the remote peer in the BGP Role capability: `provider` (RFC 9234 code 0), `route-server` (1), `route-server-client` (2), `customer` (3) or `peer` (4). Empty when the peer sent no role. See [Route Leak Prevention](../../../../user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention/).</ArgTableRow>
-<ArgTableRow arg="local.role" typ="enum (ibgp | ibgp-rr | ebgp | ebgp-provider | ebgp-rs | ebgp-rs-client | ebgp-customer | ebgp-peer)">Locally configured role. See [Route Leak Prevention](../../../../user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention/).</ArgTableRow>
+<ArgTableRow arg="remote.role" typ="enum (provider | route-server | route-server-client | customer | peer)">Role received from the remote peer in the BGP Role capability: `provider` (RFC 9234 code 0), `route-server` (1), `route-server-client` (2), `customer` (3) or `peer` (4). Empty when the peer sent no role. See [Route Leak Prevention](./docs/user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention/).</ArgTableRow>
+<ArgTableRow arg="local.role" typ="enum (ibgp | ibgp-rr | ebgp | ebgp-provider | ebgp-rs | ebgp-rs-client | ebgp-customer | ebgp-peer)">Locally configured role. See [Route Leak Prevention](./docs/user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention/).</ArgTableRow>
 <ArgTableRow arg="local.address" typ="address (flags=46iv:)">Local address of the session.</ArgTableRow>
 <ArgTableRow arg="local.port" typ="num"></ArgTableRow>
 <ArgTableRow arg="local.as" typ="super { as: as

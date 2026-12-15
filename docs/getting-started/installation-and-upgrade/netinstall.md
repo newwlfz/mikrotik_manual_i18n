@@ -5,7 +5,7 @@ description: 'Netinstall installs or reinstalls RouterOS over the network on Mik
 tags:
   - 'netinstall'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/netinstall
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Netinstall installs RouterOS over the network. Use it to recover a device that no longer starts or
@@ -70,7 +70,7 @@ If one does not work, try the other.
   **System** or **ACT** LED, or the SFP port LED, shows this.
 
 The device can also start Etherboot by itself on every boot for a few seconds, see
-[Preboot Etherboot](/hardware/routerboard#preboot-etherboot).
+[Preboot Etherboot](/docs/hardware/routerboard#preboot-etherboot).
 
 ### Install the device
 

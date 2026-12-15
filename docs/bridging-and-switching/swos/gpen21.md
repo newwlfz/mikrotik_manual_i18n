@@ -7,7 +7,7 @@ tags:
   - 'swos'
   - 'switchos'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/swos/gpen21
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 ## Summary
@@ -41,7 +41,7 @@ Open your web browser and enter the IP address of your device (192.168.88.1 by d
 
 SwOS default IP address: **192.168.88.1**, user name: **admin** and there is no password.
 
-[MikroTik Neighbor Discovery](../../../system-information-and-utilities/neighbor-discovery/) can be used to discover the IP address of the Mikrotik switch. LLDP is not supported.
+[MikroTik Neighbor Discovery](/docs/system-information-and-utilities/neighbor-discovery) can be used to discover the IP address of the Mikrotik switch. LLDP is not supported.
 
 ---
 
@@ -235,7 +235,7 @@ In this example, device management access on VLAN 200 will be created. The confi
 
 ![Css610 system vlan](/img/2a14134bc28aaf54.webp)
 
-> **Warning:** Changing management VLAN can completely disable access to the device management if VLAN settings are not correctly configured. Save a configuration backup before changing this setting and use [Reset and Reinstall](#reset-and-reinstall) in case management access is lost.
+> **Warning:** Changing management VLAN can completely disable access to the device management if VLAN settings are not correctly configured. Save a configuration backup before changing this setting and use [Reset and Reinstall](/docs/bridging-and-switching/swos/gpen21#reset-and-reinstall) in case management access is lost.
 
 ---
 

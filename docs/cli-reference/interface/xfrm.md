@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/xfrm"
 sidebar_position: 44
 title: "xfrm"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/xfrm
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -13,7 +13,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 
 An XFRM interface provides a route-based IPsec endpoint. Bind an IPsec policy group to the interface, then route traffic for the remote network through the interface. The policies in the bound group encrypt traffic that enters the interface, and decrypted traffic is delivered through the same interface.
 
-See [Route-based IPsec with XFRM interfaces](../../../virtual-private-networks/ipsec/route-based-ipsec-xfrm/) for a configuration example.
+See [Route-based IPsec with XFRM interfaces](/docs/virtual-private-networks/ipsec/route-based-ipsec-xfrm) for a configuration example.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether the interface is disabled.</ArgTableRow>

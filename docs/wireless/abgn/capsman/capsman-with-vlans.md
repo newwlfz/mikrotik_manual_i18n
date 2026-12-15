@@ -8,7 +8,7 @@ tags:
   - 'vlan'
   - 'bridging'
 source: https://manual.mikrotik.com/docs/wireless/abgn/capsman/capsman-with-vlans
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 **Package:** `wireless`
@@ -23,9 +23,9 @@ For how CAPsMAN works, see [How CAPsMAN works](/docs/wireless/abgn/capsman/ap-co
 
 ## Before you begin
 
-- The office router has the default configuration: the LAN bridge `bridge`, the `LAN` interface list and the default firewall. In this guide, the office LAN is `192.168.99.0/24` and the router is `192.168.99.1`. The router needs the `wireless` package for `/caps-man`, also without a Wi-Fi radio; see [Packages](../../../../getting-started/installation-and-upgrade/packages/) to install it.
+- The office router has the default configuration: the LAN bridge `bridge`, the `LAN` interface list and the default firewall. In this guide, the office LAN is `192.168.99.0/24` and the router is `192.168.99.1`. The router needs the `wireless` package for `/caps-man`, also without a Wi-Fi radio; see [Packages](/docs/getting-started/installation-and-upgrade/packages) to install it.
 - The access points run the `wireless` package (`/system/package/print` shows it; access points with the `wifi-qcom` or `wifi-qcom-ac` package use [WiFi CAPsMAN](/docs/wireless/wifi/capsman/office-network)). They are in CAP mode (`/system/reset-configuration caps-mode=yes`): the access point bridges all its ports in `bridgeLocal`, runs a DHCP client on it, manages all its wireless interfaces with CAPsMAN and uses `bridgeLocal` for local forwarding. Find its address in the router's DHCP leases or in `/ip/neighbor`.
-- The switches between the router and the access points pass VLAN 10 and VLAN 20 tagged on the ports to the router and to the access points; the management traffic of the access points and the office PCs stay untagged. See [VLAN example: trunk and access ports](../../../../bridging-and-switching/#vlan-example-trunk-and-access-ports). If the switches cannot carry VLANs, or you are not sure, use manager forwarding, as described later in this guide.
+- The switches between the router and the access points pass VLAN 10 and VLAN 20 tagged on the ports to the router and to the access points; the management traffic of the access points and the office PCs stay untagged. See [VLAN example: trunk and access ports](/docs/bridging-and-switching#vlan-example-trunk-and-access-ports). If the switches cannot carry VLANs, or you are not sure, use manager forwarding, as described later in this guide.
 
 ## Create the VLANs on the router
 
@@ -51,7 +51,7 @@ add address=192.168.20.0/24 gateway=192.168.20.1 dns-server=192.168.20.1
 set allow-remote-requests=yes
 ```
 
-Turn on VLAN filtering, and let the two VLANs through only on the bridge itself and on every port that leads to an access point or to a switch with access points, here `ether2`. Without VLAN filtering, a device on any LAN port that tags its traffic with VLAN 10 gets a staff address. Untagged LAN traffic, including the management of the access points, is not affected. Turn on [Safe Mode](../../../../getting-started/configuration-management/#work-safely-with-safe-mode) first:
+Turn on VLAN filtering, and let the two VLANs through only on the bridge itself and on every port that leads to an access point or to a switch with access points, here `ether2`. Without VLAN filtering, a device on any LAN port that tags its traffic with VLAN 10 gets a staff address. Untagged LAN traffic, including the management of the access points, is not affected. Turn on [Safe Mode](/docs/getting-started/configuration-management#work-safely-with-safe-mode) first:
 
 ```ros
 /interface/bridge/vlan
@@ -280,6 +280,6 @@ Inside the quotes, `\$` is a literal `$` (the end of the identity). In the same 
 ## Related pages
 
 - [How CAPsMAN works](/docs/wireless/abgn/capsman/ap-controller-capsman)
-- [WiFi CAPsMAN](/docs/wireless/abgn/capsman) and its [office guide](/docs/wireless/wifi/capsman/office-network), for `wifi-qcom` and `wifi-qcom-ac` access points.
-- [VLAN example: trunk and access ports](../../../../bridging-and-switching/#vlan-example-trunk-and-access-ports)
-- CLI reference: [`/caps-man/manager`](../../../../cli-reference/caps-man/manager/) and the other `/caps-man` menus.
+- [WiFi CAPsMAN](/docs/wireless/wifi) and its [office guide](/docs/wireless/wifi/capsman/office-network), for `wifi-qcom` and `wifi-qcom-ac` access points.
+- [VLAN example: trunk and access ports](/docs/bridging-and-switching#vlan-example-trunk-and-access-ports)
+- CLI reference: [`/caps-man/manager`](/docs/cli-reference/caps-man/manager) and the other `/caps-man` menus.

@@ -93,7 +93,7 @@ set wlan1 band=5ghz-a/n/ac channel-width=20/40/80mhz-Ceee disabled=no mode=stati
 ```
 
 :::info
-For each type of setup, there are different requirements. For PtP links NV2 wireless protocol is commonly used. You can read more about NV2 on the  [NV2 Manual](../../wireless/abgn/nv2.md)  page.
+For each type of setup, there are different requirements. For PtP links NV2 wireless protocol is commonly used. You can read more about NV2 on the  [NV2 Manual](./docs/wireless/abgn/nv2.md)  page.
 :::
 
 When links are set up, you can enable bridge VLAN filtering on **AP** and **ST**:

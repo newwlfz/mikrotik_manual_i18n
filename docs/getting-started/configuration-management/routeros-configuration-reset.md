@@ -7,7 +7,7 @@ tags:
   - 'reset-configuration'
   - 'led'
 source: https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 A configuration reset removes the current configuration, including users and their passwords (unless
@@ -24,11 +24,11 @@ gets its default password back: the one printed on the device, or none on device
 If you still have access to the device, you can restore the default configuration directly from RouterOS:
 
 - Run `/system/reset-configuration` in the terminal.
-- Or open **System → Reset Configuration** in [WinBox](../../../management-tools/winbox/) or [WebFig](../../../management-tools/webfig/).
+- Or open **System → Reset Configuration** in [WinBox](/docs/management-tools/winbox) or [WebFig](/docs/management-tools/webfig).
 
 The command resets users and the `admin` password, saves a backup first, and has options to keep
 users, skip the default configuration or run your own script. See [Reset the
-configuration](../#reset-the-configuration).
+configuration](./docs/getting-started/configuration-management/#reset-the-configuration).
 
 ## Reset with the reset button
 
@@ -65,7 +65,7 @@ Press and hold the reset button while you power on the device, until the LED sta
 
 ### Enable CAPs mode
 
-Continue holding the button for approximately **5 additional seconds** after the LED begins flashing. When the LED becomes solid, release the button to enable CAPs mode (see [WiFi CAPsMAN](../../../wireless/wifi/capsman/) or, for the `wireless` package, [CAPsMAN](../../../wireless/abgn/capsman/)).
+Continue holding the button for approximately **5 additional seconds** after the LED begins flashing. When the LED becomes solid, release the button to enable CAPs mode (see [WiFi CAPsMAN](/docs/wireless/wifi/capsman) or, for the `wireless` package, [CAPsMAN](/docs/wireless/abgn/capsman)).
 
 **CAPs mode** can also be enabled from the command line: `/system/reset-configuration caps-mode=yes`
 
@@ -100,4 +100,4 @@ Remove the jumper after the configuration has been reset. Otherwise the configur
 ## WPS button
 
 Some devices have a WPS button, or a reset button that also works as a WPS button. WPS connects wireless clients without typing the password. Some models also support WPS synchronization between devices.
-For the WPS and reset button functions of a model, see the [user manual](/hardware/) of your device.
+For the WPS and reset button functions of a model, see the [user manual](/docs/getting-started/configuration-management/hardware) of your device.

@@ -2,7 +2,7 @@
 title: "wsAP ac lite"
 slug: /wsap-ac-lite
 source: https://manual.mikrotik.com/hardware/wsap-ac-lite
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/wsap-ac-lite-3f9a145be3a31603c0b3f520a35e5d55.pdf" target="_blank" rel="noopener">PDF file</a>.
@@ -12,7 +12,7 @@ This guide can be downloaded as a <a href="/assets/files/wsap-ac-lite-3f9a145be3
 ## [wsAP ac lite](https://mikrotik.com/product/wsap_ac_lite) (RBwsAP-5Hac2nD)
 
 The wsAP is a wall socket wireless access point. It is already configured, you can simply connect the Internet cable and start using wireless Internet. Set up a password to secure your device. See the [wsAP ac lite product page](https://mikrotik.com/product/wsap_ac_lite) for full specifications and brochures.
-As with any MikroTik wireless access point, you can also manage it using the CAPsMAN wireless access point management server. In this case, all configuration will be done in CAPsMAN. See [Buttons and jumpers](#buttons-and-jumpers) on how to set this device as a managed CAP.
+As with any MikroTik wireless access point, you can also manage it using the CAPsMAN wireless access point management server. In this case, all configuration will be done in CAPsMAN. See [Buttons and jumpers](./hardware/wsap-ac-lite/#buttons-and-jumpers) on how to set this device as a managed CAP.
 
 ## Safety Warnings
 
@@ -61,7 +61,7 @@ By default, the device is configured as a wireless access point, with the first 
 
 RouterOS includes many configuration options in addition to what is described in this document. See the [RouterOS documentation](https://mt.lv/help) for an overview. If an IP connection is not available, use the **WinBox** tool (https://mt.lv/winbox) to connect to the MAC address of the device from the LAN side. All access from the Internet port is blocked by default.
 
-For recovery, boot the device from the network, see [Reset button](#reset-button).
+For recovery, boot the device from the network, see [Reset button](./hardware/wsap-ac-lite/#reset-button).
 
 ## Extension slots and ports
 
@@ -78,7 +78,7 @@ The reset button has three functions:
 
 - Hold this button during boot time until the green LED light starts flashing, release the button to reset RouterOS configuration.
 - Keep holding the reset button until the LED turns solid, then release it to enable CAP mode. The device will then start searching for a CAPsMAN server.
-- To reinstall RouterOS using the [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall/) utility, enter the device into BOOTP mode. Two booter options are available: the **Regular Booter** and the **Backup Booter**. It is recommended to verify both options in case one does not work.
+- To reinstall RouterOS using the [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/) utility, enter the device into BOOTP mode. Two booter options are available: the **Regular Booter** and the **Backup Booter**. It is recommended to verify both options in case one does not work.
   - **Regular Booter:** To enter etherboot mode, press the **Reset** button after powering on the device and waiting 1–2 seconds.
   - **Backup Booter:** Power off the device. Press and hold the **Reset** button, then power on the device. Wait for the **LED** sequence (blinking → steady → off), then release the button. The device will boot into **BOOTP** mode, ready for RouterOS reinstallation with **Netinstall**. Depending on the model, this may be indicated by the **USR, USER, System**, or **ACT** LED, or by the SFP port LED.
 

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/radius/monitor"
 sidebar_position: 2
 title: "monitor"
 source: https://manual.mikrotik.com/docs/cli-reference/radius/monitor
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## radius/monitor 
 **Type:** Command
 
-Shows the request counters of one entry. See [RADIUS](../../../authentication-authorization-accounting/radius/) for the full guide.
+Shows the request counters of one entry. See [RADIUS](/docs/authentication-authorization-accounting) for the full guide.
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="pending" typ="num">Requests that wait for an answer.</ArgTableRow>

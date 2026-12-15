@@ -7,7 +7,7 @@ tags:
   - 'configuration-profiles'
   - 'access-lists'
 source: https://manual.mikrotik.com/docs/wireless/wifi
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 The `/interface/wifi` menu configures the Wi-Fi interfaces of **Wi-Fi 6 and later** (802.11ax/be) devices, **Wi-Fi HaLow** (802.11ah) interfaces, and Wi-Fi 5 (802.11ac) devices that run the `wifi-qcom-ac` driver package.
@@ -37,12 +37,12 @@ Task guides:
 - [Configuring a standalone access point](/docs/wireless/wifi/configuring-standalone-access-point): turn a home router into an access point behind your main router.
 - [Configuring a repeater](/docs/wireless/wifi/configuring-repeater): extend the main router's Wi-Fi without a cable.
 - [Configuring outdoor CPE-to-AP links](/docs/wireless/wifi/configuring-outdoor-cpe-to-ap-links): long links between an access point and client devices.
-- [Centralized management with WiFi CAPsMAN](/docs/wireless/capsman): configure many access points from one router.
+- [Centralized management with WiFi CAPsMAN](/docs/wireless/wifi/capsman): configure many access points from one router.
 - [Steering clients between access points](/docs/wireless/wifi/configuring-steering), [Per-device passphrases (PPSK)](/docs/wireless/wifi/configuring-ppsk) and [Enterprise Wi-Fi and MAC authentication](/docs/wireless/wifi/configuring-enterprise-and-mac-authentication).
 - [Multi-Link Operation (MLO)](/docs/wireless/wifi/multi-link-operation), [Configuring EasyMesh](/docs/wireless/wifi/configuring-easymesh) and [Configuring MeshPoint](/docs/wireless/wifi/configuring-meshpoint).
 - [Interworking (802.11u / Hotspot 2.0)](/docs/wireless/wifi/interworking-for-wifi6).
 
-Every parameter is described in the CLI reference of [/interface/wifi](../../cli-reference/interface/wifi/) and its sub-menus.
+Every parameter is described in the CLI reference of [/interface/wifi](/docs/wireless/wifi) and its sub-menus.
 
 ## Set up an access point
 
@@ -98,13 +98,13 @@ The settings of an interface can be set on the interface itself, as above, or gr
 
 | Profile | Menu | Settings |
 | :-- | :-- | :-- |
-| configuration | [/interface/wifi/configuration](../../cli-reference/interface/wifi/configuration/) | mode, SSID, country, transmit power, chains, and the other profiles |
-| security | [/interface/wifi/security](../../cli-reference/interface/wifi/security/) | authentication types, passphrase, EAP, management frame protection, fast roaming (802.11r) |
-| channel | [/interface/wifi/channel](../../cli-reference/interface/wifi/channel/) | band, frequencies, channel width, DFS |
-| datapath | [/interface/wifi/datapath](../../cli-reference/interface/wifi/datapath/) | bridge, VLAN ID, client isolation |
-| aaa | [/interface/wifi/aaa](../../cli-reference/interface/wifi/aaa/) | RADIUS attributes for MAC authentication and accounting |
-| steering | [/interface/wifi/steering](../../cli-reference/interface/wifi/steering/) | 802.11k neighbor reports and 802.11v BSS transition requests |
-| interworking | [/interface/wifi/interworking](../../cli-reference/interface/wifi/interworking/) | 802.11u and Hotspot 2.0 information |
+| configuration | [/interface/wifi/configuration](/docs/cli-reference/interface/wifi/configuration) | mode, SSID, country, transmit power, chains, and the other profiles |
+| security | [/interface/wifi/security](/docs/cli-reference/interface/wifi/security) | authentication types, passphrase, EAP, management frame protection, fast roaming (802.11r) |
+| channel | [/interface/wifi/channel](/docs/cli-reference/interface/wifi/channel) | band, frequencies, channel width, DFS |
+| datapath | [/interface/wifi/datapath](/docs/cli-reference/interface/wifi/datapath) | bridge, VLAN ID, client isolation |
+| aaa | [/interface/wifi/aaa](/docs/cli-reference/interface/wifi/aaa) | RADIUS attributes for MAC authentication and accounting |
+| steering | [/interface/wifi/steering](/docs/cli-reference/interface/wifi/steering) | 802.11k neighbor reports and 802.11v BSS transition requests |
+| interworking | [/interface/wifi/interworking](/docs/cli-reference/interface/wifi/interworking) | 802.11u and Hotspot 2.0 information |
 
 A configuration profile can use the other profiles and can also hold their parameters directly, for example `security.passphrase`. So one parameter can get a value in several places. RouterOS uses the first value it finds in this order:
 
@@ -308,7 +308,7 @@ set wifi1 configuration.country=Latvia configuration.ssid=MikroTik_OWE \
 
 The access list decides which clients may connect and can change settings for single clients. RouterOS checks each new connection against the rules in list order, and only the first matching rule applies. A client that matches no rule connects with the settings of the interface.
 
-A rule has matchers (MAC address and mask, interface, SSID, signal range, time and days) and actions: accept, reject or ask a RADIUS server, and settings for the client such as its own passphrase, a VLAN ID or client isolation. All parameters are in the [access list CLI reference](../../cli-reference/interface/wifi/access-list/).
+A rule has matchers (MAC address and mask, interface, SSID, signal range, time and days) and actions: accept, reject or ask a RADIUS server, and settings for the client such as its own passphrase, a VLAN ID or client isolation. All parameters are in the [access list CLI reference](/docs/wireless/docs/cli-reference/interface/wifi/access-list).
 
 RouterOS keeps checking accepted connections against the time, days and signal range of their rule, and disconnects a client that falls outside them. When the list changes, connected clients are checked against the new rules.
 
@@ -469,7 +469,7 @@ The interface stops serving clients during the scan: an access point disconnects
 
 ![Spectral scan output for wifi1 from 5180 to 5805 MHz with magnitude, peak and a text graph per frequency](/img/cb53652d1a12ce6b.png)
 
-Each line is one bucket of the spectrogram: the frequency, the magnitude in dBm, the peak, and a bar. The bar shows the power with `:` characters and the average peak hold with `.` characters. The parameters, such as `range`, `data` (`avg`, `min` or `max`) and `peak-mode`, are in the [spectral scan CLI reference](../../cli-reference/interface/wifi/spectral-scan/). `min` helps to find frequencies with a constant signal on them, and `max` shows the strongest signal of the interval.
+Each line is one bucket of the spectrogram: the frequency, the magnitude in dBm, the peak, and a bar. The bar shows the power with `:` characters and the average peak hold with `.` characters. The parameters, such as `range`, `data` (`avg`, `min` or `max`) and `peak-mode`, are in the [spectral scan CLI reference](/docs/wireless/abgn/spectral-scan). `min` helps to find frequencies with a constant signal on them, and `max` shows the strongest signal of the interval.
 
 With `show-interference=yes`, the scan classifies interference:
 
@@ -567,7 +567,7 @@ The product page shows the widest channel a radio supports, too. Take the number
 
 ## WiFi CAPsMAN
 
-CAPsMAN (Controlled Access Point system Manager) configures many access points from one router. See [WiFi CAPsMAN](/docs/wireless/capsman).
+CAPsMAN (Controlled Access Point system Manager) configures many access points from one router. See [WiFi CAPsMAN](/docs/wireless/wifi/capsman).
 
 ## WiFi EasyMesh
 
@@ -587,7 +587,7 @@ The `wifi-qcom-ac` drivers use more resources: the device has less free RAM with
 
 ### Compatibility
 
-The `wifi-qcom-ac` package has drivers for IPQ4018/4019 and QCA9984 radios. For the package combinations, see [the package tables of the Wireless section](/docs).
+The `wifi-qcom-ac` package has drivers for IPQ4018/4019 and QCA9984 radios. For the package combinations, see [the package tables of the Wireless section](/docs/wireless/docs/wireless).
 
 As a rule of thumb, the package works on 802.11ac products with an ARM CPU, and does not work on 802.11ac products with a MIPS CPU.
 

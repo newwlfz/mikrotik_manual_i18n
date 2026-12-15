@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/rpki/rpki-check"
 sidebar_position: 1
 title: "rpki-check"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/rpki/rpki-check
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## routing/rpki/rpki-check 
 **Type:** Command
 
-Checks a prefix and an origin AS against the ROA data of an RPKI group (prefix origin validation) and prints the state. See [RPKI](../../../../user-guides/routing-and-networking-protocols/unicast/rpki/).
+Checks a prefix and an origin AS against the ROA data of an RPKI group (prefix origin validation) and prints the state. See [RPKI](/docs/user-guides/routing-and-networking-protocols/unicast).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="prefix" typ="address (flags=46/)">IPv4 or IPv6 prefix to check.</ArgTableRow>

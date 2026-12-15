@@ -135,11 +135,11 @@ For some modems with USB3.0 support in some cases USB3.0 pins need to be isolate
 
 | Brand | Model | Rate | Connector/Cable type | Wavelength | Tested with | Works / Doesn't |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| MikroTik | S-85DLC05D | 1,25G | Dual LC, MM | 850nm | \*Check:  [SFP/SFP+ compatibility reference table](../wired-connections/mikrotik-wired-interface-compatibility.mdx) | Natively supported |
-| MikroTik | S-31DLC20D | 1,25G | Dual LC, SM | 1310nm | \*Check:  [SFP/SFP+ compatibility reference table](../wired-connections/mikrotik-wired-interface-compatibility.mdx) | Natively supported |
-| MikroTik | S-35LC20D | 1,25G | BiDi LC, SM | Tx:1310nm/Rx:1550nm | \*Check:  [SFP/SFP+ compatibility reference table](../wired-connections/mikrotik-wired-interface-compatibility.mdx) | Natively supported |
-| MikroTik | S-53LC20D | 1,25G | BiDi LC, SM | Tx:1550nm/Rx:1310nm | \*Check:  [SFP/SFP+ compatibility reference table](../wired-connections/mikrotik-wired-interface-compatibility.mdx) | Natively supported |
-| MikroTik | S-RJ01 | 1000/100/10 | RJ45, Cat5/Cat6 | N/A | \*Check:  [SFP/SFP+ compatibility reference table](../wired-connections/mikrotik-wired-interface-compatibility.mdx) | Natively supported |
+| MikroTik | S-85DLC05D | 1,25G | Dual LC, MM | 850nm | \*Check:  [SFP/SFP+ compatibility reference table](./docs/wired-connections/mikrotik-wired-interface-compatibility.md) | Natively supported |
+| MikroTik | S-31DLC20D | 1,25G | Dual LC, SM | 1310nm | \*Check:  [SFP/SFP+ compatibility reference table](./docs/wired-connections/mikrotik-wired-interface-compatibility.md) | Natively supported |
+| MikroTik | S-35LC20D | 1,25G | BiDi LC, SM | Tx:1310nm/Rx:1550nm | \*Check:  [SFP/SFP+ compatibility reference table](./docs/wired-connections/mikrotik-wired-interface-compatibility.md) | Natively supported |
+| MikroTik | S-53LC20D | 1,25G | BiDi LC, SM | Tx:1550nm/Rx:1310nm | \*Check:  [SFP/SFP+ compatibility reference table](./docs/wired-connections/mikrotik-wired-interface-compatibility.md) | Natively supported |
+| MikroTik | S-RJ01 | 1000/100/10 | RJ45, Cat5/Cat6 | N/A | \*Check:  [SFP/SFP+ compatibility reference table](./docs/wired-connections/mikrotik-wired-interface-compatibility.md) | Natively supported |
 | Axiom | AXG91632 | 1000BASE-LX | Dual LC | 1310nm | CRS125-24G-1S-RM | Works! |
 | Finisar | FCLF-8521-3 | 10/100/1000 | RJ45, Cat6 | N/A | RB2011LS-IN | Works! |
 | Finisar | FCLF-8521-3-MD | 10/100/1000 | RJ45, Cat6 | N/A | RB2011LS-IN | Works! |

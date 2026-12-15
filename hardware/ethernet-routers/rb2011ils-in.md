@@ -2,7 +2,7 @@
 title: "RB2011iLS-IN"
 slug: /rb2011ils-in
 source: https://manual.mikrotik.com/hardware/rb2011ils-in
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/rb2011ils-in-72843abd687e1e79b3680b3d58e04626.pdf" target="_blank" rel="noopener">PDF file</a>.
@@ -29,7 +29,7 @@ RB2011iLS-IN is an indoor wired router with five Gigabit and five Fast Ethernet 
 ## Quickstart
 
 - Connect your Internet cable to port 1, and local network computers to ports 2-10;
-- Choose your powering solution, please see [Powering](#powering);
+- Choose your powering solution, please see [Powering](./hardware/rb2011ils-in/#powering);
 - Connect the device to a power source;
 - Configure your network card settings to obtain the IP address automatically using DHCP;
 - Configuration should be made using **WebFig** in a web browser or the **WinBox** configuration tool https://mt.lv/winbox. **Multiple configuration methods are available to ensure accessibility;**
@@ -60,7 +60,7 @@ The PoE-out on Ether10 outputs approximately 2 V below the input voltage and sup
 
 ## Configuration
 
-RouterOS includes many configuration options in addition to what is described in this document. We suggest starting with the [RouterOS documentation](https://mt.lv/help) to get accustomed to the possibilities. In case an IP connection is not available, the **WinBox** tool (https://mt.lv/winbox) can be used to connect to the MAC address of the device from the LAN side (all access is blocked from the Internet port by default). For recovery purposes, it is possible to boot the device from the network, see the [Reset button](#reset-button).
+RouterOS includes many configuration options in addition to what is described in this document. We suggest starting with the [RouterOS documentation](https://mt.lv/help) to get accustomed to the possibilities. In case an IP connection is not available, the **WinBox** tool (https://mt.lv/winbox) can be used to connect to the MAC address of the device from the LAN side (all access is blocked from the Internet port by default). For recovery purposes, it is possible to boot the device from the network, see the [Reset button](./hardware/rb2011ils-in/#reset-button).
 
 ## Mounting
 
@@ -80,7 +80,7 @@ The IP rating of this device is IPX0. Use Cat6 shielded cables.
 - Ether10 supports 500 mA output power, ~2 V below input voltage. Power-out supports auto-detect to protect non-PoE devices.
 - 1G SFP port.
 
-Please see the [MikroTik SFP module compatibility table](/docs/wired-connections/mikrotik-wired-interface-compatibility).
+Please see the [MikroTik SFP module compatibility table](./docs/wired-connections/mikrotik-wired-interface-compatibility/).
 
 ## Reset button
 

@@ -2,7 +2,7 @@
 title: "hEX PoE"
 slug: /hex-poe
 source: https://manual.mikrotik.com/hardware/hex-poe
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/hex-poe-2f5edcc9b1722016007068f3a6317967.pdf" target="_blank" rel="noopener">PDF file</a>.
@@ -28,7 +28,7 @@ hEX PoE is a powerful five-port Gigabit Ethernet router with an SFP port capable
 
 ## Quickstart
 
-- Choose your powering solution, please see the [Powering](#powering) section on how to connect;
+- Choose your powering solution, please see the [Powering](./hardware/hex-poe/#powering) section on how to connect;
 - The device will boot up and after the short beep, the network will be available for connecting;
 - Set your computer IP configuration to automatic (DHCP);
 - Configuration should be made using **WebFig** in a web browser or the **WinBox** configuration tool https://mt.lv/winbox. **Multiple configuration methods are available to ensure accessibility;**
@@ -70,7 +70,7 @@ This device can supply PoE power to external devices from its Ethernet ports. Th
 
 ## Configuration
 
-RouterOS includes many configuration options in addition to what is described in this document. We suggest starting with the [RouterOS documentation](https://mt.lv/help) to get accustomed to the possibilities. In case an IP connection is not available, the **WinBox** tool (https://mt.lv/winbox) can be used to connect to the MAC address of the device from the LAN side (all access is blocked from the Internet port by default). For recovery purposes, it is possible to boot the device from the network, see the [Reset button](#reset-button).
+RouterOS includes many configuration options in addition to what is described in this document. We suggest starting with the [RouterOS documentation](https://mt.lv/help) to get accustomed to the possibilities. In case an IP connection is not available, the **WinBox** tool (https://mt.lv/winbox) can be used to connect to the MAC address of the device from the LAN side (all access is blocked from the Internet port by default). For recovery purposes, it is possible to boot the device from the network, see the [Reset button](./hardware/hex-poe/#reset-button).
 
 ## Extension slots and ports
 
@@ -78,7 +78,7 @@ RouterOS includes many configuration options in addition to what is described in
 - 1G SFP port.
 - USB type-A slot.
 
-Please see the [MikroTik SFP module compatibility table](/docs/wired-connections/mikrotik-wired-interface-compatibility).
+Please see the [MikroTik SFP module compatibility table](./docs/wired-connections/mikrotik-wired-interface-compatibility/).
 
 ## Reset button
 

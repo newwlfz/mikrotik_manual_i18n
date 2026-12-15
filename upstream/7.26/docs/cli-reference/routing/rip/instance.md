@@ -7,7 +7,7 @@
 ## routing/rip/instance 
 **Type:** Directory
 
-RIP instances. An instance sets the address family, the routes RIP advertises and the route filters. Its interfaces are selected in `/routing/rip/interface-template`. See [RIP](../../../../user-guides/routing-and-networking-protocols/unicast/rip/).
+RIP instances. An instance sets the address family, the routes RIP advertises and the route filters. Its interfaces are selected in `/routing/rip/interface-template`. See [RIP](./docs/user-guides/routing-and-networking-protocols/unicast/rip/).
 
 The maximum metric of a RIP route is 15. A metric higher than 15 is considered 'infinity' and routes with such a metric are considered unreachable. Thus RIP cannot be used on networks with more than 15 hops between any two routers, and using redistribute metrics larger than 1 further reduces this maximum hop count.
 

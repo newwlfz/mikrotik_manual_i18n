@@ -8,7 +8,7 @@ tags:
   - 'routeros-configuration'
   - 'network-adapters'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/virtualbox
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 The MikroTik video "CHR: installing on VirtualBox" shows the installation:
@@ -41,7 +41,7 @@ The MikroTik video "CHR: installing on VirtualBox" shows the installation:
 ## Step 2: Set the memory and the CPUs
 
 - Give the virtual machine at least **256 MB** of memory; 512 MB is recommended (see the system
-  requirements in [CHR: Installation](/docs/cli-reference/system/package/update/install)).
+  requirements in [CHR: Installation](/docs/getting-started/installation-and-upgrade/install/chr-installation)).
 - Choose the number of CPUs.
 
 ![The Specify virtual hardware part of the dialog with 512 MB base memory and 1 CPU](/img/4e95cf301fba533d.png)

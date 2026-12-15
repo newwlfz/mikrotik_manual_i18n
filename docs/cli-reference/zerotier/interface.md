@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/zerotier/interface"
 sidebar_position: 2
 title: "interface"
 source: https://manual.mikrotik.com/docs/cli-reference/zerotier/interface
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------

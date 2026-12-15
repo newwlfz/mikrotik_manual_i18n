@@ -4,8 +4,8 @@
   "local_path": "firewall-and-quality-of-service/firewall/address-lists.md",
   "source_url": "https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/address-lists.md",
   "html_url": "https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/address-lists",
-  "md_sha256": "89c166ac79b7bb87388aad3088d7bffb473cd3a0bbaf042d2c084b8313daf52e",
-  "html_sha256": "5e34ae86ea5c363b76a1f596475349ebc64170d21321e80c7ff28609849b3e1a",
+  "md_sha256": "d92ce4fc0d641f760d4df7dcbce8c19f8200b65993ee111b6957b7b10f233220",
+  "html_sha256": "aa517991a66a5803ec5870b98656621e063324c18ec2c8eec49d473951294eb9",
   "body": {
     "html": {
       "lists": 3,

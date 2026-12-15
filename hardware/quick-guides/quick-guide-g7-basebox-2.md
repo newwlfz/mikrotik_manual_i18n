@@ -2,7 +2,7 @@
 title: "Quick Guide G7 - BaseBox 2"
 slug: /quick-guide-g7-basebox-2
 source: https://manual.mikrotik.com/hardware/quick-guide-g7-basebox-2
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g7-basebox-2-d7529699005578bc8927d41961654548.pdf" target="_blank" rel="noopener">PDF file</a>.

@@ -7,7 +7,7 @@
 ## system/default-configuration 
 **Type:** Settings Directory
 
-Shows the default configuration scripts of the device. See [Default configurations](../../../getting-started/configuration-management/default-configurations/).
+Shows the default configuration scripts of the device. See [Default configurations](./docs/getting-started/configuration-management/default-configurations/).
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="script" typ="string">Default configuration script of the device. RouterOS runs it after an installation and after a configuration reset without `no-defaults=yes` or `run-after-reset`. Lines that start with `#|` summarise what it sets up. The commands under `:if ($action = "apply")` create the configuration, the commands under `:if ($action = "revert")` remove it.</ArgTableRow>

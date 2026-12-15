@@ -7,7 +7,7 @@
 ## interface/mesh/port 
 **Type:** Directory
 
-Interfaces that belong to a mesh interface. See [HWMP+ mesh](../../../../wireless/abgn/hwmpplus-mesh/).
+Interfaces that belong to a mesh interface. See [HWMP+ mesh](./docs/wireless/abgn/hwmpplus-mesh/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/mpls/traffic-eng/flow"
 sidebar_position: 1
 title: "flow"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/traffic-eng/flow
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -12,7 +12,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Conditions:** !smips
 **Type:** Directory
 
-RSVP-TE sessions that start, pass through or end on the router. See [Traffic engineering](../../../../user-guides/routing-and-networking-protocols/mpls/traffic-eng/).
+RSVP-TE sessions that start, pass through or end on the router. See [Traffic engineering](/docs/user-guides/routing-and-networking-protocols).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="N" typ="ingress">The router is the head end of the session.</ArgTableRow>

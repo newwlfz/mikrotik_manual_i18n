@@ -3,14 +3,14 @@ sidebar_key: "cli-reference/tool/traffic-generator/stats/latency-distribution"
 sidebar_position: 1
 title: "latency-distribution"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/traffic-generator/stats/latency-distribution
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
 
 ## tool/traffic-generator/stats/latency-distribution 
 **Type:** Directory
-Shows how many received packets fall into each latency range, per stream or per measurement sequence. See the [Traffic Generator](../../../../../diagnostics-monitoring-and-troubleshooting/traffic-generator/) guide.
+Shows how many received packets fall into each latency range, per stream or per measurement sequence. See the [Traffic Generator](/docs/diagnostics-monitoring-and-troubleshooting) guide.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="stream-id" typ="num">Filter the output to one stream ID.</ArgTableRow>

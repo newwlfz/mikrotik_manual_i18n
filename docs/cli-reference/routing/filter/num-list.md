@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/filter/num-list"
 sidebar_position: 6
 title: "num-list"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/filter/num-list
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## routing/filter/num-list 
 **Type:** Directory
 
-Lists of numbers. AS path regexps use a list as `[[:list:]]`, for example `^[[:list:]]`, and numeric matchers as `in list`, for example `if (bgp-input-remote-as in list)`. See [Route Selection and Filtering](../../../../user-guides/routing-and-networking-protocols/route-selection-and-filtering/).
+Lists of numbers. AS path regexps use a list as `[[:list:]]`, for example `^[[:list:]]`, and numeric matchers as `in list`, for example `if (bgp-input-remote-as in list)`. See [Route Selection and Filtering](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/kid-control/pause"
 sidebar_position: 2
 title: "pause"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/kid-control/pause
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/kid-control/pause 
 **Type:** Command
 
-Blocks all devices of a profile, whatever the schedule says. `resume` ends the pause. See [Kid Control](../../../../firewall-and-quality-of-service/kid-control/).
+Blocks all devices of a profile, whatever the schedule says. `resume` ends the pause. See [Kid Control](/docs/firewall-and-quality-of-service).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="duration" typ="time"></ArgTableRow>

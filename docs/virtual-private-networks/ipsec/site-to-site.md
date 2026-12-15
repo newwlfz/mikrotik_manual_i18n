@@ -8,7 +8,7 @@ tags:
   - 'ike'
   - 'site-to-site'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 A site-to-site tunnel connects the local networks of two offices over the internet. Each router encrypts the traffic for the other network and sends it to the other router. This page shows a tunnel between two routers with static public addresses, and a GRE tunnel over IPsec for an office without a static address.
@@ -162,7 +162,7 @@ The default configuration already accepts forwarded traffic that comes out of or
 
 ## GRE tunnel over IPsec for an office without a static address
 
-A GRE tunnel over IPsec gives each router an interface for the other office. You can then use routes, and the traffic of the tunnel needs no IPsec policy for each pair of networks. In this example only the server office needs an address that the other one can find: a static address, or a DNS name such as the one of [IP Cloud](../../../network-management/cloud/).
+A GRE tunnel over IPsec gives each router an interface for the other office. You can then use routes, and the traffic of the tunnel needs no IPsec policy for each pair of networks. In this example only the server office needs an address that the other one can find: a static address, or a DNS name such as the one of [IP Cloud](/docs/network-management/cloud).
 
 In this example Office 1 is the server and Office 2 the client:
 
@@ -176,7 +176,7 @@ graph LR
 The server gives the client the address 192.168.99.2 with mode config. The GRE tunnel runs between this address and the address 192.168.99.1 of the server, and IPsec protects exactly this pair of addresses.
 
 :::tip
-When both offices have static addresses, `ipsec-secret` of the GRE interface is a shorter way to protect a GRE tunnel with IPsec: see [GRE](/docs/virtual-private-networks/gre) and its [reference](../../../cli-reference/interface/gre/).
+When both offices have static addresses, `ipsec-secret` of the GRE interface is a shorter way to protect a GRE tunnel with IPsec: see [GRE](/docs/virtual-private-networks/gre) and its [reference](/docs/virtual-private-networks/gre).
 :::
 
 ### Server
@@ -276,7 +276,7 @@ The two offices now reach each other through the GRE tunnel, and IPsec encrypts 
 
 ## Read more
 
-- [IPsec](/docs/virtual-private-networks): how IKE works, the menus, the algorithms
+- [IPsec](/docs/virtual-private-networks/ipsec): how IKE works, the menus, the algorithms
 - [Route-based IPsec with XFRM](/docs/virtual-private-networks/ipsec/route-based-ipsec-xfrm)
 - [Firewall and routing for IPsec](/docs/virtual-private-networks/ipsec/firewall-and-routing)
 - [Troubleshooting](/docs/virtual-private-networks/ipsec/troubleshooting)

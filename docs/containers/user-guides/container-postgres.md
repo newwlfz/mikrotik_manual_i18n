@@ -8,14 +8,14 @@ tags:
   - 'docker'
   - 'container'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-postgres
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 PostgreSQL is a powerful, widely-used SQL database engine that serves as the backbone for numerous applications, ranging from small web projects to enterprise-level systems. This guide will walk you through the essential steps required to get PostgreSQL up and running on RouterOS. Additionally, this guide will provide you with the necessary instructions to set up pgAdmin—a feature-rich, web-based interface that allows you to easily manage your PostgreSQL database.
 
 ## Configuration
 
-This section provides step-by-step instructions for setting up a PostgreSQL container on your MikroTik RouterOS device. PostgreSQL is a powerful, open-source relational database system that supports SQL standards and offers advanced features such as transactions, subqueries, and user-defined types. Before proceeding, ensure that you have already created a container network as described in the [Container network](/docs/user-guides#networking-examples) documentation.
+This section provides step-by-step instructions for setting up a PostgreSQL container on your MikroTik RouterOS device. PostgreSQL is a powerful, open-source relational database system that supports SQL standards and offers advanced features such as transactions, subqueries, and user-defined types. Before proceeding, ensure that you have already created a container network as described in the [Container network](/docs/containers#networking-examples) documentation.
 
 ### Step 1: Create Mount Point for PostgreSQL Container
 
@@ -63,7 +63,7 @@ With all configuration complete, you're now ready to initiate the PostgreSQL con
 /container/start [find where name=postgres]
 ```
 
-On the first start, PostgreSQL creates the initial database and user from the environment variables. When the log shows `database system is ready to accept connections`, PostgreSQL accepts connections on port 5432 of the container's address (`172.17.0.2` in the [Bridge with NAT](/docs/user-guides#bridge-with-nat) example). Because of `start-on-boot=yes`, the container also starts when the router boots.
+On the first start, PostgreSQL creates the initial database and user from the environment variables. When the log shows `database system is ready to accept connections`, PostgreSQL accepts connections on port 5432 of the container's address (`172.17.0.2` in the [Bridge with NAT](/docs/containers#bridge-with-nat) example). Because of `start-on-boot=yes`, the container also starts when the router boots.
 
 ## Advanced: PostgreSQL with pgAdmin
 
@@ -131,4 +131,4 @@ add chain=dstnat action=dst-nat protocol=tcp dst-port=8080 \
 
 Open `http://192.168.88.1:8080/` and log in with the email address and password from Step 2. To manage the database, register a server with host `172.17.0.2`, port `5432`, and the `POSTGRES_USER` and `POSTGRES_PASSWORD` values of the PostgreSQL container.
 
-For the container commands used in this guide, see [`/container`](/docs/cli-reference/container), [`/container/envs`](../../../cli-reference/container/envs/) and [`/container/mounts`](../../../cli-reference/container/mounts/).
+For the container commands used in this guide, see [`/container`](/docs/cli-reference/container), [`/container/envs`](/docs/cli-reference/container/envs) and [`/container/mounts`](/docs/cli-reference/container/mounts).

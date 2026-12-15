@@ -8,7 +8,7 @@ tags:
   - 'source-nat'
   - 'destination-nat'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Network address translation (NAT) lets the hosts of a local network use one set of IP addresses inside the network and another set of addresses outside it. The NAT router rewrites the addresses of the packets on their way to and from the local network.
@@ -472,4 +472,4 @@ Columns: NAME, PORTS
 
 When connection tracking is not active, all service ports are shown as invalid, with the `I` flag.
 
-The settings are described in the CLI reference of [`/ip/firewall/service-port`](../../../cli-reference/ip/firewall/service-port/). All NAT properties are in the CLI reference of [`/ip/firewall/nat`](../../../cli-reference/ip/firewall/nat/) and [`/ipv6/firewall/nat`](../../../cli-reference/ipv6/firewall/nat/).
+The settings are described in the CLI reference of [`/ip/firewall/service-port`](/docs/cli-reference/ip/firewall/service-port). All NAT properties are in the CLI reference of [`/ip/firewall/nat`](/docs/firewall-and-quality-of-service/firewall/nat) and [`/ipv6/firewall/nat`](/docs/firewall-and-quality-of-service/firewall/nat).

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/bgp/advertisements"
 sidebar_position: 1
 title: "advertisements"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/bgp/advertisements
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -12,7 +12,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Conditions:** !smips
 **Type:** Directory
 
-Routes the router sends to its BGP peers (read-only), one entry per route and session. `print` shows the prefix, the session and the next hop, and `print detail` adds the sent attributes. The list does not need `output.keep-sent-attributes`. See [Peering sessions](../../../../user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/).
+Routes the router sends to its BGP peers (read-only), one entry per route and session. `print` shows the prefix, the session and the next hop, and `print detail` adds the sent attributes. The list does not need `output.keep-sent-attributes`. See [Peering sessions](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions).
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="peer" typ="enum">Session the route is sent to, for example `toR2-1`.</ArgTableRow>

@@ -74,13 +74,13 @@ SwOS interface provides basic PoE out configuration and monitoring options, see 
 | **port-type** () | Shows whether the interface is capable of PoE out, PoE in, or both (**poe-out**, **poe-in**, **poe-in/poe-out**). |
 | **poe-out** () | Shows PoE out state. |
 | **poe-voltage** () | Shows PoE out voltage selection (**auto**, **low**, **high**). |
-| **poe-out-status** () | Shows the current PoE out status on the port (see the [status list](#poe-out-statuses) below). |
+| **poe-out-status** () | Shows the current PoE out status on the port (see the [status list](./docs/hardware/poe-out/#poe-out-statuses) below). |
 | **poe-out-voltage** () | Displays the voltage which is applied to the PD. |
 | **poe-out-current** () | Displays the port current (mA) drawn by the PD. |
 | **poe-out-power** () | Displays PD power consumption. |
 | **poe-out-power-pair()** | Displays on which power pairs the PSE delivers power to the PD: **a** - 1,2 (+) 3,6 (-); **b** - 4,5 (+) 7,8 (-); **bt** - all 4 pairs. |
-| **power-cycle-host-alive** (*yes \| no*) | Shows if the monitored host is reachable (shown when the [power-cycle-ping](#power-cycle-settings) feature is enabled). Read-only. |
-| **power-cycle-after** (*time*) | Shows the time, after which the port will be power-cycled (shown when the [power-cycle-ping](#power-cycle-settings) feature is enabled). Read-only. |
+| **power-cycle-host-alive** (*yes \| no*) | Shows if the monitored host is reachable (shown when the [power-cycle-ping](./docs/hardware/poe-out/#power-cycle-settings) feature is enabled). Read-only. |
+| **power-cycle-after** (*time*) | Shows the time, after which the port will be power-cycled (shown when the [power-cycle-ping](./docs/hardware/poe-out/#power-cycle-settings) feature is enabled). Read-only. |
 
 ### PoE out statuses
 
@@ -91,7 +91,7 @@ SwOS interface provides basic PoE out configuration and monitoring options, see 
 - **voltage-too-low** - The PD cannot be powered with the voltage provided from the PSE (for example, Vmin =>30V, but only 24V is provided).
 - **voltage-too-high** - The connected device is detected as a PoE in device, but the output voltage from the PSE is higher than the range supported by the PD.
 - **current-too-low** - The PD draws less current (below 10 mA) than a normal PoE out device should.
-- **no-valid-PSU** - No valid power supply unit is detected: the PSE does not have a sufficient or power-capable power source to provide PoE out on the port, so power is not applied. See [Powering requirements](#powering-requirements) for the supported source combinations.
+- **no-valid-PSU** - No valid power supply unit is detected: the PSE does not have a sufficient or power-capable power source to provide PoE out on the port, so power is not applied. See [Powering requirements](./docs/hardware/poe-out/#powering-requirements) for the supported source combinations.
 - **lldp-power-off** - The board is powered with PoE in and the LLDP-approved power budget received from the upstream PSE is insufficient to power the board's own PoE out ports.
 - **low-voltage-pd-detected** - The connected PD supports only low voltage and cannot be powered from this PSE with the currently selected voltage. Power is not applied, to avoid damage to the PD. Power the PD from a low voltage PSE, or switch the port to low voltage (`poe-voltage=low`) on PSEs with switchable voltage modes.
 - **voltage-on-poe-in** - Voltage is detected on the PoE out port unexpectedly, which can occur in two cases:
@@ -125,7 +125,7 @@ The monitor may also display a `power-limiting port` message. It means the PD (t
 
 ### SNMP
 
-It is possible to monitor PoE out values using the SNMP protocol. [SNMP](../diagnostics-monitoring-and-troubleshooting/snmp.md) must be enabled on the PSE.
+It is possible to monitor PoE out values using the SNMP protocol. [SNMP](./docs/diagnostics-monitoring-and-troubleshooting/snmp.md) must be enabled on the PSE.
 
 Available SNMP OIDs:
 
@@ -133,7 +133,7 @@ Available SNMP OIDs:
 | :-- | :-- |
 | 1.3.6.1.4.1.14988.1.1.15.1.1.1 | interface ID |
 | 1.3.6.1.4.1.14988.1.1.15.1.1.2 | interface name |
-| 1.3.6.1.4.1.14988.1.1.15.1.1.3 | PoE out status (same values as shown by [monitor](#monitoring) `poe-out-status`) |
+| 1.3.6.1.4.1.14988.1.1.15.1.1.3 | PoE out status (same values as shown by [monitor](./docs/hardware/poe-out/#monitoring) `poe-out-status`) |
 | 1.3.6.1.4.1.14988.1.1.15.1.1.4 | voltage in dV (decivolt) |
 | 1.3.6.1.4.1.14988.1.1.15.1.1.5 | current in mA |
 | 1.3.6.1.4.1.14988.1.1.15.1.1.6 | power usage in dW (deciwatt) |
@@ -154,7 +154,7 @@ To get a very specific OID value, use the `snmp-get` tool (displays current mA o
 
 ### Logging
 
-PoE events are [logged](../diagnostics-monitoring-and-troubleshooting/log/index.md) by default. PoE out state changes use the `poe-out` topic, PoE in events (for example, LLDP power negotiation on boards that are powered with PoE) use the `poe-in` topic. Important events (for example, overload or short-circuit) are logged with the "warning" topic, informational state changes with the "info" topic, for example:
+PoE events are [logged](./docs/diagnostics-monitoring-and-troubleshooting/log.md) by default. PoE out state changes use the `poe-out` topic, PoE in events (for example, LLDP power negotiation on boards that are powered with PoE) use the `poe-in` topic. Important events (for example, overload or short-circuit) are logged with the "warning" topic, informational state changes with the "info" topic, for example:
 
 ```text
 2026-10-08 11:42:45 poe-out,info ether16 detected poe-out status: on
@@ -162,7 +162,7 @@ PoE events are [logged](../diagnostics-monitoring-and-troubleshooting/log/index.
 
 To avoid unnecessary logging in cases when PD is not powered because of current-too-low, RouterOS will filter such events, and add one log per 512 current-too-low events.
 
-The `poe-out` and `poe-in` topics follow the standard [logging](../diagnostics-monitoring-and-troubleshooting/log/index.md) mechanism - they can be excluded, filtered by severity or sent to a separate log target like any other topic.
+The `poe-out` and `poe-in` topics follow the standard [logging](./docs/diagnostics-monitoring-and-troubleshooting/log.md) mechanism - they can be excluded, filtered by severity or sent to a separate log target like any other topic.
 
 Detailed LLDP power negotiation messages use the "debug" topic, for example:
 
@@ -183,7 +183,7 @@ Possible LLDP power request denial reasons:
 
 ### GUI/CLI warnings
 
-Important PoE related problems are shown as warnings: in the interface list in Winbox / WebFig (under Interfaces), as flag comments in the CLI interface printout, as the port status in [monitor](#monitoring), and in the [logs](#logging-and-notifications).
+Important PoE related problems are shown as warnings: in the interface list in Winbox / WebFig (under Interfaces), as flag comments in the CLI interface printout, as the port status in [monitor](./docs/hardware/poe-out/#monitoring), and in the [logs](./docs/hardware/poe-out/#logging-and-notifications).
 
 PoE out statuses that trigger a warning:
 
@@ -258,7 +258,7 @@ PoE out can be configured per port in this menu. Each port can be controlled ind
 | **poe-priority** (*integer: 0..99*; Default: **10**) | poe-priority specifies the importance of PoE out ports, in cases when a total PoE out limit is reached, the interface with the lowest port priority will be powered off first. Highest priority is 0, the lowest priority is 99. If there are 2 or more ports with the same priority then the port with the smallest port number will have a higher priority. Every 6 seconds ports will be checked for a possibility to provide PoE out if it was turned off due to port priority. |
 | **poe-voltage** (*auto \| low \| high*; Default: **auto**) | A feature that allows to manually switch between two voltage outputs on PoE out ports. It will take effect only on PSEs with switchable voltage modes ([CRS112-8P-4S-IN](https://mikrotik.com/product/crs112_8p_4s_in), [CRS328-24P-4S+RM](https://mikrotik.com/product/crs328_24p_4s_rm), [netPower 16P](https://mikrotik.com/product/netpower_16p), [CRS354-48P-4S+2Q+RM](https://mikrotik.com/product/crs354_48p_4s_2q_rm)). |
 
-Starting from RouterOS 7.15, the old **poe-lldp-enabled** port property was removed. LLDP power negotiation between a PSE and a PD is configured with the [Neighbor Discovery](../../cli-reference/ip/neighbor/discovery-settings/) `lldp-poe-power` property.
+Starting from RouterOS 7.15, the old **poe-lldp-enabled** port property was removed. LLDP power negotiation between a PSE and a PD is configured with the [Neighbor Discovery](./docs/cli-reference/ip/neighbor/discovery-settings/) `lldp-poe-power` property.
 
 #### Power-cycle settings
 
@@ -267,11 +267,11 @@ RouterOS provides a possibility to monitor PD using a ping, and power-cycle a Po
 | Property | Description |
 | :-- | :-- |
 | **power-cycle-ping-enabled** (*yes \| no*; Default: **no**) | Enables ping watchdog, power-cycles port if a host does not respond to ICMP or MAC-Telnet packets. |
-| **power-cycle-ping-address** (*IPv4 \| IPv6 \| MAC*) | An address which will be monitored. Since RouterOS 6.46beta16, an active route towards PD is required in case an IP address is configured, so make sure PSE can reach the PD. In case the MAC address is specified, PSE will send MAC-Telnet ping requests only from a specified ethernet interface. When configuring a [bridge vlan-filtering](../bridging-and-switching/index.md#bridge-vlan-filtering) or some way of [VLAN switching](../bridging-and-switching/user-guides/basic-vlan-switching.md), it is recommended to use the IP address for monitoring your PD. |
+| **power-cycle-ping-address** (*IPv4 \| IPv6 \| MAC*) | An address which will be monitored. Since RouterOS 6.46beta16, an active route towards PD is required in case an IP address is configured, so make sure PSE can reach the PD. In case the MAC address is specified, PSE will send MAC-Telnet ping requests only from a specified ethernet interface. When configuring a [bridge vlan-filtering](./docs/bridging-and-switching.md#bridge-vlan-filtering) or some way of [VLAN switching](./docs/bridging-and-switching/user-guides/basic-vlan-switching.md), it is recommended to use the IP address for monitoring your PD. |
 | **power-cycle-ping-timeout** (*time: 0..1h*; Default: **5s**) | If the host does not respond for more than the timeout period of time, then PoE out port is switched off for 5s. |
 | **power-cycle-interval** (*time \| none*; Default: **none**) | Periodically power-cycles the PoE out port (switches the power off for 5s and then on again) every specified interval. Not related to the power-cycle-ping feature. |
 
-If the power-cycle-ping feature is enabled, [monitoring](#monitoring) will also show the status of the monitored host and the time until the next power cycle.
+If the power-cycle-ping feature is enabled, [monitoring](./docs/hardware/poe-out/#monitoring) will also show the status of the monitored host and the time until the next power cycle.
 
 ### LEDs
 
@@ -329,7 +329,7 @@ MikroTik devices can also be powered over Ethernet themselves, acting as a PD (P
 
 ### Configuration
 
-PoE in related options are a part of the [Global Settings](#global-settings), for example:
+PoE in related options are a part of the [Global Settings](./docs/hardware/poe-out/#global-settings), for example:
 
 - **poe-in-max-power** - informs the device about the maximum power of the PoE injector (for example, 802.3bt) powering it, so the PoE out budget can be calculated correctly;
 - **ether1-poe-in-long-cable** - disables strict input/output current monitoring when the device is powered over a long cable.
@@ -339,11 +339,11 @@ PoE in related options are a part of the [Global Settings](#global-settings), fo
 When powering a device with PoE in, the power source must match the device input. Check the specification page of the device for the supported PoE in voltage range and standards:
 
 - The PSU or PoE injector output voltage must be within the device input voltage range (for example, 8-30 V or 12-57 V on passive PoE models). Too low a voltage can prevent the device from starting or cause restarts under load, and too high a voltage can damage the device.
-- The power source must deliver enough power for the device itself and, if the device powers other equipment, for the PoE out budget as well - see [PoE out limits](#poe-out-limits) and the [settings](#global-settings) for how the budget is calculated.
+- The power source must deliver enough power for the device itself and, if the device powers other equipment, for the PoE out budget as well - see [PoE out limits](./docs/hardware/poe-out/#poe-out-limits) and the [settings](./docs/hardware/poe-out/#global-settings) for how the budget is calculated.
 - Passive PoE in on MikroTik devices uses Mode B polarity (pins 4,5 (+) and 7,8 (-)), except devices with 802.3bt PoE in, which accept power over all four pairs.
 - Powering devices that support PoE out and 802.3bt (PoE++) PoE in with an 802.3af/at PSE or a passive 2-pair injector is not considered a valid power source: PoE out will not work and the monitor shows the `no-valid-PSU` status on the PoE out ports. Use an 802.3bt PSE or a 4-pair passive injector instead.
 
-When the device itself is powered with PoE and LLDP power negotiation is used (see [Neighbor Discovery](../../cli-reference/ip/neighbor/discovery-settings/) `lldp-poe-power`), the device communicates its requested power to the upstream PSE, which approves power accordingly. If the approved power is below the requested power, the monitor displays the `power-limiting port` message (see [PoE in ports](#poe-in-ports)) and some PoE out ports may not be powered.
+When the device itself is powered with PoE and LLDP power negotiation is used (see [Neighbor Discovery](./docs/cli-reference/ip/neighbor/discovery-settings/) `lldp-poe-power`), the device communicates its requested power to the upstream PSE, which approves power accordingly. If the approved power is below the requested power, the monitor displays the `power-limiting port` message (see [PoE in ports](./docs/hardware/poe-out/#poe-in-ports)) and some PoE out ports may not be powered.
 
 ## Examples
 
@@ -357,7 +357,7 @@ PDs that do not present the required resistance (3kΩ to 26.5kΩ) are not powere
 /interface/ethernet/poe set ether5 poe-out=forced-on
 ```
 
-On PSEs with 802.3bt, `forced-on-a` and `forced-on-bt` power the PD over pair A or all four pairs (CLI only, see [Port Settings](#port-settings)). To save power and improve safety, disable PoE out on unused ports with `poe-out=off`.
+On PSEs with 802.3bt, `forced-on-a` and `forced-on-bt` power the PD over pair A or all four pairs (CLI only, see [Port Settings](./docs/hardware/poe-out/#port-settings)). To save power and improve safety, disable PoE out on unused ports with `poe-out=off`.
 
 #### Port priorities
 
@@ -376,7 +376,7 @@ When several ports have the same priority, the port with the lowest port number 
 
 #### Scheduled power-cycle
 
-Periodically power-cycle a PoE out port, for example, to reboot the connected device once a day, with [power-cycle-interval](#power-cycle-settings):
+Periodically power-cycle a PoE out port, for example, to reboot the connected device once a day, with [power-cycle-interval](./docs/hardware/poe-out/#power-cycle-settings):
 
 ```ros
 /interface/ethernet/poe set ether5 power-cycle-interval=1d
@@ -430,7 +430,7 @@ In this example, the board itself reserves 20 W and the total budget for PoE out
 
 ### PoE in
 
-When the device itself is powered with a PoE injector (for example, 802.3bt), declare the power of the injector with the [poe-in-max-power](#global-settings) global setting so the PoE out budget is calculated correctly:
+When the device itself is powered with a PoE injector (for example, 802.3bt), declare the power of the injector with the [poe-in-max-power](./docs/hardware/poe-out/#global-settings) global setting so the PoE out budget is calculated correctly:
 
 ```ros
 /interface/ethernet/poe settings set poe-in-max-power=144
@@ -440,19 +440,19 @@ When the device itself is powered with a PoE injector (for example, 802.3bt), de
 
 If a PD does not power up or restarts unexpectedly when powered with PoE out, work through this checklist:
 
-1. **Check the port status first.** Run `/interface/ethernet/poe/monitor` on the port - the value of `poe-out-status` usually points directly at the problem, for example `overload`, `short-circuit`, `voltage-too-low` or `no-valid-PSU`. See the full [status list](#poe-out-statuses).
-2. **Check the logs.** PoE state changes are recorded with the `poe-out` topic, see [Logging](#logging).
+1. **Check the port status first.** Run `/interface/ethernet/poe/monitor` on the port - the value of `poe-out-status` usually points directly at the problem, for example `overload`, `short-circuit`, `voltage-too-low` or `no-valid-PSU`. See the full [status list](./docs/hardware/poe-out/#poe-out-statuses).
+2. **Check the logs.** PoE state changes are recorded with the `poe-out` topic, see [Logging](./docs/hardware/poe-out/#logging).
 3. **Try a different cable.** Use a short, good-quality patch cable directly at the PSE to rule out cabling problems.
 4. **Check the power supply of the PSE.** Review the limits with `/interface/ethernet/poe settings print`:
    - The PSU must cover the power consumption of the PSE itself, all powered PDs, and about 10% of headroom.
    - Too low an input voltage can cause the `voltage-too-low` status on the PDs (for example, with a long DC cable or an oversized load on the PSU).
-   - On boards with 802.3bt PoE in, make sure the device is powered from a valid power source, otherwise the `no-valid-PSU` status occurs and PoE out stays off - see [Powering requirements](#powering-requirements).
+   - On boards with 802.3bt PoE in, make sure the device is powered from a valid power source, otherwise the `no-valid-PSU` status occurs and PoE out stays off - see [Powering requirements](./docs/hardware/poe-out/#powering-requirements).
 5. **Check PD compatibility against its datasheet:**
    - Check the specifications of the PSE and the PD together: a passive PoE in device (for example, with input up to 30 V) cannot be powered from a higher voltage source. On passive PSEs the PoE out voltage matches the PSE input voltage, so a PSE powered with a 48 V PSU also outputs 48 V on its PoE out ports - use a low voltage PSU or a PSE with selectable voltage output for low voltage PDs.
    - The PD supported input voltage must match the PSE output voltage.
    - Pin polarity differences (Mode A or reversed) between the PSE and the PD.
-6. **Try `forced-on`** for non-standard PDs, after verifying that the PD supports the PSE voltage and polarity (see [examples](#powering-non-standard-pds-forced-on)).
+6. **Try `forced-on`** for non-standard PDs, after verifying that the PD supports the PSE voltage and polarity (see [examples](./docs/hardware/poe-out/#powering-non-standard-pds-forced-on)).
 7. **Update RouterOS.** PoE functionality receives regular fixes and updates, make sure you are running the latest [RouterOS version](https://mikrotik.com/download).
 8. **Isolate the PD.** Power it from a matching passive PoE injector. If it works from the injector but not from the PSE port, the problem is the port or its configuration.
 
-If none of these steps solve the issue, collect the monitor output and logs, generate a [supout.rif file](../../cli-reference/system/sup-output/), and contact MikroTik support.
+If none of these steps solve the issue, collect the monitor output and logs, generate a [supout.rif file](./docs/cli-reference/system/sup-output/), and contact MikroTik support.

@@ -100,9 +100,9 @@ Before the router can receive SMS, the relevant configuration is required in the
 | **auto-erase** (*yes \| no*; Default: **no**) | SIM storage size is read automatically. When `auto-erase=no` new SMS will not be received if storage is full. Set `auto-erase=yes` to delete the oldest received SMS to free space for new ones automatically. Available starting from v6.44.6 |
 | **port** (*string*; Default: (**unknown**)) | Modem port (modem can be used only by one process "/port> print") |
 | **receive-enabled** (*yes \| no*; Default: **no**) | Must be turned on to receive messages |
-| **secret** (*string*; Default: "") *[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | The secret password, mandatory |
+| **secret** (*string*; Default: "") *[sensitive](./docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | The secret password, mandatory |
 | **polling**(*yes \| no*; Default: **no**) | Checking the modem for new SMS every 10s, instead of updating the inbox only after receiving the command from the modem. Available starting from v7.16 |
-| **sim-pin**(string; Default:) *[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | SIM card's PIN code. |
+| **sim-pin**(string; Default:) *[sensitive](./docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | SIM card's PIN code. |
 
 ### Basic Example configuration to be able to view received messages
 

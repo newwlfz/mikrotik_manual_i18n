@@ -4,8 +4,8 @@
   "local_path": "virtual-private-networks/ipsec/route-based-ipsec-xfrm.md",
   "source_url": "https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/route-based-ipsec-xfrm.md",
   "html_url": "https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/route-based-ipsec-xfrm",
-  "md_sha256": "152e0000aa5d13028978f65319899af79e1efc9e01929d93087681bab53d6970",
-  "html_sha256": "2bb659ae563e338abb165a27c98a8192e57c4ef235e432c609109e5d9b7b57d8",
+  "md_sha256": "fb16802dcdd325d5fd83c9b81cf753555d254447a0df13439d5b9ea53357631f",
+  "html_sha256": "7b9e289b04f7d958c8ed5f850eef807d3c816f911ceca823abe81febf977b0bf",
   "body": {
     "html": {
       "lists": 3,

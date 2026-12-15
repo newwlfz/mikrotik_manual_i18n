@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/sniffer/host"
 sidebar_position: 2
 title: "host"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/host
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## tool/sniffer/host 
 **Type:** Directory
 
-The addresses that took part in the traffic of the last capture, with their rates and byte counts. See [Packet sniffer](../../../../diagnostics-monitoring-and-troubleshooting/packet-sniffer/).
+The addresses that took part in the traffic of the last capture, with their rates and byte counts. See [Packet sniffer](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer).
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="address" typ="ipAddr">Address seen in the captured packets.</ArgTableRow>

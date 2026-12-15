@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/mpls/traffic-eng/path"
 sidebar_position: 3
 title: "path"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/traffic-eng/path
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -12,7 +12,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Conditions:** !smips
 **Type:** Directory
 
-Paths for TE tunnels: a dynamic path that the head end calculates with CSPF, or a list of explicit hops. See [Traffic engineering](../../../../user-guides/routing-and-networking-protocols/mpls/traffic-eng/).
+Paths for TE tunnels: a dynamic path that the head end calculates with CSPF, or a list of explicit hops. See [Traffic engineering](/docs/user-guides/routing-and-networking-protocols).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>

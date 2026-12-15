@@ -2,7 +2,7 @@
 title: "QRT 5 ac"
 slug: /qrt-5-ac
 source: https://manual.mikrotik.com/hardware/qrt-5-ac
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 ## Safety Warnings
@@ -54,7 +54,7 @@ To access the Ethernet port and reset button, please open latch:
 
 ## Front status LED behavior
 
-RouterOS allows configuring each LED's activity the way that the user wishes. It is possible to configure the LEDs to display wireless strength, blink the LEDs on interface traffic activity and many other options. For further information please visit the [LEDs](/docs/hardware/leds) manual page.
+RouterOS allows configuring each LED's activity the way that the user wishes. It is possible to configure the LEDs to display wireless strength, blink the LEDs on interface traffic activity and many other options. For further information please visit the [LEDs](./docs/hardware/leds/) manual page.
 Default factory configuration for this device:
 
 ![QRT 2 LED panel with numbered LEDs 1 to 4 labeled PWR, ETH, USR and signal strength](/img/3b568ebffbd94538.webp)

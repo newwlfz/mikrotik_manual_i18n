@@ -8,7 +8,7 @@
 **Syscap:** rbswitch and crs_prestera and !prestera-ac3
 **Type:** Directory
 
-[PFC](../../../../../bridging-and-switching/quality-of-service.md#priority-based-flow-control-pfc) configuration is organized in profiles. Different switch ports can be assigned to different PFC profiles. The maximum number of hardware Tx managers depends on the switch chip model. The builtin profile named "**disabled**" cannot be changed.
+[PFC](./docs/bridging-and-switching/quality-of-service.md#priority-based-flow-control-pfc) configuration is organized in profiles. Different switch ports can be assigned to different PFC profiles. The maximum number of hardware Tx managers depends on the switch chip model. The builtin profile named "**disabled**" cannot be changed.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default"></ArgTableRow>

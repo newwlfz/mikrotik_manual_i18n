@@ -9,14 +9,14 @@ to install it:
 
 - From the **CD image** (an ISO file) on a USB drive or a CD. The computer starts the installer from
   the drive, and you choose the target disk and the packages on its screen.
-- Over the network with [Netinstall](../../netinstall/). The computer starts from the network, and
+- Over the network with [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/). The computer starts from the network, and
   Netinstall on another computer installs the packages you give it.
 
 Both methods format the target disk.
 
 An x86 installation needs a license key. Without one, RouterOS runs in trial mode for 24 hours.
-See [x86 licensing](../../../routeros-licensing/x86/) for the Software ID, the trial and the license
-levels. To run RouterOS in a virtual machine, use [Cloud Hosted Router](../chr-installation/)
+See [x86 licensing](./docs/getting-started/routeros-licensing/x86/) for the Software ID, the trial and the license
+levels. To run RouterOS in a virtual machine, use [Cloud Hosted Router](./docs/getting-started/installation-and-upgrade/install/chr-installation/)
 instead.
 
 ## Firmware settings
@@ -127,7 +127,7 @@ directly.
 
 The installer does not ask to keep anything from an earlier installation: the configuration and the
 files on the disk are erased. Extra packages that are not on the CD image can be installed later from
-the router; see [Packages](../../packages/).
+the router; see [Packages](./docs/getting-started/installation-and-upgrade/packages/).
 
 ## First login
 
@@ -167,12 +167,12 @@ Columns: ADDRESS, NETWORK, INTERFACE, VRF
 0 192.168.88.1/24  192.168.88.0  ether1     main
 ```
 
-Then connect to the router with [WinBox](../../../../management-tools/winbox/), SSH or WebFig and
-continue with the [first-time configuration](../../../first-time-configuration/).
+Then connect to the router with [WinBox](./docs/management-tools/winbox/), SSH or WebFig and
+continue with the [first-time configuration](./docs/getting-started/first-time-configuration/).
 
 ## Install with Netinstall
 
-[Netinstall](../../netinstall/) installs RouterOS on an x86 computer that starts from the network.
+[Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/) installs RouterOS on an x86 computer that starts from the network.
 The x86 computer must start the network boot (PXE over IPv4) in **UEFI mode**: Netinstall does not
 answer a network boot request from legacy BIOS.
 
@@ -180,8 +180,8 @@ answer a network boot request from legacy BIOS.
    a network card that the firmware can start from.
 2. Download Netinstall for your operating system and the x86 `routeros-<version>.npk` package (and
    any extra packages) from the [MikroTik download page](https://mikrotik.com/download).
-3. Start Netinstall with the packages. See [Netinstall for Linux](../../netinstall/netinstall-linux/)
-   or [Netinstall for Windows](../../netinstall/netinstall-windows/).
+3. Start Netinstall with the packages. See [Netinstall for Linux](./docs/getting-started/installation-and-upgrade/netinstall/netinstall-linux/)
+   or [Netinstall for Windows](./docs/getting-started/installation-and-upgrade/netinstall/netinstall-windows/).
 4. In the firmware setup of the x86 computer, enable network boot (PXE) for IPv4, and start the
    computer from the network: with network boot first in the boot order, or once from the boot
    menu.

@@ -8,7 +8,7 @@ tags:
   - 'chr'
   - 'kvm'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/proxmox
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Proxmox VE runs virtual machines with KVM/QEMU. CHR runs on it from the raw disk image, converted to
@@ -21,7 +21,7 @@ script does all the steps in one run.
 
 - Create a new virtual machine in the Proxmox VE web interface.
 - Assign the CPUs, the memory and the network interfaces it needs (see the system requirements in
-  [CHR: Installation](/docs/cli-reference/system/package/update/install)).
+  [CHR: Installation](/docs/getting-started/installation-and-upgrade/install/chr-installation)).
 - Do not install an operating system. You attach the CHR disk manually.
 
 ### Step 2: Download and extract the CHR image

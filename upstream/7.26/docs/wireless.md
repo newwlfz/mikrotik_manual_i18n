@@ -12,12 +12,12 @@ MikroTik wireless devices fall into families, and each family is configured in i
 
 | Device family | RouterOS menu | Driver package |
 | :-- | :-- | :-- |
-| [Wi-Fi 6 / 7 (802.11ax/be)](./wifi/) | `/interface/wifi` | `wifi-qcom`, `wifi-qcom-be`, `wifi-mediatek` |
-| [Wi-Fi 5 (802.11ac)](./wifi-ac/) | `/interface/wifi` *or* `/interface/wireless` | `wifi-qcom-ac` *or* `wireless` |
-| [802.11 a/b/g/n](./abgn/) | `/interface/wireless` | `wireless` |
-| [60 GHz (W60G)](./w60g/) | `/interface/w60g` *or* `/interface/wifi` | `wireless` |
+| [Wi-Fi 6 / 7 (802.11ax/be)](./docs/wireless/wifi/) | `/interface/wifi` | `wifi-qcom`, `wifi-qcom-be`, `wifi-mediatek` |
+| [Wi-Fi 5 (802.11ac)](./docs/wireless/wifi-ac/) | `/interface/wifi` *or* `/interface/wireless` | `wifi-qcom-ac` *or* `wireless` |
+| [802.11 a/b/g/n](./docs/wireless/abgn/) | `/interface/wireless` | `wireless` |
+| [60 GHz (W60G)](./docs/wireless/w60g/) | `/interface/w60g` *or* `/interface/wifi` | `wireless` |
 
-Among Wi-Fi devices, only 802.11ac ARM devices have a choice of driver package; the [Wi-Fi 5 (802.11ac)](./wifi-ac/) section explains how to choose.
+Among Wi-Fi devices, only 802.11ac ARM devices have a choice of driver package; the [Wi-Fi 5 (802.11ac)](./docs/wireless/wifi-ac/) section explains how to choose.
 
 :::tip[Not sure which family your device belongs to?]
 The model name usually shows the standard. For example, **wAP ax** and **hAP ax³** are 802.11ax (Wi-Fi 6), **hAP be lite** is 802.11be (Wi-Fi 7), **hAP ac²** and **wAP ac** are 802.11ac (Wi-Fi 5), and a Cube **60Pro** is a 60 GHz (W60G) device.
@@ -27,18 +27,18 @@ The model name usually shows the standard. For example, **wAP ax** and **hAP ax�
 
 | I want to... | `/interface/wifi` devices | `/interface/wireless` devices |
 | :-- | :-- | :-- |
-| Learn the menu, profiles and tools | [Wi-Fi](./wifi/) | [Wireless interface](./abgn/wireless-interface/) |
-| Add an access point behind my router | [Standalone access point](./wifi/configuring-standalone-access-point/) | |
-| Extend my Wi-Fi without a cable | [Repeater](./wifi/configuring-repeater/), [EasyMesh](./wifi/configuring-easymesh/), [MeshPoint](./wifi/configuring-meshpoint/) | [HWMP+ mesh](./abgn/hwmpplus-mesh/) |
-| Manage many access points | [WiFi CAPsMAN](./wifi/capsman/) | [CAPsMAN](./abgn/capsman/) |
-| Help clients roam between access points | [Steering](./wifi/configuring-steering/) | |
-| Give devices their own passphrase or VLAN | [PPSK](./wifi/configuring-ppsk/) | [VLANs on wireless](./abgn/vlans-on-wireless/) |
-| Use 802.1X/EAP or MAC authentication | [Enterprise and MAC authentication](./wifi/configuring-enterprise-and-mac-authentication/) | [Enterprise wireless security](./user-guides/enterprise-wireless-security-user/) |
-| Build a long outdoor link | [Outdoor CPE to AP links](./wifi/configuring-outdoor-cpe-to-ap-links/) | [Nv2](./abgn/nv2/), [station modes](./user-guides/wireless-station-modes/) |
-| Advertise Hotspot 2.0 | [Interworking](./wifi/interworking-for-wifi6/) | [Interworking profiles](./abgn/interworking-profiles/) |
-| Set up a new hAP be³ Media | [First steps](./wifi/first-steps-hap-be3-media/), [Multi-link operation](./wifi/multi-link-operation/) | |
-| Fix a wireless problem | [Scan the air](./wifi/#scan-the-air) | [Wireless troubleshooting](./abgn/wireless-troubleshooting/), [Spectral scan](./abgn/spectral-scan/) |
-| Build a 60 GHz link | [W60G](./w60g/) | [W60G](./w60g/) |
+| Learn the menu, profiles and tools | [Wi-Fi](./docs/wireless/wifi/) | [Wireless interface](./docs/wireless/abgn/wireless-interface/) |
+| Add an access point behind my router | [Standalone access point](./docs/wireless/wifi/configuring-standalone-access-point/) | |
+| Extend my Wi-Fi without a cable | [Repeater](./docs/wireless/wifi/configuring-repeater/), [EasyMesh](./docs/wireless/wifi/configuring-easymesh/), [MeshPoint](./docs/wireless/wifi/configuring-meshpoint/) | [HWMP+ mesh](./docs/wireless/abgn/hwmpplus-mesh/) |
+| Manage many access points | [WiFi CAPsMAN](./docs/wireless/wifi/capsman/) | [CAPsMAN](./docs/wireless/abgn/capsman/) |
+| Help clients roam between access points | [Steering](./docs/wireless/wifi/configuring-steering/) | |
+| Give devices their own passphrase or VLAN | [PPSK](./docs/wireless/wifi/configuring-ppsk/) | [VLANs on wireless](./docs/wireless/abgn/vlans-on-wireless/) |
+| Use 802.1X/EAP or MAC authentication | [Enterprise and MAC authentication](./docs/wireless/wifi/configuring-enterprise-and-mac-authentication/) | [Enterprise wireless security](./docs/wireless/user-guides/enterprise-wireless-security-user/) |
+| Build a long outdoor link | [Outdoor CPE to AP links](./docs/wireless/wifi/configuring-outdoor-cpe-to-ap-links/) | [Nv2](./docs/wireless/abgn/nv2/), [station modes](./docs/wireless/user-guides/wireless-station-modes/) |
+| Advertise Hotspot 2.0 | [Interworking](./docs/wireless/wifi/interworking-for-wifi6/) | [Interworking profiles](./docs/wireless/abgn/interworking-profiles/) |
+| Set up a new hAP be³ Media | [First steps](./docs/wireless/wifi/first-steps-hap-be3-media/), [Multi-link operation](./docs/wireless/wifi/multi-link-operation/) | |
+| Fix a wireless problem | [Scan the air](./docs/wireless/wifi/#scan-the-air) | [Wireless troubleshooting](./docs/wireless/abgn/wireless-troubleshooting/), [Spectral scan](./docs/wireless/abgn/spectral-scan/) |
+| Build a 60 GHz link | [W60G](./docs/wireless/w60g/) | [W60G](./docs/wireless/w60g/) |
 
 ## Choose the driver package
 
@@ -105,4 +105,4 @@ To connect buildings, client homes or other sites, decide on the distance, wheth
 - **PtP or PtMP:** a PtMP access point usually has a sector antenna, which covers a wider angle with less gain and less distance. The access point of a PtMP link needs RouterOS license level 4; the clients, and both ends of a PtP link, can have level 3 and a narrower beam.
 - **Speed:** for the most speed on short links, use 60 GHz; on longer links, use 5 GHz.
 
-For many access points, use CAPsMAN: [WiFi CAPsMAN](./wifi/capsman/) for `/interface/wifi` devices, or [CAPsMAN](./abgn/capsman/) for `/interface/wireless` devices. A CCR device can control hundreds of access points; for thousands, use CHR or an x86 machine.
+For many access points, use CAPsMAN: [WiFi CAPsMAN](./docs/wireless/wifi/capsman/) for `/interface/wifi` devices, or [CAPsMAN](./docs/wireless/abgn/capsman/) for `/interface/wireless` devices. A CCR device can control hundreds of access points; for thousands, use CHR or an x86 machine.

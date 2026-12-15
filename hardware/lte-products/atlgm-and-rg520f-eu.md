@@ -2,7 +2,7 @@
 title: "ATLGM&RG520F-EU"
 slug: /atlgm-and-rg520f-eu
 source: https://manual.mikrotik.com/hardware/atlgm-and-rg520f-eu
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 ![ATLGM&RG520F-EU](/img/d270e1ee055a4eed.jpg)
@@ -124,7 +124,7 @@ By default the device is configured to use the SIM slot. To use the on-board eSI
 
 A single eSIM chip can store multiple eSIM profiles, the maximum profile count depends on the eSIM chip used.
 
-See the [LTE eSIM](/docs/mobile-networking/lte-5g#lte-esim) page for details.
+See the [LTE eSIM](./docs/mobile-networking/lte-5g/#lte-esim) page for details.
 
 ## Reset button
 

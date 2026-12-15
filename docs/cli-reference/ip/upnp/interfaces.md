@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/upnp/interfaces"
 sidebar_position: 1
 title: "interfaces"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/upnp/interfaces
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/upnp/interfaces 
 **Type:** Directory
 
-Interface assignments for the UPnP service: which interface connects to the Internet (`external`) and which interfaces the local UPnP clients are connected to (`internal`). Each external interface gets its own WANConnectionDevice service, so several external interfaces can be active at the same time. See the [UPnP guide page](../../../../firewall-and-quality-of-service/upnp/).
+Interface assignments for the UPnP service: which interface connects to the Internet (`external`) and which interfaces the local UPnP clients are connected to (`internal`). Each external interface gets its own WANConnectionDevice service, so several external interfaces can be active at the same time. See the [UPnP guide page](/docs/firewall-and-quality-of-service).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled. The interface is not used by UPnP. New entries are created enabled.</ArgTableRow>

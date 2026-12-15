@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/scan"
 sidebar_position: 23
 title: "scan"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/scan
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/wifi/scan 
 **Type:** Command
 
-Scans for access points and lists the ones it finds, with SSID, channel, security and signal. Takes the same parameters as `frequency-scan`: the interface, `duration` and `freeze-frame-interval`. See [WiFi](../../../../wireless/wifi/).
+Scans for access points and lists the ones it finds, with SSID, channel, security and signal. Takes the same parameters as `frequency-scan`: the interface, `duration` and `freeze-frame-interval`. See [WiFi](/docs/cli-reference/interface/wireless).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="A" typ="active">Beacons from the AP arrived in the last 30 seconds.</ArgTableRow>

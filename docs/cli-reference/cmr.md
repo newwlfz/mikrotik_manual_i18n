@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/cmr"
 title: "cmr"
 source: https://manual.mikrotik.com/docs/cli-reference/cmr
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Package:** cmr
 **Type:** Settings Directory
 
-Settings of the CMR server, the router that controls a fleet of CMR clients. Enable the server with `enabled=yes`; it then distributes software packages, discovers and tracks the devices, and evaluates the alert rules that monitor them. See [CMR](../../management-tools/cmr/) for an overview of the package.
+Settings of the CMR server, the router that controls a fleet of CMR clients. Enable the server with `enabled=yes`; it then distributes software packages, discovers and tracks the devices, and evaluates the alert rules that monitor them. See [CMR](/docs/cli-reference/cmr) for an overview of the package.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="enum (yes | no)">Whether CMR server is enabled or not. Default: no.</ArgTableRow>

@@ -8,7 +8,7 @@ tags:
   - 'igmp'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 IP multicast delivers the same data to many receivers. A sender transmits to a multicast group address, and receivers
@@ -16,7 +16,7 @@ tell the network that they want the data sent to that group. The network deliver
 receivers.
 
 When the sender and the receivers of a group are on the same network segment, no router is needed, and
-[IGMP snooping](../../../../bridging-and-switching/user-guides/bridge-igmp-mld-snooping/) switches limit the traffic to
+[IGMP snooping](/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping) switches limit the traffic to
 the ports with receivers. When they are on different network segments, a multicast routing protocol builds the path
 between them.
 
@@ -34,16 +34,16 @@ mini).
 
 The configuration has these parts, each in its own menu:
 
-- Instance ([`/routing/pimsm/instance`](../../../../cli-reference/routing/pimsm/instance/)): one per address family,
+- Instance ([`/routing/pimsm/instance`](/docs/cli-reference/routing/pimsm/instance)): one per address family,
   `afi=ip` (the default) or `afi=ipv6`.
-- PIM interfaces ([`/routing/pimsm/interface-template`](../../../../cli-reference/routing/pimsm/interface-template/)):
+- PIM interfaces ([`/routing/pimsm/interface-template`](/docs/cli-reference/routing/pimsm/interface-template)):
   the interfaces that exchange PIM messages with other routers and forward multicast.
 - IGMP and MLD queriers
-  ([`/routing/pimsm/igmp-interface-template`](../../../../cli-reference/routing/pimsm/igmp-interface-template/)): the
+  ([`/routing/pimsm/igmp-interface-template`](/docs/cli-reference/routing/pimsm/igmp-interface-template)): the
   interfaces with receivers. The router sends IGMP (or MLD) queries there and learns the groups from the reports.
 - Rendezvous point (RP): the root of the shared tree for a group. Set it by hand in
-  [`/routing/pimsm/static-rp`](../../../../cli-reference/routing/pimsm/static-rp/), or let a bootstrap router (BSR)
-  distribute it ([`/routing/pimsm/bsr`](../../../../cli-reference/routing/pimsm/bsr/)).
+  [`/routing/pimsm/static-rp`](/docs/cli-reference/routing/pimsm/static-rp), or let a bootstrap router (BSR)
+  distribute it ([`/routing/pimsm/bsr`](/docs/cli-reference/routing/pimsm/bsr)).
 
 ## Route multicast between two networks on one router
 
@@ -102,8 +102,8 @@ add chain=output dst-address=239.1.1.1 action=change-ttl new-ttl=set:16
 ```
 
 You can also send a continuous stream with the
-[traffic generator](../../../../diagnostics-monitoring-and-troubleshooting/traffic-generator/) on the sender. The traffic
-generator works only when `traffic-gen` is enabled in [device mode](../../../../system-information-and-utilities/device-mode/):
+[traffic generator](/docs/diagnostics-monitoring-and-troubleshooting/traffic-generator) on the sender. The traffic
+generator works only when `traffic-gen` is enabled in [device mode](/docs/system-information-and-utilities/device-mode):
 
 ```ros
 /tool/traffic-generator/packet-template
@@ -113,8 +113,8 @@ add interface=ether2 ip-dst=239.1.1.1 \
 ```
 
 On the client, the counter of the mangle rule shows that the five packets arrived. You can also use
-[Torch](../../../../diagnostics-monitoring-and-troubleshooting/torch/) or the
-[Packet Sniffer](../../../../diagnostics-monitoring-and-troubleshooting/packet-sniffer/) on the client:
+[Torch](/docs/diagnostics-monitoring-and-troubleshooting/torch) or the
+[Packet Sniffer](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer) on the client:
 
 ```ros
 [admin@MikroTik] > /ip/firewall/mangle/print stats
@@ -459,4 +459,4 @@ in an IPv6 instance, by default every 2 minutes 5 seconds (`query-interval`), wi
 PIM-SM logs under the `pim` topic. The `route,pim,info` messages show when instances, interfaces and groups are
 created.
 
-For all properties, see [`/routing/pimsm`](../../../../cli-reference/routing/pimsm/) in the CLI reference.
+For all properties, see [`/routing/pimsm`](/docs/cli-reference/routing/pimsm) in the CLI reference.

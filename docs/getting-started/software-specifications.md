@@ -6,7 +6,7 @@ tags:
   - 'firewall'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/getting-started/software-specifications
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 This page lists what RouterOS supports: the hardware it runs on, how to install and configure it, and
@@ -54,9 +54,9 @@ configurations, at least 64 MB is recommended.
 ## Configuration
 
 - MAC-based access for the initial configuration.
-- [WinBox](../../management-tools/winbox/): GUI configuration tool for Windows, macOS and Linux.
-- [WebFig](../../management-tools/webfig/): web-based configuration interface.
-- [MikroTik mobile app](../../management-tools/mikrotik-mobile-app/): configuration tool for Android
+- [WinBox](/docs/management-tools/winbox): GUI configuration tool for Windows, macOS and Linux.
+- [WebFig](/docs/management-tools/webfig): web-based configuration interface.
+- [MikroTik mobile app](/docs/management-tools/mikrotik-mobile-app): configuration tool for Android
   and iOS.
 - Command-line interface with integrated scripting, available through a local terminal, the serial
   console, Telnet and SSH.
@@ -102,25 +102,25 @@ configurations, at least 64 MB is recommended.
 
 ## VPN
 
-- [IPsec](../../virtual-private-networks/ipsec/): tunnel and transport mode, certificate or PSK, AH and
+- [IPsec](/docs/virtual-private-networks/ipsec): tunnel and transport mode, certificate or PSK, AH and
   ESP security protocols.
 - IKEv2 support.
 - AES-NI hardware acceleration for IPsec.
-- Point-to-point tunnels: [OpenVPN](../../virtual-private-networks/openvpn/),
-  [PPTP](../../virtual-private-networks/pptp/), [PPPoE](../../virtual-private-networks/pppoe/),
-  [L2TP](../../virtual-private-networks/l2tp/), [SSTP](../../virtual-private-networks/sstp/).
+- Point-to-point tunnels: [OpenVPN](/docs/virtual-private-networks/openvpn),
+  [PPTP](/docs/virtual-private-networks/pptp), [PPPoE](/docs/virtual-private-networks/pppoe),
+  [L2TP](/docs/virtual-private-networks/l2tp), [SSTP](/docs/virtual-private-networks/sstp).
 - Advanced PPP features (MLPPP, BCP). BCP is supported on SSTP, PPP, PPTP, L2TP and PPPoE.
-- Simple tunnels ([IPIP](../../virtual-private-networks/ipip/),
-  [EoIP](../../virtual-private-networks/eoip/)) with IPv4 and IPv6 support.
-- [6to4](../../virtual-private-networks/6to4/) tunnels (IPv6 over an IPv4 network).
+- Simple tunnels ([IPIP](/docs/virtual-private-networks/ipip),
+  [EoIP](/docs/virtual-private-networks/eoip)) with IPv4 and IPv6 support.
+- [6to4](/docs/virtual-private-networks/6to4) tunnels (IPv6 over an IPv4 network).
 - VLAN: IEEE 802.1Q virtual LAN and Q-in-Q support.
 - MPLS-based VPNs.
-- [WireGuard](../../virtual-private-networks/wireguard/).
-- [ZeroTier](../../virtual-private-networks/zerotier/) (ARM and ARM64 devices).
+- [WireGuard](/docs/virtual-private-networks/wireguard).
+- [ZeroTier](/docs/virtual-private-networks/zerotier) (ARM and ARM64 devices).
 
 ## Wireless
 
-The supported Wi-Fi standards and drivers depend on the device; see [Wireless](../../wireless/).
+The supported Wi-Fi standards and drivers depend on the device; see [Wireless](/docs/getting-started/docs/wireless).
 
 - IEEE 802.11a/b/g wireless client and access point.
 - IEEE 802.11n support.

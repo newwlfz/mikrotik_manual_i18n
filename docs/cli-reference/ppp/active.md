@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ppp/active"
 sidebar_position: 2
 title: "active"
 source: https://manual.mikrotik.com/docs/cli-reference/ppp/active
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ppp/active 
 **Type:** Directory
 
-Connected PPP users. Remove an entry to disconnect the user. See [PPP AAA](../../../authentication-authorization-accounting/ppp-aaa/) for the full guide.
+Connected PPP users. Remove an entry to disconnect the user. See [PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa) for the full guide.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="R" typ="radius">A RADIUS server authenticated the user.</ArgTableRow>

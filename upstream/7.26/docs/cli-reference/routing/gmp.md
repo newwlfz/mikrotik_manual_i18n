@@ -7,7 +7,7 @@
 ## routing/gmp 
 **Type:** Directory
 
-Multicast receivers (Group Management Protocol). Each entry makes its interfaces join the multicast groups, as a host does: IGMP for IPv4 groups, MLD for IPv6 groups. Use it to test multicast routing and IGMP/MLD snooping. See the [Group Management Protocol](../../../user-guides/routing-and-networking-protocols/multicast/group-management-protocol/) page.
+Multicast receivers (Group Management Protocol). Each entry makes its interfaces join the multicast groups, as a host does: IGMP for IPv4 groups, MLD for IPv6 groups. Use it to test multicast routing and IGMP/MLD snooping. See the [Group Management Protocol](./docs/user-guides/routing-and-networking-protocols/multicast/group-management-protocol/) page.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The entry is disabled. Disabling an entry makes its interfaces leave its groups.</ArgTableRow>

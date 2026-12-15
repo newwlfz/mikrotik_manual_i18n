@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/snmp-get"
 sidebar_position: 21
 title: "snmp-get"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/snmp-get
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## tool/snmp-get 
 **Type:** Command
 
-Retrieves one OID from an SNMP agent — for example to test that a router answers SNMP queries, as described in the [SNMP guide](../../../diagnostics-monitoring-and-troubleshooting/snmp/). Use `/tool/snmp-walk` to retrieve a whole subtree at once.
+Retrieves one OID from an SNMP agent — for example to test that a router answers SNMP queries, as described in the [SNMP guide](/docs/cli-reference/snmp). Use `/tool/snmp-walk` to retrieve a whole subtree at once.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="oid" typ="object { oid: string

@@ -9,7 +9,7 @@ tags:
   - 'control-word'
   - 'fragmentation'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls/vpls/control-word
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 VPLS connects remote sites into one Ethernet broadcast domain through pseudowires (PW) over a packet
@@ -37,8 +37,8 @@ remote router reassembles them.
 RouterOS does not reorder fragments that arrive out of order. Out-of-order fragments are dropped.
 :::
 
-The `pw-control-word` parameter of [`/interface/vpls`](../../../../../cli-reference/interface/vpls/) and
-[`/routing/bgp/vpls`](../../../../../cli-reference/routing/bgp/vpls/) controls the control word:
+The `pw-control-word` parameter of [`/interface/vpls`](/docs/user-guides/routing-and-networking-protocols/mpls/vpls/docs/cli-reference/interface/vpls) and
+[`/routing/bgp/vpls`](/docs/user-guides/routing-and-networking-protocols/unicast/bgp) controls the control word:
 
 - `default`: LDP-signalled and BGP-signalled VPLS use the control word. Cisco-style VPLS
   (`cisco-static-id`) does not.
@@ -68,7 +68,7 @@ pseudowire.
 
 ## Example: VPLS over a path with a 1500-byte MPLS MTU
 
-The example continues the LDP-signalled part of the [VPLS example](/docs/user-guides/routing-and-networking-protocols/mpls/vpls), without its BGP-signalled part: it
+The example continues the LDP-signalled part of the [VPLS example](/docs/user-guides/routing-and-networking-protocols/mpls/vpls/control-word), without its BGP-signalled part: it
 uses the pseudowire of customer A between R2 and R4 (`a-r4` on R2, `a-r2` on R4), with the test addresses
 192.168.10.2 on R2 and 192.168.10.4 on R4. The path from R2 to R4 goes through R3.
 

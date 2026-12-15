@@ -57,4 +57,4 @@ Once the gateway has shown up (under **IoT>LoRa>Devices**), select it, choose Ne
 Navigate to the Traffic tab to monitor the surrounding nodes sending requests:
 ![WinBox LoRa Traffic tab listing join-request packets from surrounding nodes](./img/step-by-step-installation-11.webp)
 
-This concludes basic installation and configuration of LoRa mini-PCIe cards. For additional settings check: [General Properties](../general-properties.md)
+This concludes basic installation and configuration of LoRa mini-PCIe cards. For additional settings check: [General Properties](./docs/internet-of-things/lora/general-properties.md)

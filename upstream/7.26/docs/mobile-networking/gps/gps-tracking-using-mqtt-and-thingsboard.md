@@ -4,13 +4,13 @@
 
 # GPS-tracking using MQTT and ThingsBoard
 
-Many RouterOS devices have [GPS](./index.md) support. It allows RouterOS to determine the precise location of its GPS receiver. GPS coordinates will indicate the latitude and the longitude values (among other parameters) of the current position.
+Many RouterOS devices have [GPS](./docs/mobile-networking/gps.md) support. It allows RouterOS to determine the precise location of its GPS receiver. GPS coordinates will indicate the latitude and the longitude values (among other parameters) of the current position.
 
 Let's say, you have [LTAP](https://mikrotik.com/product/ltap) (or any other RouterOS device with GPS support) and you wish to track its location. You want the router to send this data to a server, where the data will be stored and integrated into a map, as it is more convenient to monitor. In this guide, we will showcase how you can do that. This scenario will utilize MQTT protocol communication with a platform called [ThingsBoard](https://thingsboard.io/).
 
 ThingsBoard has a cloud solution and different local installation options (on different OSes).
 
-Since we've added a [container](../../containers/index.md) feature, it has become possible to also run the platform within the RouterOS. This means, you can build this scenario solely on RouterOS units → devices with GPS support that you wish to track (for example, cars equipped with [LTAP](https://mikrotik.com/product/ltap)s → RouterOS devices that act as **MQTT publishers**), and a ThingsBoard server running within a more powerful RouterOS device (like a [CHR](../../getting-started/routeros-licensing/chr/index.md) machine → RouterOS device that acts as an **MQTT broker**).
+Since we've added a [container](./docs/containers.md) feature, it has become possible to also run the platform within the RouterOS. This means, you can build this scenario solely on RouterOS units → devices with GPS support that you wish to track (for example, cars equipped with [LTAP](https://mikrotik.com/product/ltap)s → RouterOS devices that act as **MQTT publishers**), and a ThingsBoard server running within a more powerful RouterOS device (like a [CHR](./docs/getting-started/routeros-licensing/chr.md) machine → RouterOS device that acts as an **MQTT broker**).
 
 If you want to choose this route (container route), make sure to pick the devices that you plan on using as "servers" carefully, because this implementation can be heavy on RAM usage (it is suggested to have a device that has at least **2 GB** **RAM** or **1 GB RAM** **with minimal load** and is either **ARM64** or **AMD64** architecture).
 
@@ -18,14 +18,14 @@ If you want to choose this route (container route), make sure to pick the device
 
 In this guide, we will demonstrate how to configure a GPS receiver (MQTT publisher) and how to set up ThingsBoard.
 
-In case you want to use the container feature to run the ThingsBoard instance (MQTT broker), check the guide [over here](../../containers/user-guides/container-thingsboard-mqtt-http-server.md). General guidelines on ThingsBoard and MQTT configuration can be found in the guide [over here](../../internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md). Make sure to explore both guides as they will have additional useful information.
+In case you want to use the container feature to run the ThingsBoard instance (MQTT broker), check the guide [over here](./docs/containers/user-guides/container-thingsboard-mqtt-http-server.md). General guidelines on ThingsBoard and MQTT configuration can be found in the guide [over here](./docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md). Make sure to explore both guides as they will have additional useful information.
 
 Before proceeding, make sure that ThingsBoard is up and running and that you can access its WEB management portal. Confirm that the MQTT port is open and/or port-forwarded properly.
 
 ### ThingsBoard preparation
 
 :::info
-This example will showcase [access-token](../../internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md#access-token-scenario-1) and [one-way SSL communication via access-token](../../internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md#one-way-ssl-communication-scenario) scenarios for simplicity reasons, but you can use other available options as well.
+This example will showcase [access-token](./docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md#access-token-scenario-1) and [one-way SSL communication via access-token](./docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md#one-way-ssl-communication-scenario) scenarios for simplicity reasons, but you can use other available options as well.
 :::
 
 Navigate to the "**Devices**" menu and add a new device via the "**Add new device**" button → name it and create it (for example, LTAP):
@@ -139,7 +139,7 @@ Run the script with the command:
 [*] Sending message to MQTT broker...
 ```
 
-To automate the process, add a [scheduler](../../system-information-and-utilities/scheduler.md) (to run the script, for example, every 30 seconds):
+To automate the process, add a [scheduler](./docs/system-information-and-utilities/scheduler.md) (to run the script, for example, every 30 seconds):
 
 ```ros
 /system/scheduler/add name=mqttgpsscheduler interval=30s on-event="/system/script/run mqttgps"

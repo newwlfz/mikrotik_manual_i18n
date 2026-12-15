@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ppp/aaa"
 sidebar_position: 1
 title: "aaa"
 source: https://manual.mikrotik.com/docs/cli-reference/ppp/aaa
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ppp/aaa 
 **Type:** Settings Directory
 
-RADIUS authentication and accounting for PPP users. See [PPP AAA](../../../authentication-authorization-accounting/ppp-aaa/) and [RADIUS](../../../authentication-authorization-accounting/radius/) for the full guides.
+RADIUS authentication and accounting for PPP users. See [PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa) and [RADIUS](/docs/cli-reference/radius) for the full guides.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="use-radius" typ="bool">Whether the router asks a RADIUS server about users that have no secret on the router. A [`/radius`](/docs/cli-reference/radius) entry with `service=ppp` must exist. Default: no.</ArgTableRow>

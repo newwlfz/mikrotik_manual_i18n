@@ -2,7 +2,7 @@
 title: "R11e series"
 slug: /r11e-series
 source: https://manual.mikrotik.com/hardware/r11e-series
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 ![R11e-LTE-US modem, top view](/img/12c9810b3d1b4f4a.webp) ![R11e-LTE-US modem, top and bottom view](/img/87aa80d03beafd23.webp)
@@ -47,7 +47,7 @@ When installing outdoors ensure that the device case is waterproof and is design
 
 ## Configuration
 
-The device will be automatically recognized when used in a MikroTik RouterOS powered device. Configuration can be set in the “Wireless” menu. More information about the configuration of LTE can be found in our documentation: [LTE/5G manual](/docs/mobile-networking/lte-5g)
+The device will be automatically recognized when used in a MikroTik RouterOS powered device. Configuration can be set in the “Wireless” menu. More information about the configuration of LTE can be found in our documentation: [LTE/5G manual](./docs/mobile-networking/lte-5g/)
 
 The device is tested with RouterOS v6 and above. It might be compatible with other operating systems, but drivers are not included with the card.
 

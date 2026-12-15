@@ -83,7 +83,7 @@ A packet sent to a unicast address is delivered to one interface only. Unicast a
 - Special-purpose addresses.
 - Compatibility addresses.
 
-A node can get a global unicast address automatically with **stateless address autoconfiguration** (SLAAC), as described in [IPv6 Neighbor Discovery](../ipv6-neighbor-discovery/).
+A node can get a global unicast address automatically with **stateless address autoconfiguration** (SLAAC), as described in [IPv6 Neighbor Discovery](./docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery/).
 
 ### Link-local Address
 
@@ -107,7 +107,7 @@ The `/ipv6/address/print` output then shows the manual address with the `L` flag
 
 Update any configuration that refers to the old automatic address. Remove the manual address to restore the automatic one.
 
-To disable automatic link-local addresses on all non-VPN interfaces, set [`disable-link-local-address`](../../../cli-reference/ipv6/settings/#ipv6-settings) in `/ipv6/settings`. Use this when you assign a manual link-local address to every interface.
+To disable automatic link-local addresses on all non-VPN interfaces, set [`disable-link-local-address`](./docs/cli-reference/ipv6/settings/#ipv6-settings) in `/ipv6/settings`. Use this when you assign a manual link-local address to every interface.
 
 ### Unique Local Address
 
@@ -281,7 +281,7 @@ Test the connection:
 
 ### SLAAC IPv6 Address
 
-The `accept-router-advertisements` setting in [`/ipv6/settings`](../../../cli-reference/ipv6/settings/) decides whether the router accepts router advertisements. By default, it accepts them only when IPv6 forwarding is disabled. A router that accepts them creates a SLAAC address on the interface that receives an advertisement with a prefix.
+The `accept-router-advertisements` setting in [`/ipv6/settings`](./docs/cli-reference/ipv6/settings/) decides whether the router accepts router advertisements. By default, it accepts them only when IPv6 forwarding is disabled. A router that accepts them creates a SLAAC address on the interface that receives an advertisement with a prefix.
 
 In this example, R2 advertises the prefix: its address `2001:db8::2/64` has `advertise=yes`, and its `/ipv6/nd` entry for `ether2` sets `mtu=1400` and `hop-limit=10`. R1 has no static address on the link. R1 forwards IPv6, so it needs `accept-router-advertisements=yes` to accept the advertisements.
 

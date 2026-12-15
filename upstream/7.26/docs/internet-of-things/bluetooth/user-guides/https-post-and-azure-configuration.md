@@ -68,7 +68,7 @@ In this guide, we are using [KNOT](https://mikrotik.com/product/knot) as a gatew
 
 ### HTTPS post with a script
 
-HTTPS post can be achieved using the [fetch tool](/docs/system-information-and-utilities/fetch). In order to post the data from the Bluetooth tag (in our example, TG-BT5-XX) to Azure, we will be using the script. Script example is shown below.
+HTTPS post can be achieved using the [fetch tool](./docs/system-information-and-utilities/fetch/). In order to post the data from the Bluetooth tag (in our example, TG-BT5-XX) to Azure, we will be using the script. Script example is shown below.
 
 Every line that begins with a symbol `#` is instructional and it describes the parameter that is going to be configured below the line. Change the parameters within quotation marks `""` that would apply to your specific case.
 

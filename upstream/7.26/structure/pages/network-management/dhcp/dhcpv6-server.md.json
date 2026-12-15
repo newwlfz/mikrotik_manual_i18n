@@ -4,8 +4,8 @@
   "local_path": "network-management/dhcp/dhcpv6-server.md",
   "source_url": "https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-server.md",
   "html_url": "https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-server",
-  "md_sha256": "eb98e1612f776bd19892744f9f9871ee33d59d39b5bf3ff6ecd363d596bf1c64",
-  "html_sha256": "5ffabfe27db582cee5f11908ff20d79e6782299595c8acaef5034d61969fe4eb",
+  "md_sha256": "4233c8840f2be3b7e0e31acfeb35d4c33d4c4e1bc942b81116da4d838cfc211f",
+  "html_sha256": "f4bf9ea3ca6a1e66a915446aad2e5b04d0ff1189ffa46335cebce555ab22f32c",
   "body": {
     "html": {
       "lists": 2,

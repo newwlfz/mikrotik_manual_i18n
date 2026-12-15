@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/mesh/traceroute"
 sidebar_position: 3
 title: "traceroute"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/mesh/traceroute
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------

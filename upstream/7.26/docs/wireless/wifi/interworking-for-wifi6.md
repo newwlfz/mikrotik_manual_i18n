@@ -31,7 +31,7 @@ The access point adds these elements to its beacons and probe responses:
 
 The other parameters are ANQP (Access Network Query Protocol) elements. They are not in the beacons; a client asks the access point for the elements it needs before it associates. These include the venue names, domain names, NAI realms, 3GPP cellular network information, the operator names, the IPv4 and IPv6 address availability, the WAN metrics and the connection capabilities.
 
-The [/interface/wifi/interworking CLI reference](../../../cli-reference/interface/wifi/interworking/) describes each parameter and its values.
+The [/interface/wifi/interworking CLI reference](./docs/cli-reference/interface/wifi/interworking/) describes each parameter and its values.
 
 ### NAI realms by hand
 
@@ -222,4 +222,4 @@ On the command line, find the number of the server with `/radius/print`, and mon
 add topics=radius,debug,packet
 ```
 
-The messages appear in the [log](../../../diagnostics-monitoring-and-troubleshooting/log/). The clients that are connected appear in `/interface/wifi/registration-table/print`.
+The messages appear in the [log](./docs/diagnostics-monitoring-and-troubleshooting/log/). The clients that are connected appear in `/interface/wifi/registration-table/print`.

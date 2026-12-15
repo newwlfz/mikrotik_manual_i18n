@@ -7,7 +7,7 @@ tags:
   - 'firewall-mangle'
   - 'bonding'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Load balancing spreads traffic over two or more links. A router with two internet links can use both at the same time, and keep working when one of them fails.
@@ -33,9 +33,9 @@ There are two kinds of balancing:
 | Use the second internet link only when the first fails | [Failover (WAN Backup)](/docs/high-availability-solutions/load-balancing/failover-wan-backup) |
 | Use two internet links at the same time | [Per connection classifier](/docs/high-availability-solutions/load-balancing/per-connection-classifier) |
 | Join several links between two of your own devices | [Bonding](/docs/high-availability-solutions/bonding) |
-| Check how a recursive route picks its next hop | [Routing decision](../../user-guides/routing-and-networking-protocols/routing-decision/) |
-| Balance over equal routes of a routing protocol | [OSPF](../../user-guides/routing-and-networking-protocols/unicast/ospf/) |
-| Mark packets and connections for your own balancing rules | [Mangle](../../firewall-and-quality-of-service/firewall/mangle/) |
+| Check how a recursive route picks its next hop | [Routing decision](/docs/user-guides/routing-and-networking-protocols/routing-decision) |
+| Balance over equal routes of a routing protocol | [OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf) |
+| Mark packets and connections for your own balancing rules | [Mangle](/docs/firewall-and-quality-of-service/firewall/mangle) |
 
 ## Simple failover
 

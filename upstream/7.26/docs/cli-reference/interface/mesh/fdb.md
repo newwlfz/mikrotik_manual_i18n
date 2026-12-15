@@ -7,7 +7,7 @@
 ## interface/mesh/fdb 
 **Type:** Directory
 
-Forwarding database of a mesh interface: where each MAC address is reachable. See [HWMP+ mesh](../../../../wireless/abgn/hwmpplus-mesh/).
+Forwarding database of a mesh interface: where each MAC address is reachable. See [HWMP+ mesh](./docs/wireless/abgn/hwmpplus-mesh/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="A" typ="active">active</ArgTableRow>

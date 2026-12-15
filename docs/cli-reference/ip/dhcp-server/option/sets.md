@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/dhcp-server/option/sets"
 sidebar_position: 1
 title: "sets"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/option/sets
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/dhcp-server/option/sets 
 **Type:** Directory
 
-Groups of DHCP server options that can be assigned together with `dhcp-option-set` to a network, a server, a lease or a matcher. For details, see [DHCP Server](../../../../../network-management/dhcp/server/).
+Groups of DHCP server options that can be assigned together with `dhcp-option-set` to a network, a server, a lease or a matcher. For details, see [DHCP Server](/docs/cli-reference/ip/dhcp-server/option/docs/network-management/dhcp/server).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string" mandatory="1">Name of the option set.</ArgTableRow>

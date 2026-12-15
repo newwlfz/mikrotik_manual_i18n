@@ -8,7 +8,7 @@ tags:
   - 'queue-tree'
   - 'qos'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 A queue tree entry limits traffic in one direction. It selects packets by their packet mark, not by address. Queue trees are in `/queue/tree`.
@@ -144,4 +144,4 @@ When a queue tree has an interface as its parent, `/queue/interface` shows `queu
 - [Simple queue](/docs/firewall-and-quality-of-service/queues/simple-queue) - limits by address, network or interface without packet marks.
 - [Queue types](/docs/firewall-and-quality-of-service/queues/queue-types) - the queuing algorithms and their examples.
 - [Packet flow](/docs/firewall-and-quality-of-service/packet-flow-in-routeros) - where the queues are in the path of a packet.
-- [`/queue/tree` CLI reference](../../../cli-reference/queue/tree/) - all properties.
+- [`/queue/tree` CLI reference](/docs/cli-reference/queue/tree) - all properties.

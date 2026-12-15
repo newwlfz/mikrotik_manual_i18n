@@ -2,7 +2,7 @@
 title: "netPower Lite 8P"
 slug: /netpower-lite-8p
 source: https://manual.mikrotik.com/hardware/netpower-lite-8p
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 ![netPower Lite 8P](/img/78d237825e3be227.jpg)
@@ -210,7 +210,7 @@ Incorrect wiring can cause the temperature sensor to malfunction.The temperature
 ## Configuration
 
 The device can be discovered using WinBox utility, by clicking on the Neighbors list. The default management address is 192.168.88.1.
-See the [CSS610 series SwOS manual](/docs/bridging-and-switching/swos/css610) to get yourself accustomed to the possibilities.
+See the [CSS610 series SwOS manual](./docs/bridging-and-switching/swos/css610/) to get yourself accustomed to the possibilities.
 For recovery purposes, it is possible to boot the device for reinstallation, see section .
 
 ## Powering

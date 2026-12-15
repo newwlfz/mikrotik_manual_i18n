@@ -3,14 +3,14 @@ sidebar_key: "cli-reference/tool/traffic-generator/stats/raw"
 sidebar_position: 3
 title: "raw"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/traffic-generator/stats/raw
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
 
 ## tool/traffic-generator/stats/raw 
 **Type:** Directory
-Raw statistics of a completed or running test, per measurement sequence, port and stream. See the [Traffic Generator](../../../../../diagnostics-monitoring-and-troubleshooting/traffic-generator/) guide.
+Raw statistics of a completed or running test, per measurement sequence, port and stream. See the [Traffic Generator](/docs/diagnostics-monitoring-and-troubleshooting) guide.
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="seq" typ="enum (TOT) { TOT:0xffffffff }">Measurement sequence number, or TOT for totals.</ArgTableRow>

@@ -29,7 +29,7 @@ A connected route represents a network that hosts can reach directly (a direct a
 
 - **address** part of the `dst-address` of the connected route is equal to a network of IP address item.
 - **netmask** part of `dst-address` of the connected route is equal to the netmask part of the address of the IP address item.
-- **gateway** of the connected route is equal to the [`actual-interface`](../../../cli-reference/ip/address/#actual-interface) of the IP address item (same as an interface, except for bridge interface ports) and represents an interface where directly connected hosts from the particular Layer3 network can be reached.
+- **gateway** of the connected route is equal to the [`actual-interface`](./docs/cli-reference/ip/address/#actual-interface) of the IP address item (same as an interface, except for bridge interface ports) and represents an interface where directly connected hosts from the particular Layer3 network can be reached.
 
 Example of connected networks:
 
@@ -60,7 +60,7 @@ DAd 0.0.0.0/0    198.51.100.1  main                  1
 
 ### Hardware offloaded route
 
-Devices with [Layer 3 Hardware Offloading](../../../bridging-and-switching/l3-hardware-offloading/) (L3HW, also called IP switching or HW routing) can offload packet forwarding to the switch chip. When L3HW is enabled, eligible routes display the **H** flag:
+Devices with [Layer 3 Hardware Offloading](./docs/bridging-and-switching/l3-hardware-offloading/) (L3HW, also called IP switching or HW routing) can offload packet forwarding to the switch chip. When L3HW is enabled, eligible routes display the **H** flag:
 
 ```text
 [admin@MikroTik] > /ip/route print where static
@@ -72,7 +72,7 @@ Columns: DST-ADDRESS, GATEWAY, DISTANCE
 2 AsH 192.168.3.0/24    172.16.2.1      1
 ```
 
-By default, all routes are candidates for hardware offload. You can fine‑tune offloading by enabling or disabling the [`suppress-hw-offload`](../../../cli-reference/ip/route/#suppress-hw-offload) option on individual IPv4 or IPv6 static routes.
+By default, all routes are candidates for hardware offload. You can fine‑tune offloading by enabling or disabling the [`suppress-hw-offload`](./docs/cli-reference/ip/route/#suppress-hw-offload) option on individual IPv4 or IPv6 static routes.
 For example, if most traffic goes to a server network, enable offloading only for that destination:
 
 ```ros
@@ -126,7 +126,7 @@ Columns: DST-ADDRESS, GATEWAY, ROUTING-TABLE, DISTANCE
 ```
 
 By default, ECMP uses the **Layer3** hash policy, which hashes source and destination IP addresses (IPv4) or source/destination IP, flow label, and IP protocol (IPv6).  
-You can change the hash policy with `ipv4-multipath-hash-policy` in [`/ip/settings`](../../../cli-reference/ip/settings/) and `multipath-hash-policy` in `/ipv6/settings` to **Layer4** or **inner Layer3** hashing.  
+You can change the hash policy with `ipv4-multipath-hash-policy` in [`/ip/settings`](./docs/cli-reference/ip/settings/) and `multipath-hash-policy` in `/ipv6/settings` to **Layer4** or **inner Layer3** hashing.  
 Supported hashing methods include:
 
 |          | IPv4                  | IPv6                                      |
@@ -135,7 +135,7 @@ Supported hashing methods include:
 | L4       | srcIPv4, dstIPv4, srcPort, dstPort, IP proto | srcIPv6, dstIPv6, srcPort, dstPort, IP Proto |
 | L3-Inner | srcIPv4, dstIPv4 (if inner IPv4)srcIPv6, dstIPv6, flow label, IP proto (if inner IPv6)Same as L3 if inner is not present. | srcIPv4, dstIPv4 (if inner IPv4)srcIPv6, dstIPv6, flow label, IP proto (if inner IPv6)Same as L3 if inner is not present. |
 
-When ECMP is offloaded by [L3 hardware offloading](../../../bridging-and-switching/l3-hardware-offloading/), the switch chip uses its own hash mask, which includes L4 ports for TCP/UDP; the configured hash policy is ignored for hardware-forwarded ECMP. [FastPath](../../../firewall-and-quality-of-service/packet-flow-in-routeros/#fast-path) caches routes by destination address, so the **Layer4** and **inner Layer3** policies do not provide per-flow distribution for FastPath-cached traffic.
+When ECMP is offloaded by [L3 hardware offloading](./docs/bridging-and-switching/l3-hardware-offloading/), the switch chip uses its own hash mask, which includes L4 ports for TCP/UDP; the configured hash policy is ignored for hardware-forwarded ECMP. [FastPath](./docs/firewall-and-quality-of-service/packet-flow-in-routeros/#fast-path) caches routes by destination address, so the **Layer4** and **inner Layer3** policies do not provide per-flow distribution for FastPath-cached traffic.
 
 ### Route selection
 
@@ -212,7 +212,7 @@ Matrix shows which route type (line) can resolve gateways of route types (column
 </Column>
 </Columns>
 
-A multihop eBGP session needs no change for this: with [`multihop=yes`](../../../cli-reference/routing/bgp/connection/#multihop), its routes get target scope 30 and are resolved through IGP and static routes, see [Nexthop selection](../unicast/bgp/nexthop-selection/). To change the default behaviour, adjust the `scope` and `target-scope` values with a routing filter. For example, eBGP routes can be resolved over iBGP routes in this way.
+A multihop eBGP session needs no change for this: with [`multihop=yes`](./docs/cli-reference/routing/bgp/connection/#multihop), its routes get target scope 30 and are resolved through IGP and static routes, see [Nexthop selection](./docs/user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection/). To change the default behaviour, adjust the `scope` and `target-scope` values with a routing filter. For example, eBGP routes can be resolved over iBGP routes in this way.
 
 Routes are processed in scope order, and updates to routes with a larger scope cannot affect the state of nexthop lookup for routes with a smaller scope.
 
@@ -222,9 +222,9 @@ When you change a route's `target-scope` or gateway check, it ***does not affect
 
 RouterOS fixes an invalid scope value automatically: if the scope of a route is not greater than its `target-scope`, RouterOS sets the scope of the route's nexthop in `/routing/nexthop` to `target-scope + 1`.
 
-You can view the actual `scope` and `target-scope` values in the [`/routing/nexthop`](../../../cli-reference/routing/nexthop/) menu.
+You can view the actual `scope` and `target-scope` values in the [`/routing/nexthop`](./docs/cli-reference/routing/nexthop/) menu.
 
-You can extend gateway checking with the [`check-gateway`](../../../cli-reference/ip/route/#check-gateway) parameter of a route. The router then checks the gateway with ARP requests (`arp`), ICMP echo requests (`ping`) or BFD sessions (`bfd`). The `check-gateway-ping-interval`, `check-gateway-ping-timeout` and `check-gateway-ping-count` settings in [`/routing/settings`](../../../cli-reference/routing/settings/) set how often the router checks (default 10 seconds), how long it waits for a reply (1 second), and after how many missed replies the gateway is unreachable (2). A reply makes the gateway reachable again.
+You can extend gateway checking with the [`check-gateway`](./docs/cli-reference/ip/route/#check-gateway) parameter of a route. The router then checks the gateway with ARP requests (`arp`), ICMP echo requests (`ping`) or BFD sessions (`bfd`). The `check-gateway-ping-interval`, `check-gateway-ping-timeout` and `check-gateway-ping-count` settings in [`/routing/settings`](./docs/cli-reference/routing/settings/) set how often the router checks (default 10 seconds), how long it waits for a reply (1 second), and after how many missed replies the gateway is unreachable (2). A reply makes the gateway reachable again.
 
 :::warning
 `gateway` set as non point-to-point interface cannot be used to forward packets with destination multiple hops away.
@@ -305,7 +305,7 @@ Matching communities or as-path using regexp will cache the result, to speed up 
 **WORST CASE**: changing attributes in `in-filter` will make the route program use more memory! Because ***private*** and ***updated*** attributes will be different! Having a lot of different regexps will make matching slow and use a lot of memory! Because each value will have a cache with thousands of entries!
 :::
 
-The [`/routing/stats/memory`](../../../cli-reference/routing/stats/memory/) menu shows the memory that the routing protocols use.
+The [`/routing/stats/memory`](./docs/cli-reference/routing/stats/memory/) menu shows the memory that the routing protocols use.
 
 ## Forwarding Information Base
 
@@ -338,7 +338,7 @@ Possible routing decisions are:
 - discard the packet (either silently or by sending an ICMP message to the sender of the packet)
 - send the packet to a specific IP address on a specific interface
 
-Routing decision actions are determined by the `policy-rules` parameter in [`/routing/settings`](../../../cli-reference/routing/settings/).
+Routing decision actions are determined by the `policy-rules` parameter in [`/routing/settings`](./docs/cli-reference/routing/settings/).
 By default:
 
 ```ros
@@ -359,7 +359,7 @@ By default:
 - If interface belongs to a VRF or packet was steered to a VRF, then try to lookup in the VRF table.
 - If VRF lookup fails reject the packet.
 - Check that the packet has to be locally delivered (the destination address is the address of the router).
-- Process the user-defined [routing rules](../../../cli-reference/routing/rule/) (the "user" chain).
+- Process the user-defined [routing rules](./docs/cli-reference/routing/rule/) (the "user" chain).
 - Look up the destination in the `main` routing table.
 
 Depending on the complexity of required tasks, you can change the order of default rules or fine tune the setup by adding your custom rules.

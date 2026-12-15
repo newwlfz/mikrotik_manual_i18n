@@ -6,7 +6,7 @@ description: 'Watchdog reboots the router when the system stops responding or wh
 tags:
   - 'watchdog'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/watchdog
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 The watchdog reboots the router by itself in two cases, each with its own settings in `/system/watchdog`:
@@ -55,7 +55,7 @@ A ping watchdog reboot does not write a support output file (`autosupout.rif`).
 
 ## Support output after a crash
 
-When the software fails, the router writes `autosupout.rif` by itself (`automatic-supout=yes`, on by default) and renames the previous file to `autosupout.old.rif`. Send these files to MikroTik support with the problem description. For more about support output files, see [Supout.rif](../../getting-started/supout-rif/).
+When the software fails, the router writes `autosupout.rif` by itself (`automatic-supout=yes`, on by default) and renames the previous file to `autosupout.old.rif`. Send these files to MikroTik support with the problem description. For more about support output files, see [Supout.rif](/docs/getting-started/supout-rif).
 
 The router can also send the file by email. For example, to send it to `support@example.com` through the SMTP server `192.0.2.1`:
 
@@ -64,7 +64,7 @@ The router can also send the file by email. For example, to send it to `support@
     send-email-to=support@example.com send-smtp-server=192.0.2.1
 ```
 
-When `send-email-from` or `send-smtp-server` is not set, the router uses the values from [`/tool/e-mail`](../../system-information-and-utilities/e-mail/). While `auto-send-supout=no`, `print` does not show the email settings.
+When `send-email-from` or `send-smtp-server` is not set, the router uses the values from [`/tool/e-mail`](/docs/system-information-and-utilities/e-mail). While `auto-send-supout=no`, `print` does not show the email settings.
 
 ## Technical details
 
@@ -78,4 +78,4 @@ Older exports call `ping-start-after-boot` `no-ping-delay`.
 
 With `watchdog-timer=yes`, the router reboots when the system is unresponsive for a minute. Set `watchdog-timer=no` to turn it off.
 
-For all parameters, see the [`/system/watchdog`](../../cli-reference/system/watchdog/) CLI reference.
+For all parameters, see the [`/system/watchdog`](/docs/diagnostics-monitoring-and-troubleshooting/watchdog) CLI reference.

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/pimsm/uib-g"
 sidebar_position: 8
 title: "uib-g"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/pimsm/uib-g
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -12,7 +12,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Conditions:** !smips
 **Type:** Directory
 
-The upstream information base: the (\*,G) entries, one for each group that receivers joined, with the Rendezvous Point (RP) of the group. The (S,G) entries are in [`uib-sg`](/docs/cli-reference/routing/pimsm/uib-sg). These menus contain only read-only entries. See the [PIM-SM](../../../../user-guides/routing-and-networking-protocols/multicast/pim-sm/) page.
+The upstream information base: the (\*,G) entries, one for each group that receivers joined, with the Rendezvous Point (RP) of the group. The (S,G) entries are in [`uib-sg`](/docs/cli-reference/routing/pimsm/uib-sg). These menus contain only read-only entries. See the [PIM-SM](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm) page.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="R" typ="rp-local">The router itself is the Rendezvous Point (RP) for this group.</ArgTableRow>

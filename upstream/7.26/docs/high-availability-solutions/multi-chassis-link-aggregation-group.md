@@ -15,12 +15,12 @@ When mlag-peer-port is running and ICCP is established, the primary device elect
 :::info
 MLAG is configured per bridge interface. Any RouterOS device (including virtual CHR instances) can be used as an MLAG node.
 
-Bridge hardware offloaded MLAG is only available on [MikroTik devices with Marvell Prestera switch](../bridging-and-switching/marvell-prestera-switch-chip-features.md). All other devices support MLAG only in software.
+Bridge hardware offloaded MLAG is only available on [MikroTik devices with Marvell Prestera switch](./docs/bridging-and-switching/marvell-prestera-switch-chip-features.md). All other devices support MLAG only in software.
 
 :::
 
 :::info
-The MLAG is not compatible with [L3 hardware offloading](../bridging-and-switching/l3-hardware-offloading.md). When using MLAG, L3 hardware offloading must be disabled on the whole switch (`/interface/ethernet/switch/set 0 l3-hw-offloading=no`). Setting `l3-hw-offloading=no` on individual switch ports is not sufficient.
+The MLAG is not compatible with [L3 hardware offloading](./docs/bridging-and-switching/l3-hardware-offloading.md). When using MLAG, L3 hardware offloading must be disabled on the whole switch (`/interface/ethernet/switch/set 0 l3-hw-offloading=no`). Setting `l3-hw-offloading=no` on individual switch ports is not sufficient.
 
 :::
 
@@ -182,7 +182,7 @@ Last, check MLAG status on peer devices and make sure that Client LACP has both 
 
 ```
 
-If the **Client** device is RouterOS, below is the configuration command to create a regular [LACP bonding](./bonding.md). To speed up LACP link establishment, use a 1-second LACPDU transmission rate:
+If the **Client** device is RouterOS, below is the configuration command to create a regular [LACP bonding](./docs/high-availability-solutions/bonding.md). To speed up LACP link establishment, use a 1-second LACPDU transmission rate:
 
 ```ros
 /interface/bonding
@@ -191,13 +191,13 @@ add mode=802.3ad name=bond1 slaves=sfp-sfpplus1,sfp-sfpplus2 lacp-rate=1sec
 
 ## MLAG settings and monitoring
 
-There are several MLAG related settings and monitoring options: [`mlag-heartbeat`](../cli-reference/interface/bridge/bridge.md#mlag-heartbeat), [`mlag-init-delay`](../cli-reference/interface/bridge/bridge.md#mlag-init-delay), [`mlag-lacp-fallback`](../cli-reference/interface/bridge/bridge.md#mlag-lacp-fallback), [`mlag-peer-port`](../cli-reference/interface/bridge/bridge.md#mlag-peer-port), [`mlag-priority`](../cli-reference/interface/bridge/bridge.md#mlag-priority) from `interface/bridge` menu and [`mlag-id`](../cli-reference/interface/bonding/bonding.md#mlag-id) from `interface/bonding` menu.
+There are several MLAG related settings and monitoring options: [`mlag-heartbeat`](./docs/cli-reference/interface/bridge.md#mlag-heartbeat), [`mlag-init-delay`](./docs/cli-reference/interface/bridge.md#mlag-init-delay), [`mlag-lacp-fallback`](./docs/cli-reference/interface/bridge.md#mlag-lacp-fallback), [`mlag-peer-port`](./docs/cli-reference/interface/bridge.md#mlag-peer-port), [`mlag-priority`](./docs/cli-reference/interface/bridge.md#mlag-priority) from `interface/bridge` menu and [`mlag-id`](./docs/cli-reference/interface/bonding.md#mlag-id) from `interface/bonding` menu.
 
-By default, MLAG uses the elected primary node's system ID as the shared system ID for both the RSTP bridge ID and the LACP system ID of dual-connected bonds. If the primary node reboots, the remaining secondary node keeps the shared MLAG system ID, so the LACP partner does not have to renegotiate the bond. Set [`mlag-lacp-fallback`](../cli-reference/interface/bridge/bridge.md#mlag-lacp-fallback) to `yes` to make the secondary revert its bonds to its own LACP system IDs instead, which makes the LACP partner renegotiate the bond. The primary node must rejoin the cluster to restore the shared system ID.
+By default, MLAG uses the elected primary node's system ID as the shared system ID for both the RSTP bridge ID and the LACP system ID of dual-connected bonds. If the primary node reboots, the remaining secondary node keeps the shared MLAG system ID, so the LACP partner does not have to renegotiate the bond. Set [`mlag-lacp-fallback`](./docs/cli-reference/interface/bridge.md#mlag-lacp-fallback) to `yes` to make the secondary revert its bonds to its own LACP system IDs instead, which makes the LACP partner renegotiate the bond. The primary node must rejoin the cluster to restore the shared system ID.
 
 With the default `mlag-lacp-fallback=no`, a peer-link failure leaves the hosts sending traffic to the secondary, even though it can no longer reach the rest of the network through the peer. `mlag-lacp-fallback=yes` avoids that, at the cost of the LACP renegotiation.
 
-When a node joins or rejoins the cluster, its dual-connected bond slaves stay out of the 802.3ad bond until the MLAG system ID syncs with the peer. [`mlag-init-delay`](../cli-reference/interface/bridge/bridge.md#mlag-init-delay) controls how long the slaves stay excluded after reboot, preventing the bond from briefly activating with a local system ID.
+When a node joins or rejoins the cluster, its dual-connected bond slaves stay out of the 802.3ad bond until the MLAG system ID syncs with the peer. [`mlag-init-delay`](./docs/cli-reference/interface/bridge.md#mlag-init-delay) controls how long the slaves stay excluded after reboot, preventing the bond from briefly activating with a local system ID.
 
 Use the `/interface/bridge/monitor` commands to see the current MLAG state and active role. The `mlag-state` field shows `connected` after ICCP is established, `connecting` while the peers establish or re-establish the connection, or an error such as `peer port not running` when the configured peer port is unavailable.
 
@@ -219,4 +219,4 @@ When the peer is about to reboot, shut down or upgrade, it announces this over I
        mlag-active-role: primary   
 ```
 
-LACP bonding interface and bonding slave ports can be monitored with `monitor` and `monitor-slaves` commands. See more details on [Bonding monitoring](./bonding.md).
+LACP bonding interface and bonding slave ports can be monitored with `monitor` and `monitor-slaves` commands. See more details on [Bonding monitoring](./docs/high-availability-solutions/bonding.md).

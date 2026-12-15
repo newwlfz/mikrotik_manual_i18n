@@ -54,7 +54,7 @@ Default: accept.
  }">Set of interfaces defined in interface list. Works the same as `in-interface`.</ArgTableRow>
 <ArgTableRow arg="out-interface-list" typ="super { !
 , interface-list: enum
- }">Set of interfaces defined in [interface list](../../../../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md). Works the same as `out-interface`.</ArgTableRow>
+ }">Set of interfaces defined in [interface list](./docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md). Works the same as `out-interface`.</ArgTableRow>
 <ArgTableRow arg="in-bridge-list" typ="super { !
 , interface-list: enum
  }">Set of bridge interfaces defined in interface list. Works the same as `in-bridge`.</ArgTableRow>
@@ -313,7 +313,7 @@ The BPDU (Bridge Protocol Data Unit) flags. Bridges exchange configuration messa
  }">Forward delay timer.</ArgTableRow>
 <ArgTableRow arg="ingress-priority" typ="super { !
 , priority: num [0 .. 63]
- }">Matches the priority of an ingress packet. Priority may be derived from VLAN, WMM, DSCP or MPLS EXP bit. [read more](../../../../bridging-and-switching/user-guides/wmm-and-vlan-priority.md)</ArgTableRow>
+ }">Matches the priority of an ingress packet. Priority may be derived from VLAN, WMM, DSCP or MPLS EXP bit. [read more](./docs/bridging-and-switching/user-guides/wmm-and-vlan-priority.md)</ArgTableRow>
 <ArgTableRow arg="tls-host" typ="super { !
 , tls-host: string
  }">Allows matching https traffic based on TLS SNI hostname. Accepts [GLOB syntax](https://en.wikipedia.org/wiki/Glob_(programming)) for wildcard matching. Note that the matcher will not be able to match the hostname if the TLS handshake frame is fragmented into multiple TCP segments (packets).</ArgTableRow>

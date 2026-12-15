@@ -8,4 +8,4 @@
 **Conditions:** !smips
 **Type:** Directory
 
-BGP configuration and state. See the [BGP](../../../user-guides/routing-and-networking-protocols/unicast/bgp/) section of the manual.
+BGP configuration and state. See the [BGP](./docs/user-guides/routing-and-networking-protocols/unicast/bgp/) section of the manual.

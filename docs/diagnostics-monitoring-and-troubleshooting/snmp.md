@@ -8,7 +8,7 @@ tags:
   - 'monitoring'
   - 'security'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Simple Network Management Protocol (SNMP) is an Internet-standard protocol used to monitor and manage devices on IP networks. RouterOS runs an SNMP agent that answers queries about the router and its interfaces. Tools such as [The Dude](https://mikrotik.com/product/the-dude), LibreNMS, Zabbix, Cacti, or MRTG use those answers to collect, visualize, and graph system data.
@@ -18,7 +18,7 @@ The agent is disabled until you turn it on. Enable it with `/snmp/set enabled=ye
 ![RRDtool graph of the download traffic of a router interface, polled over SNMP](/img/fe8232db58ae1400.webp)
 
 :::tip
-Enabling SNMP is enough to start monitoring: the router answers on UDP port 161 and the default `public` community has read access to everything, so a collector on the same network can read the router immediately. That also means the configuration is open to anyone on that network, so restrict or delete `public` ([Restrict a community](#restrict-a-community)) before the router goes live.
+Enabling SNMP is enough to start monitoring: the router answers on UDP port 161 and the default `public` community has read access to everything, so a collector on the same network can read the router immediately. That also means the configuration is open to anyone on that network, so restrict or delete `public` ([Restrict a community](/docs/diagnostics-monitoring-and-troubleshooting/snmp#restrict-a-community)) before the router goes live.
 :::
 
 ## Enable SNMP for a collector
@@ -81,11 +81,11 @@ The default `public` community stays readable from any address (`addresses=::/0`
 
 ## Restrict a community
 
-All properties are covered in the [`/snmp` CLI reference](../../cli-reference/snmp/) and the [`/snmp/community` CLI reference](../../cli-reference/snmp/community/).
+All properties are covered in the [`/snmp` CLI reference](/docs/diagnostics-monitoring-and-troubleshooting/snmp) and the [`/snmp/community` CLI reference](/docs/cli-reference/snmp/community).
 
 Each community is a set of access rules: which source addresses (`addresses`), which security level (`security`), and whether it can read, write, or both. A request is answered only when it comes from an address inside `addresses` and names a community with matching rules; everything else gets **no reply at all**, which looks like a dead host to the collector. Use prefixes, not single hosts, when several collectors share a network, and give IPv6 collectors IPv6 prefixes.
 
-Read access (`read-access=yes`) lets a collector walk every MIB the agent implements. Write access (`write-access=yes`) additionally allows changing the system identity, running [scripts](../../developer-guides/scripting/), and rebooting the router; a write community is a powerful credential and should have a hard-to-guess name and a narrow `addresses` range. See the [SNMP write](#snmp-write) section.
+Read access (`read-access=yes`) lets a collector walk every MIB the agent implements. Write access (`write-access=yes`) additionally allows changing the system identity, running [scripts](/docs/developer-guides/scripting), and rebooting the router; a write community is a powerful credential and should have a hard-to-guess name and a narrow `addresses` range. See the [SNMP write](/docs/diagnostics-monitoring-and-troubleshooting/snmp#snmp-write) section.
 
 `denied-oids` blacklists specific OIDs or subtrees that a community cannot read: a direct GET of a blacklisted OID returns "No Such Object", and walks skip the blocked subtree, so the poll does not fail. The setting is per community, so set it on every community that could query that OID. Use it when a monitoring tool walks something expensive or irrelevant on the router, for example an empty table or a subtree another tool already covers. Pass several OIDs as a comma-separated list:
 
@@ -151,7 +151,7 @@ Flags: S - SLAVE
     errors-out=.1.3.6.1.2.1.2.2.1.20.4
 ```
 
-The same command on any other menu enumerates that menu's OIDs. The [MIKROTIK-MIB file](https://mikrotik.com/download/tools), published with every RouterOS release, defines the RouterOS-specific OIDs under `1.3.6.1.4.1.14988`. The standard MIBs that most monitoring tools expect (MIB-2, IF-MIB, HOST-RESOURCES-MIB, IP-MIB, IP-FORWARD-MIB, IPv6-MIB, BRIDGE-MIB) are defined by their IETF documents and answered by the agent alongside MIKROTIK-MIB; the exact list is in [Technical details](#technical-details).
+The same command on any other menu enumerates that menu's OIDs. The [MIKROTIK-MIB file](https://mikrotik.com/download/tools), published with every RouterOS release, defines the RouterOS-specific OIDs under `1.3.6.1.4.1.14988`. The standard MIBs that most monitoring tools expect (MIB-2, IF-MIB, HOST-RESOURCES-MIB, IP-MIB, IP-FORWARD-MIB, IPv6-MIB, BRIDGE-MIB) are defined by their IETF documents and answered by the agent alongside MIKROTIK-MIB; the exact list is in [Technical details](/docs/diagnostics-monitoring-and-troubleshooting/snmp#technical-details).
 
 ## Receive traps
 
@@ -212,11 +212,11 @@ SNMPv2-MIB::sysName.0 = STRING: Branch-GW
 
 In the example, `-v 1` selects the protocol version, `-c monit-admin` the community, and the `s` marks the value as a string (the argument types of `snmpset` are not the OID types; these OIDs accept string values).
 
-The `public` community, which has no write access, refuses the same request with `readOnly`. A community with write access can also change other settings and reboot the router, which is why it needs the restrictions described earlier. See [Identity](../../system-information-and-utilities/identity/) for the same operation from the console and WinBox.
+The `public` community, which has no write access, refuses the same request with `readOnly`. A community with write access can also change other settings and reboot the router, which is why it needs the restrictions described earlier. See [Identity](/docs/system-information-and-utilities/identity) for the same operation from the console and WinBox.
 
 ### Run a script
 
-A collector can run a script on the router, which is a way to let a monitoring system perform a maintenance or reporting step without logging in. The script must exist in [system scripts](../../developer-guides/scripting/):
+A collector can run a script on the router, which is a way to let a monitoring system perform a maintenance or reporting step without logging in. The script must exist in [system scripts](/docs/developer-guides/scripting):
 
 ```ros
 /system/script/add name=status-report owner=admin \
@@ -265,13 +265,13 @@ This disconnects every client, including the management system that sent the req
 :::note
 The default `public` community has no write access, so a router left on the default configuration cannot be changed or rebooted over SNMP.
 
-To see which router menus expose password-like values over management channels, see the [list of menus with sensitive parameters](../../getting-started/configuration-management/list-of-menus-with-sensitive-parameters/).
+To see which router menus expose password-like values over management channels, see the [list of menus with sensitive parameters](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters).
 :::
 
 ## Check and troubleshoot
 
 - To see what the agent logged: add the `snmp` topic (`/system/logging/add topics=snmp`). The `snmp,debug` level also logs requests and replies; on a busy router it gets verbose.
-- A collector times out: besides the agent checks that follow, make sure no [firewall](../../firewall-and-quality-of-service/firewall/) rule or other filter drops UDP 161 (and UDP 162 for traps) from the collector.
+- A collector times out: besides the agent checks that follow, make sure no [firewall](/docs/firewall-and-quality-of-service/firewall) rule or other filter drops UDP 161 (and UDP 162 for traps) from the collector.
 - A collector times out with all settings correct: check that the agent is enabled, that the request comes from an address inside the community's `addresses`, and that the community name is spelled exactly. A request that fails any of these gets no reply at all, which looks like a dead host.
 - A v1/v2c collector cannot read a community with `security=authorized` or `private`: those levels require SNMPv3. Create a `security=none` community for v1/v2c collectors, restricted to their address.
 - Polling breaks after you set `src-address`: the router then answers only requests addressed to that address (and, for an IPv4 value, no IPv6 requests), so a collector that queries any other address times out. Clear `src-address` or set it to the address the collector polls.
@@ -293,9 +293,9 @@ Write access covers a fixed set of OIDs: the system identity (`1.3.6.1.2.1.1.5.0
 
 ### MIBs the agent implements
 
-The agent answers the standard MIB-2 groups (system, interfaces, IP, IP forwarding, IPv6, ICMP, TCP, UDP) and the [HOST-RESOURCES-MIB](https://datatracker.ietf.org/doc/html/rfc2790), [IF-MIB](https://datatracker.ietf.org/doc/html/rfc2863), [IP-MIB](https://datatracker.ietf.org/doc/html/rfc4293), [IP-FORWARD-MIB](https://datatracker.ietf.org/doc/html/rfc4292), [IPV6-MIB](https://datatracker.ietf.org/doc/html/rfc4293), [BRIDGE-MIB](https://datatracker.ietf.org/doc/html/rfc4188), plus [UPS-MIB](https://datatracker.ietf.org/doc/html/rfc1628) and the SQUID-MIB used by the [web proxy](../../network-management/proxy/web-proxy/). The proprietary [MIKROTIK-MIB](https://mikrotik.com/download/tools) carries the RouterOS values that fit no standard MIB, such as the software ID, the health values, and the script table.
+The agent answers the standard MIB-2 groups (system, interfaces, IP, IP forwarding, IPv6, ICMP, TCP, UDP) and the [HOST-RESOURCES-MIB](https://datatracker.ietf.org/doc/html/rfc2790), [IF-MIB](https://datatracker.ietf.org/doc/html/rfc2863), [IP-MIB](https://datatracker.ietf.org/doc/html/rfc4293), [IP-FORWARD-MIB](https://datatracker.ietf.org/doc/html/rfc4292), [IPV6-MIB](https://datatracker.ietf.org/doc/html/rfc4293), [BRIDGE-MIB](https://datatracker.ietf.org/doc/html/rfc4188), plus [UPS-MIB](https://datatracker.ietf.org/doc/html/rfc1628) and the SQUID-MIB used by the [web proxy](/docs/network-management/proxy/web-proxy). The proprietary [MIKROTIK-MIB](https://mikrotik.com/download/tools) carries the RouterOS values that fit no standard MIB, such as the software ID, the health values, and the script table.
 
-The LLDP-MIB remote table (`lldpRemTable`) contains the same LLDP-discovered neighbors as [`/ip/neighbor/lldp`](../../cli-reference/ip/neighbor/lldp/). Neighbors discovered only by CDP or MNDP are not included.
+The LLDP-MIB remote table (`lldpRemTable`) contains the same LLDP-discovered neighbors as [`/ip/neighbor/lldp`](/docs/cli-reference/ip/neighbor/lldp). Neighbors discovered only by CDP or MNDP are not included.
 
 #### BRIDGE-MIB
 
@@ -311,7 +311,7 @@ The agent implements these groups:
 
 With more than one bridge, BRIDGE-MIB reports a single bridge interface, and the scalars and the port table describe the same bridge.
 
-The following objects report the same values as [`/interface/bridge/monitor`](../../cli-reference/interface/bridge/monitor/):
+The following objects report the same values as [`/interface/bridge/monitor`](/docs/diagnostics-monitoring-and-troubleshooting/docs/cli-reference/interface/bridge/monitor):
 
 - `dot1dStpMaxAge`, `dot1dStpHelloTime` and `dot1dStpForwardDelay` — the `max-age`, `hello-time` and `forward-delay` timers in use, which are the ones learned from the root bridge, or the locally configured ones when this bridge is the root.
 - `dot1dStpTopChanges` — the `topology-changes` counter.
@@ -319,4 +319,4 @@ The following objects report the same values as [`/interface/bridge/monitor`](..
 
 The timers are reported in hundredths of a second, so the default `max-message-age=20s` reads as `2000`. The in-use timers differ from the settable `dot1dStpBridgeMaxAge`, `dot1dStpBridgeHelloTime` and `dot1dStpBridgeForwardDelay` objects, which reflect the local configuration.
 
-All parameters of `/snmp` and `/snmp/community`, and the `/snmp/send-trap` command, are documented in the [SNMP CLI reference](../../cli-reference/snmp/).
+All parameters of `/snmp` and `/snmp/community`, and the `/snmp/send-trap` command, are documented in the [SNMP CLI reference](/docs/diagnostics-monitoring-and-troubleshooting/snmp).

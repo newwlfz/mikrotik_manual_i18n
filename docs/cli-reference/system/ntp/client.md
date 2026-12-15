@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/system/ntp/client"
 title: "client"
 source: https://manual.mikrotik.com/docs/cli-reference/system/ntp/client
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## system/ntp/client 
 **Type:** Settings Directory
 
-Network Time Protocol (NTP) client settings. The client synchronizes the router's clock with one or more NTP servers. Static servers are set in `servers` or in the [servers](/docs/cli-reference/system/ntp/client/servers) list; the DHCP client adds servers dynamically when its `use-peer-ntp` is enabled. See the [NTP](../../../../system-information-and-utilities/ntp/) guide.
+Network Time Protocol (NTP) client settings. The client synchronizes the router's clock with one or more NTP servers. Static servers are set in `servers` or in the [servers](/docs/cli-reference/system/ntp/client/servers) list; the DHCP client adds servers dynamically when its `use-peer-ntp` is enabled. See the [NTP](/docs/system-information-and-utilities) guide.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="bool">Enable the NTP client. When disabled, `status` is `stopped`. Default: no.</ArgTableRow>

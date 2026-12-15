@@ -6,12 +6,12 @@ description: 'Generic Routing Encapsulation (GRE) is a tunneling protocol that e
 tags:
   - 'gre'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/gre
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Generic Routing Encapsulation (GRE) is a tunneling protocol originally developed by Cisco to encapsulate a wide variety of network layer protocols over an IP network. It creates a virtual point-to-point link between tunnel endpoints, allowing different protocol traffic to be carried across routed infrastructure.
 
-In RouterOS, GRE is implemented as virtual interfaces in the [`/interface/gre`](../../cli-reference/interface/gre/) (over IPv4) and [`/interface/gre6`](../../cli-reference/interface/gre6/) (over IPv6) menus. The interfaces are routed (Layer 3) tunnels: a GRE tunnel carries only IP and IPv6 packets between the two endpoints. For Layer 2 connectivity over an IP network (bridging Ethernet frames), use [EoIP](/docs/virtual-private-networks/eoip) instead.
+In RouterOS, GRE is implemented as virtual interfaces in the [`/interface/gre`](/docs/virtual-private-networks/gre) (over IPv4) and [`/interface/gre6`](/docs/cli-reference/interface/gre6) (over IPv6) menus. The interfaces are routed (Layer 3) tunnels: a GRE tunnel carries only IP and IPv6 packets between the two endpoints. For Layer 2 connectivity over an IP network (bridging Ethernet frames), use [EoIP](/docs/virtual-private-networks/eoip) instead.
 
 ## How the tunnel works
 
@@ -23,7 +23,7 @@ The router considers the tunnel **running** (the `R` flag) after the remote end 
 A GRE tunnel adds per-packet overhead: over IPv4 24 bytes (4-byte GRE header + 20-byte IP header), over IPv6 44 bytes (4-byte GRE header + 40-byte IPv6 header). With the default `mtu=auto` the router sets the tunnel MTU accordingly — `actual-mtu` is 1476 on a 1500-byte interface for GRE over IPv4 and 1456 for GRE over IPv6. The tunnel carries only IP and IPv6 packets (EtherType 0x0800 and 0x86DD). Do not use the "Check gateway" option `arp` when a GRE tunnel is used as a route gateway.
 :::
 
-All GRE properties are described in the [`/interface/gre`](../../cli-reference/interface/gre/) and [`/interface/gre6`](../../cli-reference/interface/gre6/) CLI references.
+All GRE properties are described in the [`/interface/gre`](/docs/virtual-private-networks/gre) and [`/interface/gre6`](/docs/cli-reference/interface/gre6) CLI references.
 
 ## Example: connect two sites
 

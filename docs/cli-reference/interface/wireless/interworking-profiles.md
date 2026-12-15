@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wireless/interworking-profiles"
 sidebar_position: 8
 title: "interworking-profiles"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/interworking-profiles
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -12,7 +12,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Package:** wireless-rep
 **Type:** Directory
 
-IEEE 802.11u interworking and Hotspot 2.0 information that an access point advertises. See [Interworking profiles](../../../../wireless/abgn/interworking-profiles/).
+IEEE 802.11u interworking and Hotspot 2.0 information that an access point advertises. See [Interworking profiles](/docs/cli-reference/interface/wireless/interworking-profiles).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string" mandatory="1">Name of the Interworking profile.</ArgTableRow>

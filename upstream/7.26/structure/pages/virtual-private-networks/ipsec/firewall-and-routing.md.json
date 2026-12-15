@@ -4,8 +4,8 @@
   "local_path": "virtual-private-networks/ipsec/firewall-and-routing.md",
   "source_url": "https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/firewall-and-routing.md",
   "html_url": "https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/firewall-and-routing",
-  "md_sha256": "dd1bce250153de44732e3103c6383cae1b1c7771f3c579ab93f0e0b74ef4f9ac",
-  "html_sha256": "75395567f8098138537035eaee2baf0f1eaec5bf1a71a48cd1a1d50c1a701a50",
+  "md_sha256": "8ebb762cf19ecfaad5ba08e8fd1533d1c672e9ab7afabe661d8ab9eaca016bb1",
+  "html_sha256": "c869882dedf1486fb6e86fc4d6aa40ba1062389a796db61295ee40ffb88a8a29",
   "body": {
     "html": {
       "lists": 3,

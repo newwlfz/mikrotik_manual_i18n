@@ -4,8 +4,8 @@
   "local_path": "cli-reference/snmp/send-trap.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/snmp/send-trap.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/snmp/send-trap",
-  "md_sha256": "fcea5ba2ec5c7c70864f1798d459328e469113093d08123b96401765fe91be47",
-  "html_sha256": "ec6206c6b7be63c47b08495d614970dae0f6a2c7951e0e770040e0d8b353e117",
+  "md_sha256": "e8ea5f3ccc2b22347b3ac3c8fc22eff7a9d33c1dc115138cb735d7d6a4864c0f",
+  "html_sha256": "4f2598d7342b071516f8cb0e33a8126122aa5d5be428e23abceea561a1447bfc",
   "body": {
     "html": {
       "lists": 0,

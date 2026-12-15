@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/mpls/traffic-eng/interface"
 sidebar_position: 2
 title: "interface"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/traffic-eng/interface
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -12,7 +12,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Conditions:** !smips
 **Type:** Directory
 
-Interfaces where RSVP-TE runs, with the bandwidth that tunnels can reserve and the TE metric. OSPF floods both in the TE area. See [Traffic engineering](../../../../user-guides/routing-and-networking-protocols/mpls/traffic-eng/).
+Interfaces where RSVP-TE runs, with the bandwidth that tunnels can reserve and the TE metric. OSPF floods both in the TE area. See [Traffic engineering](/docs/user-guides/routing-and-networking-protocols).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Disabled.</ArgTableRow>

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/filter/test-as-path-regexp"
 sidebar_position: 10
 title: "test-as-path-regexp"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/filter/test-as-path-regexp
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## routing/filter/test-as-path-regexp 
 **Type:** Command
 
-Tests an AS path regexp against an AS path, with the same matching as the `bgp-as-path` matcher of routing filters. See [Route Selection and Filtering](../../../../user-guides/routing-and-networking-protocols/route-selection-and-filtering/).
+Tests an AS path regexp against an AS path, with the same matching as the `bgp-as-path` matcher of routing filters. See [Route Selection and Filtering](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="regexp" typ="string">The regexp to test, for example `^65002`. Number lists are used as `[[:list:]]`. In a quoted string, write `$` as `\$`.</ArgTableRow>

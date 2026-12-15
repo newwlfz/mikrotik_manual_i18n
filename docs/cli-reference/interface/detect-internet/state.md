@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/detect-internet/state"
 sidebar_position: 1
 title: "state"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/detect-internet/state
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/detect-internet/state 
 **Type:** Directory
 
-Read-only state of each interface that Detect Internet watches (the interfaces of `detect-interface-list` in [`/interface/detect-internet`](/docs/cli-reference/interface)). See [Detect Internet](../../../../diagnostics-monitoring-and-troubleshooting/detect-internet/).
+Read-only state of each interface that Detect Internet watches (the interfaces of `detect-interface-list` in [`/interface/detect-internet`](/docs/cli-reference/interface/detect-internet/docs/cli-reference/interface/detect-internet)). See [Detect Internet](/docs/diagnostics-monitoring-and-troubleshooting).
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="iface_enum">The watched interface.</ArgTableRow>

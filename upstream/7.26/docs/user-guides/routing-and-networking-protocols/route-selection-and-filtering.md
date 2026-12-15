@@ -4,7 +4,7 @@
 
 # Route Selection and Filtering
 
-Routing filters accept, reject and change the routes that a routing protocol receives or sends. Filter rules are grouped in named chains in the [`/routing/filter/rule`](../../../cli-reference/routing/filter/rule/) menu. A protocol uses a chain by its name, for example `input.filter` and `output.filter-chain` of a [BGP connection](../../../cli-reference/routing/bgp/connection/), or `in-filter-chain` and `out-filter-chain` of an [OSPF instance](../../../cli-reference/routing/ospf/instance/). Select rules in [`/routing/filter/select-rule`](../../../cli-reference/routing/filter/select-rule/) choose which of the candidate routes BGP sends to a peer.
+Routing filters accept, reject and change the routes that a routing protocol receives or sends. Filter rules are grouped in named chains in the [`/routing/filter/rule`](./docs/cli-reference/routing/filter/rule/) menu. A protocol uses a chain by its name, for example `input.filter` and `output.filter-chain` of a [BGP connection](./docs/cli-reference/routing/bgp/connection/), or `in-filter-chain` and `out-filter-chain` of an [OSPF instance](./docs/cli-reference/routing/ospf/instance/). Select rules in [`/routing/filter/select-rule`](./docs/cli-reference/routing/filter/select-rule/) choose which of the candidate routes BGP sends to a peer.
 
 The examples on this page use eBGP. The router is in AS 65001. It receives routes from the BGP connection `peer1` (AS 65002) and `peer2` (AS 65004), and sends routes to `peer3` (AS 65003).
 
@@ -32,7 +32,7 @@ RouterOS runs the rules of a chain in order for each route:
 - A rule that neither accepts nor rejects passes the route, with the changes it made, to the next rule. The changes of several rules add up.
 - A route that reaches the end of the chain is rejected. A chain without an `accept` rejects every route.
 - `jump` runs another chain. At the end of that chain, or at `return`, the calling chain continues with its next rule. An `accept` or `reject` in the called chain ends the processing.
-- In an input chain, a rejected route stays in the routing table with the `F` (filtered) flag. It is not a candidate for the best route, but it uses memory. To drop BGP prefixes before they are stored, use the `input.accept-*` parameters of the [BGP connection](../../../cli-reference/routing/bgp/connection/), for example `input.accept-nlri`.
+- In an input chain, a rejected route stays in the routing table with the `F` (filtered) flag. It is not a candidate for the best route, but it uses memory. To drop BGP prefixes before they are stored, use the `input.accept-*` parameters of the [BGP connection](./docs/cli-reference/routing/bgp/connection/), for example `input.accept-nlri`.
 - In an output chain, a rejected route is not sent to the peer.
 
 A changed input or output chain applies to the routes the router already has. The BGP session does not need a reset.
@@ -136,8 +136,8 @@ Other properties:
 | `origin` | instance name | Matches routes from a specific OSPF or RIP instance: `if (origin ospf-instance-1)`. |
 | `ospf-type` | `ext1`, `ext2`, `inter`, `intra`, `nssa1`, `nssa2` | Type of the OSPF route: external route (type 5 LSA) with a type 1 or type 2 metric, inter-area route (type 3 LSA), intra-area route (type 1 or 2 LSA), or NSSA route (type 7 LSA) with a type 1 or type 2 metric. |
 | `protocol` | `bgp`, `bgp-mpls-vpn`, `connected`, `dhcp`, `fantasy`, `isis`, `modem`, `ospf`, `rip`, `slaac`, `static`, `vpn` | Protocol the route comes from. |
-| `rpki` | `invalid`, `unknown`, `valid`, `unverified` | [RPKI](../unicast/rpki/) prefix origin validation state of the route. |
-| `rpki-aspa` | `invalid`, `unknown`, `valid`, `unverified` | [ASPA](../unicast/rpki/#aspa-validation) validation state of the AS path. |
+| `rpki` | `invalid`, `unknown`, `valid`, `unverified` | [RPKI](./docs/user-guides/routing-and-networking-protocols/unicast/rpki/) prefix origin validation state of the route. |
+| `rpki-aspa` | `invalid`, `unknown`, `valid`, `unverified` | [ASPA](./docs/user-guides/routing-and-networking-protocols/unicast/rpki/#aspa-validation) validation state of the AS path. |
 | `rtab` | table name | Routing table of the route. |
 | `vrf` | VRF name | VRF of the route. |
 
@@ -170,7 +170,7 @@ Flag properties:
 | :-- | :-- |
 | `ospf-ext-dn` | DN bit of an external OSPF route. |
 | `blackhole` | Makes the route a blackhole route. |
-| `suppress-hw-offload` | Whether to [suppress L3 hardware offloading](../../../bridging-and-switching/l3-hardware-offloading/#suppressing-hw-offload) of the route. |
+| `suppress-hw-offload` | Whether to [suppress L3 hardware offloading](./docs/bridging-and-switching/l3-hardware-offloading/#suppressing-hw-offload) of the route. |
 | `use-te-nexthop` | |
 
 Other properties:
@@ -203,8 +203,8 @@ Other properties:
 | `append <property> <value>` | Add to `bgp-communities`, `bgp-ext-communities`, `bgp-large-communities` or `comment`. |
 | `delete <property> <value>` | Delete communities from `bgp-communities`, `bgp-ext-communities` or `bgp-large-communities`. The keywords are listed in Delete BGP communities. |
 | `filter <property> <value>` | The opposite of `delete`: keep only the given communities and delete the rest. Works on the same properties as `delete`. |
-| `rpki-verify <group>` | Check the routes of the chain against the [RPKI](../unicast/rpki/) group for prefix origin validation. Put it before the `rpki` matchers of the chain: `rpki-verify group1`, then `if (rpki invalid) { reject }`. Without `rpki-verify` in the chain, `rpki unknown` and `rpki unverified` do not match. When the group has no RPKI data, the state is `unverified`. |
-| `rpki-aspa-verify <group>` | Check the routes of the chain against the RPKI group for [ASPA](../unicast/rpki/#aspa-validation) validation. |
+| `rpki-verify <group>` | Check the routes of the chain against the [RPKI](./docs/user-guides/routing-and-networking-protocols/unicast/rpki/) group for prefix origin validation. Put it before the `rpki` matchers of the chain: `rpki-verify group1`, then `if (rpki invalid) { reject }`. Without `rpki-verify` in the chain, `rpki unknown` and `rpki unverified` do not match. When the group has no RPKI data, the state is `unverified`. |
+| `rpki-aspa-verify <group>` | Check the routes of the chain against the RPKI group for [ASPA](./docs/user-guides/routing-and-networking-protocols/unicast/rpki/#aspa-validation) validation. |
 
 ### Operators
 
@@ -333,7 +333,7 @@ Do not copy regexp patterns from string-matching configurations, such as Cisco c
 
 #### Test a regexp
 
-The `/routing/filter/test-as-path-regexp` command checks a regexp against an AS path before you use it in a filter. It also takes number lists from [`/routing/filter/num-list`](../../../cli-reference/routing/filter/num-list/). Create a list:
+The `/routing/filter/test-as-path-regexp` command checks a regexp against an AS path before you use it in a filter. It also takes number lists from [`/routing/filter/num-list`](./docs/cli-reference/routing/filter/num-list/). Create a list:
 
 ```ros
 /routing/filter/num-list/add list=test range=100-1500
@@ -366,9 +366,9 @@ Repetition ranges such as `{2}` are not supported. Write the AS number several t
 
 ### Community and number lists
 
-Number lists in the [`/routing/filter/num-list`](../../../cli-reference/routing/filter/num-list/) menu hold numbers and ranges. AS path regexps use them as `[[:list_name:]]`, and numeric matchers as `in list_name`, for example `if (bgp-input-remote-as in list_name)`.
+Number lists in the [`/routing/filter/num-list`](./docs/cli-reference/routing/filter/num-list/) menu hold numbers and ranges. AS path regexps use them as `[[:list_name:]]`, and numeric matchers as `in list_name`, for example `if (bgp-input-remote-as in list_name)`.
 
-Community lists hold BGP communities for matching, appending and setting. Each type of community has its own menu: [`community-list`](../../../cli-reference/routing/filter/community-list/), [`community-ext-list`](../../../cli-reference/routing/filter/community-ext-list/) and [`community-large-list`](../../../cli-reference/routing/filter/community-large-list/).
+Community lists hold BGP communities for matching, appending and setting. Each type of community has its own menu: [`community-list`](./docs/cli-reference/routing/filter/community-list/), [`community-ext-list`](./docs/cli-reference/routing/filter/community-ext-list/) and [`community-large-list`](./docs/cli-reference/routing/filter/community-large-list/).
 
 For example, match a route that carries exactly the communities of a list, and remove all its communities:
 
@@ -415,7 +415,7 @@ Regexp entries of community lists work for matching (`any-list`, `includes-list`
 
 ## Route selection
 
-When BGP sends routes to a peer, it sends the best route for each prefix by default. This also holds when [BGP additional paths](../../../cli-reference/routing/bgp/connection/) (`output.add-path`) are enabled. The router has two candidate routes for 192.0.2.0/24. The route from `peer1` is active, because the input filter of the earlier example gave it a higher local preference:
+When BGP sends routes to a peer, it sends the best route for each prefix by default. This also holds when [BGP additional paths](./docs/cli-reference/routing/bgp/connection/) (`output.add-path`) are enabled. The router has two candidate routes for 192.0.2.0/24. The route from `peer1` is active, because the input filter of the earlier example gave it a higher local preference:
 
 ```ros
 [admin@MikroTik] > /routing/route/print where dst-address=192.0.2.0/24
@@ -427,7 +427,7 @@ Ab 192.0.2.0/24  172.16.1.2  ip   main        20     40  10  172.16.1.2%ether2
  b 192.0.2.0/24  172.16.4.4  ip   main        20     40  10  172.16.4.4%ether3
 ```
 
-Select rules in the [`/routing/filter/select-rule`](../../../cli-reference/routing/filter/select-rule/) menu choose other routes. Set the select chain as `output.filter-select` of the BGP connection. A select rule with `do-where` selects the routes that the routing filter chain of `do-where` accepts. When the select chain selects no route for a prefix, BGP does not send that prefix to the peer.
+Select rules in the [`/routing/filter/select-rule`](./docs/cli-reference/routing/filter/select-rule/) menu choose other routes. Set the select chain as `output.filter-select` of the BGP connection. A select rule with `do-where` selects the routes that the routing filter chain of `do-where` accepts. When the select chain selects no route for a prefix, BGP does not send that prefix to the peer.
 
 The following select chain does the same as the default selection, and chooses the active route:
 
@@ -484,7 +484,7 @@ DST             PEER     AFI  NEXTHOP
 
 ## Routing filter wizard
 
-The [`/routing/filter/filter-wizard`](../../../cli-reference/routing/filter/filter-wizard/) command builds a filter rule from parameters, as an alternative to writing the rule syntax. It shows the rule it creates, adds the rule at the end of the chain and gives it the comment `added by filter-wizard`:
+The [`/routing/filter/filter-wizard`](./docs/cli-reference/routing/filter/filter-wizard/) command builds a filter rule from parameters, as an alternative to writing the rule syntax. It shows the rule it creates, adds the rule at the end of the chain and gives it the comment `added by filter-wizard`:
 
 ```ros
 [admin@MikroTik] > /routing/filter/filter-wizard action=accept chain=vpn-in afi=vpnv4 set-bgp-ext-communities=rt:2:2

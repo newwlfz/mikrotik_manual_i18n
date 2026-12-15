@@ -8,7 +8,7 @@
 **Conditions:** !smips
 **Type:** Directory
 
-MPLS settings of interfaces. An entry sets the MPLS MTU of an interface, the largest labeled packet the router sends on it. See [Control word](../../../user-guides/routing-and-networking-protocols/mpls/vpls/control-word/) for an example.
+MPLS settings of interfaces. An entry sets the MPLS MTU of an interface, the largest labeled packet the router sends on it. See [Control word](./docs/user-guides/routing-and-networking-protocols/mpls/vpls/control-word/) for an example.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Disabled.</ArgTableRow>

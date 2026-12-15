@@ -7,7 +7,7 @@ tags:
   - 'firewall'
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 The firewall tables [filter](/docs/firewall-and-quality-of-service/firewall/filter), [NAT](/docs/firewall-and-quality-of-service/firewall/nat), [mangle](/docs/firewall-and-quality-of-service/firewall/mangle) and [RAW](/docs/firewall-and-quality-of-service/firewall/raw) have several things in common. Each rule counts the packets that it matches. The same commands show and reset these counters. The router checks the matchers of a rule in a fixed order.
@@ -172,4 +172,4 @@ The order matters for the matchers that keep a count or a state of their own, su
 33. Destination limit
 34. Log
 
-The properties of the matchers are described in the CLI reference of each table, for example [`/ip/firewall/filter`](../../../cli-reference/ip/firewall/filter/) and [`/ipv6/firewall/filter`](../../../cli-reference/ipv6/firewall/filter/).
+The properties of the matchers are described in the CLI reference of each table, for example [`/ip/firewall/filter`](/docs/firewall-and-quality-of-service/firewall/filter) and [`/ipv6/firewall/filter`](/docs/firewall-and-quality-of-service/firewall/filter).

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/capsman/remote-cap/set-identity"
 sidebar_position: 2
 title: "set-identity"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/capsman/remote-cap/set-identity
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------

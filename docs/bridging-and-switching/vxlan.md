@@ -6,12 +6,12 @@ description: 'Configure VXLAN interfaces and static VTEPs, bridge Layer 2 networ
 tags:
   - 'vxlan'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/vxlan
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Virtual eXtensible Local Area Network (VXLAN) carries Layer 2 frames over a routed IP network. It uses UDP and a 24-bit VXLAN Network Identifier (VNI) to distinguish overlay networks. The larger identifier space addresses the 4096-VLAN limit of IEEE 802.1Q. [RFC 7348](https://www.rfc-editor.org/rfc/rfc7348) defines the protocol.
 
-A VXLAN Tunnel Endpoint (VTEP) encapsulates and decapsulates frames. A VXLAN interface can have multiple remote VTEPs, so it forms a one-to-many overlay rather than a point-to-point link. Configure static remote VTEPs in `/interface/vxlan/vteps`, or use [EVPN](../../user-guides/routing-and-networking-protocols/unicast/evpn/) to discover VTEPs and distribute MAC reachability through BGP.
+A VXLAN Tunnel Endpoint (VTEP) encapsulates and decapsulates frames. A VXLAN interface can have multiple remote VTEPs, so it forms a one-to-many overlay rather than a point-to-point link. Configure static remote VTEPs in `/interface/vxlan/vteps`, or use [EVPN](/docs/user-guides/routing-and-networking-protocols/unicast/evpn) to discover VTEPs and distribute MAC reachability through BGP.
 
 RouterOS supports IPv4 and IPv6 underlays. One VXLAN interface uses one underlay address family, not a dual-stack VTEP list. The underlay routing table selects the egress interface and, when `local-address` is unset, its source address. Set `vtep-vrf` to use an underlay in another VRF; the overlay bridge can remain in `main`.
 
@@ -246,4 +246,4 @@ On Router2, mirror the configuration with local addresses `192.0.2.2` and `198.5
 
 Static routes are shown for brevity. OSPF or BGP can distribute the loopback VTEP addresses when the underlay meets the hardware restrictions.
 
-For all interface, VTEP and FDB properties, see the [VXLAN CLI reference](../../cli-reference/interface/vxlan/).
+For all interface, VTEP and FDB properties, see the [VXLAN CLI reference](/docs/bridging-and-switching/vxlan).

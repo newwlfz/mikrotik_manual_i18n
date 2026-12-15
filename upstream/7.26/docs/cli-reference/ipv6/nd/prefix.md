@@ -27,9 +27,9 @@ Prefix information sent in router advertisement (RA) messages used for stateless
 <ArgTableRow arg="valid-lifetime" typ="alt { special: enum (infinity) { infinity:0xffffffff }
 , value: time
 , ticking: time
- }">Length of time after the packet is sent that an address remains valid. The valid lifetime must be greater than or equal to the preferred lifetime. [`Read more >>`](../../../../getting-started/networking-fundamentals/ipv6-neighbor-discovery.md#address-states)</ArgTableRow>
+ }">Length of time after the packet is sent that an address remains valid. The valid lifetime must be greater than or equal to the preferred lifetime. [`Read more >>`](./docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery.md#address-states)</ArgTableRow>
 <ArgTableRow arg="preferred-lifetime" typ="alt { special: enum (infinity) { infinity:0xffffffff }
 , value: time
 , ticking: time
- }">Time after the packet is sent when the generated address becomes deprecated. A deprecated address is used only for existing connections and remains usable until the valid lifetime expires. [`Read more >>`](../../../../getting-started/networking-fundamentals/ipv6-neighbor-discovery.md#address-states)</ArgTableRow>
+ }">Time after the packet is sent when the generated address becomes deprecated. A deprecated address is used only for existing connections and remains usable until the valid lifetime expires. [`Read more >>`](./docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery.md#address-states)</ArgTableRow>
 </ArgTable>

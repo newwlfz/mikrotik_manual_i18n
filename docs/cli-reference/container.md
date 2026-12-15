@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/container"
 title: "container"
 source: https://manual.mikrotik.com/docs/cli-reference/container
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Package:** container
 **Type:** Directory
 
-Containers run Linux container images (OCI) on the router. The `container` package must be installed and the container feature enabled in device-mode. See [Container](../../containers/).
+Containers run Linux container images (OCI) on the router. The `container` package must be installed and the container feature enabled in device-mode. See [Container](/docs/containers).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="S" typ="stopped">The container is stopped.</ArgTableRow>

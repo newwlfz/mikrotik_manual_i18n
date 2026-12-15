@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/configuration"
 sidebar_position: 6
 title: "configuration"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/configuration
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/wifi/configuration 
 **Type:** Directory
 
-Configuration profiles: the operating settings of an interface, such as mode, SSID, country and transmit power, and the other profiles it uses. Assign a profile with `configuration=` on an interface. A value set on the interface wins over a profile assigned to the interface, which wins over a value in the configuration profile, which wins over a profile assigned to the configuration profile. See [WiFi](../../../../wireless/wifi/).
+Configuration profiles: the operating settings of an interface, such as mode, SSID, country and transmit power, and the other profiles it uses. Assign a profile with `configuration=` on an interface. A value set on the interface wins over a profile assigned to the interface, which wins over a value in the configuration profile, which wins over a profile assigned to the configuration profile. See [WiFi](/docs/cli-reference/interface/wireless).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The profile is disabled.</ArgTableRow>
@@ -59,7 +59,7 @@ Whether the AP converts multicast IP and IPv6 packets into a unicast frame for e
 <ArgTableRow arg="qos-classifier" typ="enum (priority | dscp-high-3-bits) { priority:0, dscp-high-3-bits:1 }" unset="1">
 Which WMM priority the interface uses for data packets. WMM maps priorities 1 and 2 to background, 0 and 3 to best effort, 4 and 5 to video, 6 and 7 to voice. Higher access categories get the medium sooner.
 - `priority` (default) - The priority set by the IP firewall or bridge filter.
-- `dscp-high-3-bits` - The 3 most significant bits of the IP DSCP field. 802.11ac chipsets do not support it, use [priority from DSCP](../../../../bridging-and-switching/user-guides/wmm-and-vlan-priority/#set-vlan-or-wmm-priority-from-dscp) for them.
+- `dscp-high-3-bits` - The 3 most significant bits of the IP DSCP field. 802.11ac chipsets do not support it, use [priority from DSCP](/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority#set-vlan-or-wmm-priority-from-dscp) for them.
 </ArgTableRow>
 <ArgTableRow arg="station-roaming" typ="bool" unset="1">Whether an interface in station or station-bridge mode scans for better APs and roams to one with a stronger signal. The weaker the signal of the current AP, the more often it scans. Roaming supports FT, and the station answers BSS transition requests when `steering.wnm` is enabled. Default: no.</ArgTableRow>
 <ArgTableRow arg="max-clients" typ="num" unset="1">Maximum number of associated clients, 1..1000. Default: 1000.</ArgTableRow>

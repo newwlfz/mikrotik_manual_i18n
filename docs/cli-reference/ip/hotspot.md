@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/hotspot"
 title: "hotspot"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/hotspot
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/hotspot 
 **Type:** Directory
 
-The `/ip/hotspot` menu lists the HotSpot servers of the router. One server runs on one interface. Use [`/ip/hotspot/setup`](/docs/cli-reference/ip/setup) to create a server together with the configuration that it needs. See the [HotSpot](../../../authentication-authorization-accounting/hotspot-captive-portal/) guide.
+The `/ip/hotspot` menu lists the HotSpot servers of the router. One server runs on one interface. Use [`/ip/hotspot/setup`](/docs/cli-reference/ip/hotspot/setup) to create a server together with the configuration that it needs. See the [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) guide.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The server is disabled.</ArgTableRow>

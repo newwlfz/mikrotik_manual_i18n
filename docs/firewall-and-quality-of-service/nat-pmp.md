@@ -6,7 +6,7 @@ description: 'NAT-PMP lets LAN clients learn the router''s external IPv4 address
 tags:
   - 'nat-pmp'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/nat-pmp
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 NAT Port Mapping Protocol (NAT-PMP, [RFC 6886](https://www.rfc-editor.org/rfc/rfc6886)) lets applications on the local network learn the router's external IPv4 address and request port mappings, so applications that accept incoming connections, for example games, peer-to-peer clients and voice or video calls, can work behind NAT without manual port forwarding. NAT-PMP is common on Apple devices. RouterOS also supports [UPnP](/docs/firewall-and-quality-of-service/upnp), an alternative protocol with the same purpose.
@@ -51,4 +51,4 @@ When the router's external address changes, the router multicasts gratuitous ext
 
 Per RFC 6886: a client requests a mapping with a lifetime in seconds (the recommended value is two hours), the gateway can grant a shorter lifetime, and the client renews the mapping halfway to its expiry. A mapping with an expired lifetime is removed automatically, and sending a request with a lifetime of 0 removes the client's mapping immediately.
 
-For all properties, see [`/ip/nat-pmp`](../../cli-reference/ip/nat-pmp/) and [`/ip/nat-pmp/interfaces`](../../cli-reference/ip/nat-pmp/interfaces/) in the CLI reference.
+For all properties, see [`/ip/nat-pmp`](/docs/firewall-and-quality-of-service/nat-pmp) and [`/ip/nat-pmp/interfaces`](/docs/cli-reference/ip/nat-pmp/interfaces) in the CLI reference.

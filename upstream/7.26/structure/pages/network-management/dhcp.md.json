@@ -4,8 +4,8 @@
   "local_path": "network-management/dhcp.md",
   "source_url": "https://manual.mikrotik.com/docs/network-management/dhcp.md",
   "html_url": "https://manual.mikrotik.com/docs/network-management/dhcp",
-  "md_sha256": "9331720b85019a4ac0fba58920394a61b6a5a9436787787a9ff35704f0ca4ea2",
-  "html_sha256": "d31d5a6fcc5648a31b4f24289557db3d18b83d131b7538248be10b788e39743d",
+  "md_sha256": "7a95689e8533aa12ea68b4cf46a9d543731f35d7cb02fc86ca29efe332a8fd5c",
+  "html_sha256": "7d6f6bfdd76fb74345cada3bcc1d5efe74c786a7b9f479187688ad10587efb83",
   "body": {
     "html": {
       "lists": 4,

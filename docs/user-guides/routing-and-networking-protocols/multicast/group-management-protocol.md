@@ -8,7 +8,7 @@ tags:
   - 'mld'
   - 'multicast'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/multicast/group-management-protocol
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 The Group Management Protocol (GMP) menu, `/routing/gmp`, makes a RouterOS interface a multicast receiver. For each
@@ -17,7 +17,7 @@ IPv4 groups and Multicast Listener Discovery (MLD) reports for IPv6 groups. It a
 router on the network and leaves the group when you disable or remove the entry.
 
 Use it to test multicast routing ([PIM-SM](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm) or the [IGMP proxy](/docs/user-guides/routing-and-networking-protocols/multicast/igmp-proxy)) and
-[IGMP/MLD snooping](../../../../bridging-and-switching/user-guides/bridge-igmp-mld-snooping/) without a dedicated IGMP or
+[IGMP/MLD snooping](/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping) without a dedicated IGMP or
 MLD client. GMP supports IGMP versions 1, 2 and 3, and MLD versions 1 and 2.
 
 ## Join a multicast group
@@ -45,8 +45,8 @@ Columns: INSTANCE, GROUP
 ```
 
 Check the other multicast routers and switches on the path for the group in the same way. To see whether multicast data arrives on the interface, use the interface
-statistics, [Torch](../../../../diagnostics-monitoring-and-troubleshooting/torch/) or the
-[Packet Sniffer](../../../../diagnostics-monitoring-and-troubleshooting/packet-sniffer/).
+statistics, [Torch](/docs/diagnostics-monitoring-and-troubleshooting/torch) or the
+[Packet Sniffer](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer).
 
 ## Join a group from specific sources
 
@@ -113,4 +113,4 @@ receivers:
 - Leave: when you disable or remove an entry, the interface leaves its groups. For an entry without `sources`, the
   IGMPv3 leave is a report that changes the group to include mode with no sources.
 
-For all properties, see [`/routing/gmp`](../../../../cli-reference/routing/gmp/) in the CLI reference.
+For all properties, see [`/routing/gmp`](/docs/cli-reference/routing/gmp) in the CLI reference.

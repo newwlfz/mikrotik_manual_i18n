@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/hotspot/profile"
 sidebar_position: 5
 title: "profile"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/profile
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/hotspot/profile 
 **Type:** Directory
 
-The `/ip/hotspot/profile` menu lists the server profiles. A profile holds the settings that HotSpot servers share: the address and DNS name of the login page, the login methods, the HTML directory, and the RADIUS settings. See the [HotSpot](../../../../authentication-authorization-accounting/hotspot-captive-portal/) guide.
+The `/ip/hotspot/profile` menu lists the server profiles. A profile holds the settings that HotSpot servers share: the address and DNS name of the login page, the login methods, the HTML directory, and the RADIUS settings. See the [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) guide.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default">The default profile. It cannot be removed.</ArgTableRow>

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/firewall/mangle/reset-counters"
 sidebar_position: 2
 title: "reset-counters"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/firewall/mangle/reset-counters
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,4 +11,4 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/firewall/mangle/reset-counters 
 **Type:** Command
 
-Sets the packet and byte counters of the selected rules of this table back to zero. See [Common Firewall Matchers and Actions](../../../../../firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions/).
+Sets the packet and byte counters of the selected rules of this table back to zero. See [Common Firewall Matchers and Actions](/docs/firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions).

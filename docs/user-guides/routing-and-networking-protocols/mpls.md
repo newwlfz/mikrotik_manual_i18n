@@ -5,7 +5,7 @@ description: 'How MPLS works in RouterOS: label switched paths built by LDP or R
 tags:
   - 'mpls'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 MPLS (Multiprotocol Label Switching) forwards packets by a label attached to the packet instead of by the
@@ -54,14 +54,14 @@ MPLS is not supported on SMIPS devices (hAP lite, hAP lite TC and hAP mini).
 
 | Menu | Purpose |
 | :-- | :-- |
-| [`/mpls/settings`](../../../cli-reference/mpls/settings) | Dynamic label range and TTL propagation. |
-| [`/mpls/interface`](../../../cli-reference/mpls/interface) | MPLS MTU of an interface. |
-| [`/mpls/forwarding-table`](../../../cli-reference/mpls/forwarding-table) | Label switching entries of LDP, VPLS, VPN and TE. |
-| [`/mpls/ldp`](../../../cli-reference/mpls/ldp/) | LDP instances, interfaces, neighbors, label mappings and filters, see [LDP](/docs/user-guides/routing-and-networking-protocols/mpls/ldp). |
-| [`/mpls/traffic-eng`](../../../cli-reference/mpls/traffic-eng/) | RSVP-TE interfaces, paths, tunnels and flows, see [Traffic engineering](/docs/user-guides/routing-and-networking-protocols/mpls/traffic-eng). |
-| [`/mpls/mangle`](../../../cli-reference/mpls/mangle/) | Packet marks and EXP rewrite, see [EXP bit and MPLS queuing](/docs/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing). |
-| [`/interface/vpls`](../../../cli-reference/interface/vpls/) | LDP-signalled and dynamic VPLS interfaces, see [VPLS](/docs/user-guides/routing-and-networking-protocols/mpls/vpls). |
-| [`/routing/bgp/vpls`](../../../cli-reference/routing/bgp/vpls) | BGP-signalled VPLS, see [VPLS](/docs/user-guides/routing-and-networking-protocols/mpls/vpls). |
+| [`/mpls/settings`](/docs/cli-reference/mpls/settings) | Dynamic label range and TTL propagation. |
+| [`/mpls/interface`](/docs/user-guides/routing-and-networking-protocols/docs/cli-reference/mpls/interface) | MPLS MTU of an interface. |
+| [`/mpls/forwarding-table`](/docs/cli-reference/mpls/forwarding-table) | Label switching entries of LDP, VPLS, VPN and TE. |
+| [`/mpls/ldp`](/docs/user-guides/routing-and-networking-protocols/mpls/ldp) | LDP instances, interfaces, neighbors, label mappings and filters, see [LDP](/docs/user-guides/routing-and-networking-protocols/mpls/ldp). |
+| [`/mpls/traffic-eng`](/docs/user-guides/routing-and-networking-protocols/mpls/traffic-eng) | RSVP-TE interfaces, paths, tunnels and flows, see [Traffic engineering](/docs/user-guides/routing-and-networking-protocols/mpls/traffic-eng). |
+| [`/mpls/mangle`](/docs/cli-reference/mpls/mangle) | Packet marks and EXP rewrite, see [EXP bit and MPLS queuing](/docs/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing). |
+| [`/interface/vpls`](/docs/user-guides/routing-and-networking-protocols/mpls/vpls) | LDP-signalled and dynamic VPLS interfaces, see [VPLS](/docs/user-guides/routing-and-networking-protocols/mpls/vpls). |
+| [`/routing/bgp/vpls`](/docs/user-guides/routing-and-networking-protocols/mpls/vpls) | BGP-signalled VPLS, see [VPLS](/docs/user-guides/routing-and-networking-protocols/mpls/vpls). |
 
 ## Label and TTL settings
 

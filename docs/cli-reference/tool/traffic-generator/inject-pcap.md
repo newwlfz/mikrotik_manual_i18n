@@ -3,14 +3,14 @@ sidebar_key: "cli-reference/tool/traffic-generator/inject-pcap"
 sidebar_position: 1
 title: "inject-pcap"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/traffic-generator/inject-pcap
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
 
 ## tool/traffic-generator/inject-pcap 
 **Type:** Command
-Replays packets from a PCAP or PCAPNG file on an interface. PCAPNG is the format the [sniffer tool](../../../../diagnostics-monitoring-and-troubleshooting/packet-sniffer/) saves captures in.
+Replays packets from a PCAP or PCAPNG file on an interface. PCAPNG is the format the [sniffer tool](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer) saves captures in.
 
 A frame must fit the interface L2MTU plus the 14-byte Ethernet header. The replay stops at a frame that does not fit and the command fails with `inject failed at packet <n>, length <len>`. The counters hold the frames sent before it. The failed frame and the rest of the capture are not sent.
 

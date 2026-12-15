@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/resource/hardware/reset-overcurrent"
 sidebar_position: 4
 title: "reset-overcurrent"
 source: https://manual.mikrotik.com/docs/cli-reference/system/resource/hardware/reset-overcurrent
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------

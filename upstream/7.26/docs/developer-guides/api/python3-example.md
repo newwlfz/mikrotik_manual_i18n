@@ -13,7 +13,7 @@ A simple Python3 API client.
 - press `Ctrl-D` on an empty line to quit
 - in the output, `<<<` marks a word the client sends and `>>>` a word received from the router
 
-The client tries the plain-text login method first. If the router answers the login with a challenge (`=ret=`), the client completes the legacy challenge-response exchange instead. The secure option connects to the API-SSL service (port 8729); the router must have a certificate configured for the api-ssl service, and the client must trust that certificate (see the [API reference](index.md)).
+The client tries the plain-text login method first. If the router answers the login with a challenge (`=ret=`), the client completes the legacy challenge-response exchange instead. The secure option connects to the API-SSL service (port 8729); the router must have a certificate configured for the api-ssl service, and the client must trust that certificate (see the [API reference](./docs/developer-guides/api.md)).
 
 For the legacy exchange, the response for the empty password and the challenge `93b438ec9b80057c06dd9fe67d56aa9a` is `00e134102a9d330dd7b1849fedfea3cb57` — a useful test vector for your own implementation.
 

@@ -16,7 +16,7 @@ The average power consumption of the transceiver is 2.7 W (10GBASE-T, 30 m link)
 
 ### S+RJ10 Positioning in devices
 
-Due to high operating temperatures, it is recommended to use S+RJ10 transceivers while an optical transceiver or an unused SFP+ interface is in between them. Take a look at the transceivers' capable distance [comparison table](../wired-connections/mikrotik-wired-interface-compatibility.mdx#srj10).
+Due to high operating temperatures, it is recommended to use S+RJ10 transceivers while an optical transceiver or an unused SFP+ interface is in between them. Take a look at the transceivers' capable distance [comparison table](./docs/wired-connections/mikrotik-wired-interface-compatibility.md#srj10).
 
 As mentioned, S+RJ10 heat up more than regular transceivers, and keeping them side by side can result in overheating, especially in devices with 4 linear SFP cages. It is recommended to place S+RJ10 in every second interface while keeping an optical transceiver or an empty port in between them.
 

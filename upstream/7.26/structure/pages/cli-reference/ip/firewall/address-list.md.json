@@ -4,8 +4,8 @@
   "local_path": "cli-reference/ip/firewall/address-list.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/ip/firewall/address-list.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/ip/firewall/address-list",
-  "md_sha256": "f8b72c1a8b26ae5eda7dab5953190bc6bace4b66442f50d0d0996c22057ece18",
-  "html_sha256": "fe6284dfe729518b292baaec1c5923648b43aca2ac1ee4e9b9a524a9420dbd0d",
+  "md_sha256": "d8aad1a241004d7a5f7ea3507aa030a6439f5e3320d84d2f4ad95b305ed5b33e",
+  "html_sha256": "0bc60f72ab40955bb8b504edd36d80cef4aa0a0d8aeddc9e55424f34046567bf",
   "body": {
     "html": {
       "lists": 0,

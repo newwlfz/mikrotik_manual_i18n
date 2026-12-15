@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/zerotier/controller"
 title: "controller"
 source: https://manual.mikrotik.com/docs/cli-reference/zerotier/controller
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Package:** zerotier
 **Type:** Directory
 
-Networks that the router's own ZeroTier controller hosts. For a configuration example, see [Self-hosted ZeroTier controller on a hAP ax³](../../../virtual-private-networks/zerotier-controller/).
+Networks that the router's own ZeroTier controller hosts. For a configuration example, see [Self-hosted ZeroTier controller on a hAP ax³](/docs/virtual-private-networks/zerotier-controller).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>

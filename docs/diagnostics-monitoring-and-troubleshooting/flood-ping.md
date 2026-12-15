@@ -7,7 +7,7 @@ tags:
   - 'icmp'
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/flood-ping
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Flood ping sends a series of ICMP echo requests to one host and, instead of a line for every reply as [ping](/docs/diagnostics-monitoring-and-troubleshooting/ping) prints, shows only the totals: how many requests it sent, how many replies came back, and the shortest, average and longest round-trip time. Use it to check a link for packet loss with many requests, for example a wireless link or a VPN tunnel. It works with IPv4 and IPv6 addresses and is not available on devices with the SMIPS architecture.
@@ -16,7 +16,7 @@ Flood ping loads the link and the target, so use it only on links and hosts that
 
 ## Enable flood ping
 
-Flood ping belongs to the `traffic-gen` feature of [device mode](../../system-information-and-utilities/device-mode/), which is off in every device mode. On a router where it is off, the command fails with `failure: not allowed by device-mode`. To turn it on, run the update and confirm it on the router itself within the time the router shows, by pressing the reset or mode button or by turning the power off and on. The router then reboots. The [device mode](../../system-information-and-utilities/device-mode/) page describes the confirmation and its limits:
+Flood ping belongs to the `traffic-gen` feature of [device mode](/docs/system-information-and-utilities/device-mode), which is off in every device mode. On a router where it is off, the command fails with `failure: not allowed by device-mode`. To turn it on, run the update and confirm it on the router itself within the time the router shows, by pressing the reset or mode button or by turning the power off and on. The router then reboots. The [device mode](/docs/system-information-and-utilities/device-mode) page describes the confirmation and its limits:
 
 ```ros
 /system/device-mode/update traffic-gen=yes
@@ -47,4 +47,4 @@ For an IPv6 host, give the IPv6 address:
 
 For more requests, a longer test, or options such as a source address or a VRF, use [ping](/docs/diagnostics-monitoring-and-troubleshooting/ping) with `count` and `interval`.
 
-For all parameters, see the [`/tool/flood-ping` CLI reference](../../cli-reference/tool/flood-ping/).
+For all parameters, see the [`/tool/flood-ping` CLI reference](/docs/diagnostics-monitoring-and-troubleshooting/flood-ping).

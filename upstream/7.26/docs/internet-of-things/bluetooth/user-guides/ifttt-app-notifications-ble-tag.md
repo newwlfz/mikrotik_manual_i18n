@@ -8,7 +8,7 @@ Our Bluetooth tags and the KNOT can be used in different scenarios for IoT asset
 
 The scenario we will be showing in this guide is receiving a notification on your phone as soon as the tag gets into the KNOT's Bluetooth range and as soon as the tag gets outside of the Bluetooth operating range.
 
-That scenario can be achieved with the help of the [IFTTT](https://ifttt.com/explore) services. IFTTT will generate an URL for you. You can, then use [/tool fetch](/docs/system-information-and-utilities/fetch) from RouterOS, to post HTTP/web request to IFTTT generated URL and that will trigger APP notification to your phone.
+That scenario can be achieved with the help of the [IFTTT](https://ifttt.com/explore) services. IFTTT will generate an URL for you. You can, then use [/tool fetch](./docs/system-information-and-utilities/fetch/) from RouterOS, to post HTTP/web request to IFTTT generated URL and that will trigger APP notification to your phone.
 
 Once the IFTTT service is set up and KNOT has been configured accordingly, you can attach the Bluetooth tag ([TG-BT5-IN](https://mikrotik.com/product/tg_bt5_in) or [OUT](https://mikrotik.com/product/tg_bt5_out) model) to any piece of equipment you wish to track.
 
@@ -59,7 +59,7 @@ Copy this URL - you will need to use it in the script later.
 
 ## Bluetooth tag configuration
 
-For the tag configuration guides (iOS and Android), see [MikroTik Beacon Manager](../mikrotik-beacon-manager/index.md).
+For the tag configuration guides (iOS and Android), see [MikroTik Beacon Manager](./docs/internet-of-things/bluetooth/mikrotik-beacon-manager.md).
 
 In this specific use case, the KNOT is going to check the time of the received Bluetooth payload, so it does not matter which packet type is configured for the tag.
 

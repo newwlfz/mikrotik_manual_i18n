@@ -8,7 +8,7 @@
 **Conditions:** !smips
 **Type:** Directory
 
-RSVP-TE sessions that start, pass through or end on the router. See [Traffic engineering](../../../../user-guides/routing-and-networking-protocols/mpls/traffic-eng/).
+RSVP-TE sessions that start, pass through or end on the router. See [Traffic engineering](./docs/user-guides/routing-and-networking-protocols/mpls/traffic-eng/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="N" typ="ingress">The router is the head end of the session.</ArgTableRow>

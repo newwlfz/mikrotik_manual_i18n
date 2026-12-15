@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/kid-control"
 title: "kid-control"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/kid-control
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/kid-control 
 **Type:** Directory
 
-Profiles of Kid Control: the allowed time of each day and the rate limit for the devices of a child. See [Kid Control](../../../firewall-and-quality-of-service/kid-control/).
+Profiles of Kid Control: the allowed time of each day and the rate limit for the devices of a child. See [Kid Control](/docs/cli-reference/ip/kid-control).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The profile is disabled and does not restrict its devices.</ArgTableRow>

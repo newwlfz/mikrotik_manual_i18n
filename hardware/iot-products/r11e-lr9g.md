@@ -2,7 +2,7 @@
 title: "R11e-LR9G"
 slug: /r11e-lr9g
 source: https://manual.mikrotik.com/hardware/r11e-lr9g
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/r11e-lr9g-53967cbc5df54a2266a0515317a062b3.pdf" target="_blank" rel="noopener">PDF file</a>.

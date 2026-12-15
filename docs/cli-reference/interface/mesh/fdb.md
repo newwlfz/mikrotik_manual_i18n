@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/mesh/fdb"
 sidebar_position: 1
 title: "fdb"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/mesh/fdb
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/mesh/fdb 
 **Type:** Directory
 
-Forwarding database of a mesh interface: where each MAC address is reachable. See [HWMP+ mesh](../../../../wireless/abgn/hwmpplus-mesh/).
+Forwarding database of a mesh interface: where each MAC address is reachable. See [HWMP+ mesh](/docs/wireless/abgn/hwmpplus-mesh).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="A" typ="active">active</ArgTableRow>

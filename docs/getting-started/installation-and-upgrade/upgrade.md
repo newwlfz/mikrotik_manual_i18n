@@ -7,7 +7,7 @@ tags:
   - 'upgrade'
   - 'release-chains'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/upgrade
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 MikroTik devices are preinstalled with RouterOS, so installation is usually not needed, except in the case of installing RouterOS on a bare metal x86 PC or a virtual machine with CHR images. The upgrade procedure on already installed devices is straightforward.
@@ -54,7 +54,7 @@ If extra packages are installed, the router downloads their new versions too.
 
 ### Check for Updates settings
 
-The connection to the MikroTik download server can be fine-tuned in the System → Packages → Check for Updates window, or with the [`/system/package/update/set`](../../../cli-reference/system/package/update/) command:
+The connection to the MikroTik download server can be fine-tuned in the System → Packages → Check for Updates window, or with the [`/system/package/update/set`](/docs/cli-reference/system/package/update) command:
 
 - **Channel**: Upgrade channel to use when checking for new versions. The release chains are described in the Version numbering section.
 - **Mode**: Protocol for connecting to the MikroTik download server. Use `http` only if your network blocks HTTPS. HTTPS is recommended.
@@ -67,7 +67,7 @@ The connection to the MikroTik download server can be fine-tuned in the System �
 ```
 
 :::warning
-On RouterBOARD devices, it is strongly recommended to upgrade the bootloader after RouterOS update. To upgrade the bootloader, execute the [`/system/routerboard/upgrade`](/docs/cli-reference/system/routerboard/upgrade) command in CLI, followed by a reboot. Alternatively, navigate to the GUI System → RouterBOARD menu and select the "Upgrade" button, then reboot the device.
+On RouterBOARD devices, it is strongly recommended to upgrade the bootloader after RouterOS update. To upgrade the bootloader, execute the [`/system/routerboard/upgrade`](/docs/getting-started/installation-and-upgrade/upgrade) command in CLI, followed by a reboot. Alternatively, navigate to the GUI System → RouterBOARD menu and select the "Upgrade" button, then reboot the device.
 :::
 
 You can **automate** the upgrade process by running a script in the system scheduler. This script asks the MikroTik upgrade server for a new version in the selected channel and, if the status is `New version is available`, installs it. Save it as a script and add a scheduler entry that runs it every week; the script
@@ -99,7 +99,7 @@ verify that the router can resolve and reach the upgrade server, `upgrade.mikrot
 :put [:resolve upgrade.mikrotik.com]
 ```
 
-The result should be `159.148.147.251`. If the address does not resolve or resolves to a different IP, review your DNS settings. See the [DNS](../../../network-management/dns/) article for more information.
+The result should be `159.148.147.251`. If the address does not resolve or resolves to a different IP, review your DNS settings. See the [DNS](/docs/network-management/dns) article for more information.
 
 Once DNS resolution is confirmed, verify that the device can reach the server:
 
@@ -127,7 +127,7 @@ You can upgrade RouterOS in the following ways:
 - FTP or SFTP - upload files to the root directory.
 
 :::warning
-On RouterBOARD devices, it is strongly recommended to upgrade the bootloader after upgrading RouterOS. To upgrade the bootloader, execute the [`/system/routerboard/upgrade`](/docs/cli-reference/system/routerboard/upgrade) command in CLI, followed by a reboot. Alternatively, navigate to the GUI System → RouterBOARD menu and select the "Upgrade" button, then reboot the device.
+On RouterBOARD devices, it is strongly recommended to upgrade the bootloader after upgrading RouterOS. To upgrade the bootloader, execute the [`/system/routerboard/upgrade`](/docs/getting-started/installation-and-upgrade/upgrade) command in CLI, followed by a reboot. Alternatively, navigate to the GUI System → RouterBOARD menu and select the "Upgrade" button, then reboot the device.
 
 **Warning:** RouterOS cannot be upgraded through a serial cable. Only [RouterBOOT](/docs/getting-started/installation-and-upgrade/routerboot#simple-upgrade) is upgradeable with this method.
 :::
@@ -194,7 +194,7 @@ removed after the reboot.
 
 ## Upgrade several routers from a local source
 
-Routers can download RouterOS packages from another RouterOS router in the local network instead of the MikroTik download server. The router that holds the packages is the package source. The other routers log in to it with a user name and password through the WinBox service, and each router downloads the packages of its own architecture. This is configured in [`/system/package/local-update`](../../../cli-reference/system/package/local-update/).
+Routers can download RouterOS packages from another RouterOS router in the local network instead of the MikroTik download server. The router that holds the packages is the package source. The other routers log in to it with a user name and password through the WinBox service, and each router downloads the packages of its own architecture. This is configured in [`/system/package/local-update`](/docs/cli-reference/system/package/local-update).
 
 The example has routers in the LAN 192.168.88.0/24: the main router 192.168.88.1 holds the packages, an optional mirror 192.168.88.2 copies them, and the routers to upgrade use one of the two as their source. The same steps work with any number of routers.
 
@@ -290,4 +290,4 @@ Columns: NAME, VERSION, BUILD-TIME, SIZE
 0 routeros  7.25.2   2026-11-20 11:11:10  20.0MiB
 ```
 
-`refresh` and `download-all` are commands, so a script can run them, for example from the [scheduler](../../../system-information-and-utilities/scheduler/).
+`refresh` and `download-all` are commands, so a script can run them, for example from the [scheduler](/docs/system-information-and-utilities/scheduler).

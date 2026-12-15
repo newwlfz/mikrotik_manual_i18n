@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/openflow"
 title: "openflow"
 source: https://manual.mikrotik.com/docs/cli-reference/openflow
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -34,8 +34,8 @@ Version of the OpenFlow standard to be used.
 , [controller-port] /num [1 .. 65535]
  }
  }">Configuration of the connection to the controller. Supported protocols are **tcp** and **tls**. Example: `tcp/1.2.3.4/6654`.</ArgTableRow>
-<ArgTableRow arg="certificate" typ="enum (none)" unset="1">[Certificate from certificate store](../../authentication-authorization-accounting/certificates/). Used together with the `verify-peer` parameter.</ArgTableRow>
-<ArgTableRow arg="verify-peer" typ="enum (required | none | if-cert-present)" unset="1">Verify peer's identity against the router's [certificate store](../../authentication-authorization-accounting/certificates/).</ArgTableRow>
+<ArgTableRow arg="certificate" typ="enum (none)" unset="1">[Certificate from certificate store](/docs/authentication-authorization-accounting/certificates). Used together with the `verify-peer` parameter.</ArgTableRow>
+<ArgTableRow arg="verify-peer" typ="enum (required | none | if-cert-present)" unset="1">Verify peer's identity against the router's [certificate store](/docs/authentication-authorization-accounting/certificates).</ArgTableRow>
 <ArgTableRow arg="isolate-controllers" typ="bool" unset="1">Whether to isolate the configured controllers from each other.</ArgTableRow>
 </ArgTable>
 

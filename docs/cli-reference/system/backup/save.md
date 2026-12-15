@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/backup/save"
 sidebar_position: 3
 title: "save"
 source: https://manual.mikrotik.com/docs/cli-reference/system/backup/save
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## system/backup/save 
 **Type:** Command
 
-Saves the whole router configuration in a binary [backup file](/docs/getting-started/configuration-management/backup). The backup file appears in the `/file` menu and can be copied off the router.
+Saves the whole router configuration in a binary [backup file](/docs/getting-started/configuration-management). The backup file appears in the `/file` menu and can be copied off the router.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="file">Name of the backup file. The file is saved as `<name>.backup` and appears in the `/file` menu.</ArgTableRow>

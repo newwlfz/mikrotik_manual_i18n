@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/ospf/interface-template"
 sidebar_position: 3
 title: "interface-template"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/ospf/interface-template
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -39,7 +39,7 @@ The OSPF network type on this interface. If no interface configuration exists, t
 <ArgTableRow arg="transmit-delay" typ="time">Link-state transmit delay is the estimated time it takes to transmit a link-state update packet on the interface. Default: 1s.</ArgTableRow>
 <ArgTableRow arg="hello-interval" typ="time">The interval between **HELLO** packets that the router sends out on this interface. The smaller this interval is, the faster topological changes will be detected, at the cost of more OSPF protocol traffic. This value must be the same for all the routers on a specific network, otherwise, adjacency between them will not form. Default: 10s.</ArgTableRow>
 <ArgTableRow arg="dead-interval" typ="time">Specifies the interval after which a neighbor is declared dead. This interval is advertised in hello packets. This value must be the same for all routers on a specific network, otherwise, adjacency between them will not form. Default: 40s.</ArgTableRow>
-<ArgTableRow arg="priority" typ="num">Router's priority. Used to determine the designated router (DR) and backup designated router (BDR) on broadcast and NBMA networks. The router with the highest priority value takes precedence. The election is not preemptive: a router with a higher priority that comes up later does not take over from the current DR. Priority value 0 means the router is not eligible to become a designated or backup designated router at all, and the interface state shows `dr-other`. See [neighbour relationship](../../../../user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/). Default: 128.</ArgTableRow>
+<ArgTableRow arg="priority" typ="num">Router's priority. Used to determine the designated router (DR) and backup designated router (BDR) on broadcast and NBMA networks. The router with the highest priority value takes precedence. The election is not preemptive: a router with a higher priority that comes up later does not take over from the current DR. Priority value 0 means the router is not eligible to become a designated or backup designated router at all, and the interface state shows `dr-other`. See [neighbour relationship](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship). Default: 128.</ArgTableRow>
 <ArgTableRow arg="cost" typ="num">Interface cost expressed as link state metric. The cost applies to traffic leaving this interface only: changing it on one end changes the metric only for routes in that direction. The cost is fixed and is not derived from the link speed. Default: 1.</ArgTableRow>
 <ArgTableRow arg="passive" typ="switch">If enabled, the router sends no Hello packets on the matching interfaces and forms no adjacency there, but still advertises the interface prefix. The interface state shows `passive`.</ArgTableRow>
 <ArgTableRow arg="auth" typ="enum (simple | md5 | sha1 | sha256 | sha384 | sha512)" unset="1">

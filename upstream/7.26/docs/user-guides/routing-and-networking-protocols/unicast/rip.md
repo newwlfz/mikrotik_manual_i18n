@@ -15,17 +15,17 @@ RIPng ([RFC 2080](https://datatracker.ietf.org/doc/html/rfc2080)) for IPv6. Vers
 
 A RIP configuration has these parts:
 
-- An instance in [`/routing/rip/instance`](../../../../cli-reference/routing/rip/instance/) sets the address
+- An instance in [`/routing/rip/instance`](./docs/cli-reference/routing/rip/instance/) sets the address
   family, the VRF, which routes RIP advertises (`redistribute`, `originate-default`) and the route filters.
-- Interface templates in [`/routing/rip/interface-template`](../../../../cli-reference/routing/rip/interface-template/)
+- Interface templates in [`/routing/rip/interface-template`](./docs/cli-reference/routing/rip/interface-template/)
   select the interfaces RIP runs on and set their mode, cost and authentication.
-- Optional static neighbors in [`/routing/rip/static-neighbor`](../../../../cli-reference/routing/rip/static-neighbor/)
-  and authentication keys in [`/routing/rip/keys`](../../../../cli-reference/routing/rip/keys/).
+- Optional static neighbors in [`/routing/rip/static-neighbor`](./docs/cli-reference/routing/rip/static-neighbor/)
+  and authentication keys in [`/routing/rip/keys`](./docs/cli-reference/routing/rip/keys/).
 
-[`/routing/rip/interface`](../../../../cli-reference/routing/rip/interface/) and
-[`/routing/rip/neighbor`](../../../../cli-reference/routing/rip/neighbor/) show the state.
+[`/routing/rip/interface`](./docs/cli-reference/routing/rip/interface/) and
+[`/routing/rip/neighbor`](./docs/cli-reference/routing/rip/neighbor/) show the state.
 
-On a router with the default firewall, accept RIP (UDP port 520) on the RIP interfaces, see [Allow routing protocols](../../../../firewall-and-quality-of-service/firewall/filter/#allow-routing-protocols).
+On a router with the default firewall, accept RIP (UDP port 520) on the RIP interfaces, see [Allow routing protocols](./docs/firewall-and-quality-of-service/firewall/filter/#allow-routing-protocols).
 For RIPng, accept UDP port 521 in `/ipv6/firewall/filter`.
 
 ## Configure RIP on three routers
@@ -142,7 +142,7 @@ any router on the interface.
 ## Add static neighbors
 
 On a link where multicast does not reach the neighbor, add the neighbor in
-[`/routing/rip/static-neighbor`](../../../../cli-reference/routing/rip/static-neighbor/). The router sends its
+[`/routing/rip/static-neighbor`](./docs/cli-reference/routing/rip/static-neighbor/). The router sends its
 updates to a static neighbor as unicast. Without `mode`, it sends the multicast updates too. With
 `mode=strict`, the router talks only to its static neighbors. On R2:
 
@@ -208,13 +208,13 @@ interface):
  2026-12-01 11:32:45 route,rip,warning instance { 0 IP } message without authentication from 10.0.12.2%*1c
 ```
 
-[`password`](../../../../cli-reference/routing/rip/interface-template/#password) sets plain-text
+[`password`](./docs/cli-reference/routing/rip/interface-template/#password) sets plain-text
 authentication instead: the password is sent unencrypted in every update, so prefer a key chain. When both
 are set, the router uses the key chain.
 
 ## Filter RIP routes
 
-RIP uses [routing filters](../../route-selection-and-filtering/): `in-filter-chain` of the instance filters
+RIP uses [routing filters](./docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering/): `in-filter-chain` of the instance filters
 the routes received from neighbors, `out-filter-chain` filters the routes RIP advertises. A route that
 reaches the end of a chain without `accept` is rejected. RouterOS has no prefix lists: write the prefixes
 in the filter rules. To accept only the 192.168.0.0/16 networks from R1's neighbors:
@@ -304,4 +304,4 @@ DAr 2001:db8:1::/64  fe80::90e8:17ff:fe7b:46cc%ether2  main                120
   stops advertising it. 5 to 1800 seconds.
 
 All properties are described in the CLI reference, starting from
-[`/routing/rip/instance`](../../../../cli-reference/routing/rip/instance/).
+[`/routing/rip/instance`](./docs/cli-reference/routing/rip/instance/).

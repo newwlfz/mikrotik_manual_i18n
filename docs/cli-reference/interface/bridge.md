@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/bridge"
 title: "bridge"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/bridge
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -12,7 +12,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 
 :::warning
 
-Changing certain properties restarts the bridge spanning tree, so non-edge ports can be blocked for a while until the topology is recalculated and packets are dropped in the meantime. Take this into account on production networks. Such properties include [`vlan-filtering`](/docs/cli-reference/interface#vlan-filtering), [`protocol-mode`](/docs/cli-reference/interface#protocol-mode), [`igmp-snooping`](/docs/cli-reference/interface#igmp-snooping), [`fast-forward`](/docs/cli-reference/interface#fast-forward) and others.
+Changing certain properties restarts the bridge spanning tree, so non-edge ports can be blocked for a while until the topology is recalculated and packets are dropped in the meantime. Take this into account on production networks. Such properties include [`vlan-filtering`](/docs/cli-reference/interface/bridge#vlan-filtering), [`protocol-mode`](/docs/cli-reference/interface/bridge#protocol-mode), [`igmp-snooping`](/docs/cli-reference/interface/bridge#igmp-snooping), [`fast-forward`](/docs/cli-reference/interface/bridge#fast-forward) and others.
 
 :::
 

@@ -8,7 +8,7 @@
 **Conditions:** !smips
 **Type:** Directory
 
-EVPN instances. Each entry links a BGP instance to a VNI or a range of VNIs. RouterOS controls the VXLAN interfaces with these VNIs: it adds the VTEPs of the other leaves as dynamic entries and the MAC addresses behind them to the bridge host table. See the [EVPN](../../../../user-guides/routing-and-networking-protocols/unicast/evpn) page for examples.
+EVPN instances. Each entry links a BGP instance to a VNI or a range of VNIs. RouterOS controls the VXLAN interfaces with these VNIs: it adds the VTEPs of the other leaves as dynamic entries and the MAC addresses behind them to the bridge host table. See the [EVPN](./docs/user-guides/routing-and-networking-protocols/unicast/evpn/) page for examples.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The EVPN entry is disabled.</ArgTableRow>

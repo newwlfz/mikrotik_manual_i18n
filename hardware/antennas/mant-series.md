@@ -2,7 +2,7 @@
 title: "mANT series"
 slug: /mant-series
 source: https://manual.mikrotik.com/hardware/mant-series
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/mant-series-df9ad6870463f468b62db035d32bdc35.pdf" target="_blank" rel="noopener">PDF file</a>.
@@ -35,8 +35,8 @@ The mANT is a dual-polarization sector antenna with two RP-SMA connectors and a 
 - Unscrew the lid screw by hand and open the cover;
 - Connect the cables to the RP-SMA connectors of the antenna;
 - Make sure the device is powered off, then connect the cables to the device;
-- Mount and secure the assembly, see [Mounting](#mounting);
-- Ground the antenna, see [Grounding](#grounding);
+- Mount and secure the assembly, see [Mounting](./hardware/mant-series/#mounting);
+- Ground the antenna, see [Grounding](./hardware/mant-series/#grounding);
 - Secure the cables to the mast so their weight does not pull on the connectors.
 
 ## Mounting

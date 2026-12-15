@@ -4,8 +4,8 @@
   "local_path": "storage/nvme-over-tcp.md",
   "source_url": "https://manual.mikrotik.com/docs/storage/nvme-over-tcp.md",
   "html_url": "https://manual.mikrotik.com/docs/storage/nvme-over-tcp",
-  "md_sha256": "7464973b2d64288ca9b2129732a8b6943211caf6f93d9feda0702669f4b53f75",
-  "html_sha256": "ec74516b8d99c3ad5bf83808e9f309daaf58bfcfcf9f35944a4e64a342f4cb26",
+  "md_sha256": "5b9553dad0e3769ca1e2278211a8e28a3f842b81efc5d1c89e7812c8003d4138",
+  "html_sha256": "0f9eac658fdbbbb57be95f4155a8e389f34e467a5784c330df276fac81fdbbbd",
   "body": {
     "html": {
       "lists": 4,

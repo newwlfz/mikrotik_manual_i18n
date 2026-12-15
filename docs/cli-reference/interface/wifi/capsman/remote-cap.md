@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/wifi/capsman/remote-cap"
 title: "remote-cap"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/capsman/remote-cap
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/wifi/capsman/remote-cap 
 **Type:** Directory
 
-CAPs connected to this CAPsMAN. See [WiFi CAPsMAN](../../../../../wireless/wifi/capsman/).
+CAPs connected to this CAPsMAN. See [WiFi CAPsMAN](/docs/cli-reference/interface/wireless).
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="address" typ="address (flags=46mi)">Address the CAP connected from: an IP address, or a MAC address and interface for a Layer 2 connection.</ArgTableRow>

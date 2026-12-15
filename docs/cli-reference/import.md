@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/import"
 sidebar_position: 14
 title: "import"
 source: https://manual.mikrotik.com/docs/cli-reference/import
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## import 
 **Type:** Command
 
-Runs a script file (`.rsc`) line by line, for example a configuration made with `export`. The import adds to the existing configuration and stops at the first line that fails; the lines before it stay applied. See [Configuration Management](../../getting-started/configuration-management/#import-a-configuration).
+Runs a script file (`.rsc`) line by line, for example a configuration made with `export`. The import adds to the existing configuration and stops at the first line that fails; the lines before it stay applied. See [Configuration Management](/docs/getting-started/configuration-management#import-a-configuration).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="file-name" typ="file">Script file to run.</ArgTableRow>

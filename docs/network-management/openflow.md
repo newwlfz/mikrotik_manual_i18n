@@ -7,7 +7,7 @@ tags:
   - 'openflow'
   - 'sdn'
 source: https://manual.mikrotik.com/docs/network-management/openflow
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 RouterOS supports OpenFlow [1.0](https://opennetworking.org/wp-content/uploads/2013/04/openflow-spec-v1.0.0.pdf) and [1.3](https://opennetworking.org/wp-content/uploads/2014/10/openflow-spec-v1.3.0.pdf), which allow communication between the OpenFlow controller and the OpenFlow agent.
@@ -22,12 +22,12 @@ RouterOS supports OpenFlow fast path in simple setups where "goto table" flows a
 
 OpenFlow overrides regular packet processing. Packets received on interfaces that are OpenFlow switch ports do not pass through the regular networking stack unless the OpenFlow controller sets up flows that enable this; for example, an IP address on such a port does not answer. Be careful not to disable access to the device when configuring OpenFlow: manage the router and reach the controller through a port that is not an OpenFlow port.
 
-OpenFlow support is in the `openflow` extra package (see [Packages](../../getting-started/installation-and-upgrade/packages/)).
+OpenFlow support is in the `openflow` extra package (see [Packages](/docs/getting-started/installation-and-upgrade/packages)).
 
 When the connection to the controller is lost, the router keeps the installed flows and forwards by
 them; it does not fall back to regular forwarding. The router connects to the controllers in
 `controllers`, or listens on `passive-port` for a controller to connect; TLS connections use
-`certificate` and `verify-peer` (see the [CLI reference](../../cli-reference/openflow/)).
+`certificate` and `verify-peer` (see the [CLI reference](/docs/network-management/openflow)).
 
 ## Supported basic capabilities
 

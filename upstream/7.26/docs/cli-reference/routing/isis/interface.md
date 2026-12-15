@@ -7,7 +7,7 @@
 ## routing/isis/interface 
 **Type:** Directory
 
-Interfaces that IS-IS runs on, created from [`/routing/isis/interface-template`](../interface-template/), with the link type, timers and metrics in use. Read-only.
+Interfaces that IS-IS runs on, created from [`/routing/isis/interface-template`](./docs/cli-reference/routing/isis/interface-template/), with the link type, timers and metrics in use. Read-only.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>

@@ -8,7 +8,7 @@ A proxy accepts a request from a client and connects to the server on the client
 
 | Proxy | Menu | Clients | Servers | Use it to |
 | :-- | :-- | :-- | :-- | :-- |
-| [Web proxy](web-proxy/) | `/ip/proxy` | On your network | On the internet | Filter and cache the web requests of your users, or send them through another proxy. |
-| [Reverse proxy](reverse-proxy/) | `/ip/reverse-proxy` | On the internet | Behind the router | Make web servers behind the router reachable over HTTPS by host name. |
+| [Web proxy](./docs/network-management/proxy/web-proxy/) | `/ip/proxy` | On your network | On the internet | Filter and cache the web requests of your users, or send them through another proxy. |
+| [Reverse proxy](./docs/network-management/proxy/reverse-proxy/) | `/ip/reverse-proxy` | On the internet | Behind the router | Make web servers behind the router reachable over HTTPS by host name. |
 
-For applications other than web browsers, RouterOS also has a [SOCKS proxy](../socks/) in `/ip/socks`.
+For applications other than web browsers, RouterOS also has a [SOCKS proxy](./docs/network-management/socks/) in `/ip/socks`.

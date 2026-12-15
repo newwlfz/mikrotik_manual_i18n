@@ -7,7 +7,7 @@
 ## interface/wifi/spectral-scan 
 **Type:** Command
 
-Monitors the spectrum on the frequencies of a Wi-Fi interface and plots it in the console, one line per spectrogram bucket. Takes the interface as the first argument, and `duration`, `interval` and `freeze-frame-interval`. It shares its data source and most parameters with `spectral-history`. It needs the `spectral` capability in `hw-caps` of the radio, which wifi-qcom radios have. wifi-qcom-be radios report "spectral not supported", and wifi-qcom-ac and wifi-mediatek radios do not support it either. See [WiFi](../../../../wireless/wifi/).
+Monitors the spectrum on the frequencies of a Wi-Fi interface and plots it in the console, one line per spectrogram bucket. Takes the interface as the first argument, and `duration`, `interval` and `freeze-frame-interval`. It shares its data source and most parameters with `spectral-history`. It needs the `spectral` capability in `hw-caps` of the radio, which wifi-qcom radios have. wifi-qcom-be radios report "spectral not supported", and wifi-qcom-ac and wifi-mediatek radios do not support it either. See [WiFi](./docs/wireless/wifi/).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="resolution" typ="enum (312khz | 625khz | 1.25mhz | 2.5mhz | 5mhz | 10mhz | 20mhz | 40mhz | 80mhz) { 312khz:312, 625khz:625, 1.25mhz:1250, 2.5mhz:2500, 5mhz:5000, 10mhz:10000, 20mhz:20000, 40mhz:40000, 80mhz:80000 }">Frequency step of the scan.</ArgTableRow>

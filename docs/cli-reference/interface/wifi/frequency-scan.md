@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/frequency-scan"
 sidebar_position: 12
 title: "frequency-scan"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/frequency-scan
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/wifi/frequency-scan 
 **Type:** Command
 
-Measures RF conditions on the channels of an interface: the number of networks, the load, the noise floor and the signal range per channel, to find less crowded frequencies. Takes the interface as the first argument, and `duration` and `freeze-frame-interval` (default 1s) like other monitoring commands. The scan disconnects all clients of the interface, or disconnects a station from its AP. See [WiFi](../../../../wireless/wifi/).
+Measures RF conditions on the channels of an interface: the number of networks, the load, the noise floor and the signal range per channel, to find less crowded frequencies. Takes the interface as the first argument, and `duration` and `freeze-frame-interval` (default 1s) like other monitoring commands. The scan disconnects all clients of the interface, or disconnects a station from its AP. See [WiFi](/docs/cli-reference/interface/wireless).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="R" typ="radar">radar</ArgTableRow>

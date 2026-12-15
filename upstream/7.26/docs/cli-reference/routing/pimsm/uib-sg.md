@@ -8,7 +8,7 @@
 **Conditions:** !smips
 **Type:** Directory
 
-Source-specific (S,G) entries: the sources that send to a group, and the (S,G) joins of IGMPv3/MLDv2 receivers. Read-only. See the [PIM-SM](../../../../user-guides/routing-and-networking-protocols/multicast/pim-sm/) page.
+Source-specific (S,G) entries: the sources that send to a group, and the (S,G) joins of IGMPv3/MLDv2 receivers. Read-only. See the [PIM-SM](./docs/user-guides/routing-and-networking-protocols/multicast/pim-sm/) page.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="K" typ="keepalive">keepalive</ArgTableRow>

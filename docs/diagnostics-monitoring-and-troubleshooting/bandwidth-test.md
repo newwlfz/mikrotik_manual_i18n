@@ -9,7 +9,7 @@ tags:
   - 'tcp'
   - 'udp'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 The bandwidth test measures the throughput between two MikroTik routers. The client (`/tool/bandwidth-test`) on one router connects to the bandwidth test server (`/tool/bandwidth-server`) of the other router, sends or receives TCP or UDP traffic, and shows the rate every second. Use it to check a wireless or WAN link, or to find the bottleneck on a path.
@@ -36,7 +36,7 @@ On the router that runs the server:
          allowed-addresses6:
   ```
 
-- [Device mode](../../system-information-and-utilities/device-mode/) allows the bandwidth test, on the server and on the client: `/system/device-mode/print` shows `bandwidth-test: yes`. Most routers that come with a factory device mode use the `home` or `basic` mode, which turn it off (CCR and 1100 series routers come in `advanced`). Turning it on needs physical access to the router, so check it before you install a router at a remote site.
+- [Device mode](/docs/system-information-and-utilities/device-mode) allows the bandwidth test, on the server and on the client: `/system/device-mode/print` shows `bandwidth-test: yes`. Most routers that come with a factory device mode use the `home` or `basic` mode, which turn it off (CCR and 1100 series routers come in `advanced`). Turning it on needs physical access to the router, so check it before you install a router at a remote site.
 - A user on the server for the client to log in with, in a group with both the `test` and the `winbox` policy; the server checks both. The default `read` and `full` groups have both, so an existing administrator works too. A group with only these two policies is enough:
 
   ```ros
@@ -214,4 +214,4 @@ The client opens a TCP connection to port 2000 of the server (the `btest` servic
 
 `local-udp-tx-size` and `remote-udp-tx-size` set the IP packet size: 1500 bytes is 1472 bytes of UDP data. The UDP rate counts the IP packets, the TCP rate the TCP data. Interface counters also include the Ethernet header, so they show slightly more than the test.
 
-For all parameters, see the [`/tool/bandwidth-test`](../../cli-reference/tool/bandwidth-test/), [`/tool/bandwidth-server`](../../cli-reference/tool/bandwidth-server/) and [`/tool/bandwidth-server/session`](../../cli-reference/tool/bandwidth-server/session/) CLI reference.
+For all parameters, see the [`/tool/bandwidth-test`](/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test), [`/tool/bandwidth-server`](/docs/cli-reference/tool/bandwidth-server) and [`/tool/bandwidth-server/session`](/docs/cli-reference/tool/bandwidth-server/session) CLI reference.

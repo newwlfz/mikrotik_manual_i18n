@@ -7,7 +7,7 @@ tags:
   - 'igmp'
   - 'pim'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/multicast
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 RouterOS forwards IP multicast between networks in two ways, and it can act as a multicast receiver for tests:
@@ -19,6 +19,6 @@ RouterOS forwards IP multicast between networks in two ways, and it can act as a
 | Make an interface join multicast groups (IGMP and MLD), to test routing or snooping | [Group Management Protocol](/docs/user-guides/routing-and-networking-protocols/multicast/group-management-protocol) | `/routing/gmp` |
 
 Inside one Layer 2 network, multicast needs no routing. To limit it to the bridge ports with receivers, see
-[IGMP/MLD snooping](../../../bridging-and-switching/user-guides/bridge-igmp-mld-snooping).
+[IGMP/MLD snooping](/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping).
 
 <DocCardList />

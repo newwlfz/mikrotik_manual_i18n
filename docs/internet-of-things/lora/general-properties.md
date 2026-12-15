@@ -8,7 +8,7 @@ tags:
   - 'iot-package'
   - 'sub-menu'
 source: https://manual.mikrotik.com/docs/internet-of-things/lora/general-properties
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Every RouterBOARD with a miniPCI-e slot which supports LTE modems can also be used as a LoRaWAN gateway by installing an **R11e-LR8** or **R11e-LR9** card. Both UDP and LNS (starting with **v7.12rc1** testing version) protocols are supported.

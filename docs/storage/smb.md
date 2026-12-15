@@ -6,10 +6,10 @@ description: 'RouterOS includes a built-in SMB server for file sharing over SMB/
 tags:
   - 'smb'
 source: https://manual.mikrotik.com/docs/storage/smb
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
-RouterOS includes an **SMB server** for sharing folders of the router with network clients, and an **SMB client** that mounts remote SMB shares as disks. Both are part of the base system; the [Storage package](/docs) is not needed.
+RouterOS includes an **SMB server** for sharing folders of the router with network clients, and an **SMB client** that mounts remote SMB shares as disks. Both are part of the base system; the [Storage package](/docs/storage) is not needed.
 
 ## SMB server
 
@@ -23,19 +23,19 @@ RouterOS only supports SMB2.1, SMB3.0, and SMB3.1.1. SMB1 is not supported due t
 SMB is not supported on SMIPS devices.
 :::
 
-The server starts on its own once the first share is added (`enabled=auto` is the default; see [`/ip/smb`](../../cli-reference/ip/smb/) for the settings), it can also be limited to specific interfaces and renamed.
+The server starts on its own once the first share is added (`enabled=auto` is the default; see [`/ip/smb`](/docs/storage/smb) for the settings), it can also be limited to specific interfaces and renamed.
 
 ### Shares
 
 **Sub-menu:** `/ip/smb/shares`
 
-[`/ip/smb/shares`](../../cli-reference/ip/smb/shares/) configures the share names and directories accessible over SMB. If the directory provided in the configuration does not exist, it will be created automatically. Access can be limited per share with `valid-users` / `invalid-users`, enforced encryption with `require-encryption` (recommended for macOS clients), and read-only access with `read-only`.
+[`/ip/smb/shares`](/docs/cli-reference/ip/smb/shares) configures the share names and directories accessible over SMB. If the directory provided in the configuration does not exist, it will be created automatically. Access can be limited per share with `valid-users` / `invalid-users`, enforced encryption with `require-encryption` (recommended for macOS clients), and read-only access with `read-only`.
 
 ### Users
 
 **Sub-menu:** `/ip/smb/users`
 
-[`/ip/smb/users`](../../cli-reference/ip/smb/users/) sets up the users that can access the router's SMB shares. Each user has a name, a password, and a `read-only` restriction (default: yes) that applies across all shares. A default `guest` user is created automatically; it has read-only access to the shares without a password. Disable it unless anyone in the network may read the shares.
+[`/ip/smb/users`](/docs/cli-reference/ip/smb/users) sets up the users that can access the router's SMB shares. Each user has a name, a password, and a `read-only` restriction (default: yes) that applies across all shares. A default `guest` user is created automatically; it has read-only access to the shares without a password. Disable it unless anyone in the network may read the shares.
 
 ### Example
 

@@ -8,7 +8,7 @@
 **Package:** wireless-rep
 **Type:** Directory
 
-Rules that a station checks when it chooses an access point, and that an access point checks before it sets up a WDS link. See [Connect list](../../../../wireless/abgn/wireless-interface/).
+Rules that a station checks when it chooses an access point, and that an access point checks before it sets up a WDS link. See [Connect list](./docs/wireless/abgn/wireless-interface/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>

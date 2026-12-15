@@ -319,7 +319,7 @@ You can add a new whitelist entry with the command:
 | **address** (*MAC address*; Default: ) | Advertiser's address |
 | **address-type** (*any \| public \| random*; Default:) | Advertiser's address type |
 | **comment**(*string*; Default: ) | Short description of the whitelisted entry |
-| **copy-from** | An option to copy an entry - for more information check the [console commands](../../developer-guides/scripting/index.md#common-commands) |
+| **copy-from** | An option to copy an entry - for more information check the [console commands](./docs/developer-guides/scripting.md#common-commands) |
 | **device** (*bt1*; Default: ) | Select the Bluetooth interface/chip name |
 | **disabled** (*yes \| no*; Default: ) | An option to disable or to enable the entry |
 

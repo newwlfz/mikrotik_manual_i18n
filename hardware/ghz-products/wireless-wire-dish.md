@@ -2,7 +2,7 @@
 title: "Wireless Wire Dish"
 slug: /wireless-wire-dish
 source: https://manual.mikrotik.com/hardware/wireless-wire-dish
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/wireless-wire-dish-0b7f9054624012522cbc79e78af307a1.pdf" target="_blank" rel="noopener">PDF file</a>.
@@ -90,7 +90,7 @@ Maximum power consumption 5 W.
 
 Full RouterOS documentation is located here: https://mt.lv/help Devices included in the Wireless Wire dish kit have been preconfigured with 60GHz and Ethernet interfaces in bridge mode. Another configuration has to be applied according to the documentation manual linked above.
 Connect each of the Wireless Wire dish devices to your network using an Ethernet cable. To be able to communicate between these networks, devices have to be pointed at each other and be in direct line of sight. Once connected the devices will automatically bridge both networks.
-Please get yourself familiar with additional information on the [W60G interface](/docs/wireless/w60g/).
+Please get yourself familiar with additional information on the [W60G interface](./docs/wireless/w60g/).
 Access devices by Ethernet cable, using the MikroTik WinBox utility. WinBox should be used to connect to the default IP address of 192.168.88.2 for the master device and 192.168.88.3 for the slave device. Username for login is admin and password is printed on the label that can be found inside the device cover.
 For recovery purposes, it is possible to boot the device for reinstallation, see section .
 

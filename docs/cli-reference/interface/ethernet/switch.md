@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/ethernet/switch"
 title: "switch"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -104,7 +104,7 @@ Global parameters for switches with Marwell Prestera chips.
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string"></ArgTableRow>
 <ArgTableRow arg="mirror-source" typ="iface_enum { none:0 }" syscap="switch-mirror1">Selects a single mirroring source port. Ingress and egress traffic will be sent to the `mirror-target` port. Note that the `mirror-target` port has to belong to the same switch.</ArgTableRow>
-<ArgTableRow arg="mirror-target" typ="iface_enum { none:0, cpu:0xffffffff }" syscap="switch-mirror-prestera">Selects a single mirroring target port. Mirrored packets from [`mirror-egress`](/docs/cli-reference/interface/ethernet/port/port#mirror-egress), [`mirror-ingress`](/docs/cli-reference/interface/ethernet/port/port#mirror-ingress) and [`mirror`](/docs/cli-reference/interface/ethernet/switch/rule#mirror) will be sent to the selected port.</ArgTableRow>
+<ArgTableRow arg="mirror-target" typ="iface_enum { none:0, cpu:0xffffffff }" syscap="switch-mirror-prestera">Selects a single mirroring target port. Mirrored packets from [`mirror-egress`](/docs/cli-reference/interface/ethernet/docs/cli-reference/interface/ethernet/switch/port#mirror-egress), [`mirror-ingress`](/docs/cli-reference/interface/ethernet/docs/cli-reference/interface/ethernet/switch/port#mirror-ingress) and [`mirror`](/docs/cli-reference/interface/ethernet/switch/rule#mirror) will be sent to the selected port.</ArgTableRow>
 <ArgTableRow arg="mirror-egress-target" typ="enum (none) { none:0 }" syscap="switch-mv88e6xxx">Selects a single mirroring egress target port. Mirrored packets from `mirror-egress` (see the property in the port menu) will be sent to the selected port.</ArgTableRow>
 <ArgTableRow arg="rspan" typ="bool" syscap="switch-mirror-prestera">Enables the Remote Switch Port Analyzer (RSPAN) feature on `mirror-target`. Traffic marked for ingress or egress mirroring is carried over a specified remote analyzer VLAN - `rspan-egress-vlan-id` and `rspan-ingress-vlan-id`.</ArgTableRow>
 <ArgTableRow arg="rspan-ingress-vlan-id" typ="num" syscap="switch-mirror-prestera">Selects the VLAN ID for marked ingress traffic. Only applies when `rspan` is enabled.</ArgTableRow>

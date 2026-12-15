@@ -9,8 +9,8 @@ configured group, the router sends membership reports out of the interface the w
 IPv4 groups and Multicast Listener Discovery (MLD) reports for IPv6 groups. It answers the queries of the multicast
 router on the network and leaves the group when you disable or remove the entry.
 
-Use it to test multicast routing ([PIM-SM](../pim-sm/) or the [IGMP proxy](../igmp-proxy/)) and
-[IGMP/MLD snooping](../../../../bridging-and-switching/user-guides/bridge-igmp-mld-snooping/) without a dedicated IGMP or
+Use it to test multicast routing ([PIM-SM](./docs/user-guides/routing-and-networking-protocols/multicast/pim-sm/) or the [IGMP proxy](./docs/user-guides/routing-and-networking-protocols/multicast/igmp-proxy/)) and
+[IGMP/MLD snooping](./docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping/) without a dedicated IGMP or
 MLD client. GMP supports IGMP versions 1, 2 and 3, and MLD versions 1 and 2.
 
 ## Join a multicast group
@@ -38,8 +38,8 @@ Columns: INSTANCE, GROUP
 ```
 
 Check the other multicast routers and switches on the path for the group in the same way. To see whether multicast data arrives on the interface, use the interface
-statistics, [Torch](../../../../diagnostics-monitoring-and-troubleshooting/torch/) or the
-[Packet Sniffer](../../../../diagnostics-monitoring-and-troubleshooting/packet-sniffer/).
+statistics, [Torch](./docs/diagnostics-monitoring-and-troubleshooting/torch/) or the
+[Packet Sniffer](./docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer/).
 
 ## Join a group from specific sources
 
@@ -100,10 +100,10 @@ receivers:
 
 - Versions: an interface sends IGMPv3 reports for IPv4 groups and MLDv2 reports for IPv6 groups. When it receives an
   IGMPv1, IGMPv2 or MLDv1 query, it falls back to that version and answers in it. For example, behind a RouterOS
-  [IGMP proxy](../igmp-proxy/), which sends IGMPv2 queries, the interface answers with IGMPv2 reports.
+  [IGMP proxy](./docs/user-guides/routing-and-networking-protocols/multicast/igmp-proxy/), which sends IGMPv2 queries, the interface answers with IGMPv2 reports.
 - Join: when you create or enable an entry, the interface sends two unsolicited membership reports for its groups.
 - Queries: the interface answers the general queries of the multicast router with a report for each group.
 - Leave: when you disable or remove an entry, the interface leaves its groups. For an entry without `sources`, the
   IGMPv3 leave is a report that changes the group to include mode with no sources.
 
-For all properties, see [`/routing/gmp`](../../../../cli-reference/routing/gmp/) in the CLI reference.
+For all properties, see [`/routing/gmp`](./docs/cli-reference/routing/gmp/) in the CLI reference.

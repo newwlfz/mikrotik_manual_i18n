@@ -2,7 +2,7 @@
 title: "Chateau 5G R17 ax"
 slug: /chateau-5g-r17-ax
 source: https://manual.mikrotik.com/hardware/chateau-5g-r17-ax
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 ![Chateau 5G R17 ax](/img/58927a682e31d536.jpg)
@@ -180,7 +180,7 @@ By default the device is configured to use the SIM slot. To use the on-board eSI
 
 A single eSIM chip can store multiple eSIM profiles, the maximum profile count depends on the eSIM chip used.
 
-See the [LTE eSIM](/docs/mobile-networking/lte-5g#lte-esim) page for details.
+See the [LTE eSIM](./docs/mobile-networking/lte-5g/#lte-esim) page for details.
 
 ## Reset button
 

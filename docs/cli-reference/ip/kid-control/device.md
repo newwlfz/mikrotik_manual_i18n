@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/kid-control/device"
 title: "device"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/kid-control/device
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/kid-control/device 
 **Type:** Directory
 
-Devices of Kid Control. A device is identified by its MAC address. The list also shows, as dynamic entries, the other devices that the router has seen. See [Kid Control](../../../../firewall-and-quality-of-service/kid-control/).
+Devices of Kid Control. A device is identified by its MAC address. The list also shows, as dynamic entries, the other devices that the router has seen. See [Kid Control](/docs/firewall-and-quality-of-service).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The device entry is disabled.</ArgTableRow>

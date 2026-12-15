@@ -2,7 +2,7 @@
 title: "L23UGSR-5HaxD2HaxD"
 slug: /l23ugsr-5haxd2haxd
 source: https://manual.mikrotik.com/hardware/l23ugsr-5haxd2haxd
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 ![L23UGSR-5HaxD2HaxD](/img/f76c8433138ca7f1.jpg)
@@ -131,7 +131,7 @@ The package includes the following accessories that come with the device:
 
 Please connect and disconnect the antenna, when the device is turned off!
 
-See [Wireless Interface](/docs/wireless/abgn/wireless-interface) for configuration information.
+See [Wireless Interface](./docs/wireless/abgn/wireless-interface/) for configuration information.
 
 ## Compatible Enclosures
 

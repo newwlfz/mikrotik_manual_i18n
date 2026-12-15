@@ -6,7 +6,7 @@ description: 'Set up the local network of a MikroTik router that has no default 
 tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/getting-started/manual-network-setup
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Most MikroTik routers ship with a [default configuration](/docs/getting-started/configuration-management/default-configurations) that already has a bridge, a LAN IP address, a DHCP server and a basic firewall. If you keep the default configuration, skip this page.
@@ -17,7 +17,7 @@ Follow these steps only if your device has **no default configuration**, or if y
 
 1. Leave the internet cable unplugged: the router has no firewall yet. Later, the internet cable goes to the **ether1** port.
 2. Connect your computer to any other **Ethernet** port.
-3. Open WinBox and find the router with neighbor discovery. The [WinBox](../../management-tools/winbox/) page has the details.
+3. Open WinBox and find the router with neighbor discovery. The [WinBox](/docs/management-tools/winbox) page has the details.
 4. Select the MAC address of the router and select **Connect**. Log in as `admin` with the password from the label of the device, as described in [Default Configuration Passwords](/docs/getting-started/configuration-management/default-configuration-passwords).
 
 If the router already has a configuration, start from a completely clean configuration with this command:
@@ -107,12 +107,12 @@ Select lease time
 lease time: 1800s
 ```
 
-At `dns servers`, the setup suggests the DNS servers that the router uses at that moment. Leave the field empty: the DHCP server then gives the clients the DNS servers that the router itself uses, from its [DNS](../../network-management/dns/) settings. After you set up the internet connection, these are usually the DNS servers of your ISP.
+At `dns servers`, the setup suggests the DNS servers that the router uses at that moment. Leave the field empty: the DHCP server then gives the clients the DNS servers that the router itself uses, from its [DNS](/docs/network-management/dns) settings. After you set up the internet connection, these are usually the DNS servers of your ISP.
 
 </TabItem>
 <TabItem value="winbox" label="WinBox / WebFig">
 
-The DHCP server setup is also available in [WinBox](../../management-tools/winbox/) and [WebFig](../../management-tools/webfig/):
+The DHCP server setup is also available in [WinBox](/docs/management-tools/winbox) and [WebFig](/docs/management-tools/webfig):
 
 - Open **IP > DHCP Server**, on the **DHCP** tab.
 - Select <kbd>**DHCP Setup**</kbd> to open the setup dialog.

@@ -10,7 +10,7 @@ tags:
   - 'controller'
   - 'agent'
 source: https://manual.mikrotik.com/docs/wireless/wifi/configuring-easymesh
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 **Package:** `wifi-qcom`, `wifi-qcom-ac`
@@ -24,7 +24,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 
 :::
 
-EasyMesh is a Wi-Fi Alliance standard for managing Wi-Fi APs and wireless extenders from different vendors as one coordinated network. A controller distributes fronthaul (client SSID) and backhaul (agent SSID) settings to managed APs (agents), which bridge their fronthaul interfaces to a wireless or Ethernet backhaul interface via Layer 2, preserving client MAC addresses during client traffic forwarding. The result is one Layer 2 network under a single controller. For all settings, see the [EasyMesh CLI reference](../../../cli-reference/interface/wifi/easymesh/).
+EasyMesh is a Wi-Fi Alliance standard for managing Wi-Fi APs and wireless extenders from different vendors as one coordinated network. A controller distributes fronthaul (client SSID) and backhaul (agent SSID) settings to managed APs (agents), which bridge their fronthaul interfaces to a wireless or Ethernet backhaul interface via Layer 2, preserving client MAC addresses during client traffic forwarding. The result is one Layer 2 network under a single controller. For all settings, see the [EasyMesh CLI reference](/docs/cli-reference/interface/wifi/easymesh).
 
 [CAPsMAN](/docs/wireless/wifi/capsman) provides similar centralized management for MikroTik devices, but it is primarily intended for access points connected to the network with Ethernet. It does not provide the standardized wireless backhaul and WPS onboarding. EasyMesh certification allows a controller to manage certified agents from different vendors. Interoperability still depends on the devices, so test the controller and agent combination before deployment.
 

@@ -6,7 +6,7 @@ description: 'Run DeepSeek V4.1 Flash faster on four NVIDIA DGX Spark units conn
 tags:
   - 'roce'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/spark-ds41f
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 [spark-ds41f](https://github.com/christopherowen/spark-ds41f) is an open-source project that tunes vLLM for DeepSeek V4.1 Flash on DGX Spark units: its own GPU kernels, larger prompt batches, and an RDMA data exchange over both interfaces of each unit's port. On the same four units and switches, it reads long prompts 2.5 to 3 times faster than the server of the [DeepSeek V4.1 Flash walkthrough](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash) and generates text about a fifth faster. It suits a team that wants the most from its units and accepts a more complex setup:
@@ -19,9 +19,9 @@ The project's [setup guide](https://github.com/christopherowen/spark-ds41f/blob/
 
 ## What you need
 
-The four units, the switch and the network settings of the [walkthrough](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash#what-you-need). The units keep the network configuration of the [CRS504](/docs/bridging-and-switching/user-guides#connect-four-units-to-a-crs504-at-100-gbits) or [CRS804](/docs/bridging-and-switching/user-guides#connect-four-units-to-a-crs804-at-200-gbits-with-pfc) example.
+The four units, the switch and the network settings of the [walkthrough](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash#what-you-need). The units keep the network configuration of the [CRS504](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#connect-four-units-to-a-crs504-at-100-gbits) or [CRS804](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#connect-four-units-to-a-crs804-at-200-gbits-with-pfc) example.
 
-spark-ds41f gains most from the CRS804. At 200 Gbit/s it reads long prompts about 13% faster than at 100 Gbit/s, and through the switch it reaches the speed the project publishes for four units on direct cables. While it reads a prompt, every unit sends to all the others at once; the PFC and ECN settings of the CRS804 example carry these bursts without packet loss. [Speed with spark-ds41f](#speed-with-spark-ds41f) has the measurements.
+spark-ds41f gains most from the CRS804. At 200 Gbit/s it reads long prompts about 13% faster than at 100 Gbit/s, and through the switch it reaches the speed the project publishes for four units on direct cables. While it reads a prompt, every unit sends to all the others at once; the PFC and ECN settings of the CRS804 example carry these bursts without packet loss. [Speed with spark-ds41f](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/spark-ds41f#speed-with-spark-ds41f) has the measurements.
 
 ## Configure spark-ds41f for the switch
 
@@ -159,6 +159,6 @@ The following examples use the same tests as the walkthrough's [results](/docs/b
 
 ## Read more
 
-- [NVIDIA DGX Spark clusters](/docs/bridging-and-switching/user-guides): switch and unit configuration
+- [NVIDIA DGX Spark clusters](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark): switch and unit configuration
 - [DeepSeek V4.1 Flash for a small team](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash)
-- [Troubleshoot the network](/docs/bridging-and-switching/user-guides#troubleshoot)
+- [Troubleshoot the network](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#troubleshoot)

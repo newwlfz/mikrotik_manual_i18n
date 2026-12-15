@@ -7,7 +7,7 @@ tags:
   - 'routing'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 A distinctive feature of OSPF is the possibility to divide an AS into multiple routing areas, each with its own set of neighbors. Imagine a large network with 300+ routers and multiple links between them. Whenever a link flaps or some other topology change happens in the network, this change is flooded to all OSPF devices in the network. This results in a heavy load on the network and even downtime because [network convergence](/docs/user-guides/routing-and-networking-protocols/routing-decision) can take some time for such a large network.
@@ -34,7 +34,7 @@ Each area has its own link-state database, consisting of router-LSAs and network
 
 Routing information exchange between areas is essentially a Distance Vector algorithm. To prevent algorithm convergence problems, such as counting to infinity, all areas are required to attach directly to the **backbone area**, creating a simple hub-and-spoke topology. The area-ID of the backbone area is always 0.0.0.0 and cannot be changed. For more information on the routing decision process, see [Routing Decision](/docs/user-guides/routing-and-networking-protocols/routing-decision).
 
-Configure RouterOS areas in the [`/routing/ospf/area`](../../../../../cli-reference/routing/ospf/area/) menu. For example, a configuration of an ABR router with multiple attached areas, one Stub area, and one default area:
+Configure RouterOS areas in the [`/routing/ospf/area`](/docs/cli-reference/routing/ospf/area) menu. For example, a configuration of an ABR router with multiple attached areas, one Stub area, and one default area:
 
 ```ros
 /routing/ospf/area
@@ -43,7 +43,7 @@ add name=stub_area area-id=1.1.1.1 instance=v2inst type=stub
 add name=another_area area-id=2.2.2.2 instance=v2inst type=default
 ```
 
-OSPF can have 5 types of areas, configured by the [`type`](../../../../../cli-reference/routing/ospf/area/#type) parameter. Each area type defines what type of LSAs the area supports:
+OSPF can have 5 types of areas, configured by the [`type`](/docs/cli-reference/routing/ospf/area#type) parameter. Each area type defines what type of LSAs the area supports:
 
 - Standard/default - OSPF packets can be transmitted in this area. It supports types 1, 2, 3, 4, and 5 LSAs.
 - Backbone - As already mentioned, this is the main area where any other area connects. It is basically the same as the standard area but identified with ID 0.0.0.0.
@@ -134,7 +134,7 @@ The stub area has a few restrictions. ASBR routers cannot be internal to the are
 
 This area supports 1, 2, and 3 LSAs.
 
-Consider the previous example with area1 configured as a stub area. R2 and R3 receive no external routes. They still receive the inter-area routes (type 3 LSAs) that R1 advertises from the backbone, and a default route from R1, because R1 sets [`default-cost`](../../../../../cli-reference/routing/ospf/area/#default-cost).
+Consider the previous example with area1 configured as a stub area. R2 and R3 receive no external routes. They still receive the inter-area routes (type 3 LSAs) that R1 advertises from the backbone, and a default route from R1, because R1 sets [`default-cost`](/docs/cli-reference/routing/ospf/area#default-cost).
 
 R1:
 
@@ -172,11 +172,11 @@ add name=area1 area-id=1.1.1.1 type=stub instance=v2inst
 add networks=10.0.3.0/24 area=area1
 ```
 
-Without [`default-cost`](../../../../../cli-reference/routing/ospf/area/#default-cost), the ABR does not originate a default route into the stub area, and the routers in the area have no route to external destinations. Set it on the ABR.
+Without [`default-cost`](/docs/cli-reference/routing/ospf/area#default-cost), the ABR does not originate a default route into the stub area, and the routers in the area have no route to external destinations. Set it on the ABR.
 
 ## Totally stubby area
 
-A totally stubby area is an extension of the stub area. A totally stubby area blocks external routes and summarized (inter-area) routes from going into the area. The area gets its intra-area routes and, when the ABR has `default-cost` set, a default route. A totally stubby area is configured as a stub area with an additional [`no-summaries`](../../../../../cli-reference/routing/ospf/area/#no-summaries) flag. This area supports Type 1, Type 2 LSAs, and Type 3 LSAs with default routes.
+A totally stubby area is an extension of the stub area. A totally stubby area blocks external routes and summarized (inter-area) routes from going into the area. The area gets its intra-area routes and, when the ABR has `default-cost` set, a default route. A totally stubby area is configured as a stub area with an additional [`no-summaries`](/docs/cli-reference/routing/ospf/area#no-summaries) flag. This area supports Type 1, Type 2 LSAs, and Type 3 LSAs with default routes.
 
 ```ros
 /routing/ospf/area
@@ -220,7 +220,7 @@ add networks=10.0.1.0/24 area=area1
 ```
 
 :::info
-Virtual links cannot be used over NSSA areas. When an NSSA has several ABRs, the one with the highest Router ID translates type-7 LSAs into type-5 LSAs. Use the [`nssa-translator`](../../../../../cli-reference/routing/ospf/area/#nssa-translator) parameter to choose the translator.
+Virtual links cannot be used over NSSA areas. When an NSSA has several ABRs, the one with the highest Router ID translates type-7 LSAs into type-5 LSAs. Use the [`nssa-translator`](/docs/cli-reference/routing/ospf/area#nssa-translator) parameter to choose the translator.
 :::
 
 ## External routing information and default route
@@ -236,8 +236,8 @@ Type 1 external paths are always preferred over type 2 external paths. When all 
 
 An ASBR selects the routes it advertises as external routes in the following way:
 
-- [`redistribute`](../../../../../cli-reference/routing/ospf/instance/#redistribute) selects the active routes of the listed types, for example static or connected routes. Without a filter, they are advertised as external type 1 routes with metric 1.
-- [`out-filter-chain`](../../../../../cli-reference/routing/ospf/instance/#out-filter-chain) runs the selected routes through a [routing filter](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering), which can reject them or set the external type (`ospf-ext-type`), metric (`ospf-ext-metric`) and other attributes.
+- [`redistribute`](/docs/cli-reference/routing/ospf/instance#redistribute) selects the active routes of the listed types, for example static or connected routes. Without a filter, they are advertised as external type 1 routes with metric 1.
+- [`out-filter-chain`](/docs/cli-reference/routing/ospf/instance#out-filter-chain) runs the selected routes through a [routing filter](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering), which can reject them or set the external type (`ospf-ext-type`), metric (`ospf-ext-metric`) and other attributes.
 - When `out-filter-chain` is set and `redistribute` is not, the filter gets all active routes of the router, including connected routes such as a management network. Set `redistribute` together with the filter, or make sure the filter accepts only the routes you want to advertise.
 
 The configuration example picks and redistributes all static and RIP routes:
@@ -247,7 +247,7 @@ The configuration example picks and redistributes all static and RIP routes:
 add name=v2inst version=2 router-id=1.2.3.4 redistribute=static,rip
 ```
 
-The default route needs the [`originate-default`](../../../../../cli-reference/routing/ospf/instance/#originate-default) parameter:
+The default route needs the [`originate-default`](/docs/cli-reference/routing/ospf/instance#originate-default) parameter:
 
 ```ros
 /routing/ospf/instance
@@ -261,7 +261,7 @@ The default route follows these rules:
 - With `originate-default=always`, OSPF advertises `0.0.0.0/0`, also when the router has no default route. With `if-installed`, it advertises `0.0.0.0/0` only while the router has an active default route.
 - The default route created by `always` or `if-installed` also goes through `out-filter-chain`. The filter can set its attributes, for example its metric and external type, and a `reject` removes it. A filter that rejects everything it does not explicitly accept also removes the default route, so accept `0.0.0.0/0` in the filter when OSPF should advertise it.
 
-For a complete list of redistribution values, see [`/routing/ospf/instance`](../../../../../cli-reference/routing/ospf/instance/).
+For a complete list of redistribution values, see [`/routing/ospf/instance`](/docs/cli-reference/routing/ospf/instance).
 
 ## Route summarization
 
@@ -273,9 +273,9 @@ Inter-area route summarization works on area boundaries (ABRs). It does not appl
 
 Ranges allow creating only one summary LSA for multiple routes and sending only a single advertisement into adjacent areas, or suppressing advertisements altogether.
 
-If a range is configured with the [`advertise`](../../../../../cli-reference/routing/ospf/area/range/) parameter, a single summary LSA is advertised for each range if the specific area has any routes under the range. Otherwise (when the `advertise` parameter is disabled), no summary LSAs are created and advertised outside area boundaries.
+If a range is configured with the [`advertise`](/docs/cli-reference/routing/ospf/area/range) parameter, a single summary LSA is advertised for each range if the specific area has any routes under the range. Otherwise (when the `advertise` parameter is disabled), no summary LSAs are created and advertised outside area boundaries.
 
-Inter-area route summarization can be configured from the [`/routing/ospf/area/range`](../../../../../cli-reference/routing/ospf/area/range/) menu.
+Inter-area route summarization can be configured from the [`/routing/ospf/area/range`](/docs/cli-reference/routing/ospf/area/range) menu.
 
 Consider two areas, backbone and area1. Area1 has several /24 routes from the 10.0.0.0/16 range, and you do not have to flood the backbone area with each /24 subnet when it can be summarized. On the router connecting area1 with the backbone, you can set up the area range:
 
@@ -284,13 +284,13 @@ Consider two areas, backbone and area1. Area1 has several /24 routes from the 10
 add prefix=10.0.0.0/16 area=area1 advertise=yes cost=10
 ```
 
-See [`/routing/ospf/area/range`](../../../../../cli-reference/routing/ospf/area/range/) for the [`advertise`](../../../../../cli-reference/routing/ospf/area/range/) and [`cost`](../../../../../cli-reference/routing/ospf/area/range/#cost) parameter references.
+See [`/routing/ospf/area/range`](/docs/cli-reference/routing/ospf/area/range) for the [`advertise`](/docs/cli-reference/routing/ospf/area/range) and [`cost`](/docs/cli-reference/routing/ospf/area/range#cost) parameter references.
 
 :::info
 For an active range (one that has at least one OSPF route from the specified area falling under it), a route with the type 'blackhole' is created and installed in the routing table.
 :::
 
-External route summarization can be achieved by using [routing filters](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering). Consider the same example as the previous one, except area1 has redistributed /24 routes from other protocols. To send a single summarized LSA, add a [blackhole route](../../../../../cli-reference/ip/route/) and configure an appropriate [`/routing/filter/rule`](../../../../../cli-reference/routing/filter/rule/) to accept only the summarized route:
+External route summarization can be achieved by using [routing filters](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering). Consider the same example as the previous one, except area1 has redistributed /24 routes from other protocols. To send a single summarized LSA, add a [blackhole route](/docs/cli-reference/ip/route) and configure an appropriate [`/routing/filter/rule`](/docs/cli-reference/routing/filter/rule) to accept only the summarized route:
 
 ```ros
 /ip/route/add dst-address=10.0.0.0/16 blackhole
@@ -331,7 +331,7 @@ An area might not have a physical connection to the backbone. A virtual link pro
 
 Both R1 and R2 are ABRs, and R1 is connected to the backbone area. Area2 will be used as a **transit area**, and R1 is the **entry point** into the backbone area. A virtual link must be configured on both routers.
 
-Add virtual link configuration in the [`/routing/ospf/interface`](../../../../../cli-reference/routing/ospf/interface/) menu. The [`vlink-transit-area`](../../../../../cli-reference/routing/ospf/interface/#vlink-transit-area) and [`vlink-neighbor-id`](../../../../../cli-reference/routing/ospf/interface/#vlink-neighbor-id) parameters must be configured on both routers. The configuration based on the diagram is as follows (R1 has Router ID 1.1.1.1, R2 has 2.2.2.2, and both have `area2` configured):
+Add virtual link configuration in the [`/routing/ospf/interface`](/docs/cli-reference/routing/ospf/interface) menu. The [`vlink-transit-area`](/docs/cli-reference/routing/ospf/interface#vlink-transit-area) and [`vlink-neighbor-id`](/docs/cli-reference/routing/ospf/interface#vlink-neighbor-id) parameters must be configured on both routers. The configuration based on the diagram is as follows (R1 has Router ID 1.1.1.1, R2 has 2.2.2.2, and both have `area2` configured):
 
 R1:
 

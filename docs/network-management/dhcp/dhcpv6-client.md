@@ -7,7 +7,7 @@ tags:
   - 'dhcpv6'
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-client
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 **Sub-menu:** `/ipv6/dhcp-client`
@@ -20,7 +20,7 @@ The DHCPv6 client requests IPv6 configuration from a DHCPv6 server. It is typica
 
 The received DNS servers are used by the router's DNS resolver (`use-peer-dns`). DHCPv6 does not provide a default gateway, but the client can add a default route towards the DHCPv6 server with `add-default-route`.
 
-The client identifies itself with the router's DUID, which the router's DHCPv6 server also uses, and with an identity association identifier (IAID) based on the interface the client runs on. For how DHCPv6 differs from DHCP for IPv4, see [DHCP concepts](/docs/network-management).
+The client identifies itself with the router's DUID, which the router's DHCPv6 server also uses, and with an identity association identifier (IAID) based on the interface the client runs on. For how DHCPv6 differs from DHCP for IPv4, see [DHCP concepts](/docs/network-management/dhcp).
 
 ## Configuration Examples
 
@@ -145,7 +145,7 @@ my-ipv6  2001:db8:0:1::/64  Address  to-clients
 
 ## Properties
 
-All properties, status values and commands of the DHCPv6 client, including the variables a script receives, are described in the [`/ipv6/dhcp-client`](../../../cli-reference/ipv6/dhcp-client/) CLI reference. The following behavior needs more explanation.
+All properties, status values and commands of the DHCPv6 client, including the variables a script receives, are described in the [`/ipv6/dhcp-client`](/docs/cli-reference/ipv6/dhcp-client) CLI reference. The following behavior needs more explanation.
 
 ### Request more options
 

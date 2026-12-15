@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ipv6/dhcp-server/option"
 title: "option"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-server/option
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ipv6/dhcp-server/option 
 **Type:** Directory
 
-Additional options the DHCPv6 server can send, assigned with `dhcp-option` to a server or a binding, or grouped in option sets. For details, see [DHCPv6 Server](../../../../network-management/dhcp/dhcpv6-server/).
+Additional options the DHCPv6 server can send, assigned with `dhcp-option` to a server or a binding, or grouped in option sets. For details, see [DHCPv6 Server](/docs/network-management/dhcp/dhcpv6-server).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string" mandatory="1">Name of the option, used where options are assigned.</ArgTableRow>

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/dhcp-server/config"
 sidebar_position: 2
 title: "config"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/config
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/dhcp-server/config 
 **Type:** Settings Directory
 
-Settings shared by all DHCP servers: how often leases are saved, and RADIUS accounting. For details, see [DHCP Server](../../../../network-management/dhcp/server/).
+Settings shared by all DHCP servers: how often leases are saved, and RADIUS accounting. For details, see [DHCP Server](/docs/cli-reference/ip/dhcp-server/docs/network-management/dhcp/server).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="store-leases-disk" typ="alt { symbolic-names: enum (immediately | never) { immediately:0, never:0xffffffff }

@@ -4,7 +4,7 @@
 
 # VPLS
 
-A Virtual Private LAN Service (VPLS) interface is a tunnel interface, like an [EoIP](../../../../virtual-private-networks/eoip)
+A Virtual Private LAN Service (VPLS) interface is a tunnel interface, like an [EoIP](./docs/virtual-private-networks/eoip/)
 interface, that forwards a transparent Ethernet segment between customer sites over an MPLS network. Each
 VPLS interface is one pseudowire to one remote router. A bridge on each provider edge (PE) router connects the
 customer port with the pseudowires to the other sites.
@@ -18,7 +18,7 @@ RouterOS implements these VPLS features:
 - VPLS LDP signaling ([RFC 4762](https://www.rfc-editor.org/rfc/rfc4762)).
 - Cisco-style static VPLS pseudowires ([RFC 4447](https://www.rfc-editor.org/rfc/rfc4447) FEC type 0x80).
 - VPLS pseudowire fragmentation and reassembly ([RFC 4623](https://www.rfc-editor.org/rfc/rfc4623)), see
-  [Control word](./control-word).
+  [Control word](./docs/user-guides/routing-and-networking-protocols/mpls/vpls/control-word/).
 - VPLS MP-BGP autodiscovery and signaling ([RFC 4761](https://www.rfc-editor.org/rfc/rfc4761)).
 - Cisco VPLS BGP-based autodiscovery
   ([draft-ietf-l2vpn-signaling-08](https://datatracker.ietf.org/doc/html/draft-ietf-l2vpn-signaling-08)).
@@ -28,15 +28,15 @@ RouterOS implements these VPLS features:
 
 To carry VPLS traffic, the backbone runs a label distribution method: LDP, RSVP-TE or static label bindings.
 A VPLS interface is running only when the router has a label for the transport address of the remote router.
-See the prerequisites for [LDP](../ldp) (loopback addresses and IP routing) and for
-[traffic engineering](../traffic-eng).
+See the prerequisites for [LDP](./docs/user-guides/routing-and-networking-protocols/mpls/ldp/) (loopback addresses and IP routing) and for
+[traffic engineering](./docs/user-guides/routing-and-networking-protocols/mpls/traffic-eng/).
 
 If you use BGP for VPLS discovery and signaling, the PE routers run iBGP between their loopback addresses,
 preferably with route reflectors.
 
 ## Example setup
 
-The example uses the LDP network from the [LDP example](../ldp): four routers in a chain, loopback addresses
+The example uses the LDP network from the [LDP example](./docs/user-guides/routing-and-networking-protocols/mpls/ldp/): four routers in a chain, loopback addresses
 10.255.255.1 to 10.255.255.4, and LDP on the links between the routers. The advertise filters of that example
 can stay: the pseudowires use the loopback addresses.
 
@@ -52,7 +52,7 @@ customer's bridge directly with the `bridge` parameter.
 Customer A has three sites, so each of its PE routers has a pseudowire to the two others (a full mesh). The
 same `bridge-horizon` value on the pseudowires stops the bridge from forwarding frames from one pseudowire to
 another, which prevents loops between the three sites. See
-[bridge split horizon](../../../../bridging-and-switching/user-guides/layer2-misconfiguration#bridge-split-horizon-usage).
+[bridge split horizon](./docs/bridging-and-switching/user-guides/layer2-misconfiguration/#bridge-split-horizon-usage).
 
 R2:
 
@@ -182,7 +182,7 @@ From R2:
    max-rtt=1ms449us
 ```
 
-The [control word](./control-word) page continues with these addresses.
+The [control word](./docs/user-guides/routing-and-networking-protocols/mpls/vpls/control-word/) page continues with these addresses.
 
 ### BGP-signalled VPLS
 
@@ -190,7 +190,7 @@ With BGP signaling, the PE routers find each other: each router advertises its V
 target, and creates a dynamic VPLS interface for each remote router that advertises a matching route target.
 Each PE router of the VPLS has its own `site-id`. The `rd` (route distinguisher) separates the
 advertisements of different VPLS instances: use a unique one for each VPLS. See
-[route distinguisher and route target](../../route-distinguisher-and-route-target).
+[route distinguisher and route target](./docs/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target/).
 
 The following configuration replaces the LDP-signalled pseudowires of customer A. First remove them on R2,
 R3 and R4:
@@ -289,7 +289,7 @@ Columns: NAME, PEER, VPLS-ID, BGP-VPLS
 ```
 
 All VPLS parameters are described in the CLI reference for
-[`/interface/vpls`](../../../../cli-reference/interface/vpls/) and
-[`/routing/bgp/vpls`](../../../../cli-reference/routing/bgp/vpls).
+[`/interface/vpls`](./docs/cli-reference/interface/vpls/) and
+[`/routing/bgp/vpls`](./docs/cli-reference/routing/bgp/vpls/).
 
 <DocCardList />

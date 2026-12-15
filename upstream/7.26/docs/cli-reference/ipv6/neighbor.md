@@ -9,7 +9,7 @@
 
 List of all discovered nodes by the IPv6 [Neighbor Discovery](https://tools.ietf.org/html/rfc4861) protocol, or nodes added manually by configuration.
 
-The default maximum number of neighbor entries depends on installed RAM. Adjust it with `/ipv6/settings/set max-neighbor-entries=x`. See [IPv6 Settings](./settings.md) for details.
+The default maximum number of neighbor entries depends on installed RAM. Adjust it with `/ipv6/settings/set max-neighbor-entries=x`. See [IPv6 Settings](./docs/cli-reference/ipv6/settings.md) for details.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

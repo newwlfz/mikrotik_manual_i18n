@@ -2,7 +2,7 @@
 title: "ROSE Data Server"
 slug: /rose-data-server
 source: https://manual.mikrotik.com/hardware/rose-data-server
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/rose-data-server-cfc3682039f5697828ed466251ecc33f.pdf" target="_blank" rel="noopener">PDF file</a>.
@@ -143,13 +143,13 @@ Place the device in a dry and ventilated environment. The device has an IP20 rat
 
 ## Configuration
 
-RouterOS includes many configuration options in addition to what is described in this document. We suggest starting with the [RouterOS documentation](https://mt.lv/help) to get accustomed to the possibilities. In case an IP connection is not available, the **WinBox** tool (https://mt.lv/winbox) can be used to connect to the MAC address of the device from the LAN side. For recovery purposes, it is possible to boot the device from the network, see the [Reset button](#buttons-and-jumpers).
+RouterOS includes many configuration options in addition to what is described in this document. We suggest starting with the [RouterOS documentation](https://mt.lv/help) to get accustomed to the possibilities. In case an IP connection is not available, the **WinBox** tool (https://mt.lv/winbox) can be used to connect to the MAC address of the device from the LAN side. For recovery purposes, it is possible to boot the device from the network, see the [Reset button](./hardware/rose-data-server/#buttons-and-jumpers).
 
 The device is equipped with an RJ45 serial console port, set by default to 115200 bit/s, 8 data bits, 1 stop bit, no parity.
 
-The device comes with a selection of [Containerized apps](/docs/containers/apps/) pre-installed on the internal drive, allowing them to be run out of the box in fully offline setups.
+The device comes with a selection of [Containerized apps](./docs/containers/apps/) pre-installed on the internal drive, allowing them to be run out of the box in fully offline setups.
 
-To use these apps, they must first be enabled. We suggest referring to the [Apps documentation](/docs/containers/apps/).
+To use these apps, they must first be enabled. We suggest referring to the [Apps documentation](./docs/containers/apps/).
 
 ## Pre-installed apps
 
@@ -176,7 +176,7 @@ The SFP ports support the following speeds:
 - 100G QSFP28 supported speeds: 1x 100G; 1x 40G; 4x 25G; 4x 10G; 4x 1G. Not supported: 2x 50G; 1x 50G; 2x 40G.
 - 25G SFP28 supported speeds: 1x 25G; 1x 10G; 1x 2.5G; 1x 1G. Not supported: 1x 5G.
 
-See the [MikroTik wired interface compatibility](/docs/wired-connections/mikrotik-wired-interface-compatibility/) table for supported SFP modules.
+See the [MikroTik wired interface compatibility](./docs/wired-connections/mikrotik-wired-interface-compatibility/) table for supported SFP modules.
 
 ## Specifications
 
@@ -227,7 +227,7 @@ For more information about this product, specification and pictures please visit
 **Reset button**:
 
 - Hold this button during boot time until the USER LED light starts flashing, release the button to reset RouterOS configuration.
-- Hold the Reset button and power on your device (wait until the "USER" LED is blinking then stable "On", and when the "USER" LED is "Off" - release the Reset button) - the device is booting in BOOTP mode to reinstall RouterOS using [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall/). **The MGMT/BOOT Ethernet port is used for the Netinstall process.** See RouterOS documentation about using the Netinstall recovery utility.
+- Hold the Reset button and power on your device (wait until the "USER" LED is blinking then stable "On", and when the "USER" LED is "Off" - release the Reset button) - the device is booting in BOOTP mode to reinstall RouterOS using [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/). **The MGMT/BOOT Ethernet port is used for the Netinstall process.** See RouterOS documentation about using the Netinstall recovery utility.
 
 Regardless of the above option used, the system will load the backup RouterBOOT loader if the button is pressed before power is applied to the device. Release the button before LED begins to flash, to only load backup RouterBOOT without resetting. This is useful for RouterBOOT debugging and recovery.
 

@@ -2,14 +2,14 @@
 title: "Hardware Guides"
 sidebar_position: 1
 source: https://manual.mikrotik.com/hardware/
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 Hardware manuals for MikroTik products — covering ports, slots, buttons, mounting
 options, powering, and specifications. For software configuration and operation,
-see the [RouterOS documentation](/docs/introduction).
+see the [RouterOS documentation](./docs/introduction/).
 
-New to a product? Start with the [Quick Guides](./quick-guides/) for first steps and safety and regulatory information.
+New to a product? Start with the [Quick Guides](./hardware/quick-guides/) for first steps and safety and regulatory information.
 
 ## Browse by category
 

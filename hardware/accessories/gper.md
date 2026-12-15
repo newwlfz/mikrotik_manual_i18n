@@ -2,7 +2,7 @@
 title: "GPeR"
 slug: /gper
 source: https://manual.mikrotik.com/hardware/gper
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/gper-65963f0b650b7c470090a801ba100088.pdf" target="_blank" rel="noopener">PDF file</a>.
@@ -29,7 +29,7 @@ Gigabit Passive Ethernet Repeater. It extends an Ethernet cable by an additional
 
 - Connect your network cable with power to the PoE-in Ethernet port, and extend it through PoE-out;
 - Connect the cable to the next GPeR unit or the other device;
-- Check the final device on the line for PoE compatibility, and use jumpers to manually disable PoE-out if not needed, see [Jumper usage](#jumper-usage).
+- Check the final device on the line for PoE compatibility, and use jumpers to manually disable PoE-out if not needed, see [Jumper usage](./hardware/gper/#jumper-usage).
 
 ## Powering
 

@@ -8,13 +8,13 @@ tags:
   - 'wireless-management'
   - 'dtls'
 source: https://manual.mikrotik.com/docs/wireless/abgn/capsman/ap-controller-capsman
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 **Package:** `wireless`
 
 :::info
-This page covers the CAPsMAN of the `wireless` package (`/caps-man`), for access points with `/interface/wireless`. For access points with the `wifi-qcom` or `wifi-qcom-ac` package (`/interface/wifi`), see [WiFi CAPsMAN](/docs/wireless/abgn/capsman).
+This page covers the CAPsMAN of the `wireless` package (`/caps-man`), for access points with `/interface/wireless`. For access points with the `wifi-qcom` or `wifi-qcom-ac` package (`/interface/wifi`), see [WiFi CAPsMAN](/docs/wireless/wifi).
 :::
 
 CAPsMAN (Controlled Access Point system Manager) manages the Wi-Fi of many access points from one router. The access points are CAPs: they connect to CAPsMAN and need only the settings for that connection. CAPsMAN keeps the Wi-Fi settings, authenticates the clients, and can also forward the client traffic. For a complete setup, see [Wi-Fi for an office with CAPsMAN (wireless package)](/docs/wireless/abgn/capsman/capsman-with-vlans).
@@ -220,6 +220,6 @@ CAPsMAN can upgrade CAPs to its own RouterOS version; it compares only the versi
 ## Related pages
 
 - [Wi-Fi for an office with CAPsMAN (wireless package)](/docs/wireless/abgn/capsman/capsman-with-vlans)
-- [CAPsMAN for the wireless package](/docs/wireless/abgn)
-- [WiFi CAPsMAN](/docs/wireless/abgn/capsman), for `wifi-qcom` and `wifi-qcom-ac` access points.
-- CLI reference: [`/caps-man/manager`](../../../../cli-reference/caps-man/manager/) and the other `/caps-man` menus.
+- [CAPsMAN for the wireless package](/docs/wireless/abgn/capsman/docs/wireless/abgn/capsman)
+- [WiFi CAPsMAN](/docs/wireless/wifi), for `wifi-qcom` and `wifi-qcom-ac` access points.
+- CLI reference: [`/caps-man/manager`](/docs/cli-reference/caps-man/manager) and the other `/caps-man` menus.

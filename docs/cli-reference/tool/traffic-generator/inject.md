@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/traffic-generator/inject"
 sidebar_position: 2
 title: "inject"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/traffic-generator/inject
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------

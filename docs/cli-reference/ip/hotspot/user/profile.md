@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/hotspot/user/profile"
 sidebar_position: 1
 title: "profile"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/user/profile
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/hotspot/user/profile 
 **Type:** Directory
 
-The `/ip/hotspot/user/profile` menu lists the user profiles. A profile holds the settings that users share: the rate limit, the timeouts, the number of devices, the address list, and the login and logout scripts. See the [HotSpot](../../../../../authentication-authorization-accounting/hotspot-captive-portal/) guide.
+The `/ip/hotspot/user/profile` menu lists the user profiles. A profile holds the settings that users share: the rate limit, the timeouts, the number of devices, the address list, and the login and logout scripts. See the [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) guide.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default">The default profile. It cannot be removed.</ArgTableRow>

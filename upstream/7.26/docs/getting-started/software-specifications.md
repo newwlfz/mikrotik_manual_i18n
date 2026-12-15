@@ -6,7 +6,7 @@
 
 This page lists what RouterOS supports: the hardware it runs on, how to install and configure it, and
 its main features by area. Some features depend on the CPU architecture of the router or need an
-extra package; see [Feature support based on architecture](feature-support-based-on-architecture/).
+extra package; see [Feature support based on architecture](./docs/getting-started/software-specifications/feature-support-based-on-architecture/).
 
 ## Hardware Support
 
@@ -25,7 +25,7 @@ RAM and are not based on a MIPS-LE CPU.
 - IDE, SATA, USB or flash storage with at least 64 MB of space.
 - Network cards supported by the Linux kernel.
 
-For the requirements of an x86 installation, see [x86 licensing](../routeros-licensing/x86/).
+For the requirements of an x86 installation, see [x86 licensing](./docs/getting-started/routeros-licensing/x86/).
 
 :::info
 NVMe storage is supported only on the CHR, x86, TILE and MMIPS architectures. Check the brochure or
@@ -39,19 +39,19 @@ configurations, at least 64 MB is recommended.
 
 ## Installation
 
-- [Netinstall](../installation-and-upgrade/netinstall/): full network-based installation from a PXE-
+- [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/): full network-based installation from a PXE-
   or EtherBoot-enabled network card.
-- [CHR](../installation-and-upgrade/install/chr-installation/): RouterOS for virtual machines and cloud
+- [CHR](./docs/getting-started/installation-and-upgrade/install/chr-installation/): RouterOS for virtual machines and cloud
   instances.
-- [x86 installation](../installation-and-upgrade/install/x86-installation/): installation from an
+- [x86 installation](./docs/getting-started/installation-and-upgrade/install/x86-installation/): installation from an
   image written to a CD or USB drive.
 
 ## Configuration
 
 - MAC-based access for the initial configuration.
-- [WinBox](../../management-tools/winbox/): GUI configuration tool for Windows, macOS and Linux.
-- [WebFig](../../management-tools/webfig/): web-based configuration interface.
-- [MikroTik mobile app](../../management-tools/mikrotik-mobile-app/): configuration tool for Android
+- [WinBox](./docs/management-tools/winbox/): GUI configuration tool for Windows, macOS and Linux.
+- [WebFig](./docs/management-tools/webfig/): web-based configuration interface.
+- [MikroTik mobile app](./docs/management-tools/mikrotik-mobile-app/): configuration tool for Android
   and iOS.
 - Command-line interface with integrated scripting, available through a local terminal, the serial
   console, Telnet and SSH.
@@ -59,8 +59,8 @@ configurations, at least 64 MB is recommended.
 
 ## Backup/Restore
 
-- Binary configuration [backup](../configuration-management/backup/): save and load.
-- [Configuration export and import](../configuration-management/#export-the-configuration) in
+- Binary configuration [backup](./docs/getting-started/configuration-management/backup/): save and load.
+- [Configuration export and import](./docs/getting-started/configuration-management/#export-the-configuration) in
   human-readable text format.
 
 ## Firewall
@@ -97,25 +97,25 @@ configurations, at least 64 MB is recommended.
 
 ## VPN
 
-- [IPsec](../../virtual-private-networks/ipsec/): tunnel and transport mode, certificate or PSK, AH and
+- [IPsec](./docs/virtual-private-networks/ipsec/): tunnel and transport mode, certificate or PSK, AH and
   ESP security protocols.
 - IKEv2 support.
 - AES-NI hardware acceleration for IPsec.
-- Point-to-point tunnels: [OpenVPN](../../virtual-private-networks/openvpn/),
-  [PPTP](../../virtual-private-networks/pptp/), [PPPoE](../../virtual-private-networks/pppoe/),
-  [L2TP](../../virtual-private-networks/l2tp/), [SSTP](../../virtual-private-networks/sstp/).
+- Point-to-point tunnels: [OpenVPN](./docs/virtual-private-networks/openvpn/),
+  [PPTP](./docs/virtual-private-networks/pptp/), [PPPoE](./docs/virtual-private-networks/pppoe/),
+  [L2TP](./docs/virtual-private-networks/l2tp/), [SSTP](./docs/virtual-private-networks/sstp/).
 - Advanced PPP features (MLPPP, BCP). BCP is supported on SSTP, PPP, PPTP, L2TP and PPPoE.
-- Simple tunnels ([IPIP](../../virtual-private-networks/ipip/),
-  [EoIP](../../virtual-private-networks/eoip/)) with IPv4 and IPv6 support.
-- [6to4](../../virtual-private-networks/6to4/) tunnels (IPv6 over an IPv4 network).
+- Simple tunnels ([IPIP](./docs/virtual-private-networks/ipip/),
+  [EoIP](./docs/virtual-private-networks/eoip/)) with IPv4 and IPv6 support.
+- [6to4](./docs/virtual-private-networks/6to4/) tunnels (IPv6 over an IPv4 network).
 - VLAN: IEEE 802.1Q virtual LAN and Q-in-Q support.
 - MPLS-based VPNs.
-- [WireGuard](../../virtual-private-networks/wireguard/).
-- [ZeroTier](../../virtual-private-networks/zerotier/) (ARM and ARM64 devices).
+- [WireGuard](./docs/virtual-private-networks/wireguard/).
+- [ZeroTier](./docs/virtual-private-networks/zerotier/) (ARM and ARM64 devices).
 
 ## Wireless
 
-The supported Wi-Fi standards and drivers depend on the device; see [Wireless](../../wireless/).
+The supported Wi-Fi standards and drivers depend on the device; see [Wireless](./docs/wireless/).
 
 - IEEE 802.11a/b/g wireless client and access point.
 - IEEE 802.11n support.

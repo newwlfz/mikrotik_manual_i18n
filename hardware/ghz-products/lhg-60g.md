@@ -2,7 +2,7 @@
 title: "LHG 60G"
 slug: /lhg-60g
 source: https://manual.mikrotik.com/hardware/lhg-60g
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/lhg-60g-d834c6f77e358b33f6d3fd47663765b4.pdf" target="_blank" rel="noopener">PDF file</a>.
@@ -54,7 +54,7 @@ Maximum power consumption 5 W.
 ## Configuration
 
 We recommend clicking the "Check for updates" button and updating your RouterOS software to the latest version to ensure the best performance and stability. RouterOS includes many configuration options in addition to what is described in this document. We suggest starting here to get yourself accustomed to the possibilities: https://mt.lv/help In case the IP connection is not available, the WinBox tool (https://mt.lv/winbox) can be used to connect to the MAC address of the device from the LAN side.
-Please get yourself familiar with additional information on the [W60G interface](/docs/wireless/w60g/).
+Please get yourself familiar with additional information on the [W60G interface](./docs/wireless/w60g/).
 For recovery purposes, it is possible to boot the device for reinstallation, see section .
 
 ## Buttons and jumpers

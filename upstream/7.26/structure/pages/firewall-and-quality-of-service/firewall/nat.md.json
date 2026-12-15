@@ -4,8 +4,8 @@
   "local_path": "firewall-and-quality-of-service/firewall/nat.md",
   "source_url": "https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat.md",
   "html_url": "https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat",
-  "md_sha256": "b23e5592fc127ed0b3c5c788f99fdee6f74ac298d5cdf203f90899397ea2358a",
-  "html_sha256": "3b47b36cca1ce48bda2e0110ebc9fb284e130e35170285bdf5d763537cfbf18e",
+  "md_sha256": "a024180bdf1a57560a461e7b3dd60cce4df3968a13528229f628c000da976b6f",
+  "html_sha256": "e3d27af5a887ac3c191e3dba8fcca9b491c72c7fbb030da93f61b2345dbd5fb7",
   "body": {
     "html": {
       "lists": 8,

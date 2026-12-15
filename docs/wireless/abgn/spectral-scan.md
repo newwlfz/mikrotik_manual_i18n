@@ -8,7 +8,7 @@ tags:
   - 'wireless'
   - 'monitoring'
 source: https://manual.mikrotik.com/docs/wireless/abgn/spectral-scan
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 **Package:** `wireless`
@@ -72,7 +72,7 @@ Each line shows one spectrogram bucket: the frequency, the average power, and a 
 
 ## The Dude
 
-[The Dude](../../../management-tools/dude/) can show a graphical spectral scan of any RouterOS device with a supported wireless card. Select the device on the Dude map, right-click it and choose **Tools** > **Spectral Scan**.
+[The Dude](/docs/management-tools/dude) can show a graphical spectral scan of any RouterOS device with a supported wireless card. Select the device on the Dude map, right-click it and choose **Tools** > **Spectral Scan**.
 
 ![The Dude device context menu with Tools > Spectral Scan highlighted](/img/18dad4df3abf7fc5.webp)
 

@@ -7,7 +7,7 @@
 ## ip/ssh/known-hosts 
 **Type:** Directory
 
-Host public keys of remote SSH servers that the router's SSH client trusts. A key is stored when you answer `y` to the interactive client's trust prompt, or pinned manually with `add`. Each address holds one key; entries have no `set` command, so replace a key by removing the entry and adding it again. Used when `known-hosts-validation` is enabled in [`/ip/ssh`](../). See [SSH](../../../../management-tools/ssh/) for the full guide.
+Host public keys of remote SSH servers that the router's SSH client trusts. A key is stored when you answer `y` to the interactive client's trust prompt, or pinned manually with `add`. Each address holds one key; entries have no `set` command, so replace a key by removing the entry and adding it again. Used when `known-hosts-validation` is enabled in [`/ip/ssh`](./docs/cli-reference/ip/ssh/). See [SSH](./docs/management-tools/ssh/) for the full guide.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="host" typ="ip6Addr">IP address of the SSH server the key belongs to. The entry applies to every port of that address. A second `add` for the same address fails with `host already exists`.</ArgTableRow>

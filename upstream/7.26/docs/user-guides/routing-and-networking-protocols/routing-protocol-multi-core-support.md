@@ -8,7 +8,7 @@ RouterOS splits the routing work into tasks that run in separate processes, so t
 core. One "main" task starts and stops the other tasks and processes the data between them. Each task can
 allocate "private" memory, which only that task can use, and "shared" memory, which all routing tasks can use.
 
-[`/routing/stats/process`](../../../cli-reference/routing/stats/process/) lists the processes, the tasks each one
+[`/routing/stats/process`](./docs/cli-reference/routing/stats/process/) lists the processes, the tasks each one
 runs, and their memory and CPU time.
 
 ## Routing tasks
@@ -32,7 +32,7 @@ The routing processes and their tasks, as `/routing/stats/process` names them (p
 
 All of them, except the BGP session processes, run also when the protocol is not configured.
 
-With [`single-process=yes`](../../../cli-reference/routing/settings/) in `/routing/settings`, the tasks run
+With [`single-process=yes`](./docs/cli-reference/routing/settings/) in `/routing/settings`, the tasks run
 together in the main process after a reboot. BGP sessions with the default affinity still get processes of their
 own. The CLI reference row gives the default value.
 
@@ -69,16 +69,16 @@ Columns: TASKS, PRIVATE-MEM-BLOCKS, SHARED-MEM-BLOCKS, PSS, RSS, VMS, ID, PID, R
 
 This router runs OSPF and has three BGP sessions, with the peers 10.99.0.2, 10.99.0.3 and 10.99.0.4. Each BGP
 session has a process of its own (`bgp-remote-1` to `bgp-remote-3`) that runs both its input and its output task.
-The [`/routing/stats/memory`](../../../cli-reference/routing/stats/memory/) menu shows the memory of each process by
+The [`/routing/stats/memory`](./docs/cli-reference/routing/stats/memory/) menu shows the memory of each process by
 object type: reserved, used and free memory.
 
 ## BGP sessions and affinity
 
 The input (receiving) and output (sending) of a BGP session can run in a process of their own or in a shared
-process. The [`input.affinity`](../../../cli-reference/routing/bgp/connection/#input.affinity) and
-[`output.affinity`](../../../cli-reference/routing/bgp/connection/#output.affinity) parameters of the
-[connection](../../../cli-reference/routing/bgp/connection/) or the
-[template](../../../cli-reference/routing/bgp/template/) decide where they run:
+process. The [`input.affinity`](./docs/cli-reference/routing/bgp/connection/#input.affinity) and
+[`output.affinity`](./docs/cli-reference/routing/bgp/connection/#output.affinity) parameters of the
+[connection](./docs/cli-reference/routing/bgp/connection/) or the
+[template](./docs/cli-reference/routing/bgp/template/) decide where they run:
 
 - When both are not set, each session gets one process that runs its input and its output.
 - `input.affinity=alone` runs the input of each session in a process of its own. Most likely this is the best
@@ -89,7 +89,7 @@ process. The [`input.affinity`](../../../cli-reference/routing/bgp/connection/#i
 - `output.affinity` takes the same values. `output.affinity=input` runs the output in the same process as the
   input, which is also what happens when `output.affinity` is not set.
 
-A change of the affinity restarts the session. [`/routing/bgp/session`](../../../cli-reference/routing/bgp/session/)
+A change of the affinity restarts the session. [`/routing/bgp/session`](./docs/cli-reference/routing/bgp/session/)
 shows the process of each session as a number in `input.procid` and `output.procid`. Number 1 is the main process.
 
 On devices with few cores, adjusting affinity values can boost performance, because sharing data between tasks is

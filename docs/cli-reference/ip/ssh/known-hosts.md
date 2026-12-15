@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/ssh/known-hosts"
 sidebar_position: 3
 title: "known-hosts"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/ssh/known-hosts
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ip/ssh/known-hosts 
 **Type:** Directory
 
-Host public keys of remote SSH servers that the router's SSH client trusts. A key is stored when you answer `y` to the interactive client's trust prompt, or pinned manually with `add`. Each address holds one key; entries have no `set` command, so replace a key by removing the entry and adding it again. Used when `known-hosts-validation` is enabled in [`/ip/ssh`](/docs/cli-reference/ip). See [SSH](../../../../management-tools/ssh/) for the full guide.
+Host public keys of remote SSH servers that the router's SSH client trusts. A key is stored when you answer `y` to the interactive client's trust prompt, or pinned manually with `add`. Each address holds one key; entries have no `set` command, so replace a key by removing the entry and adding it again. Used when `known-hosts-validation` is enabled in [`/ip/ssh`](/docs/cli-reference/ip/ssh/docs/cli-reference/ip/ssh). See [SSH](/docs/management-tools) for the full guide.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="host" typ="ip6Addr">IP address of the SSH server the key belongs to. The entry applies to every port of that address. A second `add` for the same address fails with `host already exists`.</ArgTableRow>

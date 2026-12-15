@@ -8,9 +8,9 @@
 
 CAPsMAN (Controlled Access Point system Manager) manages many access points from one router. The access points are CAPs (controlled access points): they connect to CAPsMAN, get their Wi-Fi settings from it, and serve the clients. The settings are kept on the CAPsMAN router only, so a change there reaches all access points.
 
-This page covers CAPsMAN in the WiFi menu, for access points with the `wifi-qcom` and `wifi-qcom-ac` packages. Access points with the older `wireless` package use a different CAPsMAN: see [CAPsMAN for the wireless package](../../abgn/capsman/). A WiFi CAP connects only to WiFi CAPsMAN, and a `wireless` CAP only to the CAPsMAN of the `wireless` package.
+This page covers CAPsMAN in the WiFi menu, for access points with the `wifi-qcom` and `wifi-qcom-ac` packages. Access points with the older `wireless` package use a different CAPsMAN: see [CAPsMAN for the wireless package](./docs/wireless/abgn/capsman/). A WiFi CAP connects only to WiFi CAPsMAN, and a `wireless` CAP only to the CAPsMAN of the `wireless` package.
 
-To set up a network step by step, start with [Wi-Fi for an office with CAPsMAN](office-network/).
+To set up a network step by step, start with [Wi-Fi for an office with CAPsMAN](./docs/wireless/wifi/capsman/office-network/).
 
 ## What runs where
 
@@ -60,7 +60,7 @@ Provisioning gives each radio of a CAP its Wi-Fi interfaces. When a CAP connects
 
 1. If `/interface/wifi` already has a static interface for the radio's MAC address, CAPsMAN uses it.
 2. Otherwise, CAPsMAN goes through the rules in `/interface/wifi/provisioning` in order and uses the first rule that matches the radio.
-3. If no rule matches, a network in `/interface/wifi/network` whose `labels` match the radio provisions it. See [Network](../#network).
+3. If no rule matches, a network in `/interface/wifi/network` whose `labels` match the radio provisions it. See [Network](./docs/wireless/wifi/#network).
 4. If nothing matches, CAPsMAN creates a disabled static interface for the radio, named `cap-wifi1`, `cap-wifi2` and so on.
 
 CAPsMAN tells radios apart by their MAC address, so it cannot manage two radios with the same MAC address. A matching rule with `action=none` leaves the radio unprovisioned.
@@ -104,7 +104,7 @@ With traffic processing on CAPsMAN, the CAPsMAN router carries the client traffi
 
 The comment of each interface in `/interface/wifi/print` shows the mode, for example `traffic processing on CAPsMAN (no encryption)`.
 
-Access points with the `wifi-qcom-ac` package do not take `vlan-id` from CAPsMAN (`vlan-id configured, but interface does not support assigning vlans`) and cannot send client traffic to CAPsMAN (`data channel not supported`). Put their interfaces in VLANs on their own bridge, as in [the office guide](office-network/). Multi-Link Operation (MLO) does not support traffic processing on CAPsMAN.
+Access points with the `wifi-qcom-ac` package do not take `vlan-id` from CAPsMAN (`vlan-id configured, but interface does not support assigning vlans`) and cannot send client traffic to CAPsMAN (`data channel not supported`). Put their interfaces in VLANs on their own bridge, as in [the office guide](./docs/wireless/wifi/capsman/office-network/). Multi-Link Operation (MLO) does not support traffic processing on CAPsMAN.
 
 ## Certificates
 
@@ -115,7 +115,7 @@ CAPsMAN can use certificates to make sure that only known CAPs connect, and that
 - `lock-to-caps-man=yes` on a CAP locks it to the certificate of the CAPsMAN it connected to; `locked-caps-man-common-name` shows that certificate.
 - `require-peer-certificate=yes` on CAPsMAN refuses CAPs without a certificate (`ssl: empty certificate chain received`). While it is on, a new CAP cannot request its first certificate. Turn it on after all CAPs have their certificates. Changing it reconnects all CAPs.
 
-If CAPsMAN loses its certificate authority (for example after a reset), the CAPs are refused with `ssl: unknown CA certificate` until each of them removes its certificates and requests a new one. The steps are in [the office guide](office-network/).
+If CAPsMAN loses its certificate authority (for example after a reset), the CAPs are refused with `ssl: unknown CA certificate` until each of them removes its certificates and requests a new one. The steps are in [the office guide](./docs/wireless/wifi/capsman/office-network/).
 
 ## Upgrade the CAPs
 
@@ -164,7 +164,7 @@ set ca-certificate=auto enabled=yes
 
 ## Example: OWE transition mode
 
-Opportunistic Wireless Encryption (OWE) encrypts the traffic of an open network. In transition mode, older clients use an open SSID and OWE clients a hidden OWE SSID on the same radio. See [Open AP with OWE transition mode](../#open-ap-with-owe-transition-mode):
+Opportunistic Wireless Encryption (OWE) encrypts the traffic of an open network. In transition mode, older clients use an open SSID and OWE clients a hidden OWE SSID on the same radio. See [Open AP with OWE transition mode](./docs/wireless/wifi/#open-ap-with-owe-transition-mode):
 
 ```ros
 /interface/wifi/configuration
@@ -186,8 +186,8 @@ set ca-certificate=auto enabled=yes
 
 ## In this section
 
-- [Wi-Fi for an office with CAPsMAN](office-network/): staff and guest SSIDs in VLANs, a per-access-point exception, `wifi-qcom-ac` access points, traffic processing on CAPsMAN, certificates.
-- [Steering clients between access points](../configuring-steering/)
-- [Per-device passphrases and VLANs on one SSID](../configuring-ppsk/)
-- [Enterprise Wi-Fi and MAC authentication with User Manager](../configuring-enterprise-and-mac-authentication/)
-- CLI reference: [`/interface/wifi/capsman`](../../../cli-reference/interface/wifi/capsman/), [`/interface/wifi/capsman/remote-cap`](../../../cli-reference/interface/wifi/capsman/remote-cap/), [`/interface/wifi/provisioning`](../../../cli-reference/interface/wifi/provisioning/), [`/interface/wifi/cap`](../../../cli-reference/interface/wifi/cap/), [`/interface/wifi/datapath`](../../../cli-reference/interface/wifi/datapath/).
+- [Wi-Fi for an office with CAPsMAN](./docs/wireless/wifi/capsman/office-network/): staff and guest SSIDs in VLANs, a per-access-point exception, `wifi-qcom-ac` access points, traffic processing on CAPsMAN, certificates.
+- [Steering clients between access points](./docs/wireless/wifi/configuring-steering/)
+- [Per-device passphrases and VLANs on one SSID](./docs/wireless/wifi/configuring-ppsk/)
+- [Enterprise Wi-Fi and MAC authentication with User Manager](./docs/wireless/wifi/configuring-enterprise-and-mac-authentication/)
+- CLI reference: [`/interface/wifi/capsman`](./docs/cli-reference/interface/wifi/capsman/), [`/interface/wifi/capsman/remote-cap`](./docs/cli-reference/interface/wifi/capsman/remote-cap/), [`/interface/wifi/provisioning`](./docs/cli-reference/interface/wifi/provisioning/), [`/interface/wifi/cap`](./docs/cli-reference/interface/wifi/cap/), [`/interface/wifi/datapath`](./docs/cli-reference/interface/wifi/datapath/).

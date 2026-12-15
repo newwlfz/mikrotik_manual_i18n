@@ -5,7 +5,7 @@
 # iSCSI
 
 :::info
-This feature requires the `rose-storage` package; see [Storage](./index.md).
+This feature requires the `rose-storage` package; see [Storage](./docs/storage.md).
 :::
 
 iSCSI gives access to block storage over an IP network: the initiator (client) sees the remote device as a local disk. RouterOS works as both. As a target, it exports a disk or a file disk (`iscsi-export=yes`); as an initiator, it adds a remote target as a new disk.

@@ -7,14 +7,14 @@ tags:
   - 'veth'
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/containers/veth
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 A veth (virtual Ethernet) is a pair of connected Ethernet ends. One end is a RouterOS interface in `/interface/veth`; the other end is the network interface of a container. Inside the container, that interface has the veth's name and the `container-mac-address`. The address, gateway and DHCP settings of the veth are applied inside the container, not on the router.
 
 A veth is not running until a container that uses it starts. Until then, its MAC addresses show as `00:00:00:00:00:00` and an IP address that the router has on it is marked invalid.
 
-To create and run containers, see [Container](/docs). [Apps](/docs/containers/apps) create their veths automatically.
+To create and run containers, see [Container](/docs/containers). [Apps](/docs/containers/apps) create their veths automatically.
 
 ## Put a container behind NAT
 
@@ -35,7 +35,7 @@ Then use the veth for the container:
     root-dir=usb1/alpine
 ```
 
-The container gets 172.17.0.2/24 and a default route through 172.17.0.1, the router's address on the veth. The masquerade rule gives it access to the internet. To reach a service in the container from outside, add a `dst-nat` rule that forwards the port to 172.17.0.2 (see [NAT](../../firewall-and-quality-of-service/firewall/nat/)).
+The container gets 172.17.0.2/24 and a default route through 172.17.0.1, the router's address on the veth. The masquerade rule gives it access to the internet. To reach a service in the container from outside, add a `dst-nat` rule that forwards the port to 172.17.0.2 (see [NAT](/docs/firewall-and-quality-of-service/firewall/nat)).
 
 ## Put a container on the LAN
 
@@ -50,7 +50,7 @@ RouterOS runs the DHCP client for the container and applies the lease inside it:
 
 The DHCP server sees the veth's router-side MAC address (`mac-address`) and the host name `<identity>-<veth name>`, for example `MikroTik-veth2`. A static lease for the container must use `mac-address`, not `container-mac-address`.
 
-The container's DNS server comes from the container settings, not from DHCP; see [Container](/docs).
+The container's DNS server comes from the container settings, not from DHCP; see [Container](/docs/containers).
 
 With router advertisements on the bridge, the container also configures an IPv6 address from the advertised prefix (SLAAC) and an IPv6 default route.
 
@@ -75,4 +75,4 @@ In `/interface/veth/print`, the flag `R` shows that a running container uses the
 
 To see the addresses and routes from inside the container, open its shell with `/container/shell` and run `ip addr` and `ip route` (if the container image has the `ip` command).
 
-For all parameters, see the [`/interface/veth`](../../cli-reference/interface/veth/) CLI reference.
+For all parameters, see the [`/interface/veth`](/docs/containers/veth) CLI reference.

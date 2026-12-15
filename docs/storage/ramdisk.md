@@ -7,20 +7,20 @@ tags:
   - 'storage'
   - 'ramdisk'
 source: https://manual.mikrotik.com/docs/storage/ramdisk
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 A ramdisk is a block device in RAM. Like a disk, it needs a file system before it can hold files, and it can be a member of a RAID or be used anywhere else a device is needed. A [tmpfs](/docs/storage/tmpfs) is a folder in RAM instead: it holds files without formatting, but it is not a device and cannot be formatted or be a RAID member.
 
 :::info
-Ramdisks need the `rose-storage` package (see [Storage](/docs)). To install the package when it is available on the router, enable it and apply the change. Applying the change reboots the router:
+Ramdisks need the `rose-storage` package (see [Storage](/docs/storage)). To install the package when it is available on the router, enable it and apply the change. Applying the change reboots the router:
 
 ```ros
 /system/package/enable rose-storage
 /system/package/apply-changes
 ```
 
-For more about packages, see [Packages](../../getting-started/installation-and-upgrade/packages/).
+For more about packages, see [Packages](/docs/getting-started/installation-and-upgrade/packages).
 :::
 
 ## Create and format a ramdisk
@@ -55,7 +55,7 @@ Ramdisks can be RAID members, for example to try a RAID configuration on a route
 /disk/set ramdisk2 raid-master=raid1 raid-role=1
 ```
 
-`/disk/print` then shows `raid1` with the model `RAID1 mirrored` and the state `clean`, and both ramdisks as RAID members with the member state `in_sync`. After a reboot, the router assembles the RAID again from the empty ramdisks. For more about RAID, see [RAID](/docs/raid).
+`/disk/print` then shows `raid1` with the model `RAID1 mirrored` and the state `clean`, and both ramdisks as RAID members with the member state `in_sync`. After a reboot, the router assembles the RAID again from the empty ramdisks. For more about RAID, see [RAID](/docs/storage/docs/storage/raid).
 
 ## Remove a ramdisk
 
@@ -67,4 +67,4 @@ Remove a RAID that uses ramdisks first, then the ramdisks:
 /disk/remove ramdisk2
 ```
 
-For all parameters, see the [`/disk`](../../cli-reference/disk/) CLI reference.
+For all parameters, see the [`/disk`](/docs/cli-reference/disk) CLI reference.

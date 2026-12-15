@@ -2,7 +2,7 @@
 title: "NetMetal ac²"
 slug: /netmetal-ac
 source: https://manual.mikrotik.com/hardware/netmetal-ac
-captured_at: '2026-12-15T07:04:42.843Z'
+captured_at: '2026-12-15T22:38:50.090Z'
 ---
 
 ![NetMetal ac²](/img/0d9b97cbb07a1832.webp)
@@ -72,7 +72,7 @@ Package includes the following accessories that come with the device:
 - Gigabit POE injector.
 - K-27 DIN rail bracket mounting set.
 - Hose clamp 40/60 w2 A2 9 mm.
-See the [MikroTik wired interface compatibility](/docs/wired-connections/mikrotik-wired-interface-compatibility) table for supported SFP modules.
+See the [MikroTik wired interface compatibility](./docs/wired-connections/mikrotik-wired-interface-compatibility/) table for supported SFP modules.
 
 ## MiniPCIe slot usage
 
@@ -113,7 +113,7 @@ LIST OF APPROVED 5GHz ANTENNAS:
 - 30 dBi Parabolic dish MTAD-5G-30D3
 - 19 dBi Sector MTAS-5G-19D120
 Antennas of the same type and lower gain than those listed above may be used in compliance with certification.
-More information on the wireless interface: [Wireless Interface](/docs/wireless/abgn/wireless-interface)
+More information on the wireless interface: [Wireless Interface](./docs/wireless/abgn/wireless-interface/)
 
 ## Specifications
 

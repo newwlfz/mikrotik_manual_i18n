@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/wifi/security"
 title: "security"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/security
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## interface/wifi/security 
 **Type:** Directory
 
-Security profiles: authentication, encryption and fast transition settings of an interface. Assign a profile with `security=` on an interface or a configuration profile, or set its parameters inline as `security.<parameter>`. See [WiFi](../../../../wireless/wifi/).
+Security profiles: authentication, encryption and fast transition settings of an interface. Assign a profile with `security=` on an interface or a configuration profile, or set its parameters inline as `security.<parameter>`. See [WiFi](/docs/cli-reference/interface/wireless).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The profile is disabled.</ArgTableRow>
@@ -67,7 +67,7 @@ How a station handles the TLS certificate of the RADIUS server.
 <ArgTableRow arg="eap-anonymous-identity" typ="string" unset="1">Anonymous identity of a station for the outer EAP authentication. EAP parameters apply to stations only: APs pass EAP authentication to the RADIUS server. Default: none.</ArgTableRow>
 <ArgTableRow arg="eap-password" typ="string" unset="1">Password of a station, when the EAP method needs one. Default: none.</ArgTableRow>
 <ArgTableRow arg="eap-accounting" typ="bool" unset="1">Whether the AP sends accounting information to the RADIUS server for EAP-authenticated clients. Default: no.</ArgTableRow>
-<ArgTableRow arg="ft" typ="bool" unset="1">Whether 802.11r fast BSS transition (roaming) is on. A client roams between two APs with FT only when the same RouterOS instance manages them, for example [CAPsMAN](../../../../wireless/wifi/capsman/). Default: no.</ArgTableRow>
+<ArgTableRow arg="ft" typ="bool" unset="1">Whether 802.11r fast BSS transition (roaming) is on. A client roams between two APs with FT only when the same RouterOS instance manages them, for example [CAPsMAN](/docs/cli-reference/interface/wifi/capsman). Default: no.</ArgTableRow>
 <ArgTableRow arg="ft-mobility-domain" typ="num" unset="1">Fast BSS transition mobility domain ID, 0..65535. Default: 44484 (0xADC4).</ArgTableRow>
 <ArgTableRow arg="ft-over-ds" typ="bool" unset="1">Whether fast BSS transitions over the distribution system (DS) are allowed. Default: no.</ArgTableRow>
 <ArgTableRow arg="ft-reassociation-deadline" typ="time" unset="1">Fast BSS transition reassociation deadline, up to 70s. Default: 20s.</ArgTableRow>

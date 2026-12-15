@@ -8,10 +8,10 @@ tags:
   - 'ikev2'
   - 'eap'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/road-warrior-ikev2-eap
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
-With EAP, the users of an IKEv2 server log in with a user name and a password. The router passes the authentication to a RADIUS server. This page uses [User Manager](../../../authentication-authorization-accounting/user-manager/), the RADIUS server of RouterOS, on the same router. The computers and phones of the users need no client certificate, and their built-in IKEv2 clients work.
+With EAP, the users of an IKEv2 server log in with a user name and a password. The router passes the authentication to a RADIUS server. This page uses [User Manager](/docs/authentication-authorization-accounting/user-manager), the RADIUS server of RouterOS, on the same router. The computers and phones of the users need no client certificate, and their built-in IKEv2 clients work.
 
 ```mermaid
 graph LR
@@ -21,13 +21,13 @@ graph LR
 
 ## What you need
 
-1. A DNS name for the public address of the router. [IP Cloud](../../../network-management/cloud/) gives one.
+1. A DNS name for the public address of the router. [IP Cloud](/docs/network-management/cloud) gives one.
 2. TCP port 80 of the router reachable from the internet, for the certificate. If the router is behind NAT, forward the port.
 3. The `user-manager` package on the router.
 
 ## Get a certificate
 
-EAP-MSCHAPv2 needs a TLS handshake, so the server needs a certificate that the clients can check. A Let's Encrypt certificate is checked by most systems without any setup on the client. Get one with [`/certificate/add-acme`](../../../cli-reference/certificate/add-acme/) for the DNS name of the router: [Certificates](../../../authentication-authorization-accounting/certificates/) describes the command. The certificate authority checks the name through TCP port 80 of the router, so this port must be open from the internet while the certificate is made and renewed, and it is the port of the `www` service: do not leave management access open to the internet on it.
+EAP-MSCHAPv2 needs a TLS handshake, so the server needs a certificate that the clients can check. A Let's Encrypt certificate is checked by most systems without any setup on the client. Get one with [`/certificate/add-acme`](/docs/cli-reference/certificate/add-acme) for the DNS name of the router: [Certificates](/docs/authentication-authorization-accounting/certificates) describes the command. The certificate authority checks the name through TCP port 80 of the router, so this port must be open from the internet while the certificate is made and renewed, and it is the port of the `www` service: do not leave management access open to the internet on it.
 
 The certificate then exists in the certificate store:
 
@@ -95,7 +95,7 @@ For a split tunnel and DNS servers, see [Road warrior with certificates](/docs/v
 
 ## Connect a RouterOS client
 
-A RouterOS router can also be the client. It needs the CA that signed the server certificate as a trusted [certificate](../../../authentication-authorization-accounting/certificates/); in this example the CA certificate has the name `ca` on the client. The profile, the proposal, the policy group, the template, the mode config and the peer are the same as for a client with a certificate; the identity has the user name and the password:
+A RouterOS router can also be the client. It needs the CA that signed the server certificate as a trusted [certificate](/docs/authentication-authorization-accounting/certificates); in this example the CA certificate has the name `ca` on the client. The profile, the proposal, the policy group, the template, the mode config and the peer are the same as for a client with a certificate; the identity has the user name and the password:
 
 ```ros
 /ip/ipsec/identity/add peer=office auth-method=eap \
@@ -130,8 +130,8 @@ The router sends RADIUS accounting for IPsec users by default. To also record th
 
 ## Read more
 
-- [IPsec](/docs/virtual-private-networks): how IKE works, the menus, the algorithms
+- [IPsec](/docs/virtual-private-networks/ipsec): how IKE works, the menus, the algorithms
 - [Road warrior with certificates](/docs/virtual-private-networks/ipsec/road-warrior-ikev2-certificates): split tunnel, DNS, clients of other systems
-- [User Manager](../../../authentication-authorization-accounting/user-manager/)
-- [RADIUS](../../../authentication-authorization-accounting/radius/)
+- [User Manager](/docs/authentication-authorization-accounting/user-manager)
+- [RADIUS](/docs/authentication-authorization-accounting/radius)
 - [Troubleshooting](/docs/virtual-private-networks/ipsec/troubleshooting)

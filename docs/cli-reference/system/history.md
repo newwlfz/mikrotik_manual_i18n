@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/history"
 sidebar_position: 11
 title: "history"
 source: https://manual.mikrotik.com/docs/cli-reference/system/history
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## system/history 
 **Type:** Directory
 
-List of configuration changes, made from any session (CLI, GUI or API). `/undo` and `/redo` take back or reapply the last change; each further `/undo` takes back the change before it. The list keeps the last 100 changes and is cleared when the router reboots. Changes made while safe mode is on are kept with the `F` flag and undone if the safe mode session ends without releasing safe mode. See [Configuration Management](../../../getting-started/configuration-management/#undo-and-redo-changes).
+List of configuration changes, made from any session (CLI, GUI or API). `/undo` and `/redo` take back or reapply the last change; each further `/undo` takes back the change before it. The list keeps the last 100 changes and is cleared when the router reboots. Changes made while safe mode is on are kept with the `F` flag and undone if the safe mode session ends without releasing safe mode. See [Configuration Management](/docs/getting-started/configuration-management#undo-and-redo-changes).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="U" typ="undoable">The change can be undone with `/undo`.</ArgTableRow>

@@ -7,7 +7,7 @@
 ## interface/wifi/access-list 
 **Type:** Directory
 
-Access list rules: which clients may connect, and with which settings. RouterOS checks each new connection against the rules in list order, and applies the actions of the first rule that matches. Accepted connections are checked again over time and disconnected when they leave the `time`, `days` or `signal-range` of the rule. See [WiFi](../../../../wireless/wifi/).
+Access list rules: which clients may connect, and with which settings. RouterOS checks each new connection against the rules in list order, and applies the actions of the first rule that matches. Accepted connections are checked again over time and disconnected when they leave the `time`, `days` or `signal-range` of the rule. See [WiFi](./docs/wireless/wifi/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The rule is disabled.</ArgTableRow>
@@ -35,9 +35,9 @@ Whether the client may connect.
 - `query-radius` - Allow the connection when MAC address authentication with the RADIUS server succeeds.
 </ArgTableRow>
 <ArgTableRow arg="passphrase" typ="string" unset="1">Passphrase for the matched clients instead of the one of the interface. Default: none.</ArgTableRow>
-<ArgTableRow arg="multi-passphrase-group" typ="enum" unset="1">[Multi-passphrase](../security/multi-passphrase/) group for the matched clients. A rule takes one group.</ArgTableRow>
+<ArgTableRow arg="multi-passphrase-group" typ="enum" unset="1">[Multi-passphrase](./docs/cli-reference/interface/wifi/security/multi-passphrase/) group for the matched clients. A rule takes one group.</ArgTableRow>
 <ArgTableRow arg="radius-accounting" typ="bool" unset="1">RADIUS accounting for the matched clients instead of the default policy. Default: none.</ArgTableRow>
-<ArgTableRow arg="client-isolation" typ="bool" unset="1">Whether the matched clients are isolated from other clients of the AP, instead of the `client-isolation` of the [datapath](../datapath/). Default: none.</ArgTableRow>
+<ArgTableRow arg="client-isolation" typ="bool" unset="1">Whether the matched clients are isolated from other clients of the AP, instead of the `client-isolation` of the [datapath](./docs/cli-reference/interface/wifi/datapath/). Default: none.</ArgTableRow>
 <ArgTableRow arg="vlan-id" typ="num" unset="1">VLAN ID for the matched clients, 1..4095 or `none`. wifi-qcom-ac interfaces need a `pvid` on their bridge port before the access list can set it. Default: none.</ArgTableRow>
 </ArgTable>
 

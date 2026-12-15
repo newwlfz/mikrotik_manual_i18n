@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/caps-man/manager"
 title: "manager"
 source: https://manual.mikrotik.com/docs/cli-reference/caps-man/manager
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Package:** wireless-rep
 **Type:** Settings Directory
 
-Settings of the CAPsMAN of the `wireless` package. See [How CAPsMAN works](../../../wireless/abgn/capsman/ap-controller-capsman/).
+Settings of the CAPsMAN of the `wireless` package. See [How CAPsMAN works](/docs/wireless/abgn/capsman/ap-controller-capsman).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="bool">Whether CAPsMAN runs on this router. Default: no.</ArgTableRow>

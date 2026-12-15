@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/ip-scan"
 sidebar_position: 10
 title: "ip-scan"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/ip-scan
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -12,7 +12,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Conditions:** !smips
 **Type:** Command
 
-Finds the hosts on a network, IPv4 only. With `address-range`, the router probes every address of the range and lists the hosts that answer; with only `interface`, it takes the /24 of the first packet it sees on the interface as the range and scans that subnet. The scan runs until you stop it or for `duration`. For examples, see [IP Scan](../../../diagnostics-monitoring-and-troubleshooting/ip-scan/).
+Finds the hosts on a network, IPv4 only. With `address-range`, the router probes every address of the range and lists the hosts that answer; with only `interface`, it takes the /24 of the first packet it sees on the interface as the range and scans that subnet. The scan runs until you stop it or for `duration`. For examples, see [IP Scan](/docs/cli-reference/tool/ip-scan).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="D" typ="dhcp">dhcp</ArgTableRow>

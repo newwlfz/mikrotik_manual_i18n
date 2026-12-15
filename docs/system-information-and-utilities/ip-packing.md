@@ -7,7 +7,7 @@ tags:
   - 'ip-packing'
   - 'packet-aggregation'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/ip-packing
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 IP Packing collects the outgoing packets of an interface into larger packets (aggregation) and can also compress them. The router at the other end of the link unpacks them again. Both routers run RouterOS; packing is part of the system package. Use it on links where many small packets cost more than a few large ones.
@@ -18,7 +18,7 @@ TCP connections that the router itself opens over a packed link fail, for exampl
 
 ## Prerequisites
 
-- [Neighbor discovery](/docs/system-information-and-utilities/neighbor-discovery) runs on the interface on both routers: `discover-interface-list` in [`/ip/neighbor/discovery-settings`](../../cli-reference/ip/neighbor/discovery-settings/) includes the interface. The default configuration discovers only on the `LAN` interface list, so a tunnel or a WAN interface needs a list that contains it. The `LAN` list also decides what the default firewall trusts, so use a separate list for discovery rather than adding such an interface to `LAN`. For example, a list that holds the `LAN` list and `ether1`:
+- [Neighbor discovery](/docs/system-information-and-utilities/neighbor-discovery) runs on the interface on both routers: `discover-interface-list` in [`/ip/neighbor/discovery-settings`](/docs/cli-reference/ip/neighbor/discovery-settings) includes the interface. The default configuration discovers only on the `LAN` interface list, so a tunnel or a WAN interface needs a list that contains it. The `LAN` list also decides what the default firewall trusts, so use a separate list for discovery rather than adding such an interface to `LAN`. For example, a list that holds the `LAN` list and `ether1`:
 
   ```ros
   /interface/list/add name=discover include=LAN
@@ -68,4 +68,4 @@ In a packet capture, packed frames have the EtherType 0x9000.
 
 Packing holds packets back for a short time to combine them, so it adds delay. On a fast link, the ping round-trip time can rise from under a millisecond to tens of milliseconds. Take this into account for voice and other real-time traffic.
 
-For all parameters, see the CLI reference for [`/ip/packing`](../../cli-reference/ip/packing/) and [`/ip/neighbor/discovery-settings`](../../cli-reference/ip/neighbor/discovery-settings/).
+For all parameters, see the CLI reference for [`/ip/packing`](/docs/cli-reference/ip/packing) and [`/ip/neighbor/discovery-settings`](/docs/cli-reference/ip/neighbor/discovery-settings).

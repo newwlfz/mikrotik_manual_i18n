@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/pimsm/bsr/rp-set"
 sidebar_position: 3
 title: "rp-set"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/pimsm/bsr/rp-set
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -12,7 +12,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Conditions:** !smips
 **Type:** Directory
 
-The RP set: the candidate RPs that the bootstrap router (BSR) distributes, per group range. Read-only. See the [PIM-SM](../../../../../user-guides/routing-and-networking-protocols/multicast/pim-sm/) page.
+The RP set: the candidate RPs that the bootstrap router (BSR) distributes, per group range. Read-only. See the [PIM-SM](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm) page.
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="instance" typ="enum">The PIM instance.</ArgTableRow>

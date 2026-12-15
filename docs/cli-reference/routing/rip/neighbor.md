@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/rip/neighbor"
 sidebar_position: 5
 title: "neighbor"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/rip/neighbor
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## routing/rip/neighbor 
 **Type:** Directory
 
-Routers from which this router receives RIP updates. Read-only. To send updates as unicast to a router, add it in `/routing/rip/static-neighbor`. See [RIP](../../../../user-guides/routing-and-networking-protocols/unicast/rip/).
+Routers from which this router receives RIP updates. Read-only. To send updates as unicast to a router, add it in `/routing/rip/static-neighbor`. See [RIP](/docs/user-guides/routing-and-networking-protocols/unicast).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="D" typ="dynamic">Neighbors are dynamic: a router appears when its updates arrive.</ArgTableRow>

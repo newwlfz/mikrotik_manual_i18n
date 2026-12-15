@@ -6,7 +6,7 @@ description: 'Dude is a legacy network management tool discontinued by MikroTik,
 tags:
   - 'dude'
 source: https://manual.mikrotik.com/docs/management-tools/dude
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Please be advised that development of Dude has been officially discontinued, and the software is now classified as legacy. It is provided on an “as-is” basis, and no further updates or enhancements are planned for the foreseeable future. Users are encouraged to exercise their own discretion when utilizing this software.
@@ -14,7 +14,7 @@ Please be advised that development of Dude has been officially discontinued, and
 ## Run the Dude server
 
 The Dude server runs on the router and comes in the `dude` extra package (see
-[Packages](../../getting-started/installation-and-upgrade/packages/)). After installing the package,
+[Packages](/docs/getting-started/installation-and-upgrade/packages)). After installing the package,
 enable the server and choose the folder for its database:
 
 ```routeros

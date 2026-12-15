@@ -7,14 +7,14 @@ tags:
   - 'bonding'
   - 'eoip'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/user-guides/bonding-examples
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 ## Bond two EoIP tunnels over two links
 
 Two routers are connected with two separate IP links, for example two wireless links. This example joins the two links into one, to use the capacity of both and to keep the connection when one fails.
 
-Bonding works on layer 2 (Ethernet) interfaces only, so each link first gets an [EoIP](../../../virtual-private-networks/eoip/) tunnel. The bond then uses the two tunnels.
+Bonding works on layer 2 (Ethernet) interfaces only, so each link first gets an [EoIP](/docs/virtual-private-networks/eoip) tunnel. The bond then uses the two tunnels.
 
 In the example the first link has the network 10.0.1.0/24 and the second 10.2.2.0/24. R1 has the addresses 10.0.1.2 and 10.2.2.2, and R2 has 10.0.1.1 and 10.2.2.1:
 
@@ -96,4 +96,4 @@ The two routers reach each other with the addresses of 192.168.0.0/24. To see th
 ## Read more
 
 - [Bonding](/docs/high-availability-solutions/bonding)
-- [EoIP](../../../virtual-private-networks/eoip/)
+- [EoIP](/docs/virtual-private-networks/eoip)

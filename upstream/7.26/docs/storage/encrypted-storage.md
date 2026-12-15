@@ -5,7 +5,7 @@
 # Encrypted storage (dm-crypt)
 
 :::info
-This feature requires the `rose-storage` package; see [Storage](./index.md).
+This feature requires the `rose-storage` package; see [Storage](./docs/storage.md).
 :::
 
 RouterOS supports transparent block device encryption with `dm-crypt`. Add a disk item with `type=crypted` and point `crypted-backend` at the drive or partition to encrypt; decryption is done with `encryption-key`. The data written to the backend disk is encrypted, and the backend disk gets the `c` (encrypted) flag in `/disk/print`.

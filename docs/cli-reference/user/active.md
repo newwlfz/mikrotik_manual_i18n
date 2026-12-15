@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/user/active"
 sidebar_position: 2
 title: "active"
 source: https://manual.mikrotik.com/docs/cli-reference/user/active
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## user/active 
 **Type:** Directory
 
-Currently logged-in management sessions. All properties are read-only. Terminate a session with `/user/active/remove`. See [User](../../../authentication-authorization-accounting/user/) for the full guide.
+Currently logged-in management sessions. All properties are read-only. Terminate a session with `/user/active/remove`. See [User](/docs/authentication-authorization-accounting) for the full guide.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="R" typ="radius">User authenticated through RADIUS (see [`/user/aaa`](/docs/cli-reference/user/aaa)).</ArgTableRow>
@@ -20,7 +20,7 @@ Currently logged-in management sessions. All properties are read-only. Terminate
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="when" typ="date">Date and time the session logged in.</ArgTableRow>
-<ArgTableRow arg="name" typ="string">Name of the logged-in user from [`/user`](/docs/cli-reference).</ArgTableRow>
+<ArgTableRow arg="name" typ="string">Name of the logged-in user from [`/user`](/docs/cli-reference/user/docs/cli-reference/user).</ArgTableRow>
 <ArgTableRow arg="address" typ="alt { ip: ipAddr
 , ip6: ip6Addr
 , address: macAddr

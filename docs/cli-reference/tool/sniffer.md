@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/tool/sniffer"
 title: "sniffer"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/sniffer
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -10,7 +10,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## tool/sniffer 
 **Type:** Settings Directory
 
-Settings of the packet sniffer: which packets it captures (the `filter-*` settings), where it keeps them (memory and a file) and whether it streams them to a TZSP receiver. [`start`](/docs/cli-reference/tool/start) and [`quick`](/docs/cli-reference/tool/quick) without filter arguments use the saved filters. With filter arguments, they use only the filters given, for that run; the saved filters do not apply and do not change. See [Packet sniffer](../../../diagnostics-monitoring-and-troubleshooting/packet-sniffer/).
+Settings of the packet sniffer: which packets it captures (the `filter-*` settings), where it keeps them (memory and a file) and whether it streams them to a TZSP receiver. [`start`](/docs/cli-reference/tool/sniffer/start) and [`quick`](/docs/cli-reference/tool/sniffer/quick) without filter arguments use the saved filters. With filter arguments, they use only the filters given, for that run; the saved filters do not apply and do not change. See [Packet sniffer](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="only-headers" typ="bool">Store and save only the packet headers, not the payload. The packet list still shows the original packet size. Default: no.</ArgTableRow>
@@ -119,8 +119,8 @@ How the entries of one filter are combined. Different filters always combine: a 
 - `or` (default) - A packet matches a filter when it matches any of the filter's entries.
 - `and` - A packet matches a filter only when it matches all of the filter's entries, for example both addresses of `filter-ip-address=192.168.88.10/32,192.168.88.1/32`.
 </ArgTableRow>
-<ArgTableRow arg="quick-rows" typ="num">Number of packets that [`quick`](/docs/cli-reference/tool/quick) shows when its `rows` argument is not given. Default: 20.</ArgTableRow>
-<ArgTableRow arg="quick-show-frame" typ="bool">Whether [`quick`](/docs/cli-reference/tool/quick) shows the frame content when its `show-frame` argument is not given. Default: no.</ArgTableRow>
+<ArgTableRow arg="quick-rows" typ="num">Number of packets that [`quick`](/docs/cli-reference/tool/sniffer/quick) shows when its `rows` argument is not given. Default: 20.</ArgTableRow>
+<ArgTableRow arg="quick-show-frame" typ="bool">Whether [`quick`](/docs/cli-reference/tool/sniffer/quick) shows the frame content when its `show-frame` argument is not given. Default: no.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/mpls/traffic-eng/tunnel"
 title: "tunnel"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/traffic-eng/tunnel
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 **Conditions:** !smips
 **Type:** Directory
 
-TE tunnels on the head-end router. VPLS pseudowires to the tunnel's `to-address` use the tunnel. See [Traffic engineering](../../../../user-guides/routing-and-networking-protocols/mpls/traffic-eng).
+TE tunnels on the head-end router. VPLS pseudowires to the tunnel's `to-address` use the tunnel. See [Traffic engineering](/docs/user-guides/routing-and-networking-protocols).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>

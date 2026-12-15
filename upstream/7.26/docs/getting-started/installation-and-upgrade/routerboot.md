@@ -6,7 +6,7 @@
 
 RouterBOOT is the boot loader of MikroTik hardware (routers, switches, access points and other
 devices). It starts RouterOS, and it can start the device from the network for
-[Netinstall](../netinstall/). The term RouterBOARD on this page means all MikroTik hardware that runs
+[Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/). The term RouterBOARD on this page means all MikroTik hardware that runs
 RouterOS. RouterBOOT is not used on x86 computers and Cloud Hosted Router.
 
 The RouterBOOT version is separate from the RouterOS version. `/system/routerboard/print` shows both
@@ -26,7 +26,7 @@ boot, set it in RouterOS:
 The backup loader also starts when you power on the device with the reset button pressed. Only the
 main RouterBOOT can be upgraded, so if an upgrade fails, start the device with the backup loader and
 downgrade the main loader. For the upgrade steps, see
-[Upgrading RouterBOOT](../../../hardware/routerboard/#upgrading-routerboot).
+[Upgrading RouterBOOT](./docs/hardware/routerboard/#upgrading-routerboot).
 
 ## Reset button
 
@@ -45,7 +45,7 @@ actions above. To do the actions without loading the backup loader, press the bu
 apply power to the device.
 :::
 
-See [RouterOS configuration reset](../../configuration-management/routeros-configuration-reset/) for
+See [RouterOS configuration reset](./docs/getting-started/configuration-management/routeros-configuration-reset/) for
 the reset button in detail, [Reset the password](https://help.mikrotik.com/docs/spaces/RKB/pages/328274/Reset+the+password),
 and the video [reset sequence](https://www.youtube.com/watch?v=6Unz92rABs8).
 
@@ -59,7 +59,7 @@ The reset button works as on other devices, with these hold times while the devi
 ## RouterBOOT setup menu
 
 On RouterBOARD devices with a serial console port, you can open the RouterBOOT setup menu. The cable
-is described in [Serial Console](../../../management-tools/serial-console/). The serial port is
+is described in [Serial Console](./docs/management-tools/serial-console/). The serial port is
 configured to **115200 bit/s**, **8 data bits**, **1 stop bit** and **no parity**. Disabling hardware
 flow control is recommended.
 
@@ -117,7 +117,7 @@ The menu options:
 | z | extra kernel parameters |  |
 | r | reset booter configuration | Resets the settings in this menu. There is no confirmation. |
 | e | format storage | Destroys all data on the storage, including the RouterOS configuration and the license. Asks for confirmation (type `yes`). |
-| w | repartition nand | Sets the number of partitions, see [Partitions](../../../system-information-and-utilities/partitions/) |
+| w | repartition nand | Sets the number of partitions, see [Partitions](./docs/system-information-and-utilities/partitions/) |
 | y | active partition | The partition from which RouterOS is loaded (on devices with partitions) |
 | g | upgrade firmware | Upgrades RouterBOOT over Ethernet or over the serial port (XModem) |
 | i | board info | Shows the board type, serial number, firmware version, CPU, memory, storage and MAC addresses |
@@ -304,4 +304,4 @@ Do you really want to upgrade firmware? [y/n]
 
 Each RouterOS version includes a RouterBOOT version. After a RouterOS upgrade, upgrade RouterBOOT as
 well. To do it automatically, set `auto-upgrade=yes` in
-[`/system/routerboard/settings`](../../../cli-reference/system/routerboard/settings/).
+[`/system/routerboard/settings`](./docs/cli-reference/system/routerboard/settings/).

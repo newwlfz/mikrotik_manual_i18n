@@ -4,8 +4,8 @@
   "local_path": "user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention.md",
   "source_url": "https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention.md",
   "html_url": "https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention",
-  "md_sha256": "c896805839d83ab9920aacad09e49ad21e674612b65153980be955d4b9d9a123",
-  "html_sha256": "8a65e9ae83407ffa2987e6f483ed0c3b70b4440d0a3c7fa4de79375a6af0b91e",
+  "md_sha256": "dd185c82059fdf305f649cbbc8c7fec49c32daf028f624f8ef320823e2e50ecf",
+  "html_sha256": "19e19ebb5cc01bf5c82455f672f369fc9f1346b4772862eed2ef3e71c1f02e98",
   "body": {
     "html": {
       "lists": 3,

@@ -7,7 +7,7 @@
 ## interface/wifi/wps-client 
 **Type:** Command
 
-Gets authentication information from a WPS-enabled AP and connects to it. Takes the interface as the first argument, `duration` (time out when no AP is found, unlimited by default) and `interval` (output update interval, default 1s). See [WiFi](../../../../wireless/wifi/).
+Gets authentication information from a WPS-enabled AP and connects to it. Takes the interface as the first argument, `duration` (time out when no AP is found, unlimited by default) and `interval` (output update interval, default 1s). See [WiFi](./docs/wireless/wifi/).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="ssid" typ="string">Connect only to APs with this SSID. Default: none.</ArgTableRow>

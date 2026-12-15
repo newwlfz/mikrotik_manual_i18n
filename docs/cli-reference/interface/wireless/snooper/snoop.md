@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wireless/snooper/snoop"
 sidebar_position: 2
 title: "snoop"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/snooper/snoop
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------

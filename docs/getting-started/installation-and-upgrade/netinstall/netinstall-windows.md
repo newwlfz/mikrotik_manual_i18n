@@ -6,10 +6,10 @@ description: 'Install or reinstall RouterOS with Netinstall on Windows: prepare 
 tags:
   - 'netinstall'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/netinstall/netinstall-windows
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
-This guide explains how to install RouterOS on a MikroTik device with [Netinstall](/docs/getting-started/installation-and-upgrade) on a Windows computer.
+This guide explains how to install RouterOS on a MikroTik device with [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall) on a Windows computer.
 
 ## Prerequisites
 
@@ -119,7 +119,7 @@ Netinstall can also run on a local network. In such case you could skip setting 
 1. Connect your device to your computer using an Ethernet cable directly (without any other devices in between).
 2. Plug the Ethernet cable into your device's **Ether1** port or the port marked with **BOOT**.
    :::danger
-   Some computers (especially USB Ethernet adapters) may create extra link flaps, causing Netinstall to fail to detect a device in Etherboot mode. If this occurs, use a switch between your device and computer, or use a RouterOS-powered router in bridge mode. If using a router in bridge mode, disable any DHCP client on the bridge interface and disable the [Detect Internet](../../../../diagnostics-monitoring-and-troubleshooting/detect-internet/) feature.
+   Some computers (especially USB Ethernet adapters) may create extra link flaps, causing Netinstall to fail to detect a device in Etherboot mode. If this occurs, use a switch between your device and computer, or use a RouterOS-powered router in bridge mode. If using a router in bridge mode, disable any DHCP client on the bridge interface and disable the [Detect Internet](/docs/diagnostics-monitoring-and-troubleshooting/detect-internet) feature.
 
    Netinstall uses BOOTP packets, which use the same port numbers as DHCP packets. If using a switch, ensure the bridge port is not blocked by other network devices. If you have DHCP snooping enabled, enable "trusted" on the bridge port facing the Netinstall PC.
    :::

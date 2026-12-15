@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ipv6/dhcp-server/option/sets"
 sidebar_position: 1
 title: "sets"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-server/option/sets
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## ipv6/dhcp-server/option/sets 
 **Type:** Directory
 
-Groups of DHCPv6 server options that can be assigned together. For details, see [DHCPv6 Server](../../../../../network-management/dhcp/dhcpv6-server/).
+Groups of DHCPv6 server options that can be assigned together. For details, see [DHCPv6 Server](/docs/network-management/dhcp/dhcpv6-server).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string" mandatory="1">Name of the option set.</ArgTableRow>

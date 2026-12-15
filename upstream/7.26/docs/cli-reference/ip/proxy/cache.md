@@ -7,7 +7,7 @@
 ## ip/proxy/cache 
 **Type:** Directory
 
-Rules that decide which responses the proxy stores in its cache. The proxy checks the rules from top to bottom, and the first matching rule decides. A request that matches no rule is cached when its response can be cached. The matchers work as in [`/ip/proxy/access`](../access/). Prefix a matcher value with `!` to negate it, for example `src-address=!192.168.88.0/24`. For an overview of caching, see [Web Proxy](../../../../network-management/proxy/web-proxy/).
+Rules that decide which responses the proxy stores in its cache. The proxy checks the rules from top to bottom, and the first matching rule decides. A request that matches no rule is cached when its response can be cached. The matchers work as in [`/ip/proxy/access`](./docs/cli-reference/ip/proxy/access/). Prefix a matcher value with `!` to negate it, for example `src-address=!192.168.88.0/24`. For an overview of caching, see [Web Proxy](./docs/network-management/proxy/web-proxy/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled. The rule is not used. New rules are created enabled.</ArgTableRow>
@@ -30,7 +30,7 @@ Rules that decide which responses the proxy stores in its cache. The proxy check
  }">Port of the server, for HTTPS requests the port of the `CONNECT` tunnel. A port, a range or a comma-separated list, for example `dst-port=!443`.</ArgTableRow>
 <ArgTableRow arg="local-port" typ="super { !
 , port: num [0 .. 65535]
- }">Port of the proxy the request arrived on. Use it when `port` in [`/ip/proxy`](../) lists several ports.</ArgTableRow>
+ }">Port of the proxy the request arrived on. Use it when `port` in [`/ip/proxy`](./docs/cli-reference/ip/proxy/) lists several ports.</ArgTableRow>
 <ArgTableRow arg="dst-host" typ="super { !
 , host: string
  }">
@@ -52,10 +52,10 @@ Path of the requested URL, including the query string, for example `/music/a.mp3
 <ArgTableRow arg="action" typ="enum (allow | deny)">
 What the proxy does with the response to a matching request.
 - `allow` (default) - Store the response when it can be cached.
-- `deny` - Do not store the response. [`/ip/proxy/inserts`](../inserts/) and [`/ip/proxy/lookups`](../lookups/) count such requests as `denied`.
+- `deny` - Do not store the response. [`/ip/proxy/inserts`](./docs/cli-reference/ip/proxy/inserts/) and [`/ip/proxy/lookups`](./docs/cli-reference/ip/proxy/lookups/) count such requests as `denied`.
 </ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="hits" typ="num">Number of requests the rule matched. Reset it with [`reset-counters`](reset-counters/) or [`reset-counters-all`](reset-counters-all/).</ArgTableRow>
+<ArgTableRow arg="hits" typ="num">Number of requests the rule matched. Reset it with [`reset-counters`](./docs/cli-reference/ip/proxy/cache/reset-counters/) or [`reset-counters-all`](./docs/cli-reference/ip/proxy/cache/reset-counters-all/).</ArgTableRow>
 </ArgTable>

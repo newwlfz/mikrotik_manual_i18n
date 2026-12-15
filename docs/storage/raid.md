@@ -7,16 +7,16 @@ tags:
   - 'storage'
   - 'configuration'
 source: https://manual.mikrotik.com/docs/storage/raid
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 :::info
-This feature requires the `rose-storage` package; see [Storage](/docs).
+This feature requires the `rose-storage` package; see [Storage](/docs/storage).
 :::
 
 RAID (Redundant Array of Independent Disks) stores data on multiple drives and combines them into one logical disk, for better performance, better protection against disk failures, or both.
 
-RouterOS supports software RAID levels 0, 1, 4, 5, 6, linear, and nested RAID (a RAID array made of other RAID arrays). When a member of a redundant array fails, the array keeps working in a degraded state. With a [hot spare](/docs/storage/raid/hot-spare), the rebuild starts on the spare at once; otherwise, [replace the failed disk](#replace-a-failed-disk).
+RouterOS supports software RAID levels 0, 1, 4, 5, 6, linear, and nested RAID (a RAID array made of other RAID arrays). When a member of a redundant array fails, the array keeps working in a degraded state. With a [hot spare](/docs/storage/raid/hot-spare), the rebuild starts on the spare at once; otherwise, [replace the failed disk](/docs/storage/docs/storage/raid#replace-a-failed-disk).
 
 <DocCardList />
 

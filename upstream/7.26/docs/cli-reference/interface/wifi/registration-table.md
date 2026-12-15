@@ -7,7 +7,7 @@
 ## interface/wifi/registration-table 
 **Type:** Directory
 
-Clients associated with the Wi-Fi interfaces, with signal, rates and counters. Removing an entry de-authenticates the client, which then reassociates. See [WiFi](../../../../wireless/wifi/).
+Clients associated with the Wi-Fi interfaces, with signal, rates and counters. Removing an entry de-authenticates the client, which then reassociates. See [WiFi](./docs/wireless/wifi/).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="A" typ="authorized">The client has authenticated successfully.</ArgTableRow>

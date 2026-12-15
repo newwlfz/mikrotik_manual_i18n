@@ -26,7 +26,7 @@ For RouterOS v7 the `ignore-direct-modem` parameter was renamed to `mode` and mo
 | Property | Description |
 | :-- | :-- |
 | **allow-roaming** (*yes \| no*; Default: **no**) | Enable data roaming for connecting to other countries' data-providers. Not all LTE modems support this feature. Some modems, that do not fully support this feature, will connect to the network but will not establish an IP data connection with allow-roaming set to no. |
-| **apn-profile** (*string*; Default: **default**) | Which APN profile to use for this interface (old deprecated value "apn-profiles" still accepted for single APN configuration, for multi-apn see the [Multi APN](#multi-apn) section)|
+| **apn-profile** (*string*; Default: **default**) | Which APN profile to use for this interface (old deprecated value "apn-profiles" still accepted for single APN configuration, for multi-apn see the [Multi APN](./docs/mobile-networking/lte-5g/#multi-apn) section)|
 | **band** (*integer list*; Default: **""**) | LTE Frequency band used in communication `LTE Bands and bandwidths` |
 | **nr-band** (*integer list*; Default: "") | 5G NR Frequency band used in communication `5G NR Bands and bandwidths` |
 | **comment** (*string*; Default: **""**) | Descriptive name of an item |
@@ -36,7 +36,7 @@ For RouterOS v7 the `ignore-direct-modem` parameter was renamed to `mode` and mo
 | **name** (*string*; Default: **""**) | Descriptive name of the interface. |
 | **network-mode** (*3g \| gsm \| lte \| 5g*) | Select/force RAT mode for LTE interface to operate with. For 5G NSA to work both lte and 5g network modes need to be selected! Selecting 5g alone will only allow to connect to 5G SA. |
 | **operator** (*integer*; Default: **""**) | Used to lock the device to a specific operator. The full PLMN number is used for the lock consisting of MCC+MNC. [PLMN codes](https://en.wikipedia.org/wiki/Public_land_mobile_network) |
-| **pin** (*integer*; Default: **""**) *[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | SIM Card's PIN code. |
+| **pin** (*integer*; Default: **""**) *[sensitive](./docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | SIM Card's PIN code. |
 | **sms-protocol** (*at \| auto \| mbim*) | SMS functionality.  **mbim**: uses MBIM driver.  **at**: uses AT-Commands.  **auto**: selects the appropriate option depending on the modem. |
 
 ### APN profiles
@@ -58,7 +58,7 @@ All network-related settings are under profiles
 | **passthrough-interface** (; Default: ) | Interface to passthrough IP configuration (activates passthrough) |
 | **passthrough-mac** (*MAC*; Default: **auto**) | If set to auto, then it will learn the MAC from the first packet |
 | **passthrough-subnet-selection** (*auto / p2p*; Default: **auto**) | "auto" selects the smallest possible subnet to be used for the passthrough interface. "p2p" sets the passthrough interface subnet as /32 and picks the gateway address from the 10.177.0.0/16 range. The gateway address stays the same until the apn configuration is changed. |
-| **password** (*string*; Default: ) *[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | Password used if any of the authentication protocols are active |
+| **password** (*string*; Default: ) *[sensitive](./docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | Password used if any of the authentication protocols are active |
 | **use-network-apn** (*yes \| no*; Default: **yes**) | Parameter is available starting from RouterOS v7 and used only for MBIM modems. If set to yes, uses the network provided APN. |
 | **use-peer-dns** (*yes \| no*; Default: **yes**) | If set to yes, uses the DNS received from the LTE interface |
 | **user** (*string*) | Username used if any of the authentication protocols are active |
@@ -72,7 +72,7 @@ LTE and router-specific LTE settings. The menu is available starting from Router
 | Property | Description |
 | :-- | :-- |
 | **mode** (*auto \| mbim \| serial* / *user*; *Default: **auto***) | Operation mode setting. auto - automatically selects the operation mode.serial - provides only serial portsmbim - switches modem into MBIM mode if possibleuser - OS will not attempt to automatically switch the modem mode. (Available from RouterOS 7.16) |
-| **firmware-path** (*string*) | Firmware path in host OS. [Modem gobi firmware](lte-5g.md#modem-fotadfota-downloads) |
+| **firmware-path** (*string*) | Firmware path in host OS. [Modem gobi firmware](./docs/mobile-networking/lte-5g.md#modem-fotadfota-downloads) |
 | **external-antenna** (*auto \| both \| div \| main \| none*; Default: **auto**) | This setting is only available for "Chateau" routers, except for Chateau 5G versions. auto - measures the signal levels on both internal and external antennas and selects the antennas with the best signal (RSRP).both - both antennas are set to externaldiv - diversity antenna set to externalmain - main antenna set to externalnone - no external antenna selected (using internal antennas)  |
 | **external-antenna-selected** () | This setting is only available for "Chateau" routers, except for Chateau 5G versions. Shows the currently selected antenna if "**external-antenna**" is set to "auto" |
 | **sim-slot** () | This setting is available for routers that have switchable SIM slots (LtAP, LtAP mini, SXT). Selection options differ between products. Not available on devices with hard-wired SIM slots, such as LtAP-5HaxT2HaxD&EG120K-EA - use **sim-link** on those devices. |
@@ -276,7 +276,7 @@ For firmware update availability check and installation, an active internet conn
 | **firmware-file** (*string*; Default:"" ) | Allows the user to override firmware update source and perform an upgrade from a custom location (file, url) in environments where upgrade using an internet connection to MikroTik upgrade servers is not a viable option, eg private networks etc. |
 
 :::warning
-Before attempting an LTE modem firmware upgrade - upgrade RouterOS version to the latest release [How To Upgrade RouterOS](../getting-started/installation-and-upgrade/upgrade.md)
+Before attempting an LTE modem firmware upgrade - upgrade RouterOS version to the latest release [How To Upgrade RouterOS](./docs/getting-started/installation-and-upgrade/upgrade.md)
 :::
 
 #### Modems with firmware update support and connectivity required
@@ -344,7 +344,7 @@ https://box.mikrotik.com/d/bfa49081454e4da1972d/
 You can use these FOTA files for offline updates or in setups where MikroTik upgrade server is not accessible for standard modem FW upgrade.
 
 :::warning
-Before attempting an LTE modem firmware upgrade, upgrade RouterOS to the latest release. [How to upgrade RouterOS](../../getting-started/installation-and-upgrade/upgrade/)
+Before attempting an LTE modem firmware upgrade, upgrade RouterOS to the latest release. [How to upgrade RouterOS](./docs/getting-started/installation-and-upgrade/upgrade/)
 
 LTE modems are designed to reject incompatible FOTA/DFOTA firmware packages whenever possible. However, manual firmware upgrades always carry a risk. Installing an incorrect firmware image may result in modem malfunction, loss of functionality, or permanent damage that could require modem replacement.
 
@@ -717,7 +717,7 @@ For more reference please see the board block diagram,  Quick Guide, and User ma
 
 ### Usage Example
 
-Follow this link - [Dual SIM Application](./dual-sim-application.md), to see examples of how to change the SIM slot based on the roaming status and in case the interface status is down, with the help of RouterOS scripts and scheduler.
+Follow this link - [Dual SIM Application](./docs/mobile-networking/dual-sim-application.md), to see examples of how to change the SIM slot based on the roaming status and in case the interface status is down, with the help of RouterOS scripts and scheduler.
 
 ## Tips and Tricks
 

@@ -8,7 +8,7 @@ tags:
   - 'ddos'
   - 'syn-flood'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/ddos-protection
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 A denial-of-service (DoS) or distributed denial-of-service (DDoS) attack is a malicious attempt to disrupt the regular traffic of a targeted server, service, or network by overwhelming the target or its surrounding infrastructure with a flood of Internet traffic. DDoS attacks come in several types, for example HTTP floods, SYN floods and DNS amplification.
@@ -19,7 +19,7 @@ The firewall rules on this page count the new connections between each source an
 
 No rule on the router can help against an attack that fills the internet connection itself: the traffic has already used the bandwidth when it arrives. Such an attack has to be filtered upstream, by your ISP.
 
-These rules add to a properly configured firewall; they do not replace it. See [Securing your router](../../../getting-started/securing-your-router/) for the basics.
+These rules add to a properly configured firewall; they do not replace it. See [Securing your router](/docs/getting-started/securing-your-router) for the basics.
 
 ## Detect and drop connection floods
 
@@ -114,4 +114,4 @@ A SYN-ACK that belongs to no tracked connection has `connection-state=invalid`, 
 - [Port knocking](/docs/firewall-and-quality-of-service/user-guides/port-knocking) keeps management ports closed until a client sends the right sequence of connection attempts.
 - [Connection tracking](/docs/firewall-and-quality-of-service/connection-tracking) explains the connection states the rules match on.
 
-For all rule properties, see [`/ip/firewall/filter`](../../../cli-reference/ip/firewall/filter/), [`/ip/firewall/raw`](../../../cli-reference/ip/firewall/raw/) and [`/ip/settings`](../../../cli-reference/ip/settings/) in the CLI reference.
+For all rule properties, see [`/ip/firewall/filter`](/docs/firewall-and-quality-of-service/firewall/filter), [`/ip/firewall/raw`](/docs/firewall-and-quality-of-service/firewall/raw) and [`/ip/settings`](/docs/firewall-and-quality-of-service/user-guides/docs/cli-reference/ip/settings) in the CLI reference.

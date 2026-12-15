@@ -8,7 +8,7 @@ tags:
   - 'firewall'
   - 'routing'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/firewall-and-routing
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 This page has the firewall rules that IPsec needs, the ways to accept only encrypted traffic, and what to do when a router has several WAN links or several public addresses.
@@ -219,7 +219,7 @@ The route and address outputs of this section are in an older print format.
 
 ## Read more
 
-- [IPsec](/docs/virtual-private-networks): how IKE works, the menus, the algorithms
+- [IPsec](/docs/virtual-private-networks/ipsec): how IKE works, the menus, the algorithms
 - [Site-to-site tunnel](/docs/virtual-private-networks/ipsec/site-to-site): NAT bypass and FastTrack
-- [Filter](../../../firewall-and-quality-of-service/firewall/filter/)
+- [Filter](/docs/firewall-and-quality-of-service/firewall/filter)
 - [Troubleshooting](/docs/virtual-private-networks/ipsec/troubleshooting)

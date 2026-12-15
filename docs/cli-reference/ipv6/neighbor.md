@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ipv6/neighbor"
 sidebar_position: 7
 title: "neighbor"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/neighbor
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -13,7 +13,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 
 List of all discovered nodes by the IPv6 [Neighbor Discovery](https://tools.ietf.org/html/rfc4861) protocol, or nodes added manually by configuration.
 
-The default maximum number of neighbor entries depends on installed RAM. Adjust it with `/ipv6/settings/set max-neighbor-entries=x`. See [IPv6 Settings](/docs/cli-reference/ipv6/settings) for details.
+The default maximum number of neighbor entries depends on installed RAM. Adjust it with `/ipv6/settings/set max-neighbor-entries=x`. See [IPv6 Settings](/docs/cli-reference/ipv6/docs/cli-reference/ipv6/settings) for details.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

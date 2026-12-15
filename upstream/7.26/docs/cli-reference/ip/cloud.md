@@ -7,7 +7,7 @@
 ## ip/cloud 
 **Type:** Settings Directory
 
-Settings of the MikroTik cloud services: the DDNS name, the time update at startup and Back To Home. The router sends its requests to `cloud2.mikrotik.com` on UDP port 15252. For an overview and examples, see [Cloud](../../../network-management/cloud/) and [Back To Home](../../../network-management/cloud/back-to-home/).
+Settings of the MikroTik cloud services: the DDNS name, the time update at startup and Back To Home. The router sends its requests to `cloud2.mikrotik.com` on UDP port 15252. For an overview and examples, see [Cloud](./docs/network-management/cloud/) and [Back To Home](./docs/network-management/cloud/back-to-home/).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="ddns-enabled" typ="enum (auto | yes)">
@@ -21,7 +21,7 @@ Whether the router registers a DNS name (`dns-name`) with the cloud server and k
 <ArgTableRow arg="update-time" typ="bool">Whether the router sets its clock from the cloud server when it starts. It does so only while the NTP client (`/system/ntp/client`) is disabled, also with `ddns-enabled=auto`, and logs `cloud change time <old> => <new>`. DDNS updates and `force-update` do not set the clock. The time zone is set separately by `time-zone-autodetect` in `/system/clock`. Default: yes.</ArgTableRow>
 <ArgTableRow arg="back-to-home-vpn" typ="enum (revoked-and-disabled | enabled)" syscap="cloud-vpn">
 Whether Back To Home runs.
-- `revoked-and-disabled` (default) - Back To Home is off. Setting it removes the `back-to-home-vpn` interface with its peers, addresses and dynamic firewall rules, and all users in [`back-to-home-user`](back-to-home-user/), and asks the cloud server to delete `vpn-dns-name`. Enabling Back To Home again creates new keys and a new port, so every client needs a new configuration.
+- `revoked-and-disabled` (default) - Back To Home is off. Setting it removes the `back-to-home-vpn` interface with its peers, addresses and dynamic firewall rules, and all users in [`back-to-home-user`](./docs/cli-reference/ip/cloud/back-to-home-user/), and asks the cloud server to delete `vpn-dns-name`. Enabling Back To Home again creates new keys and a new port, so every client needs a new configuration.
 - `enabled` - Create the WireGuard interface `back-to-home-vpn` with the addresses 192.168.216.1/24 and fc00:0:0:216::1/64, add dynamic firewall and NAT rules, register `vpn-dns-name`, and connect to a relay when the router cannot be reached directly. With `ddns-enabled=auto`, DDNS turns on too.
 </ArgTableRow>
 <ArgTableRow arg="vpn-prefer-relay-code" typ="string" syscap="cloud-vpn">Code of the relay region to use, from `vpn-relay-regions`, for example `EUR1`. When it is empty, the router uses the relay with the lowest round-trip time (`vpn-relay-rtts`). Default: empty.</ArgTableRow>
@@ -30,7 +30,7 @@ Whether Back To Home runs.
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="public-address" typ="ipAddr">Public IPv4 address of the router as the cloud server sees it, that is, the source address of the router's requests. Behind NAT, this is the address of the NAT device. Shown after the first reply from the cloud server, also when only the time update runs.</ArgTableRow>
 <ArgTableRow arg="public-address-ipv6" typ="ip6Addr">Public IPv6 address of the router as the cloud server sees it. Shown when the router reaches the cloud server over IPv6.</ArgTableRow>
-<ArgTableRow arg="dns-name" typ="string">DNS name of the router: its serial number in lower case followed by `.sn.mynetname.net`. Shown after the name is registered. It resolves to `public-address`, or to the router's local address with `use-local-address=yes` in [`advanced`](advanced/), with a time to live of 60 seconds.</ArgTableRow>
+<ArgTableRow arg="dns-name" typ="string">DNS name of the router: its serial number in lower case followed by `.sn.mynetname.net`. Shown after the name is registered. It resolves to `public-address`, or to the router's local address with `use-local-address=yes` in [`advanced`](./docs/cli-reference/ip/cloud/advanced/), with a time to live of 60 seconds.</ArgTableRow>
 <ArgTableRow arg="status" typ="string">
 State of the last request to the cloud server, for example:
 - `updating...` - The router sent a request and is waiting for the reply. Without a reply, it keeps retrying with growing intervals.
@@ -55,7 +55,7 @@ State of the last request to the cloud server, for example:
 <ArgTableRow arg="vpn-peer-private-key" typ="string" syscap="cloud-vpn">Private key of the built-in client configuration in `vpn-wireguard-client-config`.</ArgTableRow>
 <ArgTableRow arg="vpn-peer-public-key" typ="string" syscap="cloud-vpn">Public key of the built-in client configuration. The router has a dynamic peer with this key on `back-to-home-vpn`.</ArgTableRow>
 <ArgTableRow arg="vpn-interface" typ="iface_enum" syscap="cloud-vpn">WireGuard interface of Back To Home, `back-to-home-vpn`.</ArgTableRow>
-<ArgTableRow arg="vpn-wireguard-client-config" typ="string" syscap="cloud-vpn">WireGuard configuration of the built-in client, with the addresses 192.168.216.2 and fc00:0:0:216::2 and the DNS server the router uses. Import it in a WireGuard app on one device. For more devices, add users in [`back-to-home-user`](back-to-home-user/).</ArgTableRow>
+<ArgTableRow arg="vpn-wireguard-client-config" typ="string" syscap="cloud-vpn">WireGuard configuration of the built-in client, with the addresses 192.168.216.2 and fc00:0:0:216::2 and the DNS server the router uses. Import it in a WireGuard app on one device. For more devices, add users in [`back-to-home-user`](./docs/cli-reference/ip/cloud/back-to-home-user/).</ArgTableRow>
 <ArgTableRow arg="vpn-wireguard-client-config-qrcode" typ="pic" syscap="cloud-vpn">`vpn-wireguard-client-config` as a QR code, for a WireGuard app on a phone.</ArgTableRow>
 <ArgTableRow arg="warning" typ="string">Warning about the router's setup, for example `Router is behind a NAT. Remote connection might not work.` Shown only when there is a warning.</ArgTableRow>
 </ArgTable>

@@ -64,7 +64,7 @@ You can copy "Gateway ID" from the RouterOS settings (`gateway-id` field):
 #### In the RouterOS
 
 :::info
-You can navigate the settings using different tools. The advised way of management is by using [Winbox](../management-tools/winbox.md) software. [Download the tool using this link](https://mikrotik.com/download/winbox) and run it. Connect your PC with an "ethernet" cable to any port beginning with ether2+ (avoid using ether1 as, in most cases, it is configured as a WAN port and is restricted by the firewall, while the rest of the ports are LAN ports with open access and DHCP-server enabled), or connect using Wi-Fi (if the board has a Wi-Fi chip).
+You can navigate the settings using different tools. The advised way of management is by using [Winbox](./docs/management-tools/winbox.md) software. [Download the tool using this link](https://mikrotik.com/download/winbox) and run it. Connect your PC with an "ethernet" cable to any port beginning with ether2+ (avoid using ether1 as, in most cases, it is configured as a WAN port and is restricted by the firewall, while the rest of the ports are LAN ports with open access and DHCP-server enabled), or connect using Wi-Fi (if the board has a Wi-Fi chip).
 
 In Winbox, navigate to the "Neighbors" tab (Select from: Neighbors), find the MAC-address of your MikroTik board (which is printed on the label on the device), click on the MAC-address, enter login credentials (also printed on the label) and "connect" to it.
 
@@ -171,7 +171,7 @@ To change MQTT server's settings:
 | Property | Description |
 | :-- | :-- |
 | **address** (Default: ) | IP/domain name address of the MQTT server. |
-| **certificate** (Default: ) | Specify [certificate from certificate store](../authentication-authorization-accounting/certificates.md) to be used for the SSL MQTT connection if required by the server. |
+| **certificate** (Default: ) | Specify [certificate from certificate store](./docs/authentication-authorization-accounting/certificates.md) to be used for the SSL MQTT connection if required by the server. |
 | **name** (Default: ) | Server's name. |
 | **port** (Default: ) | TCP port used by the MQTT server. |
 | **ssl** (yes \| no; Default: ) | To enable SSL communication with the server. |
@@ -236,9 +236,9 @@ As a result, you should see more detailed entries in the logs (`/log/print` comm
 
 ### Certificates
 
-Wiliot functionality initiates HTTP posts using [/tool/fetch](../system-information-and-utilities/fetch.md) and establishes an MQTT connection using [/mqtt](./mqtt/index.md). Both HTTP and MQTT require SSL certificates. RouterOS has a "builtin trust store" which contains all the required certificates from the get-go.
+Wiliot functionality initiates HTTP posts using [/tool/fetch](./docs/system-information-and-utilities/fetch.md) and establishes an MQTT connection using [/mqtt](./docs/internet-of-things/mqtt.md). Both HTTP and MQTT require SSL certificates. RouterOS has a "builtin trust store" which contains all the required certificates from the get-go.
 
-**[By default](../authentication-authorization-accounting/certificates.md#settings),** "**all**" **services should be allowed to use the built-in certificate store**, so you do not have to do anything. However, if you decide to restrict that (if you decide not to allow "all" services to have access to the "store"), for "wiliot" to work, you need to enable "wiliot", "mqtt" and "fetch" services (or disable builtin-trust-store and upload certificates manually):
+**[By default](./docs/authentication-authorization-accounting/certificates.md#settings),** "**all**" **services should be allowed to use the built-in certificate store**, so you do not have to do anything. However, if you decide to restrict that (if you decide not to allow "all" services to have access to the "store"), for "wiliot" to work, you need to enable "wiliot", "mqtt" and "fetch" services (or disable builtin-trust-store and upload certificates manually):
 
 ```routeros
 [admin@MikroTik] > /certificate/settings/print

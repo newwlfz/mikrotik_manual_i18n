@@ -6,7 +6,7 @@ description: 'Configure MACsec on RouterOS with manual CAK/CKN keys, direct and 
 tags:
   - 'macsec'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/macsec
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Media Access Control Security (MACsec), defined by IEEE 802.1AE, protects Ethernet traffic with confidentiality, integrity and authenticity. After negotiation, MACsec protects Layer 2 payloads, including ARP, DHCP, LLDP and higher-layer protocols.
@@ -207,4 +207,4 @@ Software MACsec consumes CPU but requires no special MACsec hardware. Offload is
 
 The `H` flag indicates active hardware offload; its absence does not prevent software forwarding. Do not infer offload support from the device family alone or assume that offloaded forwarding is always faster.
 
-For all interface, profile, monitor and counter-reset details, see the [MACsec CLI reference](../../cli-reference/interface/macsec/).
+For all interface, profile, monitor and counter-reset details, see the [MACsec CLI reference](/docs/bridging-and-switching/macsec).

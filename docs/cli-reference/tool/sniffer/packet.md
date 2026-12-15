@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/sniffer/packet"
 sidebar_position: 3
 title: "packet"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/packet
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 -----------
@@ -11,7 +11,7 @@ captured_at: '2026-12-14T18:31:13.511Z'
 ## tool/sniffer/packet 
 **Type:** Directory
 
-The packets that the last run of [`start`](/docs/cli-reference/tool/sniffer/start) captured, kept in memory for 10 minutes after the sniffer stops, or until the next start. `time` counts seconds from the start of the capture, shown with microseconds. See [Packet sniffer](../../../../diagnostics-monitoring-and-troubleshooting/packet-sniffer/).
+The packets that the last run of [`start`](/docs/cli-reference/tool/sniffer/start) captured, kept in memory for 10 minutes after the sniffer stops, or until the next start. `time` counts seconds from the start of the capture, shown with microseconds. See [Packet sniffer](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer).
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="time" typ="num">Time offset of the packet relative to the start of the capture, in seconds with microsecond precision.</ArgTableRow>

@@ -8,7 +8,7 @@ tags:
   - 'queues'
   - 'queue-types'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/pcq
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 Per Connection Queue (PCQ) sorts traffic into sub-streams and gives each sub-stream its own FIFO queue. One queue with a PCQ type replaces a separate queue for each device.
@@ -92,5 +92,5 @@ Check the queue. In this output, three devices from two /30 networks are active,
 
 - [PCQ example](/docs/firewall-and-quality-of-service/queues/pcq-example) - a fixed rate limit for each device.
 - [Queue Burst](/docs/firewall-and-quality-of-service/queues/queue-burst) - how burst works. PCQ has the same burst settings for each sub-stream: `pcq-burst-rate`, `pcq-burst-threshold` and `pcq-burst-time`.
-- [Queue types](/docs/firewall-and-quality-of-service/queues) - all kinds and the default queue types.
-- [`/queue/type` CLI reference](../../../../cli-reference/queue/type/) - all properties.
+- [Queue types](/docs/firewall-and-quality-of-service/queues/queue-types) - all kinds and the default queue types.
+- [`/queue/type` CLI reference](/docs/cli-reference/queue/type) - all properties.

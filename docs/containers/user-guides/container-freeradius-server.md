@@ -8,7 +8,7 @@ tags:
   - 'container'
   - 'freeradius'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-freeradius-server
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 ## Introduction
@@ -21,7 +21,7 @@ The image is [freeradius/freeradius-server on Docker Hub](https://hub.docker.com
 
 ## Summary
 
-Read the [container](/docs/user-guides) guide first, especially the [disclaimer](/docs/user-guides#disclaimer) and the [requirements](/docs/user-guides#requirements): the `container` package must be installed and containers enabled in device-mode.
+Read the [container](/docs/containers) guide first, especially the [disclaimer](/docs/containers#disclaimer) and the [requirements](/docs/containers#requirements): the `container` package must be installed and containers enabled in device-mode.
 
 The image takes about 90 MB to download and more after extraction, so this example extracts it to an external disk, `disk1`.
 
@@ -59,7 +59,7 @@ If the container needs internet access, add NAT for its outgoing traffic:
 
 ### Image
 
-This example downloads the image from Docker Hub (see [Registry](/docs/user-guides#registry)); you can also import it from a [.tar](/docs/user-guides#option-b-import-image-from-pc) file. Set the directory where the downloaded image is extracted:
+This example downloads the image from Docker Hub (see [Registry](/docs/containers#registry)); you can also import it from a [.tar](/docs/containers#option-b-import-image-from-pc) file. Set the directory where the downloaded image is extracted:
 
 ```routeros
 /container/config/set tmpdir=disk1/pull
@@ -232,4 +232,4 @@ The password is wrong; the server rejects the login:
 
 For more checks on the router side, see [Check and troubleshoot](/docs/authentication-authorization-accounting/radius#check-and-troubleshoot) on the RADIUS page.
 
-For the commands used in this guide, see [`/container`](/docs/cli-reference/container), [`/container/config`](../../../cli-reference/container/config/), [`/radius`](/docs/cli-reference/radius) and [`/user/aaa`](../../../cli-reference/user/aaa/).
+For the commands used in this guide, see [`/container`](/docs/cli-reference/container), [`/container/config`](/docs/cli-reference/container/config), [`/radius`](/docs/cli-reference/radius) and [`/user/aaa`](/docs/cli-reference/user/aaa).

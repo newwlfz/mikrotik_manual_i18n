@@ -8,7 +8,7 @@ tags:
   - 'marvell-prestera'
   - 'active-queue-management'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/quality-of-service
-captured_at: '2026-12-14T18:31:13.511Z'
+captured_at: '2026-12-15T22:38:49.659Z'
 ---
 
 This document describes **Quality of Service (QoS)** implementation in RouterOS for devices equipped with **[Marvell Prestera switch chips](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)**.
@@ -102,7 +102,7 @@ New generation devices require QoS HW Offloading to be enabled at all times (**q
 
 This example demonstrates how to configure a single QoS level for VoIP (IP Telephony) on top of the standard Best Effort class. The configuration uses a CRS326-24G-2S+ device with the following setup:
 
-- All ports are bridged and use **[vlan-filtering](/docs/bridging-and-switching/quality-of-service#bridge-vlan-filtering)**;
+- All ports are bridged and use **[vlan-filtering](/docs/bridging-and-switching#bridge-vlan-filtering)**;
 - sfp-sfpplus1 serves as a VLAN trunk connected to another switch;
 - ether1 through ether9 are dedicated ports for IP phones;
 - ether10 through ether24 are standard ports for host connection.
@@ -262,7 +262,7 @@ add dscp=26 name=roce traffic-class=3
 add dscp=48 name=cnp traffic-class=6
 ```
 
-The default queue schedule needs no changes (see [Traffic Prioritization](#traffic-prioritization)). Traffic class 3 is in the high-priority group, ahead of traffic class 1 in the low-priority group, so the switch sends RoCEv2 packets first. Traffic class 6 has strict priority, so CNPs reach the senders without waiting behind data.
+The default queue schedule needs no changes (see [Traffic Prioritization](/docs/bridging-and-switching/quality-of-service#traffic-prioritization)). Traffic class 3 is in the high-priority group, ahead of traffic class 1 in the low-priority group, so the switch sends RoCEv2 packets first. Traffic class 6 has strict priority, so CNPs reach the senders without waiting behind data.
 
 On a converged network, traffic in the default class, such as user traffic, waits while RoCEv2 traffic fills a link. To give it an equal share instead, put traffic class 1 in the high-priority group with the same weight as traffic class 3 (ETS). When both classes have packets waiting, the switch then sends one packet from each in turn. Either class can still use the whole link while the other one is idle.
 
@@ -284,7 +284,7 @@ add name=pfc-tc3 rx=yes traffic-class=3 tx=yes \
     pause-threshold=10% resume-threshold=5%
 ```
 
-With these thresholds, the switch pauses a port when the packets it received fill 10% of the lossless buffer pool, and lets the port send again 5% below that. The switch pauses only the ports that send to a congested port, as long as the whole lossless buffer pool stays below its global limit. At that limit, it pauses all ports with a PFC profile at the same time (global XOFF). On switch chips without Dynamic Buffers, keep the pause threshold at 25% or less, so that the pool stays below the limit (see [Priority-based Flow Control (PFC)](#priority-based-flow-control-pfc)).
+With these thresholds, the switch pauses a port when the packets it received fill 10% of the lossless buffer pool, and lets the port send again 5% below that. The switch pauses only the ports that send to a congested port, as long as the whole lossless buffer pool stays below its global limit. At that limit, it pauses all ports with a PFC profile at the same time (global XOFF). On switch chips without Dynamic Buffers, keep the pause threshold at 25% or less, so that the pool stays below the limit (see [Priority-based Flow Control (PFC)](/docs/bridging-and-switching/quality-of-service#priority-based-flow-control-pfc)).
 
 Turn on ECN marking for traffic class 3. When the queue grows, the switch marks RoCEv2 packets, the receiving host answers with CNPs, and the senders slow down before the switch has to pause them. The queues stay short, and the switch sends fewer pause frames. The switch marks packets with its WRED mechanism, where WRED would drop them, so `wred-threshold=high` makes it start to mark as early as the configuration allows. In this configuration, the threshold applies only to ECN marking: no queue drops packets with WRED.
 
@@ -295,7 +295,7 @@ set [find traffic-class=3] ecn=yes
 set wred-threshold=high
 ```
 
-ECN does not replace PFC: without PFC, the switch and the hosts drop packets under congestion. A queue with `ecn=yes` is lossless only for ECN-capable packets (see [Explicit Congestion Notification (ECN)](#explicit-congestion-notification-ecn)).
+ECN does not replace PFC: without PFC, the switch and the hosts drop packets under congestion. A queue with `ecn=yes` is lossless only for ECN-capable packets (see [Explicit Congestion Notification (ECN)](/docs/bridging-and-switching/quality-of-service#explicit-congestion-notification-ecn)).
 
 Set Layer3 trust mode (`trust-l3=keep`) on the switch ports of the RoCEv2 hosts and assign the PFC profile. The example uses 100 Gbit/s QSFP28 ports. Change the port names to match your interfaces.
 
@@ -446,18 +446,18 @@ The switch assigns the high-priority CPU queue to control traffic trapped by the
 - Traffic matched by a switch rule with `cpu-high-priority=yes`.
 
 :::note
-Reserved multicast frames are sent to the CPU and prioritized only when the bridge setting `forward-reserved-addresses` is `no`, which is the default. With `forward-reserved-addresses=yes` the bridge forwards these frames instead, so they do not use the high-priority CPU queue. For the full list of reserved addresses and the protocols that use them, see [bridge settings](/docs/bridging-and-switching/quality-of-service#bridge-settings).
+Reserved multicast frames are sent to the CPU and prioritized only when the bridge setting `forward-reserved-addresses` is `no`, which is the default. With `forward-reserved-addresses=yes` the bridge forwards these frames instead, so they do not use the high-priority CPU queue. For the full list of reserved addresses and the protocols that use them, see [bridge settings](/docs/bridging-and-switching#bridge-settings).
 :::
 
 RouterOS also creates dynamic ACL rules with `cpu-high-priority=yes` for features that inspect packets in the control plane:
 
 - [IGMP and MLD snooping](/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping).
-- [DHCP and DHCPv6 snooping](/docs/bridging-and-switching/quality-of-service#dhcp-snooping-and-dhcp-option-82).
-- [ARP inspection](/docs/bridging-and-switching/quality-of-service#arp-inspection-and-ip-source-guard).
-- [RA guard](/docs/bridging-and-switching/quality-of-service#ra-guard).
+- [DHCP and DHCPv6 snooping](/docs/bridging-and-switching#dhcp-snooping-and-dhcp-option-82).
+- [ARP inspection](/docs/bridging-and-switching#arp-inspection-and-ip-source-guard).
+- [RA guard](/docs/bridging-and-switching#ra-guard).
 - [Loop protect](/docs/bridging-and-switching/user-guides/loop-protect).
-- [RoMON](../../management-tools/romon/).
-- [PTP](../../system-information-and-utilities/precision-time-protocol/).
+- [RoMON](/docs/management-tools/romon).
+- [PTP](/docs/system-information-and-utilities/precision-time-protocol).
 
 All other packets sent to the CPU use `queue0`.
 
@@ -583,7 +583,7 @@ WRED uses a randomized packet drop algorithm to anticipate congestion events and
 
 WRED can be enabled or disabled per queue in each Tx Manager. Disable WRED for lossless traffic classes. There is also no reason to enable WRED on high-speed ports where congestion should not occur in the first place.
 
-The behavior is controlled via the WRED threshold (`wred-threshold` in [`/interface/ethernet/switch/qos/settings`](../../cli-reference/interface/ethernet/switch/qos/settings/)): a margin below the queue's full shared buffer limit (cap). How the switch applies it depends on the switch chip.
+The behavior is controlled via the WRED threshold (`wred-threshold` in [`/interface/ethernet/switch/qos/settings`](/docs/cli-reference/interface/ethernet/switch/qos/settings)): a margin below the queue's full shared buffer limit (cap). How the switch applies it depends on the switch chip.
 
 On switch chips without Dynamic Buffers, enabling WRED on a queue lowers its shared cap by the margin, so that enough buffers remain for the other queues. The `queueX-shared-packet-cap` and `queueX-shared-byte-cap` values in `/interface/ethernet/switch/qos/port/print usage` show the lowered cap. Random packet drops begin when queue usage exceeds it:
 
@@ -645,7 +645,7 @@ A packet receives the CE mark when **all** of the following conditions are met:
 3. The egress port's Tx Queue has **ecn=yes** enabled and uses shared buffers (**use-shared-buffers=yes**).
 4. Queue usage exceeds the shared buffer capacity: `queueX-packet-use > queueX-shared-packet-cap` or `queueX-byte-use > queueX-shared-byte-cap`. On switch chips with Dynamic Buffers, the queue reaches the fill level that `wred-threshold` sets.
 
-ECN marking uses the WRED threshold as WRED drops do (see [Weighted Random Early Detection (WRED)](#weighted-random-early-detection-wred)), also on queues with `wred=no`. On switch chips without Dynamic Buffers, enabling ECN on a queue lowers its shared cap by the margin, and the chance of a mark grows with the queue usage above the lowered cap. A higher `wred-threshold` starts the marking sooner, so the senders slow down earlier, except in the configurations where the settings start marking at the same point. ECN marking does not need WRED drops on the queue.
+ECN marking uses the WRED threshold as WRED drops do (see [Weighted Random Early Detection (WRED)](/docs/bridging-and-switching/quality-of-service#weighted-random-early-detection-wred)), also on queues with `wred=no`. On switch chips without Dynamic Buffers, enabling ECN on a queue lowers its shared cap by the margin, and the chance of a mark grows with the queue usage above the lowered cap. A higher `wred-threshold` starts the marking sooner, so the senders slow down earlier, except in the configurations where the settings start marking at the same point. ECN marking does not need WRED drops on the queue.
 
 :::danger
 ECN prevents drops of ECN-capable packets, so queue usage may exceed WRED thresholds if the traffic sender does not respond to congestion notification in time.

@@ -4,14 +4,14 @@
 
 # Disks
 
-[*Disks CLI Reference*](../../cli-reference/disk/)
+[*Disks CLI Reference*](./docs/cli-reference/disk/)
 
 RouterOS detects the storage drives connected to the router (USB, SATA, NVMe and microSD drives) and mounts them automatically at boot or when they are plugged in. You can use as many drives as the router supports, for example for the User Manager database, the web proxy cache, container storage or log files.
 
-This page covers the drives themselves: how they are detected, formatted and managed. Network storage protocols (iSCSI, NFS, SMB, NVMe over TCP), RAID and the advanced file systems are part of the [Storage](../../storage/) package and are covered in the [Storage](../../storage/) section.
+This page covers the drives themselves: how they are detected, formatted and managed. Network storage protocols (iSCSI, NFS, SMB, NVMe over TCP), RAID and the advanced file systems are part of the [Storage](./docs/storage/) package and are covered in the [Storage](./docs/storage/) section.
 
 :::info
-The **Storage package** adds disk monitoring, RAID, rsync, iSCSI, NVMe over TCP, NFS, an SMB client and the Btrfs and XFS file systems. See the [Storage](../../storage/) section for details.
+The **Storage package** adds disk monitoring, RAID, rsync, iSCSI, NVMe over TCP, NFS, an SMB client and the Btrfs and XFS file systems. See the [Storage](./docs/storage/) section for details.
 :::
 
 :::danger
@@ -36,7 +36,7 @@ Key flags in the print output:
 - `E - EMPTY` marks an empty slot.
 - `M - MOUNTED` marks a disk or partition whose file system is mounted.
 
-The complete flag list is described in the [Disks CLI Reference](../../cli-reference/disk/).
+The complete flag list is described in the [Disks CLI Reference](./docs/cli-reference/disk/).
 
 A drive with a supported file system and partition table is mounted automatically and appears in `/file`. To confirm that a drive is usable, check that it is present in `/file` after it is connected.
 
@@ -58,7 +58,7 @@ Without a label, RouterOS labels the file system `<slot>-fs`, so the label of `n
 
 - `ext4`  -  the default choice for most use cases. Supports multiple partitions, journaling and is fast.
 - `fat32` and `exfat`  -  readable by almost any device, for example cameras or Android phones. `fat32` has a 4 GB file size limit.
-- `btrfs` and `xfs`  -  advanced file systems that need the [Storage](../../storage/) package. See [Btrfs](../../storage/btrfs/).
+- `btrfs` and `xfs`  -  advanced file systems that need the [Storage](./docs/storage/) package. See [Btrfs](./docs/storage/btrfs/).
 - `discard` and `discard-secure`  -  discard all blocks of the drive without writing a file system.
 - `wipe` and `wipe-quick`  -  remove the file system and all data. `wipe` overwrites the data so it cannot be recovered; `wipe-quick` only removes the file system.
 
@@ -132,10 +132,10 @@ Each partition gets a slot name of its own, derived from the parent: the first p
 ## Swap space
 
 :::info
-Swap space requires the [container](../../containers/) package.
+Swap space requires the [container](./docs/containers/) package.
 :::
 
-Swap space is reserved for [containers](../../containers/) and lets them run with more memory than the router has. It can be a whole partition or a file. Swap size is limited to 10 times the router's available RAM.
+Swap space is reserved for [containers](./docs/containers/) and lets them run with more memory than the router has. It can be a whole partition or a file. Swap size is limited to 10 times the router's available RAM.
 
 A swap partition dedicates the whole disk or partition to swap and gives better performance than a file:
 
@@ -143,7 +143,7 @@ A swap partition dedicates the whole disk or partition to swap and gives better 
 /disk/set nvme9-part1 swap=yes
 ```
 
-A swap file resides on an existing file system, for example on a [Btrfs](../../storage/btrfs/) disk, and uses only as much space as its size:
+A swap file resides on an existing file system, for example on a [Btrfs](./docs/storage/btrfs/) disk, and uses only as much space as its size:
 
 ```ros
 /disk/add type=file file-path=nvme9-part1/swapfile file-size=512M swap=yes
@@ -170,7 +170,7 @@ To keep files in RAM, add a `tmpfs` folder. Its content is emptied when the rout
 /disk/add type=tmpfs tmpfs-max-size=100M
 ```
 
-The folder appears in `/file` as a disk entry, for example `tmp1`. `tmpfs-max-size` caps how much RAM the folder can use. Use a RAM-backed folder on devices with limited storage or for data that must be cleared on reboot. For size limits, sharing and what happens after a reboot, see [Tmpfs](../../storage/tmpfs/).
+The folder appears in `/file` as a disk entry, for example `tmp1`. `tmpfs-max-size` caps how much RAM the folder can use. Use a RAM-backed folder on devices with limited storage or for data that must be cleared on reboot. For size limits, sharing and what happens after a reboot, see [Tmpfs](./docs/storage/tmpfs/).
 
 ## Mount images
 
@@ -222,7 +222,7 @@ The web proxy carries its cache on a disk, usually a USB drive. Set the cache pa
  5 usb1/cache-n-db/proxy                            web-proxy store                       2015-07-03 11:42:09
 ```
 
-See [Web proxy](../../network-management/proxy/web-proxy/) for the cache configuration.
+See [Web proxy](./docs/network-management/proxy/web-proxy/) for the cache configuration.
 
 ## Check and repair
 
@@ -321,11 +321,11 @@ An ejected drive is unmounted and its slot shows the `E - EMPTY` flag until the 
 
 ## S.M.A.R.T. drive health
 
-Drive health monitoring with S.M.A.R.T. reads the diagnostics of drives that support it, for example temperature, use and error counters. See [S.M.A.R.T. info](smart/).
+Drive health monitoring with S.M.A.R.T. reads the diagnostics of drives that support it, for example temperature, use and error counters. See [S.M.A.R.T. info](./docs/hardware/disks/smart/).
 
 ## Related
 
-- [Storage](../../storage/)  -  RAID, network storage protocols and the advanced file systems.
-- [Containers](../../containers/)  -  uses disk space for images and swap space.
-- [S.M.A.R.T. info](smart/)  -  drive health monitoring.
-- [Disks CLI Reference](../../cli-reference/disk/)  -  every command and parameter of `/disk`.
+- [Storage](./docs/storage/)  -  RAID, network storage protocols and the advanced file systems.
+- [Containers](./docs/containers/)  -  uses disk space for images and swap space.
+- [S.M.A.R.T. info](./docs/hardware/disks/smart/)  -  drive health monitoring.
+- [Disks CLI Reference](./docs/cli-reference/disk/)  -  every command and parameter of `/disk`.

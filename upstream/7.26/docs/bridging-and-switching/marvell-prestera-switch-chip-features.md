@@ -9,7 +9,7 @@
 Some MikroTik devices use high-performance and feature-rich Marvell Prestera Ethernet switches. These devices can be designed into various Ethernet applications including unmanaged switch, Layer 2 managed switch, carrier switch, inter-VLAN router, and wired unified packet processor.
 
 :::warning
-This article applies only to MikroTik devices with Marvell Prestera switch, not to [CRS1xx/CRS2xx series switches](../user-guides/crs1xx-2xx-series-switches-examples/).
+This article applies only to MikroTik devices with Marvell Prestera switch, not to [CRS1xx/CRS2xx series switches](./docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples/).
 :::
 
 ## Features
@@ -19,22 +19,22 @@ This article applies only to MikroTik devices with Marvell Prestera switch, not 
 | Features | Description |
 | :-- | :-- |
 | **Forwarding** | Configurable ports for switching or routingFull non-blocking wire-speed switchingLarge Unicast FDB for Layer 2 unicast forwardingForwarding Databases work based on IVLJumbo frame supportIGMP/MLD Snooping supportDHCP Snooping support with custom Option 82 (Circuit ID, Remote ID)DHCPv6 Snooping support with custom Option 18 (Interface ID) and Option 37 (Remote ID)RA Guard support |
-| **Routing** | Layer 3 Hardware Offloading:IPv4, IPv6 Unicast RoutingSupported on Ethernet, Bridge, Bonding, and VLAN interfacesECMPBlackholesOffloaded Fasttrack connections <sup>1</sup>Offloaded NAT for Fasttrack connections <sup>1</sup>Hardware-offloaded VRF <sup>1</sup>VRRP <sup>1</sup>Multiple MTU profiles**Important:** 1. Applies only to [certain switch models](./l3-hardware-offloading.md#l3hw-device-support)  |
+| **Routing** | Layer 3 Hardware Offloading:IPv4, IPv6 Unicast RoutingSupported on Ethernet, Bridge, Bonding, and VLAN interfacesECMPBlackholesOffloaded Fasttrack connections <sup>1</sup>Offloaded NAT for Fasttrack connections <sup>1</sup>Hardware-offloaded VRF <sup>1</sup>VRRP <sup>1</sup>Multiple MTU profiles**Important:** 1. Applies only to [certain switch models](./docs/bridging-and-switching/l3-hardware-offloading.md#l3hw-device-support)  |
 | **Spanning Tree Protocol** | STPRSTPMSTPEdge port, BPDU Guard, Root Guard |
 | **Mirroring** | Various types of mirroring:Port based mirroringVLAN based mirroringMAC based mirroringRemote Switch Port Analyzer (RSPAN) |
 | **VLAN** | Fully compatible with IEEE802.1Q and IEEE802.1ad VLAN4k active VLANsFlexible VLAN assignment:Port based VLANProtocol based VLANMAC based VLANVLAN filteringIngress VLAN translationMultiple VLAN Registration protocol (MVRP) |
 | **Bonding** | Supports 802.3ad (LACP), balance-xor and active-backup modesUp to 8 member ports per bonding interfaceHardware automatic failover and load balancingMLAG |
-| **Quality of Service (QoS)** | Eight output queues per portDSCP and 802.1p PCP mappingPort based Layer2 and Layer3 trust settingsPort and Queue based egress rate limiterPolicy based QoS via ACL rulesStrict Priority (SP) and Shaped Deficit Weighted Round Robin (SDWRR) queuingEnhanced Transmission Selection (ETS) schedulingWeighted Random Early Detection (WRED) <sup>1</sup>Explicit Congestion Notification (ECN) <sup>1</sup>Priority-based Flow Control (PFC) <sup>1</sup>Resource allocation control (queue, shared-pool and multicast based) with extensive monitoring capabilitiesCompatible with Dante environmentsCompatible with RDMA over Converged Ethernet (RoCE) environment <sup>1</sup>Ingress traffic limiting (port based or via ACL rules)Traffic storm control**Important:** 1. Applies only to [certain switch models](./quality-of-service.md#qos-device-support)  |
+| **Quality of Service (QoS)** | Eight output queues per portDSCP and 802.1p PCP mappingPort based Layer2 and Layer3 trust settingsPort and Queue based egress rate limiterPolicy based QoS via ACL rulesStrict Priority (SP) and Shaped Deficit Weighted Round Robin (SDWRR) queuingEnhanced Transmission Selection (ETS) schedulingWeighted Random Early Detection (WRED) <sup>1</sup>Explicit Congestion Notification (ECN) <sup>1</sup>Priority-based Flow Control (PFC) <sup>1</sup>Resource allocation control (queue, shared-pool and multicast based) with extensive monitoring capabilitiesCompatible with Dante environmentsCompatible with RDMA over Converged Ethernet (RoCE) environment <sup>1</sup>Ingress traffic limiting (port based or via ACL rules)Traffic storm control**Important:** 1. Applies only to [certain switch models](./docs/bridging-and-switching/quality-of-service.md#qos-device-support)  |
 | **Port isolation** | Applicable for Private VLAN implementation |
 | **Access Control List** | Ingress ACL tablesClassification based on ports, L2, L3, L4 protocol header fieldsACL actions include filtering, forwarding and modifying of the protocol header fields |
-| **PTP** | Two-step Ordinary Clock and Boundary Clock.Hardware timestamping, ensuring clock synchronization in the nanosecond(ns) range.IPv4 and Layer 2 (L2) multicast transport modes.End-to-End (E2E) and Peer-to-Peer (P2P) delay mechanisms.IEEE 1588-2008 (PTPv2).Profile Support for:802.1AS: Timing and synchronization for Audio Video Bridging (AVB) and Time-Sensitive Networking (TSN).AES67: High-performance audio-over-IP interoperability.G.8275.1: Frequency and phase synchronization in PTP-aware networks.SMPTE: Audio/video synchronization in professional broadcast environments.**Important:** PTP support is hardware-dependent, please refer to the list of [supported devices.](../system-information-and-utilities/precision-time-protocol.md#supported-devices)  |
+| **PTP** | Two-step Ordinary Clock and Boundary Clock.Hardware timestamping, ensuring clock synchronization in the nanosecond(ns) range.IPv4 and Layer 2 (L2) multicast transport modes.End-to-End (E2E) and Peer-to-Peer (P2P) delay mechanisms.IEEE 1588-2008 (PTPv2).Profile Support for:802.1AS: Timing and synchronization for Audio Video Bridging (AVB) and Time-Sensitive Networking (TSN).AES67: High-performance audio-over-IP interoperability.G.8275.1: Frequency and phase synchronization in PTP-aware networks.SMPTE: Audio/video synchronization in professional broadcast environments.**Important:** PTP support is hardware-dependent, please refer to the list of [supported devices.](./docs/system-information-and-utilities/precision-time-protocol.md#supported-devices)  |
 
 :::info
-For L3 hardware offloading feature support and hardware limits, please refer to [Feature Support](./l3-hardware-offloading.md#l3hw-device-support) user manuals.
+For L3 hardware offloading feature support and hardware limits, please refer to [Feature Support](./docs/bridging-and-switching/l3-hardware-offloading.md#l3hw-device-support) user manuals.
 :::
 
 :::note
-For QoS hardware offloading feature support and hardware limits, please refer to the [Quality of Service (QoS)](./quality-of-service.md) user manuals.
+For QoS hardware offloading feature support and hardware limits, please refer to the [Quality of Service (QoS)](./docs/bridging-and-switching/quality-of-service.md) user manuals.
 :::
 
 </WideTable>
@@ -47,7 +47,7 @@ This table clarifies the main differences between Cloud Router Switch models and
 
 |  |  |  |  |  |  |  |  |  |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| **Model** | **Switch Chip** | **CPU** | **Size of RAM** | **Ethernet** | **[PoE out](../hardware/poe-out.mdx)** | **ACL rules** | **Unicast FDB entries** | **Jumbo Frame (Bytes)** |
+| **Model** | **Switch Chip** | **CPU** | **Size of RAM** | **Ethernet** | **[PoE out](./docs/hardware/poe-out.md)** | **ACL rules** | **Unicast FDB entries** | **Jumbo Frame (Bytes)** |
 | **CRS318-1Fi-15Fr-2S-OUT (netPower 15FR)** | Marvell-98DX224S | ARM 2-core 800MHz | 256 MB | 16x 10/100M Ethernet  2x 1G SFP | 1x passive | 128 | up to 16K | 10218 |
 | **CRS318-16P-2S+OUT (netPower 16P)** | Marvell-98DX226S | ARM 2-core 800MHz | 256 MB | 16x 10/100/1000M Ethernet  2x 10G SFP+ | 16x 802.3af/at | 128 | up to 16K | 10218 |
 | **CRS310-1G-5S-4S+ (netFiber 9/IN)** | Marvell-98DX226S | ARM 2-core 800MHz | 256 MB | 1x 10/100/1000M Ethernet  5x 1G SFP  4x 10G SFP+ |  | 128 | up to 16K | 10218 |
@@ -94,7 +94,7 @@ This table clarifies the main differences between Cloud Router Switch models and
 
 ---
 
-In order to set up port switching, check the [Bridge Hardware Offloading](index.md#bridge-hardware-offloading) page.
+In order to set up port switching, check the [Bridge Hardware Offloading](./docs/bridging-and-switching.md#bridge-hardware-offloading) page.
 
 :::danger
 Currently, it is possible to create only one bridge with hardware offloading. Use the `hw=yes/no` parameter to select which bridge will use hardware offloading.
@@ -112,13 +112,13 @@ Since RouterOS version 6.41, a bridge provides VLAN aware Layer2 forwarding and 
 
 ### VLAN Filtering
 
-Detailed architectural concepts and configuration steps are covered in the main [Bridge VLAN Filtering](index.md#bridge-vlan-filtering) section.
+Detailed architectural concepts and configuration steps are covered in the main [Bridge VLAN Filtering](./docs/bridging-and-switching.md#bridge-vlan-filtering) section.
 
 #### Supported VLAN Implementations
 
 Depending on your network design, you can implement several hardware-offloaded VLAN topologies:
 
-- **Port-Based VLAN:** See the step-by-step configuration guide in the [Bridge VLAN Filtering](index.md#bridge-vlan-filtering) section.
+- **Port-Based VLAN:** See the step-by-step configuration guide in the [Bridge VLAN Filtering](./docs/bridging-and-switching.md#bridge-vlan-filtering) section.
 - **Protocol-Based VLAN:** Configured via the switch rule table to map specific network protocols.
 - **MAC-Based VLAN:** Maps specific source MAC addresses to a designated VLAN ID.
 
@@ -128,7 +128,7 @@ Depending on your network design, you can implement several hardware-offloaded V
 
 :::warning Hardware & Forwarding Restrictions
 
-- **Rule Capacity:** This functionality utilizes the hardware Switch Rule table. Refer to the [Switch Chip Model Capacity Table](./marvell-prestera-switch-chip-features.md#models) to verify how many rules your specific device supports.
+- **Rule Capacity:** This functionality utilizes the hardware Switch Rule table. Refer to the [Switch Chip Model Capacity Table](./docs/bridging-and-switching/marvell-prestera-switch-chip-features.md#models) to verify how many rules your specific device supports.
 - **CPU Forwarding Limitation:** MAC-based VLANs apply strictly to traffic switched between hardware ports. If a packet is routed or forwarded to the CPU, the bridge port's default `pvid` is enforced instead of the `new-vlan-id` action defined in your ACL rules.
 - **DHCP Conflict:** MAC-based VLAN matching will fail to process DHCP packets if `dhcp-snooping=yes` is enabled on the bridge.
 :::
@@ -165,7 +165,7 @@ add switch=switch1 ports=ether7 src-mac-address=E7:16:34:A1:CD:18/FF:FF:FF:FF:FF
 
 :::warning
 
-- The Switch Rule table is used for Protocol Based VLAN functionality, see [this table](./marvell-prestera-switch-chip-features.md#models) on how many rules each device supports.
+- The Switch Rule table is used for Protocol Based VLAN functionality, see [this table](./docs/bridging-and-switching/marvell-prestera-switch-chip-features.md#models) on how many rules each device supports.
 - Protocol-based VLANs will only work properly between switch ports and not between switch ports and CPU. When a packet is being forwarded to the CPU, the `pvid` property for the bridge port will always be used instead of `new-vlan-id` from ACL rules.
 - Protocol-based VLANs will not work for DHCP packets when DHCP snooping is enabled.
 
@@ -203,7 +203,7 @@ add mac-protocol=0x80F3 new-vlan-id=400 ports=ether8 switch=switch1
 
 #### VLAN Tunneling (Q-in-Q)
 
-Since RouterOS v6.43, it is possible to use a provider bridge (IEEE 802.1ad) and Tag Stacking VLAN filtering, and hardware offloading at the same time. The configuration is described in the [Bridge VLAN Tunneling (Q-in-Q)](vlan.md#q-in-q) section.
+Since RouterOS v6.43, it is possible to use a provider bridge (IEEE 802.1ad) and Tag Stacking VLAN filtering, and hardware offloading at the same time. The configuration is described in the [Bridge VLAN Tunneling (Q-in-Q)](./docs/bridging-and-switching/vlan.md#q-in-q) section.
 
 :::danger
 Devices with the switch chip Marvell-98DX3257 (e.g. CRS354 series) do not support VLAN filtering on 1Gbps Ethernet interfaces for other VLAN types (`0x88a8` and `0x9100`).
@@ -248,20 +248,20 @@ Enable bridge VLAN filtering:
 :::warning
 Bidirectional communication is limited only between two switch ports. Translating VLAN ID between more ports can cause traffic flooding or incorrect forwarding between the same VLAN ports.
 
-**Caution:** By enabling `vlan-filtering` you will be filtering out traffic destined to the CPU. Before enabling VLAN filtering you should make sure that you set up a [Management port](index.md#management-access-configuration).
+**Caution:** By enabling `vlan-filtering` you will be filtering out traffic destined to the CPU. Before enabling VLAN filtering you should make sure that you set up a [Management port](./docs/bridging-and-switching.md#management-access-configuration).
 :::
 
 ## (R/M)STP
 
 ---
 
-MikroTik devices with a Marvell Prestera switch are capable of running STP, RSTP, and MSTP on a hardware level. For more detailed information, you should check out the [Spanning Tree Protocol](./user-guides/spanning-tree-protocol.md) manual page and for relevant configuration/monitoring options see the [Bridging and Switching](../) page.
+MikroTik devices with a Marvell Prestera switch are capable of running STP, RSTP, and MSTP on a hardware level. For more detailed information, you should check out the [Spanning Tree Protocol](./docs/bridging-and-switching/user-guides/spanning-tree-protocol.md) manual page and for relevant configuration/monitoring options see the [Bridging and Switching](./docs/bridging-and-switching/) page.
 
 ## Bonding
 
 ---
 
-MikroTik devices with Marvell Prestera switch support hardware offloading with bonding interfaces. Only `802.3ad` (LACP), `balance-xor` (static LAG) and `active-backup` bonding modes are hardware offloaded; other bonding modes will use the CPU's resources. You can find more information about the bonding interfaces in the [Bonding Interface](../high-availability-solutions/bonding.md) section.
+MikroTik devices with Marvell Prestera switch support hardware offloading with bonding interfaces. Only `802.3ad` (LACP), `balance-xor` (static LAG) and `active-backup` bonding modes are hardware offloaded; other bonding modes will use the CPU's resources. You can find more information about the bonding interfaces in the [Bonding Interface](./docs/high-availability-solutions/bonding.md) section.
 
 To create a hardware offloaded bonding interface, you must create a bonding interface with a supported bonding mode:
 
@@ -342,7 +342,7 @@ add mode=802.3ad name=bond_1-2-3-4 slaves=sfp-sfpplus1,sfp-sfpplus2,sfp-sfpplus3
 ```
 
 :::info
-Interface bonding does not create an interface with a larger link speed. Interface bonding creates a virtual interface that can load balance traffic over multiple interfaces. More details can be found on the [LAG interfaces and load balancing](./user-guides/layer2-misconfiguration.md#lag-interfaces-and-load-balancing) page.
+Interface bonding does not create an interface with a larger link speed. Interface bonding creates a virtual interface that can load balance traffic over multiple interfaces. More details can be found on the [LAG interfaces and load balancing](./docs/bridging-and-switching/user-guides/layer2-misconfiguration.md#lag-interfaces-and-load-balancing) page.
 :::
 
 #### Configure port switching
@@ -505,7 +505,7 @@ Double-check if port-based VLANs are set up properly. If a mistake is made, you 
 :::
 
 :::note
-VLAN filtering is described in greater detail in the [Bridge VLAN Filtering](index.md#bridge-vlan-filtering) section.
+VLAN filtering is described in greater detail in the [Bridge VLAN Filtering](./docs/bridging-and-switching.md#bridge-vlan-filtering) section.
 :::
 
 #### Configure InterVLAN routing
@@ -526,11 +526,11 @@ add address=192.168.30.1/24 interface=VLAN30
 ```
 
 :::info
-These commands are required for a DHCP Server setup. If inter-VLAN routing is not desired but a DHCP Server on a single router is required, use [Firewall Filter](../firewall-and-quality-of-service/firewall/filter.md) rules to block communication between different subnets.
+These commands are required for a DHCP Server setup. If inter-VLAN routing is not desired but a DHCP Server on a single router is required, use [Firewall Filter](./docs/firewall-and-quality-of-service/firewall/filter.md) rules to block communication between different subnets.
 :::
 
 :::note
-Since RouterOS v7, it is possible to route traffic using L3 HW offloading on supported hardware. See more details in the [L3 Hardware Offloading](./l3-hardware-offloading.md) section.
+Since RouterOS v7, it is possible to route traffic using L3 HW offloading on supported hardware. See more details in the [L3 Hardware Offloading](./docs/bridging-and-switching/l3-hardware-offloading.md) section.
 :::
 
 #### Configure DHCP server
@@ -588,7 +588,7 @@ Columns: NAME, TYPE, ACTUAL-MTU, L2MTU, MAX-L2MTU, MAC-ADDRESS
 ```
 
 :::info
-More information can be found in the [MTU manual](../hardware/mtu-in-routeros.md) page.
+More information can be found in the [MTU manual](./docs/hardware/mtu-in-routeros.md) page.
 :::
 
 When MAX-L2MTU is determined, choose the MTU size depending on the traffic on your network, and use this command on **SwitchA**, **SwitchB,** and **SwitchC**:
@@ -606,7 +606,7 @@ Don't forget to change the MTU on your client devices too, otherwise, the above-
 
 ---
 
-MLAG (Multi-chassis Link Aggregation Group) implementation in RouterOS allows configuring LACP bonds on two separate devices, while the client device believes it is connected to the same machine. This provides a physical redundancy in case of switch failure. MikroTik devices with a Marvell Prestera switch can be configured with hardware offloaded MLAG. For more information, see [Multi-chassis Link Aggregation Group](../high-availability-solutions/multi-chassis-link-aggregation-group.md).
+MLAG (Multi-chassis Link Aggregation Group) implementation in RouterOS allows configuring LACP bonds on two separate devices, while the client device believes it is connected to the same machine. This provides a physical redundancy in case of switch failure. MikroTik devices with a Marvell Prestera switch can be configured with hardware offloaded MLAG. For more information, see [Multi-chassis Link Aggregation Group](./docs/high-availability-solutions/multi-chassis-link-aggregation-group.md).
 
 ## L3 Hardware Offloading
 
@@ -614,13 +614,13 @@ MLAG (Multi-chassis Link Aggregation Group) implementation in RouterOS allows co
 
 Layer3 hardware offloading (otherwise known as IP switching or HW routing) will allow offloading some of the router features onto the switch chip. This allows reaching wire speeds when routing packets, which simply would not be possible with the CPU.
 
-Offloaded feature set depends on the used chipset. See [L3 Hardware Offloading](./l3-hardware-offloading.md) for details.
+Offloaded feature set depends on the used chipset. See [L3 Hardware Offloading](./docs/bridging-and-switching/l3-hardware-offloading.md) for details.
 
 ## Port isolation
 
 ---
 
-Since RouterOS v6.43 it is possible to create a Private VLAN setup, an example can be found in the [Switch chip port isolation](./switch-chip-features.md#port-isolation) manual page. Hardware offloaded bonding interfaces are not included in the switch port-isolation menu, but it is still possible to configure port-isolation individually on each secondary interface of the bonding.
+Since RouterOS v6.43 it is possible to create a Private VLAN setup, an example can be found in the [Switch chip port isolation](./docs/bridging-and-switching/switch-chip-features.md#port-isolation) manual page. Hardware offloaded bonding interfaces are not included in the switch port-isolation menu, but it is still possible to configure port-isolation individually on each secondary interface of the bonding.
 
 :::warning
 Port isolation can be used with vlan-filtering bridge and it is possible to isolate ports that are members of the same VLAN. The isolation works per-port; it is not possible to isolate ports per-VLAN.
@@ -630,13 +630,13 @@ Port isolation can be used with vlan-filtering bridge and it is possible to isol
 
 ---
 
-MikroTik devices with Marvell Prestera switch are capable of using IGMP/MLD Snooping on a hardware level. To see more detailed information, you should check out the [IGMP/MLD snooping](./user-guides/bridge-igmp-mld-snooping.md) manual page.
+MikroTik devices with Marvell Prestera switch are capable of using IGMP/MLD Snooping on a hardware level. To see more detailed information, you should check out the [IGMP/MLD snooping](./docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md) manual page.
 
 ## DHCP Snooping and DHCP Option 82
 
 ---
 
-MikroTik devices with a Marvell Prestera switch are capable of using DHCP Snooping with custom Option 82 (Circuit ID, Remote ID) on a hardware level. The switch will create a dynamic ACL rule to capture the DHCP packets and redirect them to the main CPU for further processing. To see more detailed information, please visit the [DHCP Snooping and DHCP Option 82](index.md#dhcp-snooping-and-dhcp-option-82) manual page.
+MikroTik devices with a Marvell Prestera switch are capable of using DHCP Snooping with custom Option 82 (Circuit ID, Remote ID) on a hardware level. The switch will create a dynamic ACL rule to capture the DHCP packets and redirect them to the main CPU for further processing. To see more detailed information, please visit the [DHCP Snooping and DHCP Option 82](./docs/bridging-and-switching.md#dhcp-snooping-and-dhcp-option-82) manual page.
 
 :::info
 Starting from RouterOS v7.17, DHCP snooping is supported with hardware offloading bonding interfaces.
@@ -646,13 +646,13 @@ Starting from RouterOS v7.17, DHCP snooping is supported with hardware offloadin
 
 ---
 
-MikroTik devices with Marvell Prestera switch are capable of using DHCPv6 Snooping with custom Option 18 (Interface ID) and Option 37 (Remote ID) on a hardware level since RouterOS v7.23. The switch will create a dynamic ACL rule to capture the DHCPv6 packets and redirect them to the main CPU for further processing. To see more detailed information, please visit the [DHCPv6 Snooping / DHCPv6 Shield](../#dhcpv6-snooping--dhcpv6-shield) manual page.
+MikroTik devices with Marvell Prestera switch are capable of using DHCPv6 Snooping with custom Option 18 (Interface ID) and Option 37 (Remote ID) on a hardware level since RouterOS v7.23. The switch will create a dynamic ACL rule to capture the DHCPv6 packets and redirect them to the main CPU for further processing. To see more detailed information, please visit the [DHCPv6 Snooping / DHCPv6 Shield](./docs/bridging-and-switching/#dhcpv6-snooping--dhcpv6-shield) manual page.
 
 ## RA Guard
 
 ---
 
-MikroTik devices with a Marvell Prestera switch are capable of using RA Guard on a hardware level since RouterOS v7.22. The switch will create a dynamic ACL rule to capture the relevant IPv6 packets and redirect them to the main CPU for further processing. To see more detailed information, please visit the [RA Guard](../#ra-guard) manual page.
+MikroTik devices with a Marvell Prestera switch are capable of using RA Guard on a hardware level since RouterOS v7.22. The switch will create a dynamic ACL rule to capture the relevant IPv6 packets and redirect them to the main CPU for further processing. To see more detailed information, please visit the [RA Guard](./docs/bridging-and-switching/#ra-guard) manual page.
 
 ## Mirroring
 
@@ -686,7 +686,7 @@ set switch1 mirror-source=ether2 mirror-target=ether3
 
 #### VLAN Based Mirroring
 
-Using ACL rules, it is possible to mirror packets from multiple interfaces using the `ports` setting. Additionally, you can specify more detailed criteria such as VLAN ID, MAC/IP address or TCP/UDP port. Only **ingress** packets are mirrored to the `mirror-target` interface. This example will mirror incoming VLAN 11 traffic from the **ether2** interface, and send copies to the **ether3** interface. To use an ACL rule with a `vlan-id` matcher, you need to have [bridge vlan-filtering](index.md#bridge-vlan-filtering) enabled.
+Using ACL rules, it is possible to mirror packets from multiple interfaces using the `ports` setting. Additionally, you can specify more detailed criteria such as VLAN ID, MAC/IP address or TCP/UDP port. Only **ingress** packets are mirrored to the `mirror-target` interface. This example will mirror incoming VLAN 11 traffic from the **ether2** interface, and send copies to the **ether3** interface. To use an ACL rule with a `vlan-id` matcher, you need to have [bridge vlan-filtering](./docs/bridging-and-switching.md#bridge-vlan-filtering) enabled.
 
 ```ros
 /interface/bridge
@@ -721,7 +721,7 @@ add mirror=yes ports=ether1 switch=switch1 src-address=192.168.88.0/24
 add mirror=yes ports=ether1 switch=switch1 dst-address=192.168.88.0/24
 ```
 
-There are other options as well, check the [ACL section](./marvell-prestera-switch-chip-features.md#switch-rules-acl) to find out all possible parameters that can be used to match packets.
+There are other options as well, check the [ACL section](./docs/bridging-and-switching/marvell-prestera-switch-chip-features.md#switch-rules-acl) to find out all possible parameters that can be used to match packets.
 
 #### Remote Switch Port Analyzer
 
@@ -788,7 +788,7 @@ add ports=ether1 switch=switch1 vlan-id=11 rate=10M
 ```
 
 :::danger
-By enabling `vlan-filtering` you will be filtering out traffic destined to the CPU. Before enabling VLAN filtering you should make sure that you set up a [Management port](index.md#management-access-configuration).
+By enabling `vlan-filtering` you will be filtering out traffic destined to the CPU. Before enabling VLAN filtering you should make sure that you set up a [Management port](./docs/bridging-and-switching.md#management-access-configuration).
 :::
 
 ### Protocol-based traffic policer
@@ -798,10 +798,10 @@ By enabling `vlan-filtering` you will be filtering out traffic destined to the C
 add ports=ether1 switch=switch1 mac-protocol=ipx rate=10M
 ```
 
-There are other options as well, check the [ACL section](./marvell-prestera-switch-chip-features.md#switch-rules-acl) to find out all possible parameters that can be used to match packets.
+There are other options as well, check the [ACL section](./docs/bridging-and-switching/marvell-prestera-switch-chip-features.md#switch-rules-acl) to find out all possible parameters that can be used to match packets.
 
 :::warning
-The Switch Rule table is used for QoS functionality. See [this table](./marvell-prestera-switch-chip-features.md#models) on how many rules each device supports.
+The Switch Rule table is used for QoS functionality. See [this table](./docs/bridging-and-switching/marvell-prestera-switch-chip-features.md#models) on how many rules each device supports.
 :::
 
 :::danger
@@ -814,7 +814,7 @@ Due to hardware limitations, the `egress-rate` and `storm-rate` settings do not 
 
 Since RouterOS v6.42 it is possible to enable traffic storm control. A traffic storm can emerge when certain frames are continuously flooded on the network. Storm control settings are generally configured on non-uplink ports to restrict incoming storm traffic on those specific ports. This helps safeguard the entire switch and its connected ports by minimizing the impact of traffic storms across the network.
 
-For example, if a network loop has been created and no loop avoidance mechanisms are used (e.g. [Spanning Tree Protocol](./user-guides/spanning-tree-protocol.md)), broadcast or multicast frames can quickly overwhelm the network, causing degraded network performance or even complete network breakdown. Using MikroTik devices with a Marvell Prestera switch, it is possible to limit broadcast, unknown multicast and unknown unicast traffic. Unknown unicast traffic is considered when a switch does not contain a host entry for the destined MAC address. Unknown multicast traffic is considered when a switch does not contain a multicast group entry in the `/interface/bridge/mdb` menu. Storm control settings should be applied to ingress ports; the egress traffic will be limited.
+For example, if a network loop has been created and no loop avoidance mechanisms are used (e.g. [Spanning Tree Protocol](./docs/bridging-and-switching/user-guides/spanning-tree-protocol.md)), broadcast or multicast frames can quickly overwhelm the network, causing degraded network performance or even complete network breakdown. Using MikroTik devices with a Marvell Prestera switch, it is possible to limit broadcast, unknown multicast and unknown unicast traffic. Unknown unicast traffic is considered when a switch does not contain a host entry for the destined MAC address. Unknown multicast traffic is considered when a switch does not contain a multicast group entry in the `/interface/bridge/mdb` menu. Storm control settings should be applied to ingress ports; the egress traffic will be limited.
 
 ![Traffic Storm](./img/marvell-prestera-switch-chip-features-02.webp)
 
@@ -850,7 +850,7 @@ Due to hardware limitations, the `egress-rate` and `storm-rate` settings do not 
 
 ---
 
-Since RouterOS v6.41 it is possible to offload certain MPLS functions to the switch chip. The switch must be a (P)rovider router in a PE-P-PE setup in order to achieve hardware offloading. A setup example can be found in the [LDP example setup](../user-guides/routing-and-networking-protocols/mpls/ldp.md#example-setup). The hardware offloading will only take place when LDP interfaces are configured as physical switch interfaces (e.g. Ethernet, SFP, SFP+).
+Since RouterOS v6.41 it is possible to offload certain MPLS functions to the switch chip. The switch must be a (P)rovider router in a PE-P-PE setup in order to achieve hardware offloading. A setup example can be found in the [LDP example setup](./docs/user-guides/routing-and-networking-protocols/mpls/ldp.md#example-setup). The hardware offloading will only take place when LDP interfaces are configured as physical switch interfaces (e.g. Ethernet, SFP, SFP+).
 
 :::warning
 Currently only `CRS317-1G-16S+` and `CRS309-1G-8S+` using RouterOS v6.41 and newer are capable of hardware offloading certain MPLS functions. `CRS317-1G-16S+` and `CRS309-1G-8S+` built-in switch chips are not capable of popping MPLS labels from packets, in a PE-P-PE setup you either have to use explicit null or disable TTL propagation in the MPLS network to achieve hardware offloading.
@@ -862,7 +862,7 @@ Currently only `CRS317-1G-16S+` and `CRS309-1G-8S+` using RouterOS v6.41 and new
 
 ---
 
-An Access Control List contains ingress policy engines and egress policy engines. See [this table](./marvell-prestera-switch-chip-features.md#models) on how many rules each device supports. It is an advanced tool for wire-speed packet filtering, forwarding and modifying based on Layer2, Layer3 and Layer4 protocol header field conditions.
+An Access Control List contains ingress policy engines and egress policy engines. See [this table](./docs/bridging-and-switching/marvell-prestera-switch-chip-features.md#models) on how many rules each device supports. It is an advanced tool for wire-speed packet filtering, forwarding and modifying based on Layer2, Layer3 and Layer4 protocol header field conditions.
 
 ACL rules are checked for each received packet until a match has been found. If there are multiple rules that can match, then only the first rule will be triggered. A rule without any action parameters is a rule to accept the packet.
 
@@ -881,7 +881,7 @@ Then switch ACL rules are modified (e.g. added, removed, disabled, enabled, or m
 | Property | Description |
 | :-- | :-- |
 | **copy-to-cpu** (*no \| yes*; Default: **no**) | Clones the matching packet and sends it to the CPU. |
-| **cpu-high-priority** (*no \| yes*; Default: **no**) | Sends the matching packets to the CPU high-priority queue (`queue1`). Requires `redirect-to-cpu=yes` or `copy-to-cpu=yes` in the same rule. See [To CPU QoS](./quality-of-service.md#to-cpu-qos). |
+| **cpu-high-priority** (*no \| yes*; Default: **no**) | Sends the matching packets to the CPU high-priority queue (`queue1`). Requires `redirect-to-cpu=yes` or `copy-to-cpu=yes` in the same rule. See [To CPU QoS](./docs/bridging-and-switching/quality-of-service.md#to-cpu-qos). |
 | **disabled** (*yes \| no*; Default: **no**) | Enables or disables the ACL entry. |
 | **dscp** (*0..63*) | Matching the DSCP field of the packet (only applies to IPv4 packets). |
 | **dst-address** (*IP address/Mask*) | Matching destination IPv4 address and mask. If `mac-protocol=arp` is specified, matches the destination IP in ARP packets. Without `mac-protocol`, matches only IPv4 packets. |
@@ -895,8 +895,8 @@ Then switch ACL rules are modified (e.g. added, removed, disabled, enabled, or m
 | **new-qos-profile** (*QoS profile name*) | Assigns the matched packets to the named QoS profile. To send traffic to the CPU high-priority queue, use `cpu-high-priority=yes` instead. |
 | **new-vlan-id** (*0..4095*) | Changes the VLAN ID to the specified value. Requires `vlan-filtering=yes`. |
 | **new-vlan-priority** (*0..7*) | Changes the VLAN priority (priority code point). Requires `vlan-filtering=yes`. This is a legacy option, use `new-qos-profile` instead. |
-| **new-vrf** (*vrf name*) | Assigns ingress traffic to a specified VRF. Requires [hardware-offloaded VRF](./l3-hardware-offloading.md#l3hw-feature-support) support on the switch chip. On VRF-unaware switches (98DX3xxx and 98DX2xxx series), setting `new-vrf` to anything other than `main` will be treated as `redirect-to-cpu=yes`. |
-| **ports** (*ports \| bond*) | Matching switch interfaces where the rule will apply to incoming traffic. Multiple ports and [hardware-offloaded bonding](./marvell-prestera-switch-chip-features.md#bonding) interfaces can be selected. Note that the `switch1-cpu` port cannot be selected. If `ports` property is left empty, the rule will apply to all switch interfaces. |
+| **new-vrf** (*vrf name*) | Assigns ingress traffic to a specified VRF. Requires [hardware-offloaded VRF](./docs/bridging-and-switching/l3-hardware-offloading.md#l3hw-feature-support) support on the switch chip. On VRF-unaware switches (98DX3xxx and 98DX2xxx series), setting `new-vrf` to anything other than `main` will be treated as `redirect-to-cpu=yes`. |
+| **ports** (*ports \| bond*) | Matching switch interfaces where the rule will apply to incoming traffic. Multiple ports and [hardware-offloaded bonding](./docs/bridging-and-switching/marvell-prestera-switch-chip-features.md#bonding) interfaces can be selected. Note that the `switch1-cpu` port cannot be selected. If `ports` property is left empty, the rule will apply to all switch interfaces. |
 | **protocol** (*dccp \| ddp \| egp \| encap \| etherip \| ggp \| gre \| hmp \| icmp \| icmpv6 \| idpr-cmtp \| igmp \| ipencap \| ipip \| ipsec-ah \| ipsec-esp \| ipv6 \| ipv6-frag \| ipv6-nonxt \| ipv6-opts \| ipv6-route \| iso-tp4 \| l2tp \| ospf \| pim \| pup \| rdp \| rspf \| rsvp \| sctp \| st \| tcp \| udp \| udp-lite \| vmtp \| vrrp \| xns-idp \| xtp \| or 0..255*) | Matching a particular IP protocol specified by protocol name or number. Only applies to IPv4 packets if `mac-protocol` is not specified. To match certain IPv6 protocols, use the `mac-protocol=ipv6` setting. |
 | **rate** (*0..4294967295*) | Sets ingress traffic limitation (bits per second) for matched traffic. |
 | **redirect-to-cpu** (*no \| yes*) | Changes the destination port of a matching packet to the CPU. |
@@ -1073,22 +1073,22 @@ Starting from RouterOS version 7.17, device-mode restricts SwOS/RouterOS transit
 
 ## See also
 
-[Basic VLAN switching](./user-guides/basic-vlan-switching.md)
+[Basic VLAN switching](./docs/bridging-and-switching/user-guides/basic-vlan-switching.md)
 
-[Bridge Hardware Offloading](index.md#bridge-hardware-offloading)
+[Bridge Hardware Offloading](./docs/bridging-and-switching.md#bridge-hardware-offloading)
 
-[L3HW Route Hardware Offloading](./l3-hardware-offloading.md)
+[L3HW Route Hardware Offloading](./docs/bridging-and-switching/l3-hardware-offloading.md)
 
-[Quality of Service](./quality-of-service.md)
+[Quality of Service](./docs/bridging-and-switching/quality-of-service.md)
 
-[Spanning Tree Protocol](./user-guides/spanning-tree-protocol.md)
+[Spanning Tree Protocol](./docs/bridging-and-switching/user-guides/spanning-tree-protocol.md)
 
-[MTU on RouterBOARD](../hardware/mtu-in-routeros.md)
+[MTU on RouterBOARD](./docs/hardware/mtu-in-routeros.md)
 
-[Layer2 misconfiguration](./user-guides/layer2-misconfiguration.md)
+[Layer2 misconfiguration](./docs/bridging-and-switching/user-guides/layer2-misconfiguration.md)
 
-[Bridge VLAN Table](./user-guides/bridge-vlan-table.md)
+[Bridge VLAN Table](./docs/bridging-and-switching/user-guides/bridge-vlan-table.md)
 
-[Bridge IGMP/MLD snooping](./user-guides/bridge-igmp-mld-snooping.md)
+[Bridge IGMP/MLD snooping](./docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md)
 
-[Multi-chassis Link Aggregation Group](../high-availability-solutions/multi-chassis-link-aggregation-group.md)
+[Multi-chassis Link Aggregation Group](./docs/high-availability-solutions/multi-chassis-link-aggregation-group.md)
