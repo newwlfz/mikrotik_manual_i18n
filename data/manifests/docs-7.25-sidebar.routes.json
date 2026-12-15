@@ -90,11 +90,6 @@
     "id": "authentication-authorization-accounting/hotspot-captive-portal/index"
   },
   {
-    "href": "/docs/7.25/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/",
-    "label": "Hotspot customisation",
-    "id": "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/index"
-  },
-  {
     "href": "/docs/7.25/authentication-authorization-accounting/ppp-aaa/",
     "label": "PPP AAA",
     "id": "authentication-authorization-accounting/ppp-aaa/index"
@@ -143,6 +138,11 @@
     "href": "/docs/7.25/cli-reference/",
     "label": "CLI Reference",
     "id": "cli-reference/index"
+  },
+  {
+    "href": "/docs/7.25/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/",
+    "label": "Hotspot customisation",
+    "id": "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/index"
   },
   {
     "href": "/docs/7.25/bridging-and-switching/marvell-prestera-switch-chip-features/",
@@ -2890,16 +2890,6 @@
     "id": "cli-reference/ip/cloud/back-to-home-file/index"
   },
   {
-    "href": "/docs/7.25/cli-reference/ip/cloud/back-to-home-file/settings/",
-    "label": "settings",
-    "id": "cli-reference/ip/cloud/back-to-home-file/settings/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/ip/cloud/back-to-home-file/settings/remove-certificate/",
-    "label": "remove-certificate",
-    "id": "cli-reference/ip/cloud/back-to-home-file/settings/remove-certificate/index"
-  },
-  {
     "href": "/docs/7.25/cli-reference/ip/cloud/back-to-home-user/",
     "label": "back-to-home-user",
     "id": "cli-reference/ip/cloud/back-to-home-user/index"
@@ -2908,6 +2898,16 @@
     "href": "/docs/7.25/cli-reference/ip/cloud/force-update/",
     "label": "force-update",
     "id": "cli-reference/ip/cloud/force-update/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/ip/cloud/back-to-home-file/settings/",
+    "label": "settings",
+    "id": "cli-reference/ip/cloud/back-to-home-file/settings/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/ip/cloud/back-to-home-file/settings/remove-certificate/",
+    "label": "remove-certificate",
+    "id": "cli-reference/ip/cloud/back-to-home-file/settings/remove-certificate/index"
   },
   {
     "href": "/docs/7.25/cli-reference/ip/cloud/back-to-home-user/show-client-config/",

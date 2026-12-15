@@ -2,7 +2,7 @@
 title: "Quick Guide G4"
 slug: /quick-guide-g4
 source: https://manual.mikrotik.com/hardware/quick-guide-g4
-captured_at: '2026-12-14T18:31:13.938Z'
+captured_at: '2026-12-15T07:04:42.843Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g4-bd7cf5d0c2d66afb0b3508a7bbf4b339.pdf" target="_blank" rel="noopener">PDF file</a>.

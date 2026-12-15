@@ -2,7 +2,7 @@
 title: "Chateau 5G R16"
 slug: /chateau-5g-r16
 source: https://manual.mikrotik.com/hardware/chateau-5g-r16
-captured_at: '2026-12-14T18:31:13.938Z'
+captured_at: '2026-12-15T07:04:42.843Z'
 ---
 
 ![Chateau 5G R16](/img/203403343d66ae6f.webp)

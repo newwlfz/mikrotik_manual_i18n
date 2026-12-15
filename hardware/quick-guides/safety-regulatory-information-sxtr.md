@@ -2,7 +2,7 @@
 title: "Safety and Regulatory information - SXTR&FG621-EA"
 slug: /safety-regulatory-information-sxtr
 source: https://manual.mikrotik.com/hardware/safety-regulatory-information-sxtr
-captured_at: '2026-12-14T18:31:13.938Z'
+captured_at: '2026-12-15T07:04:42.843Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/safety-regulatory-information-sxtr-9dcd93c9dfcee86db04243c3b058062e.pdf" target="_blank" rel="noopener">PDF file</a>.

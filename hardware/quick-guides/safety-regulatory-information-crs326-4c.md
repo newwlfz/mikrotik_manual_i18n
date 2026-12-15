@@ -2,7 +2,7 @@
 title: "Safety and regulatory information - CRS326-4C+20G+2Q+RM"
 slug: /safety-regulatory-information-crs326-4c
 source: https://manual.mikrotik.com/hardware/safety-regulatory-information-crs326-4c
-captured_at: '2026-12-14T18:31:13.938Z'
+captured_at: '2026-12-15T07:04:42.843Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/safety-regulatory-information-crs326-4c-f54844d09ad93582767fb9ea6d69077e.pdf" target="_blank" rel="noopener">PDF file</a>.

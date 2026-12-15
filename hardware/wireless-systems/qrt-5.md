@@ -2,7 +2,7 @@
 title: "QRT 5"
 slug: /qrt-5
 source: https://manual.mikrotik.com/hardware/qrt-5
-captured_at: '2026-12-14T18:31:13.938Z'
+captured_at: '2026-12-15T07:04:42.843Z'
 ---
 
 5GHz AP/Backbone/CPE, dual-chain, Gigabit Ethernet. See the [QRT 5 product page](https://mikrotik.com/product/RB911G-5HPnD-QRT) for full specifications and brochures.

@@ -2,7 +2,7 @@
 title: "Quick Guide - R11eL-EC200A-EU"
 slug: /quick-guide-r11el-ec200a-eu
 source: https://manual.mikrotik.com/hardware/quick-guide-r11el-ec200a-eu
-captured_at: '2026-12-14T18:31:13.938Z'
+captured_at: '2026-12-15T07:04:42.843Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-r11el-ec200a-eu-9f7562a1085d06243ef2505321d318d6.pdf" target="_blank" rel="noopener">PDF file</a>.

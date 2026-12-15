@@ -90,11 +90,6 @@
     "id": "authentication-authorization-accounting/hotspot-captive-portal/index"
   },
   {
-    "href": "/docs/7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/",
-    "label": "Hotspot customisation",
-    "id": "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/index"
-  },
-  {
     "href": "/docs/7.24/authentication-authorization-accounting/ppp-aaa/",
     "label": "PPP AAA",
     "id": "authentication-authorization-accounting/ppp-aaa/index"
@@ -143,6 +138,11 @@
     "href": "/docs/7.24/cli-reference/",
     "label": "CLI Reference",
     "id": "cli-reference/index"
+  },
+  {
+    "href": "/docs/7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/",
+    "label": "Hotspot customisation",
+    "id": "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/index"
   },
   {
     "href": "/docs/7.24/bridging-and-switching/marvell-prestera-switch-chip-features/",

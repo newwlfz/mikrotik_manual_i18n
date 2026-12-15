@@ -2,7 +2,7 @@
 title: "CRS418-8P-8G-2S+5axQ2axQ-RM"
 slug: /crs418-8p-8g-2s-plus-5axq2axq-rm
 source: https://manual.mikrotik.com/hardware/crs418-8p-8g-2s-plus-5axq2axq-rm
-captured_at: '2026-12-14T18:31:13.938Z'
+captured_at: '2026-12-15T07:04:42.843Z'
 ---
 
 ![CRS418-8P-8G-2S+5axQ2axQ-RM](/img/965ab29068a47f6e.jpg)

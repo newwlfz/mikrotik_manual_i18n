@@ -2,7 +2,7 @@
 title: "R11e series"
 slug: /r11e-series
 source: https://manual.mikrotik.com/hardware/r11e-series
-captured_at: '2026-12-14T18:31:13.938Z'
+captured_at: '2026-12-15T07:04:42.843Z'
 ---
 
 ![R11e-LTE-US modem, top view](/img/12c9810b3d1b4f4a.webp) ![R11e-LTE-US modem, top and bottom view](/img/87aa80d03beafd23.webp)

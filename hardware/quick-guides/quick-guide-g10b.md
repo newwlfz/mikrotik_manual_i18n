@@ -2,7 +2,7 @@
 title: "Quick Guide G10b"
 slug: /quick-guide-g10b
 source: https://manual.mikrotik.com/hardware/quick-guide-g10b
-captured_at: '2026-12-14T18:31:13.938Z'
+captured_at: '2026-12-15T07:04:42.843Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g10b-1daa7503fce2bd9d41581c506809031b.pdf" target="_blank" rel="noopener">PDF file</a>.

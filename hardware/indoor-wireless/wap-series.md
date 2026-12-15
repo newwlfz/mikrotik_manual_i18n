@@ -2,7 +2,7 @@
 title: "wAP-series"
 slug: /wap-series
 source: https://manual.mikrotik.com/hardware/wap-series
-captured_at: '2026-12-14T18:31:13.938Z'
+captured_at: '2026-12-15T07:04:42.843Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/wap-series-954220c8b3819cf62c3c7854e3a9c449.pdf" target="_blank" rel="noopener">PDF file</a>.
