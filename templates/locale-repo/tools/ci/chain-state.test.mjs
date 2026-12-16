@@ -139,3 +139,72 @@ test('a pending increase is content growth: due immediately, not a stall', () =>
   assert.equal(again.state.last_outcome, 'no_progress');
   assert.ok(again.state.next_attempt > again.after, 'a repeated pending value backs off');
 });
+
+test('a model-deprecated preflight failure (410 -> config_error) retries in 10 minutes, no halt', () => {
+  // The provider answered HTTP 410 ModelDeprecated: verify:llm reports
+  // llm_failure=config_error / llm_retryable=true. That is configuration-
+  // transient (change LLM_MODEL), never a permanent halt.
+  const dir = tempStateDir({schema: 1, pending: 43245, halted: false});
+  const round = runRound(dir, {
+    GATE: 'fail',
+    LLM_ERROR: '',
+    PREFLIGHT_RETRYABLE: 'true',
+    PREFLIGHT_FAILURE: 'config_error',
+    LLM_MODEL: 'muse-ember-1.1-free',
+    LLM_BASE_URL: 'https://llm.example/v1',
+  });
+  assert.equal(round.state.halted, false, 'a retired model must not halt the chain');
+  assert.equal(round.state.last_outcome, 'retryable');
+  assert.equal(round.state.preflight_failure, 'config_error');
+  assert.equal(round.state.preflight_retryable, true);
+  const backoff = round.state.next_attempt - round.after;
+  assert.ok(
+    backoff >= 9 * 60 * 1000 && backoff <= 11 * 60 * 1000,
+    `expected a 10 minute backoff, got ${Math.round(backoff / 60000)} minutes`,
+  );
+  // The configuration that failed is recorded so a later model change unhalts.
+  assert.deepEqual(round.state.llm_config, {
+    model: 'muse-ember-1.1-free',
+    base_url: 'https://llm.example/v1',
+    timeout_ms: null,
+  });
+});
+
+test('a 401 preflight failure still halts for 6 hours', () => {
+  const dir = tempStateDir({schema: 1, pending: 100, halted: false});
+  const round = runRound(dir, {
+    GATE: 'fail',
+    LLM_ERROR: '401',
+    PENDING: '100',
+    PREFLIGHT_RETRYABLE: 'false',
+    PREFLIGHT_FAILURE: 'unauthorized',
+  });
+  assert.equal(round.state.halted, true, 'auth failures are fatal for the chain');
+  assert.equal(round.state.last_outcome, 'halted');
+  const backoff = round.state.next_attempt - round.after;
+  assert.ok(backoff >= 5.9 * 3600 * 1000, `expected a 6 hour backoff, got ${Math.round(backoff / 60000)} minutes`);
+});
+
+test('429 keeps its own backoff branch and never halts on the first hit', () => {
+  const dir = tempStateDir({schema: 1, pending: 100, halted: false});
+  const round = runRound(dir, {GATE: 'fail', LLM_ERROR: '429', PREFLIGHT_RETRYABLE: 'false'});
+  assert.equal(round.state.last_outcome, 'rate_limited');
+  assert.equal(round.state.consecutive_429, 1);
+  assert.equal(round.state.halted, false);
+  assert.ok(round.state.next_attempt >= round.before + 60 * 1000, 'at least one minute');
+  assert.ok(round.state.next_attempt <= round.after + 6 * 3600 * 1000, 'at most six hours');
+});
+
+test('a content-shaped failure still halts', () => {
+  const dir = tempStateDir({schema: 1, pending: 100, halted: false});
+  const round = runRound(dir, {
+    GATE: 'fail',
+    LLM_ERROR: '',
+    PENDING: '100',
+    PREFLIGHT_RETRYABLE: 'false',
+    PREFLIGHT_FAILURE: '',
+  });
+  assert.equal(round.state.halted, true);
+  assert.equal(round.state.last_outcome, 'halted');
+  assert.ok(round.state.next_attempt - round.after >= 5.9 * 3600 * 1000);
+});

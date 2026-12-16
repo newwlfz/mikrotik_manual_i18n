@@ -29,20 +29,27 @@
  *
  *         llm_failure=<class>      config | timeout | network | server_error |
  *                                  unauthorized | payment_required | forbidden |
- *                                  not_found | http_error | rate_limited |
+ *                                  http_error | rate_limited | config_error |
  *                                  content | unknown
- *         llm_retryable=true|false true only for `timeout`, `network` and
- *                                  `server_error` — i.e. a provider/plumbing
- *                                  failure worth retrying without a human.
- *                                  Auth (401/402/403), a wrong model (404), a
- *                                  broken config and content-shaped failures
- *                                  are false, and 429 is false on purpose: it
- *                                  has its own backoff and its own chain limit,
- *                                  so counting it here would distort both.
+ *         llm_retryable=true|false true for `timeout`, `network`,
+ *                                  `server_error` and `config_error` — i.e. a
+ *                                  provider/plumbing failure or a
+ *                                  configuration-transient HTTP 400/404/410
+ *                                  (bad model name, retired model,
+ *                                  ModelDeprecated) worth retrying without a
+ *                                  human.
+ *                                  Auth (401/402/403), a broken local config
+ *                                  and content-shaped failures are false, and
+ *                                  429 is false on purpose: it has its own
+ *                                  backoff and its own chain limit, so counting
+ *                                  it here would distort both.
  *
  *       A retryable preflight failure must **not** halt the translation chain
  *       (one 30 s timeout used to freeze zh-Hans for six hours); the workflow
- *       keeps `halted=false` and retries in ten minutes.
+ *       keeps `halted=false` and retries in ten minutes. The same holds for a
+ *       configuration-transient 4xx: a retired model (HTTP 410 ModelDeprecated)
+ *       is fixed by changing `LLM_MODEL`, not by freezing the chain until a
+ *       human edits `state/chain.json`.
  *       A throttled probe is not a dead key: `--quick` retries a 429 up to 3
  *       attempts with exponential backoff (5 s, 10 s, honouring `Retry-After`),
  *       so a transient limit does not stop the chain before the batch runs its
@@ -102,16 +109,30 @@ const QUICK_ERROR_STATUSES = new Set([401, 402, 403, 429]);
  *   - `timeout`      the 30 s preflight deadline or a provider stall;
  *   - `network`      DNS/TCP/TLS/reset between the runner and the provider;
  *   - `server_error` HTTP 5xx, i.e. provider overload or a bad gateway.
+ *   - `config_error` HTTP 400/404/410, i.e. the request or model name is wrong
+ *                    or the model was retired (410 ModelDeprecated). These are
+ *                    configuration-transient: the next run after a config
+ *                    change must be allowed to proceed, so they back off for
+ *                    ten minutes instead of halting the chain.
  *
- * Everything else is fatal for the chain: 401/402/403 (auth/balance), 404 (the
- * model name or base URL is wrong), `config` (a missing/invalid variable) and
- * `content` (a 2xx body we cannot read) all need a person, and 429 keeps its own
- * backoff + chain limit.
+ * Everything else is fatal for the chain: 401/402/403 (auth/balance), `config`
+ * (a missing/invalid variable) and `content` (a 2xx body we cannot read) all
+ * need a person, and 429 keeps its own backoff + chain limit.
  */
-const RETRYABLE_FAILURE_CLASSES = new Set(['timeout', 'network', 'server_error']);
+const RETRYABLE_FAILURE_CLASSES = new Set(['timeout', 'network', 'server_error', 'config_error']);
+
+/**
+ * HTTP statuses whose cause is the model/endpoint configuration rather than the
+ * key: 400 (invalid request/model), 404 (unknown model or base URL), 410 (the
+ * model was retired, e.g. `ModelDeprecated`). 401/402/403 stay fatal and 429
+ * keeps its own branch.
+ */
+const CONFIG_ERROR_STATUSES = new Set([400, 404, 410]);
 
 function failureClass(error) {
   if (error instanceof LLMConfigError) return 'config';
+  const status = Number(error?.status);
+  if (CONFIG_ERROR_STATUSES.has(status)) return 'config_error';
   const code = String(error?.code || '').trim();
   return code || 'unknown';
 }
@@ -284,7 +305,7 @@ if (!response.ok) {
     process.stdout.write(`llm_error=${response.status}\n`);
   }
   // `fail` derives the class from the typed error: 5xx -> server_error (retryable),
-  // 401/402/403 -> fatal, 404 -> not_found (a wrong model name needs a human).
+  // 400/404/410 -> config_error (retryable, ten minutes), 401/402/403 -> fatal.
   fail(errorFromResponse(response.status, payload));
 }
 

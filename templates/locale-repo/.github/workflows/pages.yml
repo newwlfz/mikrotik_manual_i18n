@@ -227,6 +227,9 @@ jobs:
         env:
           FORCE: ${{ inputs.force }}
           EVENT_NAME: ${{ github.event_name }}
+          # 只用于「LLM 配置变了就自动解除 halt」：都是非机密变量，不读 key。
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
         run: |
           set -eu
           skip=false
@@ -239,18 +242,54 @@ jobs:
             push|repository_dispatch) content_push=true ;;
           esac
           if [ -f state/chain.json ]; then
-            read -r halted due < <(node -e '
+            mapfile -t chain_fields < <(node -e '
               const fs=require("fs");
               try{
                 const s=JSON.parse(fs.readFileSync("state/chain.json","utf8"));
-                const due=Number(s.next_attempt)||0;
-                console.log((s.halted===true?"true":"false")+" "+due);
-              }catch{console.log("false 0");}
+                const cfg=s.llm_config&&typeof s.llm_config==="object"?s.llm_config:{};
+                console.log(s.halted===true?"true":"false");
+                console.log(String(Number(s.next_attempt)||0));
+                console.log(cfg.model?String(cfg.model):"");
+                console.log(cfg.base_url?String(cfg.base_url):"");
+              }catch{
+                console.log("false");console.log("0");console.log("");console.log("");
+              }
             ')
+            halted=${chain_fields[0]:-false}
+            due=${chain_fields[1]:-0}
+            stored_model=${chain_fields[2]:-}
+            stored_base=${chain_fields[3]:-}
           else
-            halted=false; due=0
+            halted=false; due=0; stored_model=''; stored_base=''
           fi
           now=$(date +%s%3N)
+          # 配置变更自动解除 halt：halted 是「上一次失败时的配置」的结论，不是永久
+          # 判决。上一次失败记录的模型/接口与本次启动的不同（或旧状态根本没记录），
+          # 说明人已经改过配置，这一轮应当真正跑一次，而不是继续 skip=halted。
+          # 只解除本轮的判断；持久化由末尾的「Record chain state」写回。
+          if [ "$force" != 'true' ] && [ "$halted" = 'true' ]; then
+            current_model="${LLM_MODEL:-}"
+            current_base="${LLM_BASE_URL:-}"
+            config_changed=false
+            base_changed=false
+            if [ -n "$current_model" ] && [ "$stored_model" != "$current_model" ]; then
+              config_changed=true
+            fi
+            if [ -n "$current_base" ] && [ "$stored_base" != "$current_base" ]; then
+              base_changed=true
+              config_changed=true
+            fi
+            if [ "$config_changed" = 'true' ]; then
+              unhalt="unhalt: llm config changed ${stored_model:-<unrecorded>} -> ${current_model:-<unset>}"
+              if [ "$base_changed" = 'true' ]; then
+                unhalt="$unhalt (base_url ${stored_base:-<unrecorded>} -> ${current_base})"
+              fi
+              echo "$unhalt"
+              echo "::notice title=LLM 配置已变更，自动解除 halt::$unhalt"
+              halted=false
+              due=0
+            fi
+          fi
           if [ "$force" != 'true' ]; then
             if [ "$halted" = 'true' ]; then skip=true; reason=halted
             elif [ "$now" -lt "${due:-0}" ]; then
@@ -329,6 +368,10 @@ jobs:
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
           LLM_MODEL: ${{ vars.LLM_MODEL }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          # 链状态已经跳过时，预检仍然跑（它很便宜，且能让配置问题可见），
+          # 但失败只写成 warning + summary，不能装作一次干净的成功。
+          SKIP: ${{ steps.chain_preflight.outputs.skip }}
+          SKIP_REASON: ${{ steps.chain_preflight.outputs.reason }}
         run: |
           set -euo pipefail
           log="$RUNNER_TEMP/preflight.log"
@@ -341,10 +384,12 @@ jobs:
           failure=$(sed -n 's/^llm_failure=\([a-z_][a-z_]*\)$/\1/p' "$log" | tail -1)
           retryable=$(sed -n 's/^llm_retryable=\(true\|false\)$/\1/p' "$log" | tail -1)
           # 只承认工具自己声明的三档基础设施失败；`llm_retryable=true` 与
-          # `llm_failure` ∈ {timeout,network,server_error} 必须同时成立才可重试，
-          # 任何一行缺失/被改写都退回不可重试（不会把 401 误判成可重试）。
+          # `llm_failure` ∈ {timeout,network,server_error,config_error} 必须同时
+          # 成立才可重试，任何一行缺失/被改写都退回不可重试（不会把 401 误判成
+          # 可重试）。config_error = HTTP 400/404/410：模型名写错或模型已下线
+          # （410 ModelDeprecated），改配置即可恢复，不该永久 halt。
           case "${failure:-}" in
-            timeout|network|server_error) ;;
+            timeout|network|server_error|config_error) ;;
             *) retryable=false ;;
           esac
           [ "${retryable:-false}" = 'true' ] || retryable=false
@@ -367,17 +412,27 @@ jobs:
           if [ -n "$code" ]; then
             hint="额度/鉴权/限流（HTTP $code）"
           elif [ "$retryable" = 'true' ]; then
-            hint="可重试的基础设施失败（${failure}：超时/网络/5xx）"
+            hint="可重试的配置/基础设施失败（${failure}：超时/网络/5xx/模型配置）"
           else
             hint="非额度类错误（${failure:-未分类}，需人工处理；见上方日志）"
           fi
-          echo "::error title=LLM 预检失败：$hint::批量翻译未启动，未提交任何内容。"
-          if [ "$retryable" = 'true' ]; then
-            echo "可重试：链不 halt，「Record chain state」写 10 分钟退避；下一次定时/心跳触发即重试。"
-          elif [ "${{ inputs.publish_on_llm_error }}" = "true" ] && [ -n "$code" ]; then
-            echo "publish_on_llm_error=true：gate 放行，继续 build（未译内容保持英文）。"
+          if [ "${SKIP:-false}" = 'true' ]; then
+            # 链状态跳过（halted / not_due）时，预检失败不能藏进一次绿色成功里：
+            # 本步仍然 exit 0（是否放行由 gate 决定），但留下 warning 与 summary。
+            echo "::warning title=链已跳过但 LLM 预检失败::skip=${SKIP_REASON:-unknown}；$hint；本轮不会翻译，链状态不变。"
+            {
+              echo "- **链已跳过（${SKIP_REASON:-unknown}），但 LLM 预检失败**：$hint"
+              echo "- 本轮不会翻译；force=true 或 LLM 配置变更后才会重新尝试"
+            } >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "默认不放行：gate 会让本次 job 失败，线上保持旧版。"
+            echo "::error title=LLM 预检失败：$hint::批量翻译未启动，未提交任何内容。"
+            if [ "$retryable" = 'true' ]; then
+              echo "可重试：链不 halt，「Record chain state」写 10 分钟退避；下一次定时/心跳触发即重试。"
+            elif [ "${{ inputs.publish_on_llm_error }}" = "true" ] && [ -n "$code" ]; then
+              echo "publish_on_llm_error=true：gate 放行，继续 build（未译内容保持英文）。"
+            else
+              echo "默认不放行：gate 会让本次 job 失败，线上保持旧版。"
+            fi
           fi
           exit 0
       # 一批翻译：到 25 分钟（或 `--max-blocks`）就停，落盘后用 `--json` 报告
@@ -716,6 +771,10 @@ jobs:
           PREV_PENDING: ${{ inputs['prev-pending'] }}
           PREFLIGHT_RETRYABLE: ${{ steps.preflight.outputs.retryable }}
           PREFLIGHT_FAILURE: ${{ steps.preflight.outputs.failure }}
+          # 「配置变了就解除 halt」的比较基线：本次 run 实际使用的配置。
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_TIMEOUT_MS: ${{ vars.LLM_TIMEOUT_MS }}
         run: |
           set -eu
           retryable=false
@@ -727,12 +786,12 @@ jobs:
           preflight_retryable=false
           if [ "${PREFLIGHT_RETRYABLE}" = 'true' ]; then
             case "${PREFLIGHT_FAILURE}" in
-              timeout|network|server_error) preflight_retryable=true ;;
+              timeout|network|server_error|config_error) preflight_retryable=true ;;
             esac
           fi
           echo "preflight_retryable=${preflight_retryable}" >> "$GITHUB_OUTPUT"
           if [ "$preflight_retryable" = 'true' ]; then
-            echo "::notice title=LLM 预检基础设施失败（可重试）::${PREFLIGHT_FAILURE}；job 仍判失败（未译内容），但链不 halt，10 分钟后重试。"
+            echo "::notice title=LLM 预检可重试失败::${PREFLIGHT_FAILURE}；job 仍判失败（未译内容），但链不 halt，10 分钟后重试。"
           fi
           # 配额耗尽判据：429 且 pending 与上一批完全相同 —— 得到配额也没翻译出东西。
           # 临时抖动通常 <1h，空转两轮（≈4.4h）仍然无进展就停，等下一次定时续跑。
@@ -949,10 +1008,20 @@ jobs:
           const preflightFailure = String(process.env.PREFLIGHT_FAILURE || '').trim();
           const preflightRetryable =
             String(process.env.PREFLIGHT_RETRYABLE || '').trim() === 'true' &&
-            ['timeout', 'network', 'server_error'].includes(preflightFailure);
+            ['timeout', 'network', 'server_error', 'config_error'].includes(preflightFailure);
           const HOUR = 3600 * 1000;
           /** 基础设施失败的重试退避：分钟级，而不是 6 小时。 */
           const TRANSIENT_RETRY_MS = 10 * 60 * 1000;
+          // 本次 run 的 LLM 配置（不含 key）：链下一次运行据此判断「配置是否变了」。
+          // 配置没变而链 halted，说明是内容/鉴权类失败，仍然要人工处理。
+          const llmModel = String(process.env.LLM_MODEL || '').trim();
+          const llmBaseUrl = String(process.env.LLM_BASE_URL || '').trim();
+          const llmTimeoutMs = num(process.env.LLM_TIMEOUT_MS);
+          const llmConfig = llmModel
+            ? {model: llmModel, base_url: llmBaseUrl || null, timeout_ms: llmTimeoutMs}
+            : state.llm_config && typeof state.llm_config === 'object'
+              ? state.llm_config
+              : null;
           const jobStatus = String(process.env.JOB_STATUS || '').trim();
           // 本次 run 的结局分类，写进 chain.json 的 last_outcome 供人工排查：
           //   cancelled    run 被取消（job.status=cancelled）：没有失败证据；
@@ -1093,6 +1162,9 @@ jobs:
               : lastOutcome === 'cancelled'
                 ? state.quota || null
                 : null,
+            // 失败时使用的模型/接口：下一次运行若配置不同，「Chain preflight」
+            // 会自动解除 halted（并打印 unhalt: llm config changed ...）。
+            llm_config: llmConfig,
             history: history,
           };
           // `state/` 在 checkout 里一定存在；mkdir 只是让这一步在缺目录的
@@ -1106,7 +1178,7 @@ jobs:
                 ? 'retry_after'
                 : 'headers_without_reset'
             : 'missing';
-          console.log(JSON.stringify({next_attempt: out.next_attempt, halted: out.halted, consecutive_429: consecutive429, consecutive_stalls: stalls, state_recovered: recovered, quota_source: quotaSource, preflight_failure: out.preflight_failure, preflight_retryable: out.preflight_retryable, last_outcome: out.last_outcome}));
+          console.log(JSON.stringify({next_attempt: out.next_attempt, halted: out.halted, consecutive_429: consecutive429, consecutive_stalls: stalls, state_recovered: recovered, quota_source: quotaSource, preflight_failure: out.preflight_failure, preflight_retryable: out.preflight_retryable, llm_config: out.llm_config, last_outcome: out.last_outcome}));
           if (out.last_outcome === 'cancelled') {
             console.log('::notice::run cancelled: chain state kept unchanged (halted/next_attempt/pending preserved)');
           }
@@ -1120,8 +1192,11 @@ jobs:
             console.log(`| 链状态 | 未 halt；pending 连续 ${stalls} 批未下降，退避至 ${new Date(out.next_attempt).toISOString()}（${Math.round((out.next_attempt - now) / 60000)} 分钟） |`);
           }
           if (out.preflight_retryable && !out.halted) {
+            const configError = out.preflight_failure === 'config_error';
             console.log(`::warning title=LLM 预检可重试失败::${out.preflight_failure}；链未 halt，10 分钟后重试（next_attempt=${new Date(out.next_attempt).toISOString()}）`);
-            console.log(`| 链状态 | 未 halt；${out.preflight_failure} 属可重试基础设施失败，10 分钟后重试 |`);
+            console.log(
+              `| 链状态 | 未 halt；${out.preflight_failure} 属可重试${configError ? '的模型/接口配置错误（改 LLM_MODEL 后下一轮自动解除 halt）' : '基础设施失败'}，10 分钟后重试 |`,
+            );
           }
           NODE
           if [ ! -f state/chain.json ]; then echo "::warning::state/chain.json missing after record"; exit 0; fi

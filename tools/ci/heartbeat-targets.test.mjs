@@ -288,6 +288,28 @@ test('an unchanged registry is not logged again', async () => {
   );
 });
 
+test('a halted chain is reported as a wait and never dispatched', async () => {
+  // A halted chain used to be dispatched anyway (decide ignored `halted`): the
+  // run skipped at chain preflight but still burned an LLM preflight, and its
+  // green conclusion hid the halt. It must wait, not spin.
+  const {events, logs, state} = await runHeartbeat({
+    registries: [EN_AND_ZH],
+    rounds: 2,
+    chains: {[ZH]: {next_attempt: 0, halted: true, pending: 43245}},
+  });
+
+  assert.equal(
+    localeDispatches(events).filter((event) => event.repo === ZH).length,
+    0,
+    'no dispatch into a halted chain',
+  );
+  assert.ok(
+    logs.some((line) => line.startsWith('WARN ') && line.includes('chain is halted')),
+    'the halt is surfaced as a warning',
+  );
+  assert.match(String(state.last_round), /zh-Hans: wait \(halted\)/);
+});
+
 test('available:false, the default locale and invalid repos are skipped; duplicates dedupe', async () => {
   const registry = {
     default: 'en',

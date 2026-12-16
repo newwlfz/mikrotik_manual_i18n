@@ -10,6 +10,9 @@
  *   - a content push (push / repository_dispatch) ignores that backoff and
  *     treats the run as due;
  *   - halted keeps winning over a content push (only force bypasses it);
+ *   - a halted chain is unhalted when the LLM configuration changed (the run
+ *     starts with a different LLM_MODEL / LLM_BASE_URL than the one recorded in
+ *     chain.json), and stays halted when the configuration is unchanged;
  *   - force still bypasses everything;
  *   - the override is a no-op on state: running twice changes nothing.
  *
@@ -41,18 +44,25 @@ function preflightScript() {
 
 const SCRIPT = preflightScript();
 
-function tempChain({halted = false, nextAttempt = 0} = {}) {
+function tempChain({halted = false, nextAttempt = 0, llmConfig = null} = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'chain-preflight-'));
   fs.mkdirSync(path.join(dir, 'state'));
   fs.writeFileSync(
     path.join(dir, 'state/chain.json'),
-    `${JSON.stringify({schema: 1, halted, next_attempt: nextAttempt, pending: 100}, null, 2)}\n`,
+    `${JSON.stringify(
+      Object.assign(
+        {schema: 1, halted, next_attempt: nextAttempt, pending: 100},
+        llmConfig ? {llm_config: llmConfig} : {},
+      ),
+      null,
+      2,
+    )}\n`,
   );
   return dir;
 }
 
 /** Run the shipped preflight once and return its GITHUB_OUTPUT + captured logs. */
-function runPreflight(dir, {force = 'false', event = 'schedule'} = {}) {
+function runPreflight(dir, {force = 'false', event = 'schedule', model = '', baseUrl = ''} = {}) {
   const output = path.join(dir, 'github-output.txt');
   const summary = path.join(dir, 'summary.md');
   fs.writeFileSync(output, '');
@@ -65,6 +75,8 @@ function runPreflight(dir, {force = 'false', event = 'schedule'} = {}) {
       ...process.env,
       FORCE: force,
       EVENT_NAME: event,
+      LLM_MODEL: model,
+      LLM_BASE_URL: baseUrl,
       GITHUB_OUTPUT: output,
       GITHUB_STEP_SUMMARY: summary,
     },
@@ -105,6 +117,52 @@ test('halted wins over a content push, force still bypasses halted', () => {
 
   const forced = runPreflight(dir, {event: 'push', force: 'true'});
   assert.equal(forced.values.skip, 'false');
+});
+
+test('a halted chain unhalts when the LLM model changed', () => {
+  const dir = tempChain({
+    halted: true,
+    nextAttempt: future(),
+    llmConfig: {model: 'muse-ember-1.1-free', base_url: 'https://llm.example/v1'},
+  });
+  const {values, log, summary} = runPreflight(dir, {
+    model: 'subq-savant-1.4-free',
+    baseUrl: 'https://llm.example/v1',
+  });
+  assert.equal(values.skip, 'false', 'a changed model unhalts the chain');
+  assert.equal(values.reason, '');
+  assert.match(log, /unhalt: llm config changed muse-ember-1\.1-free -> subq-savant-1\.4-free/);
+  assert.doesNotMatch(summary, /链状态跳过/, 'the run is not skipped after the unhalt');
+  // The decision is in-run only; chain.json is rewritten by the record step.
+  const state = JSON.parse(fs.readFileSync(path.join(dir, 'state/chain.json'), 'utf8'));
+  assert.equal(state.halted, true, 'chain preflight does not rewrite state');
+});
+
+test('a halted chain with an unchanged LLM config still skips', () => {
+  const dir = tempChain({
+    halted: true,
+    nextAttempt: future(),
+    llmConfig: {model: 'subq-savant-1.4-free', base_url: 'https://llm.example/v1'},
+  });
+  const {values, log} = runPreflight(dir, {
+    model: 'subq-savant-1.4-free',
+    baseUrl: 'https://llm.example/v1',
+  });
+  assert.equal(values.skip, 'true');
+  assert.equal(values.reason, 'halted');
+  assert.doesNotMatch(log, /unhalt: llm config changed/);
+});
+
+test('an old halted chain without a recorded config unhalts once', () => {
+  // State written before llm_config existed: nothing recorded means "unknown",
+  // so the first run after the upgrade gets one honest attempt.
+  const dir = tempChain({halted: true, nextAttempt: future()});
+  const {values, log} = runPreflight(dir, {
+    model: 'subq-savant-1.4-free',
+    baseUrl: 'https://llm.example/v1',
+  });
+  assert.equal(values.skip, 'false');
+  assert.match(log, /unhalt: llm config changed <unrecorded> -> subq-savant-1\.4-free/);
 });
 
 test('force bypasses a future next_attempt', () => {

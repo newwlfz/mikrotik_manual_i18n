@@ -455,6 +455,12 @@ jobs:
                 return {action: 'dispatch', reason: 'state_' + chainStatus};
               }
               if (activeRun) return {action: 'busy', reason: 'run_' + (activeRun.status || 'active')};
+              // 已 halt 的链是有意的停止（内容类失败 / 致命鉴权），不是「到点就派」。
+              // 继续派发只会得到一次 skip=halted 的 run（还会跑 LLM 预检），绿色结论
+              // 掩盖 halt。语种仓会在 LLM 配置变更时自己解除 halt；否则由人 force。
+              if (chain && chain.halted === true) {
+                return {action: 'wait', reason: 'halted'};
+              }
               const due = toMs(chain && chain.next_attempt);
               if (due !== null && due > nowMs) {
                 return {action: 'wait', reason: 'not_due', next_attempt: due};
@@ -532,7 +538,15 @@ jobs:
                     core.warning('[heartbeat] dispatch to ' + repoFull + ' failed');
                   }
                 } else if (decision.action === 'wait') {
-                  lines.push(target.locale + ': wait until ' + iso(decision.next_attempt));
+                  if (decision.reason === 'halted') {
+                    lines.push(target.locale + ': wait (halted)');
+                    core.warning(
+                      '[heartbeat] ' + target.locale + ' chain is halted; not dispatching ' +
+                        '(a config change unhalts it, or dispatch pages.yml with force=true)',
+                    );
+                  } else {
+                    lines.push(target.locale + ': wait until ' + iso(decision.next_attempt));
+                  }
                 } else {
                   lines.push(target.locale + ': ' + decision.action + ' (' + decision.reason + ')');
                 }
