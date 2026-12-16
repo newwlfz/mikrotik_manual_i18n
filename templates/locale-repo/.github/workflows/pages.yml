@@ -771,10 +771,6 @@ jobs:
           PREV_PENDING: ${{ inputs['prev-pending'] }}
           PREFLIGHT_RETRYABLE: ${{ steps.preflight.outputs.retryable }}
           PREFLIGHT_FAILURE: ${{ steps.preflight.outputs.failure }}
-          # 「配置变了就解除 halt」的比较基线：本次 run 实际使用的配置。
-          LLM_MODEL: ${{ vars.LLM_MODEL }}
-          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
-          LLM_TIMEOUT_MS: ${{ vars.LLM_TIMEOUT_MS }}
         run: |
           set -eu
           retryable=false
@@ -981,6 +977,10 @@ jobs:
           JOB_STATUS: ${{ job.status }}
           PREFLIGHT_RETRYABLE: ${{ steps.preflight.outputs.retryable }}
           PREFLIGHT_FAILURE: ${{ steps.preflight.outputs.failure }}
+          # 「配置变了就解除 halt」的比较基线：本次 run 实际使用的配置。
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_TIMEOUT_MS: ${{ vars.LLM_TIMEOUT_MS }}
         run: |
           set -u
           node - <<'NODE'

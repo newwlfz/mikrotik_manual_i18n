@@ -24,6 +24,8 @@ import path from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 
+import YAML from 'yaml';
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WORKFLOW = path.join(HERE, '../../.github/workflows/pages.yml');
 
@@ -47,6 +49,20 @@ function chainStateScript() {
 }
 
 const SCRIPT = chainStateScript();
+
+test('the Record chain state step receives the LLM configuration env', () => {
+  // The inline program reads process.env.LLM_MODEL / LLM_BASE_URL / LLM_TIMEOUT_MS.
+  // A missing env entry is silent (llm_config stays null), so assert the wiring
+  // in the shipped YAML, not just the program.
+  const workflow = YAML.parse(fs.readFileSync(WORKFLOW, 'utf8'));
+  const step = (workflow.jobs?.translate?.steps || []).find(
+    (entry) => entry.name === 'Record chain state',
+  );
+  assert.ok(step, 'Record chain state step not found');
+  for (const name of ['LLM_MODEL', 'LLM_BASE_URL', 'LLM_TIMEOUT_MS']) {
+    assert.ok(step.env && name in step.env, `${name} must be passed to the record step`);
+  }
+});
 
 function tempStateDir(initial) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'chain-state-'));
