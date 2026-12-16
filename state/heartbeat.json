@@ -2,15 +2,15 @@
   "schema": 1,
   "owner": "49694337110",
   "owner_generation": 20,
-  "lease_until": 1797402177600,
+  "lease_until": 1797403979933,
   "acquired_at": "2026-12-16T01:37:35.571Z",
-  "updated_at": "2026-12-16T05:37:57.600Z",
+  "updated_at": "2026-12-16T06:07:59.933Z",
   "resumed": false,
   "handed_off_by": "49647406565",
   "dispatches": {
     "newwlfz/mikrotik_manual_zh_hans": 1797334476858
   },
-  "rounds": 9,
+  "rounds": 10,
   "generation": 20,
   "last_run_id": "49647406565",
   "handed_off_at": "2026-12-16T01:37:16.222Z",
