@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-16T07:17:46.467Z",
+ "generated_at": "2026-12-16T14:08:43.773Z",
  "pages": {
   "https://manual.mikrotik.com/hardware/apa-1": {
    "apa-1.pdf": "https://manual.mikrotik.com/assets/files/apa-1-46b4045123399ec6545e14f1fd6ce9a0.pdf"
@@ -376,19 +376,19 @@
    "wap-lr9g-kit.pdf": "https://manual.mikrotik.com/assets/files/wap-lr9g-kit-46c68ee366bf7ad6c33e4d51b7f68887.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-5ghz-routerboard-ax-series": {
-   "quick-guide-5ghz-routerboard-ax-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-5ghz-routerboard-ax-series-d1113abe22cd5188a615224be195f665.pdf"
+   "quick-guide-5ghz-routerboard-ax-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-5ghz-routerboard-ax-series-cba959d6de99cecd69176464b5ab8e61.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-atl-lte18-kit": {
-   "quick-guide-atl-lte18-kit.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-atl-lte18-kit-da11701c8c2c86098a17c8d6e4fa4231.pdf"
+   "quick-guide-atl-lte18-kit.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-atl-lte18-kit-b0caa4ded2d2b79374d756040c4ad712.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-audience-series": {
-   "quick-guide-audience-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-audience-series-63fd15ee52c8c915a640e41c96812661.pdf"
+   "quick-guide-audience-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-audience-series-b84ac2bcda96303a21016861ff6d7b72.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-cap-ax": {
-   "quick-guide-cap-ax.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-cap-ax-2989463d30031f7d0274058bb99f9067.pdf"
+   "quick-guide-cap-ax.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-cap-ax-2074679419b9d64179f6db3371a22256.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-cap-xl-ac": {
-   "quick-guide-cap-xl-ac.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-cap-xl-ac-d4d783dedc89b11fc63cf84688ce578b.pdf"
+   "quick-guide-cap-xl-ac.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-cap-xl-ac-9c89d35887bfdfeb60fcd634391bc880.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-ccr2004-16g-2s-plus-pc": {
    "quick-guide-ccr2004-16g-2s-plus-pc.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-ccr2004-16g-2s-plus-pc-828dd02f75a66052f531b7738d41a438.pdf"
@@ -412,16 +412,16 @@
    "quick-guide-chateau-5g-ax.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-chateau-5g-ax-4d8e546ed31325a00ad813a49ff1dedb.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-chateau-5g-r16": {
-   "quick-guide-chateau-5g-r16.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-chateau-5g-r16-3a3c70b1dad20a910cae0a555e1eb617.pdf"
+   "quick-guide-chateau-5g-r16.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-chateau-5g-r16-97621362ce0207f496a399d79b8065c7.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-chateau-5g": {
-   "quick-guide-chateau-5g.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-chateau-5g-6d0a3a7ed100ee317b39df34e14fd471.pdf"
+   "quick-guide-chateau-5g.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-chateau-5g-500cde568da5ca3f429e84ab98c2c0b2.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-chateau-lte18-ax": {
-   "quick-guide-chateau-lte18-ax.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-chateau-lte18-ax-f917899dc497eac32c1e6c353f2ca2f3.pdf"
+   "quick-guide-chateau-lte18-ax.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-chateau-lte18-ax-4e5d2f074dc5f32c3916807a19229abd.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-chateau-lte6-ax": {
-   "quick-guide-chateau-lte6-ax.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-chateau-lte6-ax-2a223452a1daef93e6934b0849c51df3.pdf"
+   "quick-guide-chateau-lte6-ax.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-chateau-lte6-ax-918fbf6888da0e0695966f174610e984.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-chateau-lte6-us-us-version": {
    "quick-guide-chateau-lte6-us-us-version.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-chateau-lte6-us-us-version-0f7539172fccd62a45059d7312f0dfd1.pdf"
@@ -481,10 +481,10 @@
    "quick-guide-css610-8p-2s-plus-out.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-css610-8p-2s-plus-out-95a2917af34a67ed063146681eacd908.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-cube-60g-series": {
-   "quick-guide-cube-60g-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-cube-60g-series-48edc8d04ead7a5b77de4c7a648e7bda.pdf"
+   "quick-guide-cube-60g-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-cube-60g-series-5d42edfdf494b7b876b01fbab805c43e.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-cube-60pro-series": {
-   "quick-guide-cube-60pro-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-cube-60pro-series-4f9e206cd2eeed68bef4bb00fca90fa8.pdf"
+   "quick-guide-cube-60pro-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-cube-60pro-series-fa673189b9ab15a9ae4b4ff49abca6e0.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-ftc11xg": {
    "quick-guide-ftc11xg.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-ftc11xg-9e66ad358e9408ada76d6545351c7944.pdf"
@@ -514,37 +514,37 @@
    "quick-guide-g1-m-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g1-m-series-74f39c1db494f1b934bbf56840f0e399.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g10a": {
-   "quick-guide-g10a.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g10a-7d45ff89202ec0bb1562d035a984da61.pdf"
+   "quick-guide-g10a.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g10a-45608bfec47be541f8f58694be6a68d9.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g10b": {
-   "quick-guide-g10b.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g10b-1daa7503fce2bd9d41581c506809031b.pdf"
+   "quick-guide-g10b.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g10b-c995211ea10f0f421688961ef6f6e826.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g11": {
-   "quick-guide-g11.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g11-a4d740309e182ba529b52b093c7c1000.pdf"
+   "quick-guide-g11.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g11-e976d5df427b9629cc39a459ddf89c56.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g12-a": {
-   "quick-guide-g12-a.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g12-a-6c49802713da26d17cdeea721cd52e24.pdf"
+   "quick-guide-g12-a.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g12-a-225b22d58e413e385dfa5e2c28e7ca2c.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g12-b": {
-   "quick-guide-g12-b.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g12-b-a36a2d2b63da41bcf9e641fea4a45473.pdf"
+   "quick-guide-g12-b.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g12-b-67344a30d8e3e9cb81dbdcea53edfcc7.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g14-a-hap-ac-lte6": {
-   "quick-guide-g14-a-hap-ac-lte6.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g14-a-hap-ac-lte6-a84998f7328c00e01ce80f6ad877cf11.pdf"
+   "quick-guide-g14-a-hap-ac-lte6.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g14-a-hap-ac-lte6-16ef35a66f9e71d32fd41b62a2234b6c.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g14-b-chateau-lte12": {
-   "quick-guide-g14-b-chateau-lte12.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g14-b-chateau-lte12-74d7f8da3b9853a713720208d881e9fb.pdf"
+   "quick-guide-g14-b-chateau-lte12.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g14-b-chateau-lte12-bafe4888df81042aaced736120a4bf7d.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g15": {
-   "quick-guide-g15.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g15-5c2db6b2685a81f7583aaa68e47780b9.pdf"
+   "quick-guide-g15.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g15-5539fd1eac78b38a0cddbbe48f04876e.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g16-a-lhgr-kit-series": {
-   "quick-guide-g16-a-lhgr-kit-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g16-a-lhgr-kit-series-166f6a28577a82f55f0c461b5cafb289.pdf"
+   "quick-guide-g16-a-lhgr-kit-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g16-a-lhgr-kit-series-4cd30bd2fdfc3168c45b2c183b0a76f1.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g16-b-sxtr-kit-series": {
-   "quick-guide-g16-b-sxtr-kit-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g16-b-sxtr-kit-series-15d90884e78d60cc67d837c266951456.pdf"
+   "quick-guide-g16-b-sxtr-kit-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g16-b-sxtr-kit-series-9dfcd33df91bf22ba9d352a3d7480f5e.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g17-a-wap-lr8-kit": {
-   "quick-guide-g17-a-wap-lr8-kit.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g17-a-wap-lr8-kit-c9b8e4252c55987e7087af27aa691f5f.pdf"
+   "quick-guide-g17-a-wap-lr8-kit.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g17-a-wap-lr8-kit-8e361d188c76a94838c38d0095a3691d.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g17-b-wap-lr9-kit": {
    "quick-guide-g17-b-wap-lr9-kit.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g17-b-wap-lr9-kit-c3a8576488afd518eec8737e6688a9c6.pdf"
@@ -553,154 +553,154 @@
    "quick-guide-g19-b-lr-mini-pcie-card.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g19-b-lr-mini-pcie-card-ddb4db5e4161a835a4ed054c1784d6c7.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g19-c-5ghz-mini-pcie-card": {
-   "quick-guide-g19-c-5ghz-mini-pcie-card.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g19-c-5ghz-mini-pcie-card-b98d4d7e7dcd3abfe6b101b9db14bd4f.pdf"
+   "quick-guide-g19-c-5ghz-mini-pcie-card.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g19-c-5ghz-mini-pcie-card-fe2522d9c13161855743f32ffd9253d9.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g19-d-2-4-ghz-mini-pcie": {
-   "quick-guide-g19-d-2-4-ghz-mini-pcie.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g19-d-2-4-ghz-mini-pcie-37709773895315d09112f3231bedc2fc.pdf"
+   "quick-guide-g19-d-2-4-ghz-mini-pcie.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g19-d-2-4-ghz-mini-pcie-1d94f895dff8249b954e77c2bd10c2ed.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g19-lte-mini-pcie-card": {
-   "quick-guide-g19-lte-mini-pcie-card.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g19-lte-mini-pcie-card-7cd091b93efa57921610c6094963a125.pdf"
+   "quick-guide-g19-lte-mini-pcie-card.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g19-lte-mini-pcie-card-bb5bcaca38d2c89ada104d25e0a3c887.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g2": {
    "quick-guide-g2.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g2-235a44f81b7dc29657cadceba06868d6.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g20-5ghz-routerboard-series": {
-   "quick-guide-g20-5ghz-routerboard-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g20-5ghz-routerboard-series-1da4fd728ca82eb1bc973e16d1df59ba.pdf"
+   "quick-guide-g20-5ghz-routerboard-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g20-5ghz-routerboard-series-154dd4ec0f767aa59d715271f3395cb0.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g3": {
-   "quick-guide-g3.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g3-ee5cce5a8262f92e68211cd0986676c8.pdf"
+   "quick-guide-g3.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g3-7621306af982cf7c07d933b6c18c89ee.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g4": {
-   "quick-guide-g4.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g4-bd7cf5d0c2d66afb0b3508a7bbf4b339.pdf"
+   "quick-guide-g4.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g4-9397b7c0de3ec58123d4442201f48858.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g5": {
-   "quick-guide-g5.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g5-e3c8f5894b9befc8f7731e5680f3a352.pdf"
+   "quick-guide-g5.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g5-230b46dbb3c5dd53f2fc4bc8ce59a7a6.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g6": {
-   "quick-guide-g6.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g6-2823f341ac7ca86288738f12bdd50576.pdf"
+   "quick-guide-g6.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g6-f0339cb91fc1be027c110af8e4b5599d.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g7-basebox-2": {
-   "quick-guide-g7-basebox-2.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g7-basebox-2-d7529699005578bc8927d41961654548.pdf"
+   "quick-guide-g7-basebox-2.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g7-basebox-2-f56a06cb0269bfeafc070e25c480b5ff.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g8-a-cube-lite60": {
-   "quick-guide-g8-a-cube-lite60.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g8-a-cube-lite60-7e4cac575f6fc00c3995fa105d2723b2.pdf"
+   "quick-guide-g8-a-cube-lite60.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g8-a-cube-lite60-e0fbcabb9e7778ab5bb653cb86cb6917.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g8-b-wap-60g-series": {
-   "quick-guide-g8-b-wap-60g-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g8-b-wap-60g-series-5d7ad46a8534e1b9f5ba0bc065179aa3.pdf"
+   "quick-guide-g8-b-wap-60g-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g8-b-wap-60g-series-ff1013a24e3c070d7e191248cce3b8ed.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g8-c-lhg-60g-series": {
-   "quick-guide-g8-c-lhg-60g-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g8-c-lhg-60g-series-bb9577d91b8039a184e391579f43eba4.pdf"
+   "quick-guide-g8-c-lhg-60g-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g8-c-lhg-60g-series-f95a3bdebe3fed80aa4bb3266db83d72.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g9-a": {
-   "quick-guide-g9-a.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g9-a-e72db1a89986db6ac41f34702aa8b6fa.pdf"
+   "quick-guide-g9-a.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g9-a-b7760d94250fe122115f6d8718592565.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g9-b": {
-   "quick-guide-g9-b.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g9-b-bfd6833b7a3edbd3dc6715b92eb7463a.pdf"
+   "quick-guide-g9-b.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g9-b-4ad9e5817b782cc77a1ebd85315a9187.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-gpen21": {
    "quick-guide-gpen21.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-gpen21-418227b34d91927e811de017a11d9cfd.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-groovea-52": {
-   "quick-guide-groovea-52.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-groovea-52-b1dc163ccffef58fe38967556ecdd86c.pdf"
+   "quick-guide-groovea-52.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-groovea-52-32a91d2b9bf39dfeba614140fc492ac9.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-hap-ac-3": {
-   "quick-guide-hap-ac-3.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-hap-ac-3-3f33d563fa17488241896d2776821286.pdf"
+   "quick-guide-hap-ac-3.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-hap-ac-3-2870224d03aed18a8de6da6d87a81200.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-hap-ac": {
-   "quick-guide-hap-ac.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-hap-ac-e49a9deab6ae1dc038136078464a0199.pdf"
+   "quick-guide-hap-ac.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-hap-ac-92c324127268c18eee9d330331cd9816.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-hap-ax-3": {
-   "quick-guide-hap-ax-3.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-hap-ax-3-d31c8b4e29ef3ac374a6fce3d6b1ea90.pdf"
+   "quick-guide-hap-ax-3.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-hap-ax-3-7a6f4144b260585ad216e041544ca65e.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-hap-ax-lite-lte6": {
-   "quick-guide-hap-ax-lite-lte6.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-hap-ax-lite-lte6-79b669864dce67e36380d6f99b138cc0.pdf"
+   "quick-guide-hap-ax-lite-lte6.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-hap-ax-lite-lte6-c4e7ac95c3057fae2c06668cd1bce200.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-hap-ax-lite": {
-   "quick-guide-hap-ax-lite.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-hap-ax-lite-5454c4321b1ef35cf2525c82b817f017.pdf"
+   "quick-guide-hap-ax-lite.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-hap-ax-lite-3e689dd23bbb686e7a900c807ba45b19.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-hap-ax": {
-   "quick-guide-hap-ax.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-hap-ax-fce8a409c3fd5103d7a97998afc2f0c7.pdf"
+   "quick-guide-hap-ax.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-hap-ax-2a0f64e29ade2d8a1b3b8e41e8ed40ac.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-hex": {
    "quick-guide-hex.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-hex-cef4bb5c1ca6e26b944426a5eee63018.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-knot-lr8-kit": {
-   "quick-guide-knot-lr8-kit.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-knot-lr8-kit-0b25dc8562d1ca48658d9644cc65b1b9.pdf"
+   "quick-guide-knot-lr8-kit.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-knot-lr8-kit-fc18234d46c306cd364dbc1cbe1bfdca.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-knot-lr9-kit": {
-   "quick-guide-knot-lr9-kit.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-knot-lr9-kit-6c6c99ba6fb13c21dd2bc345ec7d8276.pdf"
+   "quick-guide-knot-lr9-kit.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-knot-lr9-kit-c14be5303b3f5aac45832c2659ea873e.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-knot-r5": {
-   "quick-guide-knot-r5.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-knot-r5-2a5384cb7dafdf7cb439ed3af4bd97a0.pdf"
+   "quick-guide-knot-r5.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-knot-r5-10473e1035b695b0449460fc694a9380.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-l009uigs-2haxd-in": {
-   "quick-guide-l009uigs-2haxd-in.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-l009uigs-2haxd-in-abcfb49df2c502055fc8ca9344c732b1.pdf"
+   "quick-guide-l009uigs-2haxd-in.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-l009uigs-2haxd-in-daeb51c2e5f64e44dbbee26d26a13370.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-l009uigs-rm": {
    "quick-guide-l009uigs-rm.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-l009uigs-rm-83ac93cdca3bcae00184fdedce960d12.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-l23ugsr-5haxd2haxd": {
-   "quick-guide-l23ugsr-5haxd2haxd.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-l23ugsr-5haxd2haxd-656e173e300990e9d139d0cc8067ea3e.pdf"
+   "quick-guide-l23ugsr-5haxd2haxd.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-l23ugsr-5haxd2haxd-535f6ea2d3fa2630bdafd03f1703b84b.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-ldf-lte6-kit": {
-   "quick-guide-ldf-lte6-kit.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-ldf-lte6-kit-012e4599b9dad3b7630b6ed8faca61e3.pdf"
+   "quick-guide-ldf-lte6-kit.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-ldf-lte6-kit-a46ff58b9ed10bd84f062673b6da4dac.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-lhgg-lte6-kit": {
-   "quick-guide-lhgg-lte6-kit.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-lhgg-lte6-kit-62b2e37920706f85e926bb7b31e54285.pdf"
+   "quick-guide-lhgg-lte6-kit.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-lhgg-lte6-kit-710af0c7268160972de3657007a4c231.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-lhggm-and-eg18-ea": {
-   "quick-guide-lhggm-and-eg18-ea.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-lhggm-and-eg18-ea-5e1e42220db975784d4c21575ef78237.pdf"
+   "quick-guide-lhggm-and-eg18-ea.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-lhggm-and-eg18-ea-fe95f3e07116e5426ab5afcb27312088.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-ltap-lr8-lte-kit": {
-   "quick-guide-ltap-lr8-lte-kit.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-ltap-lr8-lte-kit-1ae35bafe9b99f9a1c974c0169aef963.pdf"
+   "quick-guide-ltap-lr8-lte-kit.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-ltap-lr8-lte-kit-f35b7b5e03277403f9de120c61d4cf7b.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-ltap-lr8-lte6-kit": {
-   "quick-guide-ltap-lr8-lte6-kit.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-ltap-lr8-lte6-kit-12df03edf87c33af15ea1049ac9b9282.pdf"
+   "quick-guide-ltap-lr8-lte6-kit.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-ltap-lr8-lte6-kit-18fc34ba5a5e03e1dc3521cf0bb65e87.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-ltap-lr9-lte-kit": {
    "quick-guide-ltap-lr9-lte-kit.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-ltap-lr9-lte-kit-4171e638a50636ebdf64676f64f1d0d3.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-ltap-series": {
-   "quick-guide-ltap-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-ltap-series-3c313436e9088f3906e93e1b47aa969f.pdf"
+   "quick-guide-ltap-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-ltap-series-6fb2c2f6f1bcd8d3781e19ab91c4f49a.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-mantbox-2-12s": {
-   "quick-guide-mantbox-2-12s.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-mantbox-2-12s-77720ebae068af125cd8bb9cbf75c19d.pdf"
+   "quick-guide-mantbox-2-12s.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-mantbox-2-12s-29d2b8dddf90a4911c1c57aa5d7010ca.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-mantbox-5-series": {
-   "quick-guide-mantbox-5-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-mantbox-5-series-8fb0268e956f5098acfabc45c02013b4.pdf"
+   "quick-guide-mantbox-5-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-mantbox-5-series-939e7e50b35ba4f45485401d081dce17.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-mantbox-52-15s": {
-   "quick-guide-mantbox-52-15s.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-mantbox-52-15s-15ae8c77cc3fcb1d37ac0e53c512af4b.pdf"
+   "quick-guide-mantbox-52-15s.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-mantbox-52-15s-101501310344cfce80922f0f2ec0a1d2.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-netbox-5": {
-   "quick-guide-netbox-5.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-netbox-5-a3bb07fc1fe854101037c67cdd19da7e.pdf"
+   "quick-guide-netbox-5.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-netbox-5-2dc4e3d7027d6b44734d9dfb7d372736.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-netfiber-9": {
    "quick-guide-netfiber-9.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-netfiber-9-04985394e7e049c6c4ca6f2a201a7b39.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-netmetal-5-series": {
-   "quick-guide-netmetal-5-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-netmetal-5-series-f01866eabe07eed0bba221fb75f042dd.pdf"
+   "quick-guide-netmetal-5-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-netmetal-5-series-5d4ac1086b157d7281887616fadca70f.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-netmetal-ac": {
-   "quick-guide-netmetal-ac.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-netmetal-ac-ee9681bb7674d951310fba212563bc0a.pdf"
+   "quick-guide-netmetal-ac.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-netmetal-ac-742b3bcdc227e1ec9f0317974f79b750.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-nray-series": {
-   "quick-guide-nray-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-nray-series-32b26c0a92785e82c3b73b0d54855ada.pdf"
+   "quick-guide-nray-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-nray-series-b2cfec11cb75b81d167a50d252917f3d.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-pwr-line-ap-series": {
-   "quick-guide-pwr-line-ap-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-pwr-line-ap-series-092080e05251527cd800ad6a008886ed.pdf"
+   "quick-guide-pwr-line-ap-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-pwr-line-ap-series-e33c9679cf7a6e8671158849c5417621.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-r11e-lr2": {
-   "quick-guide-r11e-lr2.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-r11e-lr2-5b88ed288b449fb9415d796e4c86b628.pdf"
+   "quick-guide-r11e-lr2.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-r11e-lr2-fe0ad98893e5c14e0cd794c9ec0dceb2.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-r11el-ec200a-eu": {
-   "quick-guide-r11el-ec200a-eu.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-r11el-ec200a-eu-9f7562a1085d06243ef2505321d318d6.pdf"
+   "quick-guide-r11el-ec200a-eu.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-r11el-ec200a-eu-faa1e2519775b1358a7bde12a028fac5.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-r11el-fg621-ea": {
-   "quick-guide-r11el-fg621-ea.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-r11el-fg621-ea-bc9f349439e29ed3564a1cbde475895f.pdf"
+   "quick-guide-r11el-fg621-ea.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-r11el-fg621-ea-7c0a44eaeb26a39a293d4c4e84a42c14.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-rb4011igs-plus-5hacq2hnd-in": {
-   "quick-guide-rb4011igs-plus-5hacq2hnd-in.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-rb4011igs-plus-5hacq2hnd-in-77d34419bda9dd11d020dcdb4d51a9bd.pdf"
+   "quick-guide-rb4011igs-plus-5hacq2hnd-in.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-rb4011igs-plus-5hacq2hnd-in-bfb33cc5a1baff4452e21152b3978f44.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-rb5009ug-plus-s-plus-in": {
    "quick-guide-rb5009ug-plus-s-plus-in.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-rb5009ug-plus-s-plus-in-7583aa77f85d6e8cab54bffef2fc51c9.pdf"
@@ -712,7 +712,7 @@
    "quick-guide-rb5009upr-plus-s-plus-out.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-rb5009upr-plus-s-plus-out-84e997f86c58f8b825f6ea3c83a3b235.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-rb912uag-2hpnd": {
-   "quick-guide-rb912uag-2hpnd.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-rb912uag-2hpnd-de90b785f807833a8b3a356a2a56d071.pdf"
+   "quick-guide-rb912uag-2hpnd.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-rb912uag-2hpnd-9d1d9ed7cc4aa51a4dc9287940141e9f.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-rb960pgs-pb-powerbox-pro": {
    "quick-guide-rb960pgs-pb-powerbox-pro.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-rb960pgs-pb-powerbox-pro-38d0afd2744cbc15cf682cf4a6226c87.pdf"
@@ -721,34 +721,34 @@
    "quick-guide-rbftc11.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-rbftc11-73e7727f88ebe9d756b103cc058b1167.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-rbmapl-2nd": {
-   "quick-guide-rbmapl-2nd.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-rbmapl-2nd-50acb94b23f22ebfc561f852c0ccc61d.pdf"
+   "quick-guide-rbmapl-2nd.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-rbmapl-2nd-b35b130c70f5f5f11f47e4c6bf43ddce.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-sxt-lte6-kit-us": {
    "quick-guide-sxt-lte6-kit-us.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-sxt-lte6-kit-us-409d7204feaca0c32e1365488c246a27.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-tg-bt5-in": {
-   "quick-guide-tg-bt5-in.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-tg-bt5-in-73ec36737245fa4be3514e21ad079c9b.pdf"
+   "quick-guide-tg-bt5-in.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-tg-bt5-in-376336cf02231600f5e6aaf59f5daaa4.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-tg-bt5-out": {
-   "quick-guide-tg-bt5-out.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-tg-bt5-out-dbf3a77b768c169f48dbe95794fd4d7e.pdf"
+   "quick-guide-tg-bt5-out.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-tg-bt5-out-fe777918e8ae00772341129933ee2252.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-wap-ac-series": {
-   "quick-guide-wap-ac-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-wap-ac-series-023e896c32eea5dd21146b9656a62232.pdf"
+   "quick-guide-wap-ac-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-wap-ac-series-91fc8a60a9e7228b976286bff58e1ad9.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-wap-lr2-kit": {
-   "quick-guide-wap-lr2-kit.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-wap-lr2-kit-38657ab89ee6026a0a7d925a4e701a53.pdf"
+   "quick-guide-wap-lr2-kit.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-wap-lr2-kit-45abe178b8e42992fdaedd38b7bcb45c.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-wap-r-ac-series": {
-   "quick-guide-wap-r-ac-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-wap-r-ac-series-5d7e4e68346d0e75fdc8d6b49fc51447.pdf"
+   "quick-guide-wap-r-ac-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-wap-r-ac-series-ceda3f3b8870cac6b4b27bfba90927b4.pdf"
   },
   "https://manual.mikrotik.com/hardware/safety-and-regulatory-information-wap-ax": {
-   "safety-and-regulatory-information-wap-ax.pdf": "https://manual.mikrotik.com/assets/files/safety-and-regulatory-information-wap-ax-1a7ab3de5b02d00755e6519453f8e1c5.pdf"
+   "safety-and-regulatory-information-wap-ax.pdf": "https://manual.mikrotik.com/assets/files/safety-and-regulatory-information-wap-ax-8e317cd4dd5ee39a88eea737b5ade87e.pdf"
   },
   "https://manual.mikrotik.com/hardware/safety-regulatory-information-chateau-2": {
-   "safety-regulatory-information-chateau-2.pdf": "https://manual.mikrotik.com/assets/files/safety-regulatory-information-chateau-2-9ba1804ef12efe9ba2686bba05fc8283.pdf"
+   "safety-regulatory-information-chateau-2.pdf": "https://manual.mikrotik.com/assets/files/safety-regulatory-information-chateau-2-9064a1ccb60eb8edc5ed782aa74581f7.pdf"
   },
   "https://manual.mikrotik.com/hardware/safety-regulatory-information-chateau": {
-   "safety-regulatory-information-chateau.pdf": "https://manual.mikrotik.com/assets/files/safety-regulatory-information-chateau-d78e6393710d9e270db9e4ba05b69559.pdf"
+   "safety-regulatory-information-chateau.pdf": "https://manual.mikrotik.com/assets/files/safety-regulatory-information-chateau-1727d4257fe63b9c20b514f3bf443693.pdf"
   },
   "https://manual.mikrotik.com/hardware/safety-regulatory-information-crs326-4c": {
    "safety-regulatory-information-crs326-4c.pdf": "https://manual.mikrotik.com/assets/files/safety-regulatory-information-crs326-4c-f54844d09ad93582767fb9ea6d69077e.pdf"
@@ -760,25 +760,25 @@
    "safety-regulatory-information-css326.pdf": "https://manual.mikrotik.com/assets/files/safety-regulatory-information-css326-fee4d0feeba3de7c3e8ebc8f4059cef2.pdf"
   },
   "https://manual.mikrotik.com/hardware/safety-regulatory-information-lhgg-lte6": {
-   "safety-regulatory-information-lhgg-lte6.pdf": "https://manual.mikrotik.com/assets/files/safety-regulatory-information-lhgg-lte6-e9cb51eca4ea390d2b7c6b1798f18030.pdf"
+   "safety-regulatory-information-lhgg-lte6.pdf": "https://manual.mikrotik.com/assets/files/safety-regulatory-information-lhgg-lte6-0a5d8594b543df72ebb110ab25941f1c.pdf"
   },
   "https://manual.mikrotik.com/hardware/safety-regulatory-information-ltap-lte6": {
-   "safety-regulatory-information-ltap-lte6.pdf": "https://manual.mikrotik.com/assets/files/safety-regulatory-information-ltap-lte6-988038a507bdc0f7577d5a02d75bb74a.pdf"
+   "safety-regulatory-information-ltap-lte6.pdf": "https://manual.mikrotik.com/assets/files/safety-regulatory-information-ltap-lte6-cb013150f26cfa00748e4ec11f384792.pdf"
   },
   "https://manual.mikrotik.com/hardware/safety-regulatory-information-mantbox": {
-   "safety-regulatory-information-mantbox.pdf": "https://manual.mikrotik.com/assets/files/safety-regulatory-information-mantbox-37206801dd5475b66bab20e9f10ddc14.pdf"
+   "safety-regulatory-information-mantbox.pdf": "https://manual.mikrotik.com/assets/files/safety-regulatory-information-mantbox-ef206c4a02a2d4191af5c915c007480f.pdf"
   },
   "https://manual.mikrotik.com/hardware/safety-regulatory-information-netbox-5": {
-   "safety-regulatory-information-netbox-5.pdf": "https://manual.mikrotik.com/assets/files/safety-regulatory-information-netbox-5-a59788da51e6ea6a003979d8a28b1c30.pdf"
+   "safety-regulatory-information-netbox-5.pdf": "https://manual.mikrotik.com/assets/files/safety-regulatory-information-netbox-5-d90f38f63d17302d653daa08b5e17061.pdf"
   },
   "https://manual.mikrotik.com/hardware/safety-regulatory-information-netmetal": {
-   "safety-regulatory-information-netmetal.pdf": "https://manual.mikrotik.com/assets/files/safety-regulatory-information-netmetal-40dd181879646d5b8f3317723967ff0f.pdf"
+   "safety-regulatory-information-netmetal.pdf": "https://manual.mikrotik.com/assets/files/safety-regulatory-information-netmetal-8a0a80c4349dcc4943415a793826e582.pdf"
   },
   "https://manual.mikrotik.com/hardware/safety-regulatory-information-sxtr": {
-   "safety-regulatory-information-sxtr.pdf": "https://manual.mikrotik.com/assets/files/safety-regulatory-information-sxtr-9dcd93c9dfcee86db04243c3b058062e.pdf"
+   "safety-regulatory-information-sxtr.pdf": "https://manual.mikrotik.com/assets/files/safety-regulatory-information-sxtr-d3aee6788b996a9db979d2fcc15b5796.pdf"
   },
   "https://manual.mikrotik.com/hardware/safety-regulatory-information-wap-lte": {
-   "safety-regulatory-information-wap-lte.pdf": "https://manual.mikrotik.com/assets/files/safety-regulatory-information-wap-lte-53adb86b36fd38271c2b3758bfe586ac.pdf"
+   "safety-regulatory-information-wap-lte.pdf": "https://manual.mikrotik.com/assets/files/safety-regulatory-information-wap-lte-6c02994915e0aac361e624bb042862e9.pdf"
   }
  }
 }

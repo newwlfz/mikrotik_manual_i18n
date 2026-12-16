@@ -7,7 +7,7 @@ tags:
   - 'mqtt'
   - 'container'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-mosquitto-mqtt-server
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 ## Introduction

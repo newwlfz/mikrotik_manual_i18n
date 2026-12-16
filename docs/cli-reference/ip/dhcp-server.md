@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/dhcp-server"
 title: "dhcp-server"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

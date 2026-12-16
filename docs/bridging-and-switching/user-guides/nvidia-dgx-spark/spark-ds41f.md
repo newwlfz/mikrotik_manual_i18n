@@ -6,7 +6,7 @@ description: 'Run DeepSeek V4.1 Flash faster on four NVIDIA DGX Spark units conn
 tags:
   - 'roce'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/spark-ds41f
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 [spark-ds41f](https://github.com/christopherowen/spark-ds41f) is an open-source project that tunes vLLM for DeepSeek V4.1 Flash on DGX Spark units: its own GPU kernels, larger prompt batches, and an RDMA data exchange over both interfaces of each unit's port. On the same four units and switches, it reads long prompts 2.5 to 3 times faster than the server of the [DeepSeek V4.1 Flash walkthrough](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash) and generates text about a fifth faster. It suits a team that wants the most from its units and accepts a more complex setup:

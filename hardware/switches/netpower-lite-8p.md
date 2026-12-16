@@ -2,7 +2,7 @@
 title: "netPower Lite 8P"
 slug: /netpower-lite-8p
 source: https://manual.mikrotik.com/hardware/netpower-lite-8p
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
 ![netPower Lite 8P](/img/78d237825e3be227.jpg)

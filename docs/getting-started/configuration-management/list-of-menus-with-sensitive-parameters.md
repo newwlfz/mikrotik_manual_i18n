@@ -8,7 +8,7 @@ tags:
   - 'passwords'
   - 'secrets'
 source: https://manual.mikrotik.com/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 Sensitive parameters are passwords, pre-shared keys, private keys and other secrets. RouterOS leaves
@@ -99,6 +99,7 @@ that describes the menu.
 | `/ip/smb/users` | password | [SMB](/docs/storage/smb) |
 | `/ip/socks/users` | password | [SOCKS](/docs/network-management/socks) |
 | `/ip/ssh` | passphrase of the `export-host-key` and `import-host-key` commands | [Server host key](/docs/management-tools/ssh#server-host-key) |
+| `/mpls/ldp` | tcp-md5-key | [`/mpls/ldp`](/docs/cli-reference/mpls/ldp) |
 | `/mpls/ldp/neighbor` | tcp-md5-key | [`/mpls/ldp/neighbor`](/docs/cli-reference/mpls/ldp/neighbor) |
 | `/password` | old-password, new-password, confirm-new-password | [Change a password](/docs/authentication-authorization-accounting/user#change-a-password) |
 | `/ppp/l2tp-secret` | secret | [`/ppp/l2tp-secret`](/docs/cli-reference/ppp/l2tp-secret) |

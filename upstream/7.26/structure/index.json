@@ -1,13 +1,13 @@
 {
   "schema": 2,
   "version": "7.26",
-  "generated_at": "2026-12-16T07:12:03.135Z",
+  "generated_at": "2026-12-16T14:01:38.678Z",
   "source_manifest": "upstream/7.26/manifest.json",
   "totals": {
     "pages": 1513,
-    "tables": 502,
+    "tables": 504,
     "cells": 249,
-    "flagged": 26,
+    "flagged": 28,
     "failed": 0
   },
   "pages": [
@@ -503,8 +503,8 @@
     },
     {
       "local_path": "bridging-and-switching/l3-hardware-offloading.md",
-      "md_sha256": "a87f4e7e39836911d7b1255b076f4968565c8eed09898a7c2992285dfe4f31fa",
-      "html_sha256": "8f6cf993b66203abe8d1c9df3c5b533ae74065a86a1cbd2f4b069d385ec0ff32",
+      "md_sha256": "40b8fde4a6b1425834f6860616aacb48db83ca4f9dd2d895d49cc4015065ee91",
+      "html_sha256": "07a36b8e06b2b97de67a67be2cde414087817393803a87913b29e73270a05813",
       "body": {
         "html": {
           "lists": 10,
@@ -3639,8 +3639,8 @@
     },
     {
       "local_path": "cli-reference/certificate.md",
-      "md_sha256": "7e24d5ce2fbb6a81a1fbe18ee2e86fce6225c3e2ed599f9faabb451d3d1ca3b3",
-      "html_sha256": "dfc49db0cedc4cfdb931ff2b50ea0571f93b12d2a96d53f6f89c4e3dea89f99b",
+      "md_sha256": "f2add632a8ddb926cd699ec0c9e5279fefeacbce7881f43db50ffc3dfbe80e18",
+      "html_sha256": "b62401e628fb4053bf9ea40b62001da218eda06dad903f08b46aa7e2e27262e8",
       "body": {
         "html": {
           "lists": 0,
@@ -3835,8 +3835,8 @@
     },
     {
       "local_path": "cli-reference/certificate/builtin.md",
-      "md_sha256": "c30036eb0a0cfdf3c3070dd91dfd62233dd0b77c7f8dbf4f416a0410c6e13a7d",
-      "html_sha256": "e2be010d30f6a8a233633be38e4ecb6aa79b1ed4af6abe7e0191d020d33a61e8",
+      "md_sha256": "d4f1325cc9ff2c645aee4e62c439a99da4d963a00cc041e3e651152e91adb122",
+      "html_sha256": "63eb4369884e6e382a90eeadcf2852e97958d864e48fb2d6b59274a69419fab0",
       "body": {
         "html": {
           "lists": 0,
@@ -20446,8 +20446,8 @@
     },
     {
       "local_path": "cli-reference/interface/wifi/configuration.md",
-      "md_sha256": "f5a41ca677cd31a3597fe82e06aa3213a1bddb419bc4e2a75f681381ee6f3aff",
-      "html_sha256": "99a9cd61d9669d5a87ec3b7e4a1ff1575a029687fee95f2238c392668b717084",
+      "md_sha256": "9a5975f7f138f9fcec924ecda652bd253b5260d1c04d4ed521197fd089333887",
+      "html_sha256": "0b26a51b2ba1f492e99d58f57750ca710af59772f0d012b5501392f2c52f15be",
       "body": {
         "html": {
           "lists": 0,
@@ -20460,8 +20460,8 @@
           "wideTables": 0
         },
         "md": {
-          "lists": 15,
-          "listItems": 15,
+          "lists": 26,
+          "listItems": 26,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -34313,8 +34313,8 @@
     },
     {
       "local_path": "cli-reference/ip/settings.md",
-      "md_sha256": "4b71833ceab264b18eae713b97cfc13c52b0313d0aac2af625ed8d8da038e929",
-      "html_sha256": "c5dff048c8fbf980659f299614a9bd73ff3f259a32cf57c48c7f54e31261a48a",
+      "md_sha256": "a3fd5369fc80df834384622c8794e89fd9e47a3a418916933323dab1e4567ff5",
+      "html_sha256": "718640110ef563d096189e96f6a87838bf5a28ca26762d16b6d71ba0823c122b",
       "body": {
         "html": {
           "lists": 0,
@@ -37351,8 +37351,8 @@
     },
     {
       "local_path": "cli-reference/ipv6/settings.md",
-      "md_sha256": "ef84c70f072cfe879067da9e7add0d05235060bc72ecf29850d4899d3775b05c",
-      "html_sha256": "66e7393aa90dbf15d71710ee464f32ea3cf62617efbb585c40c3294a3e72831f",
+      "md_sha256": "eaeba17a7bc93b8edfbc6d2a79bb943ece6d363db286894cc887798ca42cf366",
+      "html_sha256": "e1c0a993f8861f2a74ffa6a1cb74565c7ec932ab61b80b0f7efee37db88a6fb9",
       "body": {
         "html": {
           "lists": 0,
@@ -38086,8 +38086,8 @@
     },
     {
       "local_path": "cli-reference/mpls/ldp.md",
-      "md_sha256": "cd197b9ec9d944de1206916ce30e99e7d8f619f42557523c87953e8839e33f3a",
-      "html_sha256": "e5c59bf40f2e19a632fd021447db64f6a8c4516f10b4e6d0f9bbdfaba73b795a",
+      "md_sha256": "331add241b7fdc3fcef70350494b12bf121a79b56ee87af6808341cf65b5268d",
+      "html_sha256": "60d1579a598c0feeb0bc12c78341034d998e13e2a49df458df2c9c32d9f1a7f7",
       "body": {
         "html": {
           "lists": 0,
@@ -38331,8 +38331,8 @@
     },
     {
       "local_path": "cli-reference/mpls/ldp/neighbor.md",
-      "md_sha256": "42a22def5ebc50f62567bf455b6b1cbc0b7a8d84dd6592ece8dc64e53b84b2e1",
-      "html_sha256": "3cac4043a80d4e77988849211781b431161ffd3054b001387c587bae103311ce",
+      "md_sha256": "f4b88180820ad1f76770bb13393b84e33164b66d146d42c3a59f8f533c9b070e",
+      "html_sha256": "4b79a89e2784b68db2713ac3aa4b1b692567a1fbc2f5ec983c36e4ceeac3d9b7",
       "body": {
         "html": {
           "lists": 0,
@@ -41173,8 +41173,8 @@
     },
     {
       "local_path": "cli-reference/routing/bgp/session.md",
-      "md_sha256": "d388a527c0229658ec9a981c910730732ecbcabeb2538613506e7a1f5e340274",
-      "html_sha256": "e79c841d93915041014fea06c2e3061f3391ee5b9e446a53822859b99d5e49c0",
+      "md_sha256": "1b2af7da0dbd1f11ae74d703fae3ad9790436a5a2861fadb96038bb610f8a6fe",
+      "html_sha256": "73017b71496c81001810a5c44a3f9c0777be9601b07737ed9a405c621e23cd5a",
       "body": {
         "html": {
           "lists": 0,
@@ -44407,8 +44407,8 @@
     },
     {
       "local_path": "cli-reference/routing/settings.md",
-      "md_sha256": "4fa511ef4534787b44f6b74871552ff4ddf6dbb402a82172d811e10b48e69a2e",
-      "html_sha256": "212b8da57e882e1d08a6083ec6d29a81ff913d2c04c59216c20e55fb3882a89e",
+      "md_sha256": "0becf76d52e998a44d6bfaf556cbd3818f8adabdb56f1dcee865b1f88e1f2cc6",
+      "html_sha256": "d02f919496189626072a361e9b0aec8dc9311bfced46457876e9b4397d68a8d4",
       "body": {
         "html": {
           "lists": 0,
@@ -53276,8 +53276,8 @@
     },
     {
       "local_path": "cli-reference/tool/snmp-get.md",
-      "md_sha256": "c19a0c711c0168051cef824cc45ce500d064139d05532691acdf8782778d54ef",
-      "html_sha256": "8116cf4c4e1163208c13e0dc4d5856b60ee63592f0c0536e639690f8d95aec59",
+      "md_sha256": "04dae20d9f18719bc7dbdbb178eb1dab8ffeb7a536e33e95ca62160e410fc127",
+      "html_sha256": "ebc422eb3146fbd5e01e307caa3ae190b5ce79a5a8b3299a53549b72940a21cb",
       "body": {
         "html": {
           "lists": 0,
@@ -53325,8 +53325,8 @@
     },
     {
       "local_path": "cli-reference/tool/snmp-walk.md",
-      "md_sha256": "72d834bf5e72c8b41400b8c71600c2b9369166432b34f36e28fe08773a8f0658",
-      "html_sha256": "ee08fe040ed632df87d8d0909e8143c849739020db99a92b042891e674a4166b",
+      "md_sha256": "c771c87cad6c31c1f83665bfb97437f1d5ed6a1f3ae7a291367decd6fe69cc29",
+      "html_sha256": "903a525dc598f1b2fa7aa268eeccb4e28efcbf63ead5c295d16e0ea97507ef70",
       "body": {
         "html": {
           "lists": 0,
@@ -59392,8 +59392,8 @@
     },
     {
       "local_path": "firewall-and-quality-of-service/packet-flow-in-routeros.md",
-      "md_sha256": "4508d00c25b770deba2e4081baa5c3d57a849ac76480bd957397382de9c6c4f7",
-      "html_sha256": "291e8ce76d470737985db120e32473004e74242b376c6bbef50f6f988706db5b",
+      "md_sha256": "243f888d4e3181da6b8544ea414c8b7a0bb7f727b9347bb9f209dd72206a3fc1",
+      "html_sha256": "1a21c6eb9394ff9bcba3b941cb9ae264498e28b5df2db89073a97ffe7020e8a7",
       "body": {
         "html": {
           "lists": 36,
@@ -60715,8 +60715,8 @@
     },
     {
       "local_path": "getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
-      "md_sha256": "78c5ccbbb4fab3788cfe1e00229a00ab79a09838d7c6cb064e28593adc059dd3",
-      "html_sha256": "c141c98224c2f3e9702c633f18d44bd2fd4ee443378ac0e7898a6d58941bb184",
+      "md_sha256": "47d57163ac3a21af43eaae1994e899819489406100f98ed3d0b776b534aec9d8",
+      "html_sha256": "c520bbe2e911f5d300f8bf56a50808e353f556fc2aff85a12f9346d706489948",
       "body": {
         "html": {
           "lists": 1,
@@ -63342,8 +63342,8 @@
     },
     {
       "local_path": "high-availability-solutions/load-balancing/failover-wan-backup.md",
-      "md_sha256": "a79cc247529466796d94604f970aac70e19bfa4767e0fc8d4e65688f92ca09d0",
-      "html_sha256": "9c44e4bc923f850781ae03da689cdb4ebdad62fdb6e8cf8de2f6685813a48b85",
+      "md_sha256": "2eb580c34b54e3aa08959b1f0d5f32e112f42414aaf424ca676f4b1fe8351e1f",
+      "html_sha256": "bd1a39c7ae7049b16567355552d70c67dbafcf68bcfb05de612c8d4e6ebb58d1",
       "body": {
         "html": {
           "lists": 3,
@@ -63352,7 +63352,7 @@
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 24,
+          "code": 26,
           "wideTables": 0
         },
         "md": {
@@ -68967,20 +68967,30 @@
     },
     {
       "local_path": "system-information-and-utilities/precision-time-protocol.md",
-      "md_sha256": "8816fabdf77e0f5c83b8b472e13465b9b287f69b39498870014c5dfdc1d65cfb",
-      "html_sha256": "4d73a57898d60d241c0452560f3b42995286973b7b73c8ddadf81be95c09ddd9",
+      "md_sha256": "09dd6e3a288845f49f06246bde00179ede7fcfd7ac2de1576841560f8e0520f0",
+      "html_sha256": "3580f835d17add7e4c947ac3faba2d2fcbdfe04f6625d45c2e49edf7774838c1",
       "body": {
         "html": {
-          "lists": 5,
-          "listItems": 23,
+          "lists": 7,
+          "listItems": 35,
           "br": 0,
           "details": 0,
-          "tables": 4,
+          "tables": 6,
           "sup": 0,
-          "code": 90,
+          "code": 100,
           "wideTables": 0
         },
         "md": {
+          "lists": 35,
+          "listItems": 35,
+          "br": 0,
+          "details": 0,
+          "tables": 6,
+          "sup": 0,
+          "code": 0,
+          "wideTables": 0
+        },
+        "local": {
           "lists": 23,
           "listItems": 23,
           "br": 0,
@@ -68990,30 +69000,20 @@
           "code": 0,
           "wideTables": 0
         },
-        "local": {
-          "lists": 24,
-          "listItems": 24,
-          "br": 0,
-          "details": 0,
-          "tables": 1,
-          "sup": 0,
-          "code": 0,
-          "wideTables": 0
-        },
         "flags": {
           "listItems": [
-            23,
-            24
+            35,
+            23
           ],
           "tables": [
-            4,
-            1
+            6,
+            4
           ]
         }
       },
-      "tables": 4,
-      "mdTables": 4,
-      "htmlTables": 4,
+      "tables": 6,
+      "mdTables": 6,
+      "htmlTables": 6,
       "wide": {
         "md": 0,
         "html": 0,
@@ -69022,12 +69022,12 @@
       "unaligned": 0,
       "flags": {
         "listItems": [
-          23,
-          24
+          35,
+          23
         ],
         "tables": [
-          4,
-          1
+          6,
+          4
         ]
       },
       "cache": "upstream/7.26/structure/pages/system-information-and-utilities/precision-time-protocol.md.json"
@@ -69426,12 +69426,12 @@
     },
     {
       "local_path": "user-guides/routing-and-networking-protocols/mpls.md",
-      "md_sha256": "427239bea4f78d50c6658290fbe0c76b691042aa2d924320df408f28cd77ef4b",
-      "html_sha256": "c8002fc863dfa3f516d56fd70193a7a4e116c6d16e2d4faf6b717b51a4ca03c9",
+      "md_sha256": "a5b15e6c019f8e8fe40fb4f19811cdba3b84c443a48dd6d9321f845810619374",
+      "html_sha256": "5484e8a47877a133a0dbbfe0ec8d0a05dd52ca968c13508e67ad4ab6335e27aa",
       "body": {
         "html": {
           "lists": 7,
-          "listItems": 37,
+          "listItems": 38,
           "br": 0,
           "details": 0,
           "tables": 1,
@@ -69440,8 +69440,8 @@
           "wideTables": 0
         },
         "md": {
-          "lists": 37,
-          "listItems": 37,
+          "lists": 38,
+          "listItems": 38,
           "br": 0,
           "details": 0,
           "tables": 1,
@@ -69459,7 +69459,12 @@
           "code": 0,
           "wideTables": 0
         },
-        "flags": {}
+        "flags": {
+          "listItems": [
+            38,
+            37
+          ]
+        }
       },
       "tables": 1,
       "mdTables": 1,
@@ -69470,7 +69475,12 @@
         "local": 0
       },
       "unaligned": 0,
-      "flags": {},
+      "flags": {
+        "listItems": [
+          38,
+          37
+        ]
+      },
       "cache": "upstream/7.26/structure/pages/user-guides/routing-and-networking-protocols/mpls.md.json"
     },
     {
@@ -69524,8 +69534,8 @@
     },
     {
       "local_path": "user-guides/routing-and-networking-protocols/mpls/ldp.md",
-      "md_sha256": "51dc8e3b2dc822a79fe545223c69cbb775076dd98bf3b64ea503a36c78281c38",
-      "html_sha256": "6bb66432f1cd862ce82f00a729a41e4cbccc0d8f01c02e987d59141a163412d0",
+      "md_sha256": "cecc95cb002a36055e51285fe0dfd458b62bea4db966b4b2ce16b21733622d8e",
+      "html_sha256": "34c5810863533796ed7a0723ba6687282624b47ee7b0c6a4425ca5a154cf7b49",
       "body": {
         "html": {
           "lists": 13,
@@ -69534,7 +69544,7 @@
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 34,
+          "code": 42,
           "wideTables": 0
         },
         "md": {
@@ -70073,8 +70083,8 @@
     },
     {
       "local_path": "user-guides/routing-and-networking-protocols/routing-decision.md",
-      "md_sha256": "61ea59deb6750c74b5fcc1ff1d90d1cc5f9f8d362cb1fbb7926c5015bf93a555",
-      "html_sha256": "f3a6201657c2ccbda93265ecf14ef2a0c895c36c364b1ae7bd85a546cf9766d9",
+      "md_sha256": "aa2c32e25f642c96b6d860058953a44d139327352972e940de572ac8ed7a373c",
+      "html_sha256": "f1bb7fb417fb04d7fc35a23c4936643e11ed8f8d7a9ae39bb023b0e4dc68211a",
       "body": {
         "html": {
           "lists": 12,
@@ -70573,22 +70583,22 @@
     },
     {
       "local_path": "user-guides/routing-and-networking-protocols/unicast/evpn.md",
-      "md_sha256": "084b3fa5c8db73030af19f031cd080cc9aecd3635830e42b9251c299a81ec75a",
-      "html_sha256": "d0be1460ca02bc86957570fde9db4abd2187bdb3345ffb4d60d3d44628fdd3e1",
+      "md_sha256": "220523acd46e202d6d36beba0cfa2852460c92ac93a9c4c031e9933df35814c7",
+      "html_sha256": "582d8beda25c03db03d0b79cfd279e16734429975f6951eb25145c66a5acfa86",
       "body": {
         "html": {
           "lists": 6,
-          "listItems": 29,
+          "listItems": 27,
           "br": 0,
           "details": 0,
           "tables": 1,
           "sup": 0,
-          "code": 84,
+          "code": 87,
           "wideTables": 0
         },
         "md": {
-          "lists": 29,
-          "listItems": 29,
+          "lists": 27,
+          "listItems": 27,
           "br": 0,
           "details": 0,
           "tables": 1,
@@ -70606,7 +70616,12 @@
           "code": 0,
           "wideTables": 0
         },
-        "flags": {}
+        "flags": {
+          "listItems": [
+            27,
+            29
+          ]
+        }
       },
       "tables": 1,
       "mdTables": 1,
@@ -70617,7 +70632,12 @@
         "local": 0
       },
       "unaligned": 0,
-      "flags": {},
+      "flags": {
+        "listItems": [
+          27,
+          29
+        ]
+      },
       "cache": "upstream/7.26/structure/pages/user-guides/routing-and-networking-protocols/unicast/evpn.md.json"
     },
     {

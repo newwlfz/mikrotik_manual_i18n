@@ -7,7 +7,7 @@ tags:
   - 'api'
   - 'management'
 source: https://manual.mikrotik.com/docs/developer-guides/api/python3-example
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 A simple Python3 API client.

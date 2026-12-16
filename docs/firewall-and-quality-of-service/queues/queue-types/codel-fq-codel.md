@@ -9,7 +9,7 @@ tags:
   - 'queues'
   - 'queue-types'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 Controlled Delay (CoDel) controls the time that packets wait in the queue, not the number of packets in it. When packets wait longer than the target time for a whole interval, CoDel starts to drop packets. The senders then slow down and the queue gets shorter.

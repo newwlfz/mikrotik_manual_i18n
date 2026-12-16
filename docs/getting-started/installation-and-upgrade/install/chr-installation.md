@@ -6,7 +6,7 @@ tags:
   - 'chr'
   - 'virtualization'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 Cloud Hosted Router (CHR) is the edition of RouterOS that runs as a virtual machine or a cloud

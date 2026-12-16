@@ -7,7 +7,7 @@ tags:
   - 'mtu'
   - 'l2mtu'
 source: https://manual.mikrotik.com/docs/hardware/mtu-in-routeros
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 ## Introduction

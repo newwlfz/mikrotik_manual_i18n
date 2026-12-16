@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/routing/bgp/session"
 title: "session"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/bgp/session
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------
@@ -52,7 +52,7 @@ BGP sessions: read-only state of each session, already established, not yet conn
 <ArgTableRow arg="local.afi" typ="ubit (ip, ipv6, l2vpn, l2vpn-cisco, vpnv4, vpnv6, evpn)">Address families the router announced for the session.</ArgTableRow>
 <ArgTableRow arg="local.messages" typ="num">Number of BGP messages sent to the peer.</ArgTableRow>
 <ArgTableRow arg="local.bytes" typ="num">Total number of bytes sent to the peer.</ArgTableRow>
-<ArgTableRow arg="local.eor" typ="ubit (ip, ipv6, l2vpn, l2vpn-cisco, vpnv4)"></ArgTableRow>
+<ArgTableRow arg="local.eor" typ="ubit (ip, ipv6, l2vpn, l2vpn-cisco, vpnv4, vpnv6, evpn)"></ArgTableRow>
 <ArgTableRow arg="output.affinity" typ="enum (main | alone | remote-as | instance | afi | vrf | input)"></ArgTableRow>
 <ArgTableRow arg="output.procid" typ="num"></ArgTableRow>
 <ArgTableRow arg="output.filter-select" typ="enum"></ArgTableRow>

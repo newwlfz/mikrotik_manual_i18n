@@ -2,10 +2,10 @@
 title: "Quick Guide - R11eL-FG621-EA"
 slug: /quick-guide-r11el-fg621-ea
 source: https://manual.mikrotik.com/hardware/quick-guide-r11el-fg621-ea
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
-This guide can be downloaded as a <a href="/assets/files/quick-guide-r11el-fg621-ea-bc9f349439e29ed3564a1cbde475895f.pdf" target="_blank" rel="noopener">PDF file</a>.
+This guide can be downloaded as a <a href="/assets/files/quick-guide-r11el-fg621-ea-7c0a44eaeb26a39a293d4c4e84a42c14.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 ![MikroTik logo](/img/006ed1efb541aebe.png)
 
@@ -722,7 +722,7 @@ Deze beknopte handleiding heeft betrekking op model: R11eL-FG621-EA.
 - We kunnen niet garanderen dat er geen ongelukken of schade zullen optreden als gevolg van oneigenlijk gebruik van het apparaat. Gebruik dit product met zorg en werk op eigen risico!
 - Om milieuverontreiniging te voorkomen, dient u het apparaat van het huisvuil te scheiden en op een veilige manier af te voeren, bijvoorbeeld in daarvoor bestemde ruimtes. Zorg dat u vertrouwd raakt met de procedures voor het correct vervoeren van de apparatuur naar aangewezen inzamelpunten in uw omgeving.
 
-**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op niet meer dan 20 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
+**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op meer dan 20 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
 
 Fabrikant: Mikrotikls SIA, Unijas 2, Riga, Letland, LV1039.
 

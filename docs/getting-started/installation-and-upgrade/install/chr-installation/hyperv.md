@@ -7,7 +7,7 @@ tags:
   - 'chr'
   - 'hyper-v'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/hyperv
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 Create the virtual machine as described in [CHR: Installation](/docs/getting-started/installation-and-upgrade/install/chr-installation), with the VHDX image from the

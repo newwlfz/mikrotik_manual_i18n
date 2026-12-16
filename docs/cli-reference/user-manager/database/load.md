@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/user-manager/database/load"
 sidebar_position: 1
 title: "load"
 source: https://manual.mikrotik.com/docs/cli-reference/user-manager/database/load
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

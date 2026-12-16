@@ -2,10 +2,10 @@
 title: "Quick Guide - hAP ax lite"
 slug: /quick-guide-hap-ax-lite
 source: https://manual.mikrotik.com/hardware/quick-guide-hap-ax-lite
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
-This guide can be downloaded as a <a href="/assets/files/quick-guide-hap-ax-lite-5454c4321b1ef35cf2525c82b817f017.pdf" target="_blank" rel="noopener">PDF file</a>.
+This guide can be downloaded as a <a href="/assets/files/quick-guide-hap-ax-lite-3e689dd23bbb686e7a900c807ba45b19.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 ![MikroTik logo](/img/006ed1efb541aebe.png)
 
@@ -987,7 +987,7 @@ Deze snelgids behandelt het model: L41G-2axD.
 - Mocht er een apparaatstoring optreden, koppel deze dan los van de stroomvoorziening. De snelste manier om dit te doen is door de voedingsadapter uit het stopcontact te halen.
 - De adapter moet dichtbij de apparatuur worden geïnstalleerd en moet gemakkelijk toegankelijk zijn.
 
-**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op niet meer dan 20 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
+**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op meer dan 20 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
 
 Fabrikant: Mikrotikls SIA, Unijas 2, Riga, Letland, LV1039.
 

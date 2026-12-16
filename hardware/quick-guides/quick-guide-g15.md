@@ -2,10 +2,10 @@
 title: "Quick Guide G15"
 slug: /quick-guide-g15
 source: https://manual.mikrotik.com/hardware/quick-guide-g15
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
-This guide can be downloaded as a <a href="/assets/files/quick-guide-g15-5c2db6b2685a81f7583aaa68e47780b9.pdf" target="_blank" rel="noopener">PDF file</a>.
+This guide can be downloaded as a <a href="/assets/files/quick-guide-g15-5539fd1eac78b38a0cddbbe48f04876e.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 **Models: RB912R-2nD-LTm (LtAP mini), RB912R-2nD-LTm&R11e-4G (LtAP mini 4G kit), RB912R-2nD-LTm&R11e-LTE (LtAP mini LTE kit), RB912R-2nD-LTm&R11e-LTE-US (LtAP mini LTE kit-US), RBwAPR-2nD (wAP R), RBwAPR-2nD&R11e-LTE (wAP LTE kit), RBwAPR-2nD&R11e-LTE-US (wAP LTE kit US), RBwAPR-2nD&R11e-4G (wAP 4G kit)**
 
@@ -1096,7 +1096,7 @@ Dit apparaat accepteert invoer van een 24V DC-voedingsadapter, die wordt gelever
 - Dit is een Klasse A-product. In een huiselijke omgeving kan dit product radio-interferentie veroorzaken, in welk geval de gebruiker mogelijk passende maatregelen dient te nemen.
 - Scheid het apparaat van het huisvuil en gooi het op een veilige manier weg, bijvoorbeeld op de daarvoor bestemde plaatsen, om vervuiling van het milieu te voorkomen. Maak u vertrouwd met de procedures voor het correct transporteren van de apparatuur naar aangewezen inzamelpunten in uw omgeving.
 
-**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de FCC-, IC- en EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op niet meer dan 38 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
+**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de FCC-, IC- en EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op meer dan 38 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
 
 Fabrikant: Mikrotikls SIA, Unijas iela 2, Riga, Letland, LV1039.
 

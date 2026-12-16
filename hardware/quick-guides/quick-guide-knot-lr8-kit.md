@@ -2,10 +2,10 @@
 title: "Quick Guide - KNOT LR8 kit"
 slug: /quick-guide-knot-lr8-kit
 source: https://manual.mikrotik.com/hardware/quick-guide-knot-lr8-kit
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
-This guide can be downloaded as a <a href="/assets/files/quick-guide-knot-lr8-kit-0b25dc8562d1ca48658d9644cc65b1b9.pdf" target="_blank" rel="noopener">PDF file</a>.
+This guide can be downloaded as a <a href="/assets/files/quick-guide-knot-lr8-kit-fc18234d46c306cd364dbc1cbe1bfdca.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 ![MikroTik logo](/img/006ed1efb541aebe.png)
 
@@ -976,7 +976,7 @@ Deze serie snelgidsen behandelt modellen: RB924iR-2nD-BT5&BG77&R11e-LR8 (KNOT LR
 - We kunnen niet garanderen dat er geen ongelukken of schade zullen optreden als gevolg van oneigenlijk gebruik van het apparaat. Gebruik dit product met zorg en werk op eigen risico!
 - Koppel het apparaat los van de stroom als het defect is. De snelste manier om dit te doen is door de stroomadapter uit het stopcontact te halen.
 
-**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de FCC-, IC- en EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op niet meer dan 20 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
+**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de FCC-, IC- en EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op meer dan 20 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
 
 Fabrikant: Mikrotikls SIA, Brivibas gatve 214i Riga, Letland, LV1039.
 

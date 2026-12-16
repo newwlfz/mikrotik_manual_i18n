@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/routerboard/wps-button"
 sidebar_position: 6
 title: "wps-button"
 source: https://manual.mikrotik.com/docs/cli-reference/system/routerboard/wps-button
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

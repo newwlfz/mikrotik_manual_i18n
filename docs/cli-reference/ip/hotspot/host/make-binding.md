@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/hotspot/host/make-binding"
 sidebar_position: 1
 title: "make-binding"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/host/make-binding
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

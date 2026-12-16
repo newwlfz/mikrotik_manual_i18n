@@ -7,7 +7,7 @@ tags:
   - 'routing'
   - 'bgp'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 The NEXT_HOP attribute of a BGP route is the address to which the receiving router forwards the traffic. This page

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/rpki/rpki-check"
 sidebar_position: 1
 title: "rpki-check"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/rpki/rpki-check
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

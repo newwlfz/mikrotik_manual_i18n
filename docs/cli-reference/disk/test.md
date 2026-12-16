@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/disk/test"
 sidebar_position: 16
 title: "test"
 source: https://manual.mikrotik.com/docs/cli-reference/disk/test
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

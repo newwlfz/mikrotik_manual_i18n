@@ -7,7 +7,7 @@ tags:
   - 'bgp'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 These pages explain how RouterOS chooses and installs routes, and how to configure the routing protocols.

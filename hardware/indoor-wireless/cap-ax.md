@@ -2,7 +2,7 @@
 title: "cAP ax"
 slug: /cap-ax
 source: https://manual.mikrotik.com/hardware/cap-ax
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/cap-ax-d5d0d46483e8b5f6090b934f18d26a7e.pdf" target="_blank" rel="noopener">PDF file</a>.

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/snmp-get"
 sidebar_position: 21
 title: "snmp-get"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/snmp-get
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------
@@ -17,7 +17,7 @@ Retrieves one OID from an SNMP agent — for example to test that a router answe
 <ArgTableRow arg="oid" typ="object { oid: string
  }">The OID to read, for example `1.3.6.1.2.1.1.5.0`.</ArgTableRow>
 <ArgTableRow arg="next" typ="bool">When set, fetch the OID that follows the given one in the MIB tree (a GETNEXT instead of a GET).</ArgTableRow>
-<ArgTableRow arg="address" typ="ipAddr">Address of the SNMP agent to query.</ArgTableRow>
+<ArgTableRow arg="address" typ="address (flags=46v)">Address of the SNMP agent to query.</ArgTableRow>
 <ArgTableRow arg="port" typ="num">UDP port of the agent. Default: `161`.</ArgTableRow>
 <ArgTableRow arg="tries" typ="num">Number of attempts before giving up.</ArgTableRow>
 <ArgTableRow arg="try-timeout" typ="time">Timeout for each attempt.</ArgTableRow>

@@ -2,10 +2,10 @@
 title: "Quick Guide G19-a - LTE mini PCIe card series"
 slug: /quick-guide-g19-lte-mini-pcie-card
 source: https://manual.mikrotik.com/hardware/quick-guide-g19-lte-mini-pcie-card
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
-This guide can be downloaded as a <a href="/assets/files/quick-guide-g19-lte-mini-pcie-card-7cd091b93efa57921610c6094963a125.pdf" target="_blank" rel="noopener">PDF file</a>.
+This guide can be downloaded as a <a href="/assets/files/quick-guide-g19-lte-mini-pcie-card-bb5bcaca38d2c89ada104d25e0a3c887.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 **Models: R11e-LTE6, R11e-4G, R11e-LTE, R11e-LTE-US**
 
@@ -775,7 +775,7 @@ Configuratiehandleiding voor software in uw taal met aanvullende informatie is t
 - Houd deze miniPCI-e-kaart uit de buurt van water, vuur, vochtigheid of hete omgevingen.
 - We kunnen niet garanderen dat er geen ongelukken of schade zullen optreden als gevolg van oneigenlijk gebruik van het apparaat. Gebruik dit product met zorg en werk op eigen risico!
 
-**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de FCC-, IC- en EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op niet meer dan 20 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
+**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de FCC-, IC- en EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op meer dan 20 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
 
 Fabrikant: Mikrotikls SIA, Brivibas gatve 214i Riga, Letland, LV1039.
 

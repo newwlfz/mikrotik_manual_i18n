@@ -7,7 +7,7 @@ tags:
   - 'reset-configuration'
   - 'led'
 source: https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 A configuration reset removes the current configuration, including users and their passwords (unless

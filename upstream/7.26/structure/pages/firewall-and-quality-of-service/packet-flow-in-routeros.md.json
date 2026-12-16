@@ -4,8 +4,8 @@
   "local_path": "firewall-and-quality-of-service/packet-flow-in-routeros.md",
   "source_url": "https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros.md",
   "html_url": "https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros",
-  "md_sha256": "4508d00c25b770deba2e4081baa5c3d57a849ac76480bd957397382de9c6c4f7",
-  "html_sha256": "291e8ce76d470737985db120e32473004e74242b376c6bbef50f6f988706db5b",
+  "md_sha256": "243f888d4e3181da6b8544ea414c8b7a0bb7f727b9347bb9f209dd72206a3fc1",
+  "html_sha256": "1a21c6eb9394ff9bcba3b941cb9ae264498e28b5df2db89073a97ffe7020e8a7",
   "body": {
     "html": {
       "lists": 36,

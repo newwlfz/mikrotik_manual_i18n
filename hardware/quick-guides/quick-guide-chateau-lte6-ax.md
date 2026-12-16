@@ -2,10 +2,10 @@
 title: "Quick Guide - Chateau LTE6 ax"
 slug: /quick-guide-chateau-lte6-ax
 source: https://manual.mikrotik.com/hardware/quick-guide-chateau-lte6-ax
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
-This guide can be downloaded as a <a href="/assets/files/quick-guide-chateau-lte6-ax-2a223452a1daef93e6934b0849c51df3.pdf" target="_blank" rel="noopener">PDF file</a>.
+This guide can be downloaded as a <a href="/assets/files/quick-guide-chateau-lte6-ax-918fbf6888da0e0695966f174610e984.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 ![MikroTik logo](/img/006ed1efb541aebe.png)
 
@@ -1005,7 +1005,7 @@ Deze beknopte handleiding behandelt het model: S53UG+5HaxD2HaxD-TC&FG621-EA (Cha
 - Koppel het apparaat los van de stroom als het defect is. De snelste manier om dit te doen is door de stroomadapter uit het stopcontact te halen.
 - Om milieuverontreiniging te voorkomen, dient u het apparaat van het huisvuil te scheiden en op een veilige manier af te voeren, bijvoorbeeld in daarvoor bestemde ruimtes. Zorg dat u vertrouwd raakt met de procedures voor het correct vervoeren van de apparatuur naar aangewezen inzamelpunten in uw omgeving.
 
-**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op niet meer dan 20 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
+**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op meer dan 20 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
 
 Fabrikant: Mikrotikls SIA, Unijas 2, Riga, Letland, LV1039.
 

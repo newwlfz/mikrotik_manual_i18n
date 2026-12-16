@@ -2,10 +2,10 @@
 title: "Quick Guide G8-a - Cube Lite60"
 slug: /quick-guide-g8-a-cube-lite60
 source: https://manual.mikrotik.com/hardware/quick-guide-g8-a-cube-lite60
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
-This guide can be downloaded as a <a href="/assets/files/quick-guide-g8-a-cube-lite60-7e4cac575f6fc00c3995fa105d2723b2.pdf" target="_blank" rel="noopener">PDF file</a>.
+This guide can be downloaded as a <a href="/assets/files/quick-guide-g8-a-cube-lite60-e0fbcabb9e7778ab5bb653cb86cb6917.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 **Models: RBCube-60ad (Cube Lite60)**
 
@@ -917,7 +917,7 @@ Het is de verantwoordelijkheid van de eindgebruiker om de lokale landelijke voor
 - Koppel het apparaat los van de stroom als het defect is. De snelste manier om dit te doen is door de stroomadapter uit het stopcontact te halen.
 - Dit is een Klasse A-product. In een huiselijke omgeving kan dit product radio-interferentie veroorzaken, in welk geval de gebruiker mogelijk passende maatregelen moet nemen!
 
-**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de FCC-, IC- en EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op niet meer dan 20 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
+**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de FCC-, IC- en EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op meer dan 20 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
 
 Fabrikant: Mikrotikls SIA, Brivibas gatve 214i Riga, Letland, LV1039.
 

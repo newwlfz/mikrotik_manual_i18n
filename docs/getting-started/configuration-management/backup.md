@@ -8,7 +8,7 @@ tags:
   - 'system-configuration'
   - 'encryption'
 source: https://manual.mikrotik.com/docs/getting-started/configuration-management/backup
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 The system backup saves the whole router configuration to a single binary file. Save a backup before a risky change, for example before an upgrade or a batch of firewall edits, and restore it when the configuration breaks. For a change that can cut your connection, or one you plan to undo, [safe mode](/docs/getting-started/configuration-management#work-safely-with-safe-mode) and [undo/redo](/docs/getting-started/configuration-management#undo-and-redo-changes) are lighter alternatives.

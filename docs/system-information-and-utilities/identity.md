@@ -8,7 +8,7 @@ tags:
   - 'snmp'
   - 'configuration'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/identity
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 The system identity is the name of the router. The default is `MikroTik`. Give each router its own name so that you can tell them apart. The identity appears in several places, including:

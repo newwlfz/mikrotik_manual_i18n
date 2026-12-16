@@ -2,10 +2,10 @@
 title: "Quick Guide - RB4011iGS+5HacQ2HnD-IN"
 slug: /quick-guide-rb4011igs-plus-5hacq2hnd-in
 source: https://manual.mikrotik.com/hardware/quick-guide-rb4011igs-plus-5hacq2hnd-in
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
-This guide can be downloaded as a <a href="/assets/files/quick-guide-rb4011igs-plus-5hacq2hnd-in-77d34419bda9dd11d020dcdb4d51a9bd.pdf" target="_blank" rel="noopener">PDF file</a>.
+This guide can be downloaded as a <a href="/assets/files/quick-guide-rb4011igs-plus-5hacq2hnd-in-bfb33cc5a1baff4452e21152b3978f44.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 ![MikroTik logo](/img/006ed1efb541aebe.png)
 
@@ -968,7 +968,7 @@ Deze beknopte handleiding behandelt modellen: RB4011iGS+5HacQ2HnD-IN
 - Koppel het apparaat los van de stroom als het defect is. De snelste manier om dit te doen is door de stroomadapter uit het stopcontact te halen.
 - Dit is een klasse A-product. In een huiselijke omgeving kan dit product radiostoring veroorzaken, in welk geval de gebruiker mogelijk passende maatregelen moet nemen.
 
-**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op niet meer dan 20 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
+**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op meer dan 20 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
 
 Fabrikant: Mikrotikls SIA,Unijas 2,Riga, Letland, LV1039.
 

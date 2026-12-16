@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/caps-man/rates"
 sidebar_position: 11
 title: "rates"
 source: https://manual.mikrotik.com/docs/cli-reference/caps-man/rates
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

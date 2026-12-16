@@ -2,10 +2,10 @@
 title: "Quick Guide G16-a - LHGR kit series"
 slug: /quick-guide-g16-a-lhgr-kit-series
 source: https://manual.mikrotik.com/hardware/quick-guide-g16-a-lhgr-kit-series
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
-This guide can be downloaded as a <a href="/assets/files/quick-guide-g16-a-lhgr-kit-series-166f6a28577a82f55f0c461b5cafb289.pdf" target="_blank" rel="noopener">PDF file</a>.
+This guide can be downloaded as a <a href="/assets/files/quick-guide-g16-a-lhgr-kit-series-4cd30bd2fdfc3168c45b2c183b0a76f1.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 **Models: RBLHGR&R11e-LTE6 (LHG LTE6 kit), RBLHGR&R11e-LTE-US (LHG LTE kit), RBLHGR&R11e-LTE (LHG LTE kit), RBLHGR&R11e-4G (LHG 4G kit)**
 
@@ -930,7 +930,7 @@ Dit apparaat accepteert invoer van 24 V DC, 0,38 A voedingsadapter aangesloten o
 - Dit is een Klasse A-product. In een huishoudelijke omgeving kan dit product radiostoring veroorzaken. In dat geval moet de gebruiker mogelijk passende maatregelen nemen.
 - Koppel het apparaat los van de stroom in het geval van een apparaatstoring. De snelste manier om dit te doen, is door de stroomadapter uit het stopcontact te halen.
 
-**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de FCC-, IC- en EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op niet meer dan 130 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
+**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de FCC-, IC- en EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op meer dan 130 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
 
 Fabrikant: Mikrotikls SIA, Unijas iela 2, Riga, Letland, LV1039.
 

@@ -2,7 +2,7 @@
 title: "NetMetal-series"
 slug: /netmetal-series
 source: https://manual.mikrotik.com/hardware/netmetal-series
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
 ![NetMetal-series](/img/3904c50029506789.jpg)

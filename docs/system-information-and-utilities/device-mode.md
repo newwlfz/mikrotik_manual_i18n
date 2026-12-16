@@ -6,7 +6,7 @@ description: 'Device-mode restricts RouterOS features to protect the router from
 tags:
   - 'device-mode'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 The **device-mode** limits access to specific configuration options. It protects the router and the network from attackers who gain unauthorized access and use the device as a gateway to attack other networks.

@@ -2,10 +2,10 @@
 title: "Quick Guide - hAP ax³"
 slug: /quick-guide-hap-ax-3
 source: https://manual.mikrotik.com/hardware/quick-guide-hap-ax-3
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
-This guide can be downloaded as a <a href="/assets/files/quick-guide-hap-ax-3-d31c8b4e29ef3ac374a6fce3d6b1ea90.pdf" target="_blank" rel="noopener">PDF file</a>.
+This guide can be downloaded as a <a href="/assets/files/quick-guide-hap-ax-3-7a6f4144b260585ad216e041544ca65e.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 **Models: C53UiG+5HPaxD2HPaxD**
 
@@ -1060,7 +1060,7 @@ Het is de verantwoordelijkheid van de eindgebruiker om de lokale landelijke voor
 - Het stopcontact moet in de buurt van de apparatuur worden geïnstalleerd en moet gemakkelijk toegankelijk zijn.
 - Koppel het apparaat los van de stroom als het defect is. De snelste manier om dit te doen is door de stroomadapter uit het stopcontact te halen.
 
-**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op niet meer dan 37 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
+**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op meer dan 37 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
 
 Fabrikant: Mikrotikls SIA, Unijas 2, Riga, Letland, LV1039.
 

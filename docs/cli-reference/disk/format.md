@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/disk/format"
 sidebar_position: 6
 title: "format"
 source: https://manual.mikrotik.com/docs/cli-reference/disk/format
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/dot1x/server/state"
 sidebar_position: 2
 title: "state"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/dot1x/server/state
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

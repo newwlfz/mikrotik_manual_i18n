@@ -4,8 +4,8 @@
   "local_path": "getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
   "source_url": "https://manual.mikrotik.com/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
   "html_url": "https://manual.mikrotik.com/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters",
-  "md_sha256": "78c5ccbbb4fab3788cfe1e00229a00ab79a09838d7c6cb064e28593adc059dd3",
-  "html_sha256": "c141c98224c2f3e9702c633f18d44bd2fd4ee443378ac0e7898a6d58941bb184",
+  "md_sha256": "47d57163ac3a21af43eaae1994e899819489406100f98ed3d0b776b534aec9d8",
+  "html_sha256": "c520bbe2e911f5d300f8bf56a50808e353f556fc2aff85a12f9346d706489948",
   "body": {
     "html": {
       "lists": 1,
@@ -43,7 +43,7 @@
   "tables": [
     {
       "index": 0,
-      "rows": 65,
+      "rows": 66,
       "cols": 3,
       "official_wide": false,
       "md_wide": false,

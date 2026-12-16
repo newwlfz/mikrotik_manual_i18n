@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/cloud/force-update"
 sidebar_position: 4
 title: "force-update"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/cloud/force-update
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

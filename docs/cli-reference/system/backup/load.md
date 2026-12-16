@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/backup/load"
 sidebar_position: 2
 title: "load"
 source: https://manual.mikrotik.com/docs/cli-reference/system/backup/load
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

@@ -2,7 +2,7 @@
 title: "netPower 16P"
 slug: /netpower-16p
 source: https://manual.mikrotik.com/hardware/netpower-16p
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
 ![netPower 16P](/img/bb58f19c26af5720.jpg)

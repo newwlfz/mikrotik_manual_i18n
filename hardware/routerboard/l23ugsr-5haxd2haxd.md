@@ -2,7 +2,7 @@
 title: "L23UGSR-5HaxD2HaxD"
 slug: /l23ugsr-5haxd2haxd
 source: https://manual.mikrotik.com/hardware/l23ugsr-5haxd2haxd
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
 ![L23UGSR-5HaxD2HaxD](/img/f76c8433138ca7f1.jpg)

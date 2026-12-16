@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/system/license"
 title: "license"
 source: https://manual.mikrotik.com/docs/cli-reference/system/license
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

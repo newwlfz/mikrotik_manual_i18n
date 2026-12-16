@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/mpls/ldp/neighbor"
 sidebar_position: 5
 title: "neighbor"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/ldp/neighbor
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------
@@ -31,7 +31,7 @@ List of discovered and statically configured LDP neighbors. Dynamic neighbors ca
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="transport" typ="address (flags=46vi)" mandatory="1">Remote transport address.</ArgTableRow>
 <ArgTableRow arg="send-targeted" typ="bool" unset="1">Specifies whether to try to send targeted hellos, used for targeted (not directly connected) LDP sessions.</ArgTableRow>
-<ArgTableRow arg="tcp-md5-key" typ="string" unset="1"></ArgTableRow>
+<ArgTableRow arg="tcp-md5-key" typ="string" unset="1">Key used to authenticate the TCP connection of the LDP session with this neighbor with a TCP MD5 signature as described in [RFC 2385](https://www.rfc-editor.org/rfc/rfc2385). Overrides the [`tcp-md5-key`](/docs/cli-reference/mpls/ldp/docs/cli-reference/mpls/ldp#tcp-md5-key) of the LDP instance for this neighbor. Both ends of the session must use the same key. Leave empty to use the instance key. Changing the key ends the session with this neighbor. At most 80 characters. The key is sensitive: `print` hides it and `/export` leaves it out unless `show-sensitive` is given.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

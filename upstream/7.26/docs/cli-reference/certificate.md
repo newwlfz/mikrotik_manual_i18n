@@ -44,7 +44,7 @@
  }
  }
  }">Subject alternative names as a list of `DNS:`, `IP:` and `email:` entries, for example `DNS:router.example.com,IP:192.168.88.1`.</ArgTableRow>
-<ArgTableRow arg="key-size" typ="enum (prime256v1 | secp384r1 | secp521r1 | 1024 | 1536 | 2048 | 4096 | 8192) { 1024:1024, 1536:1536, 2048:2048, 4096:4096, 8192:8192 }">RSA key size in bits, or the name of an elliptic curve for an EC key. Default: `2048`.</ArgTableRow>
+<ArgTableRow arg="key-size" typ="enum (secp256r1 | prime256v1 | secp384r1 | secp521r1 | 1024 | 1536 | 2048 | 4096 | 8192) { 1024:1024, 1536:1536, 2048:2048, 4096:4096, 8192:8192 }">RSA key size in bits, or the name of an elliptic curve for an EC key. Default: `2048`.</ArgTableRow>
 <ArgTableRow arg="key-usage" typ="ubit (digital-signature, content-commitment, key-encipherment, data-encipherment, key-agreement, key-cert-sign, crl-sign, encipher-only, decipher-only, tls-server, tls-client, code-sign, email-protect, timestamp, ocsp-sign, dvcs)">Allowed uses of the key. Default: `digital-signature,key-encipherment,data-encipherment,key-cert-sign,crl-sign,tls-server,tls-client`.</ArgTableRow>
 <ArgTableRow arg="days-valid" typ="num">Number of days the certificate is valid from the time it is signed. Default: `365`.</ArgTableRow>
 </ArgTable>

@@ -9,7 +9,7 @@ tags:
   - 'control-word'
   - 'fragmentation'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls/vpls/control-word
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 VPLS connects remote sites into one Ethernet broadcast domain through pseudowires (PW) over a packet

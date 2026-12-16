@@ -2,7 +2,7 @@
 title: "SXT 2"
 slug: /sxt-2
 source: https://manual.mikrotik.com/hardware/sxt-2
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
 ![SXT 2](/img/5147acf74348922a.webp)

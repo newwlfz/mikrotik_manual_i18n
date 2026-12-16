@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/iot/lora/servers/reset-servers"
 sidebar_position: 1
 title: "reset-servers"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/lora/servers/reset-servers
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

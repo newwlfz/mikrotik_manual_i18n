@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/disk/eject"
 sidebar_position: 5
 title: "eject"
 source: https://manual.mikrotik.com/docs/cli-reference/disk/eject
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

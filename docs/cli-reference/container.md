@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/container"
 title: "container"
 source: https://manual.mikrotik.com/docs/cli-reference/container
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

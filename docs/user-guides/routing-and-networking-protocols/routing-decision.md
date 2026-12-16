@@ -6,7 +6,7 @@ description: 'Routing decision in MikroTik RouterOS involves selecting paths for
 tags:
   - 'routing'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 Routing is the process of selecting paths across networks to move packets from one host to another. The path selection, also called the routing decision, relies on a routing information table. That table contains route entries, each of which specifies a destination and the next hop used to reach it. A *hop* occurs when a packet passes from one network segment to another.
@@ -140,7 +140,7 @@ Supported hashing methods include:
 | L4       | srcIPv4, dstIPv4, srcPort, dstPort, IP proto | srcIPv6, dstIPv6, srcPort, dstPort, IP Proto |
 | L3-Inner | <ul><li>srcIPv4, dstIPv4 (if inner IPv4)</li><li>srcIPv6, dstIPv6, flow label, IP proto (if inner IPv6)</li><li>Same as L3 if inner is not present.</li></ul> | <ul><li>srcIPv4, dstIPv4 (if inner IPv4)</li><li>srcIPv6, dstIPv6, flow label, IP proto (if inner IPv6)</li><li>Same as L3 if inner is not present.</li></ul> |
 
-When ECMP is offloaded by [L3 hardware offloading](/docs/bridging-and-switching/l3-hardware-offloading), the switch chip uses its own hash mask, which includes L4 ports for TCP/UDP; the configured hash policy is ignored for hardware-forwarded ECMP. [FastPath](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path) caches routes by destination address, so the **Layer4** and **inner Layer3** policies do not provide per-flow distribution for FastPath-cached traffic.
+When ECMP is offloaded by [L3 hardware offloading](/docs/bridging-and-switching/l3-hardware-offloading), the switch chip uses its own hash mask, which includes L4 ports for TCP/UDP; the configured hash policy is ignored for hardware-forwarded ECMP. [FastPath](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path) applies the **Layer4** policy to IPv4 and IPv6 traffic, so flows to the same destination can use different nexthops. FastPath does not read inner headers, so the **inner Layer3** policy does not provide per-flow distribution for FastPath-cached traffic.
 
 ### Route selection
 
@@ -229,7 +229,7 @@ RouterOS fixes an invalid scope value automatically: if the scope of a route is 
 
 You can view the actual `scope` and `target-scope` values in the [`/routing/nexthop`](/docs/cli-reference/routing/nexthop) menu.
 
-You can extend gateway checking with the [`check-gateway`](/docs/cli-reference/ip/route#check-gateway) parameter of a route. The router then checks the gateway with ARP requests (`arp`), ICMP echo requests (`ping`) or BFD sessions (`bfd`). The `check-gateway-ping-interval`, `check-gateway-ping-timeout` and `check-gateway-ping-count` settings in [`/routing/settings`](/docs/cli-reference/routing/settings) set how often the router checks (default 10 seconds), how long it waits for a reply (1 second), and after how many missed replies the gateway is unreachable (2). A reply makes the gateway reachable again.
+You can extend gateway checking with the [`check-gateway`](/docs/cli-reference/ip/route#check-gateway) parameter of a route. The router then checks the gateway with ARP requests (`arp`), ICMP echo requests (`ping`) or BFD sessions (`bfd`). The `check-gateway-ping-interval`, `check-gateway-ping-timeout` and `check-gateway-ping-count` settings in [`/routing/settings`](/docs/cli-reference/routing/settings) set how often the router checks (default 10 seconds), how long it waits for a reply (1 second), and how many missed replies it tolerates (default 2). The gateway becomes unreachable on the next missed reply, so after three missed replies with the default. A reply resets the count and makes the gateway reachable again.
 
 :::warning
 `gateway` set as non point-to-point interface cannot be used to forward packets with destination multiple hops away.

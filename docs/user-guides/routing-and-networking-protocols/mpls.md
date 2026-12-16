@@ -5,7 +5,7 @@ description: 'How MPLS works in RouterOS: label switched paths built by LDP or R
 tags:
   - 'mpls'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 MPLS (Multiprotocol Label Switching) forwards packets by a label attached to the packet instead of by the
@@ -85,6 +85,7 @@ RouterOS supports the following MPLS features:
   - Independent label distribution control.
   - Liberal label retention.
   - Targeted sessions.
+  - TCP MD5 authentication of LDP sessions ([RFC 2385](https://www.rfc-editor.org/rfc/rfc2385)).
   - Optional loop detection.
   - ECMP.
 - Virtual Private LAN Service (VPLS):

@@ -2,7 +2,7 @@
 title: "CRS305-1G-4S+IN"
 slug: /crs305-1g-4s-plus-in
 source: https://manual.mikrotik.com/hardware/crs305-1g-4s-plus-in
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
 ![CRS305-1G-4S+IN](/img/7ff531321da06c88.jpg)

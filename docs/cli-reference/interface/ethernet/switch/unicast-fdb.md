@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/ethernet/switch/unicast-fdb"
 title: "unicast-fdb"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/unicast-fdb
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

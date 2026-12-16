@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/partitions/restore-config-from"
 sidebar_position: 4
 title: "restore-config-from"
 source: https://manual.mikrotik.com/docs/cli-reference/partitions/restore-config-from
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

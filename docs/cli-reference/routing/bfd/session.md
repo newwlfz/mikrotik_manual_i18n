@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/bfd/session"
 sidebar_position: 3
 title: "session"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/bfd/session
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

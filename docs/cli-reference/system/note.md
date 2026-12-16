@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/note"
 sidebar_position: 17
 title: "note"
 source: https://manual.mikrotik.com/docs/cli-reference/system/note
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

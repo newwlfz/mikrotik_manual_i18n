@@ -2,10 +2,10 @@
 title: "Quick Guide - hAP ac"
 slug: /quick-guide-hap-ac
 source: https://manual.mikrotik.com/hardware/quick-guide-hap-ac
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
-This guide can be downloaded as a <a href="/assets/files/quick-guide-hap-ac-e49a9deab6ae1dc038136078464a0199.pdf" target="_blank" rel="noopener">PDF file</a>.
+This guide can be downloaded as a <a href="/assets/files/quick-guide-hap-ac-92c324127268c18eee9d330331cd9816.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 ![MikroTik logo](/img/006ed1efb541aebe.png)
 
@@ -1047,7 +1047,7 @@ Deze beknopte handleiding behandelt modellen: RB962UiGS-5HacT2HnT (hAP ac)
 - Om verontreiniging van het milieu te voorkomen, moet u het apparaat scheiden van het huishoudelijk afval en het op een veilige manier weggooien, bijvoorbeeld op de daarvoor bestemde plaatsen. Zorg ervoor dat u bekend bent met de procedures voor het correct transporteren van de apparatuur naar de aangewezen inzamelpunten bij u in de buurt.
 - Dit is een klasse A-product. In een huiselijke omgeving kan dit product radio-interferentie veroorzaken. In dat geval moet de gebruiker mogelijk adequate maatregelen nemen.
 
-**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de FCC-, IC- en EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op niet meer dan 20 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
+**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de FCC-, IC- en EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op meer dan 20 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
 
 Fabrikant: Mikrotikls SIA, Unijas iela 2, Riga, Letland, LV1039.
 

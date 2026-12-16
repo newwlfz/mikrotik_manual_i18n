@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ipv6/settings"
 sidebar_position: 10
 title: "settings"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/settings
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------
@@ -27,7 +27,7 @@ Specify the IPv6 hash policy for [ECMP](/docs/user-guides/routing-and-networking
 - l3-inner - Layer-3 hashing or inner layer-3 hashing if available.
 - l4 - Layer-4 hashing of source IP, destination IP, IP protocol, source port, and destination port.
 
-With [L3 hardware offloading](/docs/bridging-and-switching/l3-hardware-offloading) enabled, hardware-forwarded ECMP uses the switch chip's own hash mask, which includes L4 ports for TCP/UDP; the configured policy is ignored. FastTrack-offloaded connections follow the kernel FIB lookup and may select a different nexthop. [FastPath](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path) caches routes by L3.
+With [L3 hardware offloading](/docs/bridging-and-switching/l3-hardware-offloading) enabled, hardware-forwarded ECMP uses the switch chip's own hash mask, which includes L4 ports for TCP/UDP; the configured policy is ignored. FastTrack-offloaded connections follow the kernel FIB lookup and may select a different nexthop. [FastPath](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path) applies the `l4` policy to IPv4 and IPv6 traffic. FastPath does not read inner headers, so the `l3-inner` policy does not provide per-flow distribution for FastPath-cached traffic.
 </ArgTableRow>
 <ArgTableRow arg="accept-redirects" typ="bool">Accept or reject ICMP redirect messages. Enable on hosts and disable on routers.</ArgTableRow>
 <ArgTableRow arg="accept-router-advertisements" typ="enum (no | yes-if-forwarding-disabled | yes) { no:0, yes-if-forwarding-disabled:1, yes:2 }">Control acceptance of router advertisement (RA) messages. When enabled, the router obtains addresses using [stateless address configuration](/docs/system-information-and-utilities/neighbor-discovery).</ArgTableRow>

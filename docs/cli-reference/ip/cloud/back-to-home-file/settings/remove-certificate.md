@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/cloud/back-to-home-file/settings/remove-certifica
 sidebar_position: 1
 title: "remove-certificate"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/cloud/back-to-home-file/settings/remove-certificate
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

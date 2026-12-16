@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/ipsec/policy"
 title: "policy"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/ipsec/policy
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

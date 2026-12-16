@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/meshpoint-paths"
 sidebar_position: 15
 title: "meshpoint-paths"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/meshpoint-paths
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

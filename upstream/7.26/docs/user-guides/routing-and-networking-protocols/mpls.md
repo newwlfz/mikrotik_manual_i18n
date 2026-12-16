@@ -81,6 +81,7 @@ RouterOS supports the following MPLS features:
   - Independent label distribution control.
   - Liberal label retention.
   - Targeted sessions.
+  - TCP MD5 authentication of LDP sessions ([RFC 2385](https://www.rfc-editor.org/rfc/rfc2385)).
   - Optional loop detection.
   - ECMP.
 - Virtual Private LAN Service (VPLS):

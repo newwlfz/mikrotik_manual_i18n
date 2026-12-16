@@ -2,12 +2,12 @@
 sidebar_key: "user-guides/routing-and-networking-protocols/mpls/ldp"
 sidebar_position: 2
 title: "LDP"
-description: 'Configure LDP in RouterOS: loopback addresses and IGP prerequisites, a four-router example with label mappings and the forwarding table, traceroute in MPLS networks, label binding filters, and LDP on IPv6 and dual-stack links.'
+description: 'Configure LDP in RouterOS: loopback addresses and IGP prerequisites, a four-router example with label mappings and the forwarding table, session authentication, traceroute in MPLS networks, label binding filters, and LDP on IPv6 and dual-stack links.'
 tags:
   - 'mpls'
   - 'ldp'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls/ldp
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 RouterOS implements the Label Distribution Protocol (LDP, [RFC 5036](https://www.rfc-editor.org/rfc/rfc5036)
@@ -296,6 +296,47 @@ To keep the label up to the egress router, set `use-explicit-null=yes` on the LD
 router and restart its LDP instance. The router then advertises the explicit null label for its own
 networks instead of the implicit null label: `expl-null` (label 0) for IPv4 networks and `expl-null6`
 (label 2) for IPv6 networks.
+
+## Authenticate LDP sessions
+
+Use TCP MD5 authentication when a peer requires it, for example a router from another vendor, or to
+reject LDP sessions from routers that do not have the key. RouterOS authenticates the TCP connection of an
+LDP session with a TCP MD5 signature ([RFC 2385](https://www.rfc-editor.org/rfc/rfc2385)). Both ends of a
+session must use the same key. The key is a string of up to 80 characters.
+
+To authenticate all sessions of the LDP instance, set `tcp-md5-key` on the instance. On each router of the
+example:
+
+```ros
+/mpls/ldp
+set [find] tcp-md5-key=Ex4mple-ldp-key
+```
+
+When the key differs, the TCP connection fails and the neighbor does not become operational:
+`/mpls/ldp/neighbor/print` shows no `O` flag for it. Changing the key of the instance restarts the
+instance, so all its LDP sessions go down and are set up again.
+
+To use a different key for one neighbor, set `tcp-md5-key` on its static entry in
+[`/mpls/ldp/neighbor`](/docs/cli-reference/mpls/ldp/neighbor). The neighbor key takes precedence
+over the instance key for that neighbor. On R1:
+
+```ros
+/mpls/ldp/neighbor
+add transport=10.255.255.2 tcp-md5-key=Ex4mple-peer-key
+```
+
+On R2:
+
+```ros
+/mpls/ldp/neighbor
+add transport=10.255.255.1 tcp-md5-key=Ex4mple-peer-key
+```
+
+The neighbor entry matches the neighbor by its transport address. Changing the key of a static neighbor
+ends the session with that neighbor.
+
+The key is a sensitive parameter. `print` hides it and `/export` leaves it out unless you add
+`show-sensitive`.
 
 ## Use traceroute in MPLS networks
 

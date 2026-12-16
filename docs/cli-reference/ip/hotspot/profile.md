@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/hotspot/profile"
 sidebar_position: 5
 title: "profile"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/profile
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

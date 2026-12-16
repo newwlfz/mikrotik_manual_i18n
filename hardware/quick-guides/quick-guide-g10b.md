@@ -2,10 +2,10 @@
 title: "Quick Guide G10b"
 slug: /quick-guide-g10b
 source: https://manual.mikrotik.com/hardware/quick-guide-g10b
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
-This guide can be downloaded as a <a href="/assets/files/quick-guide-g10b-1daa7503fce2bd9d41581c506809031b.pdf" target="_blank" rel="noopener">PDF file</a>.
+This guide can be downloaded as a <a href="/assets/files/quick-guide-g10b-c995211ea10f0f421688961ef6f6e826.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 **Models: RBOmniTikPG-5HacD (OmniTIK 5 PoE ac), RBOmniTikG-5HacD (OmniTIK 5 ac), RBOmniTikU-5HnD (OmniTIK 5)**
 
@@ -1003,7 +1003,7 @@ Afhankelijk van de gebruikte antenne, moet u de versterking instellen en de inst
 - Dit is een Klasse A-product. In een huishoudelijke omgeving kan dit product radiostoring veroorzaken. In dat geval moet de gebruiker mogelijk passende maatregelen nemen.
 - Koppel het apparaat los van de stroom in het geval van een apparaatstoring. De snelste manier om dit te doen, is door de stroomadapter uit het stopcontact te halen.
 
-**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op niet meer dan 30 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
+**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op meer dan 30 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
 
 Fabrikant: Mikrotikls SIA, Unijas 2, Riga, Letland, LV1039.
 

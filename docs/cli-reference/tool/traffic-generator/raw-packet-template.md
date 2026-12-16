@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/traffic-generator/raw-packet-template"
 sidebar_position: 6
 title: "raw-packet-template"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/traffic-generator/raw-packet-template
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

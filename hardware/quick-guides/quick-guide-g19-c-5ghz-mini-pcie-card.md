@@ -2,10 +2,10 @@
 title: "Quick Guide G19-c - 5GHz mini PCIe card series"
 slug: /quick-guide-g19-c-5ghz-mini-pcie-card
 source: https://manual.mikrotik.com/hardware/quick-guide-g19-c-5ghz-mini-pcie-card
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
-This guide can be downloaded as a <a href="/assets/files/quick-guide-g19-c-5ghz-mini-pcie-card-b98d4d7e7dcd3abfe6b101b9db14bd4f.pdf" target="_blank" rel="noopener">PDF file</a>.
+This guide can be downloaded as a <a href="/assets/files/quick-guide-g19-c-5ghz-mini-pcie-card-fe2522d9c13161855743f32ffd9253d9.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 **Models: R11e-5HnD, R11e-5HacD**
 
@@ -813,7 +813,7 @@ Odgovornost je instalatera osigurati korištenje ovlaštenih antena; smiju se ko
 - Houd deze miniPCI-e-kaart uit de buurt van water, vuur, vochtigheid of hete omgevingen.
 - We kunnen niet garanderen dat er geen ongelukken of schade zullen optreden als gevolg van oneigenlijk gebruik van het apparaat. Gebruik dit product met zorg en werk op eigen risico!
 
-**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de FCC-, IC- en EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op niet meer dan 20 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
+**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de FCC-, IC- en EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op meer dan 20 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
 
 Fabrikant: Mikrotikls SIA, Brivibas gatve 214i Riga, Letland, LV1039.
 

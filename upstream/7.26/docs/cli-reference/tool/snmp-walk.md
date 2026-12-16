@@ -11,7 +11,7 @@ Retrieves the values of a whole OID subtree from an SNMP agent with repeated GET
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="oid" typ="string">The OID where the walk starts; the agent lists that subtree, for example `1.3.6.1.2.1.2` for the interface table.</ArgTableRow>
-<ArgTableRow arg="address" typ="ipAddr">Address of the SNMP agent to query.</ArgTableRow>
+<ArgTableRow arg="address" typ="address (flags=46v)">Address of the SNMP agent to query.</ArgTableRow>
 <ArgTableRow arg="port" typ="num">UDP port of the agent. Default: `161`.</ArgTableRow>
 <ArgTableRow arg="tries" typ="num">Number of attempts before giving up.</ArgTableRow>
 <ArgTableRow arg="try-timeout" typ="time">Timeout for each attempt.</ArgTableRow>

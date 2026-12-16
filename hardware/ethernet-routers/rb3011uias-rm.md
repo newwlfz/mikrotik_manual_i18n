@@ -2,7 +2,7 @@
 title: "RB3011UiAS-RM"
 slug: /rb3011uias-rm
 source: https://manual.mikrotik.com/hardware/rb3011uias-rm
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/rb3011uias-rm-3552713c3adc44e39488b4b929de7427.pdf" target="_blank" rel="noopener">PDF file</a>.

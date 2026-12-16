@@ -8,7 +8,7 @@ tags:
   - 'wireless'
   - 'monitoring'
 source: https://manual.mikrotik.com/docs/wireless/abgn/spectral-scan
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 **Package:** `wireless`

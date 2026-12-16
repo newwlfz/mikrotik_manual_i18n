@@ -2,10 +2,10 @@
 title: "Quick Guide G6"
 slug: /quick-guide-g6
 source: https://manual.mikrotik.com/hardware/quick-guide-g6
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
-This guide can be downloaded as a <a href="/assets/files/quick-guide-g6-2823f341ac7ca86288738f12bdd50576.pdf" target="_blank" rel="noopener">PDF file</a>.
+This guide can be downloaded as a <a href="/assets/files/quick-guide-g6-f0339cb91fc1be027c110af8e4b5599d.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 **Models: RB912UAG-5HPnD-OUT (BaseBox 5), RB921UAGS-5SHPacT-NM (NetMetal 5SHP triple), RB911G-5HPacD-NB (NetBox 5), RB922UAGS-5HPacT-NM (NetMetal 5 triple), RB922UAGS-5HPacD-NM (NetMetal 5), RB921UAGS-5SHPacD-NM (NetMetal 5SHP)**
 
@@ -1032,7 +1032,7 @@ Afhankelijk van de gebruikte antenne, moet u de versterking instellen en de inst
 - Dit is een Klasse A-product. In een huishoudelijke omgeving kan dit product radiostoring veroorzaken. In dat geval moet de gebruiker mogelijk passende maatregelen nemen.
 - Koppel het apparaat los van de stroom in het geval van een apparaatstoring. De snelste manier om dit te doen, is door de stroomadapter uit het stopcontact te halen.
 
-**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de FCC-, IC- en EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op niet meer dan 375 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
+**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de FCC-, IC- en EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op meer dan 375 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
 
 Fabrikant: Mikrotikls SIA, Unijas 2, Riga, Letland, LV1039.
 

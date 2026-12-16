@@ -66,20 +66,40 @@ Frame protection that reduces collisions.
 - `none` - No protection.
 When unset (default), the interface sends RTS frames before retransmitted MPDUs.
 </ArgTableRow>
-<ArgTableRow arg="mode" typ="enum (ap)" unset="1"></ArgTableRow>
-<ArgTableRow arg="ssid" typ="string" unset="1"></ArgTableRow>
-<ArgTableRow arg="hide-ssid" typ="bool" unset="1"></ArgTableRow>
+<ArgTableRow arg="mode" typ="enum (ap)" unset="1">
+Operating mode of the interface.
+- `ap` (default) - Access point.
+- `station` - Client that connects to an AP advertising the configured SSID.
+- `station-bridge` - Client that uses the 4-address frame format, so the interface can be a bridge port. It does not work with APs that run the older wireless package.
+- `station-pseudobridge` - Client that tracks outgoing IP connections and translates MAC addresses, similar to IP masquerading.
+</ArgTableRow>
+<ArgTableRow arg="ssid" typ="string" unset="1">Name of the Wi-Fi network (SSID).</ArgTableRow>
+<ArgTableRow arg="hide-ssid" typ="bool" unset="1">
+Whether the AP hides its SSID.
+- `yes` - The AP leaves the SSID out of beacons and does not answer probe requests with the broadcast SSID.
+- `no` (default) - The AP includes the SSID in beacons and answers probe requests with the broadcast SSID.
+</ArgTableRow>
 <ArgTableRow arg="max-sta-count" typ="num" unset="1"></ArgTableRow>
 <ArgTableRow arg="multicast-helper" typ="enum (default | disabled | full | dhcp) { default:0, disabled:1, full:2, dhcp:3 }" unset="1"></ArgTableRow>
-<ArgTableRow arg="tx-chains" typ="ubit (0, 1, 2, 3)" unset="1"></ArgTableRow>
+<ArgTableRow arg="tx-chains" typ="ubit (0, 1, 2, 3)" unset="1">Radio chains used to transmit signals. Default: all chains of the radio.</ArgTableRow>
 <ArgTableRow arg="rx-chains" typ="ubit (0, 1, 2, 3)" unset="1"></ArgTableRow>
 <ArgTableRow arg="guard-interval" typ="enum (any | long) { any:0, long:1 }" unset="1"></ArgTableRow>
-<ArgTableRow arg="country" typ="enum" unset="1"></ArgTableRow>
-<ArgTableRow arg="installation" typ="enum (any | indoor | outdoor)" unset="1"></ArgTableRow>
+<ArgTableRow arg="country" typ="enum" unset="1">Regulatory domain applied to the interface. Set it correctly to comply with local regulations and to work with other devices. `country=Superchannel` removes the software limit on transmit power, so the radio transmits as much as the hardware allows unless `tx-power` limits it. Use it only in a controlled environment or with special permission. It does not work with wifi-qcom-ac drivers.</ArgTableRow>
+<ArgTableRow arg="installation" typ="enum (any | indoor | outdoor)" unset="1">
+Where the device is installed.
+- `indoor` (default) - Indoor-only channels are allowed.
+- `outdoor` - The interface avoids indoor-only channels.
+</ArgTableRow>
 <ArgTableRow arg="load-balancing-group" typ="enum" unset="1"></ArgTableRow>
-<ArgTableRow arg="distance" typ="enum (indoors | dynamic) { indoors:0, dynamic:0xffffffff }" unset="1"></ArgTableRow>
+<ArgTableRow arg="distance" typ="enum (indoors | dynamic) { indoors:0, dynamic:0xffffffff }" unset="1">Maximum link distance in kilometers, a decimal number such as `2.5`. Set it for long outdoor links, to the distance of the farthest AP or station. Not all chipsets support it, and a value larger than needed lowers link performance. Default: depends on the chipset, typically no more than 2 km.</ArgTableRow>
 <ArgTableRow arg="hw-retries" typ="num" unset="1"></ArgTableRow>
-<ArgTableRow arg="hw-protection-mode" typ="enum (none | rts-cts | cts-to-self) { none:0, rts-cts:1, cts-to-self:2 }" unset="1"></ArgTableRow>
+<ArgTableRow arg="hw-protection-mode" typ="enum (none | rts-cts | cts-to-self) { none:0, rts-cts:1, cts-to-self:2 }" unset="1">
+Frame protection that reduces collisions.
+- `cts-to-self` - Send a CTS frame to the own address before each MPDU, so nearby devices hold off.
+- `rts-cts` - Send an RTS frame before each MPDU. The receiver answers with CTS, and both frames hold off other devices.
+- `none` - No protection.
+When unset (default), the interface sends RTS frames before retransmitted MPDUs.
+</ArgTableRow>
 <ArgTableRow arg="hw-protection-threshold" typ="num" unset="1"></ArgTableRow>
 <ArgTableRow arg="frame-lifetime" typ="time" unset="1"></ArgTableRow>
 <ArgTableRow arg="disconnect-timeout" typ="time" unset="1"></ArgTableRow>

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/certificate/builtin"
 sidebar_position: 4
 title: "builtin"
 source: https://manual.mikrotik.com/docs/cli-reference/certificate/builtin
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------
@@ -26,7 +26,7 @@ captured_at: '2026-12-15T22:38:49.659Z'
  }
  }
  }"></ArgTableRow>
-<ArgTableRow arg="key-size" typ="enum (prime256v1 | secp384r1 | secp521r1 | 1024 | 1536 | 2048 | 4096 | 8192) { 1024:1024, 1536:1536, 2048:2048, 4096:4096, 8192:8192 }"></ArgTableRow>
+<ArgTableRow arg="key-size" typ="enum (secp256r1 | prime256v1 | secp384r1 | secp521r1 | 1024 | 1536 | 2048 | 4096 | 8192) { 1024:1024, 1536:1536, 2048:2048, 4096:4096, 8192:8192 }"></ArgTableRow>
 <ArgTableRow arg="key-usage" typ="ubit (digital-signature, content-commitment, key-encipherment, data-encipherment, key-agreement, key-cert-sign, crl-sign, encipher-only, decipher-only, tls-server, tls-client, code-sign, email-protect, timestamp, ocsp-sign, dvcs)"></ArgTableRow>
 <ArgTableRow arg="days-valid" typ="num"></ArgTableRow>
 </ArgTable>

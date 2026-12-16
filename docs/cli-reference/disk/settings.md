@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/disk/settings"
 sidebar_position: 14
 title: "settings"
 source: https://manual.mikrotik.com/docs/cli-reference/disk/settings
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

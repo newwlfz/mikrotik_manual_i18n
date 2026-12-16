@@ -7,7 +7,7 @@ tags:
   - 'pptp'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/pptp
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 PPTP (Point-to-Point Tunneling Protocol) is a legacy VPN protocol that carries a PPP session

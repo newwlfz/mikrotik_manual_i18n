@@ -2,7 +2,7 @@
 title: "MQS"
 slug: /mqs
 source: https://manual.mikrotik.com/hardware/mqs
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/mqs-730ca0e01348be39d48a1c6ba055c4f0.pdf" target="_blank" rel="noopener">PDF file</a>.

@@ -3,7 +3,7 @@ title: "Newsletter June 2026"
 date: 2026-06-12T00:00:00.000Z
 slug: /news133
 source: https://manual.mikrotik.com/blog/news133
-captured_at: '2026-12-16T07:09:52.321Z'
+captured_at: '2026-12-16T13:59:10.684Z'
 tags:
   - label: "Newsletter"
     permalink: newsletter

@@ -2,7 +2,7 @@
 title: "PWR-LINE AP"
 slug: /pwr-line-ap
 source: https://manual.mikrotik.com/hardware/pwr-line-ap
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/pwr-line-ap-3c17670e0eecf1811a8a7dd456e572ca.pdf" target="_blank" rel="noopener">PDF file</a>.

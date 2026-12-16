@@ -8,7 +8,7 @@ tags:
   - 'installation'
   - 'boot-priority'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/x86-installation
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 RouterOS runs on x86 computers (PCs and servers) as well as on MikroTik hardware. There are two ways

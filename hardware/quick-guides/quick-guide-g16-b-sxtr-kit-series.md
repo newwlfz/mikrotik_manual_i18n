@@ -2,10 +2,10 @@
 title: "Quick Guide G16-b - SXTR kit series"
 slug: /quick-guide-g16-b-sxtr-kit-series
 source: https://manual.mikrotik.com/hardware/quick-guide-g16-b-sxtr-kit-series
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
-This guide can be downloaded as a <a href="/assets/files/quick-guide-g16-b-sxtr-kit-series-15d90884e78d60cc67d837c266951456.pdf" target="_blank" rel="noopener">PDF file</a>.
+This guide can be downloaded as a <a href="/assets/files/quick-guide-g16-b-sxtr-kit-series-9dfcd33df91bf22ba9d352a3d7480f5e.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 **Models: RBSXTR&R11e-LTE6 (SXT LTE6 kit), RBSXTR&R11e-LTE-US (SXT LTE kit), RBSXTR&R11e-LTE (SXT LTE kit), RBSXTR&R11e-4G (SXT 4G kit)**
 
@@ -968,7 +968,7 @@ Dit apparaat accepteert invoer van 24 V DC, 1.2 A voedingsadapter aangesloten op
 - Koppel het apparaat los van de stroom als het defect is. De snelste manier om dit te doen is door de stroomadapter uit het stopcontact te halen.
 - Om milieuverontreiniging te voorkomen, dient u het apparaat van het huisvuil te scheiden en op een veilige manier af te voeren, bijvoorbeeld in daarvoor bestemde ruimtes. Zorg dat u vertrouwd raakt met de procedures voor het correct vervoeren van de apparatuur naar aangewezen inzamelpunten in uw omgeving.
 
-**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de FCC-, IC- en EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op niet meer dan 120 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
+**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de FCC-, IC- en EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op meer dan 120 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
 
 Fabrikant: Mikrotikls SIA, Unijas 2, Riga, Letland, LV1039.
 

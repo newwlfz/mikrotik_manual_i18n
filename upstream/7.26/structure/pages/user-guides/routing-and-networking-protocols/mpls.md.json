@@ -4,12 +4,12 @@
   "local_path": "user-guides/routing-and-networking-protocols/mpls.md",
   "source_url": "https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls.md",
   "html_url": "https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls",
-  "md_sha256": "427239bea4f78d50c6658290fbe0c76b691042aa2d924320df408f28cd77ef4b",
-  "html_sha256": "c8002fc863dfa3f516d56fd70193a7a4e116c6d16e2d4faf6b717b51a4ca03c9",
+  "md_sha256": "a5b15e6c019f8e8fe40fb4f19811cdba3b84c443a48dd6d9321f845810619374",
+  "html_sha256": "5484e8a47877a133a0dbbfe0ec8d0a05dd52ca968c13508e67ad4ab6335e27aa",
   "body": {
     "html": {
       "lists": 7,
-      "listItems": 37,
+      "listItems": 38,
       "br": 0,
       "details": 0,
       "tables": 1,
@@ -18,8 +18,8 @@
       "wideTables": 0
     },
     "md": {
-      "lists": 37,
-      "listItems": 37,
+      "lists": 38,
+      "listItems": 38,
       "br": 0,
       "details": 0,
       "tables": 1,
@@ -37,7 +37,12 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        38,
+        37
+      ]
+    }
   },
   "kind": "page",
   "tables": [

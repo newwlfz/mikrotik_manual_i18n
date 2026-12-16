@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/proxy/refreshes"
 sidebar_position: 10
 title: "refreshes"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/proxy/refreshes
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/mpls/ldp/local-mapping"
 sidebar_position: 4
 title: "local-mapping"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/ldp/local-mapping
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

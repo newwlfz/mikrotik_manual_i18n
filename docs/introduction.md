@@ -6,7 +6,7 @@ description: 'MikroTik RouterOS is a powerful network operating system for Mikro
 tags:
   - 'cli-reference'
 source: https://manual.mikrotik.com/docs/introduction
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 pagination_prev: null
 ---
 

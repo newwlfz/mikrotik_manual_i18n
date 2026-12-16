@@ -7,7 +7,7 @@ tags:
   - 'firewall'
   - 'packet-flow'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 A packet passes through several RouterOS facilities on its way through the router: bridging, routing, MPLS, the firewall, queues and others. This page shows the order in which these facilities process a packet. Use it when a configuration combines several facilities, for example packet marks with queues, or NAT with policy routing.
@@ -437,7 +437,7 @@ FastPath handler is used if the following conditions are met:
 Packets will travel the FastPath way if FastTrack is used no matter whether the above conditions are met.
 :::
 
-FastPath caches IPv4 and IPv6 routes by destination address, not by L4 ports or inner headers. Therefore the ECMP `l4` and `l3-inner` policies do not provide per-flow distribution for FastPath-cached traffic.
+FastPath applies the ECMP `l4` hash policy to IPv4 and IPv6 traffic, including FastTracked connections, so flows to the same destination can use different nexthops. FastPath does not read inner headers, so the `l3-inner` policy does not provide per-flow distribution for FastPath-cached traffic.
 
 Traffic Generator automatically uses FastPath if the interface supports this feature.
 

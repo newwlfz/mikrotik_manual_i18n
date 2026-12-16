@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/user-manager/router/reset-counters"
 sidebar_position: 2
 title: "reset-counters"
 source: https://manual.mikrotik.com/docs/cli-reference/user-manager/router/reset-counters
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

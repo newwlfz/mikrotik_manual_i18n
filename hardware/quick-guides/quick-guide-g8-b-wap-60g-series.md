@@ -2,10 +2,10 @@
 title: "Quick Guide G8-b - wAP 60G series"
 slug: /quick-guide-g8-b-wap-60g-series
 source: https://manual.mikrotik.com/hardware/quick-guide-g8-b-wap-60g-series
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
-This guide can be downloaded as a <a href="/assets/files/quick-guide-g8-b-wap-60g-series-5d7ad46a8534e1b9f5ba0bc065179aa3.pdf" target="_blank" rel="noopener">PDF file</a>.
+This guide can be downloaded as a <a href="/assets/files/quick-guide-g8-b-wap-60g-series-ff1013a24e3c070d7e191248cce3b8ed.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 **Models: RBwAPG-60ad (wAP 60G), RBwAPG-60adkit (Wireless Wire), RBwAPG-60ad-SA (wAP 60Gx3 AP), RBwAPG-60ad-A (wAP 60G AP)**
 
@@ -982,7 +982,7 @@ Het is de verantwoordelijkheid van de eindgebruiker om de lokale landregelgeving
 - Koppel het apparaat los van de stroom in het geval van een apparaatstoring. De snelste manier om dit te doen, is door de stroomadapter uit het stopcontact te halen. Het stopcontact moet in de buurt van de apparatuur worden geïnstalleerd en moet gemakkelijk toegankelijk zijn.
 - Dit is een Klasse A-product. In een huiselijke omgeving kan dit product radio-interferentie veroorzaken, in welk geval de gebruiker mogelijk passende maatregelen dient te nemen!
 
-**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op niet meer dan 20 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
+**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op meer dan 20 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
 
 Fabrikant: Mikrotikls SIA, Unijas 2, Riga, Letland, LV1039.
 

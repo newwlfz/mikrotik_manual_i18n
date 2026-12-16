@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/bgp/vpn"
 sidebar_position: 8
 title: "vpn"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/bgp/vpn
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

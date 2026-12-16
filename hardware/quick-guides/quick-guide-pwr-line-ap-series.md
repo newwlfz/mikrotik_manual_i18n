@@ -2,10 +2,10 @@
 title: "Quick Guide - PWR-LINE AP series"
 slug: /quick-guide-pwr-line-ap-series
 source: https://manual.mikrotik.com/hardware/quick-guide-pwr-line-ap-series
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
-This guide can be downloaded as a <a href="/assets/files/quick-guide-pwr-line-ap-series-092080e05251527cd800ad6a008886ed.pdf" target="_blank" rel="noopener">PDF file</a>.
+This guide can be downloaded as a <a href="/assets/files/quick-guide-pwr-line-ap-series-e33c9679cf7a6e8671158849c5417621.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 ![MikroTik logo](/img/006ed1efb541aebe.png)
 
@@ -949,7 +949,7 @@ Het apparaat kan rechtstreeks worden gevoed vanaf een 100-240 V ~ 50 / 60Hz stop
 ![Electric shock hazard warning symbol](/img/6ff277384aee39fd.png)
  Gevaar voor elektrische schokken. Deze apparatuur mag alleen worden onderhouden door getraind personeel.
 
-**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de FCC-, IC- en EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op niet meer dan 20 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
+**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de FCC-, IC- en EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op meer dan 20 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
 
 Fabrikant: Mikrotikls SIA, Brivibas gatve 214i Riga, Letland, LV1039.
 

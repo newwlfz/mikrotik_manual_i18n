@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/aaa"
 sidebar_position: 1
 title: "aaa"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/aaa
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

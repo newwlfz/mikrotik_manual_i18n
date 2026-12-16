@@ -8,7 +8,7 @@ tags:
   - 'multicast'
   - 'routing'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/multicast/igmp-proxy
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 The Internet Group Management Protocol (IGMP) proxy forwards IPv4 multicast from one upstream interface to downstream

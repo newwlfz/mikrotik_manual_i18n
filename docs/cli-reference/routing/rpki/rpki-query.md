@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/rpki/rpki-query"
 sidebar_position: 2
 title: "rpki-query"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/rpki/rpki-query
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

@@ -7,7 +7,7 @@ tags:
   - 'configuration-profiles'
   - 'access-lists'
 source: https://manual.mikrotik.com/docs/wireless/wifi
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 The `/interface/wifi` menu configures the Wi-Fi interfaces of **Wi-Fi 6 and later** (802.11ax/be) devices, **Wi-Fi HaLow** (802.11ah) interfaces, and Wi-Fi 5 (802.11ac) devices that run the `wifi-qcom-ac` driver package.

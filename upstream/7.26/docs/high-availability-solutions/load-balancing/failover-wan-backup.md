@@ -46,6 +46,18 @@ With `check-gateway=ping`, the router pings the gateway of the route. When the g
 
 In `/ip/route/print`, the route of ISP1 has the flag `A` (active). After the gateway of ISP1 stops answering, this route gets the flag `I` (inactive) and the route of ISP2 becomes active. The router pings the gateway every 10 seconds and needs three failed checks in a row, so this takes about 20 seconds with the default timing.
 
+### Change the gateway check timing
+
+To detect a failed link faster, for example to keep payment terminals and remote desktop sessions from timing out, shorten the gateway check in `/routing/settings`:
+
+```ros
+/routing/settings
+set check-gateway-ping-interval=1s check-gateway-ping-timeout=500ms \
+    check-gateway-ping-count=1
+```
+
+The router then checks the gateway every second, waits up to 500 ms for a reply, and marks the gateway unreachable after two missed checks, so failover takes about 2 seconds. The settings apply to all routes with `check-gateway=ping` on the router. A shorter interval sends more probes and marks a route inactive on a short loss of replies, so choose values that fit the quality of the links.
+
 An answer from the gateway shows only that the link between the router and the gateway works. The gateway can answer while the provider has no connection to the internet, and then the router keeps using a link that does not work.
 
 ## Check hosts on the internet

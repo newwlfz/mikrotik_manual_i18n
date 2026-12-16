@@ -4650,6 +4650,11 @@
     "id": "cli-reference/system/clock/manual/index"
   },
   {
+    "href": "/docs/7.24/cli-reference/system/console/screen/",
+    "label": "screen",
+    "id": "cli-reference/system/console/screen/index"
+  },
+  {
     "href": "/docs/7.24/cli-reference/system/default-configuration/caps-mode-script/",
     "label": "caps-mode-script",
     "id": "cli-reference/system/default-configuration/caps-mode-script/index"
@@ -4668,11 +4673,6 @@
     "href": "/docs/7.24/cli-reference/system/default-configuration/wps-sync-mode-script/",
     "label": "wps-sync-mode-script",
     "id": "cli-reference/system/default-configuration/wps-sync-mode-script/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/system/console/screen/",
-    "label": "screen",
-    "id": "cli-reference/system/console/screen/index"
   },
   {
     "href": "/docs/7.24/cli-reference/system/device-mode/update/",
@@ -4885,16 +4885,6 @@
     "id": "cli-reference/system/resource/hardware/index"
   },
   {
-    "href": "/docs/7.24/cli-reference/system/resource/irq/",
-    "label": "irq",
-    "id": "cli-reference/system/resource/irq/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/system/resource/monitor/",
-    "label": "monitor",
-    "id": "cli-reference/system/resource/monitor/index"
-  },
-  {
     "href": "/docs/7.24/cli-reference/system/resource/hardware/authorize/",
     "label": "authorize",
     "id": "cli-reference/system/resource/hardware/authorize/index"
@@ -4908,6 +4898,16 @@
     "href": "/docs/7.24/cli-reference/system/resource/hardware/usb-settings/",
     "label": "usb-settings",
     "id": "cli-reference/system/resource/hardware/usb-settings/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/system/resource/irq/",
+    "label": "irq",
+    "id": "cli-reference/system/resource/irq/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/system/resource/monitor/",
+    "label": "monitor",
+    "id": "cli-reference/system/resource/monitor/index"
   },
   {
     "href": "/docs/7.24/cli-reference/system/resource/irq/rps/",

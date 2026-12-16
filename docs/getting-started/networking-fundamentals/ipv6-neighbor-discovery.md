@@ -8,7 +8,7 @@ tags:
   - 'neighbor-discovery'
   - 'radvd'
 source: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 RouterOS supports IPv6 Neighbor Discovery and stateless address autoconfiguration with its router advertisement daemon (RADVD). Hosts on a link use the router advertisements to configure their IPv6 addresses and their default router.

@@ -27,5 +27,5 @@ LDP instances. An instance sets the LSR ID, the transport addresses and the addr
 <ArgTableRow arg="vrf" typ="enum" unset="1">Name of the VRF table this instance will operate on.</ArgTableRow>
 <ArgTableRow arg="afi" typ="ubit (ip, ipv6)" unset="1">Address families the instance supports. With `ip,ipv6` and an IPv6 transport address, two neighbors that both prefer IPv6 use an IPv6 session and exchange IPv4 and IPv6 labels.</ArgTableRow>
 <ArgTableRow arg="preferred-afi" typ="enum (ip | ipv6)" unset="1">Determines which address family connection is preferred. Value is also set in dual-stack element (if used).</ArgTableRow>
-<ArgTableRow arg="tcp-md5-key" typ="string" unset="1"></ArgTableRow>
+<ArgTableRow arg="tcp-md5-key" typ="string" unset="1">Key used to authenticate the TCP connection of all LDP sessions of the instance with a TCP MD5 signature as described in [RFC 2385](https://www.rfc-editor.org/rfc/rfc2385). A key set on a [`/mpls/ldp/neighbor`](./docs/cli-reference/mpls/ldp/neighbor/) entry takes precedence for that neighbor. Both ends of a session must use the same key. Leave empty to disable authentication. At most 80 characters. Changing the key restarts the LDP instance. The key is sensitive: `print` hides it and `/export` leaves it out unless `show-sensitive` is given.</ArgTableRow>
 </ArgTable>

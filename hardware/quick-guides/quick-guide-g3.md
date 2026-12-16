@@ -2,10 +2,10 @@
 title: "Quick Guide G3"
 slug: /quick-guide-g3
 source: https://manual.mikrotik.com/hardware/quick-guide-g3
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
-This guide can be downloaded as a <a href="/assets/files/quick-guide-g3-ee5cce5a8262f92e68211cd0986676c8.pdf" target="_blank" rel="noopener">PDF file</a>.
+This guide can be downloaded as a <a href="/assets/files/quick-guide-g3-7621306af982cf7c07d933b6c18c89ee.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 **Models: RBLDF-5nD (LDF 5), RBLDFG-5acD (LDF 5 ac), RBSXTsq5HPnD (SXTsq 5), RBSXTsqG-5acD (SXTsq 5 ac), RBSXTsq5nD (SXTsq Lite5), RBDiscG-5acD (DISC Lite5 ac), RBDisc-5nD (DISC Lite5), RBLHG-5nD (LHG 5), RBLHG-5HPnD (LHG HP5), RBLHGG-5acD (LHG 5 ac), RBLHGG-5acD-XL (LHG XL 5 ac), RBLHG-5HPnD-XL (LHG XL HP5)**
 
@@ -1039,7 +1039,7 @@ Afhankelijk van de gebruikte antenne, moet u de versterking instellen. Dit is om
 - Het stopcontact moet in de buurt van de apparatuur worden geïnstalleerd en moet gemakkelijk toegankelijk zijn.
 - Koppel het apparaat los van de stroom in het geval van een apparaatstoring. De snelste manier om dit te doen, is door de stroomadapter uit het stopcontact te halen.
 
-**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de FCC-, IC- en EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op niet meer dan 40 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
+**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de FCC-, IC- en EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op meer dan 40 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
 
 Fabrikant: Mikrotikls SIA, Unijas iela 2, Riga, Letland, LV1039.
 

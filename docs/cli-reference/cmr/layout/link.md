@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/cmr/layout/link"
 sidebar_position: 2
 title: "link"
 source: https://manual.mikrotik.com/docs/cli-reference/cmr/layout/link
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

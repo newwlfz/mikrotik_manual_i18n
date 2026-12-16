@@ -5,7 +5,7 @@ description: 'Netinstall installs or reinstalls RouterOS over the network on Mik
 tags:
   - 'netinstall'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/netinstall
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 Netinstall installs RouterOS over the network. Use it to recover a device that no longer starts or

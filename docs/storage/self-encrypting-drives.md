@@ -4,7 +4,7 @@ sidebar_position: 10
 title: "Self-encrypting drives (SED)"
 description: 'RouterOS supports Self-Encrypting Drives (SED) using the TCG-Opal standard, requiring the Storage package. Supported drives show o (inactive) / O (active) flags in /disk/print, and encryption can be enabled with self-encryption-password.'
 source: https://manual.mikrotik.com/docs/storage/self-encrypting-drives
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 :::info

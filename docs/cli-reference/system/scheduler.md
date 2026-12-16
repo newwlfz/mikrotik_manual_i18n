@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/scheduler"
 sidebar_position: 27
 title: "scheduler"
 source: https://manual.mikrotik.com/docs/cli-reference/system/scheduler
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

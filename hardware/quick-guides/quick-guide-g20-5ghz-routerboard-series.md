@@ -2,10 +2,10 @@
 title: "Quick Guide G20 - 5GHz RouterBOARD series"
 slug: /quick-guide-g20-5ghz-routerboard-series
 source: https://manual.mikrotik.com/hardware/quick-guide-g20-5ghz-routerboard-series
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
-This guide can be downloaded as a <a href="/assets/files/quick-guide-g20-5ghz-routerboard-series-1da4fd728ca82eb1bc973e16d1df59ba.pdf" target="_blank" rel="noopener">PDF file</a>.
+This guide can be downloaded as a <a href="/assets/files/quick-guide-g20-5ghz-routerboard-series-154dd4ec0f767aa59d715271f3395cb0.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 **Models:** RB911G-5HPnD, RB912UAG-5HPnD, RB922UAGS-5HPacD, RB911G-5HPacD, RB911-5HnD (911 Lite5 dual), RB911-5HacD (911 Lite5 ac), RB911-5Hn (911 Lite5)
 
@@ -1147,7 +1147,7 @@ Afhankelijk van de gebruikte antenne, moet u de versterking en de '*Installation
 - Dit is een klasse A-product. In een huiselijke omgeving kan dit product radio-interferentie veroorzaken. In dat geval moet de gebruiker mogelijk adequate maatregelen nemen.
 - Om besmetting van het milieu te voorkomen, moet u het apparaat scheiden van huishoudelijk afval en het op een veilige manier weggooien, bijvoorbeeld op de daarvoor bestemde plaatsen. Zorg ervoor dat u bekend bent met de procedures voor het correct transporteren van de apparatuur naar de aangewezen inzamelpunten bij u in de buurt.
 
-**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de FCC-, IC- en EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op niet meer dan 330 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
+**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de FCC-, IC- en EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op meer dan 330 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
 
 Fabrikant: Mikrotikls SIA, Unijas 2, Riga, Letland, LV1039.
 

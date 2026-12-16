@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/bgp/instance"
 sidebar_position: 4
 title: "instance"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/bgp/instance
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

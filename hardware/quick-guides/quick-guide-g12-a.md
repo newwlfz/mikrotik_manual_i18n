@@ -2,10 +2,10 @@
 title: "Quick Guide G12-a"
 slug: /quick-guide-g12-a
 source: https://manual.mikrotik.com/hardware/quick-guide-g12-a
-captured_at: '2026-12-16T07:09:16.942Z'
+captured_at: '2026-12-16T13:58:29.410Z'
 ---
 
-This guide can be downloaded as a <a href="/assets/files/quick-guide-g12-a-6c49802713da26d17cdeea721cd52e24.pdf" target="_blank" rel="noopener">PDF file</a>.
+This guide can be downloaded as a <a href="/assets/files/quick-guide-g12-a-225b22d58e413e385dfa5e2c28e7ca2c.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 **Models: CRS109-8G-1S-2HnD-IN, CRS125-24G-1S-2HnD-IN, RBmAP2nD (mAP), RBcAPL-2nD (cAP lite), RBcAP2nD (cAP), RB951Ui-2nD (hAP), RB951Ui-2HnD, RB951G-2HnD, RB2011UiAS-2HnD-IN**
 
@@ -984,7 +984,7 @@ Het is de verantwoordelijkheid van de eindgebruiker om de lokale landelijke voor
 - Koppel het apparaat los van de stroom als het defect is. De snelste manier om dit te doen is door de stroomadapter uit het stopcontact te halen.
 - Om milieuverontreiniging te voorkomen, dient u het apparaat van het huisvuil te scheiden en op een veilige manier af te voeren, bijvoorbeeld in daarvoor bestemde ruimtes. Zorg dat u vertrouwd raakt met de procedures voor het correct vervoeren van de apparatuur naar aangewezen inzamelpunten in uw omgeving.
 
-**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op niet meer dan 30 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
+**Blootstelling aan radiofrequente straling:** deze MikroTik-apparatuur voldoet aan de EU-limieten voor blootstelling aan straling die zijn vastgelegd voor een ongecontroleerde omgeving. Dit MikroTik-apparaat moet worden geïnstalleerd en bediend op meer dan 30 centimeter van uw lichaam, beroepsgebruiker of het grote publiek.
 
 Fabrikant: Mikrotikls SIA, Unijas 2, Riga, Letland, LV1039.
 

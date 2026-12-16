@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/ipsec/mode-config"
 sidebar_position: 5
 title: "mode-config"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/ipsec/mode-config
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

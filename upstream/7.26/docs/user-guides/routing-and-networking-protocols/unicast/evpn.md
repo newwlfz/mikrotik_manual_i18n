@@ -1114,7 +1114,7 @@ The `dst-address` of an EVPN route encodes the route:
 ```text
 [rd]type:x|y
  ^   ^   ^ ^
- |   |   | +- type-specific data: MAC address, MAC and IP address, VTEP address, ESI
+ |   |   | +- type-specific data: MAC address, MAC and IP address (IPv4 or IPv6), VTEP address, ESI
  |   |   +--- Ethernet tag (0, or the VNI in a bundle), or the ESI of an es route
  |   +------- route type: ad, macip, imet, es
  +----------- route distinguisher
@@ -1126,12 +1126,24 @@ The `dst-address` of an EVPN route encodes the route:
   that address as a dynamic VTEP of the VXLAN interface with the route's VNI, and removes it when the route is
   withdrawn.
 - MAC addresses from `macip` routes go into the bridge host table with the `E` flag, on the VXLAN interface.
-- A leaf that has an IP address on a VLAN interface of the bridge also advertises `macip` routes with the IP
-  address, for the hosts in its ARP table on that interface whose MAC address it learned on a local port.
-- Received `macip` routes with an IP address create no ARP entries, and the leaf does not answer ARP requests for
-  these addresses: the broadcast ARP request of a host reaches the remote host through the overlay.
 - The `evpn` log topic shows the VTEPs that are added and removed, and the MAC addresses that are advertised and
   learned.
+
+### MAC-IP routes for neighbor addresses
+
+A leaf with a VLAN interface for the EVPN VLAN in the bridge advertises `macip` routes with an IP address for the
+neighbors on that interface whose MAC address it learned on a local bridge port. It takes IPv4 neighbors from
+the ARP table and IPv6 neighbors from neighbor discovery (ND). Link-local IPv6 addresses are not advertised. For
+an IPv6 neighbor that is a router, RouterOS adds the ARP/ND extended community
+([RFC 9047](https://www.rfc-editor.org/rfc/rfc9047)) with the `R` (router) flag set.
+
+When a leaf receives a `macip` route with an IP address and has a VLAN interface in the bridge for the route's
+VLAN, it installs a neighbor entry for the remote host on that VLAN interface, with the MAC address from the
+route and the `noarp` status. An IPv6 route with the `R` flag marks the neighbor as a router. RouterOS removes the
+neighbor entry when the route is withdrawn.
+
+RouterOS does not suppress ARP for these addresses: the leaf does not answer ARP requests for them, and the
+broadcast ARP request of a host reaches the remote host through the overlay.
 
 ### MTU
 

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/lcd/take-screenshot"
 sidebar_position: 7
 title: "take-screenshot"
 source: https://manual.mikrotik.com/docs/cli-reference/lcd/take-screenshot
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------

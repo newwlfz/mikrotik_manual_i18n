@@ -19,11 +19,18 @@ PTP support is hardware dependent; see [supported devices](./docs/system-informa
 
 ## Clock roles
 
-Every PTP clock takes one of these roles in a network:
+A PTP network is built from these clocks:
 
-- An ordinary clock is an end device with a single PTP port; it is either a grandmaster that provides time or a slave that synchronizes to a grandmaster.
-- A boundary clock has more than one PTP port: one port synchronizes to the grandmaster, the other ports act as masters towards downstream clocks and forward time to them.
-- A transparent clock does not synchronize its own clock; it measures the time each PTP message spends in the device and forwards the message (see [transparent clock](./docs/system-information-and-utilities/precision-time-protocol/#transparent-clock)).
+- **Grandmaster clock (GM)**: the time source of the PTP domain. It is not a separate kind of device: the best master clock algorithm (BMCA, below) elects one clock as grandmaster, and every other clock synchronizes to it.
+- **Ordinary clock (OC)**: a clock with a single PTP port. It is either the grandmaster or a slave.
+- **Boundary clock (BC)**: a clock with more than one PTP port. One port is a slave towards the grandmaster; the other ports are masters towards downstream clocks. A boundary clock ends the synchronization path from its master and starts a new one towards its slaves.
+- **Transparent clock (TC)**: does not synchronize its own clock. It forwards PTP messages and adds the time each message spent inside the device (residence time) to the message, so the downstream clock can remove it (see [transparent clock](./docs/system-information-and-utilities/precision-time-protocol/#transparent-clock)).
+
+RouterOS runs as a two-step ordinary clock or boundary clock, and as an E2E transparent clock on the devices marked in [supported devices](./docs/system-information-and-utilities/precision-time-protocol/#supported-devices).
+
+![PTP clock roles: a grandmaster feeds a boundary clock, which feeds an ordinary clock directly and a second ordinary clock through a transparent clock](./img/precision-time-protocol-clock-roles.svg#gh-light-mode-only)![PTP clock roles: a grandmaster feeds a boundary clock, which feeds an ordinary clock directly and a second ordinary clock through a transparent clock](./img/precision-time-protocol-clock-roles_dark.svg#gh-dark-mode-only)
+
+M and S mark the master and slave port of each link. The ordinary clock behind the transparent clock is a slave of the boundary clock: the transparent clock has no master or slave port of its own, it only forwards and corrects the messages between them.
 
 The grandmaster is elected with the best master clock algorithm (BMCA). With `role=bmca` on a port, the port compares announcement messages from its neighbors and picks a master or slave role. Clocks are compared on these attributes of the grandmaster, in this order, and the lower value wins at the first difference:
 
@@ -34,7 +41,62 @@ The grandmaster is elected with the best master clock algorithm (BMCA). With `ro
 5. `priority2`
 6. Clock identity (tie-breaker)
 
-`priority1` and `priority2` are the values you set; the other attributes come from the grandmaster clock's quality. The G.8275.1 profile uses its own election rules, where `priority1` is fixed. Both values, like `domain`, are set in [`/system/ptp`](./docs/cli-reference/system/ptp/). A domain separates independent PTP instances sharing the same network. Instead of letting BMCA decide, you can force a port's role with the `role` property in [`/system/ptp/port`](./docs/cli-reference/system/ptp/port/#role): `role=master` or `role=slave` pins the role and disables the BMCA decision on that port. A static role hierarchy suits networks where the clock hierarchy must not change, for example industrial networks, and PTP devices that do not implement BMCA.
+`priority1` and `priority2` are the values you set; the other attributes come from the grandmaster clock's quality.
+
+The G.8275.1 profile uses its own election rules (the Alternate BTCA of ITU-T G.8275.1). `priority1` is fixed at 128 and is not compared. Clocks are compared in this order, and the lower value wins at the first difference:
+
+1. Clock class
+2. Clock accuracy
+3. Clock variance (`offsetScaledLogVariance`)
+4. `priority2`
+5. Local priority of the receiving port (`localPriority`)
+6. Clock identity (tie-breaker)
+
+RouterOS does not offer a `localPriority` setting.
+
+`priority1` and `priority2`, like `domain`, are set in [`/system/ptp`](./docs/cli-reference/system/ptp/). A domain separates independent PTP instances sharing the same network. Instead of letting BMCA decide, you can force a port's role with the `role` property in [`/system/ptp/port`](./docs/cli-reference/system/ptp/port/#role): `role=master` or `role=slave` pins the role and disables the BMCA decision on that port. A static role hierarchy suits networks where the clock hierarchy must not change, for example industrial networks, and PTP devices that do not implement BMCA.
+
+## How PTP synchronizes
+
+A slave synchronizes to its master by exchanging four messages. The master and the slave record, in hardware, the exact time each timed message leaves or arrives: these are the four timestamps t1 to t4. t1 and t4 are read from the master's clock, t2 and t3 from the slave's clock.
+
+1. The master sends a **Sync** message. t1 is the time it left the master.
+2. t2 is the time the Sync message arrived at the slave.
+3. The master sends a **Follow_Up** message that carries t1 to the slave (two-step mode).
+4. The slave sends a **Delay_Req** message. t3 is the time it left the slave.
+5. t4 is the time the Delay_Req message arrived at the master. The master returns t4 to the slave in a **Delay_Resp** message.
+
+![PTP message exchange: Sync and Follow_Up from master to slave, Delay_Req from slave to master and Delay_Resp back, with the timestamps t1 to t4 on each clock's time axis and the timestamps the slave knows after each message](./img/precision-time-protocol-message-exchange.svg#gh-light-mode-only)![PTP message exchange: Sync and Follow_Up from master to slave, Delay_Req from slave to master and Delay_Resp back, with the timestamps t1 to t4 on each clock's time axis and the timestamps the slave knows after each message](./img/precision-time-protocol-message-exchange_dark.svg#gh-dark-mode-only)
+
+Time runs downwards on each clock. The arrows slope because every message takes time to cross the link: that time is the path delay PTP measures. Solid arrows are the timed messages; dashed arrows only carry a timestamp to the slave.
+
+The slave computes the mean path delay and its offset from the four timestamps:
+
+```text
+mean path delay = ((t2 - t1) + (t4 - t3)) / 2
+offset          = (t2 - t1) - mean path delay
+```
+
+The slave corrects its clock by the offset. `/system/ptp/monitor` shows the result as `offset` and the measured delay as `slave-port-delay` (see [monitor synchronization](./docs/system-information-and-utilities/precision-time-protocol/#monitor-synchronization)).
+
+:::note
+The calculation assumes the delay is the same in both directions. If the two directions differ by d, the slave's time is off by d/2, and PTP cannot see this error.
+:::
+
+A transparent clock on the path adds its residence time to the correction field of the Sync (or Follow_Up) and Delay_Req messages, and the slave removes it, so time spent queued inside the switch is not counted as path delay.
+
+### One-step and two-step
+
+A two-step master sends t1 in a separate Follow_Up message, while a one-step master writes t1 into the Sync message itself and sends no Follow_Up. RouterOS sends two-step. As a slave, RouterOS synchronizes to one-step and two-step masters without any configuration.
+
+### Delay mechanisms: E2E and P2P
+
+| Mechanism | Messages | What is measured |
+| :-- | :-- | :-- |
+| E2E (end-to-end) | `Delay_Req`, `Delay_Resp` | The slave measures the delay of the whole path to its master, as in the diagram above. |
+| P2P (peer-to-peer) | `Pdelay_Req`, `Pdelay_Resp`, `Pdelay_Resp_Follow_Up` | Every port measures the delay of its own link to the directly connected neighbor, in both master and slave state. |
+
+In RouterOS, the 802.1AS profile uses P2P and the other profiles E2E (`delay-mode=auto`). The G.8275.1 profile allows E2E only. Every clock on a path must use the same mechanism.
 
 ## Configure PTP
 
@@ -48,9 +110,19 @@ Create a profile instance (this example uses the 802.1AS profile):
 
 PTP only syncs when all clocks in the chain run the same profile, so make the profile (and with it the domain, transport and delay mode) match your grandmaster and the rest of the PTP network.
 
+| Profile | `profile=` | Use |
+| :-- | :-- | :-- |
+| Default | `default` | General-purpose IEEE 1588 synchronization, when no industry profile is required. |
+| 802.1AS | `802.1as` | Time-sensitive audio, video and control traffic in Ethernet networks (AVB, TSN). |
+| AES67 | `aes67` | Professional audio over IP, including low-latency live sound. |
+| G.8275.1 | `g8275.1` | Telecom phase/time and frequency synchronization where every node on the path is a PTP clock (boundary or transparent clock), with no PTP-unaware switches. |
+| SMPTE 2059 | `smpte-2059` | Synchronization of audio and video equipment in professional broadcast. |
+
+Choose the profile your grandmaster and the other devices in the PTP network use. The values each profile presets are listed in [technical details](./docs/system-information-and-utilities/precision-time-protocol/#technical-details).
+
 Profile parameters left at `auto` take the values their profile defines (for example 802.1AS sets `priority1=246`, `priority2=248`, transport on layer 2 and P2P delay measurement — the per-profile presets are listed in the CLI reference rows).
 
-`delay-mode` selects how the path delay is measured: `e2e` (end-to-end request-response between the slave and the master) or `p2p` (peer delay measured between neighboring ports). 802.1AS uses P2P delay measurement, the other profiles E2E.
+`delay-mode` selects how the path delay is measured: `e2e` (end-to-end request-response between the slave and the master) or `p2p` (peer delay measured between neighboring ports). 802.1AS uses P2P delay measurement, the other profiles E2E. See [delay mechanisms](./docs/system-information-and-utilities/precision-time-protocol/#delay-mechanisms-e2e-and-p2p).
 
 Some profiles restrict the values you can set, and RouterOS refuses a change that breaks the restriction:
 

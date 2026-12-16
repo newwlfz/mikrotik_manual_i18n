@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/certificate/enable-ssl-certificate"
 sidebar_position: 9
 title: "enable-ssl-certificate"
 source: https://manual.mikrotik.com/docs/cli-reference/certificate/enable-ssl-certificate
-captured_at: '2026-12-15T22:38:49.659Z'
+captured_at: '2026-12-16T13:58:28.995Z'
 ---
 
 -----------
