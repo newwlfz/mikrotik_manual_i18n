@@ -2,7 +2,7 @@
 title: "LHG-5axD"
 slug: /lhg-5axd
 source: https://manual.mikrotik.com/hardware/lhg-5axd
-captured_at: '2026-12-15T22:38:50.090Z'
+captured_at: '2026-12-16T07:09:16.942Z'
 ---
 
 ![LHG-5axD](/img/2703f96e0e805ba3.jpg)

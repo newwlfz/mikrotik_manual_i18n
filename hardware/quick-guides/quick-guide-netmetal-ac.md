@@ -2,7 +2,7 @@
 title: "Quick Guide - NetMetal ac²"
 slug: /quick-guide-netmetal-ac
 source: https://manual.mikrotik.com/hardware/quick-guide-netmetal-ac
-captured_at: '2026-12-15T22:38:50.090Z'
+captured_at: '2026-12-16T07:09:16.942Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-netmetal-ac-ee9681bb7674d951310fba212563bc0a.pdf" target="_blank" rel="noopener">PDF file</a>.

@@ -2,7 +2,7 @@
 title: "CRS354-48P-4S+2Q+RM"
 slug: /crs354-48p-4s-plus-2q-plus-rm
 source: https://manual.mikrotik.com/hardware/crs354-48p-4s-plus-2q-plus-rm
-captured_at: '2026-12-15T22:38:50.090Z'
+captured_at: '2026-12-16T07:09:16.942Z'
 ---
 
 ![CRS354-48P-4S+2Q+RM](/img/e66c7c05186d738d.jpg)

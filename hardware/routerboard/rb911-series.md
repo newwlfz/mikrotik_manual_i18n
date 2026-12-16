@@ -2,7 +2,7 @@
 title: "RB911-series"
 slug: /rb911-series
 source: https://manual.mikrotik.com/hardware/rb911-series
-captured_at: '2026-12-15T22:38:50.090Z'
+captured_at: '2026-12-16T07:09:16.942Z'
 ---
 
 ![RB911-series](/img/7e333f989e2f2ffe.jpg)

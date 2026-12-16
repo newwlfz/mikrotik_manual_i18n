@@ -2,7 +2,7 @@
 title: "LAMP 5G R16"
 slug: /lamp-5g-r16
 source: https://manual.mikrotik.com/hardware/lamp-5g-r16
-captured_at: '2026-12-15T22:38:50.090Z'
+captured_at: '2026-12-16T07:09:16.942Z'
 ---
 
 ![LAMP 5G R16 outdoor unit on a pole mounting bracket](/img/861b3d16ec018683.webp)

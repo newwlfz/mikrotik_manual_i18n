@@ -90,11 +90,6 @@
     "id": "authentication-authorization-accounting/hotspot-captive-portal/index"
   },
   {
-    "href": "/docs/7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/",
-    "label": "Hotspot customisation",
-    "id": "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/index"
-  },
-  {
     "href": "/docs/7.24/authentication-authorization-accounting/ppp-aaa/",
     "label": "PPP AAA",
     "id": "authentication-authorization-accounting/ppp-aaa/index"
@@ -143,6 +138,11 @@
     "href": "/docs/7.24/cli-reference/",
     "label": "CLI Reference",
     "id": "cli-reference/index"
+  },
+  {
+    "href": "/docs/7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/",
+    "label": "Hotspot customisation",
+    "id": "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/index"
   },
   {
     "href": "/docs/7.24/bridging-and-switching/marvell-prestera-switch-chip-features/",
@@ -3055,16 +3055,6 @@
     "id": "cli-reference/ip/firewall/calea/index"
   },
   {
-    "href": "/docs/7.24/cli-reference/ip/firewall/calea/reset-counters-all/",
-    "label": "reset-counters-all",
-    "id": "cli-reference/ip/firewall/calea/reset-counters-all/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/ip/firewall/calea/reset-counters/",
-    "label": "reset-counters",
-    "id": "cli-reference/ip/firewall/calea/reset-counters/index"
-  },
-  {
     "href": "/docs/7.24/cli-reference/ip/firewall/connection/",
     "label": "connection",
     "id": "cli-reference/ip/firewall/connection/index"
@@ -3098,6 +3088,16 @@
     "href": "/docs/7.24/cli-reference/ip/firewall/service-port/",
     "label": "service-port",
     "id": "cli-reference/ip/firewall/service-port/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/ip/firewall/calea/reset-counters-all/",
+    "label": "reset-counters-all",
+    "id": "cli-reference/ip/firewall/calea/reset-counters-all/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/ip/firewall/calea/reset-counters/",
+    "label": "reset-counters",
+    "id": "cli-reference/ip/firewall/calea/reset-counters/index"
   },
   {
     "href": "/docs/7.24/cli-reference/ip/firewall/connection/tracking/",
@@ -4650,11 +4650,6 @@
     "id": "cli-reference/system/clock/manual/index"
   },
   {
-    "href": "/docs/7.24/cli-reference/system/console/screen/",
-    "label": "screen",
-    "id": "cli-reference/system/console/screen/index"
-  },
-  {
     "href": "/docs/7.24/cli-reference/system/default-configuration/caps-mode-script/",
     "label": "caps-mode-script",
     "id": "cli-reference/system/default-configuration/caps-mode-script/index"
@@ -4673,6 +4668,11 @@
     "href": "/docs/7.24/cli-reference/system/default-configuration/wps-sync-mode-script/",
     "label": "wps-sync-mode-script",
     "id": "cli-reference/system/default-configuration/wps-sync-mode-script/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/system/console/screen/",
+    "label": "screen",
+    "id": "cli-reference/system/console/screen/index"
   },
   {
     "href": "/docs/7.24/cli-reference/system/device-mode/update/",

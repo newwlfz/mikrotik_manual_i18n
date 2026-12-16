@@ -2,7 +2,7 @@
 title: "Quick Guide - R11e-LR2"
 slug: /quick-guide-r11e-lr2
 source: https://manual.mikrotik.com/hardware/quick-guide-r11e-lr2
-captured_at: '2026-12-15T22:38:50.090Z'
+captured_at: '2026-12-16T07:09:16.942Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-r11e-lr2-5b88ed288b449fb9415d796e4c86b628.pdf" target="_blank" rel="noopener">PDF file</a>.

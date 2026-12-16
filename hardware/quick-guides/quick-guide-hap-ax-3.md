@@ -2,7 +2,7 @@
 title: "Quick Guide - hAP ax³"
 slug: /quick-guide-hap-ax-3
 source: https://manual.mikrotik.com/hardware/quick-guide-hap-ax-3
-captured_at: '2026-12-15T22:38:50.090Z'
+captured_at: '2026-12-16T07:09:16.942Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-hap-ax-3-d31c8b4e29ef3ac374a6fce3d6b1ea90.pdf" target="_blank" rel="noopener">PDF file</a>.

@@ -90,6 +90,11 @@
     "id": "authentication-authorization-accounting/hotspot-captive-portal/index"
   },
   {
+    "href": "/docs/7.25/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/",
+    "label": "Hotspot customisation",
+    "id": "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/index"
+  },
+  {
     "href": "/docs/7.25/authentication-authorization-accounting/ppp-aaa/",
     "label": "PPP AAA",
     "id": "authentication-authorization-accounting/ppp-aaa/index"
@@ -138,11 +143,6 @@
     "href": "/docs/7.25/cli-reference/",
     "label": "CLI Reference",
     "id": "cli-reference/index"
-  },
-  {
-    "href": "/docs/7.25/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/",
-    "label": "Hotspot customisation",
-    "id": "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/index"
   },
   {
     "href": "/docs/7.25/bridging-and-switching/marvell-prestera-switch-chip-features/",
@@ -2240,16 +2240,6 @@
     "id": "cli-reference/interface/wireless/align/index"
   },
   {
-    "href": "/docs/7.25/cli-reference/interface/wireless/align/monitor/",
-    "label": "monitor",
-    "id": "cli-reference/interface/wireless/align/monitor/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/interface/wireless/align/test-audio/",
-    "label": "test-audio",
-    "id": "cli-reference/interface/wireless/align/test-audio/index"
-  },
-  {
     "href": "/docs/7.25/cli-reference/interface/wireless/cap/",
     "label": "cap",
     "id": "cli-reference/interface/wireless/cap/index"
@@ -2358,6 +2348,16 @@
     "href": "/docs/7.25/cli-reference/interface/wireless/wps-push-button/",
     "label": "wps-push-button",
     "id": "cli-reference/interface/wireless/wps-push-button/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/interface/wireless/align/monitor/",
+    "label": "monitor",
+    "id": "cli-reference/interface/wireless/align/monitor/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/interface/wireless/align/test-audio/",
+    "label": "test-audio",
+    "id": "cli-reference/interface/wireless/align/test-audio/index"
   },
   {
     "href": "/docs/7.25/cli-reference/interface/wireless/info/allowed-channels/",
@@ -3745,21 +3745,6 @@
     "id": "cli-reference/lcd/interface/index"
   },
   {
-    "href": "/docs/7.25/cli-reference/lcd/interface/default-wireless/",
-    "label": "default-wireless",
-    "id": "cli-reference/lcd/interface/default-wireless/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/lcd/interface/display/",
-    "label": "display",
-    "id": "cli-reference/lcd/interface/display/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/lcd/interface/pages/",
-    "label": "pages",
-    "id": "cli-reference/lcd/interface/pages/index"
-  },
-  {
     "href": "/docs/7.25/cli-reference/lcd/pin/",
     "label": "pin",
     "id": "cli-reference/lcd/pin/index"
@@ -3783,6 +3768,21 @@
     "href": "/docs/7.25/cli-reference/lcd/take-screenshot/",
     "label": "take-screenshot",
     "id": "cli-reference/lcd/take-screenshot/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/lcd/interface/default-wireless/",
+    "label": "default-wireless",
+    "id": "cli-reference/lcd/interface/default-wireless/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/lcd/interface/display/",
+    "label": "display",
+    "id": "cli-reference/lcd/interface/display/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/lcd/interface/pages/",
+    "label": "pages",
+    "id": "cli-reference/lcd/interface/pages/index"
   },
   {
     "href": "/docs/7.25/cli-reference/mpls/forwarding-table/",
@@ -6745,21 +6745,6 @@
     "id": "user-guides/routing-and-networking-protocols/mpls/index"
   },
   {
-    "href": "/docs/7.25/user-guides/routing-and-networking-protocols/multicast/",
-    "label": "Multicast",
-    "id": "user-guides/routing-and-networking-protocols/multicast/index"
-  },
-  {
-    "href": "/docs/7.25/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target/",
-    "label": "Route Distinguisher and Route Target",
-    "id": "user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target/index"
-  },
-  {
-    "href": "/docs/7.25/user-guides/routing-and-networking-protocols/route-selection-and-filtering/",
-    "label": "Route Selection and Filtering",
-    "id": "user-guides/routing-and-networking-protocols/route-selection-and-filtering/index"
-  },
-  {
     "href": "/docs/7.25/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing/",
     "label": "EXP bit and MPLS Queuing",
     "id": "user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing/index"
@@ -6778,6 +6763,21 @@
     "href": "/docs/7.25/user-guides/routing-and-networking-protocols/mpls/vpls/",
     "label": "VPLS",
     "id": "user-guides/routing-and-networking-protocols/mpls/vpls/index"
+  },
+  {
+    "href": "/docs/7.25/user-guides/routing-and-networking-protocols/multicast/",
+    "label": "Multicast",
+    "id": "user-guides/routing-and-networking-protocols/multicast/index"
+  },
+  {
+    "href": "/docs/7.25/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target/",
+    "label": "Route Distinguisher and Route Target",
+    "id": "user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target/index"
+  },
+  {
+    "href": "/docs/7.25/user-guides/routing-and-networking-protocols/route-selection-and-filtering/",
+    "label": "Route Selection and Filtering",
+    "id": "user-guides/routing-and-networking-protocols/route-selection-and-filtering/index"
   },
   {
     "href": "/docs/7.25/user-guides/routing-and-networking-protocols/mpls/vpls/control-word/",
@@ -6810,31 +6810,6 @@
     "id": "user-guides/routing-and-networking-protocols/unicast/bgp/index"
   },
   {
-    "href": "/docs/7.25/user-guides/routing-and-networking-protocols/unicast/evpn/",
-    "label": "EVPN",
-    "id": "user-guides/routing-and-networking-protocols/unicast/evpn/index"
-  },
-  {
-    "href": "/docs/7.25/user-guides/routing-and-networking-protocols/unicast/is-is/",
-    "label": "IS-IS",
-    "id": "user-guides/routing-and-networking-protocols/unicast/is-is/index"
-  },
-  {
-    "href": "/docs/7.25/user-guides/routing-and-networking-protocols/unicast/ospf/",
-    "label": "OSPF",
-    "id": "user-guides/routing-and-networking-protocols/unicast/ospf/index"
-  },
-  {
-    "href": "/docs/7.25/user-guides/routing-and-networking-protocols/unicast/rip/",
-    "label": "RIP",
-    "id": "user-guides/routing-and-networking-protocols/unicast/rip/index"
-  },
-  {
-    "href": "/docs/7.25/user-guides/routing-and-networking-protocols/unicast/rpki/",
-    "label": "RPKI",
-    "id": "user-guides/routing-and-networking-protocols/unicast/rpki/index"
-  },
-  {
     "href": "/docs/7.25/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/",
     "label": "Understanding BGP",
     "id": "user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/index"
@@ -6858,6 +6833,31 @@
     "href": "/docs/7.25/user-guides/routing-and-networking-protocols/unicast/bgp/faq/",
     "label": "FAQ",
     "id": "user-guides/routing-and-networking-protocols/unicast/bgp/faq/index"
+  },
+  {
+    "href": "/docs/7.25/user-guides/routing-and-networking-protocols/unicast/evpn/",
+    "label": "EVPN",
+    "id": "user-guides/routing-and-networking-protocols/unicast/evpn/index"
+  },
+  {
+    "href": "/docs/7.25/user-guides/routing-and-networking-protocols/unicast/is-is/",
+    "label": "IS-IS",
+    "id": "user-guides/routing-and-networking-protocols/unicast/is-is/index"
+  },
+  {
+    "href": "/docs/7.25/user-guides/routing-and-networking-protocols/unicast/ospf/",
+    "label": "OSPF",
+    "id": "user-guides/routing-and-networking-protocols/unicast/ospf/index"
+  },
+  {
+    "href": "/docs/7.25/user-guides/routing-and-networking-protocols/unicast/rip/",
+    "label": "RIP",
+    "id": "user-guides/routing-and-networking-protocols/unicast/rip/index"
+  },
+  {
+    "href": "/docs/7.25/user-guides/routing-and-networking-protocols/unicast/rpki/",
+    "label": "RPKI",
+    "id": "user-guides/routing-and-networking-protocols/unicast/rpki/index"
   },
   {
     "href": "/docs/7.25/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf/",

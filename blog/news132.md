@@ -3,7 +3,7 @@ title: "Newsletter April 2026"
 date: 2026-04-22T00:00:00.000Z
 slug: /news132
 source: https://manual.mikrotik.com/blog/news132
-captured_at: '2026-12-15T22:39:20.461Z'
+captured_at: '2026-12-16T07:09:52.321Z'
 tags:
   - label: "Newsletter"
     permalink: newsletter

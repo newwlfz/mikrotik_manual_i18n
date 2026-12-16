@@ -2,7 +2,7 @@
 title: "cAP lite"
 slug: /cap-lite
 source: https://manual.mikrotik.com/hardware/cap-lite
-captured_at: '2026-12-15T22:38:50.090Z'
+captured_at: '2026-12-16T07:09:16.942Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/cap-lite-8e7e1eb94b4fc6724768d65879f97601.pdf" target="_blank" rel="noopener">PDF file</a>.

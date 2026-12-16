@@ -2,7 +2,7 @@
 title: "CSS326-24G-2S+RM"
 slug: /css326-24g-2s-plus-rm
 source: https://manual.mikrotik.com/hardware/css326-24g-2s-plus-rm
-captured_at: '2026-12-15T22:38:50.090Z'
+captured_at: '2026-12-16T07:09:16.942Z'
 ---
 
 ![CSS326-24G-2S+RM](/img/3118eeab69136873.jpg)

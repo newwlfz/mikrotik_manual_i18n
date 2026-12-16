@@ -2,7 +2,7 @@
 title: "RB5009UPr+S+OUT"
 slug: /rb5009upr-plus-s-plus-out
 source: https://manual.mikrotik.com/hardware/rb5009upr-plus-s-plus-out
-captured_at: '2026-12-15T22:38:50.090Z'
+captured_at: '2026-12-16T07:09:16.942Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/rb5009upr-plus-s-plus-out-fd77ee39d2cc5e218039daaab3a7cb8c.pdf" target="_blank" rel="noopener">PDF file</a>.

@@ -2,7 +2,7 @@
 title: "CCR1036-12G-4S-series"
 slug: /ccr1036-12g-4s-series
 source: https://manual.mikrotik.com/hardware/ccr1036-12g-4s-series
-captured_at: '2026-12-15T22:38:50.090Z'
+captured_at: '2026-12-16T07:09:16.942Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/ccr1036-12g-4s-series-45294314584f5b1c636144d26416bd5c.pdf" target="_blank" rel="noopener">PDF file</a>.

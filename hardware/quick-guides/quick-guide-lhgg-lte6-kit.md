@@ -2,7 +2,7 @@
 title: "Quick Guide - LHGG LTE6 kit"
 slug: /quick-guide-lhgg-lte6-kit
 source: https://manual.mikrotik.com/hardware/quick-guide-lhgg-lte6-kit
-captured_at: '2026-12-15T22:38:50.090Z'
+captured_at: '2026-12-16T07:09:16.942Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-lhgg-lte6-kit-62b2e37920706f85e926bb7b31e54285.pdf" target="_blank" rel="noopener">PDF file</a>.

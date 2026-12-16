@@ -2,7 +2,7 @@
 title: "Quick Guide - Audience series"
 slug: /quick-guide-audience-series
 source: https://manual.mikrotik.com/hardware/quick-guide-audience-series
-captured_at: '2026-12-15T22:38:50.090Z'
+captured_at: '2026-12-16T07:09:16.942Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-audience-series-63fd15ee52c8c915a640e41c96812661.pdf" target="_blank" rel="noopener">PDF file</a>.
