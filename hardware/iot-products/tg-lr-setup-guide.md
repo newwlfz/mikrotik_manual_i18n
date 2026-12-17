@@ -2,7 +2,7 @@
 title: "TG-LR82 / TG-LR92 User Manual"
 slug: /tg-lr-setup-guide
 source: https://manual.mikrotik.com/hardware/tg-lr-setup-guide
-captured_at: '2026-12-16T13:58:29.410Z'
+captured_at: '2026-12-17T07:13:51.260Z'
 ---
 
 <Anchor id="tg-lr" />

@@ -2,7 +2,7 @@
 title: "RBM33G"
 slug: /rbm33g
 source: https://manual.mikrotik.com/hardware/rbm33g
-captured_at: '2026-12-16T13:58:29.410Z'
+captured_at: '2026-12-17T07:13:51.260Z'
 ---
 
 ![RBM33G](/img/c3cd190322c3d0c9.jpg)

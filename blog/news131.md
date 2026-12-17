@@ -3,7 +3,7 @@ title: "Newsletter January 2026"
 date: 2026-01-13T00:00:00.000Z
 slug: /news131
 source: https://manual.mikrotik.com/blog/news131
-captured_at: '2026-12-16T13:59:10.684Z'
+captured_at: '2026-12-17T07:14:21.912Z'
 tags:
   - label: "Newsletter"
     permalink: newsletter

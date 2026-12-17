@@ -2,7 +2,7 @@
 title: "Quick Guide G14-a-hap-ac-lte6"
 slug: /quick-guide-g14-a-hap-ac-lte6
 source: https://manual.mikrotik.com/hardware/quick-guide-g14-a-hap-ac-lte6
-captured_at: '2026-12-16T13:58:29.410Z'
+captured_at: '2026-12-17T07:13:51.260Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g14-a-hap-ac-lte6-16ef35a66f9e71d32fd41b62a2234b6c.pdf" target="_blank" rel="noopener">PDF file</a>.

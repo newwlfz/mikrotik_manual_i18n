@@ -2,7 +2,7 @@
 title: "CRS326-4C+20G+2Q+RM"
 slug: /crs326-4c-plus-20g-plus-2q-plus-rm
 source: https://manual.mikrotik.com/hardware/crs326-4c-plus-20g-plus-2q-plus-rm
-captured_at: '2026-12-16T13:58:29.410Z'
+captured_at: '2026-12-17T07:13:51.260Z'
 ---
 
 ![CRS326-4C+20G+2Q+RM](/img/5bbe728d7bb856ed.jpg)

@@ -2,7 +2,7 @@
 title: "mAP"
 slug: /map
 source: https://manual.mikrotik.com/hardware/map
-captured_at: '2026-12-16T13:58:29.410Z'
+captured_at: '2026-12-17T07:13:51.260Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/map-624ebab5719de22bb2629d8e0a0cf603.pdf" target="_blank" rel="noopener">PDF file</a>.

@@ -2,7 +2,7 @@
 title: "GESP+POE-IN"
 slug: /gesp-plus-poe-in
 source: https://manual.mikrotik.com/hardware/gesp-plus-poe-in
-captured_at: '2026-12-16T13:58:29.410Z'
+captured_at: '2026-12-17T07:13:51.260Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/gesp-plus-poe-in-552292d2b9489499c4811d3a9064786e.pdf" target="_blank" rel="noopener">PDF file</a>.

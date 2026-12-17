@@ -2,7 +2,7 @@
 title: "RB951-series"
 slug: /rb951-series
 source: https://manual.mikrotik.com/hardware/rb951-series
-captured_at: '2026-12-16T13:58:29.410Z'
+captured_at: '2026-12-17T07:13:51.260Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/rb951-series-2b4583c5758dec1752b6db08693ce82e.pdf" target="_blank" rel="noopener">PDF file</a>.

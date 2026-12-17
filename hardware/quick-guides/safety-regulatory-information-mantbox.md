@@ -2,7 +2,7 @@
 title: "Safety and Regulatory information - mANTBox ax 15s Lite"
 slug: /safety-regulatory-information-mantbox
 source: https://manual.mikrotik.com/hardware/safety-regulatory-information-mantbox
-captured_at: '2026-12-16T13:58:29.410Z'
+captured_at: '2026-12-17T07:13:51.260Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/safety-regulatory-information-mantbox-ef206c4a02a2d4191af5c915c007480f.pdf" target="_blank" rel="noopener">PDF file</a>.

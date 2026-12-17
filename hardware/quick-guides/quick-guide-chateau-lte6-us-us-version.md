@@ -2,7 +2,7 @@
 title: "Quick Guide - Chateau LTE6-US (US version)"
 slug: /quick-guide-chateau-lte6-us-us-version
 source: https://manual.mikrotik.com/hardware/quick-guide-chateau-lte6-us-us-version
-captured_at: '2026-12-16T13:58:29.410Z'
+captured_at: '2026-12-17T07:13:51.260Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-chateau-lte6-us-us-version-0f7539172fccd62a45059d7312f0dfd1.pdf" target="_blank" rel="noopener">PDF file</a>.

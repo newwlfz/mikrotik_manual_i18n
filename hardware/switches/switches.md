@@ -2,7 +2,7 @@
 title: "Switches"
 slug: /switches
 source: https://manual.mikrotik.com/hardware/switches
-captured_at: '2026-12-16T13:58:29.410Z'
+captured_at: '2026-12-17T07:13:51.260Z'
 ---
 
 CRS and CSS switches, from compact desktop units to rackmount and data-center models. Pages cover ports, PoE, switching features and specifications.

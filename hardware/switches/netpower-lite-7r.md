@@ -2,7 +2,7 @@
 title: "netPower Lite 7R"
 slug: /netpower-lite-7r
 source: https://manual.mikrotik.com/hardware/netpower-lite-7r
-captured_at: '2026-12-16T13:58:29.410Z'
+captured_at: '2026-12-17T07:13:51.260Z'
 ---
 
 ![netPower Lite 7R](/img/1945924a38e9ce30.jpg)
