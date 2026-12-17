@@ -69,15 +69,10 @@ export const SHORT_SOURCE_SCRIPT_CHARS = 2;
 export const META_PHRASES = [
   '请粘贴',
   '请提供要翻译',
-  '请提供英文',
-  '请发送',
-  '请给出',
   '以下是翻译',
   '这是翻译',
   '我将翻译',
   'paste the',
-  'please provide',
-  'please paste',
   'i will translate',
   'here is the translation',
 ];
