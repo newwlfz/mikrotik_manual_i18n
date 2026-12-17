@@ -250,3 +250,18 @@ test('a memory value is retargeted to the source links before assessment', () =>
     true,
   );
 });
+
+test('repeated inline code is allowed, a lost span is not', () => {
+  // Chinese repeats a variable when it splits one English clause in two:
+  // "the first or last `n` lines" -> "前 `n` 行或后 `n` 行". The extra span is
+  // not a broken promise; a missing one still is.
+  const source = 'Use `n` lines and print `n` values.';
+  const verdict = zh(source, '使用 `n` 行并打印 `n` 个值，重复 `n`。');
+  assert.equal(verdict.ok, true, JSON.stringify(verdict.metrics));
+  assert.deepEqual(verdict.metrics.inline_code.missing, []);
+  assert.deepEqual(verdict.metrics.inline_code.extra, ['n']);
+  const lost = zh(source, '使用 `n` 行并打印值。');
+  assert.equal(lost.ok, false);
+  assert.equal(lost.reason, 'structure');
+  assert.deepEqual(lost.metrics.inline_code.missing, ['n']);
+});

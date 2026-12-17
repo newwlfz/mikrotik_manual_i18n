@@ -315,7 +315,11 @@ function compareStructure(source, output) {
     inline_code: {
       source: sourceCode.length,
       output: outputCode.length,
-      preserved: sameMultiset(sourceCode, outputCode),
+      // Every source span must survive; an EXTRA span is not a broken promise.
+      // A Chinese sentence that repeats a variable ("前 `n` 行或后 `n` 行" for
+      // "the first or last `n` lines") is a faithful translation, and rejecting
+      // it kept the page's English block pending forever.
+      preserved: codeDiff.missing.length === 0,
       missing: codeDiff.missing.slice(0, 8),
       extra: codeDiff.extra.slice(0, 8),
     },
