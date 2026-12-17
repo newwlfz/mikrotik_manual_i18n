@@ -1,9 +1,9 @@
 {
-  "hub_sha": "976c4b89cf1e43e4df26695ef7645ea095f3fe03",
-  "updated_at": "2026-12-17T08:18:00.473Z",
+  "hub_sha": "c42bd86e303bda54777c251030712fa6ef2a8a0e",
+  "updated_at": "2026-12-17T08:52:13.160Z",
   "repos": {
     "newwlfz/mikrotik_manual_zh_hans": {
-      "changed": 1,
+      "changed": 2,
       "orphans": 0,
       "result": "pushed"
     }
