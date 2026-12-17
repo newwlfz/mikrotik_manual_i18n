@@ -55,7 +55,13 @@ import {
   descriptionVerdict,
   needsDescriptionTranslation,
 } from './desc-rules.mjs';
-import {pendingSegments, isDeliberatelyEnglish, forcedBlocks, englishOnlyEntries} from './units.mjs';
+import {
+  pendingSegments,
+  isDeliberatelyEnglish,
+  forcedBlocks,
+  englishOnlyEntries,
+  policyNames,
+} from './units.mjs';
 import {createGlobalTm} from './tm.mjs';
 import {loadPatch} from './patches.mjs';
 import {needsSidebarLabelTranslation} from './labels.mjs';
@@ -803,6 +809,7 @@ export function missingOverlayNeedsWork(section, rel, sourceFm, sourceBody, {loc
     tm: policy.tm(),
     patch,
     section: section.name,
+    locale,
   };
   const units = pendingSegments(sourceBody);
   if (units.blocks.some((block) => !isDeliberatelyEnglish(block, context))) return true;
@@ -1029,7 +1036,7 @@ export async function verify({compile = true, locale = DEFAULT_TARGET_LOCALE} = 
       stat.fencedAdmonitions.total += fenced.total;
       stat.fencedAdmonitions.untranslated += fenced.untranslated;
       const kept = (text) => {
-        if (matchesEnglishOnly(text, englishOnly)) {
+        if (matchesEnglishOnly(text, englishOnly, {names: policyNames(locale)})) {
           intentionalEnglish++;
           return false;
         }

@@ -196,3 +196,40 @@ Rules, in order of importance:
 7. Output only ${targetLanguage(locale)} text; keep a line in English if it is a value, a keyword or a command.
 8. ${ANCHOR_RULE}`;
 }
+
+/**
+ * The one stricter retry after `assessTranslation` rejected an answer.
+ *
+ * The reason is spelled out because "retry" alone reproduced the same meta
+ * reply: the model has to be told which promise it broke (it asked for text, it
+ * repeated the input, it lost the code skeleton, it stayed English, it was far
+ * too short/long). For a meta reply the dropped identifiers are named too: a
+ * plural product name is the shape that used to come back without its `s` and
+ * be rejected again. The block is appended verbatim; the caller re-runs the
+ * same fence/restore/structure normalisation on the answer.
+ */
+export function assessmentRetryPrompt(locale, block, reason, metrics = {}) {
+  const missing = Array.isArray(metrics.missing_identifiers) ? metrics.missing_identifiers : [];
+  const metaHint =
+    'The previous answer was a meta reply: it asked for text or explained the task instead of translating. ' +
+    'The input is complete below - do not ask for it again and do not describe the task. ' +
+    (missing.length
+      ? `Keep these identifiers exactly as they appear in the input: ${missing.join(', ')}. `
+      : '') +
+    'Answer with the translated block only.';
+  const hint = {
+    empty: 'The previous answer was empty.',
+    echo: 'The previous answer repeated the English input instead of translating it.',
+    meta_reply: metaHint,
+    structure: 'The previous answer lost code spans, fences, link targets or MDX tags of the input.',
+    not_translated: 'The previous answer did not contain enough text in the target language.',
+    length_ratio: 'The previous answer was far too short or far too long compared with the input.',
+  }[reason] || 'The previous answer was not a usable translation.';
+  return (
+    `${hint}\nTranslate this documentation block into ${targetLanguage(locale)}. ` +
+    'Translate every English sentence; never repeat the input and never ask a question. ' +
+    'Keep every code span, fence, link target and MDX/HTML tag exactly as in the input. ' +
+    'Output only the translated block, with no preface and no explanation.\n\n' +
+    block
+  );
+}

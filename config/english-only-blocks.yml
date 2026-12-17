@@ -102,6 +102,16 @@ prefixes:
   # variable names, not a sentence.
   - 're:^(?:\[[^\]]*\]\s*)?>\s*(?::|/)'
   - 're:^:local\b'
+  # Generic structural shapes, selected by name (see ENGLISH_ONLY_MATCHERS in
+  # tools/translate/lib/blocks.mjs). Both use `policy-words` below as their only
+  # word list, so a new vendor/model name is data, never a regex rewrite:
+  #
+  #   notation-list    every list item is notation, a link label, inline code
+  #                    or a policy name (`- [slot]`, `- Cloudflare`, `- :put`);
+  #   parameter-table  a pipe table of parameter names/flags/values with no
+  #                    prose phrase in any cell.
+  - {matcher: notation-list}
+  - {matcher: parameter-table}
 
 # Product/platform designations that may stay English inside a block that is
 # otherwise in the target language. The planner treats such a block as done
@@ -116,3 +126,26 @@ policy-words:
   - iOS
   - CPE
   - RouterMode
+  # Vendor and product names that appear inside notation lists (DoH server
+  # lists, virtualisation platforms, RouterBOARD models). They are names, not
+  # English prose: a list of them has nothing for a translator to render, and
+  # the model answers with the input on every batch.
+  - Cloudflare
+  - Google
+  - NextDNS
+  - OpenDNS
+  - Mullvad
+  - Yandex
+  - UncensoredDNS
+  - Quad9
+  - VMware ESXi
+  - VMware Fusion
+  - Proxmox VE
+  - Hyper-V
+  - VirtualBox
+  - Xen Server
+  - Wireless Wire Dish
+  - wAP LTE Kit
+  - SXT LTE
+  - LtAP 4G kit
+  - LtAP LTE kit

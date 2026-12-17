@@ -69,10 +69,15 @@ export const SHORT_SOURCE_SCRIPT_CHARS = 2;
 export const META_PHRASES = [
   '请粘贴',
   '请提供要翻译',
+  '请提供英文',
+  '请发送',
+  '请给出',
   '以下是翻译',
   '这是翻译',
   '我将翻译',
   'paste the',
+  'please provide',
+  'please paste',
   'i will translate',
   'here is the translation',
 ];
@@ -407,7 +412,7 @@ export function assessTranslation({source, output, locale = 'en', kind = 'block'
   // c. meta/boilerplate: a reply *about* the task, not the translation
   const phrase = metaPhrase(out, src);
   const identifiers = sourceIdentifiers(src);
-  const missingIdentifiers = identifiers.filter((identifier) => !out.includes(identifier));
+  const missingIdentifiers = identifiers.filter((identifier) => !keepsIdentifier(out, identifier));
   if (phrase || (identifiers.length > 0 && missingIdentifiers.length === identifiers.length)) {
     metrics.meta_phrase = phrase;
     metrics.missing_identifiers = missingIdentifiers.slice(0, 8);
@@ -459,4 +464,24 @@ export function assessTranslation({source, output, locale = 'en', kind = 'block'
   }
 
   return {ok: true, reason: null, metrics};
+}
+
+/**
+ * Does `output` keep one source identifier?
+ *
+ * Exact containment first. A camelCase name with an English plural is the one
+ * tolerated difference: Chinese has no plural marker, so a correct translation
+ * of `RouterBOARDs` keeps `RouterBOARD`, and calling that a dropped identifier
+ * rejected the memory's own good translation as a meta reply (the page then
+ * stayed pending forever). The singular stem must still appear as a whole word,
+ * so `s` -> nothing never counts.
+ */
+function keepsIdentifier(output, identifier) {
+  const text = String(output ?? '');
+  if (text.includes(identifier)) return true;
+  const plural = /^(.*[A-Za-z]{3})s$/.exec(identifier);
+  if (!plural) return false;
+  const stem = plural[1];
+  const escaped = stem.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(^|[^A-Za-z0-9])${escaped}(?![A-Za-z0-9])`).test(text);
 }

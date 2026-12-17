@@ -204,3 +204,28 @@ test('the locale script map is generic over language subtags', () => {
   assert.equal(scriptClassForLocale('hi-IN'), 'Devanagari');
   assert.equal(scriptClassForLocale('de-DE'), 'Latin');
 });
+
+test('a product name with an English plural is kept by its singular stem', () => {
+  // Regression: the memory's own correct translation of `RouterBOARDs` keeps
+  // `RouterBOARD` (Chinese has no plural), so the identifier was reported
+  // missing and the answer rejected as a meta reply on every batch.
+  const source = 'The image below shows the location of the Reset Jumper on older RouterBOARDs like RB133C:';
+  const output = '下图显示了旧款 RouterBOARD（例如 RB133C）上复位跳线的位置：';
+  const verdict = zh(source, output);
+  assert.equal(verdict.ok, true, JSON.stringify(verdict.metrics));
+  assert.deepEqual(verdict.metrics.missing_identifiers, []);
+  // Dropping the name entirely is still a meta reply.
+  const dropped = zh(source, '下图显示了旧型号上复位跳线的位置：');
+  assert.equal(dropped.ok, false);
+  assert.equal(dropped.reason, 'meta_reply');
+  assert.deepEqual(dropped.metrics.missing_identifiers, ['RouterBOARDs']);
+});
+
+test('a meta reply that asks for the text is still rejected', () => {
+  const source = 'The image below shows the location of the Reset Jumper on older RouterBOARDs like RB133C:';
+  for (const output of ['请提供需要翻译的英文段落。', 'Please provide the text to translate.']) {
+    const verdict = zh(source, output);
+    assert.equal(verdict.ok, false, output);
+    assert.equal(verdict.reason, 'meta_reply', output);
+  }
+});

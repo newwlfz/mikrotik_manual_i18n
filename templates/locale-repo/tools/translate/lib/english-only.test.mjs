@@ -124,3 +124,116 @@ test('policy names are data: glossary products plus the configured platform word
   assert.ok(!names.includes('Configuration'));
   assert.ok(englishOnlyEntries().length > 0);
 });
+
+test('named matchers cover a notation list: links, placeholders, commands, product names', () => {
+  const names = policyNames('zh-Hans');
+  const matchers = config.prefixes.filter((entry) => typeof entry === 'object' && entry.matcher);
+  assert.deepEqual(
+    matchers.map((entry) => entry.matcher),
+    ['notation-list', 'parameter-table'],
+  );
+  for (const block of [
+    // DoH server lists: vendor names only.
+    '- Cloudflare\n- Google\n- NextDNS\n- OpenDNS',
+    '- Mullvad\n- Yandex\n- UncensoredDNS\n- Quad9',
+    // Virtualisation platforms: link-only items plus product names.
+    '- [VMware ESXi](/docs/x/esxi)\n- VMware Fusion\n- [Proxmox VE (KVM/QEMU)](/docs/x/proxmox)\n- [Hyper-V](/docs/x/hyperv)\n- [VirtualBox](/docs/x/virtualbox)\n- Xen Server',
+    // RouterBOARD model list.
+    '- wAP LTE Kit\n- SXT LTE\n- LtAP 4G kit\n- LtAP LTE kit\n- Chateau',
+    // Disk placeholders and a command list, all inline code.
+    '- `[slot]`\n- `[model]`\n- `[serial]`\n- `[fw-version]`',
+    '- `:put`\n- `/ip route get`\n- `find gateway=1.1.1.1`',
+    // One-line spelling of the same list (whitespace folding).
+    '- Wireless Wire Dish',
+  ]) {
+    assert.equal(matchesEnglishOnly(block, matchers, {names}), true, `expected notation: ${block}`);
+  }
+});
+
+test('a list of prose items is not a notation list', () => {
+  const names = policyNames('zh-Hans');
+  const matchers = config.prefixes.filter((entry) => typeof entry === 'object' && entry.matcher);
+  for (const block of [
+    '- Enable the interface\n- Add the address',
+    '- The router forwards packets\n- The bridge learns addresses',
+    '- hAP ac lite\n- CRS328-24P-4S+RM',
+  ]) {
+    assert.equal(matchesEnglishOnly(block, matchers, {names}), false, `expected prose: ${block}`);
+  }
+});
+
+test('named matchers cover a parameter table but not a table with sentences', () => {
+  const names = policyNames('zh-Hans');
+  const matchers = config.prefixes.filter((entry) => typeof entry === 'object' && entry.matcher);
+  const parameterTable = [
+    '|  |  |',
+    '| :-- | :-- |',
+    '| *mode* | station |',
+    '| *band* | 2ghz-b/g/n |',
+    '| *tx-chains* | 0;1 |',
+    '| *installation* | outdoor |',
+    '| *wpa2* | no |',
+  ].join('\n');
+  assert.equal(matchesEnglishOnly(parameterTable, matchers, {names}), true);
+  // A table whose cells are commands/flags is notation too.
+  assert.equal(
+    matchesEnglishOnly(
+      '| **station** | V | V | V |\n| :-- | :-- | :-- | :-- |\n| **station-wds** |  | V | V |',
+      matchers,
+      {names},
+    ),
+    true,
+  );
+  for (const block of [
+    // Real sentences in a description column.
+    '| Name | Description |\n| :-- | :-- |\n| foo | The interface is enabled by default. |',
+    '| Parameter | Meaning |\n| :-- | :-- |\n| mode | Selects how the station joins the network |',
+    // A table of plain English words with no notation at all.
+    '| Name | Value |\n| :-- | :-- |\n| bridge | enabled |',
+  ]) {
+    assert.equal(matchesEnglishOnly(block, matchers, {names}), false, `expected prose: ${block}`);
+  }
+});
+
+test('a mixed admonition with terminology left is not queued', () => {
+  // The overlay is already translated; the remaining English are terms and
+  // config values that the model cannot improve (it answered with the input
+  // on every batch: `model-kept-english-after-retry`).
+  const mixed = [
+    ':::warning',
+    '从 v5.0beta2 开始，SSTP 无需证书即可运行，并可使用任何可用的认证类型。此功能仅在两台 MikroTik 路由器之间有效，因为该功能不符合 Microsoft 标准。否则，要建立安全隧道，应使用 **mschap** 认证以及来自同一证书链的客户端/服务器证书。',
+    '',
+    '**警告：** 从 7.15beta10 版本开始，已添加 TLS SNI 支持；如果勾选“Add SNI”复选框或在 CLI 中设置，该扩展将添加到 client hello 数据包中：',
+    '',
+    '`/interface/sstp-client/set` add-sni=yes',
+    ':::',
+  ].join('\n');
+  assert.equal(pendingSegments(mixed, {locale: 'zh-Hans'}).blocks.length, 0);
+  const configWarning = [
+    ':::info',
+    '',
+    '### CPE RouterMode',
+    '',
+    '\\* 无线接口连接至提供商网络（WAN）',
+    '',
+    '此处指的是 LTE 接口，而非无线接口。',
+    '',
+    '\\* WAN 端口受防火墙保护并已启用 DHCP Client）',
+    '',
+    '- ip4 firewall: enabled;',
+    '- NAT: enabled;',
+    '',
+    '### 登录 {#login-7}',
+    '',
+    '- 受密码保护的 admin 用户',
+    ':::',
+  ].join('\n');
+  assert.equal(pendingSegments(configWarning, {locale: 'zh-Hans'}).blocks.length, 0);
+  // A real English sentence next to the Chinese is still a unit.
+  const sentence = ':::note\n本设备支持 Windows。\n\nPlease read the manual before you configure the device.\n:::';
+  assert.equal(pendingSegments(sentence, {locale: 'zh-Hans'}).blocks.length, 1);
+  // Identifiers do not hide an English instruction: three ordinary words in an
+  // English-only paragraph are a sentence even when they are not consecutive.
+  const instruction = ':::note\n本设备支持 Windows。\n\nAdd VLAN-10 to bridge1\n:::';
+  assert.equal(pendingSegments(instruction, {locale: 'zh-Hans'}).blocks.length, 1);
+});

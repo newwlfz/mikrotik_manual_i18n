@@ -1092,24 +1092,33 @@ function englishOnlyRegex(pattern, flags = 'u') {
  *                                 block that starts with the same words);
  *   - `'re:^>\\s*(?::|/)'`         a regex entry, marked with the `re:` prefix;
  *   - `{regex: '...', flags: 'i'}` an explicit object form for a pattern whose
- *                                 syntax would be ambiguous as a literal.
+ *                                 syntax would be ambiguous as a literal;
+ *   - `{matcher: 'notation-list'}` a named structural matcher (see
+ *                                 `ENGLISH_ONLY_MATCHERS`); `options.names`
+ *                                 supplies the configured product/platform
+ *                                 names so the YAML stays the only word list.
  *
  * Matching is anchored by the author's own pattern: a literal entry keeps the
  * historical `startsWith` semantics, a regex entry is only as broad as it is
  * written. The list is data (`config/english-only-blocks.yml`), so a new class
  * of notation is added there, never as a branch in this function.
  */
-export function matchesEnglishOnly(text, entries = []) {
+export function matchesEnglishOnly(text, entries = [], options = {}) {
   const flat = collapseWhitespace(text);
   if (!flat) return false;
   for (const entry of entries || []) {
     if (entry === null || entry === undefined) continue;
     if (typeof entry === 'object') {
-      if (typeof entry.regex !== 'string') continue;
-      const flags =
-        typeof entry.flags === 'string' && /^[dgimsuvy]*$/.test(entry.flags) ? entry.flags : 'u';
-      const compiled = englishOnlyRegex(entry.regex, flags);
-      if (compiled && compiled.test(flat)) return true;
+      if (typeof entry.regex === 'string') {
+        const flags =
+          typeof entry.flags === 'string' && /^[dgimsuvy]*$/.test(entry.flags) ? entry.flags : 'u';
+        const compiled = englishOnlyRegex(entry.regex, flags);
+        if (compiled && compiled.test(flat)) return true;
+      }
+      if (typeof entry.matcher === 'string') {
+        const matcher = ENGLISH_ONLY_MATCHERS[entry.matcher];
+        if (matcher && matcher(String(text ?? ''), options)) return true;
+      }
       continue;
     }
     const value = String(entry);
@@ -1124,6 +1133,165 @@ export function matchesEnglishOnly(text, entries = []) {
   }
   return false;
 }
+
+/** Escape a literal for use inside a regular expression. */
+function escapeRegExp(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * Remove every configured policy name from `text` (whole token, any case).
+ *
+ * Names are data (`english-only-blocks.yml#policy-words` plus glossary
+ * self-mappings); longest first so `CPE RouterMode` is removed before `CPE`.
+ * The same removal drives the mixed-block check in `units.mjs`, so a name added
+ * to the list is honoured everywhere.
+ */
+export function stripPolicyNames(text, names = []) {
+  let rest = String(text ?? '');
+  for (const name of [...names].sort((left, right) => right.length - left.length)) {
+    if (name.length < 2) continue;
+    rest = rest.replace(
+      new RegExp(`(?<![A-Za-z0-9])${escapeRegExp(name)}(?![A-Za-z0-9])`, 'gi'),
+      ' ',
+    );
+  }
+  return rest;
+}
+
+/** Longest run of consecutive natural-language words (see `isNotationToken`). */
+export function longestNaturalWordRun(text) {
+  const source = String(text ?? '').replace(/[`*~]+/g, ' ');
+  let run = 0;
+  let best = 0;
+  for (const token of source.split(/\s+/)) {
+    if (!token || isNotationToken(token)) {
+      run = 0;
+      continue;
+    }
+    const words = token.match(/[A-Za-z]{2,}/g) || [];
+    if (words.length === 0) {
+      run = 0;
+      continue;
+    }
+    run += words.length;
+    if (run > best) best = run;
+  }
+  return best;
+}
+
+const LIST_ITEM = /^(?:[-*+]|\d+[.)])\s+/;
+
+/**
+ * Items of a markdown list, or null when `text` is not one.
+ *
+ * Both spellings the pages use are accepted: one item per line, and several
+ * items on one line (`- a - b - c`, which is what a list becomes after the
+ * whitespace folding the prefix policy uses).
+ */
+function listItems(text) {
+  const lines = String(text ?? '')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+  if (lines.length > 0 && lines.every((line) => LIST_ITEM.test(line))) {
+    return lines.map((line) => line.replace(LIST_ITEM, ''));
+  }
+  const flat = collapseWhitespace(text);
+  if (!LIST_ITEM.test(flat)) return null;
+  const items = flat
+    .split(/(?:^|\s)(?:[-*+]|\d+[.)])\s+/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+  return items.length > 0 ? items : null;
+}
+
+/**
+ * A list whose every item is notation, a link label, inline code or a policy
+ * name: a product/vendor list, a placeholder list (`- [slot] - [model]`) or a
+ * command list (`- :put - /ip route get`).
+ *
+ * One ordinary English word that no policy covers rejects the whole block, so a
+ * list of prose items ("- Enable the interface") is still queued.
+ */
+export function isNotationList(text, {names = []} = {}) {
+  const items = listItems(text);
+  if (!items) return false;
+  for (const item of items) {
+    // An image item is notation. A link is judged by its label: the target is
+    // structure, never language.
+    let value = String(item)
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+      .replace(/\[([^\]]*)\]\[[^\]]*\]/g, '$1');
+    // Inline code is notation whatever it spells: `find gateway=1.1.1.1`.
+    if (/^(?:`[^`]*`(?:\s+|$))+$/.test(value.trim())) continue;
+    value = stripPolicyNames(value, names);
+    for (const token of value.split(/\s+/)) {
+      if (!token) continue;
+      if (!isNotationToken(token)) return false;
+    }
+  }
+  return true;
+}
+
+const TABLE_SEPARATOR = /^\|?[\s:|-]+\|?$/;
+
+/**
+ * A markdown table of parameter names, flags and values with no prose sentence.
+ *
+ * A cell is admitted when it is a notation token (`*mode*`, `2ghz-b/g/n`,
+ * `192.168.88.1/24`, `V`), a policy name, or at most two ordinary words
+ * (`station`, `outdoor`). A cell with three or more words, or sentence
+ * punctuation, rejects the table, so a description column with real sentences
+ * is still translated. At least half of the non-empty cells must be notation,
+ * so a table of plain English words is never mistaken for a parameter table.
+ */
+export function isParameterTable(text, {names = []} = {}) {
+  const lines = String(text ?? '')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+  if (lines.length < 2) return false;
+  if (!lines.every((line) => line.startsWith('|'))) return false;
+  let cells = 0;
+  let notationCells = 0;
+  for (const line of lines) {
+    if (TABLE_SEPARATOR.test(line)) continue;
+    for (const rawCell of line.replace(/^\|/, '').replace(/\|$/, '').split('|')) {
+      const cell = rawCell.trim();
+      if (!cell) continue;
+      cells += 1;
+      if (isNotationToken(cell)) {
+        notationCells += 1;
+        continue;
+      }
+      const value = stripPolicyNames(
+        cell
+          .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+          .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1'),
+        names,
+      ).trim();
+      if (!value) continue;
+      if (naturalLanguageWords(value).length >= 3) return false;
+      if (/[.!?](?:\s|$)/.test(value)) return false;
+    }
+  }
+  return cells > 0 && notationCells >= Math.max(2, Math.ceil(cells * 0.5));
+}
+
+/**
+ * Named matchers an entry may select with `{matcher: '<name>'}`.
+ *
+ * A named matcher is the structural form of a policy entry: the YAML says
+ * *which class* of notation a block belongs to, the code owns the test, and
+ * `options.names` carries the configured product/platform names so the data
+ * file stays the only word list.
+ */
+const ENGLISH_ONLY_MATCHERS = {
+  'notation-list': (text, options) => isNotationList(text, options),
+  'parameter-table': (text, options) => isParameterTable(text, options),
+};
 
 /**
  * Punctuation that makes a token notation rather than a word.

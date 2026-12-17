@@ -99,7 +99,15 @@ import {annotateDocumentTerms} from './lib/term-annotate.mjs';
 import {addHeadingAnchors} from './lib/anchors.mjs';
 import {normaliseMdxAnchors} from '../sync/lib/mdx-normalise.mjs';
 import {Client, loadConfig, USAGE_FILE} from './lib/provider.mjs';
-import {commentRules, descriptionPrompt, paragraphRetryPrompt, sidebarLabelPrompt, targetLanguage, titlePrompt} from './lib/prompts.mjs';
+import {
+  assessmentRetryPrompt,
+  commentRules,
+  descriptionPrompt,
+  paragraphRetryPrompt,
+  sidebarLabelPrompt,
+  targetLanguage,
+  titlePrompt,
+} from './lib/prompts.mjs';
 import {guardScript} from './lib/script-guard.mjs';
 import {feedbackFor, issueSummary, scriptIssues} from './lib/script-check.mjs';
 import {loadPatch, applyReplacements} from './lib/patches.mjs';
@@ -649,7 +657,7 @@ function preparePlan({locale, modelMemory = null} = {}) {
  * better to offer. The prefix list is shared with `translate verify`, so both
  * gates agree on what is intentionally non-English.
  */
-function keepEnglishBlock(block, patch, section = '') {
+function keepEnglishBlock(block, patch, section = '', locale = DEFAULT_TARGET_LOCALE) {
   return isDeliberatelyEnglish(block, {
     forced: forcedBlocks(),
     englishOnly: englishOnlySet(),
@@ -657,6 +665,7 @@ function keepEnglishBlock(block, patch, section = '') {
     tm: planTm,
     patch,
     section,
+    locale,
   });
 }
 
@@ -830,7 +839,7 @@ function planSection(
       if (policySatisfiedBlock(block, {section: section.name, locale, sourceBlocks: sourceTexts})) {
         return true;
       }
-      return keepEnglishBlock(block, patch, section.name);
+      return keepEnglishBlock(block, patch, section.name, locale);
     };
     const blocks = kinds.blocks ? planned.blocks.filter((block) => !skip(block)) : [];
     const admonitionBlocks = blocks.filter((block) => isTranslatableAdmonition(block));
@@ -1247,34 +1256,6 @@ const STRICT_MDX_RULES = `The previous answer was not valid MDX. Repeat the tran
 - Do not invent tags or HTML comments (<!-- ... -->); MDX has no HTML comment syntax.
 - Translate only prose. Keep code spans, link targets and blank lines unchanged.
 Output only the block, with no preface, no explanation and no code fence.`;
-
-/**
- * The one stricter retry after `assessTranslation` rejected an answer.
- *
- * The reason is spelled out because "retry" alone reproduced the same meta
- * reply: the model has to be told which promise it broke (it asked for text, it
- * repeated the input, it lost the code skeleton, it stayed English, it was far
- * too short/long). The block is appended verbatim; the caller re-runs the same
- * fence/restore/structure normalisation on the answer.
- */
-function assessmentRetryPrompt(locale, block, reason) {
-  const hint = {
-    empty: 'The previous answer was empty.',
-    echo: 'The previous answer repeated the English input instead of translating it.',
-    meta_reply:
-      'The previous answer was a meta reply: it asked for text or explained the task instead of translating.',
-    structure: 'The previous answer lost code spans, fences, link targets or MDX tags of the input.',
-    not_translated: 'The previous answer did not contain enough text in the target language.',
-    length_ratio: 'The previous answer was far too short or far too long compared with the input.',
-  }[reason] || 'The previous answer was not a usable translation.';
-  return (
-    `${hint}\nTranslate this documentation block into ${targetLanguage(locale)}. ` +
-    'Translate every English sentence; never repeat the input and never ask a question. ' +
-    'Keep every code span, fence, link target and MDX/HTML tag exactly as in the input. ' +
-    'Output only the translated block, with no preface and no explanation.\n\n' +
-    block
-  );
-}
 
 /** Same tag sequence, in order: the cheap structure test for one block. */
 function sameMdxSequence(left, right) {
@@ -2181,7 +2162,7 @@ async function processItem(section, item, client0, state, modelMemory, commentMe
           });
           if (!verdict.ok && attempts < MAX_BLOCK_ATTEMPTS && !notationOnly) {
             attempts += 1;
-            const retried = await client.chat(assessmentRetryPrompt(locale, block, verdict.reason), {
+            const retried = await client.chat(assessmentRetryPrompt(locale, block, verdict.reason, verdict.metrics), {
               system: `${client.system(block)}\n\n${STRICT_MDX_RULES}`,
             });
             let candidate = stripMdxHtmlComments(keepFences(block, retried));

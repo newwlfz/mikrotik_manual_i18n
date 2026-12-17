@@ -25,6 +25,8 @@ import {
   isTranslatableProse,
   matchesEnglishOnly,
   naturalLanguageWords,
+  longestNaturalWordRun,
+  stripPolicyNames,
 } from './blocks.mjs';
 import {splitAdmonitions, bodyParagraphs, isTranslatableAdmonition} from './admonitions.mjs';
 import {splitTranslatableHeadingParts, isPlannableHeading} from './headings.mjs';
@@ -108,6 +110,11 @@ export function pendingSegments(body, {locale = DEFAULT_TARGET_LOCALE, englishOn
     // part never mixes code with prose.
     if (part.code) continue;
     const text = part.value;
+    // An admonition that already carries target text and whose remaining
+    // English is terminology (no phrase: `WAN 端口`, `DHCP Client`,
+    // `client hello`) is done. The strict residual rule below would queue it
+    // forever: the model has nothing to translate and answers with the input.
+    if (admonitionResidualIsTerminology(text, {locale, englishOnly: policyEntries})) continue;
     // A block that already carries target-script text and whose only remaining
     // English is policy wording (product/platform names, glossary terms) is
     // done. Queueing it made the model answer with the same mixed text on every
@@ -147,7 +154,15 @@ export function pendingSegments(body, {locale = DEFAULT_TARGET_LOCALE, englishOn
  */
 export function isDeliberatelyEnglish(
   block,
-  {forced = new Set(), englishOnly = [], locks = new Set(), tm = null, patch = null, section = ''} = {},
+  {
+    forced = new Set(),
+    englishOnly = [],
+    locks = new Set(),
+    tm = null,
+    patch = null,
+    section = '',
+    locale = DEFAULT_TARGET_LOCALE,
+  } = {},
 ) {
   const key = normalize(block);
   if (forced.has(key)) return false;
@@ -156,7 +171,7 @@ export function isDeliberatelyEnglish(
   // input, and accepting that would ship the legal notice untranslated. The
   // planner skips it separately once the policy's own check is satisfied.
   if (matchPolicyBlock(block, {section})) return false;
-  if (matchesEnglishOnly(block, englishOnly)) return true;
+  if (matchesEnglishOnly(block, englishOnly, {names: policyNames(locale)})) return true;
   if (isFencedAdmonition(block)) return false;
   if (patch && patch.keepEnglish.has(key)) return true;
   if (locks.has(key)) return true;
@@ -272,10 +287,11 @@ export function residualEnglishIsPolicy(
 ) {
   const text = String(block ?? '');
   if (!text.trim()) return false;
-  if (matchesEnglishOnly(text, englishOnly ?? englishOnlyEntries())) return true;
+  const names = policyNames(locale);
+  if (matchesEnglishOnly(text, englishOnly ?? englishOnlyEntries(), {names})) return true;
   if (!targetScriptPresent(text, locale)) return false;
   let rest = text;
-  for (const name of policyNames(locale)) {
+  for (const name of names) {
     if (name.length < 2) continue;
     rest = rest.replace(
       new RegExp(`(?<![A-Za-z0-9])${escapeRegExp(name)}(?![A-Za-z0-9])`, 'gi'),
@@ -283,4 +299,77 @@ export function residualEnglishIsPolicy(
     );
   }
   return naturalLanguageWords(rest).length === 0;
+}
+
+/**
+ * Is one line of a block notation rather than language?
+ *
+ * Used only to decide whether a short English-only unit inside an already
+ * translated admonition is a sentence. A table row, a heading, a list item that
+ * is a `key: value` pair or a couple of words, and a bare `key: value` line are
+ * notation; an ordinary prose line is not.
+ */
+function isNotationLine(line, names) {
+  const text = String(line ?? '').trim();
+  if (!text) return true;
+  if (/^\|/.test(text)) return true;
+  if (/^#{1,6}\s/.test(text)) return true;
+  const item = /^(?:[-*+]|\d+[.)])\s+(.*)$/.exec(text);
+  const value = item ? item[1].trim() : text;
+  const pair = /^([^:\n]+):\s*(.*)$/.exec(value);
+  if (pair) {
+    const keyTokens = pair[1].trim().split(/\s+/).filter(Boolean);
+    const valueTokens = pair[2].trim().split(/\s+/).filter(Boolean);
+    // `ip4 firewall: enabled;` is a config pair; `Note: this is important` is
+    // a sentence whose first word happens to precede a colon.
+    if (keyTokens.length <= 3 && valueTokens.length <= 2) return true;
+  }
+  if (item) return naturalLanguageWords(stripPolicyNames(value, names)).length <= 2;
+  return false;
+}
+
+/**
+ * Is a mixed admonition finished: target text present and no English phrase
+ * left after the policy names are removed?
+ *
+ * The strict rule (`residualEnglishIsPolicy`) treats a single leftover word as
+ * debt. Inside an admonition that is already translated that is too strict:
+ * `DHCP Client`, `firewall: enabled`, `client hello` are terminology or config
+ * values, and the model cannot improve them - it returned the same container
+ * every batch until the page stalled (`model-kept-english-after-retry`). A run
+ * of three or more consecutive English words, on the other hand, is a phrase or
+ * a sentence that must still be translated, so it keeps the block pending.
+ */
+export function admonitionResidualIsTerminology(
+  block,
+  {locale = DEFAULT_TARGET_LOCALE, englishOnly = null} = {},
+) {
+  const parts = splitAdmonitions(block);
+  if (!parts || parts.tail === '') return false;
+  if (!targetScriptPresent(block, locale)) return false;
+  const names = policyNames(locale);
+  const entries = englishOnly ?? englishOnlyEntries();
+  const code = codeParagraphs(parts.body);
+  for (const unit of [parts.title, ...bodyParagraphs(parts.body)]) {
+    const text = String(unit ?? '').trim();
+    if (!text || code.has(text)) continue;
+    // The container line is structure, not language.
+    if (/^:::/.test(text)) continue;
+    if (matchesEnglishOnly(text, entries, {names})) continue;
+    const rest = stripPolicyNames(text, names);
+    // Three consecutive words are a phrase or a sentence.
+    if (longestNaturalWordRun(rest) >= 3) return false;
+    // An English-only unit with three ordinary words in total is a sentence
+    // too, even when identifiers break the run ("Add VLAN-10 to bridge1") -
+    // unless every line is notation: a list item, a table row, a heading or a
+    // `key: value` pair (`- ip4 firewall: enabled;`).
+    if (
+      !targetScriptPresent(text, locale) &&
+      rest.split(/\s+/).filter(Boolean).length >= 3 &&
+      text.split('\n').some((line) => line.trim() && !isNotationLine(line, names))
+    ) {
+      return false;
+    }
+  }
+  return true;
 }
