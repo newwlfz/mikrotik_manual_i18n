@@ -13,6 +13,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {assessTranslation, scriptClassForLocale} from './assess-translation.mjs';
+import {retargetLinks} from './blocks.mjs';
 
 const zh = (source, output) => assessTranslation({source, output, locale: 'zh-Hans', kind: 'block'});
 
@@ -228,4 +229,24 @@ test('a meta reply that asks for the text is still rejected', () => {
     assert.equal(verdict.ok, false, output);
     assert.equal(verdict.reason, 'meta_reply', output);
   }
+});
+
+test('a memory value is retargeted to the source links before assessment', () => {
+  // The memory keeps the capture's version prefix; the block being rebuilt has
+  // the canonical route. Judging the raw value rejected it as `structure` and
+  // the block was re-sent to the model on every batch.
+  const source =
+    'All [**API**](/docs/developer-guides/api) features are available via `POST`.';
+  const memory =
+    '所有 [**API**](/docs/7.24/developer-guides/api) 功能均可通过 `POST` 使用。';
+  assert.equal(
+    assessTranslation({source, output: memory, locale: 'zh-Hans', kind: 'tm'}).reason,
+    'structure',
+  );
+  const retargeted = retargetLinks(memory, source);
+  assert.equal(retargeted, '所有 [**API**](/docs/developer-guides/api) 功能均可通过 `POST` 使用。');
+  assert.equal(
+    assessTranslation({source, output: retargeted, locale: 'zh-Hans', kind: 'tm'}).ok,
+    true,
+  );
 });

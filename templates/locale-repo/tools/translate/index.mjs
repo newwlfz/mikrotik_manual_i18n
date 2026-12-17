@@ -78,6 +78,7 @@ import {
   isNotationEcho,
   isNotationOnly,
   needsIdentityRetry,
+  retargetLinks,
 } from './lib/blocks.mjs';
 import {validateMdxDocument} from './lib/mdx-validation.mjs';
 import {assessTranslation} from './lib/assess-translation.mjs';
@@ -696,7 +697,18 @@ function tmBlockTranslation(block, locale = DEFAULT_TARGET_LOCALE) {
   if (!planTm) return null;
   const value = lookupBlockLines(planTm, block);
   if (value === null) return null;
-  const text = String(value).trim();
+  // The memory keeps the link targets of the page it was captured from
+  // (`/docs/7.24/...`). The block being rebuilt carries this page's targets, so
+  // judging the raw memory value compared different spellings of the same route
+  // and rejected a perfectly good translation as `structure`; `apply` would
+  // have retargeted it anyway. Do it before the acceptance test, exactly as
+  // the writer will.
+  let text;
+  try {
+    text = String(retargetLinks(String(value).trim(), block)).trim();
+  } catch {
+    return null;
+  }
   if (!text) return null;
   if (normalize(text) === normalize(block)) return null;
   if (scriptIssues(text, locale).length) return null;
