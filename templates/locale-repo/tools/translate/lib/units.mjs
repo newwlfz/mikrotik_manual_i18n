@@ -16,13 +16,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
 
-import {REPO} from './paths.mjs';
+import {DEFAULT_TARGET_LOCALE, REPO} from './paths.mjs';
 import {
   splitBlockSpans,
   normalize,
   fenceMask,
   codeParagraphs,
   isTranslatableProse,
+  matchesEnglishOnly,
+  naturalLanguageWords,
 } from './blocks.mjs';
 import {splitAdmonitions, bodyParagraphs, isTranslatableAdmonition} from './admonitions.mjs';
 import {splitTranslatableHeadingParts, isPlannableHeading} from './headings.mjs';
@@ -30,6 +32,8 @@ import {lookupBlock} from './tm.mjs';
 import {languageText} from './prose.mjs';
 import {CJK} from './legacy.mjs';
 import {matchPolicyBlock} from './policy-blocks.mjs';
+import {scriptClassForLocale, scriptCount} from './scripts.mjs';
+import {productNames} from './keep-english.mjs';
 
 /** A body split into separators and addressable blocks (see `planParts`). */
 export function planParts(body) {
@@ -86,13 +90,14 @@ export function isPartlyEnglishAdmonition(text) {
 }
 
 /** Text segments of a body that are still English prose (fence-aware). */
-export function pendingSegments(body) {
+export function pendingSegments(body, {locale = DEFAULT_TARGET_LOCALE, englishOnly = null} = {}) {
+  const policyEntries = englishOnly ?? englishOnlyEntries();
   // A heading verify would report as English debt is a unit of its own, even
   // when it is one token (`isTranslatableProse` rejects `## Configuration` and
   // the unconfigured `## History` alike). Split it off before the gate so a
   // glued paragraph is not re-sent with it; lib/headings.mjs delegates to
   // verify's own `isTranslatableHeading`, so the two gates cannot diverge.
-  const parts = splitTranslatableHeadingParts(planParts(body));
+  const parts = splitTranslatableHeadingParts(planParts(body), {locale});
   const indices = [];
   const blocks = [];
   const admonitions = [];
@@ -103,6 +108,11 @@ export function pendingSegments(body) {
     // part never mixes code with prose.
     if (part.code) continue;
     const text = part.value;
+    // A block that already carries target-script text and whose only remaining
+    // English is policy wording (product/platform names, glossary terms) is
+    // done. Queueing it made the model answer with the same mixed text on every
+    // batch, and the page never converged.
+    if (residualEnglishIsPolicy(text, {locale, englishOnly: policyEntries})) continue;
     // A half-English admonition is invisible to `isTranslatableProse` (the part
     // already contains Chinese), so the very warning that `verify` reports could
     // never be queued. Treat it as a unit to translate as a whole.
@@ -113,7 +123,7 @@ export function pendingSegments(body) {
     if (
       !isTranslatableProse(text) &&
       !isPartlyEnglishAdmonition(text) &&
-      !isPlannableHeading(text)
+      !isPlannableHeading(text, {locale})
     ) {
       continue;
     }
@@ -146,7 +156,7 @@ export function isDeliberatelyEnglish(
   // input, and accepting that would ship the legal notice untranslated. The
   // planner skips it separately once the policy's own check is satisfied.
   if (matchPolicyBlock(block, {section})) return false;
-  if (englishOnly.some((prefix) => String(block).startsWith(prefix))) return true;
+  if (matchesEnglishOnly(block, englishOnly)) return true;
   if (isFencedAdmonition(block)) return false;
   if (patch && patch.keepEnglish.has(key)) return true;
   if (locks.has(key)) return true;
@@ -163,4 +173,114 @@ export function forcedBlocks() {
   const parsed = fs.existsSync(file) ? YAML.parse(fs.readFileSync(file, 'utf8')) || {} : {};
   forcedCache = new Set((parsed.blocks || []).map((block) => normalize(String(block))));
   return forcedCache;
+}
+
+// ---------------------------------------------------------------------------
+// Deliberately-English data and residual policy names
+// ---------------------------------------------------------------------------
+
+let englishOnlyConfigCache = null;
+
+/**
+ * `config/english-only-blocks.yml`, read once per process.
+ *
+ * `prefixes` is the block policy shared with `verify` and the description
+ * rules; `policy-words` is the short list of product/platform designations that
+ * may survive inside an otherwise translated block (`Windows`, `Linux`, ...).
+ * Both are data: a new notation class or platform name is added to the YAML.
+ */
+function englishOnlyConfig() {
+  if (englishOnlyConfigCache) return englishOnlyConfigCache;
+  const file = path.join(REPO, 'config/english-only-blocks.yml');
+  let parsed = {};
+  try {
+    parsed = fs.existsSync(file) ? YAML.parse(fs.readFileSync(file, 'utf8')) || {} : {};
+  } catch {
+    parsed = {};
+  }
+  const list = (value) =>
+    (Array.isArray(value) ? value : []).filter(
+      (entry) => entry !== null && entry !== undefined,
+    );
+  englishOnlyConfigCache = {
+    prefixes: list(parsed.prefixes),
+    policyWords: (Array.isArray(parsed['policy-words']) ? parsed['policy-words'] : [])
+      .map((word) => String(word).trim())
+      .filter(Boolean),
+  };
+  return englishOnlyConfigCache;
+}
+
+/** The `prefixes` policy entries (literal prefixes and `re:` patterns). */
+export function englishOnlyEntries() {
+  return englishOnlyConfig().prefixes;
+}
+
+/** The `policy-words` designations that may stay English inside a translation. */
+export function englishOnlyPolicyWords() {
+  return englishOnlyConfig().policyWords;
+}
+
+const policyNameCache = new Map();
+
+/**
+ * Names that may remain in English inside an otherwise translated block.
+ *
+ * Two data sources, no code list:
+ *   - glossary self-mappings (`RouterOS`, `VLAN`, hardware models, ...): the
+ *     locale's own statement that the English spelling is the agreed wording;
+ *   - `english-only-blocks.yml#policy-words`: platform/product designations
+ *     that are not glossary terms (`Windows`, `Linux`, `CPE`, ...).
+ * Longest first, so `CPE RouterMode` is removed before `CPE`.
+ */
+export function policyNames(locale = DEFAULT_TARGET_LOCALE) {
+  const key = locale || DEFAULT_TARGET_LOCALE;
+  if (policyNameCache.has(key)) return policyNameCache.get(key);
+  const names = new Set(englishOnlyPolicyWords());
+  for (const name of productNames(key).products || []) names.add(name);
+  const list = [...names].filter(Boolean).sort((left, right) => right.length - left.length);
+  policyNameCache.set(key, list);
+  return list;
+}
+
+/** Does `text` carry text in the locale's own writing system? */
+export function targetScriptPresent(text, locale = DEFAULT_TARGET_LOCALE) {
+  const value = String(text ?? '');
+  const script = scriptClassForLocale(locale);
+  if (scriptCount(value, script) > 0) return true;
+  // CJK punctuation (`（）：。`) is target-script evidence even without a Han
+  // character: `（Windows）` is a Chinese wrapper around an English name.
+  return script === 'CJK' && /[\u3000-\u303f\uff00-\uffef]/.test(value);
+}
+
+function escapeRegExp(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * Is a block that already carries target text finished?
+ *
+ * Removes every policy name (whole-token, case-insensitive) and asks whether an
+ * ordinary English word is left. `本设备支持 Windows。` and `（Windows）` are
+ * done; `使用 Windows 配置 interface` is not (`interface` is not policy).
+ * A block with no target text at all is never skipped: it is either real
+ * English or notation, which `isTranslatableProse` decides.
+ */
+export function residualEnglishIsPolicy(
+  block,
+  {locale = DEFAULT_TARGET_LOCALE, englishOnly = null} = {},
+) {
+  const text = String(block ?? '');
+  if (!text.trim()) return false;
+  if (matchesEnglishOnly(text, englishOnly ?? englishOnlyEntries())) return true;
+  if (!targetScriptPresent(text, locale)) return false;
+  let rest = text;
+  for (const name of policyNames(locale)) {
+    if (name.length < 2) continue;
+    rest = rest.replace(
+      new RegExp(`(?<![A-Za-z0-9])${escapeRegExp(name)}(?![A-Za-z0-9])`, 'gi'),
+      ' ',
+    );
+  }
+  return naturalLanguageWords(rest).length === 0;
 }

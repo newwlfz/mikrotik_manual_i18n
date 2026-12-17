@@ -35,6 +35,7 @@ import {
   fenceMask,
   codeParagraphs,
   isTranslatableProse,
+  matchesEnglishOnly,
 } from './blocks.mjs';
 import {splitAdmonitions, bodyParagraphs} from './admonitions.mjs';
 import {languageText} from './prose.mjs';
@@ -54,7 +55,7 @@ import {
   descriptionVerdict,
   needsDescriptionTranslation,
 } from './desc-rules.mjs';
-import {pendingSegments, isDeliberatelyEnglish, forcedBlocks} from './units.mjs';
+import {pendingSegments, isDeliberatelyEnglish, forcedBlocks, englishOnlyEntries} from './units.mjs';
 import {createGlobalTm} from './tm.mjs';
 import {loadPatch} from './patches.mjs';
 import {needsSidebarLabelTranslation} from './labels.mjs';
@@ -94,10 +95,10 @@ export function fences(body) {
 
 /** Console transcripts stay English; see config/english-only-blocks.yml. */
 export function englishOnlyPrefixes() {
-  const file = path.join(REPO, 'config/english-only-blocks.yml');
-  if (!fs.existsSync(file)) return [];
-  const parsed = YAML.parse(fs.readFileSync(file, 'utf8')) || {};
-  return (parsed.prefixes || []).map(String);
+  // One loader for the planner, the description rules and this verifier: the
+  // entries may be literal prefixes or `re:` patterns, and every caller must
+  // read the same list the same way.
+  return englishOnlyEntries();
 }
 
 /**
@@ -272,7 +273,7 @@ export function headingTranslationVerdict(text, options = {}) {
   if (titles.has(normalize(raw).toLowerCase())) return false;
   // 5) Console-transcript prefixes from `english-only-blocks.yml`.
   const englishOnly = options.englishOnly ?? englishOnlyPrefixes();
-  if (englishOnly.some((prefix) => raw.startsWith(prefix))) return false;
+  if (matchesEnglishOnly(raw, englishOnly)) return false;
   // 6) No policy: leave the structural decision to the caller.
   return null;
 }
@@ -1028,7 +1029,7 @@ export async function verify({compile = true, locale = DEFAULT_TARGET_LOCALE} = 
       stat.fencedAdmonitions.total += fenced.total;
       stat.fencedAdmonitions.untranslated += fenced.untranslated;
       const kept = (text) => {
-        if (englishOnly.some((prefix) => text.startsWith(prefix))) {
+        if (matchesEnglishOnly(text, englishOnly)) {
           intentionalEnglish++;
           return false;
         }

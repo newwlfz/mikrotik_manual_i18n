@@ -1,0 +1,147 @@
+/**
+ * Unit tests for notation classification.
+ *
+ * A batch paid twice for lists of identifiers, MIB names, enum constants and
+ * quoted RouterOS script lines: the model answered with the input, the answer
+ * was classified as "prose that came back unchanged", retried and reported.
+ * These tests pin the structural classes (no word list) and the accept-as-policy
+ * predicate the write-back path uses.
+ *
+ * Run from the hub root:
+ *   node --test templates/locale-repo/tools/translate/lib/notation.test.mjs
+ */
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import {
+  isNotationBlock,
+  isNotationEcho,
+  isNotationOnly,
+  isNotationToken,
+  isScriptLikeBlock,
+  isTranslatableProse,
+  naturalLanguageWords,
+  needsIdentityRetry,
+  notationProfile,
+} from './blocks.mjs';
+import {isTranslatableHeading} from './verify.mjs';
+
+test('identifier tokens are notation, plain words are language', () => {
+  for (const token of [
+    'dst-port',
+    'input-last-notification',
+    'OFPC_FLOW_STATS',
+    'MIKROTIK-MIB',
+    'MIB-2',
+    'BRIDGE-MIB',
+    'hAP',
+    'MACsec',
+    'RouterOS',
+    'IPv6',
+    '192.168.88.1/24',
+    'aa:bb:cc:dd:ee:ff',
+    'yes/no',
+    '"tb"',
+    ':local',
+    'ether1',
+    '-',
+    '>',
+  ]) {
+    assert.equal(isNotationToken(token), true, `expected notation: ${token}`);
+  }
+  for (const token of ['Windows', 'bridge', 'configuration', 'the', 'packets,']) {
+    assert.equal(isNotationToken(token), false, `expected language: ${token}`);
+  }
+});
+
+test('the reported notation blocks carry no natural-language word', () => {
+  for (const block of [
+    '- dst-port - src-port',
+    'MIKROTIK-MIB MIB-2 HOST-RESOURCES-MIB',
+    '- OFPC_FLOW_STATS\n- OFPC_TABLE_STATS\n- OFPAT_OUTPUT',
+    '* input-last-notification\n* limit-exceeded',
+    '- source.ip - source.port',
+    '>      :local broker "tb"\n>      :local topic "v1/gateway/telemetry"',
+    'BRIDGE-MIB',
+  ]) {
+    assert.equal(isNotationBlock(block), true, `expected notation: ${block}`);
+    assert.equal(isTranslatableProse(block), false, `must not be queued as prose: ${block}`);
+  }
+  // One natural word beside a model designation is not prose either.
+  assert.equal(isTranslatableProse('- **wAP ac**（RBwAPG-5HacD2HnD）'), false);
+});
+
+test('real prose is still prose', () => {
+  for (const block of [
+    'Enable the interface and add the address.',
+    'Negative temperature:',
+    '**Common server variables:**',
+    'Windows configuration',
+  ]) {
+    assert.equal(isTranslatableProse(block), true, `expected prose: ${block}`);
+  }
+});
+
+test('headings: one ordinary word is a heading, a CLI/model pair is not', () => {
+  // Single-token headings are decided by verify's own rule, not by prose.
+  assert.equal(isTranslatableProse('## History'), false);
+  assert.equal(isTranslatableHeading('## History', {locale: 'zh-Hans'}), true);
+  assert.equal(isTranslatableHeading('## Configuration', {locale: 'zh-Hans'}), true);
+  assert.equal(isTranslatableProse('## Detect Internet'), true);
+  assert.equal(isTranslatableProse('## LAG (Link Aggregation)'), true);
+  assert.equal(isTranslatableProse('## BRIDGE-MIB'), false);
+  // Product/CLI headings are exempt by the data policy, not by the prose rule.
+  assert.equal(isTranslatableHeading('## CPE RouterMode', {locale: 'zh-Hans'}), false);
+  assert.equal(isTranslatableHeading('## data del-rule', {locale: 'zh-Hans'}), false);
+  assert.equal(isTranslatableHeading('## OpenFlow', {locale: 'zh-Hans'}), false);
+  // An acronym/model heading is exempt by the data policy...
+  assert.equal(isTranslatableHeading('## BRIDGE-MIB', {locale: 'zh-Hans'}), false);
+});
+
+test('a quoted RouterOS transcript is script, not prose', () => {
+  assert.equal(isScriptLikeBlock('> :local broker "tb"\n> :local topic "t"'), true);
+  assert.equal(isScriptLikeBlock(':local broker "name"'), true);
+  assert.equal(isScriptLikeBlock('/iot/mqtt/publish broker=$broker'), true);
+  assert.equal(isScriptLikeBlock('A paragraph quoting one command:\n> /interface print'), false);
+  assert.equal(isTranslatableProse('> :local broker "tb"\n> :local topic "t"'), false);
+});
+
+test('notation echo is accepted as policy, prose echo is not', () => {
+  assert.equal(isNotationEcho('BRIDGE-MIB', 'BRIDGE-MIB'), true);
+  assert.equal(isNotationEcho('- dst-port\n- src-port', '- dst-port - src-port'), true);
+  assert.equal(isNotationEcho('Enable the interface.', 'Enable the interface.'), false);
+  assert.equal(isNotationEcho('BRIDGE-MIB', 'BRIDGE-MIB extra'), false);
+  // A heading verify queues is language, not notation: its identity answer
+  // must still be judged (and retried), never locked as policy English.
+  assert.equal(isNotationOnly('### Configuration', {plannableHeading: true}), false);
+  assert.equal(isNotationEcho('### Configuration', '### Configuration', {plannableHeading: true}), false);
+  assert.equal(isNotationOnly('BRIDGE-MIB'), true);
+  assert.equal(isNotationOnly('Enable the interface.'), false);
+});
+
+test('notation never triggers the identity retry (no second LLM call)', () => {
+  // This predicate is the gate around the second `client.chat` call: false
+  // means the batch pays for one answer only.
+  assert.equal(needsIdentityRetry('BRIDGE-MIB', 'BRIDGE-MIB'), false);
+  assert.equal(needsIdentityRetry('- OFPC_FLOW_STATS\n- OFPC_TABLE_STATS', '- OFPC_FLOW_STATS - OFPC_TABLE_STATS'), false);
+  assert.equal(needsIdentityRetry('> :local broker "tb"', '> :local broker "tb"'), false);
+  // Real prose is retried once.
+  assert.equal(needsIdentityRetry('Enable the interface.', 'Enable the interface.'), true);
+  // A queued single-token heading is language, so it is retried too.
+  assert.equal(
+    needsIdentityRetry('### Configuration', '### Configuration', {plannableHeading: true}),
+    true,
+  );
+});
+
+test('notation profile counts words and notation separately', () => {
+  const profile = notationProfile('- dst-port - src-port');
+  assert.deepEqual(profile.words, []);
+  assert.ok(profile.notation >= 2);
+  assert.deepEqual(naturalLanguageWords('**Common server variables:**'), [
+    'common',
+    'server',
+    'variables',
+  ]);
+});

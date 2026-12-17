@@ -12,7 +12,7 @@
  */
 
 import {CJK} from './legacy.mjs';
-import {normalize} from './blocks.mjs';
+import {normalize, matchesEnglishOnly} from './blocks.mjs';
 import {languageText} from './prose.mjs';
 
 /** English function words; a description needs a sentence, not a bare label. */
@@ -69,7 +69,7 @@ export function descriptionVerdict(source, target, englishOnly = []) {
   const english = !blank && !CJK.test(languageText(dst)) && readsEnglish(dst);
   if (!blank && !identical && !english) return {miss: false, reason: 'translated'};
   if (isModelDenseEnglish(dst)) return {miss: false, reason: 'intentional-model'};
-  if (englishOnly.some((prefix) => dst.startsWith(prefix))) {
+  if (matchesEnglishOnly(dst, englishOnly)) {
     return {miss: false, reason: 'intentional-prefix'};
   }
   return {miss: true, reason: blank ? 'blank' : identical ? 'identical' : 'english'};

@@ -82,3 +82,37 @@ prefixes:
   - '- IDE - SCSI'
   - '- IDE - VMware Paravirtual SCSI'
   - '- Amazon Web Services (AWS) - Google Cloud Platform (GCP)'
+  # Entries are compared after whitespace collapsing, so one single-line entry
+  # also matches the same list written over several lines. A `re:` entry is a
+  # regular expression (see `matchesEnglishOnly` in tools/translate/lib/blocks.mjs):
+  # use it when the class of notation is stable but the exact tokens are not.
+  #
+  # MIB name lists (the SNMP page and the switch pages): one or more MIB names,
+  # optionally bulleted/comma-separated. A sentence that merely mentions a MIB
+  # has ordinary words between the names, so it does not match.
+  - 're:^(?:[-*]\s*)?(?:[A-Za-z][A-Za-z0-9-]*-MIB(?:-\d+)?|MIB-\d+)(?:(?:\s*[,;]\s*|\s+)(?:[-*]\s*)?(?:[A-Za-z][A-Za-z0-9-]*-MIB(?:-\d+)?|MIB-\d+))*$'
+  # OpenFlow enum lists (`OFPC_*` statistics/flags, `OFPAT_*` actions): the
+  # names are protocol constants, never English words.
+  - 're:^(?:[-*]\s*)?(?:OFPC|OFPAT)_[A-Z0-9_]+(?:\s+(?:[-*]\s*)?(?:OFPC|OFPAT)_[A-Z0-9_]+)*$'
+  # BGP session clear flags: the list under the command reference. Any order,
+  # any number, optionally bulleted.
+  - 're:^(?:[-*]\s*)?(?:input-last-notification|limit-exceeded|output-last-notification|refused-cap-opt|stopped)(?:\s+(?:[-*]\s*)?(?:input-last-notification|limit-exceeded|output-last-notification|refused-cap-opt|stopped))*$'
+  # RouterOS console/script transcripts quoted as a blockquote. The command
+  # names, variables and quoted values are notation; `broker`/`topic` are
+  # variable names, not a sentence.
+  - 're:^(?:\[[^\]]*\]\s*)?>\s*(?::|/)'
+  - 're:^:local\b'
+
+# Product/platform designations that may stay English inside a block that is
+# otherwise in the target language. The planner treats such a block as done
+# instead of queueing it forever: `（Windows）` or `本设备支持 Windows。` has no
+# English sentence left to translate. Glossary self-mappings are included
+# automatically; this list is only for names that are not glossary terms.
+policy-words:
+  - Windows
+  - Linux
+  - macOS
+  - Android
+  - iOS
+  - CPE
+  - RouterMode

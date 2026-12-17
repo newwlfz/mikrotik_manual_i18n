@@ -41,6 +41,24 @@ export const LENGTH_RATIO_MIN = 0.2;
 export const LENGTH_RATIO_MAX = 3;
 
 /**
+ * The length floor for a *short* source in a non-Latin target script.
+ *
+ * Chinese is denser than English: "Negative temperature:" is 21 characters and
+ * its correct translation "负温度：" is 4, a ratio of 0.19 that the ordinary
+ * 0.2 floor rejects. The floor exists to catch a one-word answer for a
+ * paragraph, so it can be lower when the source is short and the answer already
+ * carries several characters of the target writing system: a 21-character
+ * source cannot hide a paragraph, and the language rule above has already
+ * required target-script characters that the source did not have. At 40+
+ * characters the ordinary floor applies unchanged, and a Latin target keeps it
+ * for every length (both sides measure comparable text).
+ */
+export const SHORT_SOURCE_CHARS = 40;
+export const SHORT_SOURCE_LENGTH_RATIO_MIN = 0.1;
+/** Target-script characters a short answer needs before the lower floor applies. */
+export const SHORT_SOURCE_SCRIPT_CHARS = 2;
+
+/**
  * Meta/boilerplate phrases a model writes *instead of* translating.
  *
  * Deliberately small, and only a hit when the source itself does not contain
@@ -429,7 +447,14 @@ export function assessTranslation({source, output, locale = 'en', kind = 'block'
   }
   const ratio = outputChars / sourceChars;
   metrics.length_ratio = Math.round(ratio * 1000) / 1000;
-  if (ratio < LENGTH_RATIO_MIN || ratio > LENGTH_RATIO_MAX) {
+  const script = scriptClassForLocale(locale);
+  const shortSource =
+    sourceChars < SHORT_SOURCE_CHARS &&
+    script !== 'Latin' &&
+    scriptCount(out, script) >= SHORT_SOURCE_SCRIPT_CHARS;
+  const minRatio = shortSource ? SHORT_SOURCE_LENGTH_RATIO_MIN : LENGTH_RATIO_MIN;
+  metrics.length_ratio_min = minRatio;
+  if (ratio < minRatio || ratio > LENGTH_RATIO_MAX) {
     return {ok: false, reason: 'length_ratio', metrics};
   }
 

@@ -75,6 +75,9 @@ import {
   mdxTagSequence,
   repairMdxTags,
   stripMdxHtmlComments,
+  isNotationEcho,
+  isNotationOnly,
+  needsIdentityRetry,
 } from './lib/blocks.mjs';
 import {validateMdxDocument} from './lib/mdx-validation.mjs';
 import {assessTranslation} from './lib/assess-translation.mjs';
@@ -500,27 +503,19 @@ function emitTranslateSummary({run, pending, client, json, pendingComments = nul
 }
 
 
-const ENGLISH_WORD = /[A-Za-z]{3,}/;
-const CODE_LINE = /^\s*(```+|~~~+)/;
-
 /**
  * Does this block contain natural language a translator must render?
  *
- * Inline code, fenced code, link/image targets, HTML/MDX tags and bare URLs are
- * removed first; a Latin word of three letters or more that survives is prose.
- * An identity reply for such a block is a failed translation, not a proper-noun
- * decision, so it is retried once and then reported as an error — it must not
- * enter `keep-english.json`, or the page would silently ship English prose.
+ * This is `lib/blocks.mjs#isTranslatableProse`, the same definition the planner,
+ * `verify` and the write-back path use. Keeping a second, looser regex here was
+ * the bug: `dst-port`, `OFPC_FLOW_STATS`, `MIKROTIK-MIB` and a quoted RouterOS
+ * script line all counted as "prose", so an identity answer for notation was
+ * retried twice, reported as `model-kept-english-after-retry`, and never
+ * entered `keep-english.json` (the page then repeated it every batch). An
+ * identity reply for real prose is still a failed translation and is retried.
  */
 function hasTranslatableProse(block) {
-  const stripped = String(block)
-    .replace(/```[\s\S]*?```/g, ' ')
-    .replace(/~~~[\s\S]*?~~~/g, ' ')
-    .replace(/`[^`]*`/g, ' ')
-    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/<[^>]*>/g, ' ')
-    .replace(/https?:\/\/\S+/g, ' ');
-  return ENGLISH_WORD.test(stripped);
+  return isTranslatableProse(block);
 }
 
 /** A block whose first line is an ATX heading (the planner sends it whole). */
@@ -2115,6 +2110,19 @@ async function processItem(section, item, client0, state, modelMemory, commentMe
           const block = batch[i];
           let kept = keepFences(block, batchPieces[i]);
           if (splitAdmonitions(block)) kept = restoreAdmonition(block, kept);
+          // Notation answered with itself is the correct answer, not a failed
+          // translation: accept it, remember it as deliberately English and
+          // spend no second request on it.
+          // A heading verify queues (`### Configuration`) is language even
+          // though the single-token prose rule has nothing to say about it.
+          const plannableHeading = isHeadingBlock(block) && isPlannableHeading(block, {locale});
+          if (isNotationEcho(block, kept, {plannableHeading})) {
+            // Locked as deliberately English, but not counted as a translation:
+            // the answer is the input, and `llm_translated` must stay honest.
+            applyBlock(start + i, kept);
+            continue;
+          }
+          const notationOnly = isNotationOnly(block, {plannableHeading});
           // A block may cost at most MAX_BLOCK_ATTEMPTS answers. Every extra
           // request below increments this counter, so a block can never bounce
           // between "retry the English", "retry the MDX" and "retry the
@@ -2124,7 +2132,7 @@ async function processItem(section, item, client0, state, modelMemory, commentMe
           // not a proper noun: ask once more with the prose rule spelled out.
           // The identity retry is one of the two allowed answers; the final
           // reason is recorded after the assessment below, not here.
-          if (normalize(kept) === normalize(block) && hasTranslatableProse(block)) {
+          if (needsIdentityRetry(block, kept, {plannableHeading})) {
             attempts += 1;
             const retried = await client.chat(
               `Translate this documentation paragraph into ${targetLanguage(locale)}. ` +
@@ -2146,7 +2154,7 @@ async function processItem(section, item, client0, state, modelMemory, commentMe
           // always valid.
           kept = stripMdxHtmlComments(kept);
           let structure = alignMdxStructure(block, kept);
-          if (structure.unfixable && attempts < MAX_BLOCK_ATTEMPTS) {
+          if (structure.unfixable && attempts < MAX_BLOCK_ATTEMPTS && !notationOnly) {
             attempts += 1;
             const strict = await client.chat(
               `Translate this MDX block into ${targetLanguage(locale)}. Output only the block.\n\n${block}`,
@@ -2171,7 +2179,7 @@ async function processItem(section, item, client0, state, modelMemory, commentMe
             kind: 'block',
             section: section.name,
           });
-          if (!verdict.ok && attempts < MAX_BLOCK_ATTEMPTS) {
+          if (!verdict.ok && attempts < MAX_BLOCK_ATTEMPTS && !notationOnly) {
             attempts += 1;
             const retried = await client.chat(assessmentRetryPrompt(locale, block, verdict.reason), {
               system: `${client.system(block)}\n\n${STRICT_MDX_RULES}`,
@@ -2195,13 +2203,19 @@ async function processItem(section, item, client0, state, modelMemory, commentMe
             }
           }
           if (!verdict.ok) {
-            const reason = structure.unfixable
-              ? 'mdx-structure-unfixable'
-              : normalize(kept) === normalize(block) && hasTranslatableProse(block)
-                ? 'model-kept-english-after-retry'
-                : verdict.reason;
-            recordFailedBlock(run, {file: `${section.name}/${item.rel}`, block, reason});
-            applyEnglish(start + i, block);
+            if (notationOnly) {
+              // Notation has no translation to fail; keep the English block and
+              // lock it so the next batch does not pay for it again.
+              applyBlock(start + i, block);
+            } else {
+              const reason = structure.unfixable
+                ? 'mdx-structure-unfixable'
+                : normalize(kept) === normalize(block) && hasTranslatableProse(block)
+                  ? 'model-kept-english-after-retry'
+                  : verdict.reason;
+              recordFailedBlock(run, {file: `${section.name}/${item.rel}`, block, reason});
+              applyEnglish(start + i, block);
+            }
           } else {
             applyBlock(start + i, kept);
             written += 1;

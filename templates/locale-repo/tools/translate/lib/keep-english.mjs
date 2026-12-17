@@ -177,6 +177,7 @@ export function productNames(locale = DEFAULT_TARGET_LOCALE) {
   const exact = new Map(); // lower-case -> canonical spelling
   const models = new Set(); // canonical model names (glossary `kind: model`)
   const modelPrefixes = []; // lower-case prefixes from technical-headings
+  const products = new Set(); // glossary self-mappings: agreed English wording
   try {
     const file = glossaryFile(key);
     if (fs.existsSync(file)) {
@@ -186,6 +187,7 @@ export function productNames(locale = DEFAULT_TARGET_LOCALE) {
         const target = String(term?.target ?? '').trim();
         if (!source || source !== target) continue;
         exact.set(source.toLowerCase(), source);
+        products.add(source);
         if (term?.kind === 'model') models.add(source);
       }
     }
@@ -208,7 +210,7 @@ export function productNames(locale = DEFAULT_TARGET_LOCALE) {
   } catch {
     // No heading policy must never break a read-only run.
   }
-  const result = {exact, models, modelPrefixes};
+  const result = {exact, models, modelPrefixes, products};
   productCache.set(key, result);
   return result;
 }

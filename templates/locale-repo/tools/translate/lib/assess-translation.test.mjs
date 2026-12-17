@@ -161,6 +161,37 @@ test('a far too short answer fails the length ratio', () => {
   assert.ok(verdict.metrics.length_ratio < 0.2);
 });
 
+test('a short source may compress into a few target-script characters', () => {
+  // 21 characters -> 4 (ratio 0.19): Chinese is denser, and the language rule
+  // above has already required Han the source did not have. The old 0.2 floor
+  // rejected this correct translation.
+  const verdict = zh('Negative temperature:', '负温度：');
+  assert.equal(verdict.ok, true, JSON.stringify(verdict.metrics));
+  assert.equal(verdict.metrics.length_ratio, 0.19);
+  assert.equal(verdict.metrics.length_ratio_min, 0.1);
+  // Too short is still too short: one Han character (plus punctuation) does
+  // not reach the lower floor, and an empty/echoed answer never gets here.
+  assert.equal(zh('Negative temperature:', '好。').reason, 'length_ratio');
+  assert.equal(zh('Negative temperature:', '温度').reason, 'length_ratio');
+  // A long source keeps the ordinary floor: a five-character answer is not a
+  // translation of a paragraph.
+  const long =
+    'The bridge forwards packets between interfaces and keeps a host table for every MAC address it learns.';
+  assert.equal(zh(long, '网桥。').reason, 'length_ratio');
+});
+
+test('the lower short-source floor is only for non-Latin targets', () => {
+  // Latin-to-Latin measures comparable text, so the ordinary floor stays.
+  const verdict = assessTranslation({
+    source: 'Negative temperature:',
+    output: 'Neg.',
+    locale: 'de-DE',
+  });
+  assert.equal(verdict.ok, false);
+  assert.equal(verdict.reason, 'length_ratio');
+  assert.equal(verdict.metrics.length_ratio_min, 0.2);
+});
+
 test('the locale script map is generic over language subtags', () => {
   assert.equal(scriptClassForLocale('zh-Hans'), 'CJK');
   assert.equal(scriptClassForLocale('zh-Hant'), 'CJK');

@@ -1046,6 +1046,225 @@ export function isTagOnlyBlock(block) {
   return lines.length > 0 && lines.every((line) => TAG_ONLY_LINE.test(line));
 }
 
+// ---------------------------------------------------------------------------
+// Deliberately-English policy and notation
+// ---------------------------------------------------------------------------
+
+/**
+ * Canonical form used by the keep-English prefix policy.
+ *
+ * The configured entries are written as single-line prefixes, while the block
+ * a page actually yields keeps the author's line breaks (`- dst-port` on one
+ * line, `- src-port` on the next). Comparing raw bytes therefore never matched
+ * a multiline block, and the whole list was effectively dead. Collapsing all
+ * whitespace runs to one space makes the two spellings the same prefix; it does
+ * not change any other byte of the block.
+ */
+export function collapseWhitespace(value) {
+  return String(value ?? '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const ENGLISH_ONLY_REGEX = new Map();
+
+/** Compile (and cache) one configured regex; a broken pattern matches nothing. */
+function englishOnlyRegex(pattern, flags = 'u') {
+  const key = `${flags}\u0000${pattern}`;
+  if (ENGLISH_ONLY_REGEX.has(key)) return ENGLISH_ONLY_REGEX.get(key);
+  let compiled = null;
+  try {
+    compiled = new RegExp(pattern, flags);
+  } catch {
+    compiled = null;
+  }
+  ENGLISH_ONLY_REGEX.set(key, compiled);
+  return compiled;
+}
+
+/**
+ * Does `text` match one of the deliberately-English policy entries?
+ *
+ * An entry is either a literal prefix or a pattern:
+ *
+ *   - `'Board type:'`             literal prefix, compared after whitespace
+ *                                 collapsing (so it also matches a multiline
+ *                                 block that starts with the same words);
+ *   - `'re:^>\\s*(?::|/)'`         a regex entry, marked with the `re:` prefix;
+ *   - `{regex: '...', flags: 'i'}` an explicit object form for a pattern whose
+ *                                 syntax would be ambiguous as a literal.
+ *
+ * Matching is anchored by the author's own pattern: a literal entry keeps the
+ * historical `startsWith` semantics, a regex entry is only as broad as it is
+ * written. The list is data (`config/english-only-blocks.yml`), so a new class
+ * of notation is added there, never as a branch in this function.
+ */
+export function matchesEnglishOnly(text, entries = []) {
+  const flat = collapseWhitespace(text);
+  if (!flat) return false;
+  for (const entry of entries || []) {
+    if (entry === null || entry === undefined) continue;
+    if (typeof entry === 'object') {
+      if (typeof entry.regex !== 'string') continue;
+      const flags =
+        typeof entry.flags === 'string' && /^[dgimsuvy]*$/.test(entry.flags) ? entry.flags : 'u';
+      const compiled = englishOnlyRegex(entry.regex, flags);
+      if (compiled && compiled.test(flat)) return true;
+      continue;
+    }
+    const value = String(entry);
+    const regexForm = /^re:([\s\S]+)$/.exec(value);
+    if (regexForm) {
+      const compiled = englishOnlyRegex(regexForm[1]);
+      if (compiled && compiled.test(flat)) return true;
+      continue;
+    }
+    const prefix = collapseWhitespace(value);
+    if (prefix && flat.startsWith(prefix)) return true;
+  }
+  return false;
+}
+
+/**
+ * Punctuation that makes a token notation rather than a word.
+ *
+ * A hyphen is handled separately (it is also a list marker), and a trailing
+ * sentence mark is stripped before this test, so `variables:` is a word while
+ * `:local` and `dst-port` are not.
+ */
+const NOTATION_PUNCTUATION = /[\d_/\\@#$%^&*+=~|:;<>[\]{}()!"?.]/;
+
+/**
+ * Is one whitespace-delimited token technical notation?
+ *
+ * The classes are structural, not a word list: digits, slashes, underscores,
+ * assignment/operator punctuation, quotes (a quoted value is data), all-caps
+ * acronyms, camelCase/initialism names (`RouterOS`, `hAP`, `MACsec`), and
+ * hyphenated identifiers (`dst-port`, `input-last-notification`). A plain
+ * capitalised or lower-case word (`Windows`, `bridge`, `configuration`) is
+ * language and returns false.
+ */
+export function isNotationToken(raw) {
+  let token = String(raw ?? '').trim();
+  if (!token) return true;
+  // A quoted value is a script/CLI operand, never an English sentence.
+  if (/^["'`]/.test(token)) return true;
+  // Brackets and parentheses around a word are Markdown/HTML punctuation, not
+  // part of it: `(Link Aggregation)` is language, `[Storage](url)` is not
+  // (the brackets inside it survive the edge strip).
+  token = token.replace(/^[(\[{]+/, '').replace(/[)\]}]+$/, '');
+  // A trailing sentence mark belongs to the sentence, not to the token.
+  token = token.replace(/[.,;:!?]+$/, '');
+  if (!token) return true;
+  if (NOTATION_PUNCTUATION.test(token)) return true;
+  if (/-/.test(token)) return true;
+  if (/^[A-Z0-9]+$/.test(token)) return true;
+  if (/[a-z][A-Z]/.test(token)) return true;
+  if (/^[A-Z]{2,}[a-z]/.test(token)) return true;
+  return false;
+}
+
+/**
+ * Natural-language words of a block, with notation tokens dropped.
+ *
+ * Markdown emphasis and inline-code markers are removed first so
+ * `**Common server variables:**` is three words, not two notation tokens.
+ * Every remaining token is classified by `isNotationToken`; only its Latin
+ * word run is returned, so a token that glues Chinese to a Latin name
+ * (`使用Windows`) still contributes the English part.
+ */
+export function naturalLanguageWords(text) {
+  // A console/script transcript is notation even though it contains words:
+  // `broker` and `topic` are variable names, not a sentence.
+  if (isScriptLikeBlock(text)) return [];
+  const words = [];
+  const source = String(text ?? '').replace(/[`*~]+/g, ' ');
+  for (const token of source.split(/\s+/)) {
+    if (isNotationToken(token)) continue;
+    for (const word of token.match(/[A-Za-z]{2,}/g) || []) words.push(word.toLowerCase());
+  }
+  return words;
+}
+
+/** Natural-word and notation-token counts of one block. */
+export function notationProfile(text) {
+  const source = String(text ?? '').replace(/[`*~]+/g, ' ');
+  let notation = 0;
+  for (const token of source.split(/\s+/)) {
+    if (token && isNotationToken(token)) notation += 1;
+  }
+  return {words: naturalLanguageWords(text), notation};
+}
+
+/** True when a block carries no natural-language word at all. */
+export function isNotationBlock(text) {
+  return naturalLanguageWords(text).length === 0;
+}
+
+/**
+ * True when every line of a block is a console/script line.
+ *
+ * A RouterOS transcript is often quoted as a Markdown blockquote (`> :local
+ * broker "tb"`), and a script may also appear bare (`:local broker "tb"`,
+ * `/iot/mqtt/publish ...`, `key=value`). Those lines contain ordinary-looking
+ * words (`broker`, `topic`, `name`) but no sentence: the words are variable
+ * names and values. Requiring *every* non-empty line to look like a command
+ * keeps a real paragraph that merely quotes one command in the queue.
+ */
+export function isScriptLikeBlock(text) {
+  const lines = String(text ?? '')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+  if (lines.length === 0) return false;
+  const scriptLine = (line) =>
+    // `> :local ...`, `[admin@MikroTik] > /interface print`
+    /^(?:\[[^\]]*\]\s*)?>\s*(?::|\/)/.test(line) ||
+    // RouterOS command (`:local`, `:put`, `:if`, ...)
+    /^:[A-Za-z]/.test(line) ||
+    // Menu path (`/interface/bridge/print`) or `key=value` assignment.
+    /^\/[A-Za-z]/.test(line) ||
+    /^[A-Za-z][\w-]*=/.test(line);
+  return lines.every(scriptLine);
+}
+
+/**
+ * A block with nothing for a translator to render.
+ *
+ * `plannableHeading` is the caller's heading policy verdict: a single-token
+ * heading (`### Configuration`) is not prose by `isTranslatableProse`, but
+ * verify deliberately queues it as an English heading, so it is language, not
+ * notation. Every other queued block is decided by the prose rule alone.
+ */
+export function isNotationOnly(source, {plannableHeading = false} = {}) {
+  return !plannableHeading && !isTranslatableProse(source);
+}
+
+/**
+ * The model answered with its input, and that input is notation.
+ *
+ * This is the accept-as-policy case: a MIB name, an enum list or a RouterOS
+ * script line has nothing to translate, so an identity answer is the correct
+ * answer and must be remembered as deliberately English instead of being
+ * retried and reported as a failed translation. A prose block that came back
+ * unchanged is still a failure (`isTranslatableProse` is true for it).
+ */
+export function isNotationEcho(source, output, options = {}) {
+  return normalize(source) === normalize(output) && isNotationOnly(source, options);
+}
+
+/**
+ * Should an identity answer be retried with the explicit prose prompt?
+ *
+ * Only when the block is language: notation (a MIB name, an enum list, a script
+ * line) has no translation to ask for, so a retry is a second paid call that
+ * can only return the same bytes. A heading verify queues counts as language
+ * even when `isTranslatableProse` cannot see it (`### Configuration`).
+ */
+export function needsIdentityRetry(source, output, options = {}) {
+  return normalize(source) === normalize(output) && !isNotationOnly(source, options);
+}
+
 /**
  * Text segments that still carry English prose: outside fences, no Chinese, and
  * long enough to be a sentence rather than an identifier. This is the same
@@ -1072,6 +1291,8 @@ export function isTranslatableProse(text) {
   // "structure" and stayed English forever.
   if (splitAdmonitions(t)) return isTranslatableAdmonition(t);
   if (/^:::/.test(t)) return false;
+  // A quoted console/script transcript has words but no sentence.
+  if (isScriptLikeBlock(t)) return false;
   if (/^</.test(t)) return false;
   if (/^!\[/.test(t)) return false;
   if (/^\|?[\s:|\-]+\|?$/.test(t)) return false;
@@ -1104,10 +1325,12 @@ export function isTranslatableProse(text) {
   if (/^#{1,6}\s/.test(t)) {
     const heading = t.replace(/^#{1,6}\s+/, '').trim();
     if (/^[\w./-]+$/.test(heading)) return false;
+    // Headings have their own data-driven policy (`lib/headings.mjs`): keep
+    // this structural test as it was, so an exempt technical heading and a
+    // heading glued to a translated paragraph stay the planner's unit.
     return /[A-Za-z]{2,}/.test(heading);
   }
-  const words = t.match(/[A-Za-z]{2,}/g) || [];
-  return words.length >= 2;
+  return naturalLanguageWords(t).length >= 2;
 }
 
 export function englishSegments(body) {
