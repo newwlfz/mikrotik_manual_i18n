@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/mesh/port"
 sidebar_position: 2
 title: "port"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/mesh/port
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

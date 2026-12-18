@@ -8,7 +8,7 @@ tags:
   - 'route-selection'
   - 'bgp'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 Routing filters accept, reject and change the routes that a routing protocol receives or sends. Filter rules are grouped in named chains in the [`/routing/filter/rule`](/docs/cli-reference/routing/filter/rule) menu. A protocol uses a chain by its name, for example `input.filter` and `output.filter-chain` of a [BGP connection](/docs/cli-reference/routing/bgp/connection), or `in-filter-chain` and `out-filter-chain` of an [OSPF instance](/docs/cli-reference/routing/ospf/instance). Select rules in [`/routing/filter/select-rule`](/docs/cli-reference/routing/filter/select-rule) choose which of the candidate routes BGP sends to a peer.

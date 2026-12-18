@@ -7,7 +7,7 @@ tags:
   - 'mpls'
   - 'ldp'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls/ldp
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 RouterOS implements the Label Distribution Protocol (LDP, [RFC 5036](https://www.rfc-editor.org/rfc/rfc5036)

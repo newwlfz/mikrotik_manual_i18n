@@ -2,7 +2,7 @@
 title: "NetMetal ax"
 slug: /netmetal-ax
 source: https://manual.mikrotik.com/hardware/netmetal-ax
-captured_at: '2026-12-17T07:13:51.260Z'
+captured_at: '2026-12-18T07:19:12.103Z'
 ---
 
 ![NetMetal ax](/img/968aa8d79379672b.jpg)

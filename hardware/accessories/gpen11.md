@@ -2,7 +2,7 @@
 title: "GPEN11"
 slug: /gpen11
 source: https://manual.mikrotik.com/hardware/gpen11
-captured_at: '2026-12-17T07:13:51.260Z'
+captured_at: '2026-12-18T07:19:12.103Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/gpen11-383c2ea3bcb6c39f09559ea70f36a9ac.pdf" target="_blank" rel="noopener">PDF file</a>.

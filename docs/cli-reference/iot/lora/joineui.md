@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/iot/lora/joineui"
 sidebar_position: 2
 title: "joineui"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/lora/joineui
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

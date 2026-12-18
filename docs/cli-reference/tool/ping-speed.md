@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/ping-speed"
 sidebar_position: 15
 title: "ping-speed"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/ping-speed
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

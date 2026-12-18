@@ -7,7 +7,7 @@ tags:
   - 'routerboard'
   - 'poe-out'
 source: https://manual.mikrotik.com/docs/hardware
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 Hardware documentation covers RouterBOARD devices, ports, disks, LEDs, PoE-out, grounding, USB features, product naming, and related platform details. Use this section when planning, installing, or troubleshooting MikroTik hardware.

@@ -8,7 +8,7 @@ tags:
   - 'ip'
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 Internet Protocol version 6 (IPv6) is the newer version of the Internet Protocol (IP). It was expected to replace IPv4 quickly, but the two versions coexist on the internet and will do so for a long time. IPv6 becomes more important as the pool of unallocated IPv4 addresses runs out.

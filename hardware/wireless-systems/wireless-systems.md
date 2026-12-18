@@ -2,7 +2,7 @@
 title: "Wireless systems"
 slug: /wireless-systems
 source: https://manual.mikrotik.com/hardware/wireless-systems
-captured_at: '2026-12-17T07:13:51.260Z'
+captured_at: '2026-12-18T07:19:12.103Z'
 ---
 
 Outdoor wireless systems, including BaseBox, DynaDish, Groove, LDF, LHG, NetMetal and SXT. Pages cover mounting, alignment, powering and radio specifications.

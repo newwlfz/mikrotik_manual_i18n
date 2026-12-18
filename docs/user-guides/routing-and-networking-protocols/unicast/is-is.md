@@ -7,7 +7,7 @@ tags:
   - 'is-is'
   - 'routing'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/is-is
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 IS-IS (Intermediate System to Intermediate System) is an Interior Gateway Protocol (IGP) that distributes

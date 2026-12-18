@@ -2,7 +2,7 @@
 title: "LHG LTE18 kit"
 slug: /lhg-lte18-kit
 source: https://manual.mikrotik.com/hardware/lhg-lte18-kit
-captured_at: '2026-12-17T07:13:51.260Z'
+captured_at: '2026-12-18T07:19:12.103Z'
 ---
 
 ![LHG LTE18 kit](/img/65fdb883a6f0b498.jpg)

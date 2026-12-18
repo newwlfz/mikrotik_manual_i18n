@@ -6,7 +6,7 @@ description: 'Watchdog reboots the router when the system stops responding or wh
 tags:
   - 'watchdog'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/watchdog
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 The watchdog reboots the router by itself in two cases, each with its own settings in `/system/watchdog`:

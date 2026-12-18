@@ -2,7 +2,7 @@
 title: "Woobm-USB"
 slug: /woobm-usb
 source: https://manual.mikrotik.com/hardware/woobm-usb
-captured_at: '2026-12-17T07:13:51.260Z'
+captured_at: '2026-12-18T07:19:12.103Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/woobm-usb-f3094688c9b43d936a16bfa69180b4a1.pdf" target="_blank" rel="noopener">PDF file</a>.

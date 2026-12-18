@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/tool/apptraffic"
 title: "apptraffic"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/apptraffic
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

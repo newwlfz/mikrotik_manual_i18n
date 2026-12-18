@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ipv6/firewall/nat"
 title: "nat"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/firewall/nat
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

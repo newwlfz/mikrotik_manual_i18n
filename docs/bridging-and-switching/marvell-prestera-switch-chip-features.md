@@ -10,7 +10,7 @@ tags:
   - 'crs8xx'
   - 'prestera'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/marvell-prestera-switch-chip-features
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 ---

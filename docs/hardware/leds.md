@@ -7,7 +7,7 @@ tags:
   - 'leds'
   - 'system-configuration'
 source: https://manual.mikrotik.com/docs/hardware/leds
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 ## Summary

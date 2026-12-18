@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/user/ssh-keys/private/import"
 sidebar_position: 1
 title: "import"
 source: https://manual.mikrotik.com/docs/cli-reference/user/ssh-keys/private/import
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

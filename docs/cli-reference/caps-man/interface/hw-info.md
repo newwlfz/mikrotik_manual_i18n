@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/caps-man/interface/hw-info"
 sidebar_position: 1
 title: "hw-info"
 source: https://manual.mikrotik.com/docs/cli-reference/caps-man/interface/hw-info
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

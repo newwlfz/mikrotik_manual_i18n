@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/iot/gpio/digital"
 sidebar_position: 2
 title: "digital"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/gpio/digital
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

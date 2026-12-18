@@ -6,7 +6,7 @@ description: 'The MikroTik mobile app provides both basic and advanced configura
 tags:
   - 'management'
 source: https://manual.mikrotik.com/docs/management-tools/mikrotik-mobile-app
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 ## Summary

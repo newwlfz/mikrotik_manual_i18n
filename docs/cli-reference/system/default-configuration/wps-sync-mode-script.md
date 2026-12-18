@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/default-configuration/wps-sync-mode-script"
 sidebar_position: 4
 title: "wps-sync-mode-script"
 source: https://manual.mikrotik.com/docs/cli-reference/system/default-configuration/wps-sync-mode-script
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

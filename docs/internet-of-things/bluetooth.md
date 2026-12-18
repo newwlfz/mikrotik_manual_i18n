@@ -7,7 +7,7 @@ tags:
   - 'iot'
   - 'packet-structure'
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 This section covers Bluetooth-based IoT examples. Use it to configure Bluetooth tag tracking and integrate collected data with MQTT and ThingsBoard.

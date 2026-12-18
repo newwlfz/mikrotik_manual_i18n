@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/lte/esim/set-nickname"
 sidebar_position: 8
 title: "set-nickname"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/lte/esim/set-nickname
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

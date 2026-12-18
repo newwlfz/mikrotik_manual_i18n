@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/disk/btrfs/filesystem/remove-device"
 sidebar_position: 4
 title: "remove-device"
 source: https://manual.mikrotik.com/docs/cli-reference/disk/btrfs/filesystem/remove-device
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/rpki/session"
 sidebar_position: 3
 title: "session"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/rpki/session
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

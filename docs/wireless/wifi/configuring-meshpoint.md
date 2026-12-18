@@ -9,7 +9,7 @@ tags:
   - 'mesh'
   - '802.11s'
 source: https://manual.mikrotik.com/docs/wireless/wifi/configuring-meshpoint
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 **Package:** `wifi-qcom-be`, `wifi-mediatek`

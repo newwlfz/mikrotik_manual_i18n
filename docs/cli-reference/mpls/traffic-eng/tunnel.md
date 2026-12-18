@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/mpls/traffic-eng/tunnel"
 title: "tunnel"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/traffic-eng/tunnel
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

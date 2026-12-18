@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/socks"
 title: "socks"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/socks
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

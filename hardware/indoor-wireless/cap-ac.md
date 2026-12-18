@@ -2,7 +2,7 @@
 title: "cAP ac"
 slug: /cap-ac
 source: https://manual.mikrotik.com/hardware/cap-ac
-captured_at: '2026-12-17T07:13:51.260Z'
+captured_at: '2026-12-18T07:19:12.103Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/cap-ac-5c8ab05b83b9319bdba5552d9bb84c1e.pdf" target="_blank" rel="noopener">PDF file</a>.

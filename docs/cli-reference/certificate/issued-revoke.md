@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/certificate/issued-revoke"
 sidebar_position: 12
 title: "issued-revoke"
 source: https://manual.mikrotik.com/docs/cli-reference/certificate/issued-revoke
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

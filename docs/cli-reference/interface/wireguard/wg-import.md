@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wireguard/wg-import"
 sidebar_position: 3
 title: "wg-import"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireguard/wg-import
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

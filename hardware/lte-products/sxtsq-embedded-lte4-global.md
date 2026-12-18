@@ -2,7 +2,7 @@
 title: "SXTsq Embedded LTE4 Global"
 slug: /sxtsq-embedded-lte4-global
 source: https://manual.mikrotik.com/hardware/sxtsq-embedded-lte4-global
-captured_at: '2026-12-17T07:13:51.260Z'
+captured_at: '2026-12-18T07:19:12.103Z'
 ---
 
 ![SXTsq Embedded LTE4 Global](/img/8cf0beb24d86b5a7.jpg)

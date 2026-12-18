@@ -3,7 +3,7 @@ sidebar_key: "internet-of-things/bluetooth/user-guides/email-notification-mikrot
 sidebar_position: 2
 title: "Email notification on the MikroTik BLE tag's accelerometer triggers"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 ## Introduction

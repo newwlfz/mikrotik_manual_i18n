@@ -6,7 +6,7 @@ tags:
   - 'proxy'
   - 'reverse-proxy'
 source: https://manual.mikrotik.com/docs/network-management/proxy
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 A proxy accepts a request from a client and connects to the server on the client's behalf. RouterOS has two proxies for web traffic, and they work in opposite directions:

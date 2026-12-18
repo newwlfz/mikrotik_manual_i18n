@@ -2,7 +2,7 @@
 title: "Quick Guide - R11eL-FG621-EA"
 slug: /quick-guide-r11el-fg621-ea
 source: https://manual.mikrotik.com/hardware/quick-guide-r11el-fg621-ea
-captured_at: '2026-12-17T07:13:51.260Z'
+captured_at: '2026-12-18T07:19:12.103Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-r11el-fg621-ea-7c0a44eaeb26a39a293d4c4e84a42c14.pdf" target="_blank" rel="noopener">PDF file</a>.

@@ -2,7 +2,7 @@
 title: "hAP ac²"
 slug: /hap-ac-2
 source: https://manual.mikrotik.com/hardware/hap-ac-2
-captured_at: '2026-12-17T07:13:51.260Z'
+captured_at: '2026-12-18T07:19:12.103Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/hap-ac-2-6f4ca2aa639f850fc644bd206dafcaa0.pdf" target="_blank" rel="noopener">PDF file</a>.

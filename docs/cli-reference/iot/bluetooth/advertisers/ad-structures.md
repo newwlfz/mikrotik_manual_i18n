@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/iot/bluetooth/advertisers/ad-structures"
 sidebar_position: 1
 title: "ad-structures"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/advertisers/ad-structures
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

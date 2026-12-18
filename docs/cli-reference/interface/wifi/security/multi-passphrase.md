@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/security/multi-passphrase"
 sidebar_position: 1
 title: "multi-passphrase"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/security/multi-passphrase
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

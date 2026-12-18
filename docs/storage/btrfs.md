@@ -7,7 +7,7 @@ tags:
   - 'storage'
   - 'file-system'
 source: https://manual.mikrotik.com/docs/storage/btrfs
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 :::info

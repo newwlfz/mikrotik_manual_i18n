@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/multicast-fdb"
 sidebar_position: 11
 title: "multicast-fdb"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/multicast-fdb
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

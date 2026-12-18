@@ -2,7 +2,7 @@
 title: "Chateau PRO ax"
 slug: /chateau-pro-ax
 source: https://manual.mikrotik.com/hardware/chateau-pro-ax
-captured_at: '2026-12-17T07:13:51.260Z'
+captured_at: '2026-12-18T07:19:12.103Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/chateau-pro-ax-a85b3e17a47b6008ee6f114f986d4102.pdf" target="_blank" rel="noopener">PDF file</a>.

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/eoip"
 sidebar_position: 7
 title: "eoip"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/eoip
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

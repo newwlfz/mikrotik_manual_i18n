@@ -7,7 +7,7 @@ tags:
   - 'routing'
   - 'vrf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/vrf
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 A Virtual Routing and Forwarding instance (VRF) is a separate routing table with its own set of interfaces. Traffic

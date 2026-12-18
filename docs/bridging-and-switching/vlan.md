@@ -8,7 +8,7 @@ tags:
   - 'ieee-802-1q'
   - 'arp'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/vlan
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 **Sub-menu:** `/interface/vlan`

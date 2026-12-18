@@ -9,7 +9,7 @@ tags:
   - 'adlist'
   - 'mdns'
 source: https://manual.mikrotik.com/docs/network-management/dns
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 RouterOS has a caching DNS resolver. The router uses it for its own lookups, and it can be the DNS server for the devices in your network: it asks upstream DNS servers, for example those of your ISP, and keeps their answers in its cache.

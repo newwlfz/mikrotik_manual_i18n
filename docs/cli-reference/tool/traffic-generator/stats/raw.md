@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/traffic-generator/stats/raw"
 sidebar_position: 3
 title: "raw"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/traffic-generator/stats/raw
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/traffic-generator/start"
 sidebar_position: 7
 title: "start"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/traffic-generator/start
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

@@ -2,7 +2,7 @@
 title: "KNOT Embedded LTE4 Global EG25-G&KNe"
 slug: /knot-embedded-lte4-global-eg25-g-and-kne
 source: https://manual.mikrotik.com/hardware/knot-embedded-lte4-global-eg25-g-and-kne
-captured_at: '2026-12-17T07:13:51.260Z'
+captured_at: '2026-12-18T07:19:12.103Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/knot-embedded-lte4-global-eg25-g-and-kne-90ab457bdf749d4c1d6d36f3e9c20b44.pdf" target="_blank" rel="noopener">PDF file</a>.

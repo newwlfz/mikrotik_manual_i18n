@@ -7,7 +7,7 @@ tags:
   - 'reverse-proxy'
   - 'certificates'
 source: https://manual.mikrotik.com/docs/network-management/proxy/reverse-proxy
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 **Sub-menu:** `/ip/reverse-proxy`

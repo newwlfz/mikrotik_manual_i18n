@@ -7,7 +7,7 @@ tags:
   - 'neighbor-discovery'
   - 'lldp'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/neighbor-discovery
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 Neighbor Discovery protocols allow you to find devices compatible with MNDP (MikroTik Neighbor Discovery Protocol), CDP (Cisco Discovery Protocol), or LLDP (Link Layer Discovery Protocol) in the Layer 2 broadcast domain. They can be used to map out your network.

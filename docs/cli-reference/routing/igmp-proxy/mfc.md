@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/igmp-proxy/mfc"
 sidebar_position: 2
 title: "mfc"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/igmp-proxy/mfc
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

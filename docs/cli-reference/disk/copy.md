@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/disk/copy"
 sidebar_position: 4
 title: "copy"
 source: https://manual.mikrotik.com/docs/cli-reference/disk/copy
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/wifi/capsman"
 title: "capsman"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/capsman
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/poe/power-cycle"
 sidebar_position: 2
 title: "power-cycle"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/poe/power-cycle
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

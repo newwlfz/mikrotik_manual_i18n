@@ -2,7 +2,7 @@
 title: "Quick Guide G3"
 slug: /quick-guide-g3
 source: https://manual.mikrotik.com/hardware/quick-guide-g3
-captured_at: '2026-12-17T07:13:51.260Z'
+captured_at: '2026-12-18T07:19:12.103Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g3-7621306af982cf7c07d933b6c18c89ee.pdf" target="_blank" rel="noopener">PDF file</a>.

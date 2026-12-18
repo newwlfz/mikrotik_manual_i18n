@@ -7,7 +7,7 @@ tags:
   - 'zerotier'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/zerotier-controller
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 **Package:** `zerotier`

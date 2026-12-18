@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/route/check"
 sidebar_position: 1
 title: "check"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/route/check
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

@@ -7,7 +7,7 @@ tags:
   - 'firewall'
   - 'traffic-management'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/connection-rate
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 Connection rate is a firewall matcher that selects packets by the present speed of their connection. Together with the `connection-bytes` matcher it finds the connections that transfer a lot of data at a high rate, for example to give them a lower priority.

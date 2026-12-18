@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/iot/mqtt/subscriptions/monitor-data"
 sidebar_position: 1
 title: "monitor-data"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/subscriptions/monitor-data
-captured_at: '2026-12-16T13:58:28.995Z'
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

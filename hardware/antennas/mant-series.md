@@ -2,7 +2,7 @@
 title: "mANT series"
 slug: /mant-series
 source: https://manual.mikrotik.com/hardware/mant-series
-captured_at: '2026-12-17T07:13:51.260Z'
+captured_at: '2026-12-18T07:19:12.103Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/mant-series-df9ad6870463f468b62db035d32bdc35.pdf" target="_blank" rel="noopener">PDF file</a>.
