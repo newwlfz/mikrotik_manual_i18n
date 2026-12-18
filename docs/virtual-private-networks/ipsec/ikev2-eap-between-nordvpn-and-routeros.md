@@ -8,7 +8,7 @@ tags:
   - 'ipsec'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/ikev2-eap-between-nordvpn-and-routeros
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 Starting from RouterOS v6.45, it is possible to establish an IKEv2 secured tunnel to NordVPN servers using EAP authentication. This manual page explains how to configure it.

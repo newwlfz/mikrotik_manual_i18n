@@ -2,7 +2,7 @@
 title: "Quick Guide G19-c - 5GHz mini PCIe card series"
 slug: /quick-guide-g19-c-5ghz-mini-pcie-card
 source: https://manual.mikrotik.com/hardware/quick-guide-g19-c-5ghz-mini-pcie-card
-captured_at: '2026-12-18T07:19:12.103Z'
+captured_at: '2026-12-18T09:09:40.895Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g19-c-5ghz-mini-pcie-card-fe2522d9c13161855743f32ffd9253d9.pdf" target="_blank" rel="noopener">PDF file</a>.

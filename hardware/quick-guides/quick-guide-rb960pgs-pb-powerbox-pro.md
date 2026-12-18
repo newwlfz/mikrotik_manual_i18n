@@ -2,7 +2,7 @@
 title: "Quick Guide - RB960PGS-PB (PowerBox Pro)"
 slug: /quick-guide-rb960pgs-pb-powerbox-pro
 source: https://manual.mikrotik.com/hardware/quick-guide-rb960pgs-pb-powerbox-pro
-captured_at: '2026-12-18T07:19:12.103Z'
+captured_at: '2026-12-18T09:09:40.895Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-rb960pgs-pb-powerbox-pro-38d0afd2744cbc15cf682cf4a6226c87.pdf" target="_blank" rel="noopener">PDF file</a>.

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/serial-terminal"
 sidebar_position: 29
 title: "serial-terminal"
 source: https://manual.mikrotik.com/docs/cli-reference/system/serial-terminal
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 -----------

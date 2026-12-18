@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/macsec/reset-counters"
 sidebar_position: 3
 title: "reset-counters"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/macsec/reset-counters
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 -----------

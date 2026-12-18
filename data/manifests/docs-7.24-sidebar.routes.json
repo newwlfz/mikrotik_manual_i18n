@@ -780,66 +780,6 @@
     "id": "cli-reference/disk/btrfs/index"
   },
   {
-    "href": "/docs/7.24/cli-reference/disk/btrfs/filesystem/",
-    "label": "filesystem",
-    "id": "cli-reference/disk/btrfs/filesystem/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/disk/btrfs/filesystem/add-device/",
-    "label": "add-device",
-    "id": "cli-reference/disk/btrfs/filesystem/add-device/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/disk/btrfs/filesystem/balance-cancel/",
-    "label": "balance-cancel",
-    "id": "cli-reference/disk/btrfs/filesystem/balance-cancel/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/disk/btrfs/filesystem/balance-start/",
-    "label": "balance-start",
-    "id": "cli-reference/disk/btrfs/filesystem/balance-start/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/disk/btrfs/filesystem/remove-device/",
-    "label": "remove-device",
-    "id": "cli-reference/disk/btrfs/filesystem/remove-device/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/disk/btrfs/filesystem/replace-cancel/",
-    "label": "replace-cancel",
-    "id": "cli-reference/disk/btrfs/filesystem/replace-cancel/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/disk/btrfs/filesystem/replace-device/",
-    "label": "replace-device",
-    "id": "cli-reference/disk/btrfs/filesystem/replace-device/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/disk/btrfs/filesystem/reset-counters/",
-    "label": "reset-counters",
-    "id": "cli-reference/disk/btrfs/filesystem/reset-counters/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/disk/btrfs/filesystem/scrub-cancel/",
-    "label": "scrub-cancel",
-    "id": "cli-reference/disk/btrfs/filesystem/scrub-cancel/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/disk/btrfs/filesystem/scrub-start/",
-    "label": "scrub-start",
-    "id": "cli-reference/disk/btrfs/filesystem/scrub-start/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/disk/btrfs/subvolume/",
-    "label": "subvolume",
-    "id": "cli-reference/disk/btrfs/subvolume/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/disk/btrfs/transfer/",
-    "label": "transfer",
-    "id": "cli-reference/disk/btrfs/transfer/index"
-  },
-  {
     "href": "/docs/7.24/cli-reference/disk/check/",
     "label": "check",
     "id": "cli-reference/disk/check/index"
@@ -913,6 +853,66 @@
     "href": "/docs/7.24/cli-reference/disk/trim/",
     "label": "trim",
     "id": "cli-reference/disk/trim/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/disk/btrfs/filesystem/",
+    "label": "filesystem",
+    "id": "cli-reference/disk/btrfs/filesystem/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/disk/btrfs/filesystem/add-device/",
+    "label": "add-device",
+    "id": "cli-reference/disk/btrfs/filesystem/add-device/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/disk/btrfs/filesystem/balance-cancel/",
+    "label": "balance-cancel",
+    "id": "cli-reference/disk/btrfs/filesystem/balance-cancel/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/disk/btrfs/filesystem/balance-start/",
+    "label": "balance-start",
+    "id": "cli-reference/disk/btrfs/filesystem/balance-start/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/disk/btrfs/filesystem/remove-device/",
+    "label": "remove-device",
+    "id": "cli-reference/disk/btrfs/filesystem/remove-device/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/disk/btrfs/filesystem/replace-cancel/",
+    "label": "replace-cancel",
+    "id": "cli-reference/disk/btrfs/filesystem/replace-cancel/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/disk/btrfs/filesystem/replace-device/",
+    "label": "replace-device",
+    "id": "cli-reference/disk/btrfs/filesystem/replace-device/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/disk/btrfs/filesystem/reset-counters/",
+    "label": "reset-counters",
+    "id": "cli-reference/disk/btrfs/filesystem/reset-counters/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/disk/btrfs/filesystem/scrub-cancel/",
+    "label": "scrub-cancel",
+    "id": "cli-reference/disk/btrfs/filesystem/scrub-cancel/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/disk/btrfs/filesystem/scrub-start/",
+    "label": "scrub-start",
+    "id": "cli-reference/disk/btrfs/filesystem/scrub-start/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/disk/btrfs/subvolume/",
+    "label": "subvolume",
+    "id": "cli-reference/disk/btrfs/subvolume/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/disk/btrfs/transfer/",
+    "label": "transfer",
+    "id": "cli-reference/disk/btrfs/transfer/index"
   },
   {
     "href": "/docs/7.24/cli-reference/dude/agent/",
@@ -3740,6 +3740,21 @@
     "id": "cli-reference/lcd/interface/index"
   },
   {
+    "href": "/docs/7.24/cli-reference/lcd/interface/default-wireless/",
+    "label": "default-wireless",
+    "id": "cli-reference/lcd/interface/default-wireless/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/lcd/interface/display/",
+    "label": "display",
+    "id": "cli-reference/lcd/interface/display/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/lcd/interface/pages/",
+    "label": "pages",
+    "id": "cli-reference/lcd/interface/pages/index"
+  },
+  {
     "href": "/docs/7.24/cli-reference/lcd/pin/",
     "label": "pin",
     "id": "cli-reference/lcd/pin/index"
@@ -3763,21 +3778,6 @@
     "href": "/docs/7.24/cli-reference/lcd/take-screenshot/",
     "label": "take-screenshot",
     "id": "cli-reference/lcd/take-screenshot/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/lcd/interface/default-wireless/",
-    "label": "default-wireless",
-    "id": "cli-reference/lcd/interface/default-wireless/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/lcd/interface/display/",
-    "label": "display",
-    "id": "cli-reference/lcd/interface/display/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/lcd/interface/pages/",
-    "label": "pages",
-    "id": "cli-reference/lcd/interface/pages/index"
   },
   {
     "href": "/docs/7.24/cli-reference/mpls/forwarding-table/",
@@ -6770,6 +6770,26 @@
     "id": "user-guides/routing-and-networking-protocols/unicast/bgp/index"
   },
   {
+    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/",
+    "label": "Understanding BGP",
+    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/index"
+  },
+  {
+    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/",
+    "label": "Peering Sessions",
+    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/index"
+  },
+  {
+    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection/",
+    "label": "Nexthop Selection",
+    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection/index"
+  },
+  {
+    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/faq/",
+    "label": "FAQ",
+    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/faq/index"
+  },
+  {
     "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/evpn/",
     "label": "EVPN",
     "id": "user-guides/routing-and-networking-protocols/unicast/evpn/index"
@@ -6793,26 +6813,6 @@
     "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/rpki/",
     "label": "RPKI",
     "id": "user-guides/routing-and-networking-protocols/unicast/rpki/index"
-  },
-  {
-    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/",
-    "label": "Understanding BGP",
-    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/index"
-  },
-  {
-    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/",
-    "label": "Peering Sessions",
-    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/index"
-  },
-  {
-    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection/",
-    "label": "Nexthop Selection",
-    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection/index"
-  },
-  {
-    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/faq/",
-    "label": "FAQ",
-    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/faq/index"
   },
   {
     "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf/",

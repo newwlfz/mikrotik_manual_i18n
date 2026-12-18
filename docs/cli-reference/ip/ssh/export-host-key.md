@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/ssh/export-host-key"
 sidebar_position: 1
 title: "export-host-key"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/ssh/export-host-key
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 -----------

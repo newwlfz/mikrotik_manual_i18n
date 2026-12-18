@@ -90,6 +90,11 @@
     "id": "authentication-authorization-accounting/hotspot-captive-portal/index"
   },
   {
+    "href": "/docs/7.25/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/",
+    "label": "Hotspot customisation",
+    "id": "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/index"
+  },
+  {
     "href": "/docs/7.25/authentication-authorization-accounting/ppp-aaa/",
     "label": "PPP AAA",
     "id": "authentication-authorization-accounting/ppp-aaa/index"
@@ -138,11 +143,6 @@
     "href": "/docs/7.25/cli-reference/",
     "label": "CLI Reference",
     "id": "cli-reference/index"
-  },
-  {
-    "href": "/docs/7.25/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/",
-    "label": "Hotspot customisation",
-    "id": "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/index"
   },
   {
     "href": "/docs/7.25/bridging-and-switching/marvell-prestera-switch-chip-features/",
@@ -770,66 +770,6 @@
     "id": "cli-reference/disk/btrfs/index"
   },
   {
-    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/",
-    "label": "filesystem",
-    "id": "cli-reference/disk/btrfs/filesystem/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/add-device/",
-    "label": "add-device",
-    "id": "cli-reference/disk/btrfs/filesystem/add-device/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/balance-cancel/",
-    "label": "balance-cancel",
-    "id": "cli-reference/disk/btrfs/filesystem/balance-cancel/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/balance-start/",
-    "label": "balance-start",
-    "id": "cli-reference/disk/btrfs/filesystem/balance-start/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/remove-device/",
-    "label": "remove-device",
-    "id": "cli-reference/disk/btrfs/filesystem/remove-device/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/replace-cancel/",
-    "label": "replace-cancel",
-    "id": "cli-reference/disk/btrfs/filesystem/replace-cancel/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/replace-device/",
-    "label": "replace-device",
-    "id": "cli-reference/disk/btrfs/filesystem/replace-device/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/reset-counters/",
-    "label": "reset-counters",
-    "id": "cli-reference/disk/btrfs/filesystem/reset-counters/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/scrub-cancel/",
-    "label": "scrub-cancel",
-    "id": "cli-reference/disk/btrfs/filesystem/scrub-cancel/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/scrub-start/",
-    "label": "scrub-start",
-    "id": "cli-reference/disk/btrfs/filesystem/scrub-start/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/disk/btrfs/subvolume/",
-    "label": "subvolume",
-    "id": "cli-reference/disk/btrfs/subvolume/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/disk/btrfs/transfer/",
-    "label": "transfer",
-    "id": "cli-reference/disk/btrfs/transfer/index"
-  },
-  {
     "href": "/docs/7.25/cli-reference/disk/check/",
     "label": "check",
     "id": "cli-reference/disk/check/index"
@@ -903,6 +843,66 @@
     "href": "/docs/7.25/cli-reference/disk/trim/",
     "label": "trim",
     "id": "cli-reference/disk/trim/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/",
+    "label": "filesystem",
+    "id": "cli-reference/disk/btrfs/filesystem/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/add-device/",
+    "label": "add-device",
+    "id": "cli-reference/disk/btrfs/filesystem/add-device/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/balance-cancel/",
+    "label": "balance-cancel",
+    "id": "cli-reference/disk/btrfs/filesystem/balance-cancel/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/balance-start/",
+    "label": "balance-start",
+    "id": "cli-reference/disk/btrfs/filesystem/balance-start/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/remove-device/",
+    "label": "remove-device",
+    "id": "cli-reference/disk/btrfs/filesystem/remove-device/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/replace-cancel/",
+    "label": "replace-cancel",
+    "id": "cli-reference/disk/btrfs/filesystem/replace-cancel/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/replace-device/",
+    "label": "replace-device",
+    "id": "cli-reference/disk/btrfs/filesystem/replace-device/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/reset-counters/",
+    "label": "reset-counters",
+    "id": "cli-reference/disk/btrfs/filesystem/reset-counters/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/scrub-cancel/",
+    "label": "scrub-cancel",
+    "id": "cli-reference/disk/btrfs/filesystem/scrub-cancel/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/disk/btrfs/filesystem/scrub-start/",
+    "label": "scrub-start",
+    "id": "cli-reference/disk/btrfs/filesystem/scrub-start/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/disk/btrfs/subvolume/",
+    "label": "subvolume",
+    "id": "cli-reference/disk/btrfs/subvolume/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/disk/btrfs/transfer/",
+    "label": "transfer",
+    "id": "cli-reference/disk/btrfs/transfer/index"
   },
   {
     "href": "/docs/7.25/cli-reference/dude/agent/",
@@ -3050,16 +3050,6 @@
     "id": "cli-reference/ip/firewall/calea/index"
   },
   {
-    "href": "/docs/7.25/cli-reference/ip/firewall/calea/reset-counters-all/",
-    "label": "reset-counters-all",
-    "id": "cli-reference/ip/firewall/calea/reset-counters-all/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/ip/firewall/calea/reset-counters/",
-    "label": "reset-counters",
-    "id": "cli-reference/ip/firewall/calea/reset-counters/index"
-  },
-  {
     "href": "/docs/7.25/cli-reference/ip/firewall/connection/",
     "label": "connection",
     "id": "cli-reference/ip/firewall/connection/index"
@@ -3093,6 +3083,16 @@
     "href": "/docs/7.25/cli-reference/ip/firewall/service-port/",
     "label": "service-port",
     "id": "cli-reference/ip/firewall/service-port/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/ip/firewall/calea/reset-counters-all/",
+    "label": "reset-counters-all",
+    "id": "cli-reference/ip/firewall/calea/reset-counters-all/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/ip/firewall/calea/reset-counters/",
+    "label": "reset-counters",
+    "id": "cli-reference/ip/firewall/calea/reset-counters/index"
   },
   {
     "href": "/docs/7.25/cli-reference/ip/firewall/connection/tracking/",
@@ -3745,21 +3745,6 @@
     "id": "cli-reference/lcd/interface/index"
   },
   {
-    "href": "/docs/7.25/cli-reference/lcd/interface/default-wireless/",
-    "label": "default-wireless",
-    "id": "cli-reference/lcd/interface/default-wireless/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/lcd/interface/display/",
-    "label": "display",
-    "id": "cli-reference/lcd/interface/display/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/lcd/interface/pages/",
-    "label": "pages",
-    "id": "cli-reference/lcd/interface/pages/index"
-  },
-  {
     "href": "/docs/7.25/cli-reference/lcd/pin/",
     "label": "pin",
     "id": "cli-reference/lcd/pin/index"
@@ -3783,6 +3768,21 @@
     "href": "/docs/7.25/cli-reference/lcd/take-screenshot/",
     "label": "take-screenshot",
     "id": "cli-reference/lcd/take-screenshot/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/lcd/interface/default-wireless/",
+    "label": "default-wireless",
+    "id": "cli-reference/lcd/interface/default-wireless/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/lcd/interface/display/",
+    "label": "display",
+    "id": "cli-reference/lcd/interface/display/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/lcd/interface/pages/",
+    "label": "pages",
+    "id": "cli-reference/lcd/interface/pages/index"
   },
   {
     "href": "/docs/7.25/cli-reference/mpls/forwarding-table/",
@@ -6745,6 +6745,21 @@
     "id": "user-guides/routing-and-networking-protocols/mpls/index"
   },
   {
+    "href": "/docs/7.25/user-guides/routing-and-networking-protocols/multicast/",
+    "label": "Multicast",
+    "id": "user-guides/routing-and-networking-protocols/multicast/index"
+  },
+  {
+    "href": "/docs/7.25/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target/",
+    "label": "Route Distinguisher and Route Target",
+    "id": "user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target/index"
+  },
+  {
+    "href": "/docs/7.25/user-guides/routing-and-networking-protocols/route-selection-and-filtering/",
+    "label": "Route Selection and Filtering",
+    "id": "user-guides/routing-and-networking-protocols/route-selection-and-filtering/index"
+  },
+  {
     "href": "/docs/7.25/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing/",
     "label": "EXP bit and MPLS Queuing",
     "id": "user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing/index"
@@ -6763,21 +6778,6 @@
     "href": "/docs/7.25/user-guides/routing-and-networking-protocols/mpls/vpls/",
     "label": "VPLS",
     "id": "user-guides/routing-and-networking-protocols/mpls/vpls/index"
-  },
-  {
-    "href": "/docs/7.25/user-guides/routing-and-networking-protocols/multicast/",
-    "label": "Multicast",
-    "id": "user-guides/routing-and-networking-protocols/multicast/index"
-  },
-  {
-    "href": "/docs/7.25/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target/",
-    "label": "Route Distinguisher and Route Target",
-    "id": "user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target/index"
-  },
-  {
-    "href": "/docs/7.25/user-guides/routing-and-networking-protocols/route-selection-and-filtering/",
-    "label": "Route Selection and Filtering",
-    "id": "user-guides/routing-and-networking-protocols/route-selection-and-filtering/index"
   },
   {
     "href": "/docs/7.25/user-guides/routing-and-networking-protocols/mpls/vpls/control-word/",

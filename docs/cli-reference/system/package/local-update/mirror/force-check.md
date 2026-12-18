@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/package/local-update/mirror/force-check"
 sidebar_position: 1
 title: "force-check"
 source: https://manual.mikrotik.com/docs/cli-reference/system/package/local-update/mirror/force-check
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 -----------

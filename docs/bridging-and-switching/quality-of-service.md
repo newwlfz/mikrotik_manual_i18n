@@ -8,7 +8,7 @@ tags:
   - 'marvell-prestera'
   - 'active-queue-management'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/quality-of-service
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 This document describes **Quality of Service (QoS)** implementation in RouterOS for devices equipped with **[Marvell Prestera switch chips](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)**.
@@ -246,7 +246,7 @@ set [find] fast-leave=yes
 
 RoCE enables direct memory access to remote storage systems over Ethernet networks without involving the host CPU. This significantly reduces latency and CPU overhead, making RoCE ideal for high-performance computing and data center environments. RoCE also allows a converged network where various services (such as data storage, networking, and multimedia) run over a single Ethernet infrastructure, simplifying network management and reducing the cost and complexity of maintaining separate networks.
 
-RoCE achieves this through the use of **ECN** and **PFC** mechanisms. These features help prevent network congestion and packet loss, ensuring reliable, lossless communication. See the [device feature table](/docs/bridging-and-switching/quality-of-service#qos-device-support) for compatible switches. While the switch can support a RoCE environment, the end hosts must also be compatible with the RoCE protocol and equipped with RDMA-capable network interface cards (NICs).
+RoCE achieves this through the use of **ECN** and **PFC** mechanisms. These features help prevent network congestion and packet loss, ensuring reliable, lossless communication. See the [device feature table](/docs/bridging-and-switching/quality-of-service#qos-device-support) for compatible switches. Any switch that has ECN and PFC as supported is compatible with RoCE. While the switch can support a RoCE environment, the end hosts must also be compatible with the RoCE protocol and equipped with RDMA-capable network interface cards (NICs).
 
 There are two main versions of RoCE. RoCEv1 operates as an Ethernet link layer protocol and uses Ethertype 0x8915. RoCEv2 works over standard IP networks, using UDP destination port number 4791. ECN bits in the IP header are marked to signal network congestion, and a Congestion Notification Packet (CNP) is used to acknowledge congestion to the sender. For traffic prioritization, DSCP 26 is used for RoCEv2 traffic, while DSCP 48 is used for CNPs.
 

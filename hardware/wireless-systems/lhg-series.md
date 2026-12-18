@@ -2,7 +2,7 @@
 title: "LHG-series"
 slug: /lhg-series
 source: https://manual.mikrotik.com/hardware/lhg-series
-captured_at: '2026-12-18T07:19:12.103Z'
+captured_at: '2026-12-18T09:09:40.895Z'
 ---
 
 :::info[This article covers]

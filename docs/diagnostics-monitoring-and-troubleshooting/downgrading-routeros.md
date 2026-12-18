@@ -4,7 +4,7 @@ sidebar_position: 20
 title: "Downgrading RouterOS"
 description: 'Learn how to downgrade RouterOS to a previous version, including pre-downgrade checks, architecture verification, and step-by-step instructions.'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/downgrading-routeros
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 Two limits decide how far you can downgrade. The first is the minimum RouterOS version supported by your hardware; the second is the device-mode `allowed-versions` list, which blocks a release that is not on it unless `install-any-version` is enabled. Check the minimum version with the following command:

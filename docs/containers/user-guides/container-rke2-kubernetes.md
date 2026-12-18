@@ -8,7 +8,7 @@ tags:
   - 'kubernetes'
   - 'rke2'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-rke2-kubernetes
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 [RKE2](https://docs.rke2.io/) is a Kubernetes distribution from Rancher. MikroTik publishes an RKE2 container image for RouterOS, [mikrotik/rke2](https://hub.docker.com/r/mikrotik/rke2). This guide runs it as a single-node Kubernetes cluster on a ROSE Data Server (RDS) with the [Calico](https://docs.tigera.io/calico/latest/about/) network plugin.

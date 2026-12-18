@@ -7,7 +7,7 @@ tags:
   - 'poe'
   - 'power-over-ethernet'
 source: https://manual.mikrotik.com/docs/hardware/poe-out
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 ## Summary

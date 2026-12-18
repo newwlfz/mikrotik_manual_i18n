@@ -2,7 +2,7 @@
 title: "Quick Guide G8-b - wAP 60G series"
 slug: /quick-guide-g8-b-wap-60g-series
 source: https://manual.mikrotik.com/hardware/quick-guide-g8-b-wap-60g-series
-captured_at: '2026-12-18T07:19:12.103Z'
+captured_at: '2026-12-18T09:09:40.895Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g8-b-wap-60g-series-ff1013a24e3c070d7e191248cce3b8ed.pdf" target="_blank" rel="noopener">PDF file</a>.

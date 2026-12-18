@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/lte/at-chat"
 sidebar_position: 2
 title: "at-chat"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/lte/at-chat
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 -----------

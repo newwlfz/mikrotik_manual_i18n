@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/iot/wiliot"
 title: "wiliot"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/wiliot
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 -----------

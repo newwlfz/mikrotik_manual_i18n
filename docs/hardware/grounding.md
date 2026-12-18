@@ -6,7 +6,7 @@ description: 'Grounding requirements for MikroTik RouterOS devices emphasize pro
 tags:
   - 'grounding'
 source: https://manual.mikrotik.com/docs/hardware/grounding
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 ## Introduction

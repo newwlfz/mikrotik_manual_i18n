@@ -3,7 +3,7 @@ sidebar_key: "mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-au
 sidebar_position: 1
 title: "WWAN and GNSS priority automatization"
 source: https://manual.mikrotik.com/docs/mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 ## Overview

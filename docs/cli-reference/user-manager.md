@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/user-manager"
 title: "user-manager"
 source: https://manual.mikrotik.com/docs/cli-reference/user-manager
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 -----------

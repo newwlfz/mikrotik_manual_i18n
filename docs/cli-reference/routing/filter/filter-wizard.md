@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/filter/filter-wizard"
 sidebar_position: 5
 title: "filter-wizard"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/filter/filter-wizard
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 -----------

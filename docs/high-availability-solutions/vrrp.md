@@ -7,7 +7,7 @@ tags:
   - 'vrrp'
   - 'routing-redundancy'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 VRRP (Virtual Router Redundancy Protocol) gives a LAN a redundant default gateway. Two or more

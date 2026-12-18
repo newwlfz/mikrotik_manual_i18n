@@ -2,7 +2,7 @@
 title: "LHG XL 2"
 slug: /lhg-xl-2
 source: https://manual.mikrotik.com/hardware/lhg-xl-2
-captured_at: '2026-12-18T07:19:12.103Z'
+captured_at: '2026-12-18T09:09:40.895Z'
 ---
 
 ![LHG XL 2](/img/6a907bf16ba327f1.webp)

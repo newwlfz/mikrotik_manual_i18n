@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "version": "7.26",
-  "generated_at": "2026-12-18T07:21:50.754Z",
+  "generated_at": "2026-12-18T09:13:05.058Z",
   "source_manifest": "upstream/7.26/manifest.json",
   "totals": {
     "pages": 1513,
@@ -699,8 +699,8 @@
     },
     {
       "local_path": "bridging-and-switching/quality-of-service.md",
-      "md_sha256": "f7881a2719a40f507a8db987e3a5ed55f7c6ed5a7589572488e4d12dfb57876c",
-      "html_sha256": "b1ff1228d0712e51c65ccf0e158a52dc135821dc775abec577f032130cd797c6",
+      "md_sha256": "d2dd1862476df491d4380e1c8ca9116e7091c10d84339673c5928e6f2517bb5d",
+      "html_sha256": "37b97838230568ca2b731c071680b40de4a48e62f06f381a1211651062178766",
       "body": {
         "html": {
           "lists": 14,
@@ -50042,8 +50042,8 @@
     },
     {
       "local_path": "cli-reference/system/shutdown.md",
-      "md_sha256": "b8fcc989ad83d0e2211f43e875a7729396bbb8facdb4adaf7344809206ff3440",
-      "html_sha256": "5151854a8819caa19fdf4b8d1e5d769f900a16bdcbb8829bdbe6ce212a1514bd",
+      "md_sha256": "6bad8fb5a455ed146ad4da378573b7581325307ac15d1780fd1bc681ab967ccb",
+      "html_sha256": "7b409e1da45f7300ad46dc875da2fd9bfb53efc5c0dd99851b6d8d1c5f0a4a45",
       "body": {
         "html": {
           "lists": 0,

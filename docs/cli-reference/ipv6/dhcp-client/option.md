@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ipv6/dhcp-client/option"
 sidebar_position: 1
 title: "option"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-client/option
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 -----------

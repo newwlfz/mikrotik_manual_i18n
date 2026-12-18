@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/device-mode/update"
 sidebar_position: 1
 title: "update"
 source: https://manual.mikrotik.com/docs/cli-reference/system/device-mode/update
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 -----------

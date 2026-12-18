@@ -2,7 +2,7 @@
 title: "Antennas"
 slug: /antennas
 source: https://manual.mikrotik.com/hardware/antennas
-captured_at: '2026-12-18T07:19:12.103Z'
+captured_at: '2026-12-18T09:09:40.895Z'
 ---
 
 Antennas for MikroTik wireless systems, starting with the mANT series. The page lists the models, connectors, gain and mounting details.

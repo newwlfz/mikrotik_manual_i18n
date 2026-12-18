@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/bridge/port/mst-override"
 title: "mst-override"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/mst-override
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 -----------

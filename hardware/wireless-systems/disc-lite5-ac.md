@@ -2,7 +2,7 @@
 title: "Disc Lite5 ac"
 slug: /disc-lite5-ac
 source: https://manual.mikrotik.com/hardware/disc-lite5-ac
-captured_at: '2026-12-18T07:19:12.103Z'
+captured_at: '2026-12-18T09:09:40.895Z'
 ---
 
 ![Disc Lite5 ac](/img/f42faeb29b5f71d4.webp)

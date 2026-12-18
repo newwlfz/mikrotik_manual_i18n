@@ -8,7 +8,7 @@ tags:
   - 'chr'
   - 'kvm'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/proxmox
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 Proxmox VE runs virtual machines with KVM/QEMU. CHR runs on it from the raw disk image, converted to

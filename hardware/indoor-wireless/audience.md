@@ -2,7 +2,7 @@
 title: "Audience"
 slug: /audience
 source: https://manual.mikrotik.com/hardware/audience
-captured_at: '2026-12-18T07:19:12.103Z'
+captured_at: '2026-12-18T09:09:40.895Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/audience-de6583aeeb88b7ba6f3171c23bb296e9.pdf" target="_blank" rel="noopener">PDF file</a>.

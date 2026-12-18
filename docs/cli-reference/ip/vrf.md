@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/vrf"
 sidebar_position: 29
 title: "vrf"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/vrf
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 -----------

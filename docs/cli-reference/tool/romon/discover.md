@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/romon/discover"
 sidebar_position: 1
 title: "discover"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/romon/discover
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 -----------

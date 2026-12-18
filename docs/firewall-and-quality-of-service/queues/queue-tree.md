@@ -8,7 +8,7 @@ tags:
   - 'queue-tree'
   - 'qos'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 A queue tree entry limits traffic in one direction. It selects packets by their packet mark, not by address. Queue trees are in `/queue/tree`.

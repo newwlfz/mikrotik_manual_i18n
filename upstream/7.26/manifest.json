@@ -3,17 +3,17 @@
  "section": "docs",
  "version": "7.26",
  "route_version": "7.26",
- "generated_at": "2026-12-18T07:19:11.582Z",
+ "generated_at": "2026-12-18T09:09:40.362Z",
  "source": "https://manual.mikrotik.com/llms.txt",
- "corpus_etag": "W/\"6b239fcb-1fc507b\"",
+ "corpus_etag": "W/\"6b24f142-1fc5177\"",
  "docs_dir": "docs",
  "upstream_dir": "upstream/7.26",
  "totals": {
   "official": 1513,
   "local": 0,
   "pages": 1513,
-  "written": 0,
-  "unchanged": 1513,
+  "written": 2,
+  "unchanged": 1511,
   "failed": 0,
   "skipped": 0,
   "deleted": 0
@@ -400,8 +400,8 @@
    "mapping": "route-heuristic",
    "local_path": "bridging-and-switching/quality-of-service.md",
    "source_url": "https://manual.mikrotik.com/docs/bridging-and-switching/quality-of-service.md",
-   "sha256": "f7881a2719a40f507a8db987e3a5ed55f7c6ed5a7589572488e4d12dfb57876c",
-   "bytes": 58771,
+   "sha256": "d2dd1862476df491d4380e1c8ca9116e7091c10d84339673c5928e6f2517bb5d",
+   "bytes": 58841,
    "official_title": "Quality of Service",
    "official_summary": "This documentation introduces Quality of Service (QoS) features in MikroTik RouterOS for devices with Marvell Prestera switch chips, detailing QoS prioritization, traffic shaping, and congestion management. It covers...",
    "frontmatter": {
@@ -21442,10 +21442,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/system/shutdown.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/shutdown.md",
-   "sha256": "b8fcc989ad83d0e2211f43e875a7729396bbb8facdb4adaf7344809206ff3440",
-   "bytes": 115,
+   "sha256": "6bad8fb5a455ed146ad4da378573b7581325307ac15d1780fd1bc681ab967ccb",
+   "bytes": 429,
    "official_title": "shutdown",
-   "official_summary": "RouterOS command reference for /system/shutdown.",
+   "official_summary": "Stops RouterOS and prepares the device to be powered off. The command does not remove power. On devices with fans, the fans run at full speed until you disconnect the power source.",
    "frontmatter": {
     "official": {
      "title": "shutdown"

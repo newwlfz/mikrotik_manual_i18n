@@ -6,7 +6,7 @@ description: 'UPS monitor feature for APC UPS units supports serial/USB connecti
 tags:
   - 'ups'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/ups
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 ## Summary

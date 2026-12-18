@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/container/layers"
 sidebar_position: 5
 title: "layers"
 source: https://manual.mikrotik.com/docs/cli-reference/container/layers
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 -----------

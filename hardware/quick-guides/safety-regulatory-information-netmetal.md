@@ -2,7 +2,7 @@
 title: "Safety and regulatory information - NetMetal ax"
 slug: /safety-regulatory-information-netmetal
 source: https://manual.mikrotik.com/hardware/safety-regulatory-information-netmetal
-captured_at: '2026-12-18T07:19:12.103Z'
+captured_at: '2026-12-18T09:09:40.895Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/safety-regulatory-information-netmetal-8a0a80c4349dcc4943415a793826e582.pdf" target="_blank" rel="noopener">PDF file</a>.

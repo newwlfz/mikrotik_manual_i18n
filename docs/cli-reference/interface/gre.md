@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/gre"
 sidebar_position: 10
 title: "gre"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/gre
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 -----------
