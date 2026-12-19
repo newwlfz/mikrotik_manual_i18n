@@ -2,7 +2,7 @@
 title: "Quick Guide G2"
 slug: /quick-guide-g2
 source: https://manual.mikrotik.com/hardware/quick-guide-g2
-captured_at: '2026-12-18T09:09:40.895Z'
+captured_at: '2026-12-19T07:23:51.591Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g2-235a44f81b7dc29657cadceba06868d6.pdf" target="_blank" rel="noopener">PDF file</a>.

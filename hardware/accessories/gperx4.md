@@ -2,7 +2,7 @@
 title: "GPeRx4"
 slug: /gperx4
 source: https://manual.mikrotik.com/hardware/gperx4
-captured_at: '2026-12-18T09:09:40.895Z'
+captured_at: '2026-12-19T07:23:51.591Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/gperx4-d94eb6a4a4f43c315a48ec3c209cdf44.pdf" target="_blank" rel="noopener">PDF file</a>.

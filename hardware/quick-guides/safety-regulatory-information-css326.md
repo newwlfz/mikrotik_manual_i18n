@@ -2,7 +2,7 @@
 title: "Safety and Regulatory information - CSS326-24G-2S+RM"
 slug: /safety-regulatory-information-css326
 source: https://manual.mikrotik.com/hardware/safety-regulatory-information-css326
-captured_at: '2026-12-18T09:09:40.895Z'
+captured_at: '2026-12-19T07:23:51.591Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/safety-regulatory-information-css326-fee4d0feeba3de7c3e8ebc8f4059cef2.pdf" target="_blank" rel="noopener">PDF file</a>.

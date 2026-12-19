@@ -2,7 +2,7 @@
 title: "netFiber 9"
 slug: /netfiber-9
 source: https://manual.mikrotik.com/hardware/netfiber-9
-captured_at: '2026-12-18T09:09:40.895Z'
+captured_at: '2026-12-19T07:23:51.591Z'
 ---
 
 ![netFiber 9](/img/a11f41ec356fe996.jpg)

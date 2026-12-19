@@ -2,7 +2,7 @@
 title: "L11UG-5HaxD"
 slug: /l11ug-5haxd
 source: https://manual.mikrotik.com/hardware/l11ug-5haxd
-captured_at: '2026-12-18T09:09:40.895Z'
+captured_at: '2026-12-19T07:23:51.591Z'
 ---
 
 ![L11UG-5HaxD](/img/ec8ebacd87b1d206.jpg)

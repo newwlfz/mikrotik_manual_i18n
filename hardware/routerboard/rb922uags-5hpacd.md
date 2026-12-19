@@ -2,7 +2,7 @@
 title: "RB922UAGS-5HPacD"
 slug: /rb922uags-5hpacd
 source: https://manual.mikrotik.com/hardware/rb922uags-5hpacd
-captured_at: '2026-12-18T09:09:40.895Z'
+captured_at: '2026-12-19T07:23:51.591Z'
 ---
 
 ![RB922UAGS-5HPacD](/img/480374f204f382a6.jpg)

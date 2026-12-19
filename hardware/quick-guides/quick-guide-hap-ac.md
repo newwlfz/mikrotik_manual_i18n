@@ -2,7 +2,7 @@
 title: "Quick Guide - hAP ac"
 slug: /quick-guide-hap-ac
 source: https://manual.mikrotik.com/hardware/quick-guide-hap-ac
-captured_at: '2026-12-18T09:09:40.895Z'
+captured_at: '2026-12-19T07:23:51.591Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-hap-ac-92c324127268c18eee9d330331cd9816.pdf" target="_blank" rel="noopener">PDF file</a>.

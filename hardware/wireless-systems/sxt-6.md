@@ -2,7 +2,7 @@
 title: "SXT 6"
 slug: /sxt-6
 source: https://manual.mikrotik.com/hardware/sxt-6
-captured_at: '2026-12-18T09:09:40.895Z'
+captured_at: '2026-12-19T07:23:51.591Z'
 ---
 
 ![SXT 6](/img/7ee6f3daf0408565.webp)

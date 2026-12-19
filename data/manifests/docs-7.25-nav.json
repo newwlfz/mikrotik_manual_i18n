@@ -2,18 +2,6 @@
   "version": "7.25",
   "generation": "7.25\u001fadb391b20e00a780",
   "pagination": {
-    "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation": {
-      "previous": "authentication-authorization-accounting/hotspot-captive-portal/index",
-      "next": "authentication-authorization-accounting/ppp-aaa/index"
-    },
-    "authentication-authorization-accounting/ppp-aaa": {
-      "previous": "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/index",
-      "next": "authentication-authorization-accounting/radius/index"
-    },
-    "authentication-authorization-accounting/hotspot-captive-portal": {
-      "previous": "authentication-authorization-accounting/dot1x/index",
-      "next": "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/index"
-    },
     "authentication-authorization-accounting/radius": {
       "previous": "authentication-authorization-accounting/ppp-aaa/index",
       "next": "authentication-authorization-accounting/user-manager/index"
@@ -22,9 +10,21 @@
       "previous": "authentication-authorization-accounting/certificates/index",
       "next": "authentication-authorization-accounting/hotspot-captive-portal/index"
     },
+    "authentication-authorization-accounting/hotspot-captive-portal": {
+      "previous": "authentication-authorization-accounting/dot1x/index",
+      "next": "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/index"
+    },
     "authentication-authorization-accounting/certificates": {
       "previous": "authentication-authorization-accounting/index",
       "next": "authentication-authorization-accounting/dot1x/index"
+    },
+    "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation": {
+      "previous": "authentication-authorization-accounting/hotspot-captive-portal/index",
+      "next": "authentication-authorization-accounting/ppp-aaa/index"
+    },
+    "authentication-authorization-accounting/ppp-aaa": {
+      "previous": "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/index",
+      "next": "authentication-authorization-accounting/radius/index"
     },
     "authentication-authorization-accounting/user": {
       "previous": "authentication-authorization-accounting/user-manager/index",
@@ -38,13 +38,13 @@
       "previous": "bridging-and-switching/quality-of-service/index",
       "next": "bridging-and-switching/macvlan/index"
     },
-    "bridging-and-switching/l3-hardware-offloading": {
-      "previous": "bridging-and-switching/marvell-prestera-switch-chip-features/index",
-      "next": "bridging-and-switching/quality-of-service/index"
-    },
     "bridging-and-switching/macvlan": {
       "previous": "bridging-and-switching/macsec/index",
       "next": "bridging-and-switching/vxlan/index"
+    },
+    "bridging-and-switching/l3-hardware-offloading": {
+      "previous": "bridging-and-switching/marvell-prestera-switch-chip-features/index",
+      "next": "bridging-and-switching/quality-of-service/index"
     },
     "authentication-authorization-accounting/user-manager": {
       "previous": "authentication-authorization-accounting/radius/index",
@@ -54,9 +54,9 @@
       "previous": "bridging-and-switching/l3-hardware-offloading/index",
       "next": "bridging-and-switching/macsec/index"
     },
-    "bridging-and-switching/swos/crs3": {
-      "previous": "bridging-and-switching/swos/index",
-      "next": "bridging-and-switching/swos/css106/index"
+    "bridging-and-switching/swos/css106": {
+      "previous": "bridging-and-switching/swos/crs3/index",
+      "next": "bridging-and-switching/swos/css610/index"
     },
     "bridging-and-switching/swos/css610": {
       "previous": "bridging-and-switching/swos/css106/index",
@@ -70,13 +70,13 @@
       "previous": "bridging-and-switching/vxlan/index",
       "next": "bridging-and-switching/vlan/index"
     },
-    "bridging-and-switching/swos/css106": {
-      "previous": "bridging-and-switching/swos/crs3/index",
-      "next": "bridging-and-switching/swos/css610/index"
-    },
     "bridging-and-switching/swos/gpen21": {
       "previous": "bridging-and-switching/swos/css610/index",
       "next": "bridging-and-switching/swos/troubleshooting/index"
+    },
+    "bridging-and-switching/swos/crs3": {
+      "previous": "bridging-and-switching/swos/index",
+      "next": "bridging-and-switching/swos/css106/index"
     },
     "bridging-and-switching/swos/troubleshooting": {
       "previous": "bridging-and-switching/swos/gpen21/index",
@@ -106,33 +106,41 @@
       "previous": "bridging-and-switching/user-guides/loop-protect/index",
       "next": "bridging-and-switching/user-guides/wireless-vlan-trunk/index"
     },
-    "bridging-and-switching/user-guides/wireless-vlan-trunk": {
-      "previous": "bridging-and-switching/user-guides/spanning-tree-protocol/index",
-      "next": "bridging-and-switching/user-guides/wmm-and-vlan-priority/index"
-    },
     "bridging-and-switching/user-guides/bridge-vlan-table": {
       "previous": "bridging-and-switching/user-guides/bridge-igmp-mld-snooping/index",
       "next": "bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples/index"
+    },
+    "bridging-and-switching/user-guides/wireless-vlan-trunk": {
+      "previous": "bridging-and-switching/user-guides/spanning-tree-protocol/index",
+      "next": "bridging-and-switching/user-guides/wmm-and-vlan-priority/index"
     },
     "bridging-and-switching/user-guides/layer2-misconfiguration": {
       "previous": "bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples/index",
       "next": "bridging-and-switching/user-guides/loop-protect/index"
     },
+    "bridging-and-switching/user-guides/wmm-and-vlan-priority": {
+      "previous": "bridging-and-switching/user-guides/wireless-vlan-trunk/index",
+      "next": "network-management/index"
+    },
     "bridging-and-switching/user-guides": {
       "previous": "bridging-and-switching/swos/troubleshooting/index",
       "next": "bridging-and-switching/user-guides/basic-vlan-switching/index"
     },
-    "bridging-and-switching/user-guides/wmm-and-vlan-priority": {
-      "previous": "bridging-and-switching/user-guides/wireless-vlan-trunk/index",
-      "next": "network-management/index"
+    "bridging-and-switching/vlan": {
+      "previous": "bridging-and-switching/switch-chip-features/index",
+      "next": "bridging-and-switching/swos/index"
     },
     "bridging-and-switching/vxlan": {
       "previous": "bridging-and-switching/macvlan/index",
       "next": "bridging-and-switching/switch-chip-features/index"
     },
-    "bridging-and-switching/vlan": {
-      "previous": "bridging-and-switching/switch-chip-features/index",
-      "next": "bridging-and-switching/swos/index"
+    "bridging-and-switching": {
+      "previous": "mobile-networking/dual-sim-application/index",
+      "next": "bridging-and-switching/marvell-prestera-switch-chip-features/index"
+    },
+    "cli-reference/app/remove": {
+      "previous": "cli-reference/app/network/index",
+      "next": "cli-reference/app/restart/index"
     },
     "cli-reference/app/cleanup": {
       "previous": "cli-reference/app/index",
@@ -142,29 +150,17 @@
       "previous": "cli-reference/app/cleanup/index",
       "next": "cli-reference/app/remove/index"
     },
-    "cli-reference/app/remove": {
-      "previous": "cli-reference/app/network/index",
-      "next": "cli-reference/app/restart/index"
-    },
     "cli-reference/app/restart": {
       "previous": "cli-reference/app/remove/index",
       "next": "cli-reference/app/settings/index"
     },
-    "bridging-and-switching": {
-      "previous": "mobile-networking/dual-sim-application/index",
-      "next": "bridging-and-switching/marvell-prestera-switch-chip-features/index"
+    "cli-reference/app/settings": {
+      "previous": "cli-reference/app/restart/index",
+      "next": "cli-reference/app/setup/index"
     },
     "cli-reference/app/setup": {
       "previous": "cli-reference/app/settings/index",
       "next": "cli-reference/app/update/index"
-    },
-    "cli-reference/app": {
-      "previous": "cli-reference/index",
-      "next": "cli-reference/app/cleanup/index"
-    },
-    "cli-reference/app/settings": {
-      "previous": "cli-reference/app/restart/index",
-      "next": "cli-reference/app/setup/index"
     },
     "cli-reference/app/update": {
       "previous": "cli-reference/app/setup/index",
@@ -173,6 +169,10 @@
     "cli-reference/beep": {
       "previous": "cli-reference/app/update/index",
       "next": "cli-reference/blink/index"
+    },
+    "cli-reference/app": {
+      "previous": "cli-reference/index",
+      "next": "cli-reference/app/cleanup/index"
     },
     "cli-reference/blink": {
       "previous": "cli-reference/beep/index",
@@ -186,13 +186,13 @@
       "previous": "cli-reference/caps-man/aaa/index",
       "next": "cli-reference/caps-man/actual-interface-configuration/index"
     },
-    "cli-reference/caps-man/actual-interface-configuration": {
-      "previous": "cli-reference/caps-man/access-list/index",
-      "next": "cli-reference/caps-man/channel/index"
-    },
     "cli-reference/caps-man/channel": {
       "previous": "cli-reference/caps-man/actual-interface-configuration/index",
       "next": "cli-reference/caps-man/configuration/index"
+    },
+    "cli-reference/caps-man/actual-interface-configuration": {
+      "previous": "cli-reference/caps-man/access-list/index",
+      "next": "cli-reference/caps-man/channel/index"
     },
     "cli-reference/caps-man/configuration": {
       "previous": "cli-reference/caps-man/channel/index",
@@ -210,13 +210,13 @@
       "previous": "cli-reference/caps-man/interface/hw-info/index",
       "next": "cli-reference/caps-man/interface/reselect-channel/index"
     },
-    "cli-reference/caps-man/interface/reselect-channel": {
-      "previous": "cli-reference/caps-man/interface/possible-channels/index",
-      "next": "cli-reference/caps-man/interface/scan/index"
-    },
     "cli-reference/caps-man/interface/scan": {
       "previous": "cli-reference/caps-man/interface/reselect-channel/index",
       "next": "cli-reference/caps-man/manager/index"
+    },
+    "cli-reference/caps-man/interface/reselect-channel": {
+      "previous": "cli-reference/caps-man/interface/possible-channels/index",
+      "next": "cli-reference/caps-man/interface/scan/index"
     },
     "cli-reference/caps-man/interface": {
       "previous": "cli-reference/caps-man/datapath/index",
@@ -234,13 +234,13 @@
       "previous": "cli-reference/caps-man/manager/interface/index",
       "next": "cli-reference/caps-man/radio/index"
     },
-    "cli-reference/caps-man/radio/hw-info": {
-      "previous": "cli-reference/caps-man/radio/index",
-      "next": "cli-reference/caps-man/radio/provision/index"
-    },
     "cli-reference/caps-man/radio/provision": {
       "previous": "cli-reference/caps-man/radio/hw-info/index",
       "next": "cli-reference/caps-man/rates/index"
+    },
+    "cli-reference/caps-man/radio/hw-info": {
+      "previous": "cli-reference/caps-man/radio/index",
+      "next": "cli-reference/caps-man/radio/provision/index"
     },
     "cli-reference/caps-man/radio": {
       "previous": "cli-reference/caps-man/provisioning/index",
@@ -282,21 +282,17 @@
       "previous": "cli-reference/certificate/acme-renew/index",
       "next": "cli-reference/certificate/add-scep/index"
     },
-    "cli-reference/certificate/add-scep": {
-      "previous": "cli-reference/certificate/add-acme/index",
-      "next": "cli-reference/certificate/builtin/index"
-    },
     "cli-reference/certificate/builtin": {
       "previous": "cli-reference/certificate/add-scep/index",
       "next": "cli-reference/certificate/card-reinstall/index"
     },
+    "cli-reference/certificate/add-scep": {
+      "previous": "cli-reference/certificate/add-acme/index",
+      "next": "cli-reference/certificate/builtin/index"
+    },
     "cli-reference/certificate/card-reinstall": {
       "previous": "cli-reference/certificate/builtin/index",
       "next": "cli-reference/certificate/card-verify/index"
-    },
-    "cli-reference/certificate/create-certificate-request": {
-      "previous": "cli-reference/certificate/card-verify/index",
-      "next": "cli-reference/certificate/crl/index"
     },
     "cli-reference/certificate/card-verify": {
       "previous": "cli-reference/certificate/card-reinstall/index",
@@ -314,13 +310,17 @@
       "previous": "cli-reference/certificate/create-certificate-request/index",
       "next": "cli-reference/certificate/crl/download/index"
     },
-    "cli-reference/certificate/enable-ssl-certificate": {
-      "previous": "cli-reference/certificate/crl/flush/index",
-      "next": "cli-reference/certificate/export-certificate/index"
+    "cli-reference/certificate/create-certificate-request": {
+      "previous": "cli-reference/certificate/card-verify/index",
+      "next": "cli-reference/certificate/crl/index"
     },
     "cli-reference/certificate/export-certificate": {
       "previous": "cli-reference/certificate/enable-ssl-certificate/index",
       "next": "cli-reference/certificate/import/index"
+    },
+    "cli-reference/certificate/enable-ssl-certificate": {
+      "previous": "cli-reference/certificate/crl/flush/index",
+      "next": "cli-reference/certificate/export-certificate/index"
     },
     "cli-reference/certificate/import": {
       "previous": "cli-reference/certificate/export-certificate/index",
@@ -342,13 +342,13 @@
       "previous": "cli-reference/certificate/scep-server/index",
       "next": "cli-reference/certificate/scep-server/otp/generate/index"
     },
-    "cli-reference/certificate/scep-server/ra": {
-      "previous": "cli-reference/certificate/scep-server/otp/generate/index",
-      "next": "cli-reference/certificate/scep-server/ra/renew/index"
-    },
     "cli-reference/certificate/scep-server/ra/renew": {
       "previous": "cli-reference/certificate/scep-server/ra/index",
       "next": "cli-reference/certificate/scep-server/requests/index"
+    },
+    "cli-reference/certificate/scep-server/ra": {
+      "previous": "cli-reference/certificate/scep-server/otp/generate/index",
+      "next": "cli-reference/certificate/scep-server/ra/renew/index"
     },
     "cli-reference/certificate/scep-server/requests/grant": {
       "previous": "cli-reference/certificate/scep-server/requests/index",
@@ -490,13 +490,13 @@
       "previous": "cli-reference/disk/btrfs/subvolume/index",
       "next": "cli-reference/disk/check/index"
     },
-    "cli-reference/disk/check": {
-      "previous": "cli-reference/disk/btrfs/transfer/index",
-      "next": "cli-reference/disk/copy/index"
-    },
     "cli-reference/disk/btrfs": {
       "previous": "cli-reference/disk/blink/index",
       "next": "cli-reference/disk/btrfs/filesystem/index"
+    },
+    "cli-reference/disk/check": {
+      "previous": "cli-reference/disk/btrfs/transfer/index",
+      "next": "cli-reference/disk/copy/index"
     },
     "cli-reference/disk/copy": {
       "previous": "cli-reference/disk/check/index",
@@ -514,13 +514,13 @@
       "previous": "cli-reference/disk/format/index",
       "next": "cli-reference/disk/nvme-discover/index"
     },
-    "cli-reference/disk/raid-scrub-cancel": {
-      "previous": "cli-reference/disk/nvme-discover/index",
-      "next": "cli-reference/disk/raid-scrub/index"
-    },
     "cli-reference/disk/nvme-discover": {
       "previous": "cli-reference/disk/monitor-traffic/index",
       "next": "cli-reference/disk/raid-scrub-cancel/index"
+    },
+    "cli-reference/disk/raid-scrub-cancel": {
+      "previous": "cli-reference/disk/nvme-discover/index",
+      "next": "cli-reference/disk/raid-scrub/index"
     },
     "cli-reference/disk/raid-scrub": {
       "previous": "cli-reference/disk/raid-scrub-cancel/index",
@@ -538,13 +538,13 @@
       "previous": "cli-reference/disk/reset-counters/index",
       "next": "cli-reference/disk/settings/index"
     },
-    "cli-reference/disk/settings": {
-      "previous": "cli-reference/disk/scan/index",
-      "next": "cli-reference/disk/smart-info/index"
-    },
     "cli-reference/disk/smart-info": {
       "previous": "cli-reference/disk/settings/index",
       "next": "cli-reference/disk/test/index"
+    },
+    "cli-reference/disk/settings": {
+      "previous": "cli-reference/disk/scan/index",
+      "next": "cli-reference/disk/smart-info/index"
     },
     "cli-reference/disk/test": {
       "previous": "cli-reference/disk/smart-info/index",
@@ -562,17 +562,13 @@
       "previous": "cli-reference/dude/index",
       "next": "cli-reference/dude/device-type/index"
     },
-    "cli-reference/dude/device": {
-      "previous": "cli-reference/dude/device-type/index",
-      "next": "cli-reference/dude/export-db/index"
-    },
     "cli-reference/dude/device-type": {
       "previous": "cli-reference/dude/agent/index",
       "next": "cli-reference/dude/device/index"
     },
-    "cli-reference/dude/export-db": {
-      "previous": "cli-reference/dude/device/index",
-      "next": "cli-reference/dude/import-db/index"
+    "cli-reference/dude/device": {
+      "previous": "cli-reference/dude/device-type/index",
+      "next": "cli-reference/dude/export-db/index"
     },
     "cli-reference/dude/import-db": {
       "previous": "cli-reference/dude/export-db/index",
@@ -582,17 +578,21 @@
       "previous": "cli-reference/dude/import-db/index",
       "next": "cli-reference/dude/probe/index"
     },
+    "cli-reference/dude/export-db": {
+      "previous": "cli-reference/dude/device/index",
+      "next": "cli-reference/dude/import-db/index"
+    },
     "cli-reference/dude/probe": {
       "previous": "cli-reference/dude/notification/index",
       "next": "cli-reference/dude/ros/index"
     },
-    "cli-reference/dude/ros/arp": {
-      "previous": "cli-reference/dude/ros/address/index",
-      "next": "cli-reference/dude/ros/health/index"
-    },
     "cli-reference/dude/ros/address": {
       "previous": "cli-reference/dude/ros/index",
       "next": "cli-reference/dude/ros/arp/index"
+    },
+    "cli-reference/dude/ros/arp": {
+      "previous": "cli-reference/dude/ros/address/index",
+      "next": "cli-reference/dude/ros/health/index"
     },
     "cli-reference/dude/ros/health": {
       "previous": "cli-reference/dude/ros/arp/index",
@@ -610,6 +610,10 @@
       "previous": "cli-reference/dude/ros/lease/index",
       "next": "cli-reference/dude/ros/queue/index"
     },
+    "cli-reference/dude/ros/registration-table": {
+      "previous": "cli-reference/dude/ros/queue/index",
+      "next": "cli-reference/dude/ros/resource/index"
+    },
     "cli-reference/dude/ros/queue": {
       "previous": "cli-reference/dude/ros/neighbor/index",
       "next": "cli-reference/dude/ros/registration-table/index"
@@ -617,10 +621,6 @@
     "cli-reference/dude/ros/resource": {
       "previous": "cli-reference/dude/ros/registration-table/index",
       "next": "cli-reference/dude/ros/route/index"
-    },
-    "cli-reference/dude/ros/registration-table": {
-      "previous": "cli-reference/dude/ros/queue/index",
-      "next": "cli-reference/dude/ros/resource/index"
     },
     "cli-reference/dude/ros/route": {
       "previous": "cli-reference/dude/ros/resource/index",
@@ -678,13 +678,13 @@
       "previous": "cli-reference/file/rsync-daemon/index",
       "next": "cli-reference/file/sync/monitor/index"
     },
-    "cli-reference/file/tail": {
-      "previous": "cli-reference/file/sync/monitor/index",
-      "next": "cli-reference/import/index"
-    },
     "cli-reference/file": {
       "previous": "cli-reference/environment/index",
       "next": "cli-reference/file/copy/index"
+    },
+    "cli-reference/file/tail": {
+      "previous": "cli-reference/file/sync/monitor/index",
+      "next": "cli-reference/import/index"
     },
     "cli-reference/import": {
       "previous": "cli-reference/file/tail/index",
@@ -722,13 +722,13 @@
       "previous": "cli-reference/interface/bridge/index",
       "next": "cli-reference/interface/bridge/calea/reset-counters-all/index"
     },
-    "cli-reference/interface/bridge/filter/reset-counters": {
-      "previous": "cli-reference/interface/bridge/filter/reset-counters-all/index",
-      "next": "cli-reference/interface/bridge/host/index"
-    },
     "cli-reference/interface/bridge/filter/reset-counters-all": {
       "previous": "cli-reference/interface/bridge/filter/index",
       "next": "cli-reference/interface/bridge/filter/reset-counters/index"
+    },
+    "cli-reference/interface/bridge/filter/reset-counters": {
+      "previous": "cli-reference/interface/bridge/filter/reset-counters-all/index",
+      "next": "cli-reference/interface/bridge/host/index"
     },
     "cli-reference/interface/bridge/filter": {
       "previous": "cli-reference/interface/bridge/calea/reset-counters/index",
@@ -782,13 +782,13 @@
       "previous": "cli-reference/interface/bridge/nat/reset-counters/index",
       "next": "cli-reference/interface/bridge/port/monitor/index"
     },
-    "cli-reference/interface/bridge/settings": {
-      "previous": "cli-reference/interface/bridge/port/mst-override/monitor/index",
-      "next": "cli-reference/interface/bridge/vlan/index"
-    },
     "cli-reference/interface/bridge/vlan/mvrp": {
       "previous": "cli-reference/interface/bridge/vlan/index",
       "next": "cli-reference/interface/detect-internet/index"
+    },
+    "cli-reference/interface/bridge/settings": {
+      "previous": "cli-reference/interface/bridge/port/mst-override/monitor/index",
+      "next": "cli-reference/interface/bridge/vlan/index"
     },
     "cli-reference/interface/bridge/vlan": {
       "previous": "cli-reference/interface/bridge/settings/index",
@@ -810,13 +810,13 @@
       "previous": "cli-reference/interface/dot1x/index",
       "next": "cli-reference/interface/dot1x/server/index"
     },
-    "cli-reference/interface/dot1x/server/state": {
-      "previous": "cli-reference/interface/dot1x/server/active/index",
-      "next": "cli-reference/interface/eoip/index"
-    },
     "cli-reference/interface/dot1x/server/active": {
       "previous": "cli-reference/interface/dot1x/server/index",
       "next": "cli-reference/interface/dot1x/server/state/index"
+    },
+    "cli-reference/interface/dot1x/server/state": {
+      "previous": "cli-reference/interface/dot1x/server/active/index",
+      "next": "cli-reference/interface/eoip/index"
     },
     "cli-reference/interface/dot1x/server": {
       "previous": "cli-reference/interface/dot1x/client/index",
@@ -954,13 +954,13 @@
       "previous": "cli-reference/interface/ethernet/switch/port-isolation/index",
       "next": "cli-reference/interface/ethernet/switch/protocol-based-vlan/index"
     },
-    "cli-reference/interface/ethernet/switch/port": {
-      "previous": "cli-reference/interface/ethernet/switch/policer-qos-map/index",
-      "next": "cli-reference/interface/ethernet/switch/port/reset-counters/index"
-    },
     "cli-reference/interface/ethernet/switch/protocol-based-vlan": {
       "previous": "cli-reference/interface/ethernet/switch/port-leakage/index",
       "next": "cli-reference/interface/ethernet/switch/qos/index"
+    },
+    "cli-reference/interface/ethernet/switch/port": {
+      "previous": "cli-reference/interface/ethernet/switch/policer-qos-map/index",
+      "next": "cli-reference/interface/ethernet/switch/port/reset-counters/index"
     },
     "cli-reference/interface/ethernet/switch/qos/map/ip": {
       "previous": "cli-reference/interface/ethernet/switch/qos/map/index",
@@ -982,13 +982,13 @@
       "previous": "cli-reference/interface/ethernet/switch/qos/port/index",
       "next": "cli-reference/interface/ethernet/switch/qos/priority-flow-control/index"
     },
-    "cli-reference/interface/ethernet/switch/qos/port": {
-      "previous": "cli-reference/interface/ethernet/switch/qos/monitor/index",
-      "next": "cli-reference/interface/ethernet/switch/qos/port/reset-counters/index"
-    },
     "cli-reference/interface/ethernet/switch/qos/priority-flow-control": {
       "previous": "cli-reference/interface/ethernet/switch/qos/port/reset-counters/index",
       "next": "cli-reference/interface/ethernet/switch/qos/profile/index"
+    },
+    "cli-reference/interface/ethernet/switch/qos/port": {
+      "previous": "cli-reference/interface/ethernet/switch/qos/monitor/index",
+      "next": "cli-reference/interface/ethernet/switch/qos/port/reset-counters/index"
     },
     "cli-reference/interface/ethernet/switch/qos/profile": {
       "previous": "cli-reference/interface/ethernet/switch/qos/priority-flow-control/index",
@@ -1034,13 +1034,13 @@
       "previous": "cli-reference/interface/ethernet/switch/reset-counters/index",
       "next": "cli-reference/interface/ethernet/switch/rule/reset-counters-all/index"
     },
-    "cli-reference/interface/ethernet/switch/shaper": {
-      "previous": "cli-reference/interface/ethernet/switch/rule/reset-counters/index",
-      "next": "cli-reference/interface/ethernet/switch/stats/index"
-    },
     "cli-reference/interface/ethernet/switch/stats": {
       "previous": "cli-reference/interface/ethernet/switch/shaper/index",
       "next": "cli-reference/interface/ethernet/switch/trunk/index"
+    },
+    "cli-reference/interface/ethernet/switch/shaper": {
+      "previous": "cli-reference/interface/ethernet/switch/rule/reset-counters/index",
+      "next": "cli-reference/interface/ethernet/switch/stats/index"
     },
     "cli-reference/interface/ethernet/switch/trunk": {
       "previous": "cli-reference/interface/ethernet/switch/stats/index",
@@ -1126,10 +1126,6 @@
       "previous": "cli-reference/interface/lte/apn/index",
       "next": "cli-reference/interface/lte/cell-monitor/index"
     },
-    "cli-reference/interface/lte/cell-monitor": {
-      "previous": "cli-reference/interface/lte/at-chat/index",
-      "next": "cli-reference/interface/lte/esim/index"
-    },
     "cli-reference/interface/lte/esim/activate": {
       "previous": "cli-reference/interface/lte/esim/index",
       "next": "cli-reference/interface/lte/esim/deactivate/index"
@@ -1141,6 +1137,10 @@
     "cli-reference/interface/lte/esim/delete": {
       "previous": "cli-reference/interface/lte/esim/deactivate/index",
       "next": "cli-reference/interface/lte/esim/esim-id/index"
+    },
+    "cli-reference/interface/lte/cell-monitor": {
+      "previous": "cli-reference/interface/lte/at-chat/index",
+      "next": "cli-reference/interface/lte/esim/index"
     },
     "cli-reference/interface/lte/esim/esim-id": {
       "previous": "cli-reference/interface/lte/esim/delete/index",
@@ -1178,13 +1178,13 @@
       "previous": "cli-reference/interface/lte/monitor/index",
       "next": "cli-reference/interface/lte/scan/index"
     },
-    "cli-reference/interface/lte/scan": {
-      "previous": "cli-reference/interface/lte/run-modem-update/index",
-      "next": "cli-reference/interface/lte/settings/index"
-    },
     "cli-reference/interface/lte/settings": {
       "previous": "cli-reference/interface/lte/scan/index",
       "next": "cli-reference/interface/lte/show-capabilities/index"
+    },
+    "cli-reference/interface/lte/scan": {
+      "previous": "cli-reference/interface/lte/run-modem-update/index",
+      "next": "cli-reference/interface/lte/settings/index"
     },
     "cli-reference/interface/lte/show-capabilities": {
       "previous": "cli-reference/interface/lte/settings/index",
@@ -1302,10 +1302,6 @@
       "previous": "cli-reference/interface/ppp-server/monitor/index",
       "next": "cli-reference/interface/pppoe-client/monitor/index"
     },
-    "cli-reference/interface/pppoe-server/monitor": {
-      "previous": "cli-reference/interface/pppoe-server/index",
-      "next": "cli-reference/interface/pppoe-server/server/index"
-    },
     "cli-reference/interface/pppoe-server/server": {
       "previous": "cli-reference/interface/pppoe-server/monitor/index",
       "next": "cli-reference/interface/pptp-client/index"
@@ -1314,13 +1310,17 @@
       "previous": "cli-reference/interface/pppoe-client/scan/index",
       "next": "cli-reference/interface/pppoe-server/monitor/index"
     },
-    "cli-reference/interface/pptp-client/monitor": {
-      "previous": "cli-reference/interface/pptp-client/index",
-      "next": "cli-reference/interface/pptp-server/index"
+    "cli-reference/interface/pppoe-server/monitor": {
+      "previous": "cli-reference/interface/pppoe-server/index",
+      "next": "cli-reference/interface/pppoe-server/server/index"
     },
     "cli-reference/interface/pptp-client": {
       "previous": "cli-reference/interface/pppoe-server/server/index",
       "next": "cli-reference/interface/pptp-client/monitor/index"
+    },
+    "cli-reference/interface/pptp-client/monitor": {
+      "previous": "cli-reference/interface/pptp-client/index",
+      "next": "cli-reference/interface/pptp-server/index"
     },
     "cli-reference/interface/pptp-server/monitor": {
       "previous": "cli-reference/interface/pptp-server/index",
@@ -1350,13 +1350,13 @@
       "previous": "cli-reference/interface/pwr-line/join/index",
       "next": "cli-reference/interface/pwr-line/monitor/index"
     },
-    "cli-reference/interface/pwr-line/reset-counters": {
-      "previous": "cli-reference/interface/pwr-line/monitor/index",
-      "next": "cli-reference/interface/pwr-line/reset-mac-address/index"
-    },
     "cli-reference/interface/pwr-line/monitor": {
       "previous": "cli-reference/interface/pwr-line/leave/index",
       "next": "cli-reference/interface/pwr-line/reset-counters/index"
+    },
+    "cli-reference/interface/pwr-line/reset-counters": {
+      "previous": "cli-reference/interface/pwr-line/monitor/index",
+      "next": "cli-reference/interface/pwr-line/reset-mac-address/index"
     },
     "cli-reference/interface/pwr-line/reset-mac-address": {
       "previous": "cli-reference/interface/pwr-line/reset-counters/index",
@@ -1398,10 +1398,6 @@
       "previous": "cli-reference/interface/sstp-server/server/index",
       "next": "cli-reference/interface/vlan/index"
     },
-    "cli-reference/interface/vlan": {
-      "previous": "cli-reference/interface/veth/index",
-      "next": "cli-reference/interface/vpls/index"
-    },
     "cli-reference/interface/vpls/monitor": {
       "previous": "cli-reference/interface/vpls/index",
       "next": "cli-reference/interface/vrrp/index"
@@ -1417,6 +1413,10 @@
     "cli-reference/interface/vxlan/fdb": {
       "previous": "cli-reference/interface/vxlan/index",
       "next": "cli-reference/interface/vxlan/vteps/index"
+    },
+    "cli-reference/interface/vlan": {
+      "previous": "cli-reference/interface/veth/index",
+      "next": "cli-reference/interface/vpls/index"
     },
     "cli-reference/interface/vxlan/vteps": {
       "previous": "cli-reference/interface/vxlan/fdb/index",
@@ -1470,6 +1470,10 @@
       "previous": "cli-reference/interface/wifi/capsman/remote-cap/index",
       "next": "cli-reference/interface/wifi/capsman/remote-cap/set-identity/index"
     },
+    "cli-reference/interface/wifi/capsman/remote-cap/set-identity": {
+      "previous": "cli-reference/interface/wifi/capsman/remote-cap/provision/index",
+      "next": "cli-reference/interface/wifi/capsman/remote-cap/upgrade/index"
+    },
     "cli-reference/interface/wifi/capsman/remote-cap/upgrade": {
       "previous": "cli-reference/interface/wifi/capsman/remote-cap/set-identity/index",
       "next": "cli-reference/interface/wifi/channel/index"
@@ -1494,17 +1498,13 @@
       "previous": "cli-reference/interface/wifi/configuration/index",
       "next": "cli-reference/interface/wifi/devel/index"
     },
-    "cli-reference/interface/wifi/capsman/remote-cap/set-identity": {
-      "previous": "cli-reference/interface/wifi/capsman/remote-cap/provision/index",
-      "next": "cli-reference/interface/wifi/capsman/remote-cap/upgrade/index"
+    "cli-reference/interface/wifi/flat-snoop": {
+      "previous": "cli-reference/interface/wifi/devel/index",
+      "next": "cli-reference/interface/wifi/frequency-scan/index"
     },
     "cli-reference/interface/wifi/devel": {
       "previous": "cli-reference/interface/wifi/datapath/index",
       "next": "cli-reference/interface/wifi/flat-snoop/index"
-    },
-    "cli-reference/interface/wifi/flat-snoop": {
-      "previous": "cli-reference/interface/wifi/devel/index",
-      "next": "cli-reference/interface/wifi/frequency-scan/index"
     },
     "cli-reference/interface/wifi/frequency-scan": {
       "previous": "cli-reference/interface/wifi/flat-snoop/index",
@@ -1550,13 +1550,13 @@
       "previous": "cli-reference/interface/wifi/provisioning/index",
       "next": "cli-reference/interface/wifi/radio/provision/index"
     },
-    "cli-reference/interface/wifi/registration-table": {
-      "previous": "cli-reference/interface/wifi/radio/settings/index",
-      "next": "cli-reference/interface/wifi/reset-mac-address/index"
-    },
     "cli-reference/interface/wifi/reset-mac-address": {
       "previous": "cli-reference/interface/wifi/registration-table/index",
       "next": "cli-reference/interface/wifi/roam/index"
+    },
+    "cli-reference/interface/wifi/registration-table": {
+      "previous": "cli-reference/interface/wifi/radio/settings/index",
+      "next": "cli-reference/interface/wifi/reset-mac-address/index"
     },
     "cli-reference/interface/wifi/roam": {
       "previous": "cli-reference/interface/wifi/reset-mac-address/index",
@@ -1654,21 +1654,21 @@
       "previous": "cli-reference/interface/wireless/channels/index",
       "next": "cli-reference/interface/wireless/frequency-monitor/index"
     },
-    "cli-reference/interface/wireless/info/allowed-channels": {
-      "previous": "cli-reference/interface/wireless/info/index",
-      "next": "cli-reference/interface/wireless/info/country-info/index"
-    },
     "cli-reference/interface/wireless/frequency-monitor": {
       "previous": "cli-reference/interface/wireless/connect-list/index",
       "next": "cli-reference/interface/wireless/info/index"
     },
-    "cli-reference/interface/wireless/info/country-list": {
-      "previous": "cli-reference/interface/wireless/info/country-info/index",
-      "next": "cli-reference/interface/wireless/info/default-scan-list/index"
+    "cli-reference/interface/wireless/info/allowed-channels": {
+      "previous": "cli-reference/interface/wireless/info/index",
+      "next": "cli-reference/interface/wireless/info/country-info/index"
     },
     "cli-reference/interface/wireless/info/country-info": {
       "previous": "cli-reference/interface/wireless/info/allowed-channels/index",
       "next": "cli-reference/interface/wireless/info/country-list/index"
+    },
+    "cli-reference/interface/wireless/info/country-list": {
+      "previous": "cli-reference/interface/wireless/info/country-info/index",
+      "next": "cli-reference/interface/wireless/info/default-scan-list/index"
     },
     "cli-reference/interface/wireless/info/default-scan-list": {
       "previous": "cli-reference/interface/wireless/info/country-list/index",
@@ -1677,10 +1677,6 @@
     "cli-reference/interface/wireless/info/hw-info": {
       "previous": "cli-reference/interface/wireless/info/default-scan-list/index",
       "next": "cli-reference/interface/wireless/info/scan-list/index"
-    },
-    "cli-reference/interface/wireless/info/scan-list": {
-      "previous": "cli-reference/interface/wireless/info/hw-info/index",
-      "next": "cli-reference/interface/wireless/interworking-profiles/index"
     },
     "cli-reference/interface/wireless/info": {
       "previous": "cli-reference/interface/wireless/frequency-monitor/index",
@@ -1697,6 +1693,10 @@
     "cli-reference/interface/wireless/monitor": {
       "previous": "cli-reference/interface/wireless/manual-tx-power-table/index",
       "next": "cli-reference/interface/wireless/nstreme-dual/index"
+    },
+    "cli-reference/interface/wireless/info/scan-list": {
+      "previous": "cli-reference/interface/wireless/info/hw-info/index",
+      "next": "cli-reference/interface/wireless/interworking-profiles/index"
     },
     "cli-reference/interface/wireless/nstreme-dual/monitor": {
       "previous": "cli-reference/interface/wireless/nstreme-dual/index",
@@ -1738,13 +1738,13 @@
       "previous": "cli-reference/interface/wireless/scan/index",
       "next": "cli-reference/interface/wireless/setup-repeater/index"
     },
-    "cli-reference/interface/wireless/sniffer/packet": {
-      "previous": "cli-reference/interface/wireless/sniffer/index",
-      "next": "cli-reference/interface/wireless/sniffer/save/index"
-    },
     "cli-reference/interface/wireless/setup-repeater": {
       "previous": "cli-reference/interface/wireless/security-profiles/index",
       "next": "cli-reference/interface/wireless/sniffer/index"
+    },
+    "cli-reference/interface/wireless/sniffer/packet": {
+      "previous": "cli-reference/interface/wireless/sniffer/index",
+      "next": "cli-reference/interface/wireless/sniffer/save/index"
     },
     "cli-reference/interface/wireless/sniffer/save": {
       "previous": "cli-reference/interface/wireless/sniffer/packet/index",
@@ -1794,13 +1794,13 @@
       "previous": "cli-reference/interface/wireguard/wg-import/index",
       "next": "cli-reference/interface/wireless/access-list/index"
     },
-    "cli-reference/interface/xfrm": {
-      "previous": "cli-reference/interface/wireless/wps-push-button/index",
-      "next": "cli-reference/iot/bluetooth/index"
-    },
     "cli-reference/interface": {
       "previous": "cli-reference/import/index",
       "next": "cli-reference/interface/6to4/index"
+    },
+    "cli-reference/interface/xfrm": {
+      "previous": "cli-reference/interface/wireless/wps-push-button/index",
+      "next": "cli-reference/iot/bluetooth/index"
     },
     "cli-reference/iot/bluetooth/advertisers/ad-structures": {
       "previous": "cli-reference/iot/bluetooth/advertisers/index",
@@ -1850,13 +1850,13 @@
       "previous": "cli-reference/iot/bluetooth/connections/write-no-resp/index",
       "next": "cli-reference/iot/bluetooth/decode-ad/index"
     },
-    "cli-reference/iot/bluetooth/connections": {
-      "previous": "cli-reference/iot/bluetooth/advertisers/ad-structures/index",
-      "next": "cli-reference/iot/bluetooth/connections/async-data/index"
-    },
     "cli-reference/iot/bluetooth/decode-ad": {
       "previous": "cli-reference/iot/bluetooth/connections/write/index",
       "next": "cli-reference/iot/bluetooth/peripheral-devices/index"
+    },
+    "cli-reference/iot/bluetooth/connections": {
+      "previous": "cli-reference/iot/bluetooth/advertisers/ad-structures/index",
+      "next": "cli-reference/iot/bluetooth/connections/async-data/index"
     },
     "cli-reference/iot/bluetooth/peripheral-devices": {
       "previous": "cli-reference/iot/bluetooth/decode-ad/index",
@@ -1866,10 +1866,6 @@
       "previous": "cli-reference/iot/bluetooth/peripheral-devices/index",
       "next": "cli-reference/iot/bluetooth/scanners/index"
     },
-    "cli-reference/iot/bluetooth/scanners/advertisements": {
-      "previous": "cli-reference/iot/bluetooth/scanners/index",
-      "next": "cli-reference/iot/bluetooth/scanners/advertisements/clear/index"
-    },
     "cli-reference/iot/bluetooth/scanners/advertisements/clear": {
       "previous": "cli-reference/iot/bluetooth/scanners/advertisements/index",
       "next": "cli-reference/iot/bluetooth/whitelist/index"
@@ -1877,6 +1873,10 @@
     "cli-reference/iot/bluetooth/scanners": {
       "previous": "cli-reference/iot/bluetooth/reset-counters/index",
       "next": "cli-reference/iot/bluetooth/scanners/advertisements/index"
+    },
+    "cli-reference/iot/bluetooth/scanners/advertisements": {
+      "previous": "cli-reference/iot/bluetooth/scanners/index",
+      "next": "cli-reference/iot/bluetooth/scanners/advertisements/clear/index"
     },
     "cli-reference/iot/bluetooth/whitelist": {
       "previous": "cli-reference/iot/bluetooth/scanners/advertisements/clear/index",
@@ -1898,13 +1898,13 @@
       "previous": "cli-reference/iot/bluetooth/whitelist/index",
       "next": "cli-reference/iot/gpio/analog/index"
     },
-    "cli-reference/iot/lora/channels": {
-      "previous": "cli-reference/iot/lora/index",
-      "next": "cli-reference/iot/lora/joineui/index"
-    },
     "cli-reference/iot/lora/joineui": {
       "previous": "cli-reference/iot/lora/channels/index",
       "next": "cli-reference/iot/lora/netid/index"
+    },
+    "cli-reference/iot/lora/channels": {
+      "previous": "cli-reference/iot/lora/index",
+      "next": "cli-reference/iot/lora/joineui/index"
     },
     "cli-reference/iot/lora/netid": {
       "previous": "cli-reference/iot/lora/joineui/index",
@@ -1970,10 +1970,6 @@
       "previous": "cli-reference/iot/mqtt/brokers/index",
       "next": "cli-reference/iot/mqtt/disconnect/index"
     },
-    "cli-reference/iot/mqtt/disconnect": {
-      "previous": "cli-reference/iot/mqtt/connect/index",
-      "next": "cli-reference/iot/mqtt/publish/index"
-    },
     "cli-reference/iot/mqtt/publish": {
       "previous": "cli-reference/iot/mqtt/disconnect/index",
       "next": "cli-reference/iot/mqtt/subscribe/index"
@@ -1981,6 +1977,10 @@
     "cli-reference/iot/mqtt/subscribe": {
       "previous": "cli-reference/iot/mqtt/publish/index",
       "next": "cli-reference/iot/mqtt/subscriptions/index"
+    },
+    "cli-reference/iot/mqtt/disconnect": {
+      "previous": "cli-reference/iot/mqtt/connect/index",
+      "next": "cli-reference/iot/mqtt/publish/index"
     },
     "cli-reference/iot/mqtt/subscriptions/monitor-data": {
       "previous": "cli-reference/iot/mqtt/subscriptions/index",
@@ -2034,13 +2034,13 @@
       "previous": "cli-reference/iot/wiliot/enable/index",
       "next": "cli-reference/iot/wiliot/mqtt-traffic/clear/index"
     },
-    "cli-reference/iot/wiliot/options": {
-      "previous": "cli-reference/iot/wiliot/mqtt-traffic/clear/index",
-      "next": "cli-reference/iot/wiliot/servers/index"
-    },
     "cli-reference/iot/wiliot/servers/defaults": {
       "previous": "cli-reference/iot/wiliot/servers/index",
       "next": "cli-reference/ip/address/index"
+    },
+    "cli-reference/iot/wiliot/options": {
+      "previous": "cli-reference/iot/wiliot/mqtt-traffic/clear/index",
+      "next": "cli-reference/iot/wiliot/servers/index"
     },
     "cli-reference/iot/wiliot/servers": {
       "previous": "cli-reference/iot/wiliot/options/index",
@@ -2090,13 +2090,13 @@
       "previous": "cli-reference/ip/arp/index",
       "next": "cli-reference/ip/cloud/advanced/index"
     },
-    "cli-reference/ip/dhcp-client/release": {
-      "previous": "cli-reference/ip/dhcp-client/option/index",
-      "next": "cli-reference/ip/dhcp-client/renew/index"
-    },
     "cli-reference/ip/dhcp-client/option": {
       "previous": "cli-reference/ip/dhcp-client/index",
       "next": "cli-reference/ip/dhcp-client/release/index"
+    },
+    "cli-reference/ip/dhcp-client/release": {
+      "previous": "cli-reference/ip/dhcp-client/option/index",
+      "next": "cli-reference/ip/dhcp-client/renew/index"
     },
     "cli-reference/ip/dhcp-client/renew": {
       "previous": "cli-reference/ip/dhcp-client/release/index",
@@ -2142,13 +2142,13 @@
       "previous": "cli-reference/ip/dhcp-server/lease/make-static/index",
       "next": "cli-reference/ip/dhcp-server/matcher/index"
     },
-    "cli-reference/ip/dhcp-server/lease": {
-      "previous": "cli-reference/ip/dhcp-server/config/index",
-      "next": "cli-reference/ip/dhcp-server/lease/check-status/index"
-    },
     "cli-reference/ip/dhcp-server/matcher": {
       "previous": "cli-reference/ip/dhcp-server/lease/send-reconfigure/index",
       "next": "cli-reference/ip/dhcp-server/network/index"
+    },
+    "cli-reference/ip/dhcp-server/lease": {
+      "previous": "cli-reference/ip/dhcp-server/config/index",
+      "next": "cli-reference/ip/dhcp-server/lease/check-status/index"
     },
     "cli-reference/ip/dhcp-server/network": {
       "previous": "cli-reference/ip/dhcp-server/matcher/index",
@@ -2238,41 +2238,41 @@
       "previous": "cli-reference/ip/firewall/filter/reset-counters-all/index",
       "next": "cli-reference/ip/firewall/layer7-protocol/index"
     },
-    "cli-reference/ip/firewall/layer7-protocol": {
-      "previous": "cli-reference/ip/firewall/filter/reset-counters/index",
-      "next": "cli-reference/ip/firewall/mangle/index"
-    },
-    "cli-reference/ip/firewall/mangle/reset-counters-all": {
-      "previous": "cli-reference/ip/firewall/mangle/index",
-      "next": "cli-reference/ip/firewall/mangle/reset-counters/index"
-    },
     "cli-reference/ip/firewall/filter": {
       "previous": "cli-reference/ip/firewall/connection/tracking/index",
       "next": "cli-reference/ip/firewall/filter/reset-counters-all/index"
+    },
+    "cli-reference/ip/firewall/layer7-protocol": {
+      "previous": "cli-reference/ip/firewall/filter/reset-counters/index",
+      "next": "cli-reference/ip/firewall/mangle/index"
     },
     "cli-reference/ip/firewall/mangle/reset-counters": {
       "previous": "cli-reference/ip/firewall/mangle/reset-counters-all/index",
       "next": "cli-reference/ip/firewall/nat/index"
     },
-    "cli-reference/ip/firewall/nat/reset-counters-all": {
-      "previous": "cli-reference/ip/firewall/nat/index",
-      "next": "cli-reference/ip/firewall/nat/reset-counters/index"
-    },
     "cli-reference/ip/firewall/mangle": {
       "previous": "cli-reference/ip/firewall/layer7-protocol/index",
       "next": "cli-reference/ip/firewall/mangle/reset-counters-all/index"
+    },
+    "cli-reference/ip/firewall/mangle/reset-counters-all": {
+      "previous": "cli-reference/ip/firewall/mangle/index",
+      "next": "cli-reference/ip/firewall/mangle/reset-counters/index"
+    },
+    "cli-reference/ip/firewall/nat/reset-counters-all": {
+      "previous": "cli-reference/ip/firewall/nat/index",
+      "next": "cli-reference/ip/firewall/nat/reset-counters/index"
     },
     "cli-reference/ip/firewall/nat/reset-counters": {
       "previous": "cli-reference/ip/firewall/nat/reset-counters-all/index",
       "next": "cli-reference/ip/firewall/raw/index"
     },
-    "cli-reference/ip/firewall/nat": {
-      "previous": "cli-reference/ip/firewall/mangle/reset-counters/index",
-      "next": "cli-reference/ip/firewall/nat/reset-counters-all/index"
-    },
     "cli-reference/ip/firewall/raw/reset-counters-all": {
       "previous": "cli-reference/ip/firewall/raw/index",
       "next": "cli-reference/ip/firewall/raw/reset-counters/index"
+    },
+    "cli-reference/ip/firewall/nat": {
+      "previous": "cli-reference/ip/firewall/mangle/reset-counters/index",
+      "next": "cli-reference/ip/firewall/nat/reset-counters-all/index"
     },
     "cli-reference/ip/firewall/raw/reset-counters": {
       "previous": "cli-reference/ip/firewall/raw/reset-counters-all/index",
@@ -2378,13 +2378,13 @@
       "previous": "cli-reference/ip/ipsec/identity/index",
       "next": "cli-reference/ip/ipsec/installed-sa/flush/index"
     },
-    "cli-reference/ip/ipsec/key/psk": {
-      "previous": "cli-reference/ip/ipsec/key/index",
-      "next": "cli-reference/ip/ipsec/key/psk/generate/index"
-    },
     "cli-reference/ip/ipsec/key/psk/generate": {
       "previous": "cli-reference/ip/ipsec/key/psk/index",
       "next": "cli-reference/ip/ipsec/key/rsa/index"
+    },
+    "cli-reference/ip/ipsec/key/psk": {
+      "previous": "cli-reference/ip/ipsec/key/index",
+      "next": "cli-reference/ip/ipsec/key/psk/generate/index"
     },
     "cli-reference/ip/ipsec/key/rsa/export-pub-key": {
       "previous": "cli-reference/ip/ipsec/key/rsa/index",
@@ -2462,10 +2462,6 @@
       "previous": "cli-reference/ip/media/index",
       "next": "cli-reference/ip/nat-pmp/index"
     },
-    "cli-reference/ip/media": {
-      "previous": "cli-reference/ip/kid-control/resume/index",
-      "next": "cli-reference/ip/media/settings/index"
-    },
     "cli-reference/ip/nat-pmp/interfaces": {
       "previous": "cli-reference/ip/nat-pmp/index",
       "next": "cli-reference/ip/neighbor/index"
@@ -2473,6 +2469,10 @@
     "cli-reference/ip/nat-pmp": {
       "previous": "cli-reference/ip/media/settings/index",
       "next": "cli-reference/ip/nat-pmp/interfaces/index"
+    },
+    "cli-reference/ip/media": {
+      "previous": "cli-reference/ip/kid-control/resume/index",
+      "next": "cli-reference/ip/media/settings/index"
     },
     "cli-reference/ip/neighbor/discovery-settings": {
       "previous": "cli-reference/ip/neighbor/index",
@@ -2598,13 +2598,13 @@
       "previous": "cli-reference/ip/smb/index",
       "next": "cli-reference/ip/smb/users/index"
     },
-    "cli-reference/ip/smb": {
-      "previous": "cli-reference/ip/settings/index",
-      "next": "cli-reference/ip/smb/shares/index"
-    },
     "cli-reference/ip/smb/users": {
       "previous": "cli-reference/ip/smb/shares/index",
       "next": "cli-reference/ip/socks/index"
+    },
+    "cli-reference/ip/smb": {
+      "previous": "cli-reference/ip/settings/index",
+      "next": "cli-reference/ip/smb/shares/index"
     },
     "cli-reference/ip/socks/access": {
       "previous": "cli-reference/ip/socks/index",
@@ -2614,13 +2614,13 @@
       "previous": "cli-reference/ip/socks/access/index",
       "next": "cli-reference/ip/socks/users/index"
     },
-    "cli-reference/ip/socks/users": {
-      "previous": "cli-reference/ip/socks/connections/index",
-      "next": "cli-reference/ip/socksify/index"
-    },
     "cli-reference/ip/socks": {
       "previous": "cli-reference/ip/smb/users/index",
       "next": "cli-reference/ip/socks/access/index"
+    },
+    "cli-reference/ip/socks/users": {
+      "previous": "cli-reference/ip/socks/connections/index",
+      "next": "cli-reference/ip/socksify/index"
     },
     "cli-reference/ip/socksify": {
       "previous": "cli-reference/ip/socks/users/index",
@@ -2746,13 +2746,13 @@
       "previous": "cli-reference/ipv6/dhcp-relay/routes/index",
       "next": "cli-reference/ipv6/dhcp-server/binding/index"
     },
-    "cli-reference/ipv6/firewall/connection": {
-      "previous": "cli-reference/ipv6/firewall/address-list/index",
-      "next": "cli-reference/ipv6/firewall/filter/index"
-    },
     "cli-reference/ipv6/firewall/address-list": {
       "previous": "cli-reference/ipv6/dhcp-server/option/sets/index",
       "next": "cli-reference/ipv6/firewall/connection/index"
+    },
+    "cli-reference/ipv6/firewall/connection": {
+      "previous": "cli-reference/ipv6/firewall/address-list/index",
+      "next": "cli-reference/ipv6/firewall/filter/index"
     },
     "cli-reference/ipv6/firewall/filter/reset-counters-all": {
       "previous": "cli-reference/ipv6/firewall/filter/index",
@@ -2762,21 +2762,21 @@
       "previous": "cli-reference/ipv6/firewall/filter/reset-counters-all/index",
       "next": "cli-reference/ipv6/firewall/mangle/index"
     },
-    "cli-reference/ipv6/firewall/filter": {
-      "previous": "cli-reference/ipv6/firewall/connection/index",
-      "next": "cli-reference/ipv6/firewall/filter/reset-counters-all/index"
-    },
     "cli-reference/ipv6/firewall/mangle/reset-counters-all": {
       "previous": "cli-reference/ipv6/firewall/mangle/index",
       "next": "cli-reference/ipv6/firewall/mangle/reset-counters/index"
     },
-    "cli-reference/ipv6/firewall/mangle": {
-      "previous": "cli-reference/ipv6/firewall/filter/reset-counters/index",
-      "next": "cli-reference/ipv6/firewall/mangle/reset-counters-all/index"
+    "cli-reference/ipv6/firewall/filter": {
+      "previous": "cli-reference/ipv6/firewall/connection/index",
+      "next": "cli-reference/ipv6/firewall/filter/reset-counters-all/index"
     },
     "cli-reference/ipv6/firewall/mangle/reset-counters": {
       "previous": "cli-reference/ipv6/firewall/mangle/reset-counters-all/index",
       "next": "cli-reference/ipv6/firewall/nat/index"
+    },
+    "cli-reference/ipv6/firewall/mangle": {
+      "previous": "cli-reference/ipv6/firewall/filter/reset-counters/index",
+      "next": "cli-reference/ipv6/firewall/mangle/reset-counters-all/index"
     },
     "cli-reference/ipv6/firewall/nat/reset-counters-all": {
       "previous": "cli-reference/ipv6/firewall/nat/index",
@@ -2790,13 +2790,13 @@
       "previous": "cli-reference/ipv6/firewall/mangle/reset-counters/index",
       "next": "cli-reference/ipv6/firewall/nat/reset-counters-all/index"
     },
-    "cli-reference/ipv6/firewall/raw/reset-counters-all": {
-      "previous": "cli-reference/ipv6/firewall/raw/index",
-      "next": "cli-reference/ipv6/firewall/raw/reset-counters/index"
-    },
     "cli-reference/ipv6/firewall/raw/reset-counters": {
       "previous": "cli-reference/ipv6/firewall/raw/reset-counters-all/index",
       "next": "cli-reference/ipv6/nd/index"
+    },
+    "cli-reference/ipv6/firewall/raw/reset-counters-all": {
+      "previous": "cli-reference/ipv6/firewall/raw/index",
+      "next": "cli-reference/ipv6/firewall/raw/reset-counters/index"
     },
     "cli-reference/ipv6/firewall/raw": {
       "previous": "cli-reference/ipv6/firewall/nat/reset-counters/index",
@@ -2810,37 +2810,37 @@
       "previous": "cli-reference/ipv6/nd/index",
       "next": "cli-reference/ipv6/nd/prefix/default/index"
     },
-    "cli-reference/ipv6/nd/proxy": {
-      "previous": "cli-reference/ipv6/nd/prefix/default/index",
-      "next": "cli-reference/ipv6/nd/settings/index"
-    },
     "cli-reference/ipv6/nd/settings": {
       "previous": "cli-reference/ipv6/nd/proxy/index",
       "next": "cli-reference/ipv6/neighbor/index"
+    },
+    "cli-reference/ipv6/nd/proxy": {
+      "previous": "cli-reference/ipv6/nd/prefix/default/index",
+      "next": "cli-reference/ipv6/nd/settings/index"
     },
     "cli-reference/ipv6/nd": {
       "previous": "cli-reference/ipv6/firewall/raw/reset-counters/index",
       "next": "cli-reference/ipv6/nd/prefix/index"
     },
-    "cli-reference/ipv6/pool/used": {
-      "previous": "cli-reference/ipv6/pool/index",
-      "next": "cli-reference/ipv6/route/index"
-    },
     "cli-reference/ipv6/neighbor": {
       "previous": "cli-reference/ipv6/nd/settings/index",
       "next": "cli-reference/ipv6/pool/index"
+    },
+    "cli-reference/ipv6/pool/used": {
+      "previous": "cli-reference/ipv6/pool/index",
+      "next": "cli-reference/ipv6/route/index"
     },
     "cli-reference/ipv6/pool": {
       "previous": "cli-reference/ipv6/neighbor/index",
       "next": "cli-reference/ipv6/pool/used/index"
     },
-    "cli-reference/ipv6/route": {
-      "previous": "cli-reference/ipv6/pool/used/index",
-      "next": "cli-reference/ipv6/settings/index"
-    },
     "cli-reference/ipv6/settings": {
       "previous": "cli-reference/ipv6/route/index",
       "next": "cli-reference/lcd/index"
+    },
+    "cli-reference/ipv6/route": {
+      "previous": "cli-reference/ipv6/pool/used/index",
+      "next": "cli-reference/ipv6/settings/index"
     },
     "cli-reference/lcd/backlight": {
       "previous": "cli-reference/lcd/index",
@@ -2918,13 +2918,13 @@
       "previous": "cli-reference/mpls/ldp/local-mapping/index",
       "next": "cli-reference/mpls/ldp/remote-mapping/index"
     },
-    "cli-reference/mpls/ldp": {
-      "previous": "cli-reference/mpls/interface/index",
-      "next": "cli-reference/mpls/ldp/accept-filter/index"
-    },
     "cli-reference/mpls/ldp/remote-mapping": {
       "previous": "cli-reference/mpls/ldp/neighbor/index",
       "next": "cli-reference/mpls/mangle/index"
+    },
+    "cli-reference/mpls/ldp": {
+      "previous": "cli-reference/mpls/interface/index",
+      "next": "cli-reference/mpls/ldp/accept-filter/index"
     },
     "cli-reference/mpls/mangle/reset-counters-all": {
       "previous": "cli-reference/mpls/mangle/index",
@@ -2942,13 +2942,13 @@
       "previous": "cli-reference/mpls/mangle/reset-counters/index",
       "next": "cli-reference/mpls/traffic-eng/index"
     },
-    "cli-reference/mpls/traffic-eng/interface": {
-      "previous": "cli-reference/mpls/traffic-eng/flow/index",
-      "next": "cli-reference/mpls/traffic-eng/path/index"
-    },
     "cli-reference/mpls/traffic-eng/flow": {
       "previous": "cli-reference/mpls/traffic-eng/index",
       "next": "cli-reference/mpls/traffic-eng/interface/index"
+    },
+    "cli-reference/mpls/traffic-eng/interface": {
+      "previous": "cli-reference/mpls/traffic-eng/flow/index",
+      "next": "cli-reference/mpls/traffic-eng/path/index"
     },
     "cli-reference/mpls/traffic-eng/path": {
       "previous": "cli-reference/mpls/traffic-eng/interface/index",
@@ -3010,25 +3010,25 @@
       "previous": "cli-reference/openflow/port/index",
       "next": "cli-reference/partitions/activate/index"
     },
-    "cli-reference/password": {
-      "previous": "cli-reference/partitions/save-config-to/index",
-      "next": "cli-reference/port/index"
-    },
     "cli-reference/port/remote-access": {
       "previous": "cli-reference/port/index",
       "next": "cli-reference/ppp/aaa/index"
+    },
+    "cli-reference/password": {
+      "previous": "cli-reference/partitions/save-config-to/index",
+      "next": "cli-reference/port/index"
     },
     "cli-reference/port": {
       "previous": "cli-reference/password/index",
       "next": "cli-reference/port/remote-access/index"
     },
-    "cli-reference/ppp/aaa": {
-      "previous": "cli-reference/port/remote-access/index",
-      "next": "cli-reference/ppp/active/index"
-    },
     "cli-reference/ppp/active": {
       "previous": "cli-reference/ppp/aaa/index",
       "next": "cli-reference/ppp/l2tp-secret/index"
+    },
+    "cli-reference/ppp/aaa": {
+      "previous": "cli-reference/port/remote-access/index",
+      "next": "cli-reference/ppp/active/index"
     },
     "cli-reference/ppp/l2tp-secret": {
       "previous": "cli-reference/ppp/active/index",
@@ -3062,13 +3062,13 @@
       "previous": "cli-reference/queue/monitor/index",
       "next": "cli-reference/queue/simple/reset-counters-all/index"
     },
-    "cli-reference/queue/tree/reset-counters-all": {
-      "previous": "cli-reference/queue/tree/index",
-      "next": "cli-reference/queue/tree/reset-counters/index"
-    },
     "cli-reference/queue/tree/reset-counters": {
       "previous": "cli-reference/queue/tree/reset-counters-all/index",
       "next": "cli-reference/queue/type/index"
+    },
+    "cli-reference/queue/tree/reset-counters-all": {
+      "previous": "cli-reference/queue/tree/index",
+      "next": "cli-reference/queue/tree/reset-counters/index"
     },
     "cli-reference/queue/tree": {
       "previous": "cli-reference/queue/simple/reset-counters/index",
@@ -3234,13 +3234,13 @@
       "previous": "cli-reference/routing/filter/test-as-path-regexp/index",
       "next": "cli-reference/routing/id/index"
     },
-    "cli-reference/routing/id": {
-      "previous": "cli-reference/routing/gmp/index",
-      "next": "cli-reference/routing/igmp-proxy/index"
-    },
     "cli-reference/routing/igmp-proxy/interface": {
       "previous": "cli-reference/routing/igmp-proxy/index",
       "next": "cli-reference/routing/igmp-proxy/mfc/index"
+    },
+    "cli-reference/routing/id": {
+      "previous": "cli-reference/routing/gmp/index",
+      "next": "cli-reference/routing/igmp-proxy/index"
     },
     "cli-reference/routing/igmp-proxy/mfc": {
       "previous": "cli-reference/routing/igmp-proxy/interface/index",
@@ -3282,13 +3282,13 @@
       "previous": "cli-reference/routing/ospf/area/index",
       "next": "cli-reference/routing/ospf/instance/index"
     },
-    "cli-reference/routing/ospf/instance": {
-      "previous": "cli-reference/routing/ospf/area/range/index",
-      "next": "cli-reference/routing/ospf/interface-template/index"
-    },
     "cli-reference/routing/ospf/area": {
       "previous": "cli-reference/routing/nexthop/dump-dot/index",
       "next": "cli-reference/routing/ospf/area/range/index"
+    },
+    "cli-reference/routing/ospf/instance": {
+      "previous": "cli-reference/routing/ospf/area/range/index",
+      "next": "cli-reference/routing/ospf/interface-template/index"
     },
     "cli-reference/routing/ospf/interface-template": {
       "previous": "cli-reference/routing/ospf/instance/index",
@@ -3334,13 +3334,13 @@
       "previous": "cli-reference/routing/pimsm/igmp-interface-template/index",
       "next": "cli-reference/routing/pimsm/interface-template/index"
     },
-    "cli-reference/routing/pimsm/interface-template": {
-      "previous": "cli-reference/routing/pimsm/instance/index",
-      "next": "cli-reference/routing/pimsm/interface/index"
-    },
     "cli-reference/routing/pimsm/interface": {
       "previous": "cli-reference/routing/pimsm/interface-template/index",
       "next": "cli-reference/routing/pimsm/neighbor/index"
+    },
+    "cli-reference/routing/pimsm/interface-template": {
+      "previous": "cli-reference/routing/pimsm/instance/index",
+      "next": "cli-reference/routing/pimsm/interface/index"
     },
     "cli-reference/routing/pimsm/neighbor": {
       "previous": "cli-reference/routing/pimsm/interface/index",
@@ -3482,17 +3482,21 @@
       "previous": "cli-reference/system/backup/cloud/upload-file/index",
       "next": "cli-reference/system/backup/save/index"
     },
-    "cli-reference/system/check-disk": {
-      "previous": "cli-reference/system/backup/save/index",
-      "next": "cli-reference/system/check-installation/index"
-    },
     "cli-reference/system/backup/save": {
       "previous": "cli-reference/system/backup/load/index",
       "next": "cli-reference/system/check-disk/index"
     },
+    "cli-reference/system/check-disk": {
+      "previous": "cli-reference/system/backup/save/index",
+      "next": "cli-reference/system/check-installation/index"
+    },
     "cli-reference/system/check-installation": {
       "previous": "cli-reference/system/check-disk/index",
       "next": "cli-reference/system/clock/index"
+    },
+    "cli-reference/system/clock/manual": {
+      "previous": "cli-reference/system/clock/index",
+      "next": "cli-reference/system/console/index"
     },
     "cli-reference/system/clock": {
       "previous": "cli-reference/system/check-installation/index",
@@ -3513,10 +3517,6 @@
     "cli-reference/system/default-configuration/custom-script": {
       "previous": "cli-reference/system/default-configuration/caps-mode-script/index",
       "next": "cli-reference/system/default-configuration/script/index"
-    },
-    "cli-reference/system/clock/manual": {
-      "previous": "cli-reference/system/clock/index",
-      "next": "cli-reference/system/console/index"
     },
     "cli-reference/system/default-configuration/script": {
       "previous": "cli-reference/system/default-configuration/custom-script/index",
@@ -3582,13 +3582,13 @@
       "previous": "cli-reference/system/identity/index",
       "next": "cli-reference/system/keymat-provider/qkd-get-key-with-ids/index"
     },
-    "cli-reference/system/leds/settings": {
-      "previous": "cli-reference/system/leds/index",
-      "next": "cli-reference/system/license/index"
-    },
     "cli-reference/system/leds": {
       "previous": "cli-reference/system/keymat-provider/qkd-get-status/index",
       "next": "cli-reference/system/leds/settings/index"
+    },
+    "cli-reference/system/leds/settings": {
+      "previous": "cli-reference/system/leds/index",
+      "next": "cli-reference/system/license/index"
     },
     "cli-reference/system/license/generate-new-id": {
       "previous": "cli-reference/system/license/index",
@@ -3610,21 +3610,21 @@
       "previous": "cli-reference/system/logging/action/index",
       "next": "cli-reference/system/note/index"
     },
-    "cli-reference/system/logging/action": {
-      "previous": "cli-reference/system/logging/index",
-      "next": "cli-reference/system/logging/action/clear/index"
-    },
     "cli-reference/system/logging": {
       "previous": "cli-reference/system/license/renew/index",
       "next": "cli-reference/system/logging/action/index"
     },
-    "cli-reference/system/ntp/client/reset-freq-drift": {
-      "previous": "cli-reference/system/ntp/client/index",
-      "next": "cli-reference/system/ntp/client/servers/index"
+    "cli-reference/system/logging/action": {
+      "previous": "cli-reference/system/logging/index",
+      "next": "cli-reference/system/logging/action/clear/index"
     },
     "cli-reference/system/note": {
       "previous": "cli-reference/system/logging/action/clear/index",
       "next": "cli-reference/system/ntp/client/index"
+    },
+    "cli-reference/system/ntp/client/reset-freq-drift": {
+      "previous": "cli-reference/system/ntp/client/index",
+      "next": "cli-reference/system/ntp/client/servers/index"
     },
     "cli-reference/system/ntp/client/servers": {
       "previous": "cli-reference/system/ntp/client/reset-freq-drift/index",
@@ -3662,21 +3662,21 @@
       "previous": "cli-reference/system/package/downgrade/index",
       "next": "cli-reference/system/package/local-update/index"
     },
-    "cli-reference/system/package/local-update/download-all": {
-      "previous": "cli-reference/system/package/local-update/index",
-      "next": "cli-reference/system/package/local-update/download/index"
-    },
     "cli-reference/system/package/local-update/download": {
       "previous": "cli-reference/system/package/local-update/download-all/index",
       "next": "cli-reference/system/package/local-update/mirror/index"
     },
-    "cli-reference/system/package/local-update/mirror": {
-      "previous": "cli-reference/system/package/local-update/download/index",
-      "next": "cli-reference/system/package/local-update/mirror/force-check/index"
+    "cli-reference/system/package/local-update/download-all": {
+      "previous": "cli-reference/system/package/local-update/index",
+      "next": "cli-reference/system/package/local-update/download/index"
     },
     "cli-reference/system/package/local-update/mirror/force-check": {
       "previous": "cli-reference/system/package/local-update/mirror/index",
       "next": "cli-reference/system/package/local-update/refresh/index"
+    },
+    "cli-reference/system/package/local-update/mirror": {
+      "previous": "cli-reference/system/package/local-update/download/index",
+      "next": "cli-reference/system/package/local-update/mirror/force-check/index"
     },
     "cli-reference/system/package/local-update/refresh": {
       "previous": "cli-reference/system/package/local-update/mirror/force-check/index",
@@ -3722,13 +3722,13 @@
       "previous": "cli-reference/system/ntp/server/index",
       "next": "cli-reference/system/package/apply-changes/index"
     },
-    "cli-reference/system/ptp/port": {
-      "previous": "cli-reference/system/ptp/monitor/index",
-      "next": "cli-reference/system/ptp/status/index"
-    },
     "cli-reference/system/ptp/monitor": {
       "previous": "cli-reference/system/ptp/index",
       "next": "cli-reference/system/ptp/port/index"
+    },
+    "cli-reference/system/ptp/port": {
+      "previous": "cli-reference/system/ptp/monitor/index",
+      "next": "cli-reference/system/ptp/status/index"
     },
     "cli-reference/system/ptp/status": {
       "previous": "cli-reference/system/ptp/port/index",
@@ -3774,13 +3774,13 @@
       "previous": "cli-reference/system/resource/irq/index",
       "next": "cli-reference/system/resource/monitor/index"
     },
-    "cli-reference/system/resource/monitor": {
-      "previous": "cli-reference/system/resource/irq/rps/index",
-      "next": "cli-reference/system/routerboard/index"
-    },
     "cli-reference/system/resource/irq": {
       "previous": "cli-reference/system/resource/hardware/usb-settings/index",
       "next": "cli-reference/system/resource/irq/rps/index"
+    },
+    "cli-reference/system/resource/monitor": {
+      "previous": "cli-reference/system/resource/irq/rps/index",
+      "next": "cli-reference/system/routerboard/index"
     },
     "cli-reference/system/resource": {
       "previous": "cli-reference/system/reset-configuration/index",
@@ -3818,6 +3818,10 @@
       "previous": "cli-reference/system/resource/monitor/index",
       "next": "cli-reference/system/routerboard/mode-button/index"
     },
+    "cli-reference/system/rtrace/start": {
+      "previous": "cli-reference/system/rtrace/index",
+      "next": "cli-reference/system/rtrace/stop/index"
+    },
     "cli-reference/system/rtrace/stop": {
       "previous": "cli-reference/system/rtrace/start/index",
       "next": "cli-reference/system/scheduler/index"
@@ -3825,10 +3829,6 @@
     "cli-reference/system/rtrace": {
       "previous": "cli-reference/system/routerboard/wps-button/index",
       "next": "cli-reference/system/rtrace/start/index"
-    },
-    "cli-reference/system/rtrace/start": {
-      "previous": "cli-reference/system/rtrace/index",
-      "next": "cli-reference/system/rtrace/stop/index"
     },
     "cli-reference/system/scheduler": {
       "previous": "cli-reference/system/rtrace/stop/index",
@@ -3866,21 +3866,17 @@
       "previous": "cli-reference/system/ssh/index",
       "next": "cli-reference/system/swos/index"
     },
-    "cli-reference/system/swos/password": {
-      "previous": "cli-reference/system/swos/load-config/index",
-      "next": "cli-reference/system/swos/reset-config/index"
-    },
     "cli-reference/system/swos/load-config": {
       "previous": "cli-reference/system/swos/index",
       "next": "cli-reference/system/swos/password/index"
     },
+    "cli-reference/system/swos/password": {
+      "previous": "cli-reference/system/swos/load-config/index",
+      "next": "cli-reference/system/swos/reset-config/index"
+    },
     "cli-reference/system/swos/reset-config": {
       "previous": "cli-reference/system/swos/password/index",
       "next": "cli-reference/system/swos/save-config/index"
-    },
-    "cli-reference/system/swos/save-config": {
-      "previous": "cli-reference/system/swos/reset-config/index",
-      "next": "cli-reference/system/swos/upgrade/index"
     },
     "cli-reference/system/swos/upgrade": {
       "previous": "cli-reference/system/swos/save-config/index",
@@ -3902,6 +3898,10 @@
       "previous": "cli-reference/system/ups/beep/index",
       "next": "cli-reference/system/ups/rtc/index"
     },
+    "cli-reference/system/swos/save-config": {
+      "previous": "cli-reference/system/swos/reset-config/index",
+      "next": "cli-reference/system/swos/upgrade/index"
+    },
     "cli-reference/system/ups/rtc": {
       "previous": "cli-reference/system/ups/monitor/index",
       "next": "cli-reference/system/ups/self-test/index"
@@ -3922,10 +3922,6 @@
       "previous": "cli-reference/task/index",
       "next": "cli-reference/task/next/index"
     },
-    "cli-reference/task/terminate": {
-      "previous": "cli-reference/task/next/index",
-      "next": "cli-reference/tool/bandwidth-server/index"
-    },
     "cli-reference/task/next": {
       "previous": "cli-reference/task/add/index",
       "next": "cli-reference/task/terminate/index"
@@ -3933,6 +3929,10 @@
     "cli-reference/task": {
       "previous": "cli-reference/system/watchdog/index",
       "next": "cli-reference/task/add/index"
+    },
+    "cli-reference/task/terminate": {
+      "previous": "cli-reference/task/next/index",
+      "next": "cli-reference/tool/bandwidth-server/index"
     },
     "cli-reference/tool/bandwidth-server/session": {
       "previous": "cli-reference/tool/bandwidth-server/index",
@@ -4026,25 +4026,25 @@
       "previous": "cli-reference/tool/ping-speed/index",
       "next": "cli-reference/tool/profile/index"
     },
-    "cli-reference/tool/profile": {
-      "previous": "cli-reference/tool/ping/index",
-      "next": "cli-reference/tool/romon/index"
-    },
     "cli-reference/tool/romon/discover": {
       "previous": "cli-reference/tool/romon/index",
       "next": "cli-reference/tool/romon/ping/index"
+    },
+    "cli-reference/tool/profile": {
+      "previous": "cli-reference/tool/ping/index",
+      "next": "cli-reference/tool/romon/index"
     },
     "cli-reference/tool/romon/ping": {
       "previous": "cli-reference/tool/romon/discover/index",
       "next": "cli-reference/tool/romon/port/index"
     },
-    "cli-reference/tool/romon/ssh": {
-      "previous": "cli-reference/tool/romon/port/index",
-      "next": "cli-reference/tool/sms/index"
-    },
     "cli-reference/tool/romon/port": {
       "previous": "cli-reference/tool/romon/ping/index",
       "next": "cli-reference/tool/romon/ssh/index"
+    },
+    "cli-reference/tool/romon/ssh": {
+      "previous": "cli-reference/tool/romon/port/index",
+      "next": "cli-reference/tool/sms/index"
     },
     "cli-reference/tool/romon": {
       "previous": "cli-reference/tool/profile/index",
@@ -4066,13 +4066,13 @@
       "previous": "cli-reference/tool/sniffer/index",
       "next": "cli-reference/tool/sniffer/host/index"
     },
-    "cli-reference/tool/sniffer/packet": {
-      "previous": "cli-reference/tool/sniffer/host/index",
-      "next": "cli-reference/tool/sniffer/protocol/index"
-    },
     "cli-reference/tool/sniffer/host": {
       "previous": "cli-reference/tool/sniffer/connection/index",
       "next": "cli-reference/tool/sniffer/packet/index"
+    },
+    "cli-reference/tool/sniffer/packet": {
+      "previous": "cli-reference/tool/sniffer/host/index",
+      "next": "cli-reference/tool/sniffer/protocol/index"
     },
     "cli-reference/tool/sniffer/protocol": {
       "previous": "cli-reference/tool/sniffer/packet/index",
@@ -4086,37 +4086,37 @@
       "previous": "cli-reference/tool/sniffer/quick/index",
       "next": "cli-reference/tool/sniffer/start/index"
     },
-    "cli-reference/tool/sniffer": {
-      "previous": "cli-reference/tool/sms/send/index",
-      "next": "cli-reference/tool/sniffer/connection/index"
-    },
     "cli-reference/tool/sniffer/stop": {
       "previous": "cli-reference/tool/sniffer/start/index",
       "next": "cli-reference/tool/snmp-get/index"
-    },
-    "cli-reference/tool/snmp-get": {
-      "previous": "cli-reference/tool/sniffer/stop/index",
-      "next": "cli-reference/tool/snmp-walk/index"
-    },
-    "cli-reference/tool/snmp-walk": {
-      "previous": "cli-reference/tool/snmp-get/index",
-      "next": "cli-reference/tool/speed-test/index"
     },
     "cli-reference/tool/sniffer/start": {
       "previous": "cli-reference/tool/sniffer/save/index",
       "next": "cli-reference/tool/sniffer/stop/index"
     },
+    "cli-reference/tool/sniffer": {
+      "previous": "cli-reference/tool/sms/send/index",
+      "next": "cli-reference/tool/sniffer/connection/index"
+    },
+    "cli-reference/tool/snmp-get": {
+      "previous": "cli-reference/tool/sniffer/stop/index",
+      "next": "cli-reference/tool/snmp-walk/index"
+    },
     "cli-reference/tool/speed-test": {
       "previous": "cli-reference/tool/snmp-walk/index",
       "next": "cli-reference/tool/torch/index"
     },
-    "cli-reference/tool/torch": {
-      "previous": "cli-reference/tool/speed-test/index",
-      "next": "cli-reference/tool/traceroute/index"
+    "cli-reference/tool/snmp-walk": {
+      "previous": "cli-reference/tool/snmp-get/index",
+      "next": "cli-reference/tool/speed-test/index"
     },
     "cli-reference/tool/traceroute": {
       "previous": "cli-reference/tool/torch/index",
       "next": "cli-reference/tool/traffic-generator/index"
+    },
+    "cli-reference/tool/torch": {
+      "previous": "cli-reference/tool/speed-test/index",
+      "next": "cli-reference/tool/traceroute/index"
     },
     "cli-reference/tool/traffic-generator/inject-pcap": {
       "previous": "cli-reference/tool/traffic-generator/index",
@@ -4130,6 +4130,10 @@
       "previous": "cli-reference/tool/traffic-generator/inject/index",
       "next": "cli-reference/tool/traffic-generator/port/index"
     },
+    "cli-reference/tool/traffic-generator/raw-packet-template": {
+      "previous": "cli-reference/tool/traffic-generator/quick/index",
+      "next": "cli-reference/tool/traffic-generator/start/index"
+    },
     "cli-reference/tool/traffic-generator/port": {
       "previous": "cli-reference/tool/traffic-generator/packet-template/index",
       "next": "cli-reference/tool/traffic-generator/quick/index"
@@ -4137,10 +4141,6 @@
     "cli-reference/tool/traffic-generator/quick": {
       "previous": "cli-reference/tool/traffic-generator/port/index",
       "next": "cli-reference/tool/traffic-generator/raw-packet-template/index"
-    },
-    "cli-reference/tool/traffic-generator/raw-packet-template": {
-      "previous": "cli-reference/tool/traffic-generator/quick/index",
-      "next": "cli-reference/tool/traffic-generator/start/index"
     },
     "cli-reference/tool/traffic-generator/start": {
       "previous": "cli-reference/tool/traffic-generator/raw-packet-template/index",
@@ -4258,6 +4258,10 @@
       "previous": "cli-reference/user-manager/attribute/index",
       "next": "cli-reference/user-manager/database/load/index"
     },
+    "cli-reference/user-manager/generate-report": {
+      "previous": "cli-reference/user-manager/database/save/index",
+      "next": "cli-reference/user-manager/limitation/index"
+    },
     "cli-reference/user-manager/limitation": {
       "previous": "cli-reference/user-manager/generate-report/index",
       "next": "cli-reference/user-manager/monitor/index"
@@ -4273,10 +4277,6 @@
     "cli-reference/user-manager/profile-limitation": {
       "previous": "cli-reference/user-manager/payment/index",
       "next": "cli-reference/user-manager/profile/index"
-    },
-    "cli-reference/user-manager/generate-report": {
-      "previous": "cli-reference/user-manager/database/save/index",
-      "next": "cli-reference/user-manager/limitation/index"
     },
     "cli-reference/user-manager/profile": {
       "previous": "cli-reference/user-manager/profile-limitation/index",
@@ -4322,13 +4322,13 @@
       "previous": "cli-reference/user-manager/user-profile/index",
       "next": "cli-reference/zerotier/index"
     },
-    "cli-reference/user-manager/user": {
-      "previous": "cli-reference/user-manager/session/close-session/index",
-      "next": "cli-reference/user-manager/user/add-batch-users/index"
-    },
     "cli-reference/user-manager/user-profile": {
       "previous": "cli-reference/user-manager/user/monitor/index",
       "next": "cli-reference/user-manager/user-profile/activate-user-profile/index"
+    },
+    "cli-reference/user-manager/user": {
+      "previous": "cli-reference/user-manager/session/close-session/index",
+      "next": "cli-reference/user-manager/user/add-batch-users/index"
     },
     "cli-reference/user-manager": {
       "previous": "cli-reference/user/ssh-keys/private/import/index",
@@ -4346,13 +4346,13 @@
       "previous": "cli-reference/zerotier/index",
       "next": "cli-reference/zerotier/controller/member/index"
     },
-    "cli-reference/zerotier/peer/hint": {
-      "previous": "cli-reference/zerotier/peer/index",
-      "next": null
-    },
     "cli-reference/zerotier/interface": {
       "previous": "cli-reference/zerotier/controller/member/index",
       "next": "cli-reference/zerotier/peer/index"
+    },
+    "cli-reference/zerotier/peer/hint": {
+      "previous": "cli-reference/zerotier/peer/index",
+      "next": null
     },
     "cli-reference/zerotier/peer": {
       "previous": "cli-reference/zerotier/interface/index",
@@ -4370,13 +4370,13 @@
       "previous": "containers/apps/index",
       "next": "containers/veth/index"
     },
-    "containers/user-guides/claire-homeassistant": {
-      "previous": "containers/veth/index",
-      "next": "containers/user-guides/container-freeradius-server/index"
-    },
     "containers/apps": {
       "previous": "containers/index",
       "next": "containers/apps/available-apps/index"
+    },
+    "containers/user-guides/claire-homeassistant": {
+      "previous": "containers/veth/index",
+      "next": "containers/user-guides/container-freeradius-server/index"
     },
     "containers/user-guides/container-freeradius-server": {
       "previous": "containers/user-guides/claire-homeassistant/index",
@@ -4418,29 +4418,29 @@
       "previous": "developer-guides/api/index",
       "next": "developer-guides/rest-api/index"
     },
+    "developer-guides/api": {
+      "previous": "developer-guides/index",
+      "next": "developer-guides/api/python3-example/index"
+    },
     "developer-guides/rest-api": {
       "previous": "developer-guides/api/python3-example/index",
       "next": "developer-guides/scripting/index"
-    },
-    "developer-guides/scripting/scripting-tips-and-tricks": {
-      "previous": "developer-guides/scripting/scripting-examples/index",
-      "next": "cli-reference/index"
     },
     "developer-guides/scripting/scripting-examples": {
       "previous": "developer-guides/scripting/index",
       "next": "developer-guides/scripting/scripting-tips-and-tricks/index"
     },
-    "developer-guides": {
-      "previous": "containers/user-guides/container-thingsboard-mqtt-http-server/index",
-      "next": "developer-guides/api/index"
+    "developer-guides/scripting/scripting-tips-and-tricks": {
+      "previous": "developer-guides/scripting/scripting-examples/index",
+      "next": "cli-reference/index"
     },
     "developer-guides/scripting": {
       "previous": "developer-guides/rest-api/index",
       "next": "developer-guides/scripting/scripting-examples/index"
     },
-    "developer-guides/api": {
-      "previous": "developer-guides/index",
-      "next": "developer-guides/api/python3-example/index"
+    "developer-guides": {
+      "previous": "containers/user-guides/container-thingsboard-mqtt-http-server/index",
+      "next": "developer-guides/api/index"
     },
     "diagnostics-monitoring-and-troubleshooting/bandwidth-test": {
       "previous": "diagnostics-monitoring-and-troubleshooting/packet-sniffer/index",
@@ -4474,13 +4474,13 @@
       "previous": "diagnostics-monitoring-and-troubleshooting/flood-ping/index",
       "next": "diagnostics-monitoring-and-troubleshooting/traffic-generator/index"
     },
-    "diagnostics-monitoring-and-troubleshooting/ip-scan": {
-      "previous": "diagnostics-monitoring-and-troubleshooting/profiler/index",
-      "next": "diagnostics-monitoring-and-troubleshooting/detect-internet/index"
-    },
     "diagnostics-monitoring-and-troubleshooting/log/cef-with-elasticsearch": {
       "previous": "diagnostics-monitoring-and-troubleshooting/log/index",
       "next": "diagnostics-monitoring-and-troubleshooting/log/syslog-with-elasticsearch/index"
+    },
+    "diagnostics-monitoring-and-troubleshooting/ip-scan": {
+      "previous": "diagnostics-monitoring-and-troubleshooting/profiler/index",
+      "next": "diagnostics-monitoring-and-troubleshooting/detect-internet/index"
     },
     "diagnostics-monitoring-and-troubleshooting/log/syslog-with-elasticsearch": {
       "previous": "diagnostics-monitoring-and-troubleshooting/log/cef-with-elasticsearch/index",
@@ -4558,21 +4558,17 @@
       "previous": "firewall-and-quality-of-service/firewall/address-lists/index",
       "next": "firewall-and-quality-of-service/firewall/filter/index"
     },
-    "firewall-and-quality-of-service/firewall/filter": {
-      "previous": "firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions/index",
-      "next": "firewall-and-quality-of-service/firewall/layer7/index"
-    },
     "firewall-and-quality-of-service/firewall/layer7": {
       "previous": "firewall-and-quality-of-service/firewall/filter/index",
       "next": "firewall-and-quality-of-service/firewall/mangle/index"
     },
+    "firewall-and-quality-of-service/firewall/filter": {
+      "previous": "firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions/index",
+      "next": "firewall-and-quality-of-service/firewall/layer7/index"
+    },
     "firewall-and-quality-of-service/firewall/mangle": {
       "previous": "firewall-and-quality-of-service/firewall/layer7/index",
       "next": "firewall-and-quality-of-service/firewall/nat/index"
-    },
-    "firewall-and-quality-of-service/firewall": {
-      "previous": "firewall-and-quality-of-service/index",
-      "next": "firewall-and-quality-of-service/firewall/address-lists/index"
     },
     "firewall-and-quality-of-service/firewall/nat": {
       "previous": "firewall-and-quality-of-service/firewall/mangle/index",
@@ -4582,9 +4578,17 @@
       "previous": "firewall-and-quality-of-service/queues/queue-types/pfifo-bfifo/index",
       "next": "firewall-and-quality-of-service/nat-pmp/index"
     },
+    "firewall-and-quality-of-service/firewall": {
+      "previous": "firewall-and-quality-of-service/index",
+      "next": "firewall-and-quality-of-service/firewall/address-lists/index"
+    },
     "firewall-and-quality-of-service/nat-pmp": {
       "previous": "firewall-and-quality-of-service/kid-control/index",
       "next": "firewall-and-quality-of-service/upnp/index"
+    },
+    "firewall-and-quality-of-service/packet-flow-in-routeros": {
+      "previous": "firewall-and-quality-of-service/firewall/nat/index",
+      "next": "firewall-and-quality-of-service/connection-tracking/index"
     },
     "firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket": {
       "previous": "firewall-and-quality-of-service/queues/index",
@@ -4594,17 +4598,13 @@
       "previous": "firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/index",
       "next": "firewall-and-quality-of-service/queues/queue-burst/index"
     },
-    "firewall-and-quality-of-service/packet-flow-in-routeros": {
-      "previous": "firewall-and-quality-of-service/firewall/nat/index",
-      "next": "firewall-and-quality-of-service/connection-tracking/index"
+    "firewall-and-quality-of-service/queues/queue-burst": {
+      "previous": "firewall-and-quality-of-service/queues/pcq-example/index",
+      "next": "firewall-and-quality-of-service/queues/queue-size/index"
     },
     "firewall-and-quality-of-service/queues/queue-size": {
       "previous": "firewall-and-quality-of-service/queues/queue-burst/index",
       "next": "firewall-and-quality-of-service/queues/queue-types/index"
-    },
-    "firewall-and-quality-of-service/queues/queue-burst": {
-      "previous": "firewall-and-quality-of-service/queues/pcq-example/index",
-      "next": "firewall-and-quality-of-service/queues/queue-size/index"
     },
     "firewall-and-quality-of-service/queues/queue-types/cake": {
       "previous": "firewall-and-quality-of-service/queues/queue-types/index",
@@ -4618,13 +4618,13 @@
       "previous": "firewall-and-quality-of-service/queues/queue-size/index",
       "next": "firewall-and-quality-of-service/queues/queue-types/cake/index"
     },
-    "firewall-and-quality-of-service/upnp": {
-      "previous": "firewall-and-quality-of-service/nat-pmp/index",
-      "next": "firewall-and-quality-of-service/user-guides/index"
-    },
     "firewall-and-quality-of-service/queues": {
       "previous": "firewall-and-quality-of-service/connection-tracking/index",
       "next": "firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/index"
+    },
+    "firewall-and-quality-of-service/upnp": {
+      "previous": "firewall-and-quality-of-service/nat-pmp/index",
+      "next": "firewall-and-quality-of-service/user-guides/index"
     },
     "firewall-and-quality-of-service/user-guides/bruteforce-prevention": {
       "previous": "firewall-and-quality-of-service/user-guides/index",
@@ -4674,25 +4674,25 @@
       "previous": "getting-started/configuration-management/list-of-menus-with-sensitive-parameters/index",
       "next": "getting-started/routeros-licensing/index"
     },
-    "getting-started/configuration-management": {
-      "previous": "getting-started/installation-and-upgrade/routerboot/index",
-      "next": "getting-started/configuration-management/backup/index"
-    },
     "getting-started/first-time-configuration": {
       "previous": "getting-started/index",
       "next": "getting-started/manual-network-setup/index"
+    },
+    "getting-started/configuration-management": {
+      "previous": "getting-started/installation-and-upgrade/routerboot/index",
+      "next": "getting-started/configuration-management/backup/index"
     },
     "getting-started/installation-and-upgrade/install/chr-installation/aws": {
       "previous": "getting-started/installation-and-upgrade/install/chr-installation/index",
       "next": "getting-started/installation-and-upgrade/install/chr-installation/esxi/index"
     },
-    "getting-started/installation-and-upgrade/install/chr-installation/hetzner": {
-      "previous": "getting-started/installation-and-upgrade/install/chr-installation/esxi/index",
-      "next": "getting-started/installation-and-upgrade/install/chr-installation/hyperv/index"
-    },
     "getting-started/installation-and-upgrade/install/chr-installation/esxi": {
       "previous": "getting-started/installation-and-upgrade/install/chr-installation/aws/index",
       "next": "getting-started/installation-and-upgrade/install/chr-installation/hetzner/index"
+    },
+    "getting-started/installation-and-upgrade/install/chr-installation/hetzner": {
+      "previous": "getting-started/installation-and-upgrade/install/chr-installation/esxi/index",
+      "next": "getting-started/installation-and-upgrade/install/chr-installation/hyperv/index"
     },
     "getting-started/installation-and-upgrade/install/chr-installation/hyperv": {
       "previous": "getting-started/installation-and-upgrade/install/chr-installation/hetzner/index",
@@ -4702,13 +4702,13 @@
       "previous": "getting-started/installation-and-upgrade/install/chr-installation/hyperv/index",
       "next": "getting-started/installation-and-upgrade/install/chr-installation/troubleshooting/index"
     },
-    "getting-started/installation-and-upgrade/install/chr-installation/troubleshooting": {
-      "previous": "getting-started/installation-and-upgrade/install/chr-installation/proxmox/index",
-      "next": "getting-started/installation-and-upgrade/install/chr-installation/virtualbox/index"
-    },
     "getting-started/installation-and-upgrade/install/chr-installation/virtualbox": {
       "previous": "getting-started/installation-and-upgrade/install/chr-installation/troubleshooting/index",
       "next": "getting-started/installation-and-upgrade/install/chr-installation/vultr/index"
+    },
+    "getting-started/installation-and-upgrade/install/chr-installation/troubleshooting": {
+      "previous": "getting-started/installation-and-upgrade/install/chr-installation/proxmox/index",
+      "next": "getting-started/installation-and-upgrade/install/chr-installation/virtualbox/index"
     },
     "getting-started/installation-and-upgrade/install/chr-installation/vultr": {
       "previous": "getting-started/installation-and-upgrade/install/chr-installation/virtualbox/index",
@@ -4806,13 +4806,13 @@
       "previous": "getting-started/upgrading-to-v7/index",
       "next": "management-tools/index"
     },
-    "getting-started": {
-      "previous": "introduction/index",
-      "next": "getting-started/first-time-configuration/index"
-    },
     "getting-started/upgrading-to-v7": {
       "previous": "getting-started/software-specifications/feature-support-based-on-architecture/index",
       "next": "getting-started/supout-rif/index"
+    },
+    "getting-started": {
+      "previous": "introduction/index",
+      "next": "getting-started/first-time-configuration/index"
     },
     "hardware/disks/smart": {
       "previous": "hardware/disks/index",
@@ -4874,13 +4874,13 @@
       "previous": "diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch/index",
       "next": "hardware/disks/index"
     },
-    "high-availability-solutions/bonding": {
-      "previous": "high-availability-solutions/index",
-      "next": "high-availability-solutions/load-balancing/index"
-    },
     "high-availability-solutions/load-balancing/failover-wan-backup": {
       "previous": "high-availability-solutions/load-balancing/index",
       "next": "high-availability-solutions/load-balancing/per-connection-classifier/index"
+    },
+    "high-availability-solutions/bonding": {
+      "previous": "high-availability-solutions/index",
+      "next": "high-availability-solutions/load-balancing/index"
     },
     "high-availability-solutions/load-balancing/per-connection-classifier": {
       "previous": "high-availability-solutions/load-balancing/failover-wan-backup/index",
@@ -4926,13 +4926,13 @@
       "previous": "internet-of-things/bluetooth/index",
       "next": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices/index"
     },
-    "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices": {
-      "previous": "internet-of-things/bluetooth/mikrotik-beacon-manager/index",
-      "next": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices/index"
-    },
     "internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard": {
       "previous": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats/index",
       "next": "internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s/index"
+    },
+    "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices": {
+      "previous": "internet-of-things/bluetooth/mikrotik-beacon-manager/index",
+      "next": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices/index"
     },
     "internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s": {
       "previous": "internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard/index",
@@ -4990,10 +4990,6 @@
       "previous": "internet-of-things/lora/user-guides/step-by-step-installation/index",
       "next": "internet-of-things/modbus/index"
     },
-    "internet-of-things/lora/user-guides": {
-      "previous": "internet-of-things/lora/general-properties/index",
-      "next": "internet-of-things/lora/user-guides/aws-lorawan-configuration/index"
-    },
     "internet-of-things/lora": {
       "previous": "internet-of-things/gpio/using-gpio-as-pulse-input-from-meter/index",
       "next": "internet-of-things/lora/general-properties/index"
@@ -5009,6 +5005,10 @@
     "internet-of-things/mqtt/mqtt-and-thingsboard-configuration": {
       "previous": "internet-of-things/mqtt/kaa-iot-setup/index",
       "next": "internet-of-things/wiliot/index"
+    },
+    "internet-of-things/lora/user-guides": {
+      "previous": "internet-of-things/lora/general-properties/index",
+      "next": "internet-of-things/lora/user-guides/aws-lorawan-configuration/index"
     },
     "internet-of-things/mqtt": {
       "previous": "internet-of-things/modbus/index",
@@ -5062,13 +5062,13 @@
       "previous": "management-tools/console/index",
       "next": "management-tools/ssh/index"
     },
-    "management-tools/ssh": {
-      "previous": "management-tools/serial-console/index",
-      "next": "management-tools/quick-set/index"
-    },
     "management-tools/tr-069": {
       "previous": "management-tools/mac-server/index",
       "next": "management-tools/dude/index"
+    },
+    "management-tools/ssh": {
+      "previous": "management-tools/serial-console/index",
+      "next": "management-tools/quick-set/index"
     },
     "management-tools/webfig": {
       "previous": "management-tools/index",
@@ -5078,6 +5078,10 @@
       "previous": "management-tools/winbox/index",
       "next": "management-tools/mikrotik-mobile-app/index"
     },
+    "management-tools/winbox": {
+      "previous": "management-tools/webfig/index",
+      "next": "management-tools/winbox-legacy/index"
+    },
     "management-tools": {
       "previous": "getting-started/supout-rif/index",
       "next": "management-tools/webfig/index"
@@ -5085,10 +5089,6 @@
     "mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization": {
       "previous": "mobile-networking/bg77-modem-at-commands/index",
       "next": "mobile-networking/dual-sim-application/index"
-    },
-    "mobile-networking/bg77-modem-at-commands": {
-      "previous": "mobile-networking/ppp/index",
-      "next": "mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization/index"
     },
     "mobile-networking/dual-sim-application": {
       "previous": "mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization/index",
@@ -5098,9 +5098,9 @@
       "previous": "mobile-networking/gps/index",
       "next": "mobile-networking/gps/gps-tracking-using-mqtt-and-thingsboard/index"
     },
-    "management-tools/winbox": {
-      "previous": "management-tools/webfig/index",
-      "next": "management-tools/winbox-legacy/index"
+    "mobile-networking/bg77-modem-at-commands": {
+      "previous": "mobile-networking/ppp/index",
+      "next": "mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization/index"
     },
     "mobile-networking/gps/gps-tracking-using-mqtt-and-thingsboard": {
       "previous": "mobile-networking/gps/gps-tracking-using-http-post/index",
@@ -5118,13 +5118,13 @@
       "previous": "mobile-networking/gps/gps-tracking-using-mqtt-and-thingsboard/index",
       "next": "mobile-networking/sms/index"
     },
-    "mobile-networking/ppp": {
-      "previous": "mobile-networking/sms/index",
-      "next": "mobile-networking/bg77-modem-at-commands/index"
-    },
     "mobile-networking/sms": {
       "previous": "mobile-networking/mikrotik-connectivity/index",
       "next": "mobile-networking/ppp/index"
+    },
+    "mobile-networking/ppp": {
+      "previous": "mobile-networking/sms/index",
+      "next": "mobile-networking/bg77-modem-at-commands/index"
     },
     "mobile-networking": {
       "previous": "wireless/user-guides/wireless-station-modes/index",
@@ -5194,41 +5194,41 @@
       "previous": "network-management/openflow/index",
       "next": "network-management/proxy/web-proxy/index"
     },
-    "network-management/socks/socksify": {
-      "previous": "network-management/socks/index",
-      "next": "user-guides/routing-and-networking-protocols/index"
-    },
     "network-management/socks": {
       "previous": "network-management/proxy/reverse-proxy/index",
       "next": "network-management/socks/socksify/index"
+    },
+    "network-management/socks/socksify": {
+      "previous": "network-management/socks/index",
+      "next": "user-guides/routing-and-networking-protocols/index"
     },
     "network-management": {
       "previous": "bridging-and-switching/user-guides/wmm-and-vlan-priority/index",
       "next": "network-management/cloud/index"
     },
-    "storage/btrfs/raid": {
-      "previous": "storage/btrfs/maintenance/index",
-      "next": "storage/btrfs/snapshots/index"
+    "storage/btrfs/maintenance": {
+      "previous": "storage/btrfs/index",
+      "next": "storage/btrfs/raid/index"
     },
     "storage/btrfs/snapshots": {
       "previous": "storage/btrfs/raid/index",
       "next": "storage/dlna/index"
     },
-    "storage/btrfs/maintenance": {
-      "previous": "storage/btrfs/index",
-      "next": "storage/btrfs/raid/index"
+    "storage/btrfs/raid": {
+      "previous": "storage/btrfs/maintenance/index",
+      "next": "storage/btrfs/snapshots/index"
     },
     "storage/btrfs": {
       "previous": "storage/index",
       "next": "storage/btrfs/maintenance/index"
     },
-    "storage/dlna": {
-      "previous": "storage/btrfs/snapshots/index",
-      "next": "storage/encrypted-storage/index"
-    },
     "storage/encrypted-storage": {
       "previous": "storage/dlna/index",
       "next": "storage/iscsi/index"
+    },
+    "storage/dlna": {
+      "previous": "storage/btrfs/snapshots/index",
+      "next": "storage/encrypted-storage/index"
     },
     "storage/iscsi": {
       "previous": "storage/encrypted-storage/index",
@@ -5314,13 +5314,13 @@
       "previous": "system-information-and-utilities/ip-packing/index",
       "next": "system-information-and-utilities/note/index"
     },
-    "system-information-and-utilities/note": {
-      "previous": "system-information-and-utilities/neighbor-discovery/index",
-      "next": "system-information-and-utilities/ntp/index"
-    },
     "system-information-and-utilities/ntp": {
       "previous": "system-information-and-utilities/note/index",
       "next": "system-information-and-utilities/partitions/index"
+    },
+    "system-information-and-utilities/note": {
+      "previous": "system-information-and-utilities/neighbor-discovery/index",
+      "next": "system-information-and-utilities/ntp/index"
     },
     "system-information-and-utilities/partitions": {
       "previous": "system-information-and-utilities/ntp/index",
@@ -5378,13 +5378,13 @@
       "previous": "user-guides/routing-and-networking-protocols/mpls/traffic-eng/index",
       "next": "user-guides/routing-and-networking-protocols/mpls/vpls/control-word/index"
     },
-    "user-guides/routing-and-networking-protocols/mpls": {
-      "previous": "user-guides/routing-and-networking-protocols/unicast/rpki/index",
-      "next": "user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing/index"
-    },
     "user-guides/routing-and-networking-protocols/multicast/group-management-protocol": {
       "previous": "user-guides/routing-and-networking-protocols/multicast/index",
       "next": "user-guides/routing-and-networking-protocols/multicast/igmp-proxy/index"
+    },
+    "user-guides/routing-and-networking-protocols/mpls": {
+      "previous": "user-guides/routing-and-networking-protocols/unicast/rpki/index",
+      "next": "user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing/index"
     },
     "user-guides/routing-and-networking-protocols/multicast/igmp-proxy": {
       "previous": "user-guides/routing-and-networking-protocols/multicast/group-management-protocol/index",
@@ -5422,13 +5422,13 @@
       "previous": "user-guides/routing-and-networking-protocols/unicast/index",
       "next": "user-guides/routing-and-networking-protocols/unicast/bgp/index"
     },
-    "user-guides/routing-and-networking-protocols/unicast/bgp/faq": {
-      "previous": "user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention/index",
-      "next": "user-guides/routing-and-networking-protocols/unicast/evpn/index"
-    },
     "user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection": {
       "previous": "user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/index",
       "next": "user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention/index"
+    },
+    "user-guides/routing-and-networking-protocols/unicast/bgp/faq": {
+      "previous": "user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention/index",
+      "next": "user-guides/routing-and-networking-protocols/unicast/evpn/index"
     },
     "user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions": {
       "previous": "user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/index",
@@ -5502,13 +5502,13 @@
       "previous": "virtual-private-networks/index",
       "next": "virtual-private-networks/eoip/index"
     },
-    "virtual-private-networks/gre": {
-      "previous": "virtual-private-networks/eoip/index",
-      "next": "virtual-private-networks/ipip/index"
-    },
     "virtual-private-networks/eoip": {
       "previous": "virtual-private-networks/6to4/index",
       "next": "virtual-private-networks/gre/index"
+    },
+    "virtual-private-networks/gre": {
+      "previous": "virtual-private-networks/eoip/index",
+      "next": "virtual-private-networks/ipip/index"
     },
     "virtual-private-networks/ipip": {
       "previous": "virtual-private-networks/gre/index",
@@ -5574,37 +5574,33 @@
       "previous": "wired-connections/index",
       "next": "wired-connections/mikrotik-wired-interface-compatibility/index"
     },
-    "wired-connections": {
-      "previous": "hardware/usb-features/index",
-      "next": "wired-connections/ethernet/index"
-    },
     "wired-connections/pwr-line": {
       "previous": "wired-connections/mikrotik-wired-interface-compatibility/index",
       "next": "wireless/index"
-    },
-    "wireless/abgn/capsman/ap-controller-capsman": {
-      "previous": "wireless/abgn/capsman/index",
-      "next": "wireless/abgn/capsman/capsman-with-vlans/index"
     },
     "wired-connections/mikrotik-wired-interface-compatibility": {
       "previous": "wired-connections/ethernet/index",
       "next": "wired-connections/pwr-line/index"
     },
+    "wired-connections": {
+      "previous": "hardware/usb-features/index",
+      "next": "wired-connections/ethernet/index"
+    },
+    "wireless/abgn/capsman/ap-controller-capsman": {
+      "previous": "wireless/abgn/capsman/index",
+      "next": "wireless/abgn/capsman/capsman-with-vlans/index"
+    },
     "wireless/abgn/capsman/capsman-with-vlans": {
       "previous": "wireless/abgn/capsman/ap-controller-capsman/index",
       "next": "wireless/abgn/hwmpplus-mesh/index"
-    },
-    "wireless/abgn/capsman": {
-      "previous": "wireless/abgn/index",
-      "next": "wireless/abgn/capsman/ap-controller-capsman/index"
     },
     "wireless/abgn/hwmpplus-mesh": {
       "previous": "wireless/abgn/capsman/capsman-with-vlans/index",
       "next": "wireless/abgn/interworking-profiles/index"
     },
-    "wireless/abgn/interworking-profiles": {
-      "previous": "wireless/abgn/hwmpplus-mesh/index",
-      "next": "wireless/abgn/nv2/index"
+    "wireless/abgn/capsman": {
+      "previous": "wireless/abgn/index",
+      "next": "wireless/abgn/capsman/ap-controller-capsman/index"
     },
     "wireless/abgn/nv2": {
       "previous": "wireless/abgn/interworking-profiles/index",
@@ -5622,6 +5618,14 @@
       "previous": "wireless/abgn/wireless-interface/index",
       "next": "wireless/w60g/index"
     },
+    "wireless/abgn/wireless-interface": {
+      "previous": "wireless/abgn/vlans-on-wireless/index",
+      "next": "wireless/abgn/wireless-troubleshooting/index"
+    },
+    "wireless/abgn/interworking-profiles": {
+      "previous": "wireless/abgn/hwmpplus-mesh/index",
+      "next": "wireless/abgn/nv2/index"
+    },
     "wireless/abgn": {
       "previous": "wireless/wifi-ac/index",
       "next": "wireless/abgn/capsman/index"
@@ -5638,10 +5642,6 @@
       "previous": "wireless/w60g/ptp-gui-example/index",
       "next": "wireless/user-guides/enterprise-wireless-security-user/index"
     },
-    "wireless/abgn/wireless-interface": {
-      "previous": "wireless/abgn/vlans-on-wireless/index",
-      "next": "wireless/abgn/wireless-troubleshooting/index"
-    },
     "wireless/w60g/distance-guide": {
       "previous": "wireless/w60g/index",
       "next": "wireless/w60g/fail-over-ptmp-cli-example/index"
@@ -5650,13 +5650,13 @@
       "previous": "wireless/w60g/distance-guide/index",
       "next": "wireless/w60g/fail-over-ptp-cli-example/index"
     },
-    "wireless/w60g/fail-over-ptp-cli-example": {
-      "previous": "wireless/w60g/fail-over-ptmp-cli-example/index",
-      "next": "wireless/w60g/fail-over-ptp-gui-example/index"
-    },
     "wireless/w60g/fail-over-ptp-gui-example": {
       "previous": "wireless/w60g/fail-over-ptp-cli-example/index",
       "next": "wireless/w60g/ptp-cli-example/index"
+    },
+    "wireless/w60g/fail-over-ptp-cli-example": {
+      "previous": "wireless/w60g/fail-over-ptmp-cli-example/index",
+      "next": "wireless/w60g/fail-over-ptp-gui-example/index"
     },
     "wireless/w60g/ptp-cli-example": {
       "previous": "wireless/w60g/fail-over-ptp-gui-example/index",
@@ -5674,10 +5674,6 @@
       "previous": "wireless/wifi/index",
       "next": "wireless/wifi/configuring-outdoor-cpe-to-ap-links/index"
     },
-    "wireless/wifi/configuring-repeater": {
-      "previous": "wireless/wifi/configuring-outdoor-cpe-to-ap-links/index",
-      "next": "wireless/wifi/configuring-standalone-access-point/index"
-    },
     "wireless/wifi/configuring-outdoor-cpe-to-ap-links": {
       "previous": "wireless/wifi/capsman/index",
       "next": "wireless/wifi/configuring-repeater/index"
@@ -5685,6 +5681,10 @@
     "wireless/wifi/configuring-standalone-access-point": {
       "previous": "wireless/wifi/configuring-repeater/index",
       "next": "wireless/wifi/interworking-for-wifi6/index"
+    },
+    "wireless/wifi/configuring-repeater": {
+      "previous": "wireless/wifi/configuring-outdoor-cpe-to-ap-links/index",
+      "next": "wireless/wifi/configuring-standalone-access-point/index"
     },
     "wireless/wifi/interworking-for-wifi6": {
       "previous": "wireless/wifi/configuring-standalone-access-point/index",
@@ -5722,7 +5722,6 @@
     "authentication-authorization-accounting/certificates/index": "Certificates",
     "authentication-authorization-accounting/dot1x/index": "Dot1X",
     "authentication-authorization-accounting/hotspot-captive-portal/index": "HotSpot - Captive portal",
-    "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/index": "Hotspot customisation",
     "authentication-authorization-accounting/ppp-aaa/index": "PPP AAA",
     "authentication-authorization-accounting/radius/index": "RADIUS",
     "authentication-authorization-accounting/user-manager/index": "User Manager",
@@ -5733,6 +5732,7 @@
     "containers/index": "Containers",
     "developer-guides/index": "Developer Guides",
     "cli-reference/index": "CLI Reference",
+    "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/index": "Hotspot customisation",
     "bridging-and-switching/marvell-prestera-switch-chip-features/index": "Marvell Prestera switch chip features",
     "bridging-and-switching/l3-hardware-offloading/index": "L3 Hardware Offloading",
     "bridging-and-switching/quality-of-service/index": "Quality of Service",
@@ -6936,10 +6936,10 @@
     "hardware/usb-features/index": "USB Features",
     "high-availability-solutions/bonding/index": "Bonding",
     "high-availability-solutions/load-balancing/index": "Load Balancing",
-    "high-availability-solutions/multi-chassis-link-aggregation-group/index": "Multi-chassis Link Aggregation Group",
-    "high-availability-solutions/vrrp/index": "VRRP",
     "high-availability-solutions/load-balancing/failover-wan-backup/index": "Failover (WAN Backup)",
     "high-availability-solutions/load-balancing/per-connection-classifier/index": "Per connection classifier",
+    "high-availability-solutions/multi-chassis-link-aggregation-group/index": "Multi-chassis Link Aggregation Group",
+    "high-availability-solutions/vrrp/index": "VRRP",
     "high-availability-solutions/user-guides/bonding-examples/index": "Bonding Examples",
     "high-availability-solutions/user-guides/vrrp-configuration-examples/index": "VRRP Configuration Examples",
     "internet-of-things/bluetooth/index": "Bluetooth",

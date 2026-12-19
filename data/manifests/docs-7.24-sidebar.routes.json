@@ -3740,21 +3740,6 @@
     "id": "cli-reference/lcd/interface/index"
   },
   {
-    "href": "/docs/7.24/cli-reference/lcd/interface/default-wireless/",
-    "label": "default-wireless",
-    "id": "cli-reference/lcd/interface/default-wireless/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/lcd/interface/display/",
-    "label": "display",
-    "id": "cli-reference/lcd/interface/display/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/lcd/interface/pages/",
-    "label": "pages",
-    "id": "cli-reference/lcd/interface/pages/index"
-  },
-  {
     "href": "/docs/7.24/cli-reference/lcd/pin/",
     "label": "pin",
     "id": "cli-reference/lcd/pin/index"
@@ -3778,6 +3763,21 @@
     "href": "/docs/7.24/cli-reference/lcd/take-screenshot/",
     "label": "take-screenshot",
     "id": "cli-reference/lcd/take-screenshot/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/lcd/interface/default-wireless/",
+    "label": "default-wireless",
+    "id": "cli-reference/lcd/interface/default-wireless/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/lcd/interface/display/",
+    "label": "display",
+    "id": "cli-reference/lcd/interface/display/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/lcd/interface/pages/",
+    "label": "pages",
+    "id": "cli-reference/lcd/interface/pages/index"
   },
   {
     "href": "/docs/7.24/cli-reference/mpls/forwarding-table/",
@@ -4020,11 +4020,6 @@
     "id": "cli-reference/radius/reset-counters/index"
   },
   {
-    "href": "/docs/7.24/cli-reference/root/terminal/",
-    "label": "terminal",
-    "id": "cli-reference/root/terminal/index"
-  },
-  {
     "href": "/docs/7.24/cli-reference/routing/bfd/authentication/",
     "label": "authentication",
     "id": "cli-reference/routing/bfd/authentication/index"
@@ -4103,6 +4098,11 @@
     "href": "/docs/7.24/cli-reference/routing/table/",
     "label": "table",
     "id": "cli-reference/routing/table/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/root/terminal/",
+    "label": "terminal",
+    "id": "cli-reference/root/terminal/index"
   },
   {
     "href": "/docs/7.24/cli-reference/routing/bgp/advertisements/",
@@ -4885,6 +4885,16 @@
     "id": "cli-reference/system/resource/hardware/index"
   },
   {
+    "href": "/docs/7.24/cli-reference/system/resource/irq/",
+    "label": "irq",
+    "id": "cli-reference/system/resource/irq/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/system/resource/monitor/",
+    "label": "monitor",
+    "id": "cli-reference/system/resource/monitor/index"
+  },
+  {
     "href": "/docs/7.24/cli-reference/system/resource/hardware/authorize/",
     "label": "authorize",
     "id": "cli-reference/system/resource/hardware/authorize/index"
@@ -4898,16 +4908,6 @@
     "href": "/docs/7.24/cli-reference/system/resource/hardware/usb-settings/",
     "label": "usb-settings",
     "id": "cli-reference/system/resource/hardware/usb-settings/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/system/resource/irq/",
-    "label": "irq",
-    "id": "cli-reference/system/resource/irq/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/system/resource/monitor/",
-    "label": "monitor",
-    "id": "cli-reference/system/resource/monitor/index"
   },
   {
     "href": "/docs/7.24/cli-reference/system/resource/irq/rps/",
@@ -6770,26 +6770,6 @@
     "id": "user-guides/routing-and-networking-protocols/unicast/bgp/index"
   },
   {
-    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/",
-    "label": "Understanding BGP",
-    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/index"
-  },
-  {
-    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/",
-    "label": "Peering Sessions",
-    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/index"
-  },
-  {
-    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection/",
-    "label": "Nexthop Selection",
-    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection/index"
-  },
-  {
-    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/faq/",
-    "label": "FAQ",
-    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/faq/index"
-  },
-  {
     "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/evpn/",
     "label": "EVPN",
     "id": "user-guides/routing-and-networking-protocols/unicast/evpn/index"
@@ -6813,6 +6793,26 @@
     "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/rpki/",
     "label": "RPKI",
     "id": "user-guides/routing-and-networking-protocols/unicast/rpki/index"
+  },
+  {
+    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/",
+    "label": "Understanding BGP",
+    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/index"
+  },
+  {
+    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/",
+    "label": "Peering Sessions",
+    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/index"
+  },
+  {
+    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection/",
+    "label": "Nexthop Selection",
+    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection/index"
+  },
+  {
+    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/faq/",
+    "label": "FAQ",
+    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/faq/index"
   },
   {
     "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf/",

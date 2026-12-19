@@ -3,7 +3,7 @@ title: "Newsletter September 2026"
 date: 2026-09-30T00:00:00.000Z
 slug: /news135
 source: https://manual.mikrotik.com/blog/news135
-captured_at: '2026-12-18T09:10:22.246Z'
+captured_at: '2026-12-19T07:24:34.319Z'
 tags:
   - label: "Newsletter"
     permalink: newsletter

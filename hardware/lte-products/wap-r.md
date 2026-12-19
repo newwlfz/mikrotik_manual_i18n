@@ -2,7 +2,7 @@
 title: "wAP R"
 slug: /wap-r
 source: https://manual.mikrotik.com/hardware/wap-r
-captured_at: '2026-12-18T09:09:40.895Z'
+captured_at: '2026-12-19T07:23:51.591Z'
 ---
 
 ![wAP R](/img/1689ad1423778ed4.jpg)

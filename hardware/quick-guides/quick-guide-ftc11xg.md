@@ -2,7 +2,7 @@
 title: "Quick Guide - FTC11XG"
 slug: /quick-guide-ftc11xg
 source: https://manual.mikrotik.com/hardware/quick-guide-ftc11xg
-captured_at: '2026-12-18T09:09:40.895Z'
+captured_at: '2026-12-19T07:23:51.591Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-ftc11xg-9e66ad358e9408ada76d6545351c7944.pdf" target="_blank" rel="noopener">PDF file</a>.
