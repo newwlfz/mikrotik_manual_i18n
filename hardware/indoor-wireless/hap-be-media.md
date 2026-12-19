@@ -2,7 +2,7 @@
 title: "hAP be³ Media"
 slug: /hap-be-media
 source: https://manual.mikrotik.com/hardware/hap-be-media
-captured_at: '2026-12-19T07:23:51.591Z'
+captured_at: '2026-12-19T08:53:52.812Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/hap-be-media-6d555745f34c10733e4db2ef087edf24.pdf" target="_blank" rel="noopener">PDF file</a>.

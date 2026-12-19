@@ -2900,6 +2900,11 @@
     "id": "cli-reference/ip/cloud/back-to-home-file/index"
   },
   {
+    "href": "/docs/7.24/cli-reference/ip/cloud/back-to-home-file/settings/",
+    "label": "settings",
+    "id": "cli-reference/ip/cloud/back-to-home-file/settings/index"
+  },
+  {
     "href": "/docs/7.24/cli-reference/ip/cloud/back-to-home-user/",
     "label": "back-to-home-user",
     "id": "cli-reference/ip/cloud/back-to-home-user/index"
@@ -2908,11 +2913,6 @@
     "href": "/docs/7.24/cli-reference/ip/cloud/force-update/",
     "label": "force-update",
     "id": "cli-reference/ip/cloud/force-update/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/ip/cloud/back-to-home-file/settings/",
-    "label": "settings",
-    "id": "cli-reference/ip/cloud/back-to-home-file/settings/index"
   },
   {
     "href": "/docs/7.24/cli-reference/ip/cloud/back-to-home-user/show-client-config/",
@@ -4020,6 +4020,11 @@
     "id": "cli-reference/radius/reset-counters/index"
   },
   {
+    "href": "/docs/7.24/cli-reference/root/terminal/",
+    "label": "terminal",
+    "id": "cli-reference/root/terminal/index"
+  },
+  {
     "href": "/docs/7.24/cli-reference/routing/bfd/authentication/",
     "label": "authentication",
     "id": "cli-reference/routing/bfd/authentication/index"
@@ -4098,11 +4103,6 @@
     "href": "/docs/7.24/cli-reference/routing/table/",
     "label": "table",
     "id": "cli-reference/routing/table/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/root/terminal/",
-    "label": "terminal",
-    "id": "cli-reference/root/terminal/index"
   },
   {
     "href": "/docs/7.24/cli-reference/routing/bgp/advertisements/",
@@ -4885,16 +4885,6 @@
     "id": "cli-reference/system/resource/hardware/index"
   },
   {
-    "href": "/docs/7.24/cli-reference/system/resource/irq/",
-    "label": "irq",
-    "id": "cli-reference/system/resource/irq/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/system/resource/monitor/",
-    "label": "monitor",
-    "id": "cli-reference/system/resource/monitor/index"
-  },
-  {
     "href": "/docs/7.24/cli-reference/system/resource/hardware/authorize/",
     "label": "authorize",
     "id": "cli-reference/system/resource/hardware/authorize/index"
@@ -4908,6 +4898,16 @@
     "href": "/docs/7.24/cli-reference/system/resource/hardware/usb-settings/",
     "label": "usb-settings",
     "id": "cli-reference/system/resource/hardware/usb-settings/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/system/resource/irq/",
+    "label": "irq",
+    "id": "cli-reference/system/resource/irq/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/system/resource/monitor/",
+    "label": "monitor",
+    "id": "cli-reference/system/resource/monitor/index"
   },
   {
     "href": "/docs/7.24/cli-reference/system/resource/irq/rps/",

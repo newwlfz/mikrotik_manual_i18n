@@ -2,7 +2,7 @@
 title: "Chateau LTE7 ax"
 slug: /chateau-lte7-ax
 source: https://manual.mikrotik.com/hardware/chateau-lte7-ax
-captured_at: '2026-12-19T07:23:51.591Z'
+captured_at: '2026-12-19T08:53:52.812Z'
 ---
 
 ![Chateau LTE7 ax](/img/c33b66ea1ab7cfd4.jpg)

@@ -2,7 +2,7 @@
 title: "CRS112-8P-4S-IN"
 slug: /crs112-8p-4s-in
 source: https://manual.mikrotik.com/hardware/crs112-8p-4s-in
-captured_at: '2026-12-19T07:23:51.591Z'
+captured_at: '2026-12-19T08:53:52.812Z'
 ---
 
 ![CRS112-8P-4S-IN](/img/78b019d8a11164d7.jpg)

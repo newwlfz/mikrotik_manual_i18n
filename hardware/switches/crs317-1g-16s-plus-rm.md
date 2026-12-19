@@ -2,7 +2,7 @@
 title: "CRS317-1G-16S+RM"
 slug: /crs317-1g-16s-plus-rm
 source: https://manual.mikrotik.com/hardware/crs317-1g-16s-plus-rm
-captured_at: '2026-12-19T07:23:51.591Z'
+captured_at: '2026-12-19T08:53:52.812Z'
 ---
 
 ![CRS317-1G-16S+RM](/img/84737252c152a168.jpg)

@@ -2,7 +2,7 @@
 title: "netPower 15FR"
 slug: /netpower-15fr
 source: https://manual.mikrotik.com/hardware/netpower-15fr
-captured_at: '2026-12-19T07:23:51.591Z'
+captured_at: '2026-12-19T08:53:52.812Z'
 ---
 
 ![netPower 15FR](/img/03a37f2706750d4a.jpg)

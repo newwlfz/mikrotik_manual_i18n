@@ -2,7 +2,7 @@
 title: "hEX refresh"
 slug: /hex-refresh
 source: https://manual.mikrotik.com/hardware/hex-refresh
-captured_at: '2026-12-19T07:23:51.591Z'
+captured_at: '2026-12-19T08:53:52.812Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/hex-refresh-3278fe73169cfa45fcf76cf226a46b8b.pdf" target="_blank" rel="noopener">PDF file</a>.

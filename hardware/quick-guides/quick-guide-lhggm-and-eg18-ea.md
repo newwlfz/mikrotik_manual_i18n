@@ -2,7 +2,7 @@
 title: "Quick Guide - LHGGM&EG18-EA"
 slug: /quick-guide-lhggm-and-eg18-ea
 source: https://manual.mikrotik.com/hardware/quick-guide-lhggm-and-eg18-ea
-captured_at: '2026-12-19T07:23:51.591Z'
+captured_at: '2026-12-19T08:53:52.812Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-lhggm-and-eg18-ea-fe95f3e07116e5426ab5afcb27312088.pdf" target="_blank" rel="noopener">PDF file</a>.

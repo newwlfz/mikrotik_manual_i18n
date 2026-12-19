@@ -2,7 +2,7 @@
 title: "Quick Guide - mANTBox 2 12s"
 slug: /quick-guide-mantbox-2-12s
 source: https://manual.mikrotik.com/hardware/quick-guide-mantbox-2-12s
-captured_at: '2026-12-19T07:23:51.591Z'
+captured_at: '2026-12-19T08:53:52.812Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-mantbox-2-12s-29d2b8dddf90a4911c1c57aa5d7010ca.pdf" target="_blank" rel="noopener">PDF file</a>.

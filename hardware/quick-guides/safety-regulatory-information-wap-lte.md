@@ -2,7 +2,7 @@
 title: "Safety and regulatory information - wAP LTE kit"
 slug: /safety-regulatory-information-wap-lte
 source: https://manual.mikrotik.com/hardware/safety-regulatory-information-wap-lte
-captured_at: '2026-12-19T07:23:51.591Z'
+captured_at: '2026-12-19T08:53:52.812Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/safety-regulatory-information-wap-lte-6c02994915e0aac361e624bb042862e9.pdf" target="_blank" rel="noopener">PDF file</a>.
