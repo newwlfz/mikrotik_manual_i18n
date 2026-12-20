@@ -1660,6 +1660,14 @@ export function isParameterTable(text, {names = []} = {}) {
       // the planner skipped it as deliberately English.
       const visible = stripHtmlMarkup(cell).trim();
       const hadMarkup = visible !== cell;
+      // A cell with no markup keeps the historical test byte for byte. The
+      // HTML-aware analysis below exists to see *through* markup, not to
+      // re-classify plain Markdown (a model list like `**RB SXT series**` is
+      // still notation even though `series` is an ordinary word).
+      if (!hadMarkup && isNotationToken(cell)) {
+        notationCells += 1;
+        continue;
+      }
       if (isNotationText(visible)) {
         notationCells += 1;
         continue;
