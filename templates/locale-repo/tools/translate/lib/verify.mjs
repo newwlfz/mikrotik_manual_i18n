@@ -36,6 +36,7 @@ import {
   codeParagraphs,
   isTranslatableProse,
   matchesEnglishOnly,
+  tableRowsUntranslated,
 } from './blocks.mjs';
 import {
   intentionalSummary,
@@ -608,6 +609,14 @@ export function untranslatedBlocks(sourceBody, targetBody, options = {}) {
     const span = target[i];
     const block = span.text;
     if (span.code) continue;
+    // A table where only some rows were translated already carries Han
+    // characters, so every language test below skips it while English rows
+    // remain. The row-level test is the same one the planner uses; a parameter
+    // table is deliberately English and reports none.
+    if (tableRowsUntranslated(block, {names: policyNames(options.locale)}).length > 0) {
+      prose.push(block.trim().slice(0, 80));
+      continue;
+    }
     // `### Title {#id}` used to be skipped by the `#` guard below, so an
     // untouched English heading never reached the counter. Headings are a
     // separate unit: CLI-path headings are excluded by `isTranslatableHeading`.
@@ -1046,7 +1055,9 @@ export async function verify({compile = true, locale = DEFAULT_TARGET_LOCALE} = 
 
       // A whole-page exclusion is deliberately kept in English: the same
       // predicate also suppresses the prose/heading/admonition debt below.
-      const {prose, admonitions, fenced, untranslatedHeadings} = untranslatedBlocks(sourceBody, targetBody);
+      const {prose, admonitions, fenced, untranslatedHeadings} = untranslatedBlocks(sourceBody, targetBody, {
+        locale,
+      });
       stat.fencedAdmonitions.total += fenced.total;
       stat.fencedAdmonitions.untranslated += fenced.untranslated;
       const kept = (text) => {

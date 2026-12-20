@@ -81,6 +81,7 @@ import {
   isNotationOnly,
   needsIdentityRetry,
   retargetLinks,
+  tableRowsUntranslated,
 } from './lib/blocks.mjs';
 import {validateMdxDocument} from './lib/mdx-validation.mjs';
 import {assessTranslation} from './lib/assess-translation.mjs';
@@ -144,7 +145,9 @@ import {
   isFencedAdmonition,
   pendingSegments,
   planParts,
+  policyNames,
 } from './lib/units.mjs';
+import {repairTableWithModel} from './lib/table-repair.mjs';
 import {
   matchPolicyBlock,
   policyPrompt,
@@ -1434,6 +1437,33 @@ function alignMdxStructure(source, target) {
 }
 
 /**
+ * The one retry prompt after an identity answer.
+ *
+ * A prose table needs a table instruction: the paragraph wording made the
+ * model treat the whole table as one technical unit and answer with its
+ * input. The row-level repair in the batch loop is the fallback when this
+ * still does not translate a row.
+ */
+function identityRetryPrompt(locale, block) {
+  if (tableRowsUntranslated(block, {names: policyNames(locale)}).length > 0) {
+    return (
+      `Translate the prose in this Markdown table into ${targetLanguage(locale)}. ` +
+      'This is a documentation table, not a parameter table: translate every cell that carries ' +
+      'an English sentence or phrase, and keep parameter names, enum values, model names, ' +
+      'commands and identifiers in English. Keep every row, `|` separator, HTML/MDX tag, ' +
+      `attribute, link target and inline code span exactly as written. Output only the table:\n\n${block}`
+    );
+  }
+  return (
+    `Translate this documentation paragraph into ${targetLanguage(locale)}. ` +
+    'Keep only tool names, product names, commands, paths, code and other ' +
+    'technical identifiers in English; translate every ordinary English ' +
+    'sentence. Output only the translation:\n\n' +
+    block
+  );
+}
+
+/**
  * A cached (TM / model-memory) translation is only reusable when it can be
  * written as valid MDX. The memory keeps whatever the model produced once, so a
  * single bad answer would otherwise be replayed on every later batch; an
@@ -2206,7 +2236,14 @@ async function processItem(section, item, client0, state, modelMemory, commentMe
     // model memory) from paying for the same block again and never converging.
     // A block that carries prose is *not* notation: it is a failed translation,
     // reported by the caller and left pending, never locked.
-    if (normalize(text) === normalize(block) && !hasTranslatableProse(block)) {
+    // A mixed table is not notation either: it already carries Chinese, so
+    // `hasTranslatableProse` is false, but an identity answer must not lock
+    // away the English rows that are still left.
+    if (
+      normalize(text) === normalize(block) &&
+      !hasTranslatableProse(block) &&
+      tableRowsUntranslated(block, {names: policyNames(locale)}).length === 0
+    ) {
       run.lock(normalize(block));
     }
     body = item.parts.map((part) => part.value).join('');
@@ -2473,13 +2510,7 @@ async function processItem(section, item, client0, state, modelMemory, commentMe
           // reason is recorded after the assessment below, not here.
           if (needsIdentityRetry(block, kept, {plannableHeading})) {
             attempts += 1;
-            const retried = await client.chat(
-              `Translate this documentation paragraph into ${targetLanguage(locale)}. ` +
-                'Keep only tool names, product names, commands, paths, code and other ' +
-                'technical identifiers in English; translate every ordinary English ' +
-                'sentence. Output only the translation:\n\n' +
-                block,
-            );
+            const retried = await client.chat(identityRetryPrompt(locale, block));
             const retriedKept = keepFences(block, retried);
             if (normalize(retriedKept) !== normalize(block)) {
               kept = splitAdmonitions(block) ? restoreAdmonition(block, retriedKept) : retriedKept;
@@ -2505,6 +2536,29 @@ async function processItem(section, item, client0, state, modelMemory, commentMe
           }
           if (structure.unfixable) structure = {text: block, unfixable: true, repaired: false};
           kept = structure.text;
+
+          // A wide table is one block: `repairTableRows` puts every row the
+          // model broke back to English so the table still renders, but the
+          // block already carries Chinese and the verdict below would accept
+          // it. Retry those rows one at a time (bounded); a row that stays
+          // English keeps the block pending, because the planner now counts
+          // untranslated rows of a prose table.
+          let rowRepair = null;
+          if (tableRowsUntranslated(kept, {names: policyNames(locale)}).length > 0) {
+            rowRepair = await repairTableWithModel({
+              source: block,
+              target: kept,
+              chat: (prompt) => client.chat(prompt),
+              locale,
+              canContinue: () => !stopped && !capped && !pageClock.expired(),
+              onRow: ({index, status}) =>
+                progress.write(`table_row_${status}=${file} row=${index}\n`),
+            });
+            if (rowRepair.requests > 0) {
+              const realigned = alignMdxStructure(block, rowRepair.text);
+              if (!realigned.unfixable) kept = realigned.text;
+            }
+          }
 
           // The write-back acceptance test: an echoed input, a meta reply, a
           // lost code/link/tag skeleton, a paragraph that stayed in the source
@@ -2558,6 +2612,21 @@ async function processItem(section, item, client0, state, modelMemory, commentMe
           } else {
             applyBlock(start + i, kept);
             written += 1;
+            const leftoverRows = tableRowsUntranslated(kept, {names: policyNames(locale)});
+            if (leftoverRows.length > 0) {
+              // A partly translated table is written (its good rows are kept)
+              // but it is not done. Progress resets the failure streak; no
+              // progress still quarantines after the threshold, so the same
+              // rows are not paid for forever.
+              if (rowRepair?.translated && run.quarantine) {
+                recordSuccess(run.quarantine, {file, blockHash: blockHash(block)});
+              }
+              recordFailedBlock(run, {
+                file,
+                block,
+                reason: `table-rows-untranslated:${leftoverRows.length}`,
+              });
+            }
           }
         }
         run.countBlocks(written);

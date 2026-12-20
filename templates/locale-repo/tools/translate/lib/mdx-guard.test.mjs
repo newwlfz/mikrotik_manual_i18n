@@ -164,10 +164,13 @@ test('a table keeps its translated rows and restores only the rows whose structu
   assert.ok(aligned.text.includes('| **b** | Two `x`. |'));
   assert.ok(!aligned.text.includes('| c | 三。 |'));
 
-  // A translation that renamed every row's first cell cannot be paired: the
-  // table falls back to the English skeleton instead of guessing.
-  const renamed = '| 属性 | 描述 |\n| :-- | :-- |\n| 甲 | 一。 |\n| 乙 | 二。 |';
-  const fallback = repairTableRows(source, renamed);
-  assert.equal(fallback.kept, 0);
-  assert.ok(fallback.text.includes('| **a** | One. |'));
+  // A translation that renamed every row's first cell is still paired by
+  // position when the row count is preserved: the first cell is translated
+  // like the rest of the row, so a key mismatch alone is not evidence of a
+  // broken row. The structure test still decides each row.
+  const renamed = '| 属性 | 描述 |\n| :-- | :-- |\n| 甲 | 一。 |\n| 乙 | 二 `x`。 |';
+  const kept = repairTableRows(source, renamed);
+  assert.equal(kept.kept, 2);
+  assert.ok(kept.text.includes('| 甲 | 一。 |'));
+  assert.ok(kept.text.includes('| 乙 | 二 `x`。 |'));
 });

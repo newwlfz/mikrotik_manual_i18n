@@ -40,7 +40,7 @@ export const QUARANTINE_FILE = 'quarantine.json';
  * structure check, the assessment or the repairs accept, so the first batch
  * after the fix retries the blocks instead of serving out the old cooldown.
  */
-export const QUARANTINE_TOOLCHAIN = 2;
+export const QUARANTINE_TOOLCHAIN = 3;
 export const DEFAULT_FAILURE_THRESHOLD = 3;
 export const DEFAULT_COOLDOWN_MS = 6 * 60 * 60 * 1000;
 

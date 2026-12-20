@@ -1,0 +1,285 @@
+/**
+ * Row-level convergence for wide tables.
+ *
+ * A wide table is one translation block, and the model cannot hold hundreds of
+ * emphasis markers, links and HTML tags. `repairTableRows` puts every row the
+ * model broke back to English so the table still renders, but the block as a
+ * whole already carries Chinese: the page-level verdict accepts it and the
+ * reverted rows are never sent to the model again.
+ *
+ * This module retries exactly those rows, one at a time and bounded:
+ *
+ *   1. the row is sent alone, with a prompt that says it is a documentation
+ *      table row (not a parameter table) and that every tag, link and code span
+ *      is structure;
+ *   2. an answer whose MDX skeleton, link targets or inline code differ from
+ *      the source row is repaired against the source row (the same
+ *      `repairMdxTags` the block writer uses) and rejected when that fails;
+ *   3. an answer that is still English prose is rejected;
+ *   4. a row that stays English is reported, never silently written.
+ *
+ * The caller keeps the table pending while `rows` is not empty, so a failed
+ * row is retried by a later batch instead of disappearing behind a translated
+ * sibling.
+ */
+
+import {
+  collapseWhitespace,
+  inlineCodeEntries,
+  linkTargets,
+  mdxTagSequence,
+  repairMdxTags,
+  tableRowIsEnglish,
+  tableRows,
+} from './blocks.mjs';
+import {ANCHOR_RULE, productNameRule, targetLanguage} from './prompts.mjs';
+import {scriptIssues} from './script-check.mjs';
+
+/** Same values in the same order (link targets and code spans). */
+function sameSequence(left, right) {
+  return left.length === right.length && left.every((value, index) => value === right[index]);
+}
+
+/** The comparable structure of one row: tags in order, links and code as sets. */
+function rowShape(row) {
+  const text = String(row);
+  return {
+    tags: mdxTagSequence(row),
+    links: linkTargets(row),
+    code: inlineCodeEntries(row).map((entry) => collapseWhitespace(entry.value)),
+    // `linkTargets` deliberately excludes images and no helper reports HTML
+    // `href`/`src`: a row answer that dropped the picture or rewrote an anchor
+    // must not pass as structure.
+    images: [...text.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)].map((match) => match[1]),
+    sources: [...text.matchAll(/\b(?:href|src)\s*=\s*"([^"]*)"/gi)].map((match) => match[1]),
+  };
+}
+
+function sameRowShape(source, candidate) {
+  const left = rowShape(source);
+  const right = rowShape(candidate);
+  return (
+    sameSequence(left.tags, right.tags) &&
+    sameSequence(left.links, right.links) &&
+    sameSequence(left.code, right.code) &&
+    sameSequence(left.images, right.images) &&
+    sameSequence(left.sources, right.sources)
+  );
+}
+
+/**
+ * One row out of a model answer, or null.
+ *
+ * The answer must be one row: a table, a paragraph of commentary, a fence or a
+ * second row is not a row translation. Continuation lines belong to the row
+ * (a long cell may wrap), so they are joined with the first line.
+ */
+export function parseRowAnswer(answer) {
+  let text = String(answer ?? '').trim();
+  text = text.replace(/^```[^\n]*\n/, '').replace(/\n```$/, '').trim();
+  if (!text) return null;
+  const lines = text.split('\n').filter((line) => line.trim() !== '');
+  const start = lines.findIndex((line) => /^\s*\|/.test(line));
+  if (start === -1) return null;
+  const row = [lines[start]];
+  for (let index = start + 1; index < lines.length; index++) {
+    // Another pipe line is a second row; the answer was a table.
+    if (/^\s*\|/.test(lines[index])) return null;
+    row.push(lines[index]);
+  }
+  return row.join('\n');
+}
+
+/** The prompt for one row. `strict` repeats the structure rule after a failure. */
+function rowPrompt(locale, row, {strict = false} = {}) {
+  return (
+    `Translate the prose in this Markdown table row into ${targetLanguage(locale)}. ` +
+    'It is one row of a documentation table, not a parameter table: every cell that carries ' +
+    'an English sentence or phrase must be translated, while parameter names, enum values, ' +
+    'model names, commands, paths and other identifiers stay English. ' +
+    'Keep every `|` separator, HTML/MDX tag, attribute, link target and inline code span exactly ' +
+    'as written, on the same row. Output only the translated row, with no fence and no explanation:\n\n' +
+    (strict
+      ? 'The previous answer changed the row structure. Repeat it and reproduce every tag, attribute and pipe exactly.\n\n'
+      : '') +
+    row +
+    `\n\n${productNameRule(locale)} ${ANCHOR_RULE}`
+  );
+}
+
+/** The prompt for one cell when its row answer is still unusable. */
+function cellPrompt(locale, cell) {
+  return (
+    `Translate the prose in this Markdown table cell into ${targetLanguage(locale)}. ` +
+    'Keep every HTML/MDX tag, attribute, link target and inline code span exactly as written; ' +
+    'translate only the English sentences, not identifiers or product names. ' +
+    'Output only the cell content:\n\n' +
+    cell +
+    `\n\n${productNameRule(locale)} ${ANCHOR_RULE}`
+  );
+}
+
+/**
+ * Translate the prose runs of one HTML-heavy cell, keeping every tag byte.
+ *
+ * This is the last resort for a cell the model answers with its input (an image
+ * plus a definition list is the observed shape). Only text between tags is
+ * replaced, so the tag skeleton cannot change; a cell with many prose runs is
+ * not touched, because one request per run would be unbounded.
+ */
+async function translateCellRuns(cell, {chat, locale, budget}) {
+  const pieces = String(cell).split(/(<[^>]*>)/);
+  const runs = [];
+  for (let index = 0; index < pieces.length; index++) {
+    if (pieces[index].startsWith('<')) continue;
+    const words = pieces[index].trim().match(/[A-Za-z][A-Za-z'’-]*/g) || [];
+    if (words.length < 3) continue;
+    if (/[\u3400-\u9fff]/.test(pieces[index])) continue;
+    runs.push(index);
+  }
+  if (runs.length === 0 || runs.length > 3) return null;
+  let changed = false;
+  for (const index of runs) {
+    if (budget.left <= 0) break;
+    budget.left -= 1;
+    const original = pieces[index];
+    const answer = await chat(
+      `Translate this documentation sentence into ${targetLanguage(locale)}. ` +
+        'Output only the translation, without the English original:\n\n' +
+        original.trim(),
+    );
+    const value = String(answer ?? '').trim();
+    if (!value || !/[\u3400-\u9fff]/.test(value) || /[<>]/.test(value)) continue;
+    if (scriptIssues(value, locale).length) continue;
+    // A model that answers with the prompt instead of the translation would
+    // otherwise be accepted: the prompt names the target language, so it
+    // contains Han characters. A translation neither repeats the English run
+    // nor grows several times over it.
+    if (value.includes(original.trim()) || value.length > original.length * 4) continue;
+    pieces[index] = original.replace(original.trim(), value);
+    changed = true;
+  }
+  return changed ? pieces.join('') : null;
+}
+
+/** Cells of one row, outer pipes removed, with the separators kept. */
+function rowCells(row) {
+  const line = String(row).split('\n')[0];
+  const inner = line.replace(/^\s*\|/, '').replace(/\|\s*$/, '');
+  return inner.split(/(?<!\\)\|/);
+}
+
+function joinRow(cells) {
+  return `|${cells.join('|')}|`;
+}
+
+/**
+ * Retry the rows of `target` that are still English.
+ *
+ * `source` is the table the block was planned from (it may itself be a partly
+ * translated overlay: only rows that are still English are retried), `target`
+ * is the model answer after `repairTableRows`. `chat` is
+ * `(prompt) => Promise<string>`.
+ *
+ * @returns {Promise<{text: string, translated: number, failed: number,
+ *   requests: number, rows: number[]}>}
+ */
+export async function repairTableWithModel({
+  source,
+  target,
+  chat,
+  locale,
+  maxRows = 12,
+  maxAttempts = 2,
+  maxRequests = 16,
+  canContinue = () => true,
+  onRow = () => {},
+} = {}) {
+  const src = tableRows(source);
+  const tgt = tableRows(target);
+  const unchanged = {text: String(target ?? ''), translated: 0, failed: 0, requests: 0, rows: []};
+  if (!src || !tgt || src.rows.length < 3 || src.rows.length !== tgt.rows.length) return unchanged;
+  const budget = {left: maxRequests};
+  let translated = 0;
+  let failed = 0;
+  const rows = [];
+  for (let index = 0; index < src.rows.length; index++) {
+    // The separator is punctuation, never language.
+    if (index === 1) continue;
+    const sourceRow = src.rows[index];
+    let row = tgt.rows[index];
+    if (!tableRowIsEnglish(row, {header: index === 0})) continue;
+    if (rows.length >= maxRows || budget.left <= 0 || !canContinue()) break;
+    let done = null;
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      if (budget.left <= 0 || !canContinue()) break;
+      budget.left -= 1;
+      const answer = parseRowAnswer(await chat(rowPrompt(locale, sourceRow, {strict: attempt > 1})));
+      if (!answer) continue;
+      let candidate = answer;
+      if (!sameRowShape(sourceRow, candidate)) {
+        const repaired = repairMdxTags(sourceRow, candidate);
+        if (repaired.unfixable || !sameRowShape(sourceRow, repaired.text)) continue;
+        candidate = repaired.text;
+      }
+      if (tableRowIsEnglish(candidate)) continue;
+      if (scriptIssues(candidate, locale).length) continue;
+      done = candidate;
+      break;
+    }
+    if (!done) {
+      // The row answer is still unusable. Try the prose runs of one HTML cell
+      // before giving up: an image + definition list is the block the model
+      // keeps answering with its input.
+      const cells = rowCells(row);
+      for (let cellIndex = 0; cellIndex < cells.length; cellIndex++) {
+        if (budget.left <= 0 || !canContinue()) break;
+        // Same rule as the row test: the first cell of a multi-column row is
+        // the key (a parameter name, a model, a label), not prose.
+        if (cellIndex === 0 && cells.length > 1) continue;
+        const cell = cells[cellIndex];
+        if (!tableRowIsEnglish(`|${cell}|`)) continue;
+        budget.left -= 1;
+        const answer = await chat(cellPrompt(locale, cell));
+        let candidate = String(answer ?? '').trim();
+        if (!candidate || (candidate.includes('\n') && /^\s*\|/m.test(candidate))) continue;
+        if (!sameRowShape(cell, candidate)) {
+          const repaired = repairMdxTags(cell, candidate);
+          if (repaired.unfixable || !sameRowShape(cell, repaired.text)) continue;
+          candidate = repaired.text;
+        }
+        if (tableRowIsEnglish(`|${candidate}|`)) {
+          const runs = await translateCellRuns(cell, {chat, locale, budget});
+          if (!runs) continue;
+          candidate = runs;
+        }
+        if (scriptIssues(candidate, locale).length) continue;
+        cells[cellIndex] = candidate;
+        row = joinRow(cells);
+        if (!tableRowIsEnglish(row)) {
+          done = row;
+          break;
+        }
+      }
+    }
+    if (done) {
+      tgt.rows[index] = done;
+      translated += 1;
+      onRow({index, status: 'translated'});
+    } else {
+      failed += 1;
+      rows.push(index);
+      onRow({index, status: 'failed'});
+    }
+  }
+  return {
+    // With nothing translated the caller must get its input back byte for
+    // byte: reassembling a table that was already in place can trim a
+    // trailing newline and make an untouched block look repaired.
+    text: translated > 0 ? [...tgt.prefix, ...tgt.rows].join('\n') : String(target ?? ''),
+    translated,
+    failed,
+    requests: maxRequests - budget.left,
+    rows,
+  };
+}

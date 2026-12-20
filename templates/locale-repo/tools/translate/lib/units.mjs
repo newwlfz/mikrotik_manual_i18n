@@ -28,6 +28,7 @@ import {
   naturalLanguageWords,
   longestNaturalWordRun,
   stripPolicyNames,
+  tableRowsUntranslated,
 } from './blocks.mjs';
 import {splitAdmonitions, bodyParagraphs, isTranslatableAdmonition} from './admonitions.mjs';
 import {splitTranslatableHeadingParts, isPlannableHeading} from './headings.mjs';
@@ -111,6 +112,17 @@ export function pendingSegments(body, {locale = DEFAULT_TARGET_LOCALE, englishOn
     // part never mixes code with prose.
     if (part.code) continue;
     const text = part.value;
+    // A table where only some rows were translated still contains Han
+    // characters, so the prose test below answers "already Chinese" and the
+    // remaining English rows are never planned again. Count the English rows
+    // instead: parameter tables stay deliberately English, everything else is
+    // judged row by row, so an untranslated row cannot hide behind a
+    // translated sibling.
+    if (tableRowsUntranslated(text, {names: policyNames(locale)}).length > 0) {
+      indices.push(i);
+      blocks.push(text);
+      continue;
+    }
     // An admonition that already carries target text and whose remaining
     // English is terminology (no phrase: `WAN 端口`, `DHCP Client`,
     // `client hello`) is done. The strict residual rule below would queue it

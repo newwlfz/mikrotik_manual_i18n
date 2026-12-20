@@ -1088,7 +1088,7 @@ export function repairMdxTags(source, target) {
  * A row may wrap across lines: a line that does not start with `|` continues
  * the row above it.
  */
-function tableRows(text) {
+export function tableRows(text) {
   const lines = String(text ?? '').split('\n');
   const first = lines.findIndex((line) => line.trim() !== '');
   if (first < 0 || !/^\s*\|/.test(lines[first])) return null;
@@ -1141,6 +1141,12 @@ export function repairTableRows(source, target) {
     const key = rowKey(tgt.rows[index]);
     if (key && !tgtIndex.has(key)) tgtIndex.set(key, index);
   }
+  // The first cell is translated together with the rest of the row, so the
+  // target key is not the source key (`**Forwarding**` -> `**转发**`). When the
+  // row count is preserved, pair by position: the model kept the table's
+  // skeleton and the structure test below still decides every row. Key pairing
+  // stays for the merged/dropped-row case, where positions would shift.
+  const byPosition = tgt.rows.length === src.rows.length;
   const code = (row) => inlineCodeEntries(row).map((entry) => collapseWhitespace(entry.value));
   const out = [];
   const rows = [];
@@ -1152,6 +1158,8 @@ export function repairTableRows(source, target) {
     let candidate = null;
     if (index === 0) {
       candidate = tgt.rows[0] ?? null;
+    } else if (byPosition) {
+      candidate = tgt.rows[index] ?? null;
     } else {
       const at = tgtIndex.get(srcKeys[index]);
       if (at !== undefined) { candidate = tgt.rows[at]; tgtIndex.delete(srcKeys[index]); }
@@ -1691,6 +1699,130 @@ export function isParameterTable(text, {names = []} = {}) {
     }
   }
   return cells > 0 && notationCells >= Math.max(2, Math.ceil(cells * 0.5));
+}
+
+/** Cells of one Markdown table row (outer pipes removed). */
+function rowCells(row) {
+  const line = String(row ?? '').split('\n')[0];
+  if (!/^\s*\|/.test(line)) return [];
+  return line
+    .replace(/^\s*\|/, '')
+    .replace(/\|\s*$/, '')
+    .split(/(?<!\\)\|/);
+}
+
+const FUNCTION_WORDS = new Set([
+  'a', 'an', 'the', 'of', 'for', 'and', 'or', 'to', 'with', 'by', 'from', 'in', 'on',
+  'at', 'as', 'is', 'are', 'was', 'were', 'be', 'been', 'can', 'could', 'will',
+  'would', 'must', 'should', 'may', 'might', 'this', 'that', 'these', 'those', 'it',
+  'its', 'their', 'they', 'we', 'you', 'your', 'our', 'not',
+]);
+
+/**
+ * Does this cell read as an English sentence rather than a list of names?
+ *
+ * A capitalised name sequence (`Go Daddy Root Certificate Authority`) and a
+ * product list (`Audience LTE kit, Chateau`) have many words but no sentence
+ * evidence; flagging them would keep every data table pending forever. The
+ * signal is grammatical: a function word, two adjacent lower-case words, a
+ * sentence mark after several words, or a long run with several lower-case
+ * words.
+ */
+function sentenceEvidence(text) {
+  const words = naturalLanguageWords(text);
+  if (words.length < 3) return false;
+  if (words.some((word) => FUNCTION_WORDS.has(word))) return true;
+  const tokens = (String(text).match(/[A-Za-z][A-Za-z'’-]*/g) || []).filter(
+    (token) => !isNotationToken(token),
+  );
+  const lower = tokens.filter((token) => /^[a-z]{3,}/.test(token));
+  for (let index = 1; index < tokens.length; index++) {
+    if (
+      /^[a-z]{3,}/.test(tokens[index - 1]) &&
+      /^[a-z]{3,}/.test(tokens[index])
+    ) {
+      return true;
+    }
+  }
+  if (/[.:;!?]\s*$/.test(String(text).trim()) && words.length >= 4) return true;
+  return words.length >= 8 && lower.length >= 3;
+}
+
+/**
+ * Language content of one table cell: natural-language word count, the number
+ * of Han characters and whether it reads as a sentence, measured on what a
+ * reader sees.
+ *
+ * Markup, image alt text, link labels and inline code are removed first, for
+ * the same reason `isParameterTable` strips them: `<li>Enable the port</li>`
+ * is three words, while the raw token `<li>Enable` looks like notation.
+ */
+function cellLanguage(cell, names = []) {
+  const text = stripPolicyNames(
+    stripHtmlMarkup(cell)
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+      // A link label is a page title or a product name, translated by its own
+      // policy; it must not decide that the cell is an English sentence.
+      .replace(/\[[^\]]*\]\([^)]*\)/g, ' ')
+      .replace(/`[^`]*`/g, ' '),
+    names,
+  );
+  return {
+    words: naturalLanguageWords(text).length,
+    cjk: (text.match(/[\u3400-\u9fff\uf900-\ufaff]/g) || []).length,
+    prose: sentenceEvidence(text),
+  };
+}
+
+/**
+ * Is one Markdown table row still English prose?
+ *
+ * A row counts when one of its cells reads as an English sentence and the
+ * English is not a small remainder of an otherwise translated cell. The second
+ * half of the rule is what keeps a translated row with a few technical names
+ * (`两步式 Ordinary Clock 和 Boundary Clock`) from looking untranslated, while
+ * a row whose label was translated and whose body was not (30 English words
+ * next to two Han characters) still counts.
+ */
+export function tableRowIsEnglish(row, {names = [], header = false} = {}) {
+  const cells = rowCells(row);
+  for (let index = 0; index < cells.length; index++) {
+    // In a multi-column table the first cell is the row's key: a parameter name,
+    // a model, a feature label. Its enum spellings (`no | yes`) and identifiers
+    // are notation even when they contain ordinary words, so they must not
+    // decide that a translated row is English. The header has no key cell.
+    if (!header && index === 0 && cells.length > 1) continue;
+    const cell = cells[index];
+    const {words, cjk, prose} = cellLanguage(cell, names);
+    if (prose && words * 1.5 >= cjk) return true;
+  }
+  return false;
+}
+
+/**
+ * Row indices of a pipe table that are still English prose.
+ *
+ * This is the missing half of the table story: `repairTableRows` restores the
+ * rows a model broke, but a table where only some rows came back translated
+ * still contains Han characters, so `isTranslatableProse` says "already
+ * Chinese" and the planner, `verify` and the page status all consider the
+ * block done. The remaining English rows then never reach the model again.
+ *
+ * A parameter table (`| ether1 | 2028 |`) is deliberately English and reports
+ * no rows: its cells are names and values, not prose. Everything else is
+ * judged row by row, so an untranslated row cannot slip through a gate.
+ */
+export function tableRowsUntranslated(text, {names = []} = {}) {
+  const table = tableRows(text);
+  if (!table || table.rows.length < 3) return [];
+  if (isParameterTable(text, {names})) return [];
+  const rows = [];
+  for (let index = 0; index < table.rows.length; index++) {
+    // The separator is punctuation, never language.
+    if (index === 1) continue;
+    if (tableRowIsEnglish(table.rows[index], {names, header: index === 0})) rows.push(index);
+  }
+  return rows;
 }
 
 /**
