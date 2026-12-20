@@ -210,6 +210,25 @@ Rules, in order of importance:
  */
 export function assessmentRetryPrompt(locale, block, reason, metrics = {}) {
   const missing = Array.isArray(metrics.missing_identifiers) ? metrics.missing_identifiers : [];
+  const structureLost = [];
+  if (reason === 'structure') {
+    // Name the exact bytes the previous answer lost. "You lost structure" gave
+    // the model nothing to repair, so the same paragraph failed twice and
+    // stayed English for every later batch.
+    const inline = metrics.inline_code || {};
+    if (inline.missing?.length) {
+      structureLost.push(`inline code: ${inline.missing.map((value) => `\`${value}\``).join(', ')}`);
+    }
+    const links = metrics.link_targets || {};
+    if (links.missing?.length) structureLost.push(`link targets: ${links.missing.join(', ')}`);
+    const tags = metrics.mdx_tags || {};
+    if (tags.missing?.length) structureLost.push(`MDX tags: ${tags.missing.join(', ')}`);
+    if (tags.extra?.length) structureLost.push(`tags to remove: ${tags.extra.join(', ')}`);
+    const fences = metrics.fences || {};
+    if (fences.preserved === false) {
+      structureLost.push(`code fences: ${fences.source} in the input, ${fences.output} in the answer`);
+    }
+  }
   const metaHint =
     'The previous answer was a meta reply: it asked for text or explained the task instead of translating. ' +
     'The input is complete below - do not ask for it again and do not describe the task. ' +
@@ -221,7 +240,10 @@ export function assessmentRetryPrompt(locale, block, reason, metrics = {}) {
     empty: 'The previous answer was empty.',
     echo: 'The previous answer repeated the English input instead of translating it.',
     meta_reply: metaHint,
-    structure: 'The previous answer lost code spans, fences, link targets or MDX tags of the input.',
+    structure:
+      'The previous answer lost code spans, fences, link targets or MDX tags of the input.' +
+      (structureLost.length ? ` Missing: ${structureLost.join('; ')}.` : '') +
+      ' Copy every one of them byte for byte.',
     not_translated: 'The previous answer did not contain enough text in the target language.',
     length_ratio: 'The previous answer was far too short or far too long compared with the input.',
   }[reason] || 'The previous answer was not a usable translation.';

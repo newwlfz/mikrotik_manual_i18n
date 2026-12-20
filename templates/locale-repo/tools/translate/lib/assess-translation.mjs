@@ -310,6 +310,10 @@ function compareStructure(source, output) {
   const outputTags = mdxTagSequence(output);
   const codeDiff = multisetDiff(sourceCode, outputCode);
   const linkDiff = multisetDiff(sourceLinks, outputLinks);
+  // The tag multiset diff is what the retry prompt names: the sequence test is
+  // the acceptance rule, but "missing open:ArgTableRow" is what the model can
+  // act on.
+  const tagDiff = multisetDiff(sourceTags, outputTags);
   const metrics = {
     fences: {source: sourceFences.length, output: outputFences.length, preserved: sameSequence(sourceFences, outputFences)},
     inline_code: {
@@ -334,7 +338,8 @@ function compareStructure(source, output) {
       source: sourceTags.length,
       output: outputTags.length,
       preserved: sameSequence(sourceTags, outputTags),
-      missing: sourceTags.filter((tag, index) => outputTags[index] !== tag).slice(0, 8),
+      missing: tagDiff.missing.slice(0, 8),
+      extra: tagDiff.extra.slice(0, 8),
     },
   };
   return {

@@ -597,7 +597,18 @@ function maskTagless(text) {
     .split('\n')
     .map((line, index) => {
       if (mask[index]) return ' '.repeat(line.length);
-      let out = line.replace(/\\+(?=<)/g, (match) => ' '.repeat(match.length));
+      // An escaped angle bracket (`\<REASON\>`) is text, never a tag. Mask the
+      // backslash *and* the `<` it escapes: masking only the backslash left the
+      // `<REASON>` visible to MDX_TAG, so an escaped placeholder and a bare tag
+      // had the same tag sequence and a translation that dropped the escape was
+      // accepted -- the assembled page then failed the MDX compile and every
+      // block of the page was reverted. An even number of backslashes is an
+      // escaped backslash, so the `<` that follows it is a real tag start.
+      let out = line.replace(/(\\+)</g, (match, slashes) =>
+        slashes.length % 2 === 1
+          ? ' '.repeat(match.length)
+          : `${' '.repeat(slashes.length)}<`,
+      );
       out = out.replace(/(`+)([\s\S]*?)\1/g, (match) => ' '.repeat(match.length));
       return out;
     })
@@ -808,19 +819,122 @@ export function stripMdxHtmlComments(text) {
  * The result is therefore always parseable MDX; `unfixable` says the block lost
  * its translation because keeping it would have broken the build.
  */
+/**
+ * Restore the escapes the source uses on placeholder tags.
+ *
+ * The official manual writes `<REASON>` in prose as `\<REASON\>` so MDX renders
+ * it instead of parsing a component. A translation (or a TM value) commonly
+ * drops the backslashes; the bare tag is then a real JSX element and the page
+ * stops compiling. Re-escaping a bare tag whose escaped form the source carries
+ * is byte-safe: the rendered text is the same and the tag sequence returns to
+ * the source's. Names are matched literally, longest first.
+ */
+function restoreEscapedPlaceholders(source, target) {
+  const names = [...String(source ?? '').matchAll(/\\<([^<>\n\\]+)\\?>/g)]
+    .map((match) => match[1])
+    .sort((left, right) => right.length - left.length);
+  let text = String(target ?? '');
+  for (const name of names) {
+    const pattern = new RegExp(`(?<!\\\\)${escapeRegExp(`<${name}>`)}`, 'g');
+    text = text.replace(pattern, `\\<${name}\\>`);
+  }
+  return text;
+}
+
+/** Inline code spans of `text`, outside fences, with their source positions. */
+function inlineCodeEntries(text) {
+  const source = String(text ?? '');
+  const mask = fenceMask(source);
+  const outside = source
+    .split('\n')
+    .map((line, index) => (mask[index] ? ' '.repeat(line.length) : line))
+    .join('\n');
+  const entries = [];
+  for (const match of outside.matchAll(/(`+)([^`\n]*?)\1/g)) {
+    entries.push({
+      raw: match[0],
+      value: match[2],
+      ticks: match[1].length,
+      start: match.index,
+      end: match.index + match[0].length,
+    });
+  }
+  return entries;
+}
+
+/**
+ * Re-wrap inline code spans the translation left as plain text.
+ *
+ * The model often keeps the identifier but drops the backticks (`key-id`
+ * instead of `` `key-id` ``). The structure check then rejects the answer, the
+ * retry asks for the same sentence again and the block stays English forever.
+ * Re-wrapping an occurrence of the exact source span is byte-safe: the text is
+ * the one the source protected, only its Markdown role is restored. A span that
+ * does not appear verbatim is left to the retry, and existing code spans are
+ * never touched.
+ */
+export function repairInlineCode(source, target) {
+  const text0 = String(target ?? '');
+  if (!String(source ?? '').includes(TICK)) return {text: text0, changed: false, restored: []};
+  const wanted = new Map();
+  for (const entry of inlineCodeEntries(source)) {
+    if (!entry.value.trim() || entry.value.includes(TICK)) continue;
+    wanted.set(entry.value, entry.ticks);
+  }
+  let text = text0;
+  if (wanted.size === 0) return {text, changed: false, restored: []};
+  for (const entry of inlineCodeEntries(text)) wanted.delete(entry.value);
+  const restored = [];
+  for (const [value, ticks] of wanted) {
+    const ranges = inlineCodeEntries(text).map((entry) => [entry.start, entry.end]);
+    const insideCode = (at) => ranges.some(([start, end]) => at >= start && at < end);
+    let at = text.indexOf(value);
+    while (at >= 0 && insideCode(at)) at = text.indexOf(value, at + 1);
+    // `foo` inside `foobar` is not the protected identifier: only wrap a whole
+    // token, so a short code span cannot cut a longer word in half.
+    const word = /[A-Za-z0-9_]/;
+    while (at >= 0) {
+      const before = at > 0 ? text[at - 1] : '';
+      const after = text[at + value.length] ?? '';
+      const cutsLeft = word.test(value[0] ?? '') && word.test(before);
+      const cutsRight = word.test(value[value.length - 1] ?? '') && word.test(after);
+      if (!cutsLeft && !cutsRight) break;
+      at = text.indexOf(value, at + 1);
+    }
+    if (at < 0) continue;
+    const mark = TICK.repeat(ticks);
+    text = `${text.slice(0, at)}${mark}${value}${mark}${text.slice(at + value.length)}`;
+    restored.push(value);
+  }
+  return {text, changed: restored.length > 0, restored};
+}
+
 export function repairMdxTags(source, target) {
   const src = String(source ?? '');
-  const tgt = String(target ?? '');
+  const original = String(target ?? '');
+  const tgt = restoreEscapedPlaceholders(src, original);
   const result = {text: tgt, changed: false, unfixable: false, added: [], removed: [], bareRestored: 0};
+  // A block is often a fragment of a larger component container (a table row,
+  // the body of an admonition), so it cannot compile on its own. The isolated
+  // compile is only a verdict on the *translation* when the English source
+  // itself compiles in isolation; otherwise structure (tag sequence, skeleton,
+  // fences) is the whole promise, exactly like the page-level rule that does
+  // not blame a translation for a source the bare compiler rejects. Asked
+  // lazily: the common case (the answer compiles) must not pay for it.
+  let sourceCompiles;
+  const sourceCanCompile = () => {
+    if (sourceCompiles === undefined) sourceCompiles = mdxCompiles(src);
+    return sourceCompiles;
+  };
   if (sameSequence(mdxTagSequence(src), mdxTagSequence(tgt))) {
     const compiles = mdxCompiles(tgt);
-    if (compiles !== false) return result;
+    if (compiles !== false || sourceCanCompile() === false) return result;
   }
 
   const finish = (text, extra = {}) => {
     Object.assign(result, extra);
     const compiles = mdxCompiles(text);
-    if (compiles === false) {
+    if (compiles === false && sourceCanCompile() !== false) {
       // Nothing was applied: the block falls back to English as a whole.
       result.text = src;
       result.unfixable = true;
@@ -830,7 +944,7 @@ export function repairMdxTags(source, target) {
       return result;
     }
     result.text = text;
-    result.changed = text !== tgt;
+    result.changed = text !== original;
     return result;
   };
 
@@ -1397,6 +1511,22 @@ export function isScriptLikeBlock(text) {
 }
 
 /**
+ * A JavaScript/ESM module line MDX evaluates rather than renders.
+ *
+ * MDX treats `import X from '...'` and `export const X = ...` as module code:
+ * the line is executed and never becomes visible text, so it must stay
+ * byte-identical and has nothing to translate. The shape test is syntactic
+ * (`from '...'`, a declaration keyword followed by code punctuation), so the
+ * English sentence "Import the file from the server." is still prose.
+ */
+export function isModuleCode(text) {
+  const line = String(text ?? '').trim();
+  if (/^import\s+(?:[\w*{}\s,$]+\s+from\s+)?['"][^'"]+['"]\s*;?$/.test(line)) return true;
+  if (/^export\s+(?:default\s+)?(?:const|let|var|function|class|async|\{)/.test(line)) return true;
+  return false;
+}
+
+/**
  * A block with nothing for a translator to render.
  *
  * `plannableHeading` is the caller's heading policy verdict: a single-token
@@ -1461,6 +1591,9 @@ export function isTranslatableProse(text) {
   if (/^:::/.test(t)) return false;
   // A quoted console/script transcript has words but no sentence.
   if (isScriptLikeBlock(t)) return false;
+  // `import X from '...'` / `export const X = ...` is MDX module code: MDX
+  // evaluates it instead of rendering it, so it is notation, not prose.
+  if (isModuleCode(t)) return false;
   if (/^</.test(t)) return false;
   if (/^!\[/.test(t)) return false;
   if (/^\|?[\s:|\-]+\|?$/.test(t)) return false;

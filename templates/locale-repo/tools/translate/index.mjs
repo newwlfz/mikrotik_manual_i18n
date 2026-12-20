@@ -73,6 +73,7 @@ import {
   splitBlockSpans,
   codeParagraphs,
   mdxTagSequence,
+  repairInlineCode,
   repairMdxTags,
   stripMdxHtmlComments,
   isNotationEcho,
@@ -84,6 +85,7 @@ import {validateMdxDocument} from './lib/mdx-validation.mjs';
 import {assessTranslation} from './lib/assess-translation.mjs';
 import {overlayHealth, planOverlay} from './lib/overlay-health.mjs';
 import {languageText} from './lib/prose.mjs';
+import {planSalvage} from './lib/page-salvage.mjs';
 import {
   splitAdmonitions,
   renderAdmonition,
@@ -753,6 +755,20 @@ function tmBlockTranslation(block, locale = DEFAULT_TARGET_LOCALE) {
     return null;
   }
   if (!text) return null;
+  // Re-wrap identifiers the memory left as plain text (`key-id`, not
+  // `` `key-id` ``): the assessment measures inline code, so this is the
+  // difference between a reusable entry and paying the model again.
+  text = repairInlineCode(block, text).text;
+  // The memory value was written once and is replayed as if the model had just
+  // produced it. Repair its MDX skeleton (restored escapes, dropped tags) before
+  // judging it: a value whose only sin is a bare `<REASON>` where the source has
+  // `\<REASON\>` is a good translation, and rejecting it only buys the same
+  // sentence again from the model.
+  if (mdxTagSequence(text).join('\u0000') !== mdxTagSequence(block).join('\u0000')) {
+    const repaired = repairMdxTags(block, text);
+    if (repaired.unfixable) return null;
+    text = repaired.text;
+  }
   if (normalize(text) === normalize(block)) return null;
   if (scriptIssues(text, locale).length) return null;
   // A memory entry is written to the overlay as if the model had produced it,
@@ -1339,9 +1355,15 @@ function sameMdxSequence(left, right) {
  * parseable MDX and the caller must retry or keep the English block.
  */
 function alignMdxStructure(source, target) {
-  if (sameMdxSequence(source, target)) return {text: target, unfixable: false, repaired: false};
-  const repaired = repairMdxTags(source, target);
-  return {text: repaired.text, unfixable: repaired.unfixable, repaired: repaired.changed};
+  // Restore inline code before the tag test: a translation that kept every tag
+  // but dropped the backticks around an identifier is a structure failure the
+  // assessment reports, and the retry only asks for the same text again.
+  const code = repairInlineCode(source, target);
+  if (sameMdxSequence(source, code.text)) {
+    return {text: code.text, unfixable: false, repaired: code.changed};
+  }
+  const repaired = repairMdxTags(source, code.text);
+  return {text: repaired.text, unfixable: repaired.unfixable, repaired: repaired.changed || code.changed};
 }
 
 /**
@@ -2029,6 +2051,16 @@ async function processItem(section, item, client0, state, modelMemory, commentMe
   let tmUsed = 0;
   let memoryUsed = 0;
   let body = item.overlayBody;
+  /**
+   * Translated blocks written into `item.parts` in this batch.
+   *
+   * Kept so the page-level MDX check can put one block back to English instead
+   * of throwing away the whole page: one bad block used to cost every good
+   * translation on it (the 98-block wireless page was rebuilt from TM and
+   * reverted every batch). `text` is the translation that was applied, so a
+   * failed salvage can restore the page exactly.
+   */
+  const appliedBlocks = [];
   let labels = 0;
   let sent = 0;
   /** Blocks of this page the memory answered (part of `sent`, not of `run.blocks`). */
@@ -2086,6 +2118,9 @@ async function processItem(section, item, client0, state, modelMemory, commentMe
     item.parts[item.indices[offset]].value = text;
     sent += 1;
     const block = item.blocks[offset];
+    if (normalize(text) !== normalize(block)) {
+      appliedBlocks.push({part: item.indices[offset], source: block, text});
+    }
     // A block that finally translated leaves the quarantine ledger.
     if (
       run.quarantine &&
@@ -2138,6 +2173,24 @@ async function processItem(section, item, client0, state, modelMemory, commentMe
       // accepts if every block is sent at once ("fetch failed").
       const batchSize = Math.max(1, client.config?.batchSize || 8);
       while (sent < item.blocks.length) {
+        // A block quarantined by earlier batches is left English without a
+        // request, even when the memory still has a value for it: the ledger
+        // exists because that value keeps producing a page the gate rejects.
+        // It stays pending (the overlay keeps the English), so the gate and the
+        // chain still see it: quarantine is not "done".
+        if (run.quarantine) {
+          const hash = blockHash(item.blocks[sent]);
+          if (isQuarantined(run.quarantine, {file, blockHash: hash})) {
+            const entry = entryOf(run.quarantine, {file, blockHash: hash});
+            progress.write(
+              `quarantined=${file}:${hash} until=${new Date(entry.until).toISOString()} ` +
+                `failures=${entry.failures}\n`,
+            );
+            run.quarantinedBlocks += 1;
+            applyEnglish(sent, item.blocks[sent]);
+            continue;
+          }
+        }
         // A memory hit is applied before the budget is consulted: the run must
         // not stop one block short of a page it can finish for free, and a
         // stopped run must not leave a reusable block English.
@@ -2165,22 +2218,6 @@ async function processItem(section, item, client0, state, modelMemory, commentMe
           // Broken structure or a bad translation in the memory: do not replay
           // it, translate again.
           tmHits[sent] = null;
-        }
-        // A block quarantined by earlier batches is left English without a
-        // request. It stays pending (the overlay keeps the English), so the
-        // gate and the chain still see it: quarantine is not "done".
-        if (run.quarantine) {
-          const hash = blockHash(item.blocks[sent]);
-          if (isQuarantined(run.quarantine, {file, blockHash: hash})) {
-            const entry = entryOf(run.quarantine, {file, blockHash: hash});
-            progress.write(
-              `quarantined=${file}:${hash} until=${new Date(entry.until).toISOString()} ` +
-                `failures=${entry.failures}\n`,
-            );
-            run.quarantinedBlocks += 1;
-            applyEnglish(sent, item.blocks[sent]);
-            continue;
-          }
         }
         // The per-page cap stops new model work on this page; the free memory
         // hits above are still applied.
@@ -2636,50 +2673,63 @@ async function processItem(section, item, client0, state, modelMemory, commentMe
     // overlay already carries are kept (see `lib/provenance.mjs`).
     ...translationProvenance({existing: item.overlayFm, source: provenanceSource}),
   });
-  body = rewriteLinks(body, section.stripVersion);
-  {
-    // Image references are structure, not prose: the source's set wins, and a
-    // page whose only change is a picture still gets written by this batch
-    // (the standalone `align` pass covers pages with no new text at all).
-    const aligned = imageAlignment(item.sourceBody, body);
-    body = aligned.body;
-    for (const warning of aligned.warnings) {
-      run.recordImageWarning({file, reason: warning.reason, url: warning.url});
+  /**
+   * Everything that turns the raw block parts into the document that is written.
+   *
+   * A function, not inline code, because the page-level MDX check may have to
+   * put one block back to English and try again: every pass must start from the
+   * raw parts so the idempotent rewrites below are applied exactly once.
+   */
+  const finalizeBody = (rawBody) => {
+    let next = rewriteLinks(rawBody, section.stripVersion);
+    {
+      // Image references are structure, not prose: the source's set wins, and a
+      // page whose only change is a picture still gets written by this batch
+      // (the standalone `align` pass covers pages with no new text at all).
+      const aligned = imageAlignment(item.sourceBody, next);
+      next = aligned.body;
+      for (const warning of aligned.warnings) {
+        run.recordImageWarning({file, reason: warning.reason, url: warning.url});
+      }
     }
-  }
-  body = rebaseImages(
-    path.posix.dirname(`${section.source}/${item.rel}`),
-    `${section.overlay}/${item.rel}`,
-    body,
-  );
-  body = applyReplacements(body, patch);
-  body = translateCodeComments(body, (key) => commentMemory.get(key) ?? null).body;
-  // LLM-translated headings get a translated slug, so every link that still
-  // points at the English anchor dies. Stamp the English ids back onto them with
-  // the same canonical pass `apply`, `derive`, `refresh` and `normalize-links`
-  // use; this is the only overlay writer that used to skip it. Idempotent, so a
-  // page whose headings are already correct is left byte-identical.
-  body = addHeadingAnchors(body, item.sourceBody).body;
-  // A translated line that starts with a bare RouterOS command word (notably
-  // `import`/`export`) is parsed as ESM by MDX/acorn and breaks the build. Escape
-  // it here, at the only overlay writer driven by the LLM, so a fresh translation
-  // cannot reintroduce the failure. Fences, headings, ESM and raw CLI stay intact.
-  body = escapeLeadingCommandWords(body);
-  // The official MDX ships its own `<Anchor id=... />` component, but this site
-  // has no `Anchor` export and Docusaurus injects one that calls `useBrokenLinks()`
-  // during SSR — a translated page that keeps the tag fails the build. `derive`
-  // and `materialize` already run this normalisation; the LLM overlay writer did
-  // not, which is how a fresh translation reintroduced 139 raw `<Anchor>` tags.
-  // Rewriting to `<span id=...></span>` is idempotent, so an already-normalised
-  // overlay stays byte-identical.
-  body = normaliseMdxAnchors(body).body;
-  // `Back To Home` is annotated on its first appearance only (see
-  // `lib/term-annotate.mjs`); doing it here keeps a freshly translated page and
-  // a rebuilt one identical.
-  const annotated = annotateDocumentTerms(nextFm, body.trim());
-  // Atomic: a kill between "chunk written" and "renamed" leaves the previous
-  // translation, never a half page.
-  const rendered = renderDocument(annotated.frontMatter, annotated.body);
+    next = rebaseImages(
+      path.posix.dirname(`${section.source}/${item.rel}`),
+      `${section.overlay}/${item.rel}`,
+      next,
+    );
+    next = applyReplacements(next, patch);
+    next = translateCodeComments(next, (key) => commentMemory.get(key) ?? null).body;
+    // LLM-translated headings get a translated slug, so every link that still
+    // points at the English anchor dies. Stamp the English ids back onto them with
+    // the same canonical pass `apply`, `derive`, `refresh` and `normalize-links`
+    // use; this is the only overlay writer that used to skip it. Idempotent, so a
+    // page whose headings are already correct is left byte-identical.
+    next = addHeadingAnchors(next, item.sourceBody).body;
+    // A translated line that starts with a bare RouterOS command word (notably
+    // `import`/`export`) is parsed as ESM by MDX/acorn and breaks the build. Escape
+    // it here, at the only overlay writer driven by the LLM, so a fresh translation
+    // cannot reintroduce the failure. Fences, headings, ESM and raw CLI stay intact.
+    next = escapeLeadingCommandWords(next);
+    // The official MDX ships its own `<Anchor id=... />` component, but this site
+    // has no `Anchor` export and Docusaurus injects one that calls `useBrokenLinks()`
+    // during SSR — a translated page that keeps the tag fails the build. `derive`
+    // and `materialize` already run this normalisation; the LLM overlay writer did
+    // not, which is how a fresh translation reintroduced 139 raw `<Anchor>` tags.
+    // Rewriting to `<span id=...></span>` is idempotent, so an already-normalised
+    // overlay stays byte-identical.
+    next = normaliseMdxAnchors(next).body;
+    // `Back To Home` is annotated on its first appearance only (see
+    // `lib/term-annotate.mjs`); doing it here keeps a freshly translated page and
+    // a rebuilt one identical.
+    const annotated = annotateDocumentTerms(nextFm, next.trim());
+    // Atomic: a kill between "chunk written" and "renamed" leaves the previous
+    // translation, never a half page.
+    return {body: next, annotated, rendered: renderDocument(annotated.frontMatter, annotated.body)};
+  };
+  let finalized = finalizeBody(body);
+  body = finalized.body;
+  let annotated = finalized.annotated;
+  let rendered = finalized.rendered;
 
   // The last line of defence before the byte reaches the repository. The gate
   // compiles every overlay, so writing a document MDX rejects buys nothing:
@@ -2733,8 +2783,61 @@ async function processItem(section, item, client0, state, modelMemory, commentMe
   }
 
   const sourceVerdict = await cachedMdxVerdict(item.sourceRaw);
-  const targetVerdict = sourceVerdict.ok ? await cachedMdxVerdict(rendered) : {ok: true};
-  if (!targetVerdict.ok) return revertToEnglish(targetVerdict.reason, 'mdx_invalid_page');
+  let targetVerdict = sourceVerdict.ok ? await cachedMdxVerdict(rendered) : {ok: true};
+  if (!targetVerdict.ok) {
+    // The assembled page is invalid, but a whole-page revert would throw away
+    // every good block (the wireless page rebuilt 98 blocks from the memory and
+    // lost them on each batch). Plan which translated parts to put back to
+    // English, re-assemble and re-validate; only when no plan makes the page
+    // compile is it reverted as a whole.
+    const candidates = new Map();
+    for (const applied of appliedBlocks) {
+      if (!candidates.has(applied.part)) candidates.set(applied.part, applied);
+    }
+    const reverted = new Set();
+    let basis = 'none';
+    for (let round = 0; round < 12 && !targetVerdict.ok; round++) {
+      const plan = planSalvage({
+        reason: targetVerdict.reason,
+        rendered,
+        parts: item.parts,
+        candidates,
+        reverted,
+        frontMatter: nextFm,
+      });
+      basis = plan.basis;
+      if (plan.parts.length === 0) break;
+      for (const part of plan.parts) {
+        item.parts[part].value = candidates.get(part).source;
+        reverted.add(part);
+      }
+      finalized = finalizeBody(item.parts.map((part) => part.value).join(''));
+      body = finalized.body;
+      annotated = finalized.annotated;
+      rendered = finalized.rendered;
+      targetVerdict = await cachedMdxVerdict(rendered);
+    }
+    if (!targetVerdict.ok) {
+      // No salvage plan fixed the page: restore the translations and use the
+      // original revert path, so the state matches the bytes on disk.
+      for (const part of reverted) item.parts[part].value = candidates.get(part).text;
+      finalized = finalizeBody(item.parts.map((part) => part.value).join(''));
+      body = finalized.body;
+      annotated = finalized.annotated;
+      rendered = finalized.rendered;
+      return revertToEnglish(targetVerdict.reason, 'mdx_invalid_page');
+    }
+    for (const part of reverted) {
+      const candidate = candidates.get(part);
+      // The block stays English in the written page, so it is a failed block:
+      // the ledger (and now the committed quarantine) remembers it instead of
+      // paying for the same invalid answer on the next batch.
+      recordFailedBlock(run, {file, block: candidate.source, reason: 'page-mdx-invalid'});
+      process.stderr.write(
+        `mdx_salvaged_block=${file} block=${blockHash(candidate.source)} basis=${basis}\n`,
+      );
+    }
+  }
 
   writeFileAtomic(item.overlayPath, rendered);
 

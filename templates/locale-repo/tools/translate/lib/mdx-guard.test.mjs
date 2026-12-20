@@ -10,7 +10,7 @@
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {mdxTagSequence, repairMdxTags, stripMdxHtmlComments} from './blocks.mjs';
+import {mdxTagSequence, repairInlineCode, repairMdxTags, stripMdxHtmlComments} from './blocks.mjs';
 import {validateMdxDocument} from './mdx-validation.mjs';
 
 /** The repair decision `index.mjs#alignMdxStructure` makes for one block. */
@@ -76,4 +76,45 @@ test('a dropped </ArgTableRow> is repaired from the English skeleton', async () 
     assert.ok(repaired.text.includes('</ArgTableRow>'));
     assert.equal((await validateMdxDocument(inTable(repaired.text))).ok, true);
   }
+});
+
+test('a dropped escape on a placeholder tag is restored, not treated as a lost block', async () => {
+  // wireless-troubleshooting.md: the source writes `\<REASON\>` so MDX renders
+  // it, the memory value dropped the backslashes and the page failed to compile.
+  const source = 'Station has lost connection to the AP because of \\<REASON\\>.';
+  const target = '客户端因 <REASON> 与 AP 断开连接。';
+  assert.equal((await validateMdxDocument(target)).ok, false);
+
+  const repaired = repairMdxTags(source, target);
+  assert.equal(repaired.unfixable, false);
+  assert.ok(repaired.text.includes('\\<REASON\\>'));
+  assert.equal((await validateMdxDocument(repaired.text)).ok, true);
+});
+
+test('a fragment the source cannot compile alone is judged by structure, not by the compiler', async () => {
+  // A table-row fragment starts with a closing tag, so the bare compiler
+  // rejects it even though it is valid inside its table. The translation keeps
+  // the tag sequence: that is the whole promise the guard can check.
+  const source = 'Prose line.\n</ArgTableRow>\n<ArgTableRow arg="x" typ="num">Value</ArgTableRow>';
+  const target = '正文。\n</ArgTableRow>\n<ArgTableRow arg="x" typ="num">值</ArgTableRow>';
+  assert.equal((await validateMdxDocument(source)).ok, false);
+
+  const repaired = repairMdxTags(source, target);
+  assert.equal(repaired.unfixable, false);
+  assert.match(repaired.text, /值/);
+});
+
+test('a dropped backtick around a source identifier is restored', () => {
+  const source = 'The key is at most 16 characters long, and `key-id` is from 0 to 254.';
+  const target = '密钥最长为 16 个字符，key-id 的范围是 0 到 254。';
+  const repaired = repairInlineCode(source, target);
+  assert.equal(repaired.text, '密钥最长为 16 个字符，`key-id` 的范围是 0 到 254。');
+  assert.deepEqual(repaired.restored, ['key-id']);
+
+  // An existing code span is never wrapped twice.
+  const already = '密钥最长为 16 个字符，`key-id` 的范围是 0 到 254。';
+  assert.equal(repairInlineCode(source, already).changed, false);
+
+  // A span that does not appear verbatim is left to the retry.
+  assert.equal(repairInlineCode(source, '密钥最长为 16 个字符。').changed, false);
 });

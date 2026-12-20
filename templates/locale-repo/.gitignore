@@ -53,6 +53,8 @@ data/nav/
 #   README.md           what is tracked, what is rebuildable, where the rest is
 #   keep-english.json   blocks that stay English on purpose; without it every
 #                       batch would re-send them and `pending` never reaches 0
+#   quarantine.json     blocks that failed repeatedly; without it every CI run
+#                       starts with an empty ledger and pays for them again
 #   run.json            the last batch's journal (stopped reason, pending, cost)
 #   checkpoint.json     explicit start/per-page/stop record: run_id, cursor,
 #                       pending, TM count and the deadline-elapsed proof. The
@@ -79,6 +81,7 @@ data/nav/
 # Keep them in the repository, not as an out-of-repo backup.
 !/work/translate/README.md
 !/work/translate/keep-english.json
+!/work/translate/quarantine.json
 !/work/translate/run.json
 !/work/translate/checkpoint.json
 !/work/translate/comment-memory.json

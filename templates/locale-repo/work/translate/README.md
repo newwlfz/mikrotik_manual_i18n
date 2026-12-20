@@ -28,6 +28,7 @@
 | 文件 | 体积 | 作用 |
 | --- | --- | --- |
 | `keep-english.json` | 696 KiB | 故意保持英文的块。删了它，每批都会重新送翻，`pending` 永远归不了零。 |
+| `quarantine.json` | 几 KiB | 连续失败的块账本（按 LLM 指纹隔离）。不入库时每个 CI job 都从空账本开始，同一块每批重付一次钱、`active` 永远是 0；块仍计入 `pending`，隔离不是“完成”。 |
 | `comment-memory.json` | 20 KiB | 代码围栏里行首注释的译文，保证一条注释只翻一次。 |
 | `run.json` | 523 B | 上一批的日志（停止原因、`pending`、token 成本），含 `refresh` 摘要。 |
 | `state/translation-state.json`（仓库根 `state/`） | 约 2.9 MiB（含每页块指纹，首次基线后） | 每页翻译进度 + `source_sha256`/`overlay_sha256`/`source_blocks`；`translate:verify` / `pending` 都读它。 |
@@ -35,7 +36,7 @@
 | `model-memory.json` | 25.3 MiB（打包约 4 MB） | **基线快照**：截至入库时模型产出的全部译文。之后**不再重写**，新增只走分片。 |
 | `shards/*.json` | 每批几十到几百 KiB | 增量译文分片（第七节）：基线之后新译文的唯一入库载体。 |
 
-前五份是“接着上一批继续”的最小状态，必须入库：CI 的翻译 job 从仓库恢复状态，
+前六份是“接着上一批继续”的最小状态，必须入库：CI 的翻译 job 从仓库恢复状态，
 不入库等于每批从零开始。两份大记忆是**一次性基线**（约 7.4 MB packed），入库后
 `translate --refresh-changed` 才有记忆可用；它们不会被批次重写，所以不会让每个
 batch commit 都背上一份 26 MB 的 diff。

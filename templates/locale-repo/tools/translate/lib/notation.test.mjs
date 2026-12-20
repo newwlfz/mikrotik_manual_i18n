@@ -145,3 +145,20 @@ test('notation profile counts words and notation separately', () => {
     'variables',
   ]);
 });
+
+test('MDX module lines are notation, not prose', () => {
+  // MDX evaluates `import`/`export` lines; they never render, so an identity
+  // answer is the only correct answer and must not be retried as prose.
+  const moduleLines = [
+    "import CliCompare from '@site/src/components/CliCompare';",
+    'export const Anchor = ({id}) => { useBrokenLinks().collectAnchor(id); return ; }',
+    'export default function Widget() { return null; }',
+  ];
+  for (const line of moduleLines) {
+    assert.equal(isTranslatableProse(line), false, line);
+    assert.equal(isNotationOnly(line), true, line);
+  }
+  // An English sentence that merely starts with the same word is still prose.
+  assert.equal(isTranslatableProse('Import the file from the server.'), true);
+  assert.equal(isTranslatableProse('Export the configuration to a backup file.'), true);
+});
