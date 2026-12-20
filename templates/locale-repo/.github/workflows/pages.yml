@@ -97,9 +97,9 @@ on:
   workflow_dispatch:
     inputs:
       budget-minutes:
-        description: '本次翻译的时间预算（分钟）；默认 25 分钟一批，落盘更频繁、限流暴露更快'
+        description: '本次翻译的时间预算（分钟）；默认 30 分钟一批，落盘更频繁、限流暴露更快'
         required: false
-        default: '25'
+        default: '30'
       max-blocks:
         description: '本次最多处理的翻译单位数（留空 = 不限，调试用）'
         required: false
@@ -187,7 +187,7 @@ jobs:
     # `!inputs.skip_translate` 为 true，照常翻译。
     if: ${{ !inputs.skip_translate }}
     runs-on: ubuntu-latest
-    # 25 分钟预算 + 计划/落盘/提交余量（timeout 仍留足余量）。`--budget-minutes` 到点会优雅停止并落盘，
+    # 30 分钟预算 + 计划/落盘/提交余量（timeout 仍留足余量）。`--budget-minutes` 到点会优雅停止并落盘，
     # 这个 timeout 只是兜底：真被杀掉时，已经写盘的批次仍然在磁盘上。
     timeout-minutes: 120
     # 末尾自驱动下一批需要 `actions: write` 才能 createWorkflowDispatch；
@@ -435,7 +435,7 @@ jobs:
             fi
           fi
           exit 0
-      # 一批翻译：到 25 分钟（或 `--max-blocks`）就停，落盘后用 `--json` 报告
+      # 一批翻译：到 30 分钟（或 `--max-blocks`）就停，落盘后用 `--json` 报告
       # `{"translated":N,"pending":M,"stopped":"budget|done|error"}`。
       # 用 `|| status=$?` 接住退出码：翻译失败（401/402/429）时**也要**把已完成
       # 的块提交回去，然后由 gate 决定 job 成败（见 `publish_on_llm_error`）。
@@ -450,7 +450,7 @@ jobs:
         run: |
           set -o pipefail
           status=0
-          args=(--apply --budget-minutes="${{ inputs.budget-minutes || '25' }}" --json)
+          args=(--apply --budget-minutes="${{ inputs.budget-minutes || '30' }}" --json)
           if [ -n "${{ inputs.max-blocks }}" ]; then
             args+=(--max-blocks="${{ inputs.max-blocks }}")
           fi
@@ -889,7 +889,7 @@ jobs:
                 // dispatch with a tiny budget used to shrink every following batch
                 // (the observed --budget-minutes=5). The floor keeps a chain at a
                 // useful batch length while an explicit larger value still wins.
-                'budget-minutes': String(Math.max(25, Number(process.env.BUDGET_MINUTES) || 25)),
+                'budget-minutes': String(Math.max(30, Number(process.env.BUDGET_MINUTES) || 30)),
                 'prev-pending': String(pending),
                 'chain-depth': String(depth + 1),
                 'retry-count': String(retryable ? nextRetry : 0),
