@@ -338,6 +338,26 @@ export function plainText(node) {
 }
 
 /**
+ * Root-absolute allowlist ref for a relative link, or null.
+ *
+ * `./img/x.pdf` from a hardware page resolves to `/hardware/img/x.pdf` at
+ * render time; the allowlist stores the resolved form. Matching the trailing
+ * path pairs the two without guessing the page's route prefix, and only for a
+ * clearly relative value (`./…` / `../…`).
+ */
+function allowlistedRelativeRef(value, entries) {
+  // Site-local only: a relative path (`./img/x.pdf`) or a root-absolute one,
+  // including the locale base prefix Docusaurus may already have added.
+  if (!/^(?:\.{1,2}\/|\/)/.test(value)) return null;
+  const clean = value.replace(/^(?:\.{1,2}\/)+/, '');
+  const entry = entries.find((candidate) => {
+    const ref = candidate.ref.replace(/^\//, '');
+    return value.endsWith(`/${ref}`) || clean === ref || clean.endsWith(`/${ref}`) || ref.endsWith(`/${clean}`);
+  });
+  return entry ? entry.ref : null;
+}
+
+/**
  * Replace allowlisted dead links/images with their plain-text label.
  *
  * `staticDir` is checked when given: a reference whose file exists is never
@@ -359,9 +379,16 @@ export function dropAllowlistedDeadLinks(tree, {
       const child = node.children[index];
       const isLinkLike = child.type === 'link' || child.type === 'image';
       if (isLinkLike && typeof child.url === 'string') {
-        const key = staticKeyFor(child.url);
-        const {state} = key ? allowlistState(child.url.split('#')[0].split('?')[0], entries, today) : {state: 'none'};
-        const filePath = staticDir && key ? staticFileFor(staticDir, key.key) : null;
+        const target = child.url.split('#')[0].split('?')[0];
+        const key = staticKeyFor(target);
+        // A relative link to the same dead asset (`./img/x.pdf` resolves under
+        // the page's own route, so it has no static key) is matched by the
+        // entry's trailing path: the allowlist names the dead file, not one
+        // spelling of the link. The existence check below still applies.
+        const ref = key ? target : allowlistedRelativeRef(target, entries);
+        const {state} = ref ? allowlistState(ref, entries, today) : {state: 'none'};
+        const refKey = ref ? staticKeyFor(ref) : null;
+        const filePath = staticDir && refKey ? staticFileFor(staticDir, refKey.key) : null;
         const exists = filePath ? fs.existsSync(filePath) : false;
         if (state === 'allowed' && !exists) {
           const label = child.type === 'image'

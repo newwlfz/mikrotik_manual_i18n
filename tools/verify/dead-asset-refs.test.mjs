@@ -133,3 +133,33 @@ test('a malformed allowlist is an error, not silently ignored', () => {
   fs.writeFileSync(allowlistPath, '- ref: /hardware/img/missing.pdf\n  reason: no until\n');
   assert.throws(() => checkDeadAssetRefs({root, allowlistPath, today: TODAY}), /until must be YYYY-MM-DD/);
 });
+
+test('a relative link to an allowlisted dead asset is dropped like the root-absolute form', async () => {
+  const {dropAllowlistedDeadLinks} = await import('../lib/dead-asset-refs.mjs');
+  const entries = [{ref: '/hardware/img/x.pdf', reason: 'gone', until: '2026-12-31'}];
+  const link = (url, text) => ({type: 'link', url, children: [{type: 'text', value: text}]});
+  const tree = {
+    type: 'root',
+    children: [
+      {
+        type: 'paragraph',
+        children: [
+          link('./img/x.pdf', 'PDF'),
+          {type: 'text', value: ' '},
+          link('/mikrotik_manual_zh_hans/hardware/img/x.pdf', 'PDF2'),
+          {type: 'text', value: ' '},
+          link('./img/present.pdf', 'OK'),
+        ],
+      },
+    ],
+  };
+  const dropped = dropAllowlistedDeadLinks(tree, {entries, file: 'hardware/x.md', staticDir: null, today: TODAY, log: () => {}});
+  assert.deepEqual(dropped.map((item) => item.ref), ['./img/x.pdf', '/mikrotik_manual_zh_hans/hardware/img/x.pdf']);
+  const children = tree.children[0].children;
+  assert.equal(children[0].type, 'text');
+  assert.equal(children[0].value, 'PDF');
+  assert.equal(children[2].type, 'text');
+  assert.equal(children[2].value, 'PDF2');
+  // A relative link that is not allowlisted stays a link.
+  assert.equal(children[4].type, 'link');
+});
