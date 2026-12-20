@@ -2,7 +2,7 @@
 title: "Quick Guide - mANTBox 52 15s"
 slug: /quick-guide-mantbox-52-15s
 source: https://manual.mikrotik.com/hardware/quick-guide-mantbox-52-15s
-captured_at: '2026-12-19T08:53:52.812Z'
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-mantbox-52-15s-101501310344cfce80922f0f2ec0a1d2.pdf" target="_blank" rel="noopener">PDF file</a>.

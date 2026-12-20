@@ -2,7 +2,7 @@
 title: "Quick Guide G14-b - Chateau LTE12"
 slug: /quick-guide-g14-b-chateau-lte12
 source: https://manual.mikrotik.com/hardware/quick-guide-g14-b-chateau-lte12
-captured_at: '2026-12-19T08:53:52.812Z'
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g14-b-chateau-lte12-bafe4888df81042aaced736120a4bf7d.pdf" target="_blank" rel="noopener">PDF file</a>.

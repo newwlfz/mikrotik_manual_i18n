@@ -2,7 +2,7 @@
 title: "IoT products"
 slug: /iot-products
 source: https://manual.mikrotik.com/hardware/iot-products
-captured_at: '2026-12-19T08:53:52.812Z'
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 IoT gateways, sensors and radios: KNOT, TG-BT5, IAQM/Claire, the LoRa (LR) kits and embedded LTE modules. Pages cover powering, installation and connectivity.

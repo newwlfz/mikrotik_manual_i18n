@@ -2,7 +2,7 @@
 title: "Wireless Wire Dish"
 slug: /wireless-wire-dish
 source: https://manual.mikrotik.com/hardware/wireless-wire-dish
-captured_at: '2026-12-19T08:53:52.812Z'
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/wireless-wire-dish-0b7f9054624012522cbc79e78af307a1.pdf" target="_blank" rel="noopener">PDF file</a>.

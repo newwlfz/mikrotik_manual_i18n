@@ -2,7 +2,7 @@
 title: "Quick Guide - CRS112-8P-4S-IN"
 slug: /quick-guide-crs112-8p-4s-in
 source: https://manual.mikrotik.com/hardware/quick-guide-crs112-8p-4s-in
-captured_at: '2026-12-19T08:53:52.812Z'
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-crs112-8p-4s-in-e4af0befd5673ceb0e0e0b4b85943e9e.pdf" target="_blank" rel="noopener">PDF file</a>.

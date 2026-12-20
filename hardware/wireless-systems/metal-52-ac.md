@@ -2,7 +2,7 @@
 title: "Metal 52 ac"
 slug: /metal-52-ac
 source: https://manual.mikrotik.com/hardware/metal-52-ac
-captured_at: '2026-12-19T08:53:52.812Z'
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![Metal 52 ac](/img/fa3177f820e53e92.jpg)

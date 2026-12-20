@@ -2,7 +2,7 @@
 title: "Quick Guide - CCR2004-16G-2S+PC"
 slug: /quick-guide-ccr2004-16g-2s-plus-pc
 source: https://manual.mikrotik.com/hardware/quick-guide-ccr2004-16g-2s-plus-pc
-captured_at: '2026-12-19T08:53:52.812Z'
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-ccr2004-16g-2s-plus-pc-828dd02f75a66052f531b7738d41a438.pdf" target="_blank" rel="noopener">PDF file</a>.

@@ -2,7 +2,7 @@
 title: "Hardware Guides"
 sidebar_position: 1
 source: https://manual.mikrotik.com/hardware/
-captured_at: '2026-12-19T08:53:52.812Z'
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 Hardware manuals for MikroTik products — covering ports, slots, buttons, mounting

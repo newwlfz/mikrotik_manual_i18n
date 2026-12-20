@@ -2,7 +2,7 @@
 title: "Quick Guides"
 slug: /quick-guides
 source: https://manual.mikrotik.com/hardware/quick-guides
-captured_at: '2026-12-19T08:53:52.812Z'
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 One-page quick guides for MikroTik products. Each guide contains first steps, safety and regulatory information, and the technical specifications, in 30 languages.

@@ -2900,11 +2900,6 @@
     "id": "cli-reference/ip/cloud/back-to-home-file/index"
   },
   {
-    "href": "/docs/7.24/cli-reference/ip/cloud/back-to-home-file/settings/",
-    "label": "settings",
-    "id": "cli-reference/ip/cloud/back-to-home-file/settings/index"
-  },
-  {
     "href": "/docs/7.24/cli-reference/ip/cloud/back-to-home-user/",
     "label": "back-to-home-user",
     "id": "cli-reference/ip/cloud/back-to-home-user/index"
@@ -2913,6 +2908,11 @@
     "href": "/docs/7.24/cli-reference/ip/cloud/force-update/",
     "label": "force-update",
     "id": "cli-reference/ip/cloud/force-update/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/ip/cloud/back-to-home-file/settings/",
+    "label": "settings",
+    "id": "cli-reference/ip/cloud/back-to-home-file/settings/index"
   },
   {
     "href": "/docs/7.24/cli-reference/ip/cloud/back-to-home-user/show-client-config/",
@@ -4885,6 +4885,16 @@
     "id": "cli-reference/system/resource/hardware/index"
   },
   {
+    "href": "/docs/7.24/cli-reference/system/resource/irq/",
+    "label": "irq",
+    "id": "cli-reference/system/resource/irq/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/system/resource/monitor/",
+    "label": "monitor",
+    "id": "cli-reference/system/resource/monitor/index"
+  },
+  {
     "href": "/docs/7.24/cli-reference/system/resource/hardware/authorize/",
     "label": "authorize",
     "id": "cli-reference/system/resource/hardware/authorize/index"
@@ -4898,16 +4908,6 @@
     "href": "/docs/7.24/cli-reference/system/resource/hardware/usb-settings/",
     "label": "usb-settings",
     "id": "cli-reference/system/resource/hardware/usb-settings/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/system/resource/irq/",
-    "label": "irq",
-    "id": "cli-reference/system/resource/irq/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/system/resource/monitor/",
-    "label": "monitor",
-    "id": "cli-reference/system/resource/monitor/index"
   },
   {
     "href": "/docs/7.24/cli-reference/system/resource/irq/rps/",
@@ -6705,21 +6705,6 @@
     "id": "user-guides/routing-and-networking-protocols/mpls/index"
   },
   {
-    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/multicast/",
-    "label": "Multicast",
-    "id": "user-guides/routing-and-networking-protocols/multicast/index"
-  },
-  {
-    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target/",
-    "label": "Route Distinguisher and Route Target",
-    "id": "user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target/index"
-  },
-  {
-    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/route-selection-and-filtering/",
-    "label": "Route Selection and Filtering",
-    "id": "user-guides/routing-and-networking-protocols/route-selection-and-filtering/index"
-  },
-  {
     "href": "/docs/7.24/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing/",
     "label": "EXP bit and MPLS Queuing",
     "id": "user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing/index"
@@ -6738,6 +6723,21 @@
     "href": "/docs/7.24/user-guides/routing-and-networking-protocols/mpls/vpls/",
     "label": "VPLS",
     "id": "user-guides/routing-and-networking-protocols/mpls/vpls/index"
+  },
+  {
+    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/multicast/",
+    "label": "Multicast",
+    "id": "user-guides/routing-and-networking-protocols/multicast/index"
+  },
+  {
+    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target/",
+    "label": "Route Distinguisher and Route Target",
+    "id": "user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target/index"
+  },
+  {
+    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/route-selection-and-filtering/",
+    "label": "Route Selection and Filtering",
+    "id": "user-guides/routing-and-networking-protocols/route-selection-and-filtering/index"
   },
   {
     "href": "/docs/7.24/user-guides/routing-and-networking-protocols/mpls/vpls/control-word/",

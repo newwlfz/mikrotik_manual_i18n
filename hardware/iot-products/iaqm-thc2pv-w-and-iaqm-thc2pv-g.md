@@ -2,7 +2,7 @@
 title: "IAQM-THC2PV-W and IAQM-THC2PV-G"
 slug: /iaqm-thc2pv-w-and-iaqm-thc2pv-g
 source: https://manual.mikrotik.com/hardware/iaqm-thc2pv-w-and-iaqm-thc2pv-g
-captured_at: '2026-12-19T08:53:52.812Z'
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/iaqm-thc2pv-w-and-iaqm-thc2pv-g-927674a7391e482b2eba3c445347e3bd.pdf" target="_blank" rel="noopener">PDF file</a>.

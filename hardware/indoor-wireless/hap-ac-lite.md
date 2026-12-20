@@ -2,7 +2,7 @@
 title: "hAP ac lite"
 slug: /hap-ac-lite
 source: https://manual.mikrotik.com/hardware/hap-ac-lite
-captured_at: '2026-12-19T08:53:52.812Z'
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/hap-ac-lite-8e8dbc8143c0f5fba2a1fbca19eb0b27.pdf" target="_blank" rel="noopener">PDF file</a>.

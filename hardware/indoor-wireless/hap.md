@@ -2,7 +2,7 @@
 title: "hAP"
 slug: /hap
 source: https://manual.mikrotik.com/hardware/hap
-captured_at: '2026-12-19T08:53:52.812Z'
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/hap-c9770e58c45894588229731d9143d83d.pdf" target="_blank" rel="noopener">PDF file</a>.

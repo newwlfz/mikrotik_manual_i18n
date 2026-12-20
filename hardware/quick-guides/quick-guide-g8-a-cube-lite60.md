@@ -2,7 +2,7 @@
 title: "Quick Guide G8-a - Cube Lite60"
 slug: /quick-guide-g8-a-cube-lite60
 source: https://manual.mikrotik.com/hardware/quick-guide-g8-a-cube-lite60
-captured_at: '2026-12-19T08:53:52.812Z'
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g8-a-cube-lite60-e0fbcabb9e7778ab5bb653cb86cb6917.pdf" target="_blank" rel="noopener">PDF file</a>.

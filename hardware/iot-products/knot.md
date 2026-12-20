@@ -2,7 +2,7 @@
 title: "KNOT"
 slug: /knot
 source: https://manual.mikrotik.com/hardware/knot
-captured_at: '2026-12-19T08:53:52.812Z'
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/knot-946091ad4c47a2e8a1e7e73892c75438.pdf" target="_blank" rel="noopener">PDF file</a>.
