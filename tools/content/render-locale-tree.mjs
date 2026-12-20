@@ -77,6 +77,7 @@ export const INCLUDE_RULES = [
         'config/code-fence-languages.yml',
         'config/compliance-headings.yml',
         'config/english-only-blocks.yml',
+        'config/dead-asset-refs.yml',
         'config/force-translate.yml',
         'config/known-translations.yml',
         'config/policy-blocks.yml',
