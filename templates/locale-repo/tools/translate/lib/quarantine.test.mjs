@@ -123,3 +123,20 @@ test('settings come from the env first, then config, then the defaults', () => {
     {threshold: 5, cooldownMs: HOUR / 2},
   );
 });
+
+test('a translate-toolchain change resets the ledger like a model change', () => {
+  const dir = tmpWorkDir();
+  const config = {model: 'm1', baseUrl: 'https://a'};
+  // A ledger written by an older toolchain: the same model, older rules.
+  const old = loadQuarantine(dir, {fingerprint: 'm1@https://a|tool:0', now: 0});
+  const hash = blockHash(BLOCK);
+  for (let i = 0; i < 3; i += 1) recordFailure(old, {file: FILE, blockHash: hash, now: i});
+  saveQuarantine(dir, old);
+  assert.equal(Object.keys(old.entries).length, 1);
+
+  const reset = loadQuarantine(dir, {fingerprint: llmFingerprint(config)});
+  assert.deepEqual(reset.entries, {});
+  assert.equal(reset.fingerprint, llmFingerprint(config));
+  // The fingerprint carries the toolchain version, not just model + endpoint.
+  assert.match(llmFingerprint(config), /\|tool:\d+$/);
+});

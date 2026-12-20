@@ -12,7 +12,11 @@
  *   - after the cooldown it is retried: a success clears the entry, a failure
  *     re-quarantines it;
  *   - a change of the LLM fingerprint (model or endpoint) clears the ledger,
- *     because a different model is a different chance of success.
+ *     because a different model is a different chance of success; the
+ *     translate toolchain version is part of that fingerprint for the same
+ *     reason: after a fix the same answer is judged by different rules, and
+ *     entries recorded by the old rules would keep it out of the queue for the
+ *     whole cooldown.
  *
  * The ledger is data, not policy: thresholds come from the caller
  * (`config/translation.yml#quarantine` / `TRANSLATE_QUARANTINE_*`), and the
@@ -29,6 +33,14 @@ import {writeFileAtomic} from './paths.mjs';
 
 export const QUARANTINE_SCHEMA = 1;
 export const QUARANTINE_FILE = 'quarantine.json';
+/**
+ * Version of the acceptance rules that produced the recorded failures.
+ *
+ * Part of `llmFingerprint`: bump it whenever a fix changes which answers the
+ * structure check, the assessment or the repairs accept, so the first batch
+ * after the fix retries the blocks instead of serving out the old cooldown.
+ */
+export const QUARANTINE_TOOLCHAIN = 2;
 export const DEFAULT_FAILURE_THRESHOLD = 3;
 export const DEFAULT_COOLDOWN_MS = 6 * 60 * 60 * 1000;
 
@@ -62,7 +74,7 @@ export function entryKey(file, hash) {
 export function llmFingerprint(config = {}) {
   const model = String(config?.model ?? '').trim();
   const baseUrl = String(config?.baseUrl ?? '').trim().replace(/\/+$/, '');
-  return `${model}@${baseUrl}`;
+  return `${model}@${baseUrl}|tool:${QUARANTINE_TOOLCHAIN}`;
 }
 
 /** A fresh, empty ledger. */
