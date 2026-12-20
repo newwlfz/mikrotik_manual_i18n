@@ -230,3 +230,19 @@ test('an identity TM entry cannot freeze a mixed table', () => {
   const notationTm = {entries: new Map([[blockKey(notation), {text: notation}]])};
   assert.equal(deliberatelyEnglishReason(notation, {tm: notationTm}), 'tm-identity');
 });
+
+test('a row that gains Chinese is kept even while English remains', async () => {
+  const source = [
+    '| Feature | Description |',
+    '| :-- | :-- |',
+    '| **frequency** | Channel frequency value in MHz on which AP will operate. |',
+  ].join('\n');
+  const chat = (prompt) =>
+    prompt.includes('Markdown table row')
+      ? '| **frequency** | 频道频率值 in MHz on which AP will operate. |'
+      : prompt;
+  const result = await repairTableWithModel({source, target: source, chat, locale: 'zh-Hans'});
+  assert.equal(result.translated, 1);
+  assert.match(result.text, /频道频率值/);
+  assert.deepEqual(tableRowsUntranslated(result.text), [2], 'still pending for the next batch');
+});

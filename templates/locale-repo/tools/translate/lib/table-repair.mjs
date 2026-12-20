@@ -29,11 +29,13 @@ import {
   linkTargets,
   mdxTagSequence,
   repairMdxTags,
+  repairInlineCode,
   tableRowIsEnglish,
   tableRows,
 } from './blocks.mjs';
 import {ANCHOR_RULE, productNameRule, targetLanguage} from './prompts.mjs';
 import {scriptIssues} from './script-check.mjs';
+import {cjkCount} from './cjk.mjs';
 
 /** Same values in the same order (link targets and code spans). */
 function sameSequence(left, right) {
@@ -65,6 +67,18 @@ function sameRowShape(source, candidate) {
     sameSequence(left.images, right.images) &&
     sameSequence(left.sources, right.sources)
   );
+}
+
+/**
+ * Did the answer add target-language text even though English remains?
+ *
+ * A row of a dense parameter table is translated in pieces: accepting only a
+ * completely English-free row made every attempt a failure and the block never
+ * moved. Progress is kept, the row still counts as untranslated by the
+ * planner, and the next batch continues from the improved text.
+ */
+function madeProgress(source, candidate) {
+  return cjkCount(candidate) > cjkCount(source);
 }
 
 /**
@@ -216,13 +230,16 @@ export async function repairTableWithModel({
       budget.left -= 1;
       const answer = parseRowAnswer(await chat(rowPrompt(locale, sourceRow, {strict: attempt > 1})));
       if (!answer) continue;
-      let candidate = answer;
+      // The model rewraps code spans as often as it drops tags; restore them
+      // before judging the row, exactly like the block writer does.
+      let candidate = repairInlineCode(sourceRow, answer).text;
       if (!sameRowShape(sourceRow, candidate)) {
         const repaired = repairMdxTags(sourceRow, candidate);
         if (repaired.unfixable || !sameRowShape(sourceRow, repaired.text)) continue;
-        candidate = repaired.text;
+        candidate = repairInlineCode(sourceRow, repaired.text).text;
+        if (!sameRowShape(sourceRow, candidate)) continue;
       }
-      if (tableRowIsEnglish(candidate)) continue;
+      if (tableRowIsEnglish(candidate) && !madeProgress(sourceRow, candidate)) continue;
       if (scriptIssues(candidate, locale).length) continue;
       done = candidate;
       break;
@@ -246,9 +263,10 @@ export async function repairTableWithModel({
         if (!sameRowShape(cell, candidate)) {
           const repaired = repairMdxTags(cell, candidate);
           if (repaired.unfixable || !sameRowShape(cell, repaired.text)) continue;
-          candidate = repaired.text;
+          candidate = repairInlineCode(cell, repaired.text).text;
+          if (!sameRowShape(cell, candidate)) continue;
         }
-        if (tableRowIsEnglish(`|${candidate}|`)) {
+        if (tableRowIsEnglish(`|${candidate}|`) && !madeProgress(cell, candidate)) {
           const runs = await translateCellRuns(cell, {chat, locale, budget});
           if (!runs) continue;
           candidate = runs;

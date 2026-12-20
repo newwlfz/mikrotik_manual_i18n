@@ -1770,8 +1770,16 @@ function cellLanguage(cell, names = []) {
       .replace(/`[^`]*`/g, ' '),
     names,
   );
+  // Ordinary sentence words are lower case. A capitalised sequence is a name
+  // (`Server Name Indication`, `Go Daddy Root Certificate Authority`) and a
+  // technical term stays English in a translated row; neither may tip the
+  // balance. `naturalLanguageWords` lower-cases, so count the tokens here.
+  const lower = (text.match(/[A-Za-z][A-Za-z'’-]*/g) || []).filter(
+    (token) => /^[a-z]{2,}/.test(token) && !isNotationToken(token),
+  ).length;
   return {
     words: naturalLanguageWords(text).length,
+    lower,
     cjk: (text.match(/[\u3400-\u9fff\uf900-\ufaff]/g) || []).length,
     prose: sentenceEvidence(text),
   };
@@ -1796,12 +1804,12 @@ export function tableRowIsEnglish(row, {names = [], header = false} = {}) {
     // decide that a translated row is English. The header has no key cell.
     if (!header && index === 0 && cells.length > 1) continue;
     const cell = cells[index];
-    const {words, cjk, prose} = cellLanguage(cell, names);
+    const {lower, cjk, prose} = cellLanguage(cell, names);
     // The English must outweigh the translated text, not merely exist: a
     // translated row that keeps a technical phrase (`Virtual Routing and
     // Forwarding 实例`) has a few English words next to a few Han characters
     // and is not untranslated.
-    if (prose && words > cjk) return true;
+    if (prose && lower * 1.5 >= cjk && lower >= 2) return true;
   }
   return false;
 }
