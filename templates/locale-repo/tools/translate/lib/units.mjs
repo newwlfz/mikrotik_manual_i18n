@@ -193,6 +193,10 @@ export function deliberatelyEnglishReason(
   if (policy) return policy.rule;
   if (isFencedAdmonition(block)) return null;
   if (patch && patch.keepEnglish.has(key)) return 'page-patch';
+  // A mixed table is not deliberately English. An identity entry or a lock was
+  // taken when the model repeated the whole table, but the rows that stayed
+  // English are still prose: honouring the entry would hide them forever.
+  if (tableRowsUntranslated(block, {names: policyNames(locale)}).length > 0) return null;
   if (locks.has(key)) return 'keep-english-lock';
   if (!tm) return null;
   const value = lookupBlock(tm, block);

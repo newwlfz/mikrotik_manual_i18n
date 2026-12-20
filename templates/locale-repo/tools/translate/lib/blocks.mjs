@@ -1797,7 +1797,11 @@ export function tableRowIsEnglish(row, {names = [], header = false} = {}) {
     if (!header && index === 0 && cells.length > 1) continue;
     const cell = cells[index];
     const {words, cjk, prose} = cellLanguage(cell, names);
-    if (prose && words * 1.5 >= cjk) return true;
+    // The English must outweigh the translated text, not merely exist: a
+    // translated row that keeps a technical phrase (`Virtual Routing and
+    // Forwarding 实例`) has a few English words next to a few Han characters
+    // and is not untranslated.
+    if (prose && words > cjk) return true;
   }
   return false;
 }

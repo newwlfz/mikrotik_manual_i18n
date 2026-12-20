@@ -12,7 +12,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import {mdxTagSequence, tableRowIsEnglish, tableRowsUntranslated} from './blocks.mjs';
-import {pendingSegments} from './units.mjs';
+import {deliberatelyEnglishReason, pendingSegments} from './units.mjs';
+import {blockKey} from './tm.mjs';
 import {validateMdxDocument} from './mdx-validation.mjs';
 import {repairTableWithModel} from './table-repair.mjs';
 
@@ -202,4 +203,30 @@ test('a command example cell does not make a translated row English', () => {
     tableRowIsEnglish('| **deserialize** | This command deserializes a value from JSON. |'),
     true,
   );
+});
+
+test('a translated row that keeps a technical English phrase is not untranslated', () => {
+  const table = [
+    '| 属性 | 说明 |',
+    '| :-- | :-- |',
+    '| **vrf**（name；默认值：main） | 要使用的 Virtual Routing and Forwarding 实例。 |',
+    '| **port**（integer） | 监听端口。 |',
+  ].join('\n');
+  assert.deepEqual(tableRowsUntranslated(table), []);
+});
+
+test('an identity TM entry cannot freeze a mixed table', () => {
+  const table = [
+    '| 属性 | 说明 |',
+    '| :-- | :-- |',
+    '| **disabled** | 是否启用。 |',
+    '| **frequency** | Channel frequency value in MHz on which AP will operate. |',
+  ].join('\n');
+  const tm = {entries: new Map([[blockKey(table), {text: table}]])};
+  assert.equal(deliberatelyEnglishReason(table, {tm}), null, 'the English row stays queued');
+
+  // A table that is notation only keeps its identity entry.
+  const notation = '| ether1 | 2028 |\n| :-- | :-- |\n| ether2 | 4076 |';
+  const notationTm = {entries: new Map([[blockKey(notation), {text: notation}]])};
+  assert.equal(deliberatelyEnglishReason(notation, {tm: notationTm}), 'tm-identity');
 });
