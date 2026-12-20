@@ -491,6 +491,12 @@ jobs:
           for target in i18n work/translate state; do
             if [ -e "$target" ]; then git add -A "$target"; fi
           done
+          # 隔离账本是跨批次状态，但老语种仓的 .gitignore 是在它出现之前生成的
+          # （.gitignore 不在代码下发白名单里），`git add -A` 会默默跳过它：
+          # 每个 CI job 于是从空账本开始，同一块每批重付一次钱。显式 -f 入库。
+          if [ -f work/translate/quarantine.json ]; then
+            git add -f work/translate/quarantine.json
+          fi
           if git diff --cached --quiet; then
             echo "no translation progress to commit"
             exit 0
