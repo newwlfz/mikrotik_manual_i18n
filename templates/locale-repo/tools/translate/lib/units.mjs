@@ -130,7 +130,12 @@ export function pendingSegments(body, {locale = DEFAULT_TARGET_LOCALE, englishOn
     if (
       !isTranslatableProse(text) &&
       !isPartlyEnglishAdmonition(text) &&
-      !isPlannableHeading(text, {locale})
+      !isPlannableHeading(text, {locale}) &&
+      // `config/force-translate.yml` is the operator override: a notation-shaped
+      // line that is really a label ("Read-only values:") is queued anyway.
+      // Without this, the planner skipped it while `verify` counted it as
+      // English debt, so the release gate could never pass.
+      !forcedBlocks().has(normalize(text))
     ) {
       continue;
     }

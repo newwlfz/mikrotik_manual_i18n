@@ -1,0 +1,20 @@
+# Blocks the planner would classify as notation but that are really prose.
+#
+# `pendingSegments` skips a block when `isTranslatableProse` is false. Short
+# lead-in labels and one-line notes are mostly identifiers, so the notation
+# heuristic says "nothing to translate" -- but `translate verify` counts the
+# same English line as an untranslated block, and the release gate requires
+# both to agree. Listing the exact English text here queues it without
+# widening the heuristic to the hundreds of `R1:`-style labels elsewhere.
+#
+# Keep entries exact (the lookup is `normalize()`d): a line that changes
+# upstream stops matching and is simply planned as before.
+blocks:
+  - 'IS-IS adjacencies. Read-only.'
+  - 'Read-only values:'
+  - 'Plain-text password:'
+  - 'Available SNMP OIDs:'
+  - 'Add "Payload codec":'
+  - 'RouterOS LPA supports:'
+  - 'Read-only properties:'
+  - 'On DHCP-Relay:'

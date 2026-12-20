@@ -7,6 +7,12 @@
 # `translate verify` counts them as `intentionalEnglish` instead of
 # `untranslatedBlocks`.
 prefixes:
+  # Markdown image blocks are never sent to the translator (`translateBlocks`
+  # keeps a picture byte for byte, because a model that returns text would
+  # delete it). Their English alt text is therefore not translatable debt: the
+  # official pictogram is the content. This is a prefix, so every picture with
+  # the same caption matches.
+  - '![Read the instructions pictogram]'
   - 'Press Ctrl+E to enter etherboot mode'
   - 'Do you really want to format your storage device?'
   - 'Board type:'
