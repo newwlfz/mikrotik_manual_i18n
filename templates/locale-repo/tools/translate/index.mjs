@@ -167,6 +167,28 @@ import {
   commentKey,
   translateCodeComments,
 } from './lib/code-comments.mjs';
+import {createPageClock, pageMaxMs} from './lib/page-cap.mjs';
+import {comparePages, failureCountFor} from './lib/page-order.mjs';
+import {
+  blockHash,
+  countQuarantined,
+  entryOf,
+  isQuarantined,
+  llmFingerprint,
+  loadQuarantine,
+  quarantineSettings,
+  recordFailure,
+  recordSuccess,
+  saveQuarantine,
+} from './lib/quarantine.mjs';
+import {
+  applyPageDelta,
+  createPendingTracker,
+  pendingEntryFromItems,
+  pendingEntryOf,
+  recountPending,
+} from './lib/pending-tracker.mjs';
+import {translationPolicy} from './lib/translation-policy.mjs';
 
 const STATE_FILE = path.join(REPO, 'state/translation-state.json');
 /** Journal of the last batch run: what it did, how it stopped, what is left. */
@@ -541,6 +563,27 @@ function isHeadingBlock(block) {
  */
 function recordFailedBlock(run, {file, block, reason}) {
   run.recordBlockError({file, block, reason});
+  // Cross-batch memory of stubborn blocks: the same English block that keeps
+  // failing is quarantined after a few batches instead of being paid for again
+  // and again. It stays pending (the overlay keeps the English), so this never
+  // pretends the work is done.
+  if (run.quarantine && block && block !== 'overlay') {
+    const hash = blockHash(block);
+    const {entry, added} = recordFailure(run.quarantine, {
+      file,
+      blockHash: hash,
+      reason,
+      threshold: run.quarantineThreshold,
+      cooldownMs: run.quarantineCooldownMs,
+    });
+    run.quarantineDirty = true;
+    if (added) {
+      progress.write(
+        `quarantine_added=${file}:${hash} failures=${entry.failures} ` +
+          `until=${new Date(entry.until).toISOString()}\n`,
+      );
+    }
+  }
   if (isHeadingBlock(block)) {
     run.recordHeadingError({
       file,
@@ -788,6 +831,11 @@ function planSection(
     files,
     kinds = {blocks: true, title: true, labels: true},
     locale = section.locale || DEFAULT_TARGET_LOCALE,
+    // Pre-walked source list (the incremental checkpoint re-plans one page and
+    // must not re-walk the whole tree for it) and the batch order (applied
+    // before `limit`, so a capped repair run selects the cheapest pages).
+    sourceFiles = null,
+    order = null,
   },
 ) {
   const sourceBase = path.join(REPO, section.source);
@@ -796,7 +844,7 @@ function planSection(
   // English-only console prefixes are read once for the whole section.
   const descriptionEnglishOnly = englishOnlySet();
   const items = [];
-  for (const sourcePath of walkMarkdown(sourceBase)) {
+  for (const sourcePath of sourceFiles || walkMarkdown(sourceBase)) {
     const rel = relative(sourceBase, sourcePath);
     if (only && rel !== only) continue;
     if (files && files.size && !files.has(rel)) continue;
@@ -978,7 +1026,13 @@ function planSection(
       needsDescription,
       description: overlayDescription,
     });
-    if (limit && items.length >= limit) break;
+    // With an order the selection happens after sorting, so every page is
+    // planned first; without one this keeps the original early exit.
+    if (!order && limit && items.length >= limit) break;
+  }
+  if (order) {
+    items.sort(order);
+    if (limit && items.length > limit) items.length = limit;
   }
   return items;
 }
@@ -1504,6 +1558,38 @@ function createRun({budgetMinutes = null, maxBlocks = null} = {}) {
     checkpoint: null,
     /** Recomputes the planner's pending counts, used at each page checkpoint. */
     recomputePending: null,
+    /**
+     * Incremental pending accounting (see lib/pending-tracker.mjs). The tracker
+     * is seeded by one full `countPending` at batch start and updated per page;
+     * `pendingNeedsRecount` forces a full recount when a page's delta cannot be
+     * trusted (an error, or a keep-English lock that changes other pages too).
+     */
+    pendingTracker: null,
+    pendingNeedsRecount: false,
+    /**
+     * Whether the run's `--kinds` plans every unit `countPending` counts. A
+     * narrowed repair run (`--kinds=blocks`) would give a page a smaller
+     * "before" than the full count, so its delta is not local: recount instead.
+     */
+    pendingIncrementalAllowed: true,
+    /**
+     * Bumped whenever a keep-English lock is taken. A lock changes how *every*
+     * page containing that block plans, so a page that started before the lock
+     * cannot apply its own delta: its checkpoint compares this generation and
+     * recounts instead (see checkpointPending).
+     */
+    pendingGeneration: 0,
+    /** Quarantine ledger of stubborn blocks (see lib/quarantine.mjs). */
+    quarantine: null,
+    quarantineDirty: false,
+    quarantineThreshold: 3,
+    quarantineCooldownMs: 6 * 60 * 60 * 1000,
+    /** Per-page wall-clock cap (see lib/page-cap.mjs); 0 disables it. */
+    pageMaxMs: 0,
+    /** Pages that hit the per-page cap and were flushed partially. */
+    cappedPages: 0,
+    /** Blocks left English without a request because they were quarantined. */
+    quarantinedBlocks: 0,
   };
   run.room = () => {
     if (run.stopped) return 0;
@@ -1556,18 +1642,21 @@ function createRun({budgetMinutes = null, maxBlocks = null} = {}) {
     if (run.locks.has(key)) return;
     run.locks.add(key);
     run.locked = true;
+    run.pendingGeneration += 1;
   };
   run.lockTitle = (title) => {
     const key = normalize(title);
     if (!key || run.titleLocks.has(key)) return;
     run.titleLocks.add(key);
     run.locked = true;
+    run.pendingGeneration += 1;
   };
   run.lockLabel = (label) => {
     const key = normalize(label);
     if (!key || run.labelLocks.has(key)) return;
     run.labelLocks.add(key);
     run.locked = true;
+    run.pendingGeneration += 1;
   };
   run.recordBlockError = ({file, block, reason}) => {
     if (run.blockErrors.length >= 100) return;
@@ -1645,18 +1734,23 @@ function startCheckpoint(run, {locale, budgetMinutes, maxBlocks, recomputePendin
   } catch (error) {
     process.stderr.write(`warning: previous checkpoint unreadable: ${error.message}\n`);
   }
+  // One authoritative count opens the batch; every later per-page checkpoint
+  // adjusts this copy instead of re-planning the whole tree (see
+  // lib/pending-tracker.mjs), and the batch end recounts it.
+  const pending = recomputePending ? recomputePending() : null;
   const cp = newCheckpoint({
     locale,
     runId: newRunId(run.startedAt),
     startedAt: run.startedAt,
     budgetMinutes,
     maxBlocks,
-    pending: recomputePending ? recomputePending() : null,
+    pending,
     tm: tmCounts(WORK_DIR),
     previousRun: previous,
   });
   run.checkpoint = cp;
   run.recomputePending = recomputePending;
+  run.pendingTracker = pending ? createPendingTracker(pending) : null;
   writeCheckpoint(WORK_DIR, cp);
   return cp;
 }
@@ -1705,12 +1799,20 @@ function finalizeCheckpoint(run) {
   // late (the -8409/-8971 ms headroom in the 30 s reproduction) even though the
   // guard had fired on time. `recordPage` already does the same with `now`.
   const atMs = Date.now();
+  // A stop can land mid-page: the tracked pending is then missing that page's
+  // delta. Recount and re-seed the tracker, so a checkpoint written after this
+  // stop (the page's own flush) continues from an authoritative value.
+  const pending = run.recomputePending ? run.recomputePending() : run.checkpoint.pending;
+  if (run.recomputePending && run.pendingTracker) {
+    recountPending(run.pendingTracker, pending);
+    run.pendingNeedsRecount = false;
+  }
   const result = recordStop(run.checkpoint, {
     stopped: stopState(run),
     limit: run.limit,
     counts: runCounts(run),
     tm: tmCounts(WORK_DIR),
-    pending: run.recomputePending ? run.recomputePending() : run.checkpoint.pending,
+    pending,
     error: run.error
       ? {code: run.error.code ?? null, status: run.error.status ?? null, message: run.error.message}
       : null,
@@ -1718,6 +1820,97 @@ function finalizeCheckpoint(run) {
   });
   writeCheckpoint(WORK_DIR, result);
   return result;
+}
+
+/**
+ * Source file lists for the one-page re-plan, cached per source directory.
+ *
+ * The tree does not change during a batch (only overlays are written), so a
+ * cached walk is exact and turns the per-page pending update from another full
+ * tree walk into one file read.
+ */
+const pagePlanWalkCache = new Map();
+
+/**
+ * The pending contribution of one page after it was written, or null when the
+ * page cannot be planned reliably (the checkpoint then falls back to a full
+ * recount). Same planner as `countPending` and the deploy gate, so the delta
+ * cannot diverge from the authoritative number.
+ */
+function planPagePending(section, rel) {
+  try {
+    const sourceBase = path.join(REPO, section.source);
+    let sourceFiles = pagePlanWalkCache.get(sourceBase);
+    if (!sourceFiles) {
+      sourceFiles = walkMarkdown(sourceBase);
+      pagePlanWalkCache.set(sourceBase, sourceFiles);
+    }
+    const items = planSection(section, {
+      limit: 0,
+      only: rel,
+      kinds: {blocks: true, title: true, labels: true, descriptions: true},
+      sourceFiles,
+    });
+    return pendingEntryFromItems(items);
+  } catch (error) {
+    process.stderr.write(`warning: pending re-plan of ${section.name}/${rel} failed: ${error.message}\n`);
+    return null;
+  }
+}
+
+/**
+ * The pending number for one checkpoint write.
+ *
+ * Incremental when the page's before/after contribution is trustworthy, full
+ * recount otherwise. Correctness rules:
+ *   - a page that took a keep-English lock changes how *other* pages plan, so
+ *     the delta is no longer local: recount;
+ *   - a page whose write/plan failed (`pendingNeedsRecount`, set by the caller)
+ *     is not guessed from a partial result: recount;
+ *   - the final flush (no `item`) is the batch-end authority: recount.
+ */
+function checkpointPending(run, {section, item, pageGeneration}) {
+  if (!run.recomputePending) return run.checkpoint?.pending ?? null;
+  const planChanged = pageGeneration !== null && pageGeneration !== run.pendingGeneration;
+  const recount = (reason) => {
+    const full = run.recomputePending();
+    if (run.pendingTracker) {
+      recountPending(run.pendingTracker, full);
+      run.pendingFallbacks = run.pendingTracker.fallbacks;
+      if (reason && item) {
+        progress.write(`pending_recount=${section.name}/${item.rel} reason=${reason}\n`);
+      }
+    }
+    run.pendingNeedsRecount = false;
+    return full;
+  };
+  if (!run.pendingTracker || run.pendingNeedsRecount || planChanged || !run.pendingIncrementalAllowed) {
+    return recount(
+      planChanged
+        ? 'plan_changed'
+        : run.pendingNeedsRecount
+          ? 'unreliable_page'
+          : !run.pendingIncrementalAllowed
+            ? 'narrowed_kinds'
+            : null,
+    );
+  }
+  if (!item) return recount(null);
+  const after = planPagePending(section, item.rel);
+  if (!after) return recount('page_unplannable');
+  const {mode, pending} = applyPageDelta(run.pendingTracker, {
+    section: section.name,
+    rel: item.rel,
+    before: pendingEntryOf(item),
+    after,
+    fullRecount: () => run.recomputePending(),
+  });
+  run.pendingIncremental = run.pendingTracker.incremental;
+  run.pendingFallbacks = run.pendingTracker.fallbacks;
+  if (mode === 'recount') {
+    progress.write(`pending_recount=${section.name}/${item.rel} reason=unreliable_delta\n`);
+  }
+  return pending;
 }
 
 /**
@@ -1732,12 +1925,24 @@ function finalizeCheckpoint(run) {
  */
 function checkpoint(
   run,
-  {state, modelMemory = null, force = false, locale = DEFAULT_TARGET_LOCALE, section = null, item = null},
+  {
+    state,
+    modelMemory = null,
+    force = false,
+    locale = DEFAULT_TARGET_LOCALE,
+    section = null,
+    item = null,
+    pageGeneration = null,
+  },
 ) {
   writeState(state);
   if (run.locked) {
     saveLocks({blocks: run.locks, titles: run.titleLocks, labels: run.labelLocks});
     run.locked = false;
+  }
+  if (run.quarantine && run.quarantineDirty) {
+    saveQuarantine(WORK_DIR, run.quarantine);
+    run.quarantineDirty = false;
   }
   const now = Date.now();
   if (modelMemory && (force || now - run.lastMemorySave >= 120000)) {
@@ -1748,17 +1953,18 @@ function checkpoint(
     run.lastMemorySave = now;
   }
   if (run.checkpoint) {
-    // Per-page update: cursor / completed / pending (recomputed from the same
-    // planner the deploy gate uses) / durable TM count / elapsed. The next run
-    // reads this only as `previous_run`; it replans from disk, so a stale cursor
-    // can never make it skip a page that is still English.
+    // Per-page update: cursor / completed / pending (incrementally maintained
+    // from the same planner the deploy gate uses, with a full recount as the
+    // fallback) / durable TM count / elapsed. The next run reads this only as
+    // `previous_run`; it replans from disk, so a stale cursor can never make it
+    // skip a page that is still English.
     recordPage(run.checkpoint, {
       // A final flush (no `item`) refreshes counters but must not erase the
       // last page's cursor — that is the audit breadcrumb for the next run.
       ...(item
         ? {section: section?.name ?? null, fileRel: item.rel ?? null, pageIndex: run.pages}
         : {}),
-      pending: run.recomputePending ? run.recomputePending() : run.checkpoint.pending,
+      pending: checkpointPending(run, {section, item, pageGeneration}),
       tm: tmCounts(WORK_DIR),
       counts: runCounts(run),
       atMs: now,
@@ -1838,6 +2044,12 @@ async function processItem(section, item, client0, state, modelMemory, commentMe
   }
   let titles = 0;
   let stopped = false;
+  // Per-page wall-clock cap: independent of the batch budget, it stops new
+  // requests for this page only. The page is still written below (partial
+  // overlay + state), so the work already paid for is kept and the next batch
+  // continues. See lib/page-cap.mjs.
+  const pageClock = createPageClock({maxMs: run.pageMaxMs});
+  let capped = false;
   let failure = null;
   /** Translated front-matter values, filled inside the try and used below. */
   const fields = {};
@@ -1874,6 +2086,14 @@ async function processItem(section, item, client0, state, modelMemory, commentMe
     item.parts[item.indices[offset]].value = text;
     sent += 1;
     const block = item.blocks[offset];
+    // A block that finally translated leaves the quarantine ledger.
+    if (
+      run.quarantine &&
+      recordSuccess(run.quarantine, {file, blockHash: blockHash(block)})
+    ) {
+      run.quarantineDirty = true;
+      progress.write(`quarantine_cleared=${file}:${blockHash(block)}\n`);
+    }
     if (modelMemory) {
       modelMemory.set(`${section.name}\u0000${normalize(block)}`, text.trim());
       const source = sourceForKey(block);
@@ -1945,6 +2165,28 @@ async function processItem(section, item, client0, state, modelMemory, commentMe
           // Broken structure or a bad translation in the memory: do not replay
           // it, translate again.
           tmHits[sent] = null;
+        }
+        // A block quarantined by earlier batches is left English without a
+        // request. It stays pending (the overlay keeps the English), so the
+        // gate and the chain still see it: quarantine is not "done".
+        if (run.quarantine) {
+          const hash = blockHash(item.blocks[sent]);
+          if (isQuarantined(run.quarantine, {file, blockHash: hash})) {
+            const entry = entryOf(run.quarantine, {file, blockHash: hash});
+            progress.write(
+              `quarantined=${file}:${hash} until=${new Date(entry.until).toISOString()} ` +
+                `failures=${entry.failures}\n`,
+            );
+            run.quarantinedBlocks += 1;
+            applyEnglish(sent, item.blocks[sent]);
+            continue;
+          }
+        }
+        // The per-page cap stops new model work on this page; the free memory
+        // hits above are still applied.
+        if (pageClock.expired()) {
+          capped = true;
+          break;
         }
         const room = run.room();
         if (room <= 0) {
@@ -2220,7 +2462,7 @@ async function processItem(section, item, client0, state, modelMemory, commentMe
 
     // `description` and `title` are one request each; they are part of this page's
     // work, so they are skipped when the run has to stop here.
-    const mayContinue = () => !stopped && run.room() > 0;
+    const mayContinue = () => !stopped && !capped && !pageClock.expired() && run.room() > 0;
     // The front-matter `description` feeds `<meta name="description">` and the
     // tag pages (`/tags/<tag>`), so it is translated like the title.
     const sourceDescription = readField(item.sourceFm, 'description');
@@ -2476,7 +2718,7 @@ async function processItem(section, item, client0, state, modelMemory, commentMe
     delete state.files[key].stale;
     delete state.files[key].refresh_blocked;
     delete state.files[key].mdx_checked_sha256;
-    return {sent, reused, titles, remaining, stopped, reverted: true};
+    return {sent, reused, titles, remaining, stopped, capped, elapsedMs: pageClock.elapsed(), reverted: true};
   };
 
   // Whole-page invariant, independent of the per-answer assessment: an overlay
@@ -2519,7 +2761,7 @@ async function processItem(section, item, client0, state, modelMemory, commentMe
   };
   delete state.files[key].stale;
   delete state.files[key].refresh_blocked;
-  return {sent, reused, titles, remaining, stopped};
+  return {sent, reused, titles, remaining, stopped, capped, elapsedMs: pageClock.elapsed()};
 }
 
 /**
@@ -2640,7 +2882,19 @@ async function translateSection(
   state,
   {limit, dryRun, only, files, kinds, modelMemory, commentMemory, concurrency = 4, run},
 ) {
-  const items = planSection(section, {limit, only, files, kinds});
+  // Cheapest pages first and previously-failing pages last (deterministic; see
+  // lib/page-order.mjs). The order is applied before `limit`, so a capped repair
+  // run selects the cheapest pages rather than the first ones on disk.
+  const items = planSection(section, {
+    limit,
+    only,
+    files,
+    kinds,
+    order: (a, b) =>
+      comparePages(a, b, {
+        failureCount: (item) => failureCountFor(run.quarantine, `${section.name}/${item.rel}`),
+      }),
+  });
   const pageLocale = section.locale || DEFAULT_TARGET_LOCALE;
   if (dryRun) {
     // The read-only plan answers the same question the batch does: how much of
@@ -2683,6 +2937,10 @@ async function translateSection(
       const index = cursor++;
       if (index >= items.length) return;
       const item = items[index];
+      // A page in flight must notice a lock taken by a concurrent worker: its
+      // own before/after delta would then attribute a global plan change to
+      // itself (see checkpointPending).
+      const pageGeneration = run.pendingGeneration;
       try {
         const result = await processItem(
           section,
@@ -2694,8 +2952,18 @@ async function translateSection(
           run,
         );
         sentBlocks += result.sent;
-        if (!result.stopped) done++;
+        if (!result.stopped && !result.capped) done++;
         run.pages += 1;
+        if (result.capped) {
+          // The page hit its own wall-clock cap: it was flushed with the blocks
+          // already translated and stays pending. The batch moves on to the
+          // next page instead of stopping like a budget stop does.
+          run.cappedPages += 1;
+          progress.write(
+            `page_capped=${section.name}/${item.rel} elapsed=${result.elapsedMs}ms ` +
+              `translated=${result.sent} remaining=${result.remaining}\n`,
+          );
+        }
         // `translateSection` has no `locale` parameter of its own: the section
         // records the locale the overlay tree was derived for. Referring to a
         // missing `locale` here used to throw after every page, which turned
@@ -2708,6 +2976,7 @@ async function translateSection(
           locale: section.locale || DEFAULT_TARGET_LOCALE,
           section,
           item,
+          pageGeneration,
         });
         progress.write(
           `${section.name}/${item.rel}: ${result.sent} blocks ${result.titles} titles ` +
@@ -2717,6 +2986,10 @@ async function translateSection(
         );
         if (result.stopped) return;
       } catch (error) {
+        // The page may have been partly written before the failure: the
+        // incremental pending is no longer trustworthy, so the next checkpoint
+        // recounts instead of guessing.
+        run.pendingNeedsRecount = true;
         if (isFatalProviderError(error)) {
           // Keep the pages already finished (they are on disk and in `state/`),
           // then fail the job: the workflow commits that progress and does not
@@ -3228,6 +3501,13 @@ async function main() {
     const commentMemory = loadCommentMemory();
     preparePlan({locale, modelMemory});
     const run = createRun({budgetMinutes, maxBlocks});
+    // Per-page wall-clock cap (config/translation.yml#page_max_ms or
+    // TRANSLATE_PAGE_MAX_MS); 0 disables it.
+    run.pageMaxMs = pageMaxMs();
+    // The incremental pending delta is only exact when the plan covers every
+    // unit the full count sees (a `--kinds=blocks` repair run would otherwise
+    // attribute the untranslated title to the page and lower the count).
+    run.pendingIncrementalAllowed = Boolean(kinds.blocks && kinds.title && kinds.labels && kinds.descriptions);
     // The explicit checkpoint is written before anything else can be spent or
     // written. A dry run writes nothing (not even the checkpoint), matching its
     // read-only contract. `recomputePending` is the deploy gate's own planner.
@@ -3257,6 +3537,9 @@ async function main() {
     // queue. Offline: the memory supplies every translation; nothing here calls
     // the model. A missing memory is a warning, never a failure — the run then
     // translates from the overlays as it always did.
+    // Both preprocessing stages below can rewrite overlays, which invalidates
+    // the opening pending count: recount once if either changed a file.
+    let planMutated = false;
     if (!run.stopped && args['refresh-changed'] && !args['no-refresh-changed']) {
       if (!refreshEnabled()) {
         progress.write(
@@ -3292,7 +3575,10 @@ async function main() {
             );
             return;
           }
-          if (refresh.dirty) writeState(state);
+          if (refresh.dirty) {
+            writeState(state);
+            planMutated = true;
+          }
         }
       }
     }
@@ -3308,7 +3594,21 @@ async function main() {
         files,
         log: (line) => progress.write(line),
       });
-      if (swept.dirty) writeState(state);
+      if (swept.dirty) {
+        writeState(state);
+        planMutated = true;
+      }
+    }
+
+    // The opening checkpoint counted the tree before the refresh / MDX sweep.
+    // Re-seed the incremental tracker from the authoritative planner instead of
+    // carrying a stale starting point into the per-page deltas.
+    if (planMutated && run.pendingTracker) {
+      const full = countPending(sections);
+      recountPending(run.pendingTracker, full);
+      recordPage(run.checkpoint, {pending: full, atMs: Date.now()});
+      writeCheckpoint(WORK_DIR, run.checkpoint);
+      progress.write(`pending_recount=preprocess reason=overlays_rebuilt pending=${full.units}\n`);
     }
 
     if (args['dry-run']) {
@@ -3369,6 +3669,19 @@ async function main() {
       // can say "pending N, stopped error" instead of dying with a stack trace.
       run.stopError(error);
       process.stderr.write(`${error.message}\n`);
+    }
+    if (client && !args['dry-run']) {
+      // The quarantine ledger is keyed to the LLM configuration that produced
+      // the failures: a model or endpoint change starts from an empty history.
+      run.quarantine = loadQuarantine(WORK_DIR, {fingerprint: llmFingerprint(client.config)});
+      const settings = quarantineSettings({policy: translationPolicy()});
+      run.quarantineThreshold = settings.threshold;
+      run.quarantineCooldownMs = settings.cooldownMs;
+      progress.write(
+        `quarantine: active=${countQuarantined(run.quarantine)} ` +
+          `entries=${Object.keys(run.quarantine.entries).length} ` +
+          `threshold=${settings.threshold} cooldown_hours=${settings.cooldownMs / 3600000}\n`,
+      );
     }
 
     if (!run.error) {
@@ -3448,6 +3761,15 @@ async function main() {
     // non-negative deadline-elapsed proof. `recordStop` is sticky on the stop
     // time but refreshes counters, so this agrees with the run journal below.
     finalizeCheckpoint(run);
+    // Granularity report: how many per-page checkpoints were incremental vs a
+    // full recount, plus what the page cap and quarantine did. One line, so a
+    // CI log reader can see the saving without parsing every page.
+    progress.write(
+      `batch_limits pending_incremental=${run.pendingIncremental ?? 0} ` +
+        `pending_fallback=${run.pendingFallbacks ?? 0} page_capped=${run.cappedPages} ` +
+        `quarantined_blocks=${run.quarantinedBlocks}` +
+        `${run.quarantine ? ` quarantine_active=${countQuarantined(run.quarantine)}` : ''}\n`,
+    );
     if (client) client.log(USAGE_FILE);
     // The planner's TM and keep-English ledger were loaded once at the start of
     // the batch (preparePlan above), but this batch has just flushed new shards

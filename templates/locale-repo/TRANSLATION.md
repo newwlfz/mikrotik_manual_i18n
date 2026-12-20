@@ -88,6 +88,37 @@ tools are dry-run by default and take `--apply`.
    See [guides/CI.md](guides/CI.md) for the pipeline and the resume state.
 5. `verify` checks parity, code fences, images, front matter and MDX.
 
+#### Batch granularity
+
+One CI batch is 30 minutes by default (`pages.yml` `budget-minutes`, clamped at
+30 when a chain dispatches the next batch), and the batch is built to spend that
+time translating rather than re-counting:
+
+- **Incremental pending.** `pending` is one full `countPending` at the batch
+  start and one at the end (the authoritative value written to
+  `work/translate/checkpoint.json`). Between pages, the checkpoint applies the
+  page's own before/after contribution instead of re-planning the whole tree
+  (13-22 s per page on zh-Hans). A page that cannot be re-planned, a page whose
+  write failed, or a keep-English lock (which changes how *other* pages plan)
+  falls back to a full recount, so a checkpoint is never written from a guess.
+  See `tools/translate/lib/pending-tracker.mjs`.
+- **Quarantine.** A block that keeps failing is remembered across batches in
+  `work/translate/quarantine.json`: after `quarantine.after_failures` (3)
+  failed batches it is skipped for `quarantine.cooldown_hours` (6) without a
+  request. It stays English and **pending** - quarantine never pretends the
+  work is done. After the cooldown it is retried; a success clears it, a
+  failure quarantines it again; a model or endpoint change clears the history.
+  See `tools/translate/lib/quarantine.mjs`.
+- **Per-page cap.** `page_max_ms` (240 s) bounds one page inside a batch: no
+  further request is opened for it, the blocks already translated are flushed
+  (the page write stays atomic) and the batch moves on. The page stays
+  pending. `TRANSLATE_PAGE_MAX_MS` overrides it; `0` disables it. See
+  `tools/translate/lib/page-cap.mjs`.
+- **Cost-aware order.** Within a section, pages are planned cheapest-first
+  (pending blocks + front-matter units) and pages with prior failures last,
+  deterministically. The order is applied before `--limit`, so a repair run
+  picks the cheapest pages. See `tools/translate/lib/page-order.mjs`.
+
 #### The front matter is three translation units, not one
 
 `title`, `description` and `sidebar_label` are translated individually and each

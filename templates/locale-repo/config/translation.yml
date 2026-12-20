@@ -167,3 +167,31 @@ translatable_frontmatter:
 # alignment cannot reconstruct it without duplicating text, and the reviewed
 # (empty: no overlay is preserved byte for byte any more)
 preserve_overlays: []
+
+# Per-page wall-clock cap inside one batch, in milliseconds.
+#
+# The batch budget bounds the whole run, so one stubborn page (a dense table, a
+# page whose blocks keep failing the assessment) can consume most of it: the
+# observed stubborn pages took 6-14 minutes. When a page has spent this long,
+# the batch opens no further request for it, writes the blocks already
+# translated (the per-page write is atomic) and moves on. The page stays
+# pending; nothing is marked done. 0 disables the cap.
+#
+# `TRANSLATE_PAGE_MAX_MS` overrides it for one run without editing this file.
+# Read by `tools/translate/lib/page-cap.mjs`.
+page_max_ms: 240000
+
+# Quarantine of blocks that keep failing across batches.
+#
+# A block that fails the assessment stays English and pending, so every batch
+# plans and pays for it again. After `after_failures` failed batches it is
+# skipped for `cooldown_hours` (no request; it stays pending), then retried: a
+# success clears it, a failure quarantines it again. A change of the LLM model
+# or endpoint clears the whole history. The ledger lives in
+# `work/translate/quarantine.json`, committed with the other batch state.
+#
+# `TRANSLATE_QUARANTINE_FAILURES` / `TRANSLATE_QUARANTINE_COOLDOWN_HOURS`
+# override these for one run. Read by `tools/translate/lib/quarantine.mjs`.
+quarantine:
+  after_failures: 3
+  cooldown_hours: 6
