@@ -57,6 +57,49 @@ export function fenceMask(body) {
   return mask;
 }
 
+/** [start, end) character ranges of the fenced lines of `text`. */
+function fenceRanges(text) {
+  const source = String(text ?? '');
+  const lines = source.split('\n');
+  const mask = fenceMask(source);
+  const ranges = [];
+  let offset = 0;
+  let start = -1;
+  for (let index = 0; index < lines.length; index++) {
+    if (mask[index]) {
+      if (start === -1) start = offset;
+      if (index === lines.length - 1 || !mask[index + 1]) ranges.push([start, offset + lines[index].length]);
+    }
+    offset += lines[index].length + 1;
+  }
+  return ranges;
+}
+
+/** Replace every character inside `ranges` with a space, keeping all offsets. */
+function blankRanges(text, ranges) {
+  if (ranges.length === 0) return String(text ?? '');
+  const chars = String(text ?? '').split('');
+  for (const [start, end] of ranges) {
+    for (let at = Math.max(0, start); at < Math.min(chars.length, end); at++) {
+      if (chars[at] !== '\n') chars[at] = ' ';
+    }
+  }
+  return chars.join('');
+}
+
+/** The text outside fences, split into contiguous segments with their offset. */
+function outsideFenceSegments(text) {
+  const source = String(text ?? '');
+  const fenced = fenceRanges(source);
+  const segments = [];
+  let offset = 0;
+  for (const [start, end] of [...fenced, [source.length, source.length]]) {
+    if (start > offset) segments.push({text: source.slice(offset, start), offset});
+    offset = Math.max(offset, end);
+  }
+  return segments;
+}
+
 /**
  * Segments with their line span in the original body.
  *
@@ -592,27 +635,23 @@ const TICK = String.fromCharCode(96);
 /** Blank out everything that can never be a tag: fences, `code`, `\<tag>`. */
 function maskTagless(text) {
   const source = String(text ?? '');
-  const mask = fenceMask(source);
-  return source
-    .split('\n')
-    .map((line, index) => {
-      if (mask[index]) return ' '.repeat(line.length);
-      // An escaped angle bracket (`\<REASON\>`) is text, never a tag. Mask the
-      // backslash *and* the `<` it escapes: masking only the backslash left the
-      // `<REASON>` visible to MDX_TAG, so an escaped placeholder and a bare tag
-      // had the same tag sequence and a translation that dropped the escape was
-      // accepted -- the assembled page then failed the MDX compile and every
-      // block of the page was reverted. An even number of backslashes is an
-      // escaped backslash, so the `<` that follows it is a real tag start.
-      let out = line.replace(/(\\+)</g, (match, slashes) =>
-        slashes.length % 2 === 1
-          ? ' '.repeat(match.length)
-          : `${' '.repeat(slashes.length)}<`,
-      );
-      out = out.replace(/(`+)([\s\S]*?)\1/g, (match) => ' '.repeat(match.length));
-      return out;
-    })
-    .join('\n');
+  // Mask in document-wide passes, never line by line: an inline code span may
+  // wrap across lines, and a per-line pass leaves the second line unmasked --
+  // `<hub@users.noreply.github.com>` inside a wrapped code span then looked
+  // like an MDX tag, so the source's tag sequence depended on where the line
+  // happened to break and a faithful translation was rejected.
+  let out = blankRanges(source, inlineCodeEntries(source).map((entry) => [entry.start, entry.end]));
+  out = blankRanges(out, fenceRanges(source));
+  // An escaped angle bracket (`\<REASON\>`) is text, never a tag. Mask the
+  // backslash *and* the `<` it escapes: masking only the backslash left the
+  // `<REASON>` visible to MDX_TAG, so an escaped placeholder and a bare tag
+  // had the same tag sequence and a translation that dropped the escape was
+  // accepted -- the assembled page then failed the MDX compile and every
+  // block of the page was reverted. An even number of backslashes is an
+  // escaped backslash, so the `<` that follows it is a real tag start.
+  return out.replace(/(\\+)</g, (match, slashes) =>
+    slashes.length % 2 === 1 ? ' '.repeat(match.length) : `${' '.repeat(slashes.length)}<`,
+  );
 }
 
 /** Every real tag of a block, in document order (attributes dropped). */
@@ -841,25 +880,44 @@ function restoreEscapedPlaceholders(source, target) {
   return text;
 }
 
-/** Inline code spans of `text`, outside fences, with their source positions. */
-function inlineCodeEntries(text) {
-  const source = String(text ?? '');
-  const mask = fenceMask(source);
-  const outside = source
-    .split('\n')
-    .map((line, index) => (mask[index] ? ' '.repeat(line.length) : line))
-    .join('\n');
+/**
+ * Inline code spans of `text`, outside fences, with their source positions.
+ *
+ * A span may wrap across lines (`\`tar --dereference\n--hard-dereference\``):
+ * CommonMark allows any line ending inside the backticks. Parsing line by line
+ * paired the closing backtick of such a span with the next opening one, so the
+ * "code" it reported was really prose between the two spans. The structure
+ * check then demanded that prose from a translation and rejected every
+ * faithful answer, while `maskTagless` could expose an `<email@host>` inside
+ * the span as an MDX tag. Segments outside fences are scanned as one text.
+ */
+export function inlineCodeEntries(text) {
   const entries = [];
-  for (const match of outside.matchAll(/(`+)([^`\n]*?)\1/g)) {
-    entries.push({
-      raw: match[0],
-      value: match[2],
-      ticks: match[1].length,
-      start: match.index,
-      end: match.index + match[0].length,
-    });
+  for (const segment of outsideFenceSegments(text)) {
+    for (const match of segment.text.matchAll(/(`+)([\s\S]*?)\1/g)) {
+      entries.push({
+        raw: match[0],
+        value: match[2],
+        ticks: match[1].length,
+        start: segment.offset + match.index,
+        end: segment.offset + match.index + match[0].length,
+      });
+    }
   }
   return entries;
+}
+
+/** First occurrence of `value` in `text`, tolerant of re-wrapped whitespace. */
+function findFlexible(text, value, from = 0) {
+  if (!/\s/.test(value)) {
+    const at = String(text).indexOf(value, from);
+    return at < 0 ? null : {start: at, end: at + value.length};
+  }
+  const pattern = value.trim().split(/\s+/).map(escapeRegExp).join('\\s+');
+  const re = new RegExp(pattern, 'g');
+  re.lastIndex = from;
+  const match = re.exec(String(text));
+  return match ? {start: match.index, end: match.index + match[0].length} : null;
 }
 
 /**
@@ -876,34 +934,39 @@ function inlineCodeEntries(text) {
 export function repairInlineCode(source, target) {
   const text0 = String(target ?? '');
   if (!String(source ?? '').includes(TICK)) return {text: text0, changed: false, restored: []};
+  // Keyed by the whitespace-normalised value: a wrapped code span is often
+  // re-wrapped by the answer (`\`tar --dereference\n--hard-dereference\``
+  // becomes one line), and the rendered code is the same text.
   const wanted = new Map();
   for (const entry of inlineCodeEntries(source)) {
     if (!entry.value.trim() || entry.value.includes(TICK)) continue;
-    wanted.set(entry.value, entry.ticks);
+    wanted.set(collapseWhitespace(entry.value), {value: entry.value, ticks: entry.ticks});
   }
   let text = text0;
   if (wanted.size === 0) return {text, changed: false, restored: []};
-  for (const entry of inlineCodeEntries(text)) wanted.delete(entry.value);
+  for (const entry of inlineCodeEntries(text)) wanted.delete(collapseWhitespace(entry.value));
   const restored = [];
-  for (const [value, ticks] of wanted) {
+  for (const {value, ticks} of wanted.values()) {
     const ranges = inlineCodeEntries(text).map((entry) => [entry.start, entry.end]);
-    const insideCode = (at) => ranges.some(([start, end]) => at >= start && at < end);
-    let at = text.indexOf(value);
-    while (at >= 0 && insideCode(at)) at = text.indexOf(value, at + 1);
+    const insideCode = (start, end) => ranges.some(([from, to]) => start < to && end > from);
     // `foo` inside `foobar` is not the protected identifier: only wrap a whole
     // token, so a short code span cannot cut a longer word in half.
     const word = /[A-Za-z0-9_]/;
-    while (at >= 0) {
-      const before = at > 0 ? text[at - 1] : '';
-      const after = text[at + value.length] ?? '';
+    let from = 0;
+    let found = null;
+    for (;;) {
+      const at = findFlexible(text, value, from);
+      if (!at) break;
+      const before = at.start > 0 ? text[at.start - 1] : '';
+      const after = at.end < text.length ? text[at.end] : '';
       const cutsLeft = word.test(value[0] ?? '') && word.test(before);
       const cutsRight = word.test(value[value.length - 1] ?? '') && word.test(after);
-      if (!cutsLeft && !cutsRight) break;
-      at = text.indexOf(value, at + 1);
+      if (!cutsLeft && !cutsRight && !insideCode(at.start, at.end)) { found = at; break; }
+      from = at.start + 1;
     }
-    if (at < 0) continue;
+    if (!found) continue;
     const mark = TICK.repeat(ticks);
-    text = `${text.slice(0, at)}${mark}${value}${mark}${text.slice(at + value.length)}`;
+    text = `${text.slice(0, found.start)}${mark}${text.slice(found.start, found.end)}${mark}${text.slice(found.end)}`;
     restored.push(value);
   }
   return {text, changed: restored.length > 0, restored};
@@ -1018,6 +1081,99 @@ export function repairMdxTags(source, target) {
   return finish(text, {added: result.added, removed: result.removed, bareRestored: result.bareRestored});
 }
 
+
+/**
+ * Rows of a Markdown table, or null when `text` is not one.
+ *
+ * A row may wrap across lines: a line that does not start with `|` continues
+ * the row above it.
+ */
+function tableRows(text) {
+  const lines = String(text ?? '').split('\n');
+  const first = lines.findIndex((line) => line.trim() !== '');
+  if (first < 0 || !/^\s*\|/.test(lines[first])) return null;
+  if (!/^\s*\|?[\s:|-]+\|?\s*$/.test(lines[first + 1] ?? '')) return null;
+  const rows = [];
+  for (let index = first; index < lines.length; index++) {
+    const line = lines[index];
+    if (/^\s*\|/.test(line)) rows.push(line);
+    else if (line.trim() === '') return null;
+    else if (rows.length) rows[rows.length - 1] += `\n${line}`;
+    else return null;
+  }
+  return {prefix: lines.slice(0, first), rows};
+}
+
+/**
+ * Keep a Markdown table's structure by restoring the rows a translation broke.
+ *
+ * A wide table is one block, and the model cannot hold hundreds of emphasis
+ * markers, links and code spans. Rejecting the whole block (the old behaviour)
+ * kept the page pending forever; accepting it as-is breaks the render. Each row
+ * is a self-contained unit, so a row whose MDX tag sequence, link targets or
+ * code spans differ from its English row is put back to English while the other
+ * rows keep their translation.
+ *
+ * Rows are paired by their first cell (the property name, which is an
+ * identifier and normally survives), so a row the model merged or dropped does
+ * not shift every later row. A source row with no verified counterpart is
+ * written in English and an unpaired target row is dropped: the result is
+ * always the source's row skeleton with translated cells where they were
+ * proven safe. Never invents a row.
+ *
+ * @returns {{text: string, changed: boolean, rows: number[], kept: number}}
+ */
+export function repairTableRows(source, target) {
+  const src = tableRows(source);
+  const tgt = tableRows(target);
+  if (!src || !tgt || src.rows.length < 3) {
+    return {text: String(target ?? ''), changed: false, rows: [], kept: 0};
+  }
+  const rowKey = (row) => {
+    const cells = row.split('\n')[0].split(/(?<!\\)\|/);
+    const first = (cells[1] ?? '').trim();
+    const match = /^\**([A-Za-z0-9_.:-]+)/.exec(first);
+    return match ? match[1] : '';
+  };
+  const srcKeys = src.rows.map(rowKey);
+  const tgtIndex = new Map();
+  for (let index = 0; index < tgt.rows.length; index++) {
+    const key = rowKey(tgt.rows[index]);
+    if (key && !tgtIndex.has(key)) tgtIndex.set(key, index);
+  }
+  const code = (row) => inlineCodeEntries(row).map((entry) => collapseWhitespace(entry.value));
+  const out = [];
+  const rows = [];
+  let kept = 0;
+  for (let index = 0; index < src.rows.length; index++) {
+    const sourceRow = src.rows[index];
+    // The separator is punctuation; the header is paired by position.
+    if (index === 1) { out.push(sourceRow); continue; }
+    let candidate = null;
+    if (index === 0) {
+      candidate = tgt.rows[0] ?? null;
+    } else {
+      const at = tgtIndex.get(srcKeys[index]);
+      if (at !== undefined) { candidate = tgt.rows[at]; tgtIndex.delete(srcKeys[index]); }
+    }
+    const safe =
+      candidate !== null &&
+      sameMdxTagSequence(sourceRow, candidate) &&
+      sameSequence(linkTargets(sourceRow), linkTargets(candidate)) &&
+      sameSequence(code(sourceRow), code(candidate));
+    if (safe) {
+      out.push(candidate);
+      if (index >= 2) kept += 1;
+    } else {
+      out.push(sourceRow);
+      rows.push(index);
+    }
+  }
+  // An unpaired target row the model invented is dropped: it has no source row
+  // to be verified against.
+  const text = [...src.prefix, ...out].join('\n');
+  return {text, changed: text !== String(target ?? ''), rows, kept};
+}
 
 /**
  * Replace translatable blocks of `body`, copying fenced code, the bytes between

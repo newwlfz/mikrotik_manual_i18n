@@ -10,7 +10,7 @@
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {mdxTagSequence, repairInlineCode, repairMdxTags, stripMdxHtmlComments} from './blocks.mjs';
+import {mdxTagSequence, repairInlineCode, repairMdxTags, repairTableRows, stripMdxHtmlComments} from './blocks.mjs';
 import {validateMdxDocument} from './mdx-validation.mjs';
 
 /** The repair decision `index.mjs#alignMdxStructure` makes for one block. */
@@ -117,4 +117,57 @@ test('a dropped backtick around a source identifier is restored', () => {
 
   // A span that does not appear verbatim is left to the retry.
   assert.equal(repairInlineCode(source, '密钥最长为 16 个字符。').changed, false);
+});
+
+test('a code span that wraps across lines is one span, not a fake tag and a prose gap', () => {
+  // ARCHITECTURE-MULTISITE.md: the email is inside a code span that wraps.
+  const source = '- The commit identity defaults to `mikrotik-manual-hub\n  <hub@users.noreply.github.com>` (`PUBLISH_GIT_NAME` overrides it).';
+  // The old line-by-line mask paired the closing backtick with the next opener,
+  // so `<hub@...>` looked like an MDX tag named `hub`.
+  assert.deepEqual(mdxTagSequence(source), []);
+
+  const target = '- 提交身份默认为 `mikrotik-manual-hub <hub@users.noreply.github.com>`（可用 `PUBLISH_GIT_NAME` 覆盖）。';
+  assert.deepEqual(mdxTagSequence(target), []);
+  const repaired = repairInlineCode(source, target);
+  assert.equal(repaired.changed, false);
+  assert.deepEqual(mdxTagSequence(repaired.text), []);
+});
+
+test('a source code span re-wrapped by the answer is restored with its backticks', () => {
+  // CI.md: the model kept the command but joined the two lines and lost the ticks.
+  const source = '`tools/build/rehearse-pages.mjs` packages the artifact the way\n`actions/upload-pages-artifact@v3` does (`tar --dereference\n--hard-dereference`), then serves it.';
+  const target = '`tools/build/rehearse-pages.mjs` 按 `actions/upload-pages-artifact@v3` 的方式打包（tar --dereference --hard-dereference），然后启动服务。';
+  const repaired = repairInlineCode(source, target);
+  assert.equal(repaired.changed, true);
+  assert.ok(repaired.text.includes('`tar --dereference --hard-dereference`'));
+  assert.deepEqual(repaired.restored, ['tar --dereference\n--hard-dereference']);
+});
+
+test('a table keeps its translated rows and restores only the rows whose structure broke', () => {
+  const source =
+    '| Property | Description |\n| :-- | :-- |\n| **a** | One. |\n| **b** | Two `x`. |';
+  const target =
+    '| 属性 | 描述 |\n| :-- | :-- |\n| **a** | 一。 |\n| b | 二 x。 |';
+  const repaired = repairTableRows(source, target);
+  assert.equal(repaired.changed, true);
+  assert.deepEqual(repaired.rows, [3]);
+  assert.ok(repaired.text.includes('| **a** | 一。 |'));
+  assert.ok(repaired.text.includes('| **b** | Two `x`. |'));
+
+  // A row the model merged or dropped does not shift the later rows: they are
+  // paired by their first cell, and an invented row is dropped.
+  const merged = '| 属性 | 描述 |\n| :-- | :-- |\n| **a** | 一。 |\n| **b** | 二 x。 |\n| c | 三。 |';
+  const aligned = repairTableRows(source, merged);
+  assert.equal(aligned.changed, true);
+  assert.equal(aligned.kept, 1);
+  assert.ok(aligned.text.includes('| **a** | 一。 |'));
+  assert.ok(aligned.text.includes('| **b** | Two `x`. |'));
+  assert.ok(!aligned.text.includes('| c | 三。 |'));
+
+  // A translation that renamed every row's first cell cannot be paired: the
+  // table falls back to the English skeleton instead of guessing.
+  const renamed = '| 属性 | 描述 |\n| :-- | :-- |\n| 甲 | 一。 |\n| 乙 | 二。 |';
+  const fallback = repairTableRows(source, renamed);
+  assert.equal(fallback.kept, 0);
+  assert.ok(fallback.text.includes('| **a** | One. |'));
 });

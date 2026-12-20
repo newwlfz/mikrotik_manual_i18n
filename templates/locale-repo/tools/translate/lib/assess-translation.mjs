@@ -26,7 +26,7 @@
  * or `ether1` in English never counts as an untranslated sentence.
  */
 
-import {fenceMask, mdxTagSequence} from './blocks.mjs';
+import {fenceMask, mdxTagSequence, inlineCodeEntries, collapseWhitespace} from './blocks.mjs';
 import {scriptClassForLocale, scriptCount, letterCount} from './scripts.mjs';
 import {charLength, wordsOf, containsRun, longestCommonRun, sentencesOf} from './text-metrics.mjs';
 import {matchPolicyBlock, assessPolicyBlock} from './policy-blocks.mjs';
@@ -103,15 +103,33 @@ function outsideFences(text) {
   return lines.map((line, index) => (mask[index] ? ' '.repeat(line.length) : line)).join('\n');
 }
 
-/** Contents of every inline code span, in order. */
+/**
+ * Contents of every inline code span, in order.
+ *
+ * `inlineCodeEntries` is the one parser the writer also uses: it lets a span
+ * wrap across lines and skips fenced code. The value is whitespace-normalised
+ * because MDX renders a line ending inside a span as a space, so a re-wrapped
+ * `` `tar --dereference\n--hard-dereference` `` is the same code.
+ */
 function inlineCodeSpans(text) {
-  const source = outsideFences(text);
-  return [...source.matchAll(/(`+)([^`\n]*?)\1/g)].map((match) => match[2]);
+  return inlineCodeEntries(text).map((entry) => collapseWhitespace(entry.value));
+}
+
+/** The text with inline code (and therefore the code's own backticks) blanked. */
+function maskInlineCode(text) {
+  const source = String(text ?? '');
+  const chars = source.split('');
+  for (const entry of inlineCodeEntries(source)) {
+    for (let at = entry.start; at < entry.end; at++) {
+      if (chars[at] !== '\n') chars[at] = ' ';
+    }
+  }
+  return chars.join('');
 }
 
 /** Markdown/HTML link targets, in order (titles are dropped). */
 function linkTargets(text) {
-  const source = outsideFences(text).replace(/(`+)[^`\n]*\1/g, ' ');
+  const source = maskInlineCode(outsideFences(text));
   const targets = [];
   for (const match of source.matchAll(/!?\[[^\]]*\]\(\s*([^)\s]+)/g)) targets.push(match[1]);
   for (const match of source.matchAll(/\b(?:href|src)\s*=\s*"([^"]*)"/gi)) targets.push(match[1]);
@@ -241,8 +259,7 @@ function echoKey(text) {
  * check (which must see the code it protects).
  */
 function proseOnly(text) {
-  let prose = outsideFences(text);
-  prose = prose.replace(/(`+)[^`\n]*\1/g, ' ');
+  let prose = maskInlineCode(outsideFences(text));
   prose = prose.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1');
   prose = prose.replace(/<[^>]*>/g, ' ');
   prose = prose.replace(/https?:\/\/\S+/g, ' ');

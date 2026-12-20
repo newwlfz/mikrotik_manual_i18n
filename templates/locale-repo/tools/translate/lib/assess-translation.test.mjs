@@ -265,3 +265,25 @@ test('repeated inline code is allowed, a lost span is not', () => {
   assert.equal(lost.reason, 'structure');
   assert.deepEqual(lost.metrics.inline_code.missing, ['n']);
 });
+
+test('a code span that wraps across lines is code, not prose or a fake link', () => {
+  // vrf.md / rip.md / CI.md all carry a multi-line inline code span. Parsing
+  // line by line paired the closing backtick with the next opener, so the
+  // "span" it compared was really the English prose between them: every
+  // faithful translation failed the structure check.
+  const source =
+    'A rule with `in-interface-list=LAN` matches the traffic of a VRF port that\n' +
+    'is a member of `LAN`. Add it to the list (`/interface/list/member/add list=LAN\n' +
+    'interface=ether3`), or the default rule drops traffic not from `LAN`.';
+  const output =
+    '带 `in-interface-list=LAN` 的规则匹配 `LAN` 中 VRF 端口的流量。\n' +
+    '把它加入列表（`/interface/list/member/add list=LAN interface=ether3`），否则默认规则会丢弃不是来自 `LAN` 的流量。';
+  const verdict = zh(source, output);
+  assert.equal(verdict.ok, true, JSON.stringify(verdict.metrics));
+  assert.equal(verdict.metrics.inline_code.preserved, true);
+
+  // The span is still protected: dropping it is a structure failure.
+  const lost = zh(source, output.replace('`/interface/list/member/add list=LAN interface=ether3`', '把接口加入列表'));
+  assert.equal(lost.ok, false);
+  assert.equal(lost.reason, 'structure');
+});

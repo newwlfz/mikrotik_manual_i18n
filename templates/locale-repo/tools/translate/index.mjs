@@ -75,6 +75,7 @@ import {
   mdxTagSequence,
   repairInlineCode,
   repairMdxTags,
+  repairTableRows,
   stripMdxHtmlComments,
   isNotationEcho,
   isNotationOnly,
@@ -1359,11 +1360,19 @@ function alignMdxStructure(source, target) {
   // but dropped the backticks around an identifier is a structure failure the
   // assessment reports, and the retry only asks for the same text again.
   const code = repairInlineCode(source, target);
+  // A wide table is one block; restoring the rows the model broke keeps the
+  // rest of the table translated instead of losing the whole block.
+  const table = repairTableRows(source, code.text);
+  if (table.changed) code.text = table.text;
   if (sameMdxSequence(source, code.text)) {
-    return {text: code.text, unfixable: false, repaired: code.changed};
+    return {text: code.text, unfixable: false, repaired: code.changed || table.changed};
   }
   const repaired = repairMdxTags(source, code.text);
-  return {text: repaired.text, unfixable: repaired.unfixable, repaired: repaired.changed || code.changed};
+  return {
+    text: repaired.text,
+    unfixable: repaired.unfixable,
+    repaired: repaired.changed || code.changed || table.changed,
+  };
 }
 
 /**
