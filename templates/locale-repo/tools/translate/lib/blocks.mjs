@@ -1759,7 +1759,10 @@ function sentenceEvidence(text) {
  */
 function cellLanguage(cell, names = []) {
   const text = stripPolicyNames(
-    stripHtmlMarkup(cell)
+    // Commands and examples are notation, not language: a `<code>` run is
+    // removed before the sentence test, or an Example column full of shell
+    // commands reads as an English sentence and keeps the row pending.
+    stripHtmlMarkup(String(cell).replace(/<(code|pre)\b[^>]*>[\s\S]*?<\/\1>/gi, ' '))
       .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
       // A link label is a page title or a product name, translated by its own
       // policy; it must not decide that the cell is an English sentence.

@@ -11,7 +11,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import {mdxTagSequence, tableRowsUntranslated} from './blocks.mjs';
+import {mdxTagSequence, tableRowIsEnglish, tableRowsUntranslated} from './blocks.mjs';
 import {pendingSegments} from './units.mjs';
 import {validateMdxDocument} from './mdx-validation.mjs';
 import {repairTableWithModel} from './table-repair.mjs';
@@ -186,4 +186,20 @@ test('verify counts the English rows of a mixed table as prose debt', async () =
     '| CCR2116-12G-4S+ | 9570 |',
   ].join('\n');
   assert.deepEqual(untranslatedBlocks(parameter, parameter, {locale: 'zh-Hans'}).prose, []);
+});
+
+test('a command example cell does not make a translated row English', () => {
+  // scripting.md: the Example column is shell commands, the description is
+  // translated. Stripping HTML used to leave the command text behind, and its
+  // lower-case words read as an English sentence, so the row never converged.
+  const row =
+    '| **deserialize** | `:deserialize [<value>] from=[arg]` | 从 JSON 或 dsv 格式反序列化指定的值。 ' +
+    '<br/><strong><code>from</code></strong> 指定格式 - <em>json, dsv</em><br/>' +
+    '<code>:put [:deserialize from=json value="a;b"]</code> |';
+  assert.equal(tableRowIsEnglish(row), false);
+  // A real English sentence in a row is still English.
+  assert.equal(
+    tableRowIsEnglish('| **deserialize** | This command deserializes a value from JSON. |'),
+    true,
+  );
 });
