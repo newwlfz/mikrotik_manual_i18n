@@ -2,7 +2,7 @@
 title: "ATLGM&RG520F-EU"
 slug: /atlgm-and-rg520f-eu
 source: https://manual.mikrotik.com/hardware/atlgm-and-rg520f-eu
-captured_at: '2026-12-20T07:28:33.473Z'
+captured_at: '2026-12-20T08:59:41.843Z'
 ---
 
 ![ATLGM&RG520F-EU](/img/d270e1ee055a4eed.jpg)

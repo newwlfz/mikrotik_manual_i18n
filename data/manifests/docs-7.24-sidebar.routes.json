@@ -6705,6 +6705,21 @@
     "id": "user-guides/routing-and-networking-protocols/mpls/index"
   },
   {
+    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/multicast/",
+    "label": "Multicast",
+    "id": "user-guides/routing-and-networking-protocols/multicast/index"
+  },
+  {
+    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target/",
+    "label": "Route Distinguisher and Route Target",
+    "id": "user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target/index"
+  },
+  {
+    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/route-selection-and-filtering/",
+    "label": "Route Selection and Filtering",
+    "id": "user-guides/routing-and-networking-protocols/route-selection-and-filtering/index"
+  },
+  {
     "href": "/docs/7.24/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing/",
     "label": "EXP bit and MPLS Queuing",
     "id": "user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing/index"
@@ -6723,21 +6738,6 @@
     "href": "/docs/7.24/user-guides/routing-and-networking-protocols/mpls/vpls/",
     "label": "VPLS",
     "id": "user-guides/routing-and-networking-protocols/mpls/vpls/index"
-  },
-  {
-    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/multicast/",
-    "label": "Multicast",
-    "id": "user-guides/routing-and-networking-protocols/multicast/index"
-  },
-  {
-    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target/",
-    "label": "Route Distinguisher and Route Target",
-    "id": "user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target/index"
-  },
-  {
-    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/route-selection-and-filtering/",
-    "label": "Route Selection and Filtering",
-    "id": "user-guides/routing-and-networking-protocols/route-selection-and-filtering/index"
   },
   {
     "href": "/docs/7.24/user-guides/routing-and-networking-protocols/mpls/vpls/control-word/",

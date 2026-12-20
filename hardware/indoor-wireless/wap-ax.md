@@ -2,7 +2,7 @@
 title: "wAP ax"
 slug: /wap-ax
 source: https://manual.mikrotik.com/hardware/wap-ax
-captured_at: '2026-12-20T07:28:33.473Z'
+captured_at: '2026-12-20T08:59:41.843Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/wap-ax-518f9d27fdccdfca622786615b06097b.pdf" target="_blank" rel="noopener">PDF file</a>.

@@ -2,7 +2,7 @@
 title: "CRS310-8G+2S+IN"
 slug: /crs310-8g-plus-2s-plus-in
 source: https://manual.mikrotik.com/hardware/crs310-8g-plus-2s-plus-in
-captured_at: '2026-12-20T07:28:33.473Z'
+captured_at: '2026-12-20T08:59:41.843Z'
 ---
 
 ![CRS310-8G+2S+IN](/img/610602c12baf973a.jpg)

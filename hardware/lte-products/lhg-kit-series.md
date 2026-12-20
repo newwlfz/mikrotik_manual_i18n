@@ -2,7 +2,7 @@
 title: "LHG kit-series"
 slug: /lhg-kit-series
 source: https://manual.mikrotik.com/hardware/lhg-kit-series
-captured_at: '2026-12-20T07:28:33.473Z'
+captured_at: '2026-12-20T08:59:41.843Z'
 ---
 
 ![LHG kit-series](/img/7c2295886e9fa394.webp)

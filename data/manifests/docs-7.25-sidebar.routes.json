@@ -3745,21 +3745,6 @@
     "id": "cli-reference/lcd/interface/index"
   },
   {
-    "href": "/docs/7.25/cli-reference/lcd/interface/default-wireless/",
-    "label": "default-wireless",
-    "id": "cli-reference/lcd/interface/default-wireless/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/lcd/interface/display/",
-    "label": "display",
-    "id": "cli-reference/lcd/interface/display/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/lcd/interface/pages/",
-    "label": "pages",
-    "id": "cli-reference/lcd/interface/pages/index"
-  },
-  {
     "href": "/docs/7.25/cli-reference/lcd/pin/",
     "label": "pin",
     "id": "cli-reference/lcd/pin/index"
@@ -3783,6 +3768,21 @@
     "href": "/docs/7.25/cli-reference/lcd/take-screenshot/",
     "label": "take-screenshot",
     "id": "cli-reference/lcd/take-screenshot/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/lcd/interface/default-wireless/",
+    "label": "default-wireless",
+    "id": "cli-reference/lcd/interface/default-wireless/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/lcd/interface/display/",
+    "label": "display",
+    "id": "cli-reference/lcd/interface/display/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/lcd/interface/pages/",
+    "label": "pages",
+    "id": "cli-reference/lcd/interface/pages/index"
   },
   {
     "href": "/docs/7.25/cli-reference/mpls/forwarding-table/",
@@ -6160,16 +6160,6 @@
     "id": "high-availability-solutions/load-balancing/index"
   },
   {
-    "href": "/docs/7.25/high-availability-solutions/multi-chassis-link-aggregation-group/",
-    "label": "Multi-chassis Link Aggregation Group",
-    "id": "high-availability-solutions/multi-chassis-link-aggregation-group/index"
-  },
-  {
-    "href": "/docs/7.25/high-availability-solutions/vrrp/",
-    "label": "VRRP",
-    "id": "high-availability-solutions/vrrp/index"
-  },
-  {
     "href": "/docs/7.25/high-availability-solutions/load-balancing/failover-wan-backup/",
     "label": "Failover (WAN Backup)",
     "id": "high-availability-solutions/load-balancing/failover-wan-backup/index"
@@ -6178,6 +6168,16 @@
     "href": "/docs/7.25/high-availability-solutions/load-balancing/per-connection-classifier/",
     "label": "Per connection classifier",
     "id": "high-availability-solutions/load-balancing/per-connection-classifier/index"
+  },
+  {
+    "href": "/docs/7.25/high-availability-solutions/multi-chassis-link-aggregation-group/",
+    "label": "Multi-chassis Link Aggregation Group",
+    "id": "high-availability-solutions/multi-chassis-link-aggregation-group/index"
+  },
+  {
+    "href": "/docs/7.25/high-availability-solutions/vrrp/",
+    "label": "VRRP",
+    "id": "high-availability-solutions/vrrp/index"
   },
   {
     "href": "/docs/7.25/high-availability-solutions/user-guides/bonding-examples/",

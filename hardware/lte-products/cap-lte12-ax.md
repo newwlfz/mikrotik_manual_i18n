@@ -2,7 +2,7 @@
 title: "cAP LTE12 ax"
 slug: /cap-lte12-ax
 source: https://manual.mikrotik.com/hardware/cap-lte12-ax
-captured_at: '2026-12-20T07:28:33.473Z'
+captured_at: '2026-12-20T08:59:41.843Z'
 ---
 
 ![cAP LTE12 ax](/img/af6e9153d09f5342.jpg)

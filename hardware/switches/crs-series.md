@@ -2,7 +2,7 @@
 title: "CRS-series"
 slug: /crs-series
 source: https://manual.mikrotik.com/hardware/crs-series
-captured_at: '2026-12-20T07:28:33.473Z'
+captured_at: '2026-12-20T08:59:41.843Z'
 ---
 
 ![CRS109-8G-1S-2HnD-IN front panel with two antennas, eight Ethernet ports and one SFP port](/img/7da2e3c29d053a0a.webp) ![Front of a CRS-series switch](/img/ef6feece3b9368b4.webp)

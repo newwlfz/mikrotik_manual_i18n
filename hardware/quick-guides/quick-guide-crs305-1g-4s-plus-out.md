@@ -2,7 +2,7 @@
 title: "Quick Guide - CRS305-1G-4S+OUT"
 slug: /quick-guide-crs305-1g-4s-plus-out
 source: https://manual.mikrotik.com/hardware/quick-guide-crs305-1g-4s-plus-out
-captured_at: '2026-12-20T07:28:33.473Z'
+captured_at: '2026-12-20T08:59:41.843Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-crs305-1g-4s-plus-out-df2c81bec319a575b01ad0bccc091284.pdf" target="_blank" rel="noopener">PDF file</a>.

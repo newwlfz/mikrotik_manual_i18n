@@ -2,7 +2,7 @@
 title: "Quick Guide - CRS320-8P-8B-4S+RM"
 slug: /quick-guide-crs320-8p-8b-4s-plus-rm
 source: https://manual.mikrotik.com/hardware/quick-guide-crs320-8p-8b-4s-plus-rm
-captured_at: '2026-12-20T07:28:33.473Z'
+captured_at: '2026-12-20T08:59:41.843Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-crs320-8p-8b-4s-plus-rm-6f24020153b4da6f652e78f88e691f25.pdf" target="_blank" rel="noopener">PDF file</a>.

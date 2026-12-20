@@ -2,7 +2,7 @@
 title: "cAP"
 slug: /cap
 source: https://manual.mikrotik.com/hardware/cap
-captured_at: '2026-12-20T07:28:33.473Z'
+captured_at: '2026-12-20T08:59:41.843Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/cap-327b1ccd87567d9c12fb6e7dc6e6e159.pdf" target="_blank" rel="noopener">PDF file</a>.

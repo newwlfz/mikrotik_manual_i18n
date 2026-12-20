@@ -2,7 +2,7 @@
 title: "Quick Guide - Chateau 5G ax"
 slug: /quick-guide-chateau-5g-ax
 source: https://manual.mikrotik.com/hardware/quick-guide-chateau-5g-ax
-captured_at: '2026-12-20T07:28:33.473Z'
+captured_at: '2026-12-20T08:59:41.843Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-chateau-5g-ax-4d8e546ed31325a00ad813a49ff1dedb.pdf" target="_blank" rel="noopener">PDF file</a>.
