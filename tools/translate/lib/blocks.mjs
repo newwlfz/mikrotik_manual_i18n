@@ -1373,21 +1373,25 @@ function englishOnlyRegex(pattern, flags = 'u') {
  * written. The list is data (`config/english-only-blocks.yml`), so a new class
  * of notation is added there, never as a branch in this function.
  */
-export function matchesEnglishOnly(text, entries = [], options = {}) {
+export function englishOnlyMatch(text, entries = [], options = {}) {
   const flat = collapseWhitespace(text);
-  if (!flat) return false;
+  if (!flat) return null;
+  let index = 0;
   for (const entry of entries || []) {
     if (entry === null || entry === undefined) continue;
+    index += 1;
     if (typeof entry === 'object') {
       if (typeof entry.regex === 'string') {
         const flags =
           typeof entry.flags === 'string' && /^[dgimsuvy]*$/.test(entry.flags) ? entry.flags : 'u';
         const compiled = englishOnlyRegex(entry.regex, flags);
-        if (compiled && compiled.test(flat)) return true;
+        if (compiled && compiled.test(flat)) return {rule: 'regex', index, entry: entry.regex};
       }
       if (typeof entry.matcher === 'string') {
         const matcher = ENGLISH_ONLY_MATCHERS[entry.matcher];
-        if (matcher && matcher(String(text ?? ''), options)) return true;
+        if (matcher && matcher(String(text ?? ''), options)) {
+          return {rule: entry.matcher, index, entry: entry.matcher};
+        }
       }
       continue;
     }
@@ -1395,13 +1399,23 @@ export function matchesEnglishOnly(text, entries = [], options = {}) {
     const regexForm = /^re:([\s\S]+)$/.exec(value);
     if (regexForm) {
       const compiled = englishOnlyRegex(regexForm[1]);
-      if (compiled && compiled.test(flat)) return true;
+      if (compiled && compiled.test(flat)) return {rule: 'regex', index, entry: regexForm[1]};
       continue;
     }
     const prefix = collapseWhitespace(value);
-    if (prefix && flat.startsWith(prefix)) return true;
+    if (prefix && flat.startsWith(prefix)) return {rule: 'prefix', index, entry: value};
   }
-  return false;
+  return null;
+}
+
+/**
+ * Does `text` match one of the deliberately-English policy entries?
+ *
+ * Boolean form of `englishOnlyMatch`; the pair is one authority so a caller
+ * can never see "matched" without the rule id that explains it.
+ */
+export function matchesEnglishOnly(text, entries = [], options = {}) {
+  return englishOnlyMatch(text, entries, options) !== null;
 }
 
 /** Escape a literal for use inside a regular expression. */
@@ -1431,7 +1445,7 @@ export function stripPolicyNames(text, names = []) {
 
 /** Longest run of consecutive natural-language words (see `isNotationToken`). */
 export function longestNaturalWordRun(text) {
-  const source = String(text ?? '').replace(/[`*~]+/g, ' ');
+  const source = stripHtmlMarkup(text).replace(/[`*~]+/g, ' ');
   let run = 0;
   let best = 0;
   for (const token of source.split(/\s+/)) {
@@ -1477,6 +1491,114 @@ function listItems(text) {
 }
 
 /**
+ * Block-level HTML tags: their boundaries separate words, so a `<li>` list
+ * reads as several phrases instead of one glued token.
+ */
+const HTML_BLOCK_TAGS = new Set([
+  'address', 'article', 'aside', 'blockquote', 'br', 'caption', 'dd', 'details', 'div',
+  'dl', 'dt', 'figcaption', 'figure', 'footer', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+  'header', 'hr', 'li', 'main', 'nav', 'ol', 'p', 'pre', 'section', 'summary', 'table',
+  'tbody', 'td', 'tfoot', 'th', 'thead', 'tr', 'ul',
+]);
+
+/** Named entities the manual actually writes; numeric ones are decoded too. */
+const HTML_ENTITIES = {
+  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ',
+  mdash: '—', ndash: '–', hellip: '…', middot: '·', times: '×',
+  copy: '©', reg: '®', trade: '™', rarr: '→', larr: '←', le: '≤', ge: '≥', ne: '≠',
+};
+
+/**
+ * One HTML/MDX tag starting at `index`, or null when the `<` is text.
+ *
+ * Quote-aware, because an attribute value may carry `>` (`href="a>b"`), and an
+ * escaped `\<placeholder>` is literal text, never a tag.
+ */
+function tagAt(text, index) {
+  if (text[index] !== '<') return null;
+  if (index > 0 && text[index - 1] === '\\') return null;
+  let quoted = null;
+  for (let at = index + 1; at < text.length; at++) {
+    const char = text[at];
+    if (quoted) {
+      if (char === quoted) quoted = null;
+      continue;
+    }
+    if (char === '"' || char === "'") {
+      quoted = char;
+      continue;
+    }
+    if (char === '>') {
+      const raw = text.slice(index, at + 1);
+      const name = /^<\/?([A-Za-z][\w.:-]*)/.exec(raw)?.[1] ?? '';
+      return {raw, name: name.toLowerCase(), end: at + 1};
+    }
+    // A second `<` before the closing `>` means this was not a tag after all.
+    if (char === '<') return null;
+  }
+  return null;
+}
+
+/** Decode the HTML entities in `text`; unknown ones stay verbatim. */
+function decodeHtmlEntities(text) {
+  return String(text ?? '').replace(
+    /&(?:#x([0-9a-f]+)|#(\d+)|([a-z][a-z0-9]*));/gi,
+    (match, hex, decimal, name) => {
+      try {
+        if (hex) return String.fromCodePoint(parseInt(hex, 16));
+        if (decimal) return String.fromCodePoint(parseInt(decimal, 10));
+      } catch {
+        return match;
+      }
+      return HTML_ENTITIES[String(name).toLowerCase()] ?? match;
+    },
+  );
+}
+
+/**
+ * Visible text of a fragment that carries HTML/MDX markup.
+ *
+ * The prose question ("is there an English sentence here?") must be asked of
+ * what a reader sees, not of the markup: `<li>Configurable ports</li>` is a
+ * phrase, while the raw token `<li>Configurable` looks like notation because
+ * `<` and `>` are notation punctuation. Tags are dropped (block-level ones
+ * become line breaks so list items stay separate), HTML comments are removed
+ * and entities are decoded. Markdown syntax is left untouched: the callers
+ * already know how to read it.
+ */
+export function stripHtmlMarkup(text) {
+  const source = String(text ?? '');
+  if (!/[<&]/.test(source)) return source;
+  let out = '';
+  for (let at = 0; at < source.length; ) {
+    if (source.startsWith('<!--', at)) {
+      const end = source.indexOf('-->', at + 4);
+      if (end !== -1) {
+        out += ' ';
+        at = end + 3;
+        continue;
+      }
+    }
+    const tag = tagAt(source, at);
+    if (tag) {
+      out += HTML_BLOCK_TAGS.has(tag.name) ? '\n' : ' ';
+      at = tag.end;
+      continue;
+    }
+    out += source[at];
+    at += 1;
+  }
+  return decodeHtmlEntities(out);
+}
+
+/** Is every whitespace token of `text` notation? Empty text is notation. */
+function isNotationText(text) {
+  const flat = collapseWhitespace(text);
+  if (!flat) return true;
+  return flat.split(/\s+/).every((token) => isNotationToken(token));
+}
+
+/**
  * A list whose every item is notation, a link label, inline code or a policy
  * name: a product/vendor list, a placeholder list (`- [slot] - [model]`) or a
  * command list (`- :put - /ip route get`).
@@ -1490,7 +1612,7 @@ export function isNotationList(text, {names = []} = {}) {
   for (const item of items) {
     // An image item is notation. A link is judged by its label: the target is
     // structure, never language.
-    let value = String(item)
+    let value = stripHtmlMarkup(String(item))
       .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
       .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
       .replace(/\[([^\]]*)\]\[[^\]]*\]/g, '$1');
@@ -1532,19 +1654,32 @@ export function isParameterTable(text, {names = []} = {}) {
       const cell = rawCell.trim();
       if (!cell) continue;
       cells += 1;
-      if (isNotationToken(cell)) {
+      // Judge the cell by what it renders, not by its markup: a `<ul>` of
+      // English phrases used to be one notation token (`<`, `>` and `"` are
+      // notation punctuation), so a prose table counted as 91% notation and
+      // the planner skipped it as deliberately English.
+      const visible = stripHtmlMarkup(cell).trim();
+      const hadMarkup = visible !== cell;
+      if (isNotationText(visible)) {
         notationCells += 1;
         continue;
       }
       const value = stripPolicyNames(
-        cell
+        visible
           .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
           .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1'),
         names,
       ).trim();
-      if (!value) continue;
-      if (naturalLanguageWords(value).length >= 3) return false;
+      if (!value) {
+        if (hadMarkup) notationCells += 1;
+        continue;
+      }
+      const words = naturalLanguageWords(value);
+      if (words.length >= 3) return false;
       if (/[.!?](?:\s|$)/.test(value)) return false;
+      // A short label wrapped in markup (`<code>enabled</code>`) is notation,
+      // not prose; a plain two-word cell keeps the historical ratio treatment.
+      if (hadMarkup && words.length <= 2) notationCells += 1;
     }
   }
   return cells > 0 && notationCells >= Math.max(2, Math.ceil(cells * 0.5));
@@ -1616,7 +1751,10 @@ export function naturalLanguageWords(text) {
   // `broker` and `topic` are variable names, not a sentence.
   if (isScriptLikeBlock(text)) return [];
   const words = [];
-  const source = String(text ?? '').replace(/[`*~]+/g, ' ');
+  // Markup is structure, not language: `<li>Enable the port</li>` has the same
+  // three words as `Enable the port`. Without this, every token inside a tag
+  // (`<li>Enable`) looked like notation and a prose list counted as empty.
+  const source = stripHtmlMarkup(text).replace(/[`*~]+/g, ' ');
   for (const token of source.split(/\s+/)) {
     if (isNotationToken(token)) continue;
     for (const word of token.match(/[A-Za-z]{2,}/g) || []) words.push(word.toLowerCase());

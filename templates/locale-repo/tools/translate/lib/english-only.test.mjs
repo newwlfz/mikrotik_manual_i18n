@@ -25,6 +25,7 @@ import {matchesEnglishOnly} from './blocks.mjs';
 import {
   englishOnlyEntries,
   isDeliberatelyEnglish,
+  intentionalEnglishVerdict,
   pendingSegments,
   policyNames,
   residualEnglishIsPolicy,
@@ -72,6 +73,28 @@ test('ordinary English prose never matches a notation prefix', () => {
     false,
   );
   assert.equal(matchesEnglishOnly('- hAP ac lite - CRS328-24P-4S+RM', prefixes), false);
+});
+
+test('a policy skip names the rule that decided it', () => {
+  // The ledger key: verify must be able to say *why* a block is exempt.
+  assert.deepEqual(intentionalEnglishVerdict('Board type:', {englishOnly: prefixes}), {
+    intentional: true,
+    rule: 'prefix',
+    unidentified: false,
+  });
+  // A `re:` entry is a regex rule, not a prefix.
+  assert.equal(intentionalEnglishVerdict('MIKROTIK-MIB', {englishOnly: prefixes}).rule, 'regex');
+  assert.equal(
+    intentionalEnglishVerdict('| *mode* | station |\n| :-- | :-- |\n| *band* | 2ghz-b/g/n |', {
+      englishOnly: [{matcher: 'parameter-table'}],
+    }).rule,
+    'parameter-table',
+  );
+  assert.deepEqual(intentionalEnglishVerdict('Enable the interface.', {englishOnly: prefixes}), {
+    intentional: false,
+    rule: null,
+    unidentified: false,
+  });
 });
 
 test('regex entries are explicit and a broken pattern matches nothing', () => {
@@ -193,6 +216,46 @@ test('named matchers cover a parameter table but not a table with sentences', ()
   ]) {
     assert.equal(matchesEnglishOnly(block, matchers, {names}), false, `expected prose: ${block}`);
   }
+});
+
+test('an HTML-rich prose table is not a parameter table', () => {
+  const names = policyNames('zh-Hans');
+  const matchers = config.prefixes.filter((entry) => typeof entry === 'object' && entry.matcher);
+  // The Marvell Prestera "Features" table: every description cell is HTML
+  // (`<ul>`, `<li>`, `<br/>`, `<a href>`), which used to make the whole cell one
+  // notation token, so the table counted as 91% notation and the planner
+  // skipped it as deliberately English.
+  const marvellFeatures = [
+    '| Features | Description |',
+    '| :-- | :-- |',
+    '| **Forwarding** | <ul class="bullets"><li>Configurable ports for switching or routing</li><li>Jumbo frame support</li></ul> |',
+    '| **Routing** | <ul><li>Layer 3 Hardware Offloading:<ul><li>IPv4, IPv6 Unicast Routing</li><li>ECMP</li></ul></li></ul><br/><strong>Important:</strong> 1. Applies only to <a href="/docs/x">certain switch models</a><br/> |',
+    '| **Spanning Tree Protocol** | <ul class="bullets"><li>STP</li><li>RSTP</li><li>MSTP</li><li>Edge port, BPDU Guard, Root Guard</li></ul> |',
+  ].join('\n');
+  assert.equal(matchesEnglishOnly(marvellFeatures, matchers, {names}), false);
+
+  // Markup around short labels is still notation: a table of `<code>` values is
+  // a parameter table, not prose.
+  const htmlOnly = [
+    '| *mode* | <code>station</code> |',
+    '| :-- | :-- |',
+    '| *band* | <code>2ghz-b/g/n</code> |',
+    '| *status* | <code>enabled</code> |',
+  ].join('\n');
+  assert.equal(matchesEnglishOnly(htmlOnly, matchers, {names}), true);
+});
+
+test('HTML markup does not hide prose in a list item either', () => {
+  const names = policyNames('zh-Hans');
+  const matchers = config.prefixes.filter((entry) => typeof entry === 'object' && entry.matcher);
+  assert.equal(
+    matchesEnglishOnly('- <code>STP</code>\n- <code>RSTP</code>', matchers, {names}),
+    true,
+  );
+  assert.equal(
+    matchesEnglishOnly('- <span>Enable the interface</span>\n- <span>Add the address</span>', matchers, {names}),
+    false,
+  );
 });
 
 test('a mixed admonition with terminology left is not queued', () => {

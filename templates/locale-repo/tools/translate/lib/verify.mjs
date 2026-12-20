@@ -37,6 +37,11 @@ import {
   isTranslatableProse,
   matchesEnglishOnly,
 } from './blocks.mjs';
+import {
+  intentionalSummary,
+  readIntentionalLedger,
+  validateIntentionalLedger,
+} from './intentional-english.mjs';
 import {splitAdmonitions, bodyParagraphs} from './admonitions.mjs';
 import {languageText} from './prose.mjs';
 import {
@@ -61,6 +66,7 @@ import {
   forcedBlocks,
   englishOnlyEntries,
   policyNames,
+  intentionalEnglishVerdict,
 } from './units.mjs';
 import {createGlobalTm} from './tm.mjs';
 import {loadPatch} from './patches.mjs';
@@ -744,6 +750,7 @@ function emptyStat() {
     fencedAdmonitions: {total: 0, untranslated: 0},
     emptyOverlays: [],
     intentionalEnglish: 0,
+    intentionalEnglishRules: {},
   };
 }
 
@@ -868,17 +875,24 @@ export async function verify({compile = true, locale = DEFAULT_TARGET_LOCALE} = 
 
   const englishOnly = englishOnlyPrefixes();
   const policy = missingOverlayPolicy({locale, englishOnly});
+  // The planner's committed ledger of deliberate skips. A malformed entry or a
+  // skip recorded without a rule id is a gate failure, not a warning: the whole
+  // point of the ledger is that "deliberately English" is always attributable.
+  const ledgerRead = readIntentionalLedger();
+  const ledgerErrors = [...ledgerRead.errors, ...validateIntentionalLedger(ledgerRead.ledger)];
   for (const section of sections) {
     if (noResources) {
       report.sections[section.name] = emptyStat();
       continue;
     }
     let intentionalEnglish = 0;
+    const intentionalEnglishRules = {};
+    let unidentifiedIntentional = 0;
     const sourceBase = path.join(REPO, section.source);
     const overlayBase = path.join(REPO, section.overlay);
     const sources = walkMarkdown(sourceBase);
     const overlays = new Map(walkMarkdown(overlayBase).map((file) => [relative(overlayBase, file), file]));
-    const stat = {sources: sources.length, overlays: overlays.size, missing: [], extra: [], fenceDiff: [], commentDiff: [], commentUntranslated: 0, imageDiff: [], frontMatterDiff: [], frontMatterEnglish: 0, untranslated: 0, untranslatedAdmonitions: 0, untranslatedHeadings: 0, descriptionEnglish: 0, overlayInflation: 0, anchorMismatch: 0, fencedAdmonitions: {total: 0, untranslated: 0}, emptyOverlays: []};
+    const stat = {sources: sources.length, overlays: overlays.size, missing: [], extra: [], fenceDiff: [], commentDiff: [], commentUntranslated: 0, imageDiff: [], frontMatterDiff: [], frontMatterEnglish: 0, untranslated: 0, untranslatedAdmonitions: 0, untranslatedHeadings: 0, descriptionEnglish: 0, overlayInflation: 0, anchorMismatch: 0, fencedAdmonitions: {total: 0, untranslated: 0}, emptyOverlays: [], intentionalEnglish: 0, intentionalEnglishRules: {}};
 
     for (const sourcePath of sources) {
       const rel = relative(sourceBase, sourcePath);
@@ -1036,11 +1050,17 @@ export async function verify({compile = true, locale = DEFAULT_TARGET_LOCALE} = 
       stat.fencedAdmonitions.total += fenced.total;
       stat.fencedAdmonitions.untranslated += fenced.untranslated;
       const kept = (text) => {
-        if (matchesEnglishOnly(text, englishOnly, {names: policyNames(locale)})) {
-          intentionalEnglish++;
-          return false;
+        const verdict = intentionalEnglishVerdict(text, {englishOnly, locale});
+        // A match that cannot name its rule is a contradiction; treat it as
+        // debt (fail closed) and count it, instead of hiding it as intentional.
+        if (verdict.unidentified) {
+          unidentifiedIntentional += 1;
+          return true;
         }
-        return true;
+        if (!verdict.intentional) return true;
+        intentionalEnglish++;
+        intentionalEnglishRules[verdict.rule] = (intentionalEnglishRules[verdict.rule] || 0) + 1;
+        return false;
       };
       const misses = translationExcluded ? [] : prose.filter(kept);
       // A whole-page exclusion keeps its headings and admonitions in English
@@ -1083,6 +1103,8 @@ export async function verify({compile = true, locale = DEFAULT_TARGET_LOCALE} = 
 
     stat.extra = [...overlays.keys()];
     stat.intentionalEnglish = intentionalEnglish;
+    stat.intentionalEnglishRules = intentionalEnglishRules;
+    stat.unidentifiedIntentional = unidentifiedIntentional;
     report.sections[section.name] = stat;
   }
 
@@ -1111,6 +1133,7 @@ export async function verify({compile = true, locale = DEFAULT_TARGET_LOCALE} = 
         fencedAdmonitions: stat.fencedAdmonitions.total,
         fencedAdmonitionsEnglish: stat.fencedAdmonitions.untranslated,
         intentionalEnglish: stat.intentionalEnglish,
+        intentionalEnglishRules: stat.intentionalEnglishRules,
       },
     ]),
   );
@@ -1162,5 +1185,30 @@ export async function verify({compile = true, locale = DEFAULT_TARGET_LOCALE} = 
       0,
     ),
   };
+  const intentionalRules = {};
+  for (const stat of Object.values(report.sections)) {
+    for (const [rule, count] of Object.entries(stat.intentionalEnglishRules || {})) {
+      intentionalRules[rule] = (intentionalRules[rule] || 0) + count;
+    }
+  }
+  report.totals.intentionalEnglish = Object.values(report.sections).reduce(
+    (sum, stat) => sum + stat.intentionalEnglish,
+    0,
+  );
+  report.totals.intentionalEnglishRules = Object.fromEntries(
+    Object.entries(intentionalRules).sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0)),
+  );
+  // A policy match that could not name its rule, or a ledger entry that is
+  // malformed / unidentified: both fail the gate (see printVerifyReport).
+  report.totals.intentionalEnglishUnidentified = Object.values(report.sections).reduce(
+    (sum, stat) => sum + (stat.unidentifiedIntentional || 0),
+    0,
+  );
+  report.intentionalLedger = {
+    entries: ledgerRead.ledger.size,
+    rules: intentionalSummary(ledgerRead.ledger).rules,
+    errors: ledgerErrors,
+  };
+  report.totals.intentionalLedgerErrors = ledgerErrors.length;
   return report;
 }

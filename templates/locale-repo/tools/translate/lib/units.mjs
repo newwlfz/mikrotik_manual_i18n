@@ -24,6 +24,7 @@ import {
   codeParagraphs,
   isTranslatableProse,
   matchesEnglishOnly,
+  englishOnlyMatch,
   naturalLanguageWords,
   longestNaturalWordRun,
   stripPolicyNames,
@@ -157,7 +158,7 @@ export function pendingSegments(body, {locale = DEFAULT_TARGET_LOCALE, englishOn
  * A fenced admonition is never notation: it carries prose and a command sample,
  * so an identity entry for it is a failed earlier attempt, not a decision.
  */
-export function isDeliberatelyEnglish(
+export function deliberatelyEnglishReason(
   block,
   {
     forced = new Set(),
@@ -170,19 +171,30 @@ export function isDeliberatelyEnglish(
   } = {},
 ) {
   const key = normalize(block);
-  if (forced.has(key)) return false;
+  if (forced.has(key)) return null;
   // A policy block (config/policy-blocks.yml) is never "deliberately English":
   // an identity memory entry or a lock may only say the model repeated the
   // input, and accepting that would ship the legal notice untranslated. The
   // planner skips it separately once the policy's own check is satisfied.
-  if (matchPolicyBlock(block, {section})) return false;
-  if (matchesEnglishOnly(block, englishOnly, {names: policyNames(locale)})) return true;
-  if (isFencedAdmonition(block)) return false;
-  if (patch && patch.keepEnglish.has(key)) return true;
-  if (locks.has(key)) return true;
-  if (!tm) return false;
+  if (matchPolicyBlock(block, {section})) return null;
+  const policy = englishOnlyMatch(block, englishOnly, {names: policyNames(locale)});
+  if (policy) return policy.rule;
+  if (isFencedAdmonition(block)) return null;
+  if (patch && patch.keepEnglish.has(key)) return 'page-patch';
+  if (locks.has(key)) return 'keep-english-lock';
+  if (!tm) return null;
   const value = lookupBlock(tm, block);
-  return value !== null && normalize(value) === normalize(block);
+  return value !== null && normalize(value) === normalize(block) ? 'tm-identity' : null;
+}
+
+/**
+ * Boolean form of `deliberatelyEnglishReason`.
+ *
+ * The reason string is the audit trail: a skip without one is a bug the
+ * planner's ledger reports as `unidentified`, never a silent success.
+ */
+export function isDeliberatelyEnglish(block, options = {}) {
+  return deliberatelyEnglishReason(block, options) !== null;
 }
 
 /** `config/force-translate.yml` blocks, read once per process. */
@@ -304,6 +316,28 @@ export function residualEnglishIsPolicy(
     );
   }
   return naturalLanguageWords(rest).length === 0;
+}
+
+/**
+ * Why a block counts as deliberately English, for the gate and its audit.
+ *
+ * One verdict object instead of two independent booleans: `intentional` is the
+ * historical decision, `rule` is the policy id that produced it, and
+ * `unidentified` is the fail-closed case (a match that cannot name its rule).
+ * `verify` treats `unidentified` as debt and counts it, so it can never be
+ * mistaken for a clean policy skip.
+ */
+export function intentionalEnglishVerdict(
+  text,
+  {englishOnly = [], locale = DEFAULT_TARGET_LOCALE} = {},
+) {
+  const names = policyNames(locale);
+  const match = englishOnlyMatch(text, englishOnly, {names});
+  if (match?.rule) return {intentional: true, rule: match.rule, unidentified: false};
+  if (matchesEnglishOnly(text, englishOnly, {names})) {
+    return {intentional: false, rule: null, unidentified: true};
+  }
+  return {intentional: false, rule: null, unidentified: false};
 }
 
 /**

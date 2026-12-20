@@ -138,7 +138,13 @@ import {
   serializeTm,
   saveTm,
 } from './lib/tm.mjs';
-import {forcedBlocks, isDeliberatelyEnglish, isFencedAdmonition, pendingSegments, planParts} from './lib/units.mjs';
+import {
+  deliberatelyEnglishReason,
+  forcedBlocks,
+  isFencedAdmonition,
+  pendingSegments,
+  planParts,
+} from './lib/units.mjs';
 import {
   matchPolicyBlock,
   policyPrompt,
@@ -164,6 +170,13 @@ import {
   refreshJournal,
 } from './lib/refresh.mjs';
 import {sha256Hex} from './lib/digest.mjs';
+import {
+  INTENTIONAL_FILE,
+  intentionalSummary,
+  loadIntentionalLedger,
+  recordIntentional,
+  saveIntentionalLedger,
+} from './lib/intentional-english.mjs';
 import {
   commentLines,
   classifyComment,
@@ -443,6 +456,11 @@ function writeRunJournal({run, pending, client, pendingComments = null}) {
     refresh: run.refresh ?? null,
     pending,
     pending_comments: pendingComments,
+    // Why blocks were skipped as deliberately English: per-rule counts plus the
+    // busiest files. The full per-block record is the committed ledger
+    // (`work/translate/intentional-english.json`); this is the summary a CI log
+    // and the next run read. `unidentified > 0` fails the run.
+    intentional_english: planIntentional ? intentionalSummary(planIntentional) : null,
     tokens: client
       ? {prompt: client.usage.prompt, completion: client.usage.completion, calls: client.usage.calls}
       : null,
@@ -493,6 +511,7 @@ function emitTranslateSummary({run, pending, client, json, pendingComments = nul
     pending_comments: pendingComments,
     pages: run.pages,
     limit: run.limit,
+    intentional_english: planIntentional ? intentionalSummary(planIntentional) : null,
     block_errors: run.blockErrors,
     policy_bilingual: Object.fromEntries(run.policyBilingual),
     heading_untranslated: run.headingErrors.map((entry) => `${entry.file}:${entry.heading}`),
@@ -523,6 +542,17 @@ function emitTranslateSummary({run, pending, client, json, pendingComments = nul
   // only that the pending number moved.
   for (const [id, count] of Object.entries(payload.policy_bilingual)) {
     progress.write(`policy_bilingual=${id} blocks=${count}\n`);
+  }
+  if (payload.intentional_english) {
+    const rules = Object.entries(payload.intentional_english.rules)
+      .map(([rule, count]) => `${rule}=${count}`)
+      .join(' ');
+    progress.write(
+      `intentional_english blocks=${payload.intentional_english.blocks} ` +
+        `files=${payload.intentional_english.files} ` +
+        `unidentified=${payload.intentional_english.unidentified}` +
+        `${rules ? ` rules(${rules})` : ''}\n`,
+    );
   }
   for (const warning of run.scriptWarnings.slice(0, 20)) {
     progress.write(
@@ -628,6 +658,15 @@ let planLocks = new Set();
 let planTitleLocks = new Set();
 /** Sidebar labels the model answered with the English label (proper nouns). */
 let planLabelLocks = new Set();
+/**
+ * Blocks skipped as deliberately English, with the rule that decided it.
+ *
+ * Loaded once per process and saved by the batch command (see
+ * `lib/intentional-english.mjs`). Keeping it in memory across the several
+ * `planSection` passes of one run is deliberate: the final recount must not
+ * drop what the opening plan recorded.
+ */
+let planIntentional = null;
 /** Where progress lines go: stdout, or stderr under `--json`. */
 let progress = process.stdout;
 
@@ -687,6 +726,11 @@ function preparePlan({locale, modelMemory = null} = {}) {
   planLocks = locks.blocks;
   planTitleLocks = locks.titles;
   planLabelLocks = locks.labels || new Set();
+  planIntentional =
+    planIntentional ||
+    loadIntentionalLedger({
+      warn: (message) => process.stderr.write(`warning: ${message}\n`),
+    });
   return {
     tm: planTm,
     locks: planLocks,
@@ -705,7 +749,7 @@ function preparePlan({locale, modelMemory = null} = {}) {
  * gates agree on what is intentionally non-English.
  */
 function keepEnglishBlock(block, patch, section = '', locale = DEFAULT_TARGET_LOCALE) {
-  return isDeliberatelyEnglish(block, {
+  return deliberatelyEnglishReason(block, {
     forced: forcedBlocks(),
     englishOnly: englishOnlySet(),
     locks: planLocks,
@@ -714,6 +758,19 @@ function keepEnglishBlock(block, patch, section = '', locale = DEFAULT_TARGET_LO
     section,
     locale,
   });
+}
+
+/**
+ * Record a deliberate skip and return its reason.
+ *
+ * `file` is the source page (section root + relative path), so the ledger is
+ * readable without the planner's section table. A reason-less skip is recorded
+ * as `unidentified`; the batch summary reports it and the run fails closed.
+ */
+function noteSkip(file, block, reason) {
+  if (!reason) return reason;
+  if (planIntentional) recordIntentional(planIntentional, {file, block, rule: reason});
+  return reason;
 }
 
 /**
@@ -906,17 +963,18 @@ function planSection(
       sourceBlockTexts ??= splitBlockSpans(sourceBody).map((span) => span.text);
       return sourceBlockTexts;
     };
+    const ledgerFile = path.posix.join(section.source, rel.replace(/\\/g, '/'));
     const skip = (block) => {
-      if (isPlannableHeading(block)) return false;
-      if (isExemptHeadingBlock(block)) return true;
+      if (isPlannableHeading(block)) return null;
+      if (isExemptHeadingBlock(block)) return noteSkip(ledgerFile, block, 'heading-exempt');
       // A bilingual legal notice that already satisfies its policy is done:
       // its original-language half would otherwise look like English debt
       // forever. `policySatisfiedBlock` still requires target-language text, so
       // an untouched English notice stays pending.
       if (policySatisfiedBlock(block, {section: section.name, locale, sourceBlocks: sourceTexts})) {
-        return true;
+        return noteSkip(ledgerFile, block, 'policy-satisfied');
       }
-      return keepEnglishBlock(block, patch, section.name, locale);
+      return noteSkip(ledgerFile, block, keepEnglishBlock(block, patch, section.name, locale));
     };
     const blocks = kinds.blocks ? planned.blocks.filter((block) => !skip(block)) : [];
     const admonitionBlocks = blocks.filter((block) => isTranslatableAdmonition(block));
@@ -3276,6 +3334,19 @@ function printVerifyReport(report) {
       ` overlayInflation=${report.totals?.overlayInflation ?? 0}` +
       ` anchorMismatch=${report.totals?.anchorMismatch ?? 0}\n`,
   );
+  const intentionalRules = Object.entries(report.totals?.intentionalEnglishRules || {})
+    .map(([rule, count]) => `${rule}=${count}`)
+    .join(' ');
+  process.stdout.write(
+    `intentionalEnglish=${report.totals?.intentionalEnglish ?? 0}` +
+      `${intentionalRules ? ` rules(${intentionalRules})` : ''}` +
+      ` ledger=${report.intentionalLedger?.entries ?? 0}` +
+      ` ledgerErrors=${report.totals?.intentionalLedgerErrors ?? 0}` +
+      ` unidentified=${report.totals?.intentionalEnglishUnidentified ?? 0}\n`,
+  );
+  for (const error of report.intentionalLedger?.errors || []) {
+    process.stdout.write(`intentional-ledger: ${error}\n`);
+  }
   for (const sample of report.frontMatterSamples || []) {
     process.stdout.write(`untranslated-frontmatter: ${sample}\n`);
   }
@@ -3298,6 +3369,10 @@ function printVerifyReport(report) {
     (report.totals?.untranslatedHeadings ?? 0) +
     (report.totals?.descriptionEnglish ?? 0) +
     (report.totals?.overlayInflation ?? 0) +
+    // A deliberate-English skip that cannot name its rule, or a ledger entry
+    // that is malformed: fail closed instead of trusting the exemption.
+    (report.totals?.intentionalEnglishUnidentified ?? 0) +
+    (report.totals?.intentionalLedgerErrors ?? 0) +
     // A heading id that does not match the English source is a broken link,
     // not a wording preference: fail the run with file:line samples above.
     (report.totals?.anchorMismatch ?? 0);
@@ -3893,6 +3968,19 @@ async function main() {
     // lowers the pending == 0 gate.
     preparePlan({locale, modelMemory});
     const pending = countPending(sections);
+    // The deliberate-English ledger is durable state like the keep-English
+    // locks: write it once per batch, then fail closed if any skip happened
+    // without a rule id (a policy hole, not a translation miss).
+    const intentional = planIntentional ? intentionalSummary(planIntentional) : null;
+    if (intentional && intentional.unidentified > 0 && !run.error) {
+      run.stopError(
+        new Error(
+          `${intentional.unidentified} block(s) were skipped without a policy rule id; ` +
+            `see ${relative(WORKSPACE, INTENTIONAL_FILE)}`,
+        ),
+      );
+    }
+    if (planIntentional) saveIntentionalLedger(planIntentional);
     const pendingComments = kinds.comments
       ? commentPlan(selected, loadCommentMemory(), {only, files}).reduce(
           (sum, job) => sum + job.lines.length,

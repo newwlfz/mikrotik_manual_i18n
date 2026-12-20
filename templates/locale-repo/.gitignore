@@ -60,6 +60,9 @@ data/nav/
 #                       pending, TM count and the deadline-elapsed proof. The
 #                       next scheduled round audits the previous run from it.
 #   comment-memory.json code-fence comments, so a comment is translated once
+#   intentional-english.json
+#                       blocks skipped as deliberately English, with the rule
+#                       that decided it; verify fails closed on a missing rule
 #
 # The big files here are deliberately ignored:
 #   table-memory.json
@@ -85,6 +88,7 @@ data/nav/
 !/work/translate/run.json
 !/work/translate/checkpoint.json
 !/work/translate/comment-memory.json
+!/work/translate/intentional-english.json
 !/work/translate/translation-memory.json
 !/work/translate/model-memory.json
 # Incremental memory shards. A batch gets its new translations into git through

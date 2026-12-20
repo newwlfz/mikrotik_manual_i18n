@@ -16,6 +16,7 @@
 | `translation-memory.json` | 已审校的旧版语料对齐结果，内存 TM 的第一来源 | **不可删**（**已入库基线快照**） | `derive` / `translate tm` 直接抛错；`translate --refresh-changed` 会跳过并告警；`apply` / `translate` / `pending` 退化成只靠覆盖层 + `keep-english`。legacy 语料已从工作区移除，**无法重建** |
 | `model-memory.json` | 按 section 记录模型产出的译文，`apply`/`derive` 运行时并入内存 TM | **不可删**（**已入库基线快照**，可重建但有损） | `keep-english.json` 缺失时无法从它播种（`loadLocks({seedFrom})`），新克隆要重新发现「保持英文」的块；`refresh --changed` 少一批可复用译文，只能把旧覆盖层的措辞按块指纹沿用或重翻 |
 | `keep-english.json` | 「故意保持英文」的块账本 | **不可删** | 每批都会把译不动的技术记号重新送翻，`pending` 永远归不了零。它记的是语义判断，覆盖层重建不出来 |
+| `intentional-english.json` | 规划器「按策略跳过」的块账本（带规则 id） | 可删，但会丢审计 | 只是审计与 `verify` 的失败关闭依据；删了下一批会重建。不参与翻译决策 |
 | `comment-memory.json` | 代码围栏里行首注释的译文 | 建议留 | 注释会重翻一次（多花钱、措辞可能漂移）；覆盖层不受影响 |
 | `state/translation-state.json`（仓库根 `state/`） | 每页的翻译进度 | **不可删** | `pending` / `translate:verify` 的页面级判据全丢，要整树重扫；`pendingBlocks` 也没了 |
 | `tm-global.<locale>.json` | 三源合并出的全局 TM 快照，只供检查 | 可删（派生，且 {{LOCALE}} 那份无人读） | 只由 `translate tm` 手动写；`apply` / `translate` / `verify` 都不读它，仅非默认语种的 `derive` 读自己语种的那份。删了下次 `translate tm` 重新合并即可 |
@@ -28,6 +29,7 @@
 | 文件 | 体积 | 作用 |
 | --- | --- | --- |
 | `keep-english.json` | 696 KiB | 故意保持英文的块。删了它，每批都会重新送翻，`pending` 永远归不了零。 |
+| `intentional-english.json` | 几十 KiB | 规划器按策略跳过的块：`{file, hash, rule, first_seen, updated}`。`hash` 是规范化块的 SHA-256 前 16 位，按 file+hash 去重；`updated` 只在规则变化时改写，所以稳态不产生 diff。`verify` 遇到没有规则 id 的条目会失败关闭。 |
 | `quarantine.json` | 几 KiB | 连续失败的块账本（按 LLM 指纹隔离）。不入库时每个 CI job 都从空账本开始，同一块每批重付一次钱、`active` 永远是 0；块仍计入 `pending`，隔离不是“完成”。 |
 | `comment-memory.json` | 20 KiB | 代码围栏里行首注释的译文，保证一条注释只翻一次。 |
 | `run.json` | 523 B | 上一批的日志（停止原因、`pending`、token 成本），含 `refresh` 摘要。 |

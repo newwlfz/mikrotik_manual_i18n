@@ -477,6 +477,24 @@ jobs:
         if: always() && steps.run.outputs.exit_code != ''
         run: |
           node tools/ci/read-translate-summary.mjs --file "$RUNNER_TEMP/translate.json" >> "$GITHUB_OUTPUT"
+          # Deliberate-English audit: per-rule counts from the batch summary, so
+          # a policy skip is visible in the run page instead of only in run.json.
+          node -e '
+            const fs = require("fs");
+            let data = {};
+            try { data = JSON.parse(fs.readFileSync(process.argv[1], "utf8")); } catch {}
+            const intentional = data.intentional_english;
+            if (!intentional) process.exit(0);
+            const rules = Object.entries(intentional.rules || {}).map(([rule, count]) => `\`${rule}\`: ${count}`).join(", ") || "none";
+            const files = Object.entries(intentional.top_files || {}).slice(0, 5).map(([file, count]) => `\`${file}\` (${count})`).join(", ");
+            console.log("### Intentional English skips");
+            console.log("");
+            console.log(`- blocks: ${intentional.blocks} in ${intentional.files} file(s)`);
+            console.log(`- rules: ${rules}`);
+            if (files) console.log(`- busiest files: ${files}`);
+            if (intentional.unidentified) console.log(`- **unidentified**: ${intentional.unidentified} (the run fails closed)`);
+            console.log("");
+          ' "$RUNNER_TEMP/translate.json" >> "$GITHUB_STEP_SUMMARY"
       # 提交翻译进度：i18n 覆盖层 + 小型翻译状态 + 状态文件。大块 TM 是**入库
       # 基线**（work/translate/{translation-memory,model-memory}.json），批次只追加
       # shards/，不重写基线；见 guides/CI.md 与 work/translate/README.md。
@@ -496,6 +514,12 @@ jobs:
           # 每个 CI job 于是从空账本开始，同一块每批重付一次钱。显式 -f 入库。
           if [ -f work/translate/quarantine.json ]; then
             git add -f work/translate/quarantine.json
+          fi
+          # Same reason: the deliberate-English ledger is older than some repos'
+          # .gitignore, and losing it would make every policy skip invisible
+          # again (verify fails closed on a missing rule id, not on absence).
+          if [ -f work/translate/intentional-english.json ]; then
+            git add -f work/translate/intentional-english.json
           fi
           if git diff --cached --quiet; then
             echo "no translation progress to commit"
