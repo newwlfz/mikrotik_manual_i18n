@@ -11,7 +11,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import {mdxTagSequence, tableRowIsEnglish, tableRowsUntranslated} from './blocks.mjs';
+import {isNotationEcho, mdxTagSequence, tableRowIsEnglish, tableRowsUntranslated} from './blocks.mjs';
 import {deliberatelyEnglishReason, pendingSegments} from './units.mjs';
 import {blockKey} from './tm.mjs';
 import {validateMdxDocument} from './mdx-validation.mjs';
@@ -245,4 +245,16 @@ test('a row that gains Chinese is kept even while English remains', async () => 
   assert.equal(result.translated, 1);
   assert.match(result.text, /频道频率值/);
   assert.deepEqual(tableRowsUntranslated(result.text), [2], 'still pending for the next batch');
+});
+
+test('a mixed table identity answer is not a notation echo', () => {
+  const mixed = [
+    '| 属性 | 说明 |',
+    '| :-- | :-- |',
+    '| **disabled** | 是否启用。 |',
+    '| **frequency** | Channel frequency value in MHz on which AP will operate. |',
+  ].join('\n');
+  assert.equal(isNotationEcho(mixed, mixed), false, 'the English row must be retried');
+  const notation = '| ether1 | 2028 |\n| :-- | :-- |\n| ether2 | 4076 |';
+  assert.equal(isNotationEcho(notation, notation), true, 'a parameter table is notation');
 });

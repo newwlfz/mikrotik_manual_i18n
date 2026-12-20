@@ -1984,6 +1984,11 @@ export function isModuleCode(text) {
  * notation. Every other queued block is decided by the prose rule alone.
  */
 export function isNotationOnly(source, {plannableHeading = false} = {}) {
+  // A table that still has English rows is language, not notation, even when
+  // its sibling rows are Chinese (which makes `isTranslatableProse` say the
+  // block is already translated). Without this, an identity answer for a mixed
+  // table was accepted as "notation echo" and the rows were never retried.
+  if (tableRowsUntranslated(source).length > 0) return false;
   return !plannableHeading && !isTranslatableProse(source);
 }
 
