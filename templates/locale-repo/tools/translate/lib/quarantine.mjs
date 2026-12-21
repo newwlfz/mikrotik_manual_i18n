@@ -46,8 +46,11 @@ export const QUARANTINE_FILE = 'quarantine.json';
  * 9 (2026-12-21): a cell answer that breaks the skeleton falls back to the run
  * pass, the remaining runs are retried in rounds, and a mixed Chinese+English
  * run is translated while its inline code is preserved.
+ * 10 (2026-12-21): the header row of a prose table is repaired when it is the
+ * only English row left, so a table quarantined for an echoed header retries
+ * instead of serving out the old cooldown.
  */
-export const QUARANTINE_TOOLCHAIN = 9;
+export const QUARANTINE_TOOLCHAIN = 10;
 export const DEFAULT_FAILURE_THRESHOLD = 3;
 export const DEFAULT_COOLDOWN_MS = 6 * 60 * 60 * 1000;
 
