@@ -714,7 +714,7 @@ export function untranslatedBlocks(sourceBody, targetBody, options = {}) {
     // reported, never silently skipped.
     if (/^\s*</.test(words)) {
       const sourceBlock = jsxSourceBlock(source, i, block);
-      const verdict = jsxPropsVerdict(sourceBlock, block);
+      const verdict = jsxPropsVerdict(sourceBlock, block, {locale: options.locale});
       for (const miss of verdict.untranslated) {
         prose.push(`JSX ${miss.pointer}: ${miss.source}`.slice(0, 80));
       }

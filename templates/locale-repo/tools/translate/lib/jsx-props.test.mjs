@@ -120,6 +120,19 @@ test('reconcile keeps the delimiters of a plain string attribute', () => {
   assert.equal(result.changed, true);
 });
 
+test('a leaf that already carries target text is not untranslated', () => {
+  // The planner assesses a partly translated overlay as its own source: the
+  // attribute is already Chinese and comes back unchanged.
+  const source =
+    '<ArgTableRow arg="W" typ="遗嘱消息已启用">The broker entry has a last will.</ArgTableRow>';
+  const target =
+    '<ArgTableRow arg="W" typ="遗嘱消息已启用">代理条目设置了遗嘱消息。</ArgTableRow>';
+  const verdict = jsxPropsVerdict(source, target, {locale: 'zh-Hans'});
+  assert.equal(verdict.ok, true, JSON.stringify(verdict));
+  // Without a locale the historical equality rule still applies.
+  assert.equal(jsxPropsVerdict(source, target).ok, false);
+});
+
 test('notation inside a JSON value is not natural language', () => {
   assert.deepEqual(naturalWords('60 GHz'), []);
   assert.deepEqual(naturalWords('RouterBOARD'), []);

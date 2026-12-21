@@ -325,7 +325,7 @@ function sharedSourceText(sourceProse, outputProse) {
  * tag sequence for the writer, but an assessment must not call a repaired
  * answer accepted: it re-runs on the repaired text.
  */
-function compareStructure(source, output) {
+function compareStructure(source, output, locale = null) {
   const sourceFences = fenceRegions(source);
   const outputFences = fenceRegions(output);
   const sourceCode = inlineCodeSpans(source);
@@ -336,7 +336,7 @@ function compareStructure(source, output) {
   const outputTags = mdxTagSequence(output);
   // Attribute literals are structure too: keys, `href`s, icons and type names
   // must survive, and every natural-language leaf must come back translated.
-  const jsx = jsxPropsVerdict(source, output);
+  const jsx = jsxPropsVerdict(source, output, {locale});
   const codeDiff = multisetDiff(sourceCode, outputCode);
   const linkDiff = multisetDiff(sourceLinks, outputLinks);
   // The tag multiset diff is what the retry prompt names: the sequence test is
@@ -460,7 +460,7 @@ export function assessTranslation({source, output, locale = 'en', kind = 'block'
   }
 
   // d. structure: code, links and MDX skeleton are the source's, not the model's
-  const structure = compareStructure(src, out);
+  const structure = compareStructure(src, out, locale);
   Object.assign(metrics, structure.metrics);
   if (!structure.ok) return {ok: false, reason: 'structure', metrics};
 

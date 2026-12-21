@@ -29,6 +29,8 @@
  * reported as opaque: it is structure, never silently translated.
  */
 
+import {scriptClassForLocale, scriptCount} from './scripts.mjs';
+
 // ---------------------------------------------------------------------------
 // Masking: code and escaped tags are not JSX.
 // ---------------------------------------------------------------------------
@@ -510,7 +512,7 @@ function shapeSignature(entries) {
  * `untranslated` lists the language leaves that stayed English, `structural`
  * the identifiers that changed. The caller adds the target-script test.
  */
-export function jsxPropsVerdict(source, target) {
+export function jsxPropsVerdict(source, target, {locale = null} = {}) {
   const sourceEntries = jsxAttributeEntries(source);
   const targetEntries = jsxAttributeEntries(target);
   if (shapeSignature(sourceEntries) !== shapeSignature(targetEntries)) {
@@ -539,7 +541,15 @@ export function jsxPropsVerdict(source, target) {
       ordinal += 1;
       if (leaf.natural) {
         pairs.push({pointer: leaf.pointer, source: leaf.value, target: targetValue ?? null});
-        if (typeof targetValue !== 'string' || targetValue.trim() === '' || targetValue === leaf.value) {
+        // An unchanged leaf is debt only when it is still in the source
+        // language. The planner also assesses a partly translated overlay as
+        // its own source; there a leaf that already carries target text (and is
+        // returned unchanged) is finished, not untranslated.
+        if (
+          typeof targetValue !== 'string' ||
+          targetValue.trim() === '' ||
+          (targetValue === leaf.value && !carriesTargetScript(leaf.value, locale))
+        ) {
           untranslated.push({pointer: leaf.pointer, source: leaf.value});
         }
       } else if (targetValue !== leaf.value) {
@@ -553,6 +563,16 @@ export function jsxPropsVerdict(source, target) {
       ? 'jsx-untranslated'
       : null;
   return {ok: reason === null, reason, untranslated, structural, pairs};
+}
+
+/** Does `text` already carry `locale`'s writing system? (false without a locale) */
+function carriesTargetScript(text, locale) {
+  if (!locale) return false;
+  const value = String(text ?? '');
+  const script = scriptClassForLocale(locale);
+  if (scriptCount(value, script) > 0) return true;
+  // CJK punctuation is target evidence even without a Han character.
+  return script === 'CJK' && /[\u3000-\u303f\uff00-\uffef]/.test(value);
 }
 
 /** Natural-language text in an expression this module cannot rebuild. */
