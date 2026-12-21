@@ -102,3 +102,127 @@ test('no allowlist means no drop', () => {
   assert.equal(children[0].type, 'link');
   assert.equal(logs.length, 0);
 });
+
+// Relative hardware attachments (`[x](./img/file.pdf)`).
+//
+// The hardware guides keep their PDFs in `static/hardware/img/`, but the
+// upstream export writes the link relative to the page. A localized build has
+// no `static/`, so the link must be normalized to the shared `/hardware/img/`
+// prefix and then routed to ASSET_ORIGIN; the hub build needs the same
+// normalization before its baseUrl prefix, otherwise the browser resolves the
+// PDF against the page route.
+
+function linkTree(url) {
+  return {
+    type: 'root',
+    children: [{
+      type: 'paragraph',
+      children: [{type: 'link', url, children: [{type: 'text', value: 'Download PDF'}]}],
+    }],
+  };
+}
+
+function runEnv(mdast, env, filePath) {
+  const previous = new Map();
+  for (const [key, value] of Object.entries(env)) {
+    previous.set(key, process.env[key]);
+    process.env[key] = value;
+  }
+  try {
+    const plugin = remarkPrefixRootRefs({
+      allowlistPath: path.join(os.tmpdir(), 'does-not-exist.yml'),
+      log: () => {},
+    });
+    plugin(mdast, {path: filePath});
+  } finally {
+    for (const [key, value] of previous) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  }
+  return mdast.children[0].children[0];
+}
+
+const SHARED = {
+  BASE_URL: '/mikrotik_manual_zh_hans/',
+  ASSET_ORIGIN: 'https://newwlfz.github.io/mikrotik_manual_i18n',
+};
+
+test('a relative hardware attachment goes to ASSET_ORIGIN in a locale overlay', () => {
+  const node = runEnv(
+    linkTree('./img/rds-tray-sticker-set.pdf'),
+    SHARED,
+    'i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/ethernet-routers/rose-data-server.md',
+  );
+  assert.equal(
+    node.url,
+    'https://newwlfz.github.io/mikrotik_manual_i18n/hardware/img/rds-tray-sticker-set.pdf',
+  );
+});
+
+test('a relative hardware attachment gets the baseUrl prefix in the hub build', () => {
+  const node = runEnv(
+    linkTree('./img/intercell-monitoring.pdf'),
+    {BASE_URL: '/mikrotik_manual_i18n/'},
+    'hardware/lte-products/intercell.md',
+  );
+  assert.equal(node.url, '/mikrotik_manual_i18n/hardware/img/intercell-monitoring.pdf');
+});
+
+test('a relative attachment outside hardware content is left alone', () => {
+  const node = runEnv(linkTree('./img/x.pdf'), SHARED, 'docs/containers.md');
+  assert.equal(node.url, './img/x.pdf');
+});
+
+test('a relative image stays relative for transformImage', () => {
+  const tree = {
+    type: 'root',
+    children: [{
+      type: 'paragraph',
+      children: [{type: 'image', url: './img/photo.webp', alt: 'photo'}],
+    }],
+  };
+  const previous = {
+    BASE_URL: process.env.BASE_URL,
+    ASSET_ORIGIN: process.env.ASSET_ORIGIN,
+  };
+  Object.assign(process.env, SHARED);
+  try {
+    remarkPrefixRootRefs({allowlistPath: path.join(os.tmpdir(), 'does-not-exist.yml')})(
+      tree,
+      {path: 'hardware/lte-products/intercell.md'},
+    );
+  } finally {
+    for (const [key, value] of Object.entries(previous)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  }
+  assert.equal(tree.children[0].children[0].url, './img/photo.webp');
+});
+
+test('a path-only ASSET_ORIGIN renders the attachment as a no-base anchor', () => {
+  const node = runEnv(
+    linkTree('./img/intercell-cfg-import.pdf'),
+    {BASE_URL: '/mikrotik_manual_zh_hans/', ASSET_ORIGIN: '/mikrotik_manual_i18n'},
+    'i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/lte-products/intercell.md',
+  );
+  assert.equal(node.type, 'mdxJsxTextElement');
+  assert.equal(node.name, 'a');
+  const href = node.attributes.find((attribute) => attribute.name === 'href');
+  assert.equal(href.value, '/mikrotik_manual_i18n/hardware/img/intercell-cfg-import.pdf');
+  const noBase = node.attributes.find((attribute) => attribute.name === 'autoAddBaseUrl');
+  assert.ok(noBase, 'autoAddBaseUrl must be pinned to false');
+});
+
+test('a fragment on the attachment survives the rewrite', () => {
+  const node = runEnv(
+    linkTree('./img/intercell-monitoring.pdf#page=2'),
+    SHARED,
+    'hardware/lte-products/intercell.md',
+  );
+  assert.equal(
+    node.url,
+    'https://newwlfz.github.io/mikrotik_manual_i18n/hardware/img/intercell-monitoring.pdf#page=2',
+  );
+});

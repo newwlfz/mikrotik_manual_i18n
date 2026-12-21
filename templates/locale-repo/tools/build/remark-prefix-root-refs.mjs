@@ -198,6 +198,30 @@ function sharedAssetUrl(value, context) {
 }
 
 /**
+ * A relative hardware attachment (`[x](./img/file.pdf)`) -> `/hardware/img/file.pdf`.
+ *
+ * The hardware guides keep their PDF attachments in the hub's
+ * `static/hardware/img/` tree, while the upstream export writes the link
+ * relative to the page. The hub build resolves it against the hardware route,
+ * so the reader reaches `<baseUrl>hardware/img/<file>`; a localized build has
+ * no `static/` of its own and renders the same relative URL under the locale,
+ * which the asset-refs gate rejects (the locale cannot serve it). Normalizing
+ * the link to the shared prefix lets the existing ASSET_ORIGIN rewrite (and,
+ * in the hub, the baseUrl prefix) handle it. Only Markdown links are touched:
+ * images keep their page-relative form for `transformImage` / `rebaseImages`.
+ */
+function hardwareAttachmentPath(value, context) {
+  if (typeof value !== 'string') return null;
+  const match = /^(?:\.{1,2}\/)+img\/([^/?#]+)([?#].*)?$/.exec(value);
+  if (!match) return null;
+  const source = String(context.sourceFile || '').split(path.sep).join('/');
+  const hardware =
+    /(^|\/)hardware\//.test(source) ||
+    /(^|\/)docusaurus-plugin-content-docs-hardware\//.test(source);
+  return hardware ? `/hardware/img/${match[1]}${match[2] || ''}` : null;
+}
+
+/**
  * Docusaurus renders every `<a>` — including a Markdown `[x](…)` link —
  * through `<MDXComponents/A>` -> `<Link>`, which prepends the deployment
  * `baseUrl` to any `href` starting with `/`. A path-only `ASSET_ORIGIN`
@@ -348,6 +372,14 @@ function localStaticAssetExists(url, context) {
  */
 function rewriteMarkdownDestination(node, context) {
   if (!context.origin) {
+    // Hub build: a relative hardware attachment still has to become the
+    // static path under the deployment base, exactly like the root-absolute
+    // form upstream used to write. Without this the browser resolves it
+    // against the page route, which is not where the PDF lives.
+    if (node.type === 'link') {
+      const attachment = hardwareAttachmentPath(node.url, context);
+      if (attachment) node.url = prefixUrl(attachment, context) || attachment;
+    }
     // Local-asset mode. Docusaurus' `transformImage` owns Markdown images and
     // normally rewrites them to hashed `assets/images` requires. When it cannot
     // resolve a static path it leaves the raw string in the AST, which is
@@ -367,7 +399,11 @@ function rewriteMarkdownDestination(node, context) {
   // matching `definition` node, which is visited too.
   if (node.type !== 'image' && node.type !== 'link' && node.type !== 'definition') return;
   if (typeof node.url !== 'string') return;
-  const url = sharedAssetUrl(node.url, context);
+  const url =
+    sharedAssetUrl(node.url, context) ??
+    (node.type === 'link'
+      ? sharedAssetUrl(hardwareAttachmentPath(node.url, context) || '', context)
+      : null);
   if (!url) return;
   node.url = url;
   // Path-only ASSET_ORIGIN + a Markdown link is the one combination Docusaurus
@@ -429,6 +465,7 @@ export default function remarkPrefixRootRefs(options = {}) {
       originName: assetOriginName(originPath),
       baseUrl,
       bareBaseUrl: baseUrl === '/' ? '' : baseUrl.replace(/\/+$/, ''),
+      sourceFile: file?.path || '',
     };
 
     walk(tree, (node) => {
