@@ -63,7 +63,9 @@ export function newsletterTargets() {
           splitFrontMatter(fs.readFileSync(sourceFile, 'utf8')).frontMatter,
           'title',
         );
-        if (english && canonicalTitle(english)) targets.push({file, rel: `blog/${rel}`});
+        if (english && canonicalTitle(english, section.locale)) {
+          targets.push({file, rel: `blog/${rel}`});
+        }
       }
       continue;
     }

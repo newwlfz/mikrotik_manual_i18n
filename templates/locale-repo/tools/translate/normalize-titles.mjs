@@ -14,28 +14,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {SECTIONS, REPO, walkMarkdown, relative} from './lib/paths.mjs';
+import {SECTIONS, REPO, DEFAULT_TARGET_LOCALE, walkMarkdown, relative} from './lib/paths.mjs';
 import {splitFrontMatter, readField, renderDocument} from './lib/frontmatter.mjs';
 import {loadModelMemory, saveModelMemory} from './lib/model-memory.mjs';
+import {canonicalTitle} from './lib/titles.mjs';
 
-const MONTHS = {
-  january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
-  july: 7, august: 8, september: 9, october: 10, november: 11, december: 12,
-};
-const PATTERN = /^newsletter\s+([a-z]+)\s+(\d{4})$/i;
-
-/**
- * The Chinese title of a "Newsletter <Month> <Year>" post, or `null` when the
- * English title is not one of them. Exported because `verify/labels.mjs` uses
- * the exact same rule instead of a second copy of the month names.
- */
-export function canonicalTitle(english) {
-  const match = PATTERN.exec(String(english).trim());
-  if (!match) return null;
-  const month = MONTHS[match[1].toLowerCase()];
-  if (!month) return null;
-  return `新闻简报 ${match[2]} 年 ${month} 月`;
-}
+// Re-exported: `verify/labels.mjs` imports the canonical rule from here.
+export {canonicalTitle};
 
 export function main() {
   const APPLY = process.argv.includes('--apply');
@@ -54,7 +39,9 @@ export function main() {
       const sourceFile = path.join(sourceBase, rel);
       if (!fs.existsSync(sourceFile)) continue;
       const english = readField(splitFrontMatter(fs.readFileSync(sourceFile, 'utf8')).frontMatter, 'title');
-      const wanted = english ? canonicalTitle(english) : null;
+      const wanted = english
+        ? canonicalTitle(english, section.locale || DEFAULT_TARGET_LOCALE)
+        : null;
       if (!wanted) continue;
       const overlayText = fs.readFileSync(file, 'utf8');
       const overlay = splitFrontMatter(overlayText);

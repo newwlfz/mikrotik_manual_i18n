@@ -85,6 +85,7 @@ import {
 } from './lib/blocks.mjs';
 import {validateMdxDocument} from './lib/mdx-validation.mjs';
 import {assessTranslation} from './lib/assess-translation.mjs';
+import {reconcileJsxProps, jsxVisibleText} from './lib/jsx-props.mjs';
 import {overlayHealth, planOverlay} from './lib/overlay-health.mjs';
 import {languageText} from './lib/prose.mjs';
 import {planSalvage} from './lib/page-salvage.mjs';
@@ -146,6 +147,7 @@ import {
   pendingSegments,
   planParts,
   policyNames,
+  targetScriptPresent,
 } from './lib/units.mjs';
 import {repairTableWithModel} from './lib/table-repair.mjs';
 import {
@@ -967,17 +969,24 @@ function planSection(
       return sourceBlockTexts;
     };
     const ledgerFile = path.posix.join(section.source, rel.replace(/\\/g, '/'));
+    const skippedBlocks = new Set();
     const skip = (block) => {
       if (isPlannableHeading(block)) return null;
-      if (isExemptHeadingBlock(block)) return noteSkip(ledgerFile, block, 'heading-exempt');
+      if (isExemptHeadingBlock(block)) {
+        skippedBlocks.add(normalize(block));
+        return noteSkip(ledgerFile, block, 'heading-exempt');
+      }
       // A bilingual legal notice that already satisfies its policy is done:
       // its original-language half would otherwise look like English debt
       // forever. `policySatisfiedBlock` still requires target-language text, so
       // an untouched English notice stays pending.
       if (policySatisfiedBlock(block, {section: section.name, locale, sourceBlocks: sourceTexts})) {
+        skippedBlocks.add(normalize(block));
         return noteSkip(ledgerFile, block, 'policy-satisfied');
       }
-      return noteSkip(ledgerFile, block, keepEnglishBlock(block, patch, section.name, locale));
+      const reason = keepEnglishBlock(block, patch, section.name, locale);
+      if (reason) skippedBlocks.add(normalize(block));
+      return noteSkip(ledgerFile, block, reason);
     };
     const blocks = kinds.blocks ? planned.blocks.filter((block) => !skip(block)) : [];
     const admonitionBlocks = blocks.filter((block) => isTranslatableAdmonition(block));
@@ -992,6 +1001,24 @@ function planSection(
       }
       indices.length = 0;
       indices.push(...kept);
+    }
+    // No silent structural skip: a JSX block that renders natural-language text
+    // but did not become a unit (a future policy, an unsupported expression) is
+    // recorded in the audit ledger with a rule id. `verify` counts the same
+    // text as debt, so the entry is a trail, not a permission.
+    {
+      const plannedIndices = new Set(indices);
+      for (let index = 0; index < parts.length; index++) {
+        if (parts[index].kind !== 'text' || parts[index].code) continue;
+        if (plannedIndices.has(index)) continue;
+        const block = parts[index].value;
+        if (skippedBlocks.has(normalize(block))) continue;
+        // Already translated (or already carrying target-script policy text):
+        // nothing is being skipped silently.
+        if (targetScriptPresent(block, locale)) continue;
+        if (!jsxVisibleText(block)) continue;
+        noteSkip(ledgerFile, block, 'jsx-structural-text');
+      }
     }
     const cliPage = isDocsSection(section) && rel.startsWith('cli-reference/');
     const title = readField(overlayFm, 'title');
@@ -1425,15 +1452,24 @@ function alignMdxStructure(source, target) {
   // rest of the table translated instead of losing the whole block.
   const table = repairTableRows(source, code.text);
   if (table.changed) code.text = table.text;
+  // Attribute literals of JSX components are structure around translated text:
+  // rebuild them from the source skeleton (keys, hrefs, icons, numbers) with
+  // the answer's translated values. A null rebuild means the answer cannot be
+  // mapped onto the source, which is the same "unfixable" verdict as a broken
+  // tag sequence.
+  const alignJsx = (text, repaired) => {
+    const jsx = reconcileJsxProps(source, text);
+    if (jsx === null) return {text: source, unfixable: true, repaired};
+    return {text: jsx.text, unfixable: false, repaired: repaired || jsx.changed};
+  };
   if (sameMdxSequence(source, code.text)) {
-    return {text: code.text, unfixable: false, repaired: code.changed || table.changed};
+    return alignJsx(code.text, code.changed || table.changed);
   }
   const repaired = repairMdxTags(source, code.text);
-  return {
-    text: repaired.text,
-    unfixable: repaired.unfixable,
-    repaired: repaired.changed || code.changed || table.changed,
-  };
+  if (repaired.unfixable) {
+    return {text: repaired.text, unfixable: true, repaired: repaired.changed || code.changed || table.changed};
+  }
+  return alignJsx(repaired.text, repaired.changed || code.changed || table.changed);
 }
 
 /**

@@ -97,6 +97,53 @@ rules:
     statement: The recurring posts and the introduction say 新闻简报 for "newsletter" and 最新一期新闻简报 for the current issue; 新闻通讯/时事通讯/最新简报 are rewritten by a post-pass.
     enforced_by: tools/translate/normalize-newsletter.mjs, tools/verify/labels.mjs, config/glossary/{{LOCALE}}.yml
 
+  - id: jsx-attribute-text
+    layer: pipeline
+    statement: >-
+      In a JSX/MDX component line, natural-language text inside attribute string values
+      (a JSON object/array such as items={[{title, description}]} or a plain description="...")
+      is translated, while every tag, key, href, src, icon, number, boolean and identifier is
+      kept byte for byte from the English source. A rebuild re-parses the expression, so a
+      model answer can never write invalid MDX; a tag-only line with rendered text is not
+      structure, and a structural block with visible text that is skipped is recorded in the
+      intentional ledger instead of disappearing.
+    enforced_by: tools/translate/lib/jsx-props.mjs, tools/translate/lib/blocks.mjs (isStructuralBlock, isTagOnlyBlock, isTranslatableProse), tools/translate/lib/assess-translation.mjs (compareStructure), tools/translate/index.mjs (alignMdxStructure), tools/translate/lib/apply.mjs (resolveCandidate), tools/translate/lib/verify.mjs (untranslatedBlocks), tools/translate/lib/jsx-props.test.mjs
+
+  - id: heading-technical-tokens
+    layer: pipeline
+    statement: >-
+      A multi-token heading that mixes technical notation with a title-cased natural word is
+      language and must be translated (Configure PTP, Troubleshoot PTP, One-step and two-step,
+      ACME client). Acronym-only headings, model lists and lower-case CLI paths stay English;
+      glossary self-mappings and keep-English titles still win over this rule.
+    enforced_by: tools/translate/lib/verify.mjs (isTranslatableHeading), tools/translate/lib/notation.test.mjs
+
+  - id: table-header-language
+    layer: pipeline
+    statement: >-
+      A Markdown table header row that carries Latin letters is translated like any other
+      row; a parameter table (names, flags, values and no prose sentence) stays deliberately
+      English as a whole table.
+    enforced_by: tools/translate/lib/blocks.mjs (tableRowIsEnglish, tableRowsUntranslated), tools/translate/tables.mjs (isEnglishRow), tools/translate/lib/notation.test.mjs
+
+  - id: newsletter-canonical-title
+    layer: pipeline
+    statement: >-
+      A "Newsletter <Month> <Year>" post has one canonical title per locale (zh-Hans
+      新闻简报 YYYY 年 M 月, zh-Hant 新聞簡報 YYYY 年 M 月). It is written by the
+      normalization pass and takes precedence over both memories, so a stale remembered
+      title cannot reintroduce a deprecated wording.
+    enforced_by: tools/translate/lib/titles.mjs, tools/translate/normalize-titles.mjs, tools/translate/lib/apply.mjs (titleZh), tools/verify/labels.mjs, tools/translate/lib/titles.test.mjs
+
+  - id: sidebar-catalogue-policy
+    layer: pipeline
+    statement: >-
+      Sidebar category messages in i18n/<locale>/docusaurus-plugin-content-docs*/**.json follow
+      config/sidebar-labels.yml (locale-aware), except categories under a keep_english prefix
+      (CLI menu names). A stale catalogue fails the build check instead of shipping an English
+      category.
+    enforced_by: tools/translate/sync-sidebar-catalog.mjs, tools/translate/sync-sidebar-catalog.test.mjs, .github/workflows/pages.yml (Localize navigation labels, Verify sidebar catalogue labels)
+
   - id: title-identifier
     layer: pipeline
     statement: Product names, CLI page titles and single-token titles are not translated.

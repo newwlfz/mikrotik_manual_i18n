@@ -43,7 +43,7 @@ import path from 'node:path';
 import {SECTIONS, REPO, WORK_DIR, DEFAULT_TARGET_LOCALE, walkMarkdown, relative} from './lib/paths.mjs';
 import {Client, loadConfig, USAGE_FILE} from './lib/provider.mjs';
 import {splitFrontMatter} from './lib/frontmatter.mjs';
-import {fenceMask, normalize} from './lib/blocks.mjs';
+import {fenceMask, normalize, isParameterTable} from './lib/blocks.mjs';
 import {loadModelMemory, saveModelMemory, MODEL_MEMORY} from './lib/model-memory.mjs';
 
 const arg = (name, fallback) => {
@@ -69,10 +69,6 @@ const TABLE_MEMORY = path.join(WORK_DIR, 'table-memory.json');
 
 const CJK = /[\u4e00-\u9fff]/;
 
-/** Header words; a table whose first row is data must not be queued. */
-const HEADER_WORDS = new Set(
-  `property description name parameter value type default comment option attribute field setting command example meaning format unit range address port protocol status level action result note timeout interface path package menu keyword argument return syntax parameter`.split(/\s+/),
-);
 const SEPARATOR = /^\s*\|[\s:|-]+\|\s*$/;
 
 /** Canonical header wording; these rows are pure structure, not prose. */
@@ -118,7 +114,7 @@ const hasPhrase = (line) =>
  * Data rows (`| 2.4ghz-onlyg | 6 | 0-7 |`) are not English prose and must never
  * be sent to the model; only a cell with a real phrase is translated.
  */
-function isEnglishRow(line, header) {
+function isEnglishRow(line, header, parameterTable = false) {
   if (SEPARATOR.test(line)) return false;
   if (CJK.test(line)) return false;
   if (pipesOf(line) < 2) return false;
@@ -126,7 +122,12 @@ function isEnglishRow(line, header) {
   // "two words in one cell" rule would skip it forever. Every header that
   // carries Latin letters is translatable.
   if (header) {
-    return plainWords(line).some((word) => HEADER_WORDS.has(word.toLowerCase())) || hasPhrase(line);
+    // Every header that carries Latin letters is translatable: a header is a
+    // phrase per cell (`| Profile | profile= | Use |`), so the "two words in
+    // one cell" rule skipped it forever. The parameter-table exemption is the
+    // whole table's, exactly as in the main pipeline.
+    if (parameterTable) return false;
+    return plainWords(line).some((word) => /[A-Za-z]/.test(word)) || /[A-Za-z]{2,}/.test(line.replace(/`[^`]*`/g, ' '));
   }
   if (!hasPhrase(line)) return false;
   if (!hasLowerWord(line)) return false;
@@ -347,7 +348,7 @@ for (const section of sections) {
         // separator row.
         const isHeader =
           i === 0 && src.lines.length > 1 && SEPARATOR.test(source.lines[src.lines[1]]);
-        const proseRow = isEnglishRow(english, isHeader);
+        const proseRow = isEnglishRow(english, isHeader, isParameterTable(source.lines.slice(src.lines[0], src.lines[src.lines.length - 1] + 1).join('\n')));
         stats.rows++;
 
         if (SEPARATOR.test(english)) {

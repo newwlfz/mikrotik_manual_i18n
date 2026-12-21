@@ -24,6 +24,8 @@ import {
   naturalLanguageWords,
   needsIdentityRetry,
   notationProfile,
+  tableRowIsEnglish,
+  tableRowsUntranslated,
 } from './blocks.mjs';
 import {isTranslatableHeading} from './verify.mjs';
 
@@ -97,6 +99,54 @@ test('headings: one ordinary word is a heading, a CLI/model pair is not', () => 
   assert.equal(isTranslatableHeading('## OpenFlow', {locale: 'zh-Hans'}), false);
   // An acronym/model heading is exempt by the data policy...
   assert.equal(isTranslatableHeading('## BRIDGE-MIB', {locale: 'zh-Hans'}), false);
+});
+
+test('a heading that mixes a technical token with a title word is language', () => {
+  // The prose rule drops hyphenated/upper-case tokens as notation and needs two
+  // natural words, so these were all `heading-exempt` (intentional English).
+  for (const heading of [
+    '## Configure PTP',
+    '## Troubleshoot PTP',
+    '## One-step and two-step',
+    '## ACME client',
+    '## Read-only properties',
+    '## VLAN and VLANs',
+  ]) {
+    assert.equal(isTranslatableHeading(heading, {locale: 'zh-Hans'}), true, heading);
+  }
+  // Still notation: CLI paths, model lists and acronym-only titles.
+  for (const heading of [
+    '## BRIDGE-MIB',
+    '## data del-rule',
+    '## app/check-update',
+    '## 88E6393X, 88E6191X, 88E6190',
+    '## GSM / WCDMA / LTE',
+  ]) {
+    assert.equal(isTranslatableHeading(heading, {locale: 'zh-Hans'}), false, heading);
+  }
+  // Policy (glossary self-mapping / keep-English) keeps these English.
+  assert.equal(isTranslatableHeading('## Precision Time Protocol', {locale: 'zh-Hans'}), false);
+  assert.equal(isTranslatableHeading('## Container', {locale: 'zh-Hans'}), false);
+});
+
+test('a table header carrying Latin letters is translatable', () => {
+  assert.equal(tableRowIsEnglish('| Profile | `profile=` | Use |', {header: true}), true);
+  // A translated body with an English header still reports the header row.
+  const profile = [
+    '| Profile | `profile=` | Use |',
+    '| :-- | :-- | :-- |',
+    '| 默认 | `default` | 通用的时钟同步机制。 |',
+    '| 802.1AS | `802.1as` | 以太网中的音视频与控制流量。 |',
+  ].join('\n');
+  assert.deepEqual(tableRowsUntranslated(profile), [0]);
+  // A parameter table is exempt as a whole (interval/technical-details tables).
+  const parameter = [
+    '| Interval | Value |',
+    '| :-- | :-- |',
+    '| `sync-interval` | -6 to 1 |',
+    '| `announce-interval` | -6 to 1 |',
+  ].join('\n');
+  assert.deepEqual(tableRowsUntranslated(parameter), []);
 });
 
 test('a quoted RouterOS transcript is script, not prose', () => {

@@ -11,6 +11,8 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import {reconcileJsxProps} from './jsx-props.mjs';
+import {canonicalTitle} from './titles.mjs';
 import {SECTIONS, DEFAULT_TARGET_LOCALE, REPO, ensureDir, relative, walkMarkdown} from './paths.mjs';
 import {splitFrontMatter, readField, withFields, copyKeys, renderDocument} from './frontmatter.mjs';
 import {translationProvenance} from './provenance.mjs';
@@ -680,7 +682,14 @@ function resolveCandidate(english, translated, tags = null, {trustMatchingTags =
     tags.removed += fixed.removed.length;
     tags.bare += fixed.bareRestored;
   }
-  return fixed.text;
+  // JSX attribute literals: keep the source's keys, hrefs, icons and numbers,
+  // take the translated values. null means the answer cannot be mapped.
+  const jsx = reconcileJsxProps(english, fixed.text);
+  if (jsx === null) {
+    if (tags) tags.unfixable += 1;
+    return null;
+  }
+  return jsx.text;
 }
 
 export function rebuildFromPairs(sourceBody, translatedBody, lookup = () => null, tags = null) {
@@ -1230,8 +1239,14 @@ export function applySection(section, memory, legacyIndex, {write = true, titleM
     }
 
     const englishTitleForMemory = readField(sourceFm, 'title');
+    // The recurring Newsletter titles have one canonical wording per locale.
+    // It outranks both memories: a remembered title was translated once, years
+    // apart, and the six posts disagreed with each other (新闻通讯 / 通讯 /
+    // 简报). Policy beats memory, exactly like a page patch.
+    const canonicalNewsletterTitle = canonicalTitle(englishTitleForMemory, locale);
     const titleZh =
       (patch && patch.title) ||
+      canonicalNewsletterTitle ||
       (tm ? lookupTitle(tm, englishTitleForMemory) : null) ||
       titleMemory.get(`title:${englishTitleForMemory}`) ||
       reference?.title ||

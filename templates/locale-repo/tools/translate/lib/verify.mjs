@@ -36,6 +36,7 @@ import {
   codeParagraphs,
   isTranslatableProse,
   matchesEnglishOnly,
+  naturalLanguageWords,
   tableRowsUntranslated,
 } from './blocks.mjs';
 import {
@@ -45,6 +46,7 @@ import {
 } from './intentional-english.mjs';
 import {splitAdmonitions, bodyParagraphs} from './admonitions.mjs';
 import {languageText} from './prose.mjs';
+import {jsxPropsVerdict, opaqueProse} from './jsx-props.mjs';
 import {
   fenceRoles,
   isCommentLanguage,
@@ -499,7 +501,19 @@ export function isTranslatableHeading(line, options = {}) {
   if (policy !== null) return policy;
   if (/^[a-z0-9/._-]+$/.test(heading)) return false;
   if (/^[A-Za-z0-9./_+:-]+$/.test(heading) && /\d/.test(heading)) return false;
-  if (/\s/.test(heading)) return isTranslatableProse(heading);
+  if (/\s/.test(heading)) {
+    if (isTranslatableProse(heading)) return true;
+    // Multi-token headings that mix technical notation with natural words:
+    // `Configure PTP`, `Troubleshoot PTP`, `One-step and two-step`. The prose
+    // test drops hyphenated/upper-case tokens as notation, so one natural word
+    // was not enough and the whole heading became `heading-exempt`. A heading
+    // with no natural word (`BRIDGE-MIB`, `GSM / WCDMA / LTE`) stays notation,
+    // and a lower-case identifier lead (`data del-rule`, `ip firewall filter`)
+    // stays a CLI path: only a title-cased (or numeric) lead is language.
+    const words = naturalLanguageWords(heading.replace(/(?<=\w)-(?=\w)/g, ' '));
+    if (words.length === 0) return false;
+    return /^[\s*_`([{]*(?:[A-Z]|\d)/.test(heading);
+  }
   return /^[A-Z]/.test(heading) && /[A-Za-z]{2,}/.test(heading);
 }
 
@@ -649,14 +663,34 @@ export function untranslatedBlocks(sourceBody, targetBody, options = {}) {
     // A block whose only translated part is a link label is not translated:
     // compare and language-test the words outside the labels.
     const words = languageText(block);
-    const sourceWords = languageText(source[i].text);
+    const sourceWords = languageText(source[i]?.text ?? '');
+    // A JSX block is not automatically structure: a component attribute can
+    // carry rendered text (`<SectionCardList items={[{title: ...}]} />`), and a
+    // partly translated block still contains Han characters, so this branch
+    // runs before the "already Chinese" shortcut. Every natural-language leaf
+    // that stayed English is debt, and so is a changed identifier: both are
+    // reported, never silently skipped.
+    if (/^\s*</.test(words)) {
+      const sourceBlock = source[i]?.text ?? '';
+      const verdict = jsxPropsVerdict(sourceBlock, block);
+      for (const miss of verdict.untranslated) {
+        prose.push(`JSX ${miss.pointer}: ${miss.source}`.slice(0, 80));
+      }
+      for (const miss of verdict.structural) {
+        prose.push(`JSX structure ${miss.pointer}: ${miss.source}`.slice(0, 80));
+      }
+      for (const text of opaqueProse(sourceBlock)) {
+        prose.push(`JSX opaque: ${text}`.slice(0, 80));
+      }
+      continue;
+    }
     if (CJK.test(words) || normalize(words) !== normalize(sourceWords)) continue;
     const head = words.trim();
     // A `|`-leading block is a pipe table. It used to be skipped here, which
     // made a page whose whole table is still English report zero pending prose.
     // Table rows are real language, so they must be visible to `translate:pending`
     // and to the verifier; only the true non-prose leads stay excluded.
-    if (!head || /^[<#`!]/.test(head)) continue;
+    if (!head || /^[#`!]/.test(head)) continue;
     const tokens = head.match(/[A-Za-z]{2,}/g) || [];
     const flat = head.replace(/\s+/g, ' ');
     const sentence = tokens.length >= 5 && ENGLISH.test(head) && PROSE.test(flat);

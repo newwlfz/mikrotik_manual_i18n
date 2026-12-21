@@ -20,6 +20,7 @@ import {
 } from './admonitions.mjs';
 import {createRequire} from 'node:module';
 import {languageText} from './prose.mjs';
+import {hasTranslatableJsxProps} from './jsx-props.mjs';
 
 const SEPARATOR = /(\r?\n[ \t]*\r?\n(?:\r?\n)*)/;
 const OPENER = /^\s*(?:[-*+]\s+|\d+[.)]\s+)?(```+|~~~+)/;
@@ -596,6 +597,12 @@ export function isStructuralBlock(block) {
   // A `:::note` container looks like a component line but carries prose; it must
   // never be copied as structure.
   if (parseAdmonitionOpener(String(block).split('\n')[0])) return false;
+  // A component line whose attribute literals carry natural-language text
+  // (`<SectionCardList items={[{title: ...}]} />`) is language, not structure:
+  // the tag strip below only sees tags, so it used to call the block structural
+  // even though a reader sees the card titles. Pure structure (`<Img src=... />`,
+  // `<Tabs>` / `</Tabs>`) has no such text and keeps its old verdict.
+  if (hasTranslatableJsxProps(block)) return false;
   const lines = String(block).split('\n').map((line) => line.trim()).filter(Boolean);
   if (lines.length === 0) return false;
   let sawComponent = false;
@@ -1321,7 +1328,12 @@ const TAG_ONLY_LINE = /^\s*<\/?[A-Za-z][\w.:-]*\b[^<>]*?\/?>\s*$/;
  */
 export function isTagOnlyBlock(block) {
   const lines = String(block).split('\n');
-  return lines.length > 0 && lines.every((line) => TAG_ONLY_LINE.test(line));
+  if (!(lines.length > 0 && lines.every((line) => TAG_ONLY_LINE.test(line)))) return false;
+  // A tag-only line is only structure when its attributes carry no language:
+  // `<SectionCardList items={[{title: 'Quick Guides', ...}]} />` renders English
+  // card text, so treating it as structure was the silent skip that left the
+  // hardware landing page English while the page reported full.
+  return !hasTranslatableJsxProps(block);
 }
 
 // ---------------------------------------------------------------------------
@@ -1811,6 +1823,14 @@ function cellLanguage(cell, names = []) {
  */
 export function tableRowIsEnglish(row, {names = [], header = false} = {}) {
   const cells = rowCells(row);
+  // A header row is a phrase per cell (`| Profile | profile= | Use |`), so the
+  // per-cell sentence test below would skip it forever. Every header that
+  // carries Latin letters is translatable; a parameter table never reaches this
+  // point because `tableRowsUntranslated` exempts it as a whole.
+  if (header) {
+    const visible = stripHtmlMarkup(row).replace(/`[^`]*`/g, ' ');
+    return /[A-Za-z]{2,}/.test(visible);
+  }
   for (let index = 0; index < cells.length; index++) {
     // In a multi-column table the first cell is the row's key: a parameter name,
     // a model, a feature label. Its enum spellings (`no | yes`) and identifiers
@@ -2067,7 +2087,10 @@ export function isTranslatableProse(text) {
   // `import X from '...'` / `export const X = ...` is MDX module code: MDX
   // evaluates it instead of rendering it, so it is notation, not prose.
   if (isModuleCode(t)) return false;
-  if (/^</.test(t)) return false;
+  // A JSX line is structure only when its attribute literals carry no text:
+  // `<Img src=... />` is notation, `<SectionCardList items={[{title: ...}]} />`
+  // is prose in an attribute and must reach the translator.
+  if (/^</.test(t)) return hasTranslatableJsxProps(t);
   if (/^!\[/.test(t)) return false;
   if (/^\|?[\s:|\-]+\|?$/.test(t)) return false;
   // A link label is translated independently of the sentence around it, so it

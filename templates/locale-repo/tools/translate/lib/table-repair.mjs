@@ -23,16 +23,7 @@
  * sibling.
  */
 
-import {
-  collapseWhitespace,
-  inlineCodeEntries,
-  linkTargets,
-  mdxTagSequence,
-  repairMdxTags,
-  repairInlineCode,
-  tableRowIsEnglish,
-  tableRows,
-} from './blocks.mjs';
+import {collapseWhitespace, inlineCodeEntries, linkTargets, mdxTagSequence, repairMdxTags, repairInlineCode, tableRowIsEnglish, tableRows, isParameterTable} from './blocks.mjs';
 import {ANCHOR_RULE, productNameRule, targetLanguage} from './prompts.mjs';
 import {scriptIssues} from './script-check.mjs';
 import {cjkCount} from './cjk.mjs';
@@ -248,8 +239,11 @@ export async function repairTableWithModel({
   let failed = 0;
   const rows = [];
   for (let index = 0; index < src.rows.length; index++) {
-    // The separator is punctuation, never language.
-    if (index === 1) continue;
+    // The separator is punctuation, never language, and the header is not a
+    // broken row: it is translated with the block (its cells are labels, not
+    // prose runs), so repairing it here would spend a request on a row the
+    // block pass owns.
+    if (index === 0 || index === 1) continue;
     const sourceRow = src.rows[index];
     let row = tgt.rows[index];
     if (!tableRowIsEnglish(row, {header: index === 0})) continue;

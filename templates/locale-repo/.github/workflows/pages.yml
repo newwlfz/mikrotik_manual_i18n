@@ -469,6 +469,14 @@ jobs:
           set -euo pipefail
           npm run translate:labels
           npm run translate:cli-headers
+          # Deterministic post-passes the batch does not run. The Newsletter
+          # titles have one canonical wording per locale and it must win over a
+          # stale title memory; the sidebar catalogue carries the reviewed
+          # category wording from config/sidebar-labels.yml (a category the
+          # model left English otherwise survives forever). Both are offline,
+          # idempotent no-ops when there is nothing to do.
+          npm run translate:titles
+          npm run translate:sidebar-catalog
       # 读回 JSON 摘要（npm 的 banner 行会被跳过），给 build job 的门禁和
       # step summary 用。JSON 缺失时 pending 置空 —— build 的 `== '0'` 不成立。
       # 只在这一批**真的跑了**时读：预检失败时没有摘要，也不该写「批次」summary。
@@ -1415,6 +1423,11 @@ jobs:
       #   - `publish_on_llm_error` 放行：覆盖层只译了一部分，可能正好停在一页中间；
       #   - 正常 `pending == 0`：`--apply` 落盘时已校验过本批，这里是额外的兜底
       #     （约 50 秒，换「半翻译的站不会被发布」）。
+      # The catalogue labels are policy, not model output: a locale build must
+      # not ship `Container` where `config/sidebar-labels.yml` says 容器. The
+      # translation job writes them; this read-only check is the gate.
+      - name: Verify sidebar catalogue labels
+        run: npm run translate:sidebar-catalog -- --check
       - name: Verify translation overlays
         id: verify_overlays
         run: |

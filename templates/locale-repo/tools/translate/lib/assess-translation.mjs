@@ -30,6 +30,7 @@ import {fenceMask, mdxTagSequence, inlineCodeEntries, collapseWhitespace} from '
 import {scriptClassForLocale, scriptCount, letterCount} from './scripts.mjs';
 import {charLength, wordsOf, containsRun, longestCommonRun, sentencesOf} from './text-metrics.mjs';
 import {matchPolicyBlock, assessPolicyBlock} from './policy-blocks.mjs';
+import {jsxAttributeEntries, jsxPropsVerdict} from './jsx-props.mjs';
 
 // Re-exported for the selftest and any other consumer: the script map is part
 // of this module's documented verdict, even though it now lives in scripts.mjs
@@ -261,7 +262,15 @@ function echoKey(text) {
 function proseOnly(text) {
   let prose = maskInlineCode(outsideFences(text));
   prose = prose.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1');
-  prose = prose.replace(/<[^>]*>/g, ' ');
+  // A tag is structure, but its attribute literals may be rendered text:
+  // `<SectionCardList items={[{title: 'Quick Guides'}]} />` shows the card
+  // titles, so dropping the whole tag would leave the block with no language
+  // signal at all and accept an untranslated answer.
+  prose = prose.replace(/<[^>]*>/g, (tag) =>
+    ` ${jsxAttributeEntries(tag)
+      .flatMap((entry) => entry.leaves.map((leaf) => leaf.value))
+      .join(' ')} `,
+  );
   prose = prose.replace(/https?:\/\/\S+/g, ' ');
   prose = prose.replace(/[^\s]+/g, (token) => (isIdentifierToken(token) ? ' ' : token));
   return prose;
@@ -325,6 +334,9 @@ function compareStructure(source, output) {
   const outputLinks = linkTargets(output);
   const sourceTags = mdxTagSequence(source);
   const outputTags = mdxTagSequence(output);
+  // Attribute literals are structure too: keys, `href`s, icons and type names
+  // must survive, and every natural-language leaf must come back translated.
+  const jsx = jsxPropsVerdict(source, output);
   const codeDiff = multisetDiff(sourceCode, outputCode);
   const linkDiff = multisetDiff(sourceLinks, outputLinks);
   // The tag multiset diff is what the retry prompt names: the sequence test is
@@ -358,13 +370,20 @@ function compareStructure(source, output) {
       missing: tagDiff.missing.slice(0, 8),
       extra: tagDiff.extra.slice(0, 8),
     },
+    jsx_props: {
+      preserved: jsx.ok,
+      reason: jsx.reason,
+      untranslated: jsx.untranslated.slice(0, 8),
+      structural: jsx.structural.slice(0, 8),
+    },
   };
   return {
     ok:
       metrics.fences.preserved &&
       metrics.inline_code.preserved &&
       metrics.link_targets.preserved &&
-      metrics.mdx_tags.preserved,
+      metrics.mdx_tags.preserved &&
+      metrics.jsx_props.preserved,
     metrics,
   };
 }

@@ -74,7 +74,10 @@ test('a row the model broke is retried, and the assembled table stays valid MDX'
     'the table skeleton is the source row',
   );
   assert.equal((await validateMdxDocument(final)).ok, true);
-  assert.deepEqual(tableRowsUntranslated(final), [4], 'the English row is still pending');
+  // Row 0 is the header: it is a language unit of the block (the row repair
+  // does not rewrite labels), so it stays pending until the block pass
+  // translates it; row 4 is the row the model could not finish.
+  assert.deepEqual(tableRowsUntranslated(final), [0, 4], 'the English row is still pending');
   assert.equal(pendingSegments(final).blocks.length, 1, 'the block stays in the queue');
 });
 
@@ -244,7 +247,9 @@ test('a row that gains Chinese is kept even while English remains', async () => 
   const result = await repairTableWithModel({source, target: source, chat, locale: 'zh-Hans'});
   assert.equal(result.translated, 1);
   assert.match(result.text, /频道频率值/);
-  assert.deepEqual(tableRowsUntranslated(result.text), [2], 'still pending for the next batch');
+  // The English header is pending too: the row repair translates prose runs,
+  // not column labels, so the block pass owns it.
+  assert.deepEqual(tableRowsUntranslated(result.text), [0, 2], 'still pending for the next batch');
 });
 
 test('a mixed table identity answer is not a notation echo', () => {

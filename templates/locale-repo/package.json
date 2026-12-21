@@ -59,6 +59,8 @@
     "translate:legacy": "node tools/translate/index.mjs import-legacy",
     "translate:cli-headers": "node tools/translate/normalize-cli-headers.mjs",
     "translate:labels": "node tools/translate/fill-sidebar-labels.mjs",
+    "translate:sidebar-catalog": "node tools/translate/sync-sidebar-catalog.mjs",
+    "translate:titles": "node tools/translate/normalize-titles.mjs --apply",
     "translate:links": "node tools/translate/normalize-links.mjs",
     "translate:links:check": "node tools/translate/normalize-links.mjs --check",
     "translate:pending": "node tools/translate/index.mjs pending",

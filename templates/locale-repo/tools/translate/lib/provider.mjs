@@ -281,7 +281,11 @@ export function baseSystem(profile) {
       '   fragment rewritten into the target script silently breaks internal links.\n' +
       '7. Quotes inside prose stay balanced; never introduce a line that starts with the bare words\n' +
       '   import or export outside a fence.\n' +
-      '8. Keep the same number of blocks. If the input has N blocks, the output has N blocks.',
+      '8. Keep the same number of blocks. If the input has N blocks, the output has N blocks.\n' +
+      '9. In JSX/MDX component attributes, keep the expression valid and every key, tag, href, src,\n' +
+      '   icon, number, boolean and identifier exactly as written; translate only natural-language\n' +
+      '   text inside string values (for example title and description in items={[...]} or\n' +
+      '   description="..."). Never rename a key or translate a value used as an identifier.',
   ];
   return parts.join('\n\n');
 }
