@@ -43,8 +43,11 @@ export const QUARANTINE_FILE = 'quarantine.json';
  * 8 (2026-12-21): a table row that is only an enum/value list no longer counts
  * as untranslated English, and a long HTML cell is retried run by run up to
  * eight runs; entries recorded under the old rules must retry.
+ * 9 (2026-12-21): a cell answer that breaks the skeleton falls back to the run
+ * pass, the remaining runs are retried in rounds, and a mixed Chinese+English
+ * run is translated while its inline code is preserved.
  */
-export const QUARANTINE_TOOLCHAIN = 8;
+export const QUARANTINE_TOOLCHAIN = 9;
 export const DEFAULT_FAILURE_THRESHOLD = 3;
 export const DEFAULT_COOLDOWN_MS = 6 * 60 * 60 * 1000;
 
