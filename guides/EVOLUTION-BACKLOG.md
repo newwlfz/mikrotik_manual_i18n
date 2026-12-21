@@ -49,7 +49,7 @@ the issue when the trigger is resolved or accepted.
 | EVO-05 | Eight dead-asset hardware PDFs (expire 2026-12-31) | P1 | done |
 | EVO-06 | Consolidate policy data (force-translate and English-only review) | P1 | in-progress |
 | EVO-07 | Review the intentional-English ledger | P1 | in-progress |
-| EVO-08 | Final tail: 9 pending blocks and site deployment | P0 | in-progress |
+| EVO-08 | Final tail: 9 pending blocks and site deployment | P0 | done |
 | EVO-09 | Review the 30-minute batch budget after throughput data | P1 | watch |
 | EVO-10 | Review keep-English locks for hidden prose | P1 | open |
 | EVO-11 | Make `fanout-check` a CI hard gate on a three-checkout runner | P2 | open |
@@ -162,13 +162,14 @@ the issue when the trigger is resolved or accepted.
 
 | Field | Value |
 | --- | --- |
-| Status | `in-progress` |
+| Status | `done` (2026-12-21: pending 0, quarantine 0, release gate pass, zh-Hans build and deploy green, live pages verified) |
 | Band | P0 |
 | Why | As of 2026-12-21T00:44Z the zh-Hans chain reports `pending=9`, `halted=false`, `consecutive_stalls=5`, `last_outcome=no_progress`; the quarantine ledger has 21 entries (13 `table-rows-untranslated:1`, 7 `echo`, 1 `not_translated`). The site is deployed and answers 200, but nine units never converge, so the release gate cannot pass. |
 | Check first | Refresh `state/chain.json` and run `npm run translate:pending -- --json --pages` in a locale checkout; list the nine pages; read their `block_errors` samples and quarantine reasons; check whether each is table repair, notation, policy skip or model failure. |
 | Next step | Classify each of the nine with the buckets in `EVOLUTION.md` §3.5. For table rows, check `table-repair.mjs` progress and the identity/quarantine interaction; for `echo`, check the notation classifier and English-only data; for `not_translated`, check the assessment and the model output. Fix the layer, propagate, then observe pending fall to 0. If a block is genuinely non-translatable, the fix is a policy entry with a rule id, not a manual overlay edit. |
 | Relevant files | `templates/locale-repo/tools/translate/lib/table-repair.mjs`, `blocks.mjs`, `quarantine.mjs`, `assess-translation.mjs`, `config/english-only-blocks.yml`, `config/technical-headings.yml`, `config/force-translate.yml`, `work/translate/{run,quarantine,intentional-english}.json` (locale) |
-| Acceptance | `pending=0`; `translate:verify` exits 0; `verify:deploy` exits 0; `release-gate.mjs --json` reports `release=pass`; the locale `pages.yml` build and deploy jobs are green; the live site shows the final content. Site 200 alone is **not** acceptance. |
+| Resolution | 2026-12-21: the tail was 8 blocks, each one table row. Five were classifier false positives (enum/value lists such as `memory、disk、echo、remote` and `dot1x (guest vlan)` counted as English prose); `tableRowIsEnglish` now treats a list with no function word and no sentence mark as notation when it carries Han characters or a Chinese separator, and `sentenceEvidence` checks word adjacency in the text instead of after notation was filtered out. Three were real English rows the model did translate but the pipeline discarded: `repairTableWithModel` now retries the remaining prose runs in rounds (up to eight runs), keeps the tag skeleton by falling back to the run pass when a cell answer breaks it, and translates mixed Chinese+English runs while preserving inline code; the batch loop no longer lets `alignMdxStructure`'s row repair revert a row that just passed the row-level shape check. `QUARANTINE_TOOLCHAIN` was bumped 7→8→9 so entries recorded under the old acceptance rules retried (the 23-entry ledger is now empty). The eight force-translate entries became a generic lead-in label rule. The chain's stall counter also stopped counting `pending 0 -> 0` as a stall. Observed pending trend: 8 → 4 → 3 → 1 → 0; the release gate then reported `release=pass` and the zh-Hans build/deploy succeeded. |
+| Acceptance | Met: `pending=0`; `translate:verify` exit 0; `verify:deploy` exit 0; `release=pass`; zh-Hans `pages.yml` build and deploy green; live pages answer 200 and show Chinese (marvell Features table `功能/描述`, wireless frequency row `信道频率值…`, dot1x `认证信息`, raw `内置链`). |
 
 ---
 
