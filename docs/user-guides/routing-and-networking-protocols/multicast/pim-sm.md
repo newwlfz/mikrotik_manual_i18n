@@ -8,7 +8,7 @@ tags:
   - 'igmp'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 IP multicast delivers the same data to many receivers. A sender transmits to a multicast group address, and receivers

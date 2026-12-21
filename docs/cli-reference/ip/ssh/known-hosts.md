@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/ssh/known-hosts"
 sidebar_position: 3
 title: "known-hosts"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/ssh/known-hosts
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

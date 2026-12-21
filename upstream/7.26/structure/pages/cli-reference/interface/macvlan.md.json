@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/macvlan.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/macvlan.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/macvlan",
-  "md_sha256": "1dd8e818dd14206b5181bdcd87376c6593f18340d21c0193fddc21ed47577d1c",
-  "html_sha256": "ddc1ebb8f09c6f61ff11b6a68b2378b243f180595d2c3e5b037b4f3b0d21d5e4",
+  "md_sha256": "24b1d00d2fe620a348240ed431968f0ac2a954d1fdb0d253c2b70f818d8bfc2f",
+  "html_sha256": "2ce486e860904858f707c9dc7dbf9fe345c3e863a6ea718df551c044b8fe33b2",
   "body": {
     "html": {
       "lists": 0,
@@ -18,8 +18,8 @@
       "wideTables": 0
     },
     "md": {
-      "lists": 0,
-      "listItems": 0,
+      "lists": 3,
+      "listItems": 3,
       "br": 0,
       "details": 0,
       "tables": 0,

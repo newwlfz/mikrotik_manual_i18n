@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/disk/btrfs/subvolume"
 sidebar_position: 2
 title: "subvolume"
 source: https://manual.mikrotik.com/docs/cli-reference/disk/btrfs/subvolume
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

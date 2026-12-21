@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/qos/map/ip"
 sidebar_position: 1
 title: "ip"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/map/ip
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -12,7 +12,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 **Syscap:** rbswitch and crs_prestera
 **Type:** Directory
 
-Matches DSCP values to QoS profiles.
+Matches DSCP values to QoS profiles. A profile with `automap=yes` adds a dynamic entry (`D` flag) for its DSCP value; a static entry for the same value replaces it.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default"></ArgTableRow>

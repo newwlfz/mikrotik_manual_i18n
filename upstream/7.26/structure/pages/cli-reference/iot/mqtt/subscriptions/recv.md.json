@@ -4,8 +4,8 @@
   "local_path": "cli-reference/iot/mqtt/subscriptions/recv.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/subscriptions/recv.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/subscriptions/recv",
-  "md_sha256": "1b3768a66ac9238e18d38ca0526fb355205014f9aadf7d725842704eef61544b",
-  "html_sha256": "86e4bdafb71a3824e66d26b4329e83a1f8d7936a40a1e51397c87a78a20484e1",
+  "md_sha256": "bc2b740e1ffa2d676d5755ec77792d2258d8f33c2b45ea93d5d75248e6844c5a",
+  "html_sha256": "8538228e9f159193b3268ac2c9bf4a6d884e72c7cc40dfd25267e4d09c633de8",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 1,
       "sup": 0,
-      "code": 0,
+      "code": 1,
       "wideTables": 0
     },
     "md": {

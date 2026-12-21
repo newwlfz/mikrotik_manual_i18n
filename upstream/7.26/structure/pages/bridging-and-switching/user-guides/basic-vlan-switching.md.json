@@ -4,8 +4,8 @@
   "local_path": "bridging-and-switching/user-guides/basic-vlan-switching.md",
   "source_url": "https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/basic-vlan-switching.md",
   "html_url": "https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/basic-vlan-switching",
-  "md_sha256": "fa5a5a9f83121fab05ec981f2a1e872e46958ca68592b6e36b8301b4cd61764a",
-  "html_sha256": "5e5e52e0cebbcd3bd527defa1cd0ba32bbfd694359a474169eba21ebd423f94e",
+  "md_sha256": "c97a4fb170a4aea1a8fb9b9c1949aea7d7b7a0f18ffd8b843ec50d064d368712",
+  "html_sha256": "808fbd6069d150cb76259fe5d640f82bd3aaf1612b861c9dac92eeeb1f12073e",
   "body": {
     "html": {
       "lists": 1,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 11,
+      "code": 14,
       "wideTables": 0
     },
     "md": {

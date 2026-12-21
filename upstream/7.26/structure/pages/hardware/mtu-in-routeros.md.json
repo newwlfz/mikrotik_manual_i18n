@@ -4,25 +4,25 @@
   "local_path": "hardware/mtu-in-routeros.md",
   "source_url": "https://manual.mikrotik.com/docs/hardware/mtu-in-routeros.md",
   "html_url": "https://manual.mikrotik.com/docs/hardware/mtu-in-routeros",
-  "md_sha256": "1f394b3a5c1f5e333c989cb11ff082bc827a975b711ef4926a2bffe904fe1cee",
-  "html_sha256": "95f57965cd1861f6238b5eb299654f3d7c8b26a138000f2662afaa3624f388a9",
+  "md_sha256": "b8ed2d598515188141c5241e4a102f52a01cb52d0a466190235a24bf2c11a3d8",
+  "html_sha256": "12c8f8335f512c5bcc1d2a95203f70b823bc7dcf1702b3ad583fcb7464931f10",
   "body": {
     "html": {
-      "lists": 3,
-      "listItems": 7,
-      "br": 1,
+      "lists": 4,
+      "listItems": 11,
+      "br": 0,
       "details": 0,
-      "tables": 2,
+      "tables": 1,
       "sup": 0,
-      "code": 3,
+      "code": 23,
       "wideTables": 0
     },
     "md": {
-      "lists": 7,
-      "listItems": 7,
+      "lists": 11,
+      "listItems": 11,
       "br": 0,
       "details": 0,
-      "tables": 2,
+      "tables": 1,
       "sup": 0,
       "code": 0,
       "wideTables": 0
@@ -37,26 +37,25 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        11,
+        7
+      ],
+      "br": [
+        0,
+        1
+      ],
+      "tables": [
+        1,
+        2
+      ]
+    }
   },
   "kind": "page",
   "tables": [
     {
       "index": 0,
-      "rows": 2,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": [
-        {
-          "row": 1,
-          "col": 1,
-          "html": "<br/> Mikrotik RouterOS recognizes several types of MTU: <br/><ul><li>IP/Layer-3/L3 MTU</li><li>MPLS/Layer-2.5/L2.5 MTU</li><li>MAC/Layer-2/L2 MTU</li><li>Full frame MTU</li></ul>"
-        }
-      ]
-    },
-    {
-      "index": 1,
       "rows": 80,
       "cols": 2,
       "official_wide": false,

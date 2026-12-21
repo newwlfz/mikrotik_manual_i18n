@@ -8,7 +8,7 @@ tags:
   - 'link-aggregation'
   - 'arp-monitoring'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/bonding
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 Bonding joins several Ethernet-like interfaces into one virtual interface. The traffic is spread over the links, and when a link fails the others carry it.

@@ -2,7 +2,7 @@
 title: "Quick Guide - RB912UAG-2HPnD"
 slug: /quick-guide-rb912uag-2hpnd
 source: https://manual.mikrotik.com/hardware/quick-guide-rb912uag-2hpnd
-captured_at: '2026-12-21T07:33:13.116Z'
+captured_at: '2026-12-21T10:04:38.427Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-rb912uag-2hpnd-9d1d9ed7cc4aa51a4dc9287940141e9f.pdf" target="_blank" rel="noopener">PDF file</a>.

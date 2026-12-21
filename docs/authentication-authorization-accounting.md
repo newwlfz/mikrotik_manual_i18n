@@ -7,7 +7,7 @@ tags:
   - 'user-management'
   - 'radius'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 This section is about who can use the router and the network behind it, what each user can do, and how the use is counted.

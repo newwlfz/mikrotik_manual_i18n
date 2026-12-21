@@ -4,25 +4,25 @@
   "local_path": "bridging-and-switching/user-guides/wmm-and-vlan-priority.md",
   "source_url": "https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority.md",
   "html_url": "https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority",
-  "md_sha256": "634eba06c329fd2885f39a270a0e49dcfc6b9e205324b5b39f06157fa2596bc2",
-  "html_sha256": "b586f3a5fd68f47d3e50d164027e94ff24c86afe13d5d924094caf6957287b95",
+  "md_sha256": "76ed24d481eb540fe35287c5005a4685c2475c1795c90dd8e11ad0d6a3204249",
+  "html_sha256": "6892a6782f415b404ea791e56e5e05f3fdbbc5f4c8498196b2ed881f59436ad5",
   "body": {
     "html": {
-      "lists": 2,
-      "listItems": 7,
+      "lists": 4,
+      "listItems": 12,
       "br": 0,
       "details": 0,
-      "tables": 0,
+      "tables": 1,
       "sup": 0,
-      "code": 26,
+      "code": 32,
       "wideTables": 0
     },
     "md": {
-      "lists": 7,
-      "listItems": 7,
+      "lists": 12,
+      "listItems": 12,
       "br": 0,
       "details": 0,
-      "tables": 0,
+      "tables": 1,
       "sup": 0,
       "code": 0,
       "wideTables": 0
@@ -37,9 +37,23 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        12,
+        7
+      ]
+    }
   },
   "kind": "page",
-  "tables": [],
+  "tables": [
+    {
+      "index": 0,
+      "rows": 5,
+      "cols": 2,
+      "official_wide": false,
+      "md_wide": false,
+      "cells": []
+    }
+  ],
   "unaligned": []
 }

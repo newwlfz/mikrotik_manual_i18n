@@ -4,8 +4,8 @@
   "local_path": "management-tools/winbox-legacy.md",
   "source_url": "https://manual.mikrotik.com/docs/management-tools/winbox-legacy.md",
   "html_url": "https://manual.mikrotik.com/docs/management-tools/winbox-legacy",
-  "md_sha256": "b8f6cbc32545b865e1494b434b2e422858a2583e91f5f700e7615f96e13f739a",
-  "html_sha256": "6332a7ab1204f5f47dd1a1ea62bf9e6a032cff87e21fbd7f6cb5cf4118b6e7a0",
+  "md_sha256": "5150e7fbf0c27ce3128cd34ab8f776b8c3af71d04ef29fe2620d5e1b2be25721",
+  "html_sha256": "0b3141c00bb26e83992ea6b2569efc5eed00354b9d82609cb59f90b992b0ec3a",
   "body": {
     "html": {
       "lists": 16,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 1,
       "sup": 0,
-      "code": 2,
+      "code": 4,
       "wideTables": 0
     },
     "md": {

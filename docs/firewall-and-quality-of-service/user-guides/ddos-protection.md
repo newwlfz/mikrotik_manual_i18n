@@ -8,7 +8,7 @@ tags:
   - 'ddos'
   - 'syn-flood'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/ddos-protection
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 A denial-of-service (DoS) or distributed denial-of-service (DDoS) attack is a malicious attempt to disrupt the regular traffic of a targeted server, service, or network by overwhelming the target or its surrounding infrastructure with a flood of Internet traffic. DDoS attacks come in several types, for example HTTP floods, SYN floods and DNS amplification.

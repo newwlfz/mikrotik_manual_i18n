@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ipv6/nd/prefix/default"
 sidebar_position: 1
 title: "default"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/nd/prefix/default
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -12,12 +12,12 @@ captured_at: '2026-12-18T09:09:40.362Z'
 **Type:** Settings Directory
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="autonomous" typ="bool"></ArgTableRow>
-<ArgTableRow arg="dhcp6-pd-preferred" typ="bool"></ArgTableRow>
+<ArgTableRow arg="autonomous" typ="bool">Whether dynamic prefixes set the autonomous address-configuration flag. Default: yes.</ArgTableRow>
+<ArgTableRow arg="dhcp6-pd-preferred" typ="bool">Whether dynamic prefixes set the DHCPv6 Prefix Delegation preferred flag according to [RFC 9762](https://datatracker.ietf.org/doc/rfc9762/). Default: no.</ArgTableRow>
 <ArgTableRow arg="valid-lifetime" typ="alt { special: enum (infinity) { infinity:0xffffffff }
 , value: time
- }"></ArgTableRow>
+ }">Valid lifetime of dynamic prefixes. Default: 4w2d.</ArgTableRow>
 <ArgTableRow arg="preferred-lifetime" typ="alt { special: enum (infinity) { infinity:0xffffffff }
 , value: time
- }"></ArgTableRow>
+ }">Preferred lifetime of dynamic prefixes. Default: 1w.</ArgTableRow>
 </ArgTable>

@@ -7,7 +7,7 @@ tags:
   - 'macvlan'
   - 'arp'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/macvlan
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 A MACVLAN interface adds a virtual interface with its own MAC address on top of an existing

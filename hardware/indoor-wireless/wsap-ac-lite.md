@@ -2,7 +2,7 @@
 title: "wsAP ac lite"
 slug: /wsap-ac-lite
 source: https://manual.mikrotik.com/hardware/wsap-ac-lite
-captured_at: '2026-12-21T07:33:13.116Z'
+captured_at: '2026-12-21T10:04:38.427Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/wsap-ac-lite-3f9a145be3a31603c0b3f520a35e5d55.pdf" target="_blank" rel="noopener">PDF file</a>.

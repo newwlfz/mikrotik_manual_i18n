@@ -2910,14 +2910,14 @@
     "id": "cli-reference/ip/cloud/force-update/index"
   },
   {
-    "href": "/docs/7.24/cli-reference/ip/cloud/back-to-home-file/settings/",
-    "label": "settings",
-    "id": "cli-reference/ip/cloud/back-to-home-file/settings/index"
-  },
-  {
     "href": "/docs/7.24/cli-reference/ip/cloud/back-to-home-user/show-client-config/",
     "label": "show-client-config",
     "id": "cli-reference/ip/cloud/back-to-home-user/show-client-config/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/ip/cloud/back-to-home-file/settings/",
+    "label": "settings",
+    "id": "cli-reference/ip/cloud/back-to-home-file/settings/index"
   },
   {
     "href": "/docs/7.24/cli-reference/ip/dhcp-client/option/",

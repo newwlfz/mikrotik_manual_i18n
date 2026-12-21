@@ -4,8 +4,8 @@
   "local_path": "cli-reference/system/routerboard/mode-button.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/routerboard/mode-button.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/system/routerboard/mode-button",
-  "md_sha256": "58dd23f7abc0dab7caef4d6b2761331858a65ffcfbd9789651295ebac01e9669",
-  "html_sha256": "59a22474e8ae4915ec5db05e2e95d38f286ffe323c6bbc4bf2462acbc2fd87d4",
+  "md_sha256": "1d8b5ea89f321a03f04ee701a27a99feb6a3cb16d16b88887e1bd83c5ffa2917",
+  "html_sha256": "c2bee0eba6aa3cbce35915e1e105a5b393d7300f3e7271dadf1204317952df12",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 1,
       "sup": 0,
-      "code": 0,
+      "code": 1,
       "wideTables": 0
     },
     "md": {

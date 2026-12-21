@@ -7,7 +7,7 @@ tags:
   - 'lora'
   - 'iot'
 source: https://manual.mikrotik.com/docs/internet-of-things/lora/user-guides/the-things-stack
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 [The Things Stack](https://console.cloud.thethings.network/) is a new version of The Things network.

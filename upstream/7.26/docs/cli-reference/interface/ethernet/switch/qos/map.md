@@ -1,6 +1,6 @@
 # map
 
-> Priority-to-profile mapping table(-s) for trusted packets. All switch chips have one built-in map - default. In addition, some models allow the user to define custom mapping tables and assign different maps to...
+> Priority-to-profile mapping tables for trusted packets. All switch chips have one built-in map, default. Some models also allow user-defined maps, assigned to switch ports with the map property of QoS port:
 
 -----------
 
@@ -8,10 +8,10 @@
 **Syscap:** rbswitch and crs_prestera
 **Type:** Directory
 
-Priority-to-profile mapping table(-s) for trusted packets. All switch chips have one built-in map - **default**. In addition, some models allow the user to define custom mapping tables and assign different maps to various switch ports via the **qos-map** property:
+Priority-to-profile mapping tables for trusted packets. All switch chips have one built-in map, **default**. Some models also allow user-defined maps, assigned to switch ports with the `map` property of [QoS port](./docs/cli-reference/interface/ethernet/switch/qos/port.md):
 
-- Devices based on **Marvell Prestera **98DX224S, 98DX226S****, or ****98DX3236**** switch chip models support only one map - default.
-- Devices based on **Marvell Prestera 98DX8xxx**, **98DX4xxx** switch chips, or **98DX325x** model devices support up to 12 maps (the default + 11 user-defined).
+- Devices based on the **Marvell Prestera 98DX224S**, **98DX226S** or **98DX3236** switch chips support only the default map. On 98DX3236, a user-defined map stays inactive (`I` flag).
+- Devices based on the **Marvell Prestera 98DX8xxx** and **98DX4xxx** switch chips, and **98DX325x** devices, support up to 12 maps (the default and 11 user-defined).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default"></ArgTableRow>

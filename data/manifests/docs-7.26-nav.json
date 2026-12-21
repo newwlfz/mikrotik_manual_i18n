@@ -1,6 +1,6 @@
 {
   "version": "7.26",
-  "generation": "7.26\u001f3c30018ebc4f2cf4",
+  "generation": "7.26\u001ff42f63ea5dca7ea9",
   "pagination": {
     "authentication-authorization-accounting/certificates": {
       "previous": "authentication-authorization-accounting/index",
@@ -7347,11 +7347,11 @@
     "hardware/peripherals/index": "Peripherals",
     "hardware/poe-out/index": "PoE",
     "hardware/ports/index": "Ports",
-    "hardware/product-naming/index": "Product Naming",
+    "hardware/product-naming/index": "Product naming",
     "hardware/routerboard/index": "RouterBOARD",
     "hardware/s-plus-rj10-general-guidance/index": "S+RJ10 general guidance",
-    "hardware/try-before-rma/index": "Try Before RMA",
-    "hardware/usb-features/index": "USB Features",
+    "hardware/try-before-rma/index": "Try before RMA",
+    "hardware/usb-features/index": "USB features",
     "high-availability-solutions/bonding/index": "Bonding",
     "high-availability-solutions/load-balancing/index": "Load Balancing",
     "high-availability-solutions/multi-chassis-link-aggregation-group/index": "Multi-chassis Link Aggregation Group",

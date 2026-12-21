@@ -4,25 +4,25 @@
   "local_path": "bridging-and-switching/user-guides/loop-protect.md",
   "source_url": "https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/loop-protect.md",
   "html_url": "https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/loop-protect",
-  "md_sha256": "0fcbab3e729124a25cb124b554d210e17e6c6482bca43c552d3ef619497c3ed3",
-  "html_sha256": "64de3c07915c4f2be2811198bd02418c7d030d63a89dbf4f0fd23ce49380bd2a",
+  "md_sha256": "cca28d401db158378a16be9a670331c9bd7a5b87df9a5b0d333f228e363f6059",
+  "html_sha256": "d9b22a2b1372ffee9d7396a442f46060f6934e16c0ac2208ce1b8b0fd1274ec9",
   "body": {
     "html": {
-      "lists": 0,
-      "listItems": 0,
-      "br": 1,
+      "lists": 1,
+      "listItems": 5,
+      "br": 0,
       "details": 0,
-      "tables": 2,
+      "tables": 0,
       "sup": 0,
-      "code": 3,
+      "code": 23,
       "wideTables": 0
     },
     "md": {
-      "lists": 0,
-      "listItems": 0,
+      "lists": 5,
+      "listItems": 5,
       "br": 0,
       "details": 0,
-      "tables": 2,
+      "tables": 0,
       "sup": 0,
       "code": 0,
       "wideTables": 0
@@ -37,32 +37,22 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
-  },
-  "kind": "page",
-  "tables": [
-    {
-      "index": 0,
-      "rows": 4,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": []
-    },
-    {
-      "index": 1,
-      "rows": 2,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": [
-        {
-          "row": 1,
-          "col": 1,
-          "html": "<ul><li><strong>on</strong> - loop-protect feature is turned on, the interface is sending and listening for loop protect packets</li><li><strong>off</strong> - loop-protect feature is turned off</li><li><strong>disabled</strong> - loop-protect feature is turned on, the interface has received a loop protect packet and disabled itself to prevent a loop.</li></ul>"
-        }
+    "flags": {
+      "listItems": [
+        5,
+        0
+      ],
+      "br": [
+        0,
+        1
+      ],
+      "tables": [
+        0,
+        2
       ]
     }
-  ],
+  },
+  "kind": "page",
+  "tables": [],
   "unaligned": []
 }

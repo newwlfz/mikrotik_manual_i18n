@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/firewall/raw/reset-counters"
 sidebar_position: 2
 title: "reset-counters"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/firewall/raw/reset-counters
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

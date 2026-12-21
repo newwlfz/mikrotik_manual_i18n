@@ -4,12 +4,12 @@
   "local_path": "bridging-and-switching/user-guides.md",
   "source_url": "https://manual.mikrotik.com/docs/bridging-and-switching/user-guides.md",
   "html_url": "https://manual.mikrotik.com/docs/bridging-and-switching/user-guides",
-  "md_sha256": "3157a9ac938d06caa7a35415a8ab5a31d4d8830259e50bad18d32173053cba84",
-  "html_sha256": "c09f1b4306bd0141f8fff43f9c73b1dfefcc45811ef50da4c779a5b1e7b20d18",
+  "md_sha256": "cf9b11cf7c499c37938c9e74e3ef2dc02f0633a370fd3d8134481665b9fd0dc5",
+  "html_sha256": "1fa567cc280900a39d29b9e3a43304c254cacd06a0701e47d72f42f56bfadc47",
   "body": {
     "html": {
-      "lists": 0,
-      "listItems": 0,
+      "lists": 4,
+      "listItems": 14,
       "br": 0,
       "details": 0,
       "tables": 0,
@@ -18,8 +18,8 @@
       "wideTables": 0
     },
     "md": {
-      "lists": 0,
-      "listItems": 0,
+      "lists": 14,
+      "listItems": 14,
       "br": 0,
       "details": 0,
       "tables": 0,
@@ -37,7 +37,12 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        14,
+        0
+      ]
+    }
   },
   "kind": "page",
   "tables": [],

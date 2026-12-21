@@ -4,17 +4,17 @@
   "local_path": "management-tools/flashfig.md",
   "source_url": "https://manual.mikrotik.com/docs/management-tools/flashfig.md",
   "html_url": "https://manual.mikrotik.com/docs/management-tools/flashfig",
-  "md_sha256": "e698697c456d539077f09ea9939626d459fde8f999008d9296d452fa955001f3",
-  "html_sha256": "9bb887a2093a6bd83ac159cd65c3ab4d2391731be1de8ccba79992b07242659a",
+  "md_sha256": "72631c7802728afc170d119bc99331b0f85365b632b79729d241fb455ab87785",
+  "html_sha256": "e8b19d9aa0284b2d4567966e0eacd56ff22c41d211fd2fd35a99abce979b7655",
   "body": {
     "html": {
-      "lists": 10,
+      "lists": 6,
       "listItems": 18,
       "br": 1,
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 5,
+      "code": 20,
       "wideTables": 0
     },
     "md": {

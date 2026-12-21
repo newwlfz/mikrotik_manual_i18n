@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/ethernet/reset-mac-address.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/reset-mac-address.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/reset-mac-address",
-  "md_sha256": "51214b2d9acd6b76458021afe7ff2b04053d7422b30a270d20c1fa677ccc0970",
-  "html_sha256": "842dc3f5366473ff5ba6a1c405d625bdc4735c117968651ad1b72659e77114e2",
+  "md_sha256": "5c11f8b4b93be2410ccb24075974d157817d886fd9fa1bdb0db55df3182c5ead",
+  "html_sha256": "0105d6c4174ff04159a9193485baad71e0e34eca20e4e3b88764bf4d7c87d5b2",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 0,
+      "code": 2,
       "wideTables": 0
     },
     "md": {

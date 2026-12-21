@@ -7,7 +7,7 @@ tags:
   - 'lora'
   - 'winbox'
 source: https://manual.mikrotik.com/docs/internet-of-things/lora/user-guides/step-by-step-installation
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 ## LoRa card installation

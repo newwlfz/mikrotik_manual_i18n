@@ -4,8 +4,8 @@
   "local_path": "cli-reference/system/routerboard/usb/power-reset.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/routerboard/usb/power-reset.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/system/routerboard/usb/power-reset",
-  "md_sha256": "1816c4625937421a10ccb19ea881a7a42e6c125b100ccf65c3d3fbfb7c8d8ca1",
-  "html_sha256": "ba81a954959afd2a820a9fa7db02be4f4c770accc13089ae9ef159137602ed7d",
+  "md_sha256": "4b13b8d63f9ec94cb632226ef11e4494edea0e4caf8dd007fbb06d979a64c704",
+  "html_sha256": "23c709fb27ed11fc6b37ebfe72bbe53eefba340d959c4ac64f335255c529d830",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 1,
       "sup": 0,
-      "code": 0,
+      "code": 1,
       "wideTables": 0
     },
     "md": {

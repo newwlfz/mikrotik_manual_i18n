@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/ethernet/switch/qos/port/reset-counters.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/port/reset-counters.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/port/reset-counters",
-  "md_sha256": "ee006c461765c11fb5b61a61122a0d269459c284930ba98d98e76fb31a46b16d",
-  "html_sha256": "9c57090f69e10d1471932065cd79e337991a7493447b4688971f347ee38c365a",
+  "md_sha256": "50ec2be8e90c36b5233474a2db097ff928aa6887f663566c07166514eff1da7e",
+  "html_sha256": "b707f6555c0d9b693e7b7e643907fc226a9c9dfd0269b6d5c76d71b64b0b1d50",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 0,
+      "code": 2,
       "wideTables": 0
     },
     "md": {

@@ -7,7 +7,7 @@ tags:
   - 'bgp'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 RouterOS supports these unicast routing protocols and related services:

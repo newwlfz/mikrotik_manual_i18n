@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/settings"
 sidebar_position: 21
 title: "settings"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/settings
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

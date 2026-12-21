@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/ethernet/switch/vlan.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/vlan.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/vlan",
-  "md_sha256": "92253c5ce3b7620509260a934f5acae2878f215fda17a026971d0de93844469b",
-  "html_sha256": "9fdce143714a6b2a97b7a584869be5ebdfdaaa910579d47cf18ef169373995ba",
+  "md_sha256": "954820d48852326758e373d9307e2b2dc51e02572fd78aee3cfe8ac32d6e1da5",
+  "html_sha256": "30068be0b151600cb8c999e2ea78e167b8dffa70d2b180472df2dcfbac1c328c",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 4,
       "sup": 0,
-      "code": 0,
+      "code": 3,
       "wideTables": 0
     },
     "md": {

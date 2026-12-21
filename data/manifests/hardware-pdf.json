@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-21T07:41:45.553Z",
+ "generated_at": "2026-12-21T10:12:05.884Z",
  "pages": {
   "https://manual.mikrotik.com/hardware/apa-1": {
    "apa-1.pdf": "https://manual.mikrotik.com/assets/files/apa-1-46b4045123399ec6545e14f1fd6ce9a0.pdf"
@@ -163,6 +163,10 @@
   },
   "https://manual.mikrotik.com/hardware/rb5009upr-plus-s-plus-out": {
    "rb5009upr-plus-s-plus-out.pdf": "https://manual.mikrotik.com/assets/files/rb5009upr-plus-s-plus-out-fd77ee39d2cc5e218039daaab3a7cb8c.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/rb6011uig-plus-s-plus-rm": {
+   "rb6011uig-plus-s-plus-rm.pdf": "https://manual.mikrotik.com/assets/files/rb6011uig-plus-s-plus-rm-e84aea82b52b3a34bf0c9d52dcc46a72.pdf",
+   "rb6011_mounting.pdf": "https://manual.mikrotik.com/assets/files/rb6011_mounting-e8dfdc396087ce31116c49a25d800c33.pdf"
   },
   "https://manual.mikrotik.com/hardware/rose-data-server": {
    "rose-data-server.pdf": "https://manual.mikrotik.com/assets/files/rose-data-server-cfc3682039f5697828ed466251ecc33f.pdf",
@@ -779,6 +783,9 @@
   },
   "https://manual.mikrotik.com/hardware/safety-regulatory-information-wap-lte": {
    "safety-regulatory-information-wap-lte.pdf": "https://manual.mikrotik.com/assets/files/safety-regulatory-information-wap-lte-6c02994915e0aac361e624bb042862e9.pdf"
+  },
+  "https://manual.mikrotik.com/hardware/crs306-6s": {
+   "crs306-6s.pdf": "https://manual.mikrotik.com/assets/files/crs306-6s-d42a40eddeb07753f7b7f1edaeec2356.pdf"
   }
  }
 }

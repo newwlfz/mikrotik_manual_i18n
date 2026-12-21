@@ -4,25 +4,25 @@
   "local_path": "bridging-and-switching/user-guides/spanning-tree-protocol.md",
   "source_url": "https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol.md",
   "html_url": "https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol",
-  "md_sha256": "7e9cc6af42c36191c0703cb2fcc12e7c7d958dfd9c34abef3e5c755353b9401a",
-  "html_sha256": "bed3a158684bafe8895d3c39f9b654b9903533882f83eee1cdf5b00ef54f71a1",
+  "md_sha256": "d29d9db98cc8f600655f38c824604dcedd2b7a10bf812a11fc650fc83ad9453f",
+  "html_sha256": "fae19e19ad3b7e839d3a3b5fa5001d4428b0691b7c3509be3310aa024e16b3df",
   "body": {
     "html": {
-      "lists": 34,
-      "listItems": 59,
+      "lists": 14,
+      "listItems": 50,
       "br": 0,
       "details": 0,
-      "tables": 5,
+      "tables": 2,
       "sup": 0,
-      "code": 47,
+      "code": 177,
       "wideTables": 0
     },
     "md": {
-      "lists": 59,
-      "listItems": 59,
+      "lists": 50,
+      "listItems": 50,
       "br": 0,
       "details": 0,
-      "tables": 5,
+      "tables": 2,
       "sup": 0,
       "code": 0,
       "wideTables": 0
@@ -37,7 +37,16 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        50,
+        59
+      ],
+      "tables": [
+        2,
+        5
+      ]
+    }
   },
   "kind": "page",
   "tables": [
@@ -51,31 +60,7 @@
     },
     {
       "index": 1,
-      "rows": 5,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": []
-    },
-    {
-      "index": 2,
-      "rows": 4,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": []
-    },
-    {
-      "index": 3,
-      "rows": 5,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": []
-    },
-    {
-      "index": 4,
-      "rows": 6,
+      "rows": 10,
       "cols": 2,
       "official_wide": false,
       "md_wide": false,

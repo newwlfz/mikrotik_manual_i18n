@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/import"
 sidebar_position: 14
 title: "import"
 source: https://manual.mikrotik.com/docs/cli-reference/import
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

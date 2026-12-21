@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wireless/interworking-profiles"
 sidebar_position: 8
 title: "interworking-profiles"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/interworking-profiles
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

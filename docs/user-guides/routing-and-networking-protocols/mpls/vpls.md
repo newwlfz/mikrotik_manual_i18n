@@ -7,7 +7,7 @@ tags:
   - 'ldp'
   - 'bgp'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls/vpls
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 A Virtual Private LAN Service (VPLS) interface is a tunnel interface, like an [EoIP](/docs/virtual-private-networks/eoip)

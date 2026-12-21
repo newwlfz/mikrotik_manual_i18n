@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/macvlan"
 sidebar_position: 20
 title: "macvlan"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/macvlan
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -29,12 +29,17 @@ captured_at: '2026-12-18T09:09:40.362Z'
 , arp-timeout: time
  }">How long an ARP record is kept after no packets are received from the address. `auto` uses the value from `/ip/settings`, which is 30s by default. Default: `auto`.</ArgTableRow>
 <ArgTableRow arg="arp-accept" typ="bool">Whether to accept gratuitous ARP (GARP) frames from devices that are not already in the ARP table. `no`: new entries are not created; `yes`: new entries are created. Default: `no`.</ArgTableRow>
-<ArgTableRow arg="loop-protect" typ="enum (default | off | on) { default:0, off:1, on:2 }">Enables loop protection on the interface. `default` works as turned off. Default: `default`.</ArgTableRow>
+<ArgTableRow arg="loop-protect" typ="enum (default | off | on) { default:0, off:1, on:2 }">Enables or disables [loop protect](/docs/bridging-and-switching/user-guides/loop-protect) on the interface. `default` works as `off`. Default: `default`.</ArgTableRow>
 <ArgTableRow arg="loop-protect-send-interval" typ="time">How often loop protect packets are sent on the interface. Default: `5s`.</ArgTableRow>
 <ArgTableRow arg="loop-protect-disable-time" typ="time">How long the interface is disabled when a loop is detected. `0` disables it forever. Default: `5m`.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="l2mtu" typ="num">[Layer2 maximum transmission unit](/docs/hardware/mtu-in-routeros).</ArgTableRow>
-<ArgTableRow arg="loop-protect-status" typ="enum (off | on | disabled) { off:1, on:2, disabled:3 }">Current loop protect state: `off`, `on`, or `disabled`.</ArgTableRow>
+<ArgTableRow arg="loop-protect-status" typ="enum (off | on | disabled) { off:1, on:2, disabled:3 }">
+Loop protect state of the interface.
+- `on` - Loop protect is on: the interface sends and listens for loop protect packets.
+- `off` - Loop protect is off.
+- `disabled` - Loop protect is on, and the interface has received a loop protect packet and disabled itself to prevent a loop.
+</ArgTableRow>
 </ArgTable>

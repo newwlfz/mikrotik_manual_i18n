@@ -653,7 +653,7 @@
         {
           "type": "doc",
           "id": "hardware/product-naming/index",
-          "label": "Product Naming"
+          "label": "Product naming"
         },
         {
           "type": "doc",
@@ -668,12 +668,12 @@
         {
           "type": "doc",
           "id": "hardware/try-before-rma/index",
-          "label": "Try Before RMA"
+          "label": "Try before RMA"
         },
         {
           "type": "doc",
           "id": "hardware/usb-features/index",
-          "label": "USB Features"
+          "label": "USB features"
         }
       ]
     },

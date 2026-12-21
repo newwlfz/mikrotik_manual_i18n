@@ -2,7 +2,7 @@
 title: "Quick Guide - CCR2116-12G-4S+"
 slug: /quick-guide-ccr2116-12g-4s-plus
 source: https://manual.mikrotik.com/hardware/quick-guide-ccr2116-12g-4s-plus
-captured_at: '2026-12-21T07:33:13.116Z'
+captured_at: '2026-12-21T10:04:38.427Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-ccr2116-12g-4s-plus-d9910b2b8417ea4b27a8cfe99a1e5f08.pdf" target="_blank" rel="noopener">PDF file</a>.

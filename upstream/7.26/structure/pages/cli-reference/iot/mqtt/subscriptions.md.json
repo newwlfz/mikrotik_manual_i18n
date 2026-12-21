@@ -4,8 +4,8 @@
   "local_path": "cli-reference/iot/mqtt/subscriptions.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/subscriptions.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/subscriptions",
-  "md_sha256": "ce12193a1f86e17ae22873188de647b61b73ab8f471a97aa885d54b998ef9219",
-  "html_sha256": "2e5d13435da48a39c55f83cabcf0c0777e0f0e79e6ff27bd310ea1c2f7c6e26f",
+  "md_sha256": "47ae38eb4fe50fac022d13d12bfc5959f1525d31a0f56260c38dca103aff4cd4",
+  "html_sha256": "a07df51b002524fcad4417fe4f32a26c0e280d959b757d1d61b257b4971cc00b",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 1,
       "sup": 0,
-      "code": 0,
+      "code": 3,
       "wideTables": 0
     },
     "md": {

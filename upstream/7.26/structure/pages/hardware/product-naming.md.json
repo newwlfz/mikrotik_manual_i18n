@@ -4,12 +4,12 @@
   "local_path": "hardware/product-naming.md",
   "source_url": "https://manual.mikrotik.com/docs/hardware/product-naming.md",
   "html_url": "https://manual.mikrotik.com/docs/hardware/product-naming",
-  "md_sha256": "816083dae0f7b18df561fc671003ed0f30451a6d05237d85984a4e65aec715fc",
-  "html_sha256": "cba9c551d8ccf30b0aae1d986002ebce7e004712183ad45687a23812d3ca10f6",
+  "md_sha256": "4509771ff8c88141add91203e7020705cc33f293d11afcce16db2fe1d93a7a9d",
+  "html_sha256": "b6011ddb93f707fbb45261d085c72ac4f44d6dd5bdd53f481d76c0b71556ab58",
   "body": {
     "html": {
       "lists": 20,
-      "listItems": 143,
+      "listItems": 142,
       "br": 0,
       "details": 0,
       "tables": 0,
@@ -18,8 +18,8 @@
       "wideTables": 0
     },
     "md": {
-      "lists": 143,
-      "listItems": 143,
+      "lists": 142,
+      "listItems": 142,
       "br": 0,
       "details": 0,
       "tables": 0,
@@ -37,7 +37,12 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        142,
+        143
+      ]
+    }
   },
   "kind": "page",
   "tables": [],

@@ -4,8 +4,8 @@
   "local_path": "cli-reference/iot/mqtt/brokers.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/brokers.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/brokers",
-  "md_sha256": "b00a9199b832fb6d8f5f11cc0860c83c76c7510e2a296d1963556fde5733e0c9",
-  "html_sha256": "ddd6380cd151698377f718afe6b73ced966d1f89e2f9c4d99d94384df07d3e5e",
+  "md_sha256": "848bffe6a59b0281c971331a1f3dd342b3e41138c4a2b7167aa5bdeae06d0243",
+  "html_sha256": "7099f5fe7c05ce74591174db886a45eb07bd7a3438e5747b7de6f59b09fefb80",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 3,
       "sup": 0,
-      "code": 0,
+      "code": 2,
       "wideTables": 0
     },
     "md": {

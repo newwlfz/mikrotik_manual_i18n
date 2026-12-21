@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/user-manager/user/group"
 sidebar_position: 3
 title: "group"
 source: https://manual.mikrotik.com/docs/cli-reference/user-manager/user/group
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

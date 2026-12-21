@@ -4,8 +4,8 @@
   "local_path": "bridging-and-switching/user-guides/wireless-vlan-trunk.md",
   "source_url": "https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/wireless-vlan-trunk.md",
   "html_url": "https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/wireless-vlan-trunk",
-  "md_sha256": "00771a4e9ef4452765267aea48e284498594f07705773cbf82f8587b6d1b4bc0",
-  "html_sha256": "8a1dc0dfed3440316e2eda07ec0f789f05afea753b227f3b3cbb8a63c0d26d35",
+  "md_sha256": "a95ce115d8743c27e210c0b466807586eaec8c6ae00aeb817f8c4813879035a0",
+  "html_sha256": "f4a0fa410079342da694c39948776a29829766f651460e59bed6fba29dec3b29",
   "body": {
     "html": {
       "lists": 1,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 5,
+      "code": 17,
       "wideTables": 0
     },
     "md": {

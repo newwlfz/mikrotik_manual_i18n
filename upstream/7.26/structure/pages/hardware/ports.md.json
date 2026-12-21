@@ -4,25 +4,25 @@
   "local_path": "hardware/ports.md",
   "source_url": "https://manual.mikrotik.com/docs/hardware/ports.md",
   "html_url": "https://manual.mikrotik.com/docs/hardware/ports",
-  "md_sha256": "308c1a4c290b20a33d8dda1d1b0305847e8d5573c694046194aa386795a8ed80",
-  "html_sha256": "e9387a616350bece0a4c0e4b4ad97bca273bfcbbb7dd544e71ae5a8357c82758",
+  "md_sha256": "d91a7ba2d0f0301c9cc0a6b770f631450d5c2ffc45ecd1a19b67309eb6cd3f7f",
+  "html_sha256": "d7cc2b15321a3ad1e3fb408cfaf2bf2412c2eff46881242be4389b5d15fe291c",
   "body": {
     "html": {
-      "lists": 1,
-      "listItems": 3,
+      "lists": 2,
+      "listItems": 5,
       "br": 0,
       "details": 0,
-      "tables": 4,
+      "tables": 0,
       "sup": 0,
-      "code": 4,
+      "code": 40,
       "wideTables": 0
     },
     "md": {
-      "lists": 3,
-      "listItems": 3,
+      "lists": 5,
+      "listItems": 5,
       "br": 0,
       "details": 0,
-      "tables": 4,
+      "tables": 0,
       "sup": 0,
       "code": 0,
       "wideTables": 0
@@ -37,48 +37,18 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        5,
+        3
+      ],
+      "tables": [
+        0,
+        4
+      ]
+    }
   },
   "kind": "page",
-  "tables": [
-    {
-      "index": 0,
-      "rows": 9,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": [
-        {
-          "row": 2,
-          "col": 1,
-          "html": "The number of data bits in each character.<ul><li><strong>7</strong> - true ASCII</li><li><strong>8</strong> - any data (matches the size of a byte)</li></ul>"
-        }
-      ]
-    },
-    {
-      "index": 1,
-      "rows": 5,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": []
-    },
-    {
-      "index": 2,
-      "rows": 9,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": []
-    },
-    {
-      "index": 3,
-      "rows": 6,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": []
-    }
-  ],
+  "tables": [],
   "unaligned": []
 }

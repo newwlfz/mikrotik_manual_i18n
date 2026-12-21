@@ -54,7 +54,7 @@ The G.8275.1 profile uses its own election rules (the Alternate BTCA of ITU-T G.
 
 RouterOS does not offer a `localPriority` setting.
 
-`priority1` and `priority2`, like `domain`, are set in [`/system/ptp`](./docs/cli-reference/system/ptp/). A domain separates independent PTP instances sharing the same network. Instead of letting BMCA decide, you can force a port's role with the `role` property in [`/system/ptp/port`](./docs/cli-reference/system/ptp/port/#role): `role=master` or `role=slave` pins the role and disables the BMCA decision on that port. A static role hierarchy suits networks where the clock hierarchy must not change, for example industrial networks, and PTP devices that do not implement BMCA.
+`priority1` and `priority2`, like `domain`, are set in [`/system/ptp`](./docs/cli-reference/system/ptp/). A domain separates independent PTP instances sharing the same network. Instead of letting BMCA decide, you can fix the role of a port, see [static port roles](./docs/system-information-and-utilities/precision-time-protocol/#static-port-roles).
 
 ## How PTP synchronizes
 
@@ -167,6 +167,36 @@ Default message rates per profile:
 :::warning
 RouterOS accepts the full -6 to 1 range on every profile, and the table shows what each profile uses by default. A value the profile's standard does not permit may stop other clocks from synchronizing.
 :::
+
+### Static port roles
+
+A static role keeps the master/slave hierarchy fixed. Use it where the clock hierarchy must not change, for example in industrial and automotive networks, and with PTP devices that do not implement BMCA.
+
+| [`role`](./docs/cli-reference/system/ptp/port/#role) | Behaviour |
+| :-- | :-- |
+| `bmca` (default) | BMCA decides whether the port is master or slave. |
+| `master` | The port is always master. It sends Announce, Sync and Follow_Up messages and answers Delay_Req, and stays master even when it receives Announce messages from a better clock. BMCA is not used on that port. |
+| `slave` | The port is always slave. It synchronizes to the master on the link, sends Delay_Req and sends no Announce messages, even when its own clock is better than the master's. |
+
+To synchronize RouterOS as a slave to a grandmaster that does not run BMCA, on ether1:
+
+```ros
+/system/ptp/add name=ptp1
+/system/ptp/port/add ptp=ptp1 interface=ether1 role=slave
+```
+
+To make RouterOS the master towards a device that accepts only a fixed master, on ether2:
+
+```ros
+/system/ptp/add name=ptp1
+/system/ptp/port/add ptp=ptp1 interface=ether2 role=master
+```
+
+:::note
+With static roles, BMCA does not correct a wrong configuration. Configure one end of each link as master and the other as slave. Two `role=master` ports facing each other both stay master and neither synchronizes.
+:::
+
+Static port roles are the external configuration of port state described in IEEE 1588-2019 clause 17.6.
 
 ### Transparent clock
 

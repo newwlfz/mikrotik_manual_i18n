@@ -4,8 +4,8 @@
   "local_path": "cli-reference/zerotier/peer.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/zerotier/peer.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/zerotier/peer",
-  "md_sha256": "68aa95d362e69f1a100f563b3cdaab4b53637a8377ca58a073287846e925ab8f",
-  "html_sha256": "d2f9a5ff2b3487be34de373bf8b850c4a51af47b7fa004f12ac884574fef34ed",
+  "md_sha256": "5e9270a5493a28a1321c069e7df3407dfb6705f905f00f39cc3a34098ba554d4",
+  "html_sha256": "7c9b53f5a8020f319f5f91478e1a6063db29f0da685abc9913a4569e89bfd22a",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 2,
       "sup": 0,
-      "code": 0,
+      "code": 5,
       "wideTables": 0
     },
     "md": {

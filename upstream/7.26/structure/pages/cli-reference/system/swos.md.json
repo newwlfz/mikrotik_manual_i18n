@@ -4,8 +4,8 @@
   "local_path": "cli-reference/system/swos.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/swos.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/system/swos",
-  "md_sha256": "a826d3d6b707bd194dd268b1dfaf88ea9f4311a162b035d3414d29598f0f3c25",
-  "html_sha256": "138128dac290421a162cea5ed16275464faa9e5943e46c3858600a3b394f0015",
+  "md_sha256": "ea8b63b36ac9382e899a0be18679abba56a61e05a0ae1b15884a625adbb35cd4",
+  "html_sha256": "8c6104d18a9cd8c8452b33383a0ba8e85908464d3090419ba36225d839308e75",
   "body": {
     "html": {
       "lists": 0,
@@ -18,8 +18,8 @@
       "wideTables": 0
     },
     "md": {
-      "lists": 0,
-      "listItems": 0,
+      "lists": 3,
+      "listItems": 3,
       "br": 0,
       "details": 0,
       "tables": 0,

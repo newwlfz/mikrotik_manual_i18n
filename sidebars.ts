@@ -766,7 +766,7 @@ const sidebars: SidebarsConfig = {
         {
           "type": "doc",
           "id": "hardware/product-naming",
-          "label": "Product Naming",
+          "label": "Product naming",
           "key": "hardware/product-naming"
         },
         {
@@ -784,13 +784,13 @@ const sidebars: SidebarsConfig = {
         {
           "type": "doc",
           "id": "hardware/try-before-rma",
-          "label": "Try Before RMA",
+          "label": "Try before RMA",
           "key": "hardware/try-before-rma"
         },
         {
           "type": "doc",
           "id": "hardware/usb-features",
-          "label": "USB Features",
+          "label": "USB features",
           "key": "hardware/usb-features"
         }
       ],

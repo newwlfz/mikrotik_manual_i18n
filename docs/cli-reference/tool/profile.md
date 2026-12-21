@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/profile"
 sidebar_position: 17
 title: "profile"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/profile
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

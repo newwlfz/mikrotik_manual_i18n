@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/ethernet/switch/qos/map.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/map.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/map",
-  "md_sha256": "eb3193f59c040d4597a41bc37311a4bd28109c9b09a214dd5ce374aa1eb9d5ef",
-  "html_sha256": "6d7a9390e4a25b03f6749718d66eeaee01539af438b7c116fb8402dc75bb124b",
+  "md_sha256": "af4178ddb7c26e4deac40056dde77295eea842ffc62388ac1bbbb384f0fd6c8e",
+  "html_sha256": "a9e284144e2c16bff28ea22fcc846cf7bd163d6cd8dbea85a146487a6145da37",
   "body": {
     "html": {
       "lists": 1,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 3,
       "sup": 0,
-      "code": 0,
+      "code": 2,
       "wideTables": 0
     },
     "md": {

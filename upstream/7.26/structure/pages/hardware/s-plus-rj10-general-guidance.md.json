@@ -4,8 +4,8 @@
   "local_path": "hardware/s-plus-rj10-general-guidance.md",
   "source_url": "https://manual.mikrotik.com/docs/hardware/s-plus-rj10-general-guidance.md",
   "html_url": "https://manual.mikrotik.com/docs/hardware/s-plus-rj10-general-guidance",
-  "md_sha256": "2fd06730e8a8c728c8c9f7e10fae04e58adf05da79156e8b2dfdd4bb7d790ac2",
-  "html_sha256": "ef249bf6b178f3eaeaa7b64bf6a169e185baf3ce05e62e8cadd882c70702cf16",
+  "md_sha256": "87435b60ed8f1eba5b04eefd5f5f842e7a8d6eac700c728c557a1863dec91f30",
+  "html_sha256": "feae1c057cfb99715110253dbcc8e6bda9cc9ff390b361e3b75d819cbe799381",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 0,
+      "code": 1,
       "wideTables": 0
     },
     "md": {

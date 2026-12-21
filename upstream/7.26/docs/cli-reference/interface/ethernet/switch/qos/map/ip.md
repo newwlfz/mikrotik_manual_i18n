@@ -1,6 +1,6 @@
 # ip
 
-> Matches DSCP values to QoS profiles.
+> Matches DSCP values to QoS profiles. A profile with automap=yes adds a dynamic entry (D flag) for its DSCP value; a static entry for the same value replaces it.
 
 -----------
 
@@ -8,7 +8,7 @@
 **Syscap:** rbswitch and crs_prestera
 **Type:** Directory
 
-Matches DSCP values to QoS profiles.
+Matches DSCP values to QoS profiles. A profile with `automap=yes` adds a dynamic entry (`D` flag) for its DSCP value; a static entry for the same value replaces it.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default"></ArgTableRow>

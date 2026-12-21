@@ -4,12 +4,12 @@
   "local_path": "network-management.md",
   "source_url": "https://manual.mikrotik.com/docs/network-management.md",
   "html_url": "https://manual.mikrotik.com/docs/network-management",
-  "md_sha256": "c6ec3a7b0e18af8c58924f37e69dfff9adec2ffee9f5fa34ce47d01912ec2a9e",
-  "html_sha256": "f55cfb064169e946fe85571503109b0b4ca52d4dc7aa65d0621f2988f07709ae",
+  "md_sha256": "939e1743a8c09ac8b5d624525e4e69ecdd8f92668989a8d440eaa62c54fdadf0",
+  "html_sha256": "ecadf8181b2b1b1d50961f8923b680c04fababce14afdeac4a291e113c9a0de3",
   "body": {
     "html": {
-      "lists": 0,
-      "listItems": 0,
+      "lists": 5,
+      "listItems": 18,
       "br": 0,
       "details": 0,
       "tables": 0,
@@ -18,8 +18,8 @@
       "wideTables": 0
     },
     "md": {
-      "lists": 0,
-      "listItems": 0,
+      "lists": 18,
+      "listItems": 18,
       "br": 0,
       "details": 0,
       "tables": 0,
@@ -37,7 +37,12 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        18,
+        0
+      ]
+    }
   },
   "kind": "page",
   "tables": [],

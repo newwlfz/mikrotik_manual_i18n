@@ -4,25 +4,25 @@
   "local_path": "bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "source_url": "https://manual.mikrotik.com/docs/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "html_url": "https://manual.mikrotik.com/docs/bridging-and-switching/marvell-prestera-switch-chip-features",
-  "md_sha256": "e40b2e1cd4121e3909a0f7dca3850a4ebf13f4a489080300e8254d7693f48856",
-  "html_sha256": "0050d99e2b6cd7210b3b496064ea6a0cd46f2fe63ce2f77a62e58f35291ba0c4",
+  "md_sha256": "3a3faa0e809c880145deff4591904c39049c636190479225e613b751307b6fcc",
+  "html_sha256": "28df6787f54b22513c7ae6399a92e7cdece5f3da0215f91ba6757198ec499380",
   "body": {
     "html": {
-      "lists": 13,
-      "listItems": 55,
-      "br": 1,
+      "lists": 15,
+      "listItems": 67,
+      "br": 0,
       "details": 0,
-      "tables": 9,
+      "tables": 3,
       "sup": 0,
-      "code": 97,
+      "code": 117,
       "wideTables": 2
     },
     "md": {
-      "lists": 55,
-      "listItems": 55,
+      "lists": 67,
+      "listItems": 67,
       "br": 0,
       "details": 0,
-      "tables": 9,
+      "tables": 3,
       "sup": 0,
       "code": 0,
       "wideTables": 2
@@ -37,7 +37,20 @@
       "code": 0,
       "wideTables": 2
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        67,
+        55
+      ],
+      "br": [
+        0,
+        1
+      ],
+      "tables": [
+        3,
+        9
+      ]
+    }
   },
   "kind": "page",
   "tables": [
@@ -81,7 +94,7 @@
         {
           "row": 7,
           "col": 1,
-          "html": "<ul class=\"bullets\"><li>Eight output queues per port</li><li>DSCP and 802.1p PCP mapping</li><li>Port based Layer2 and Layer3 trust settings</li><li>Port and Queue based egress rate limiter</li><li>Policy based QoS via ACL rules</li><li>Strict Priority (SP) and Shaped Deficit Weighted Round Robin (SDWRR) queuing</li><li>Enhanced Transmission Selection (ETS) scheduling</li><li>Weighted Random Early Detection (WRED) <sup>1</sup></li><li>Explicit Congestion Notification (ECN) <sup>1</sup></li><li>Priority-based Flow Control (PFC) <sup>1</sup></li><li>Resource allocation control (queue, shared-pool and multicast based) with extensive monitoring capabilities</li><li>Compatible with Dante environments</li><li>Compatible with RDMA over Converged Ethernet (RoCE) environment <sup>1</sup></li><li>Ingress traffic limiting (port based or via ACL rules)</li><li>Traffic storm control</li></ul><br/><strong>Important:</strong> 1. Applies only to <a href=\"/docs/bridging-and-switching/quality-of-service/#qos-device-support\">certain switch models</a><br/>"
+          "html": "<ul class=\"bullets\"><li>Eight output queues per port</li><li>DSCP and 802.1p PCP mapping</li><li>Port based Layer2 and Layer3 trust settings</li><li>Port and Queue based egress rate limiter</li><li>Policy based QoS with ACL rules</li><li>Strict Priority (SP) and Shaped Deficit Weighted Round Robin (SDWRR) queuing</li><li>Enhanced Transmission Selection (ETS) scheduling</li><li>Weighted Random Early Detection (WRED) <sup>1</sup></li><li>Explicit Congestion Notification (ECN) <sup>1</sup></li><li>Priority-based Flow Control (PFC) <sup>1</sup></li><li>Resource allocation control (queue, shared-pool and multicast based) with extensive monitoring capabilities</li><li>Compatible with Dante environments</li><li>Compatible with RDMA over Converged Ethernet (RoCE) environment <sup>1</sup></li><li>Ingress traffic limiting (port based or with ACL rules)</li><li>Traffic storm control</li></ul><br/><strong>Important:</strong> 1. Applies only to <a href=\"/docs/bridging-and-switching/quality-of-service/#qos-device-support\">certain switch models</a><br/>"
         },
         {
           "row": 8,
@@ -96,7 +109,7 @@
         {
           "row": 10,
           "col": 1,
-          "html": "<ul class=\"alternate\"><li>Two-step Ordinary Clock and Boundary Clock.</li><li>Hardware timestamping, ensuring clock synchronization in the nanosecond(ns) range.</li><li>IPv4 and Layer 2 (L2) multicast transport modes.</li><li>End-to-End (E2E) and Peer-to-Peer (P2P) delay mechanisms.</li><li>IEEE 1588-2008 (PTPv2).</li><li>Profile Support for:<ul><li>802.1AS: Timing and synchronization for Audio Video Bridging (AVB) and Time-Sensitive Networking (TSN).</li><li>AES67: High-performance audio-over-IP interoperability.</li><li>G.8275.1: Frequency and phase synchronization in PTP-aware networks.</li><li>SMPTE: Audio/video synchronization in professional broadcast environments.</li></ul></li></ul><br/><strong>Important:</strong> PTP support is hardware-dependent, please refer to the list of <a href=\"/docs/system-information-and-utilities/precision-time-protocol/#supported-devices\">supported devices.</a><br/>"
+          "html": "<ul class=\"alternate\"><li>Two-step Ordinary Clock and Boundary Clock.</li><li>Hardware timestamping, ensuring clock synchronization in the nanosecond(ns) range.</li><li>IPv4 and Layer 2 (L2) multicast transport modes.</li><li>End-to-End (E2E) and Peer-to-Peer (P2P) delay mechanisms.</li><li>IEEE 1588-2008 (PTPv2).</li><li>Profile Support for:<ul><li>802.1AS: Timing and synchronization for Audio Video Bridging (AVB) and Time-Sensitive Networking (TSN).</li><li>AES67: High-performance audio-over-IP interoperability.</li><li>G.8275.1: Frequency and phase synchronization in PTP-aware networks.</li><li>SMPTE: Audio/video synchronization in professional broadcast environments.</li></ul></li></ul><br/><strong>Important:</strong> PTP support is hardware-dependent, see the list of <a href=\"/docs/system-information-and-utilities/precision-time-protocol/#supported-devices\">supported devices</a><br/>"
         }
       ]
     },
@@ -251,66 +264,6 @@
       "official_wide": false,
       "md_wide": false,
       "cells": []
-    },
-    {
-      "index": 3,
-      "rows": 5,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": []
-    },
-    {
-      "index": 4,
-      "rows": 3,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": []
-    },
-    {
-      "index": 5,
-      "rows": 2,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": []
-    },
-    {
-      "index": 6,
-      "rows": 5,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": []
-    },
-    {
-      "index": 7,
-      "rows": 30,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": [
-        {
-          "row": 12,
-          "col": 1,
-          "html": "Changes the destination port to the specified value: <br/><ul><li>If the setting is left empty (e.g. <code>new-dst-ports=\"\"</code>), the packet will be dropped;</li><li>If a port or <a href=\"/docs/bridging-and-switching/marvell-prestera-switch-chip-features/marvell-prestera-switch-chip-features#bonding\" rel=\"nofollow\"> hardware-offloaded bonding </a>interface is specified, the packet will be redirected to that port. Only a single port or bond interface is supported;</li><li>if you use the <code>all</code> argument, packet will be allowed to pass through to the egress processing without being dropped;</li><li>If this parameter is not used, the packet will be accepted as is.</li></ul>"
-        }
-      ]
-    },
-    {
-      "index": 8,
-      "rows": 7,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": [
-        {
-          "row": 1,
-          "col": 1,
-          "html": "Changes address acquisition method: dhcp-only - uses only a DHCP client to acquire an address <br/> dhcp-with-fallback - for the first 10 seconds, it will try to acquire an address using a DHCP client. If the request is unsuccessful, then the address falls back to static as defined by the static-ip-address property <br/> static - the address is set as defined by the static-ip-address property"
-        }
-      ]
     }
   ],
   "unaligned": []

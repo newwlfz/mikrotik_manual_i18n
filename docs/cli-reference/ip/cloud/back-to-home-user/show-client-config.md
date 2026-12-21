@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/cloud/back-to-home-user/show-client-config"
 sidebar_position: 1
 title: "show-client-config"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/cloud/back-to-home-user/show-client-config
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

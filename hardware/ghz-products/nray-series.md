@@ -2,7 +2,7 @@
 title: "nRAY series"
 slug: /nray-series
 source: https://manual.mikrotik.com/hardware/nray-series
-captured_at: '2026-12-21T07:33:13.116Z'
+captured_at: '2026-12-21T10:04:38.427Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/nray-series-8b1c8f47fdd8ce1e1b232581c0108acf.pdf" target="_blank" rel="noopener">PDF file</a>.

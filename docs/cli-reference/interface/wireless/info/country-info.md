@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wireless/info/country-info"
 sidebar_position: 2
 title: "country-info"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/info/country-info
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

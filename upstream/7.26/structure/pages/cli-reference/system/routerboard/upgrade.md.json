@@ -4,8 +4,8 @@
   "local_path": "cli-reference/system/routerboard/upgrade.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/routerboard/upgrade.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/system/routerboard/upgrade",
-  "md_sha256": "c6c5218c6ead58fc0c4f05834d8df565cc9c7440f9738266785276569f43a3e7",
-  "html_sha256": "cf1369e1502858c3be1b60c4328007f9cb8115c08a5c4058e5dac0f7cae0bdd7",
+  "md_sha256": "e6e120eed56b3d43264648d83ce958fe7c0455e89e2493dc9461015f05f895f0",
+  "html_sha256": "83463bae085276e17ac4a4d55f092c9c1431f23a13cca1122ebb1264c071a183",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 0,
+      "code": 3,
       "wideTables": 0
     },
     "md": {

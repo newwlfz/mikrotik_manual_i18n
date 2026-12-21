@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/monitor"
 sidebar_position: 16
 title: "monitor"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/monitor
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

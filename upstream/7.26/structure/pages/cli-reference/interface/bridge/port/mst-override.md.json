@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/bridge/port/mst-override.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/mst-override.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/mst-override",
-  "md_sha256": "614ac5d3e63110ca31978c4876505bd4fcb0c3b3eb909d0046d172f51e0d48ee",
-  "html_sha256": "b4dfee0f7a99c37a62465ea657006cf6e1f54d000edfb523ca9ca2f556fd20cf",
+  "md_sha256": "b6d75a46fdce5509b7f7e4a730ca80af4e593ef29bb57c5d4b81165059249fc2",
+  "html_sha256": "14e223566c803a19a7fe8e52e22ffa6ad678bc8b22e55da5e849260a12f65c55",
   "body": {
     "html": {
       "lists": 0,

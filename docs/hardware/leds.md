@@ -2,68 +2,110 @@
 sidebar_key: "hardware/leds"
 sidebar_position: 4
 title: "LEDs"
-description: 'RouterOS allows customizing LED behavior for wireless strength, interface traffic activity, and other status indicators across supported devices. Users can configure individual LEDs for specific functions like wireless signal strength, Ethernet activity, or modem signals, with warnings about hardware limitations.'
+description: 'Configure what the LEDs of a MikroTik device show in RouterOS: interface activity, speed or status, wireless signal strength, modem signal and technology, PoE out, CAPsMAN status, or a fixed on/off state for scripts; and turn the LEDs off with LED dark mode.'
 tags:
   - 'leds'
   - 'system-configuration'
 source: https://manual.mikrotik.com/docs/hardware/leds
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
-## Summary
-
-**Sub-menu:** `/system/leds`
-
-RouterOS allows configuring each LED's activity the way that the user wishes. It is possible to configure the LEDs to display wireless strength, blink the LEDs on interface traffic activity, and many other options.
-
-For example, the default led configuration on Groove
-
-```ros
-[admin@MikroTik] /system/leds> print 
-Flags: X - disabled 
-# TYPE INTERFACE LEDS 
-0 wireless-signal-strength led1 
-led2 
-led3 
-led4 
-led5 
-1 interface-activity ether1 user-led 
-
-```
+The `/system/leds` menu sets what each LED of the device shows: interface traffic or link speed, wireless signal strength, modem signal, PoE out state, CAPsMAN connection, or a fixed on or off state that a script can switch.
 
 :::warning
 Not all boards have the necessary hardware capabilities to support this feature.
-
 :::
+
+## View the LED configuration
+
+Each device has its own default LED entries, marked with the `*` (default) flag. A hAP ac³, for example, shows traffic on each Ethernet port and the PoE out state of ether5:
+
+```ros
+[admin@MikroTik] > /system/leds/print
+Flags: * - DEFAULT
+Columns: TYPE, INTERFACE, LEDS
+#   TYPE                INTERFACE  LEDS   
+0 * poe-out                        poe-led
+1 * interface-activity  ether1     led1   
+2 * interface-activity  ether2     led2   
+3 * interface-activity  ether3     led3   
+4 * interface-activity  ether4     led4   
+5 * interface-activity  ether5     led5   
+```
 
 :::warning
-RB Groove uses five LEDs for wireless strength and one for Ethernet activity monitoring.
-
+On an RB Groove, the default entries use five LEDs for wireless signal strength and one for Ethernet activity.
 :::
 
-## Property Description
+The LED names differ between devices. To list the LEDs of your device, type `/system/leds/add leds=` and press <kbd>Tab</kbd>.
 
-| Property | Description |
-| :-- | :-- |
-| **disabled** (*yes \| no*; Default: **no**) | Whether an item is disabled |
-| **interface** (*string*; Default: ) | Name of the interface which will be used for led status. Applicable only if **type** is interface specific. |
-| **modem-signal-treshold** (*integer [-113..-51]*; Default: ) | Applicable if a type is **modem-signal** |
-| **leds** (*list of leds*; Default: ) | List of led names used for a status report. For example, wireless signal strength will require more than one led. |
-| **type** (*align-down \| align-left \| align-right \| align-up \| ap-cap \| fan-fault \| flash-access \| interface-activity \| interface-receive \| interface-speed \| interface-speed-1G \| interface-speed-25G \| interface-speed-100G \| interface-status \| interface-transmit \| modem-signal \| modem-technology \| off \| on \| poe-fault \| poe-out \| wireless-signal-strength \| wireless-status*; Default: ) | Type of the status:<ul><li>align-down - light the led if the w60g device needs to be aligned downwards for the best signal quality</li><li>align-left - light the led if the w60g device needs to be aligned to the left</li><li>align-right - light the led if the w60g device needs to be aligned to the right</li><li>align-up - light the led if the w60g device needs to be aligned upwards</li><li>ap-cap - blink on CAP initializing with CAPsMAN, steady on once connected</li><li>fan-fault - light the led when any of the device's controlled fans stop working</li><li>flash-access - blink the led on flash access</li><li>interface-activity - blink the led on interface (traffic) activity</li><li>interface-receive - blink the led on interface received traffic</li><li>interface-speed - light the led when interface works in 10Gbit rate</li><li>interface-speed-1G - light the led when interface works in 1Gbit rate</li><li>interface-speed-25G - light the led when interface works in 25Gbit rate</li><li>interface-speed-100G - light the led when interface works in 100Gbit rate</li><li>interface-status - light the led on interface status change</li><li>interface-transmit - blink the led on interface transmitted traffic</li><li>modem-signal - blink the led on 3G modem signal (either USB or miniPCIe)</li><li>modem-technology - turns on LEDs in order of modem technology generation: GSM; 3G; LTE; single led turns on only when LTE is active.</li><li>off - turn off the led</li><li>on - turn on the led</li><li>poe-fault - light the led when PoE out budget is close to the maximum supported limit</li><li>poe-out - light the led when interface PoE out turns on</li><li>wireless-signal-strength - light the leds displaying wireless signal (requires more than one led)</li><li>wireless-status - light the led on wireless status change.</li></ul> |
+## Change what an LED shows
 
-## LED Settings
+An LED can belong to one entry only. Adding a second entry for an LED that is already in use fails with `One led can't have multiple assigments!`, so change the existing entry instead. For example, make the ether1 LED show only received traffic:
 
-Global settings are stored in the LED Settings menu.
+```ros
+/system/leds/set [find leds=led1] type=interface-receive \
+    interface=ether1
+```
 
-**Sub-menu:** `/system/leds/setting`
+To return an entry to its default, reset it:
 
-| Property | Description |
-| :-- | :-- |
-| **all-leds-off** (*after-1h \| after-1min \| immediate \| never*; Default: **never**) | Whether and when all LEDs of a router can be turned off |
+```ros
+/system/leds/reset [find leds=led1]
+```
 
-The listed devices support turning off their LEDs (LED dark mode); however, some LEDs still cannot be turned off due to the device design factors.
+### Control an LED from a script
 
-### **Indoor devices**
+The `on` and `off` types light an LED permanently or keep it dark, so a script can use the LED as a signal:
+
+```ros
+/system/leds/set [find leds=led1] type=on
+/system/leds/set [find leds=led1] type=off
+```
+
+Enable the User ACT LED to show the current CAP status on an RB951:
+
+```ros
+/system/leds/add leds=user-led type=ap-cap
+```
+
+### Show the modem signal strength
+
+The modem examples add new entries. They work only for LEDs that no other entry uses; when the default entries of your device already use the LEDs, change those entries with `set` instead.
+
+The whole modem signal strength range is -113..-51. `modem-signal-threshold` raises the weakest signal that the LEDs show, in this example to -91, so the LEDs show the range -91..-51. That range is divided into equal parts by the number of LEDs in the entry. The first LED turns on when the signal is above -91, and the last LED turns on when the signal reaches -51.
+
+```ros
+/system/leds/add interface=lte1 leds=led1,led2,led3,led4,led5 \
+    modem-signal-threshold=-91 type=modem-signal
+```
+
+### Show the modem access technology
+
+The `modem-technology` type turns on LEDs in order of the modem technology generation: GSM, 3G, LTE. The number of LEDs in the entry decides what each LED shows:
+
+- 1 LED: `led1` turns on when LTE is active.
+- 2 LEDs: `led1` - 3G, `led2` - LTE.
+- 3 LEDs: `led1` - GSM, `led2` - 3G, `led3` - LTE.
+
+```ros
+/system/leds/add interface=lte1 leds=led1,led2,led3 \
+    type=modem-technology
+```
+
+## Turn off all LEDs (LED dark mode)
+
+`all-leds-off` in `/system/leds/settings` sets whether and when all LEDs of the device are turned off: `immediate`, `after-1min`, `after-1h`, or `never` (the default):
+
+```ros
+/system/leds/settings/set all-leds-off=immediate
+```
+
+On a device that does not support LED dark mode, the command fails with `This feature is not supported on this board!`. To switch dark mode with a button, see [Toggle LED dark mode with the Mode button](/docs/hardware/routerboard#toggle-led-dark-mode-with-the-mode-button).
+
+The following devices support LED dark mode; however, some LEDs still cannot be turned off due to the device design.
+
+### Indoor devices
 
 | RouterBoard | LED description |
 | :-- | :-- |
@@ -89,7 +131,7 @@ The listed devices support turning off their LEDs (LED dark mode); however, some
 | **C53UiG+5HPaxD2HPaxD (hAP ax^3)** | Turns off all LEDs except Ethernet LEDs |
 | **S53UG+5HaxD2HaxD-TC (Chateau ax series)** | Turns off all LEDs except Ethernet LEDs |
 
-### **Wireless Systems**
+### Wireless systems
 
 | RouterBoard | LED description |
 | :-- | :-- |
@@ -114,59 +156,4 @@ The listed devices support turning off their LEDs (LED dark mode); however, some
 | **RBwAPG-60ad (Wireless Wire)** | Turns off all LEDs |
 | **RBwAPGR-5HacD2HnD (wAP ac)** | Turns off all LEDs except Ethernet LED |
 
-## Examples
-
-### Basic example
-
-LED control via CLI commands for scripting purposes:
-
-```ros
-#add led entry with specific type "on" or "off" to leds menu
-/system/leds/add leds=led1 type=off
-#to control led
-/system/leds/set [find where leds="led1"] type=on
-or
-/system/leds/set [find where leds="led1"] type=off
-
-```
-
-Enable the User ACT LED to show current CAP status on an RB951
-
-```ros
-/system/leds
-add leds=user-led type=ap-cap
-```
-
-### Modem Signal Strength example
-
-The whole modem-signal strength range is [-113..-51] and the modem-signal-threshold increases the weakest signal limit to -91 so the signal range for LED indication is [-91..-51]. That range is divided into equal parts depending on the number of LEDs configured for modem-signal LED trigger. The first LED turns on when the signal is above -91 and the last LED turns on when the signal reaches -51.
-
-```ros
-/system/leds
-add interface=lte1 leds=led1,led2,led3,led4,led5 modem-signal-treshold=-91 type=modem-signal
-
-```
-
-### Modem Access Technology example
-
-These LED trigger examples turn on LEDs in order of modem technology generation: GSM; 3G; LTE.
-
-- 1 LED: led1 turns on when LTE is active.
-
-```ros
-/system/leds/add interface=lte1 leds=led1 type=modem-technology
-```
-
-- 2 LEDs: led1 - 3G; led2 - LTE;
-
-```ros
-/system/leds
-add interface=lte1 leds=led1,led2 type=modem-technology
-
-```
-
-- 3 LEDs: led1 - GSM; led2 - 3G; led3 - LTE
-
-```ros
-/system/leds/add interface=lte1 leds=led1,led2,led3 type=modem-technology
-```
+All LED properties and values are described in the CLI reference: [`/system/leds`](/docs/hardware/leds) and [`/system/leds/settings`](/docs/cli-reference/system/leds/settings).

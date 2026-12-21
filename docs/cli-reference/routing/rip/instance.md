@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/rip/instance"
 sidebar_position: 1
 title: "instance"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/rip/instance
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

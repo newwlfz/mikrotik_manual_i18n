@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/bridge/filter"
 title: "filter"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/bridge/filter
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -50,7 +50,7 @@ Default: accept.
  }">Set of interfaces defined in interface list. Works the same as `in-interface`.</ArgTableRow>
 <ArgTableRow arg="out-interface-list" typ="super { !
 , interface-list: enum
- }">Set of interfaces defined in [interface list](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters). Works the same as `out-interface`.</ArgTableRow>
+ }">Set of interfaces defined in [interface list](/docs/cli-reference/interface/list). Works the same as `out-interface`.</ArgTableRow>
 <ArgTableRow arg="in-bridge-list" typ="super { !
 , interface-list: enum
  }">Set of bridge interfaces defined in interface list. Works the same as `in-bridge`.</ArgTableRow>

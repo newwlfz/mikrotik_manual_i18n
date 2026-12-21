@@ -6,42 +6,38 @@ description: 'Grounding requirements for MikroTik RouterOS devices emphasize pro
 tags:
   - 'grounding'
 source: https://manual.mikrotik.com/docs/hardware/grounding
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
-## Introduction
+Ground the shielded cable installation infrastructure (towers and masts), the antennas and the router itself properly. Install lightning arresters on all external antenna cables, near the antennas or on the antennas themselves, to prevent equipment damage and human injury. A lightning arrester is not effective if it is not properly grounded.
 
-Shielded cable installation infrastructure (towers and masts), as well as antennas and the router itself, must be properly grounded. Lightning arresters must be installed on all external antenna cables (near the antennas or on the antennas themselves) to prevent equipment damage and human injury. Note that lightning arresters will not be effective if they are not properly grounded.
+Use 2.5-4 mm² Cu (AWG 11–13) wire with corrosion-resistant connectors for grounding. Make sure the grounding infrastructure you use is fully functional, not merely decorative, as it is in some installations:
 
-Use 2.5-4 mm² Cu (AWG 11–13) wire with corrosion-resistant connectors for grounding. Ensure that the grounding infrastructure you use is fully functional (not merely decorative, as seen in some installations):
+1. For shielded connectors, use shielded cables, because they provide better immunity.
+2. Connect the grounding wire to the RouterBOARD grounding wire attachment point, if the device has one. Connect this wire to the base of the tower, and make sure the connection meets grounding standards. Connect the antenna grounding wire near the RouterBOARD outdoor case. You can join it with the same grounding wire the RouterBOARD uses.
 
-1. For shielded connectors, please use shielded cables as they provide better immunity.
-2. The grounding wire should be connected to the RouterBOARD grounding wire attachment point if such is provided. This wire should then be connected to the base of the tower, ensuring the connection meets grounding standards. The antenna's grounding wire should be connected near the RouterBOARD outdoor case and can be joined with the same grounding wire used for the RouterBOARD.
+## Shielded and unshielded RJ45 ports
 
-## Shielded RJ45 Port vs Unshielded RJ45 Port
+### Device with shielded ports
 
-### Device with Shielded Ports
+![hEX router whose Ethernet ports have metal shields](/img/48f8692224741bf1.webp)
 
-![shielded.png](/img/48f8692224741bf1.webp)
-![hEX router front panel with five Ethernet ports](/img/530cf2c71e14e527.png)
+### Device with unshielded ports
 
-### Device with Unshielded Ports
-
-![unshielded.png](/img/7b2658fdb11cb76d.webp)
+![hEX lite router whose Ethernet ports have no metal shields](/img/530cf2c71e14e527.png)
 
 ### PoE injector with shielded connectors
 
-![poeinjector.png](/img/deaecaccb525b0c4.webp)
+![Gigabit PoE injector with shielded RJ45 connectors](/img/deaecaccb525b0c4.webp)
 
 ## RouterBOARD grounding wire attachment points
 
 ![LtAP with the grounding screw marked by a red circle on the mounting flange](/img/c43fbb0b3ab9927f.webp)
 
-![screw1.png](/img/01c1bd7ce52982e8.webp)
+![Board inside an outdoor case with the grounding screw marked by a red circle](/img/c43fbb0b3ab9927f.webp)
 
-![screw2.png](/img/0d587a5baaa43769.webp)
+![Grounding screw with a wing nut and a serrated washer](/img/01c1bd7ce52982e8.webp)
 
 :::info
-You should not use Power Sourcing Equipment (PSE) with the positive terminal connected to Protective Earth (PE) if it power a MikroTik device. It may cause a short circuit, harm you and your device.
-
+Do not power a MikroTik device from Power Sourcing Equipment (PSE) whose positive terminal is connected to Protective Earth (PE). It can cause a short circuit and harm you and your device.
 :::

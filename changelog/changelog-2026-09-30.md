@@ -3,7 +3,7 @@ title: "Documentation updates - September 30, 2026"
 date: 2026-09-30T00:00:00.000Z
 slug: /changelog-2026-09-30
 source: https://manual.mikrotik.com/changelog/changelog-2026-09-30
-captured_at: '2026-12-21T07:33:54.770Z'
+captured_at: '2026-12-21T10:05:12.864Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog

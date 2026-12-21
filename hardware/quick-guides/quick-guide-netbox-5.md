@@ -2,7 +2,7 @@
 title: "Quick Guide - NetBox 5"
 slug: /quick-guide-netbox-5
 source: https://manual.mikrotik.com/hardware/quick-guide-netbox-5
-captured_at: '2026-12-21T07:33:13.116Z'
+captured_at: '2026-12-21T10:04:38.427Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-netbox-5-2dc4e3d7027d6b44734d9dfb7d372736.pdf" target="_blank" rel="noopener">PDF file</a>.

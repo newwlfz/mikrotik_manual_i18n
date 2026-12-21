@@ -4,25 +4,25 @@
   "local_path": "system-information-and-utilities/partitions.md",
   "source_url": "https://manual.mikrotik.com/docs/system-information-and-utilities/partitions.md",
   "html_url": "https://manual.mikrotik.com/docs/system-information-and-utilities/partitions",
-  "md_sha256": "3e3e3d3ac91985d3614ed10fffd3e4bd6b5554c01b8a740bdc38bc9c4137a05f",
-  "html_sha256": "301551002934dcfc395fd046b01e0a09d9a3d44eae1aded0db294a56bc4f7122",
+  "md_sha256": "a1ae09e3c69fe19d9148529aaddefa9dc02275d350dfaab47d1d8d29ee3213db",
+  "html_sha256": "8742ce8a3f3779c56298d15a3c4c335682c0938a7feadad39c1fa2a3921d8871",
   "body": {
     "html": {
-      "lists": 5,
-      "listItems": 11,
+      "lists": 6,
+      "listItems": 16,
       "br": 0,
       "details": 0,
-      "tables": 3,
+      "tables": 0,
       "sup": 0,
-      "code": 4,
+      "code": 24,
       "wideTables": 0
     },
     "md": {
-      "lists": 11,
-      "listItems": 11,
+      "lists": 16,
+      "listItems": 16,
       "br": 0,
       "details": 0,
-      "tables": 3,
+      "tables": 0,
       "sup": 0,
       "code": 0,
       "wideTables": 0
@@ -37,40 +37,18 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        16,
+        11
+      ],
+      "tables": [
+        0,
+        3
+      ]
+    }
   },
   "kind": "page",
-  "tables": [
-    {
-      "index": 0,
-      "rows": 6,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": []
-    },
-    {
-      "index": 1,
-      "rows": 3,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": [
-        {
-          "row": 2,
-          "col": 1,
-          "html": "What to do if an active partition fails to boot:<ul><li><strong>etherboot</strong> - switch to etherboot</li><li><strong>next</strong> - try next partition</li><li>fallback to the specified partition</li></ul>"
-        }
-      ]
-    },
-    {
-      "index": 2,
-      "rows": 5,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": []
-    }
-  ],
+  "tables": [],
   "unaligned": []
 }

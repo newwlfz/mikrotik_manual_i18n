@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/system/routerboard"
 title: "routerboard"
 source: https://manual.mikrotik.com/docs/cli-reference/system/routerboard
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -17,7 +17,7 @@ This menu allows you to view basic hardware and firmware information on RouterBO
 <ArgTableRow arg="routerboard" typ="bool">Indicates whether the device is a RouterBOARD unit.</ArgTableRow>
 <ArgTableRow arg="board-name" typ="string">The product name of the device, for example `hAP ac^3`.</ArgTableRow>
 <ArgTableRow arg="model" typ="string">The RouterBOARD model number.</ArgTableRow>
-<ArgTableRow arg="revision" typ="string"></ArgTableRow>
+<ArgTableRow arg="revision" typ="string">Hardware revision of the board, for example `r2`. Shown only on boards that have a revision.</ArgTableRow>
 <ArgTableRow arg="serial-number" typ="string">The unique serial number of the device.</ArgTableRow>
 <ArgTableRow arg="firmware-type" typ="string">The type of bootloader firmware used by the device.</ArgTableRow>
 <ArgTableRow arg="minimum-firmware" typ="string">The firmware version installed at the factory.</ArgTableRow>

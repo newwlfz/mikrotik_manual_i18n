@@ -4,8 +4,8 @@
   "local_path": "cli-reference/partitions/activate.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/partitions/activate.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/partitions/activate",
-  "md_sha256": "d4259e383ff40c38f239a30d1f322b3a3b449974e939dd2040cd7262ecfe8bfc",
-  "html_sha256": "8ff46d0d90fc769a8c13b3f79e26b00ec1c248febcab5ba9585766a70dbf837d",
+  "md_sha256": "47cde6d7516ab5e6547a8502a2b39fbd69685a9d2b8a5f8c0bdb5d339e21f721",
+  "html_sha256": "73fd4cb0c789f2e29b7c6925023608926f17dd3d8ef828aa1306b3be16c4b844",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 0,
+      "code": 1,
       "wideTables": 0
     },
     "md": {

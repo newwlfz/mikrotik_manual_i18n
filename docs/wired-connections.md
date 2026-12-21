@@ -7,7 +7,7 @@ tags:
   - 'wired-connections'
   - 'interface'
 source: https://manual.mikrotik.com/docs/wired-connections
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 Wired connection documentation covers Ethernet, PWR-Line, and MikroTik wired interface compatibility. Use this section to configure and troubleshoot physical wired connectivity.

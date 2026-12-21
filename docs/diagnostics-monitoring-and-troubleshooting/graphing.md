@@ -8,7 +8,7 @@ tags:
   - 'monitoring'
   - 'resource-usage'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/graphing
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 Graphing records how the router is used over time and draws graphs of it:

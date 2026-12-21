@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/ethernet/switch/rule.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/rule.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/rule",
-  "md_sha256": "cffd3fffecd9b09b2f6d2a13dfcbb8f1fd8b8de174acd2ec09890fff1a20c5eb",
-  "html_sha256": "dedaa12455bc840e3351732469f7f84dbcbc7932ada0967f42a2a64c13fa2c1e",
+  "md_sha256": "539c9e4ff959fcf07f23c108a7eb445fd505840ddf6cde4f3e98a6cce172222e",
+  "html_sha256": "a40ad6053e77ed9e36e63b1cf98ffebb8c7a6dbab1f617dbc7b9450545c440cb",
   "body": {
     "html": {
       "lists": 0,
@@ -18,8 +18,8 @@
       "wideTables": 0
     },
     "md": {
-      "lists": 4,
-      "listItems": 4,
+      "lists": 3,
+      "listItems": 3,
       "br": 0,
       "details": 0,
       "tables": 0,

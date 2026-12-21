@@ -9,7 +9,7 @@ tags:
   - 'igmp'
   - 'security-settings'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/troubleshooting
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 ## IPv6 does not work through a Linux bridge

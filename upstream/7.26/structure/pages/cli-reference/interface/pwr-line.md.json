@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/pwr-line.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/pwr-line.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/pwr-line",
-  "md_sha256": "ede9383bf6f3dd581b06c5dfccea536ada4e148c5201544d81d4cd4036564716",
-  "html_sha256": "53c6c122e70b3d2d6d319fc65d3f0eff3757f08c28b8a6297fc13efa72553338",
+  "md_sha256": "153cd4f402c306aa9889fd8473f1bb5bed5e4592628f184658a62a1498919f54",
+  "html_sha256": "cc7a3551acdaf23191366071d84632322279568bc60ba83cf87ec06d8a88dcac",
   "body": {
     "html": {
       "lists": 0,
@@ -18,8 +18,8 @@
       "wideTables": 0
     },
     "md": {
-      "lists": 0,
-      "listItems": 0,
+      "lists": 3,
+      "listItems": 3,
       "br": 0,
       "details": 0,
       "tables": 0,

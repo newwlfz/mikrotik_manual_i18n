@@ -218,16 +218,12 @@
     ],
     "bridging-and-switching": [
       {
-        "href": "/docs/cli-reference/interface/bridge/port/",
-        "command": "/interface/bridge/port"
-      },
-      {
         "href": "/docs/cli-reference/interface/bridge/",
         "command": "/interface/bridge"
       },
       {
-        "href": "/docs/cli-reference/interface/bridge/filter/",
-        "command": "/interface/bridge/filter"
+        "href": "/docs/cli-reference/interface/bridge/port/",
+        "command": "/interface/bridge/port"
       },
       {
         "href": "/docs/cli-reference/interface/bridge/settings/",
@@ -248,6 +244,10 @@
       {
         "href": "/docs/cli-reference/interface/bridge/vlan/mvrp/",
         "command": "/interface/bridge/vlan/mvrp"
+      },
+      {
+        "href": "/docs/cli-reference/interface/bridge/filter/",
+        "command": "/interface/bridge/filter"
       },
       {
         "href": "/docs/cli-reference/interface/bridge/nat/",
@@ -436,12 +436,16 @@
     ],
     "bridging-and-switching/user-guides/basic-vlan-switching": [
       {
-        "href": "/docs/cli-reference/interface/ethernet/switch/",
-        "command": "/interface/ethernet/switch"
-      },
-      {
         "href": "/docs/cli-reference/interface/bridge/",
         "command": "/interface/bridge"
+      },
+      {
+        "href": "/docs/cli-reference/interface/bridge/vlan/",
+        "command": "/interface/bridge/vlan"
+      },
+      {
+        "href": "/docs/cli-reference/interface/ethernet/switch/",
+        "command": "/interface/ethernet/switch"
       }
     ],
     "bridging-and-switching/user-guides/bridge-igmp-mld-snooping": [
@@ -504,6 +508,10 @@
     ],
     "bridging-and-switching/user-guides/layer2-misconfiguration": [
       {
+        "href": "/docs/cli-reference/interface/",
+        "command": "/interface"
+      },
+      {
         "href": "/docs/cli-reference/interface/bridge/",
         "command": "/interface/bridge"
       },
@@ -512,40 +520,36 @@
         "command": "/interface/bridge/port"
       },
       {
-        "href": "/docs/cli-reference/tool/sniffer/",
-        "command": "/tool/sniffer"
-      },
-      {
-        "href": "/docs/cli-reference/interface/ethernet/switch/rule/",
-        "command": "/interface/ethernet/switch/rule"
-      },
-      {
-        "href": "/docs/cli-reference/interface/bonding/",
-        "command": "/interface/bonding"
+        "href": "/docs/cli-reference/interface/bridge/vlan/",
+        "command": "/interface/bridge/vlan"
       },
       {
         "href": "/docs/cli-reference/interface/vlan/",
         "command": "/interface/vlan"
       },
       {
-        "href": "/docs/cli-reference/ip/dhcp-server/",
-        "command": "/ip/dhcp-server"
+        "href": "/docs/cli-reference/interface/bonding/",
+        "command": "/interface/bonding"
       },
       {
-        "href": "/docs/cli-reference/interface/bridge/vlan/",
-        "command": "/interface/bridge/vlan"
+        "href": "/docs/cli-reference/interface/ethernet/",
+        "command": "/interface/ethernet"
       },
       {
         "href": "/docs/cli-reference/interface/ethernet/switch/",
         "command": "/interface/ethernet/switch"
       },
       {
-        "href": "/docs/cli-reference/interface/",
-        "command": "/interface"
+        "href": "/docs/cli-reference/interface/ethernet/switch/rule/",
+        "command": "/interface/ethernet/switch/rule"
       },
       {
-        "href": "/docs/cli-reference/interface/ethernet/",
-        "command": "/interface/ethernet"
+        "href": "/docs/cli-reference/ip/dhcp-server/",
+        "command": "/ip/dhcp-server"
+      },
+      {
+        "href": "/docs/cli-reference/tool/sniffer/",
+        "command": "/tool/sniffer"
       },
       {
         "href": "/docs/cli-reference/tool/bandwidth-test/",
@@ -554,12 +558,28 @@
     ],
     "bridging-and-switching/user-guides/loop-protect": [
       {
-        "href": "/docs/cli-reference/interface/bridge/port/",
-        "command": "/interface/bridge/port"
-      },
-      {
         "href": "/docs/cli-reference/interface/ethernet/",
         "command": "/interface/ethernet"
+      },
+      {
+        "href": "/docs/cli-reference/interface/vlan/",
+        "command": "/interface/vlan"
+      },
+      {
+        "href": "/docs/cli-reference/interface/eoip/",
+        "command": "/interface/eoip"
+      },
+      {
+        "href": "/docs/cli-reference/interface/eoipv6/",
+        "command": "/interface/eoipv6"
+      },
+      {
+        "href": "/docs/cli-reference/interface/vxlan/",
+        "command": "/interface/vxlan"
+      },
+      {
+        "href": "/docs/cli-reference/interface/macvlan/",
+        "command": "/interface/macvlan"
       }
     ],
     "bridging-and-switching/user-guides/nvidia-dgx-spark": [
@@ -590,39 +610,39 @@
     ],
     "bridging-and-switching/user-guides/spanning-tree-protocol": [
       {
+        "href": "/docs/cli-reference/interface/bridge/",
+        "command": "/interface/bridge"
+      },
+      {
         "href": "/docs/cli-reference/interface/bridge/monitor/",
         "command": "/interface/bridge/monitor"
+      },
+      {
+        "href": "/docs/cli-reference/interface/bridge/port/",
+        "command": "/interface/bridge/port"
       },
       {
         "href": "/docs/cli-reference/interface/bridge/port/monitor/",
         "command": "/interface/bridge/port/monitor"
       },
       {
-        "href": "/docs/cli-reference/interface/bridge/port/",
-        "command": "/interface/bridge/port"
+        "href": "/docs/cli-reference/interface/bridge/msti/",
+        "command": "/interface/bridge/msti"
       },
       {
-        "href": "/docs/cli-reference/interface/bridge/",
-        "command": "/interface/bridge"
+        "href": "/docs/cli-reference/interface/bridge/msti/monitor/",
+        "command": "/interface/bridge/msti/monitor"
       },
       {
         "href": "/docs/cli-reference/interface/bridge/port/mst-override/",
         "command": "/interface/bridge/port/mst-override"
       },
       {
-        "href": "/docs/cli-reference/interface/bridge/msti/",
-        "command": "/interface/bridge/msti"
+        "href": "/docs/cli-reference/interface/bridge/port/mst-override/monitor/",
+        "command": "/interface/bridge/port/mst-override/monitor"
       }
     ],
     "bridging-and-switching/user-guides/wireless-vlan-trunk": [
-      {
-        "href": "/docs/cli-reference/interface/wireless/",
-        "command": "/interface/wireless"
-      },
-      {
-        "href": "/docs/cli-reference/interface/bridge/vlan/",
-        "command": "/interface/bridge/vlan"
-      },
       {
         "href": "/docs/cli-reference/interface/bridge/",
         "command": "/interface/bridge"
@@ -630,34 +650,46 @@
       {
         "href": "/docs/cli-reference/interface/bridge/port/",
         "command": "/interface/bridge/port"
-      }
-    ],
-    "bridging-and-switching/user-guides/wmm-and-vlan-priority": [
+      },
       {
-        "href": "/docs/cli-reference/interface/bridge/",
-        "command": "/interface/bridge"
+        "href": "/docs/cli-reference/interface/bridge/vlan/",
+        "command": "/interface/bridge/vlan"
+      },
+      {
+        "href": "/docs/cli-reference/interface/wifi/",
+        "command": "/interface/wifi"
       },
       {
         "href": "/docs/cli-reference/interface/wireless/",
         "command": "/interface/wireless"
+      }
+    ],
+    "bridging-and-switching/user-guides/wmm-and-vlan-priority": [
+      {
+        "href": "/docs/cli-reference/interface/bridge/filter/",
+        "command": "/interface/bridge/filter"
+      },
+      {
+        "href": "/docs/cli-reference/interface/bridge/nat/",
+        "command": "/interface/bridge/nat"
       },
       {
         "href": "/docs/cli-reference/ip/firewall/mangle/",
         "command": "/ip/firewall/mangle"
       },
       {
-        "href": "/docs/cli-reference/interface/bridge/filter/",
-        "command": "/interface/bridge/filter"
+        "href": "/docs/cli-reference/interface/wifi/",
+        "command": "/interface/wifi"
+      },
+      {
+        "href": "/docs/cli-reference/interface/wireless/",
+        "command": "/interface/wireless"
       }
     ],
     "bridging-and-switching/vlan": [
       {
         "href": "/docs/cli-reference/interface/vlan/",
         "command": "/interface/vlan"
-      },
-      {
-        "href": "/docs/cli-reference/interface/bridge/",
-        "command": "/interface/bridge"
       }
     ],
     "bridging-and-switching/vxlan": [
@@ -1818,6 +1850,20 @@
         "command": "/system/leds/settings"
       }
     ],
+    "hardware/mtu-in-routeros": [
+      {
+        "href": "/docs/cli-reference/interface/",
+        "command": "/interface"
+      },
+      {
+        "href": "/docs/cli-reference/interface/ethernet/",
+        "command": "/interface/ethernet"
+      },
+      {
+        "href": "/docs/cli-reference/mpls/interface/",
+        "command": "/mpls/interface"
+      }
+    ],
     "hardware/poe-out": [
       {
         "href": "/docs/cli-reference/interface/ethernet/poe/",
@@ -1832,8 +1878,8 @@
         "command": "/interface/ethernet/poe/monitor"
       },
       {
-        "href": "/docs/cli-reference/system/logging/",
-        "command": "/system/logging"
+        "href": "/docs/cli-reference/interface/ethernet/poe/power-cycle/",
+        "command": "/interface/ethernet/poe/power-cycle"
       }
     ],
     "hardware/ports": [
@@ -1868,10 +1914,20 @@
         "command": "/system/routerboard/wps-button"
       }
     ],
+    "hardware/s-plus-rj10-general-guidance": [
+      {
+        "href": "/docs/cli-reference/interface/ethernet/",
+        "command": "/interface/ethernet"
+      }
+    ],
     "hardware/usb-features": [
       {
         "href": "/docs/cli-reference/system/routerboard/usb/",
         "command": "/system/routerboard/usb"
+      },
+      {
+        "href": "/docs/cli-reference/system/routerboard/usb/power-reset/",
+        "command": "/system/routerboard/usb/power-reset"
       }
     ],
     "high-availability-solutions/bonding": [
@@ -2138,6 +2194,10 @@
       {
         "href": "/docs/cli-reference/iot/mqtt/unsubscribe/",
         "command": "/iot/mqtt/unsubscribe"
+      },
+      {
+        "href": "/docs/cli-reference/iot/mqtt/subscriptions/",
+        "command": "/iot/mqtt/subscriptions"
       }
     ],
     "internet-of-things/mqtt/kaa-iot-setup": [
@@ -3716,6 +3776,14 @@
         "command": "/interface/l2tp-server"
       },
       {
+        "href": "/docs/cli-reference/interface/l2tp-server/server/",
+        "command": "/interface/l2tp-server/server"
+      },
+      {
+        "href": "/docs/cli-reference/ppp/l2tp-secret/",
+        "command": "/ppp/l2tp-secret"
+      },
+      {
         "href": "/docs/cli-reference/interface/pppoe-client/",
         "command": "/interface/pppoe-client"
       },
@@ -3852,6 +3920,14 @@
       {
         "href": "/docs/cli-reference/zerotier/",
         "command": "/zerotier"
+      },
+      {
+        "href": "/docs/cli-reference/zerotier/interface/",
+        "command": "/zerotier/interface"
+      },
+      {
+        "href": "/docs/cli-reference/zerotier/peer/",
+        "command": "/zerotier/peer"
       }
     ],
     "wired-connections/ethernet": [

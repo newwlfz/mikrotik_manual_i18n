@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/lte/run-modem-update"
 sidebar_position: 7
 title: "run-modem-update"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/lte/run-modem-update
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

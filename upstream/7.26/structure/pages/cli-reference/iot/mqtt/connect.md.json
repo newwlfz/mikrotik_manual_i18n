@@ -4,8 +4,8 @@
   "local_path": "cli-reference/iot/mqtt/connect.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/connect.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/connect",
-  "md_sha256": "63864ff308cd15335d0618685af0dfa1cc13cda1cc37336e0c55ef8e2a31db73",
-  "html_sha256": "b37826c688ccaee83c1190f60c47066d22df4f91beca359b78330cd68585791c",
+  "md_sha256": "06c2dd6336549e7be928f2e8dadedb1bcb77d8040b16d4fdd757c0b789cbae5d",
+  "html_sha256": "9da0d01885a2df44342c261a198d70e6d1dd4aafe85722c988a18f9821f5a8c5",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 1,
       "sup": 0,
-      "code": 0,
+      "code": 3,
       "wideTables": 0
     },
     "md": {

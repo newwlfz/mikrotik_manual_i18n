@@ -4,8 +4,8 @@
   "local_path": "cli-reference/system/leds/settings.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/leds/settings.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/system/leds/settings",
-  "md_sha256": "acffb74a4ade0b3d8c62cc1d34659be3137d9ac3dd21ab9c5f390b4f844e3601",
-  "html_sha256": "fa73437a5c3fb889ae7db667ad10f1053e82beb4d3bb171938ffcbe96b582965",
+  "md_sha256": "2943dfaa51f0a16921aa8fe39b71436663514fd0a65b099a2674f6d2921e2c5c",
+  "html_sha256": "7e2255b256b9e2c9673a2eb4bf8ae42ec4fa12fc3e5924d1ee76624d11a8072b",
   "body": {
     "html": {
       "lists": 0,
@@ -18,8 +18,8 @@
       "wideTables": 0
     },
     "md": {
-      "lists": 0,
-      "listItems": 0,
+      "lists": 4,
+      "listItems": 4,
       "br": 0,
       "details": 0,
       "tables": 0,

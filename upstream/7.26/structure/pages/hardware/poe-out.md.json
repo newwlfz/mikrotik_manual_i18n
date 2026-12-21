@@ -4,25 +4,25 @@
   "local_path": "hardware/poe-out.md",
   "source_url": "https://manual.mikrotik.com/docs/hardware/poe-out.md",
   "html_url": "https://manual.mikrotik.com/docs/hardware/poe-out",
-  "md_sha256": "c059c03897f00e32fd20bbb4cafb94d1922de28b5ba9ee714c1d798325869a60",
-  "html_sha256": "f730252a1e9acebcdfd2b870cac02ef2f34b38feb07518167258f3270e50da95",
+  "md_sha256": "5a1ba344066d83284f8b50f291156448de7e64c66a3fe81f8cf805d51ab9551e",
+  "html_sha256": "31442cd5a33632bdcbc2806cd774919e8d2a7b00d45a9b72a87bb1145c08cf2c",
   "body": {
     "html": {
-      "lists": 14,
-      "listItems": 58,
+      "lists": 18,
+      "listItems": 73,
       "br": 0,
       "details": 0,
-      "tables": 11,
+      "tables": 6,
       "sup": 0,
-      "code": 48,
+      "code": 99,
       "wideTables": 1
     },
     "md": {
-      "lists": 58,
-      "listItems": 58,
+      "lists": 73,
+      "listItems": 73,
       "br": 0,
       "details": 0,
-      "tables": 11,
+      "tables": 6,
       "sup": 0,
       "code": 0,
       "wideTables": 1
@@ -37,7 +37,16 @@
       "code": 0,
       "wideTables": 1
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        73,
+        58
+      ],
+      "tables": [
+        6,
+        11
+      ]
+    }
   },
   "kind": "page",
   "tables": [
@@ -51,7 +60,7 @@
     },
     {
       "index": 1,
-      "rows": 5,
+      "rows": 7,
       "cols": 2,
       "official_wide": false,
       "md_wide": false,
@@ -59,7 +68,7 @@
     },
     {
       "index": 2,
-      "rows": 12,
+      "rows": 7,
       "cols": 2,
       "official_wide": false,
       "md_wide": false,
@@ -67,7 +76,7 @@
     },
     {
       "index": 3,
-      "rows": 7,
+      "rows": 6,
       "cols": 2,
       "official_wide": false,
       "md_wide": false,
@@ -75,22 +84,6 @@
     },
     {
       "index": 4,
-      "rows": 7,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": []
-    },
-    {
-      "index": 5,
-      "rows": 5,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": []
-    },
-    {
-      "index": 6,
       "rows": 15,
       "cols": 8,
       "official_wide": true,
@@ -98,53 +91,7 @@
       "cells": []
     },
     {
-      "index": 7,
-      "rows": 9,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": [
-        {
-          "row": 2,
-          "col": 0,
-          "html": "<strong>psuX-max-power</strong><br/><strong>jack-max-power</strong><br/><strong>2pin-max-power</strong>"
-        },
-        {
-          "row": 7,
-          "col": 0,
-          "html": "<strong>psuX-poe-out-max-power</strong><br/><strong>jack-poe-out-max-power</strong><br/><strong>2pin-poe-out-max-power</strong><br/><strong>poe-in-poe-out-max-power</strong>"
-        }
-      ]
-    },
-    {
-      "index": 8,
-      "rows": 6,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": [
-        {
-          "row": 3,
-          "col": 1,
-          "html": "Specifies PoE out state<ul><li>auto-on - the resistance on the port is checked first, and power is applied only if it is in the range from 3kΩ to 26.5kΩ</li><li>forced-on - resistance detection is disabled and power is always provided on pair B (alt)</li><li>off - all detection and power is turned off for this port</li></ul>Additional states on PSEs that support 802.3bt PoE out:<ul><li>forced-on-a - same as forced-on, but power is provided on pair A (main)</li><li>forced-on-bt - same as forced-on, but power is provided on all 4 pairs (available only from the CLI, this state cannot be selected in Winbox/WebFig)</li></ul><strong>Note:</strong> Short-circuit and overload protection is always on, independently of the selected PoE out state."
-        },
-        {
-          "row": 4,
-          "col": 1,
-          "html": "poe-priority specifies the importance of PoE out ports, in cases when a total PoE out limit is reached, the interface with the lowest port priority will be powered off first. Highest priority is 0, the lowest priority is 99. If there are 2 or more ports with the same priority then the port with the smallest port number will have a higher priority. <br/>Every 6 seconds ports will be checked for a possibility to provide PoE out if it was turned off due to port priority."
-        }
-      ]
-    },
-    {
-      "index": 9,
-      "rows": 5,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": []
-    },
-    {
-      "index": 10,
+      "index": 5,
       "rows": 5,
       "cols": 2,
       "official_wide": false,

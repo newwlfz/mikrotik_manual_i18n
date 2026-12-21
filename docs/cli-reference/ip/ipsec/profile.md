@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/ipsec/profile"
 sidebar_position: 8
 title: "profile"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/ipsec/profile
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

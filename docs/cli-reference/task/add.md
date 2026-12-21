@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/task/add"
 sidebar_position: 1
 title: "add"
 source: https://manual.mikrotik.com/docs/cli-reference/task/add
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

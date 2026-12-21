@@ -2,7 +2,7 @@
 title: "CRS520-4XS-16XQ-RM"
 slug: /crs520-4xs-16xq-rm
 source: https://manual.mikrotik.com/hardware/crs520-4xs-16xq-rm
-captured_at: '2026-12-21T07:33:13.116Z'
+captured_at: '2026-12-21T10:04:38.427Z'
 ---
 
 ![CRS520-4XS-16XQ-RM](/img/3c0b35575e792c18.jpg)

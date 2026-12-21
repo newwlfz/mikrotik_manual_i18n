@@ -8,7 +8,7 @@ tags:
   - 'firewall'
   - 'fasttrack'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 Connection tracking records the logical connections that pass through the router or end at it, and relates each packet to its connection. The stateful firewall and NAT are built on it:
@@ -281,6 +281,8 @@ Columns: PROTOCOL, SRC-ADDRESS, SRC-PORT, DST-ADDRESS, DST-PORT, TCP-STATE,
 When the router has FastTracked connections, the filter, mangle and RAW tables show a dynamic rule with the comment "special dummy rule to show fasttrack counters". It is not a rule that processes packets: its counters show how much traffic takes the fast path. The mangle table has one such rule in each of the `prerouting`, `forward` and `postrouting` chains.
 
 The `ipv4-fasttrack-active`, `ipv4-fasttrack-packets` and `ipv4-fasttrack-bytes` values of `/ip/settings` show the same for the whole router.
+
+To check the FastTrack counters of one connection, print it with `print detail` and compare `orig-fasttrack-packets` and `repl-fasttrack-packets` with `orig-packets` and `repl-packets`. Only packets that take the fast path increase the FastTrack counters. A connection entry created from a packet in the reverse direction has its original and reply sides reversed, and its counters start from zero.
 
 ### Prerequisites
 

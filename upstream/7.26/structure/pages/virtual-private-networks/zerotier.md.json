@@ -4,22 +4,22 @@
   "local_path": "virtual-private-networks/zerotier.md",
   "source_url": "https://manual.mikrotik.com/docs/virtual-private-networks/zerotier.md",
   "html_url": "https://manual.mikrotik.com/docs/virtual-private-networks/zerotier",
-  "md_sha256": "2cb9b2da07d890092710f7fdb9dac685ab673966b1d7d2c84c79998ec9c7f1d3",
-  "html_sha256": "c14214371247900a10914c78a0459a1162ca4808db3fa169734602c42c492ecb",
+  "md_sha256": "a0168493b5d8c8f23a7c541e41302bceb883ebd6c7ee603971953c9fc405a443",
+  "html_sha256": "12c035f8caff110a39f34a0b3eb440a5c604c747a2459ae893e7bd720f7f88e3",
   "body": {
     "html": {
-      "lists": 5,
-      "listItems": 25,
-      "br": 2,
+      "lists": 6,
+      "listItems": 21,
+      "br": 0,
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 4,
+      "code": 42,
       "wideTables": 0
     },
     "md": {
-      "lists": 24,
-      "listItems": 24,
+      "lists": 21,
+      "listItems": 21,
       "br": 0,
       "details": 0,
       "tables": 0,
@@ -39,8 +39,12 @@
     },
     "flags": {
       "listItems": [
-        25,
+        21,
         24
+      ],
+      "br": [
+        0,
+        2
       ]
     }
   },

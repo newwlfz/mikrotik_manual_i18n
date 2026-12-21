@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/lte/firmware-upgrade"
 sidebar_position: 5
 title: "firmware-upgrade"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/lte/firmware-upgrade
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

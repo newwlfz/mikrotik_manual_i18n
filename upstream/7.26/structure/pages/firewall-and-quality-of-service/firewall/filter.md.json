@@ -4,8 +4,8 @@
   "local_path": "firewall-and-quality-of-service/firewall/filter.md",
   "source_url": "https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter.md",
   "html_url": "https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter",
-  "md_sha256": "c2a51b642466f9bbb1356828f0ca17d97a4aa38b51a2577a3051366821649a97",
-  "html_sha256": "eab0d1ac272afa1f3da9bdd73724c009a9118f1f189b2c141505d13e5983a222",
+  "md_sha256": "745bb96b2eae68aa9acd91c6375e2d1b9ac5536974c46206e0c1ad57c3b37bee",
+  "html_sha256": "740743b39228c7b1f3aff8a089a9a7f6b2c520e787236a78f4a3d29c9f746310",
   "body": {
     "html": {
       "lists": 8,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 1,
       "sup": 0,
-      "code": 60,
+      "code": 61,
       "wideTables": 0
     },
     "md": {

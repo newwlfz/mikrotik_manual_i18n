@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/ospf/lsa"
 sidebar_position: 5
 title: "lsa"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/ospf/lsa
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

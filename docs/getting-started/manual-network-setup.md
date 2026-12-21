@@ -6,7 +6,7 @@ description: 'Set up the local network of a MikroTik router that has no default 
 tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/getting-started/manual-network-setup
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 Most MikroTik routers ship with a [default configuration](/docs/getting-started/configuration-management/default-configurations) that already has a bridge, a LAN IP address, a DHCP server and a basic firewall. If you keep the default configuration, skip this page.

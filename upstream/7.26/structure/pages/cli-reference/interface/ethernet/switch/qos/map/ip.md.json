@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/ethernet/switch/qos/map/ip.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/map/ip.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/map/ip",
-  "md_sha256": "a161a851e76ebd02ff0363cbe3ce6face6587f61faa86bdf46791e8679acc9bb",
-  "html_sha256": "7a9cbee99ee94f29b25adc51112fb0d21dea97138325b370cb72783a6d32cc3f",
+  "md_sha256": "2b9948f6f522ca632137dd5261483e15e08d1b9ce020f98cf92330645fb0e5f9",
+  "html_sha256": "703946e5a0b26a6b149f4ea507544db7ba32e0b0d63d606927633ec162fe3565",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 2,
       "sup": 0,
-      "code": 0,
+      "code": 2,
       "wideTables": 0
     },
     "md": {

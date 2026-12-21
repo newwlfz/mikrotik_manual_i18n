@@ -4,8 +4,8 @@
   "local_path": "cli-reference/system/routerboard/settings.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/routerboard/settings.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/system/routerboard/settings",
-  "md_sha256": "ae68e4de7cd6cc47786003de76edd7589ba05ddcb69c0d89c4dc23ca5a9c2915",
-  "html_sha256": "d80f4e4734ebd62363f69dc56d9ab827786cf1e57acea243aae47e10b89295c9",
+  "md_sha256": "056fc0b02df0dc5500f9a1fbc8c3ae64263ae56e084a5b6a5c871ccab8c903dc",
+  "html_sha256": "31536c043d014759e32fcb9af6778bfa1928f9af8a9680742d8c0d0fa85fcc98",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 1,
       "sup": 0,
-      "code": 1,
+      "code": 4,
       "wideTables": 0
     },
     "md": {

@@ -4,8 +4,8 @@
   "local_path": "cli-reference/system/routerboard/wps-button.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/routerboard/wps-button.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/system/routerboard/wps-button",
-  "md_sha256": "4436063cfd05b0b1f6889ed6ee18b760258e82c469176263b7337dc5494c25bf",
-  "html_sha256": "69fc03ce392a2042a3c5bc989ded44a3190ebbd564310fc026025764f11adc7f",
+  "md_sha256": "62668b4a671b5235193c063a697eecab146462e1d8cf8c3008953e2caafc8df8",
+  "html_sha256": "688684b27f63e725649493208c43d75b2773c61000df36ed2992c762ca933458",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 1,
       "sup": 0,
-      "code": 0,
+      "code": 1,
       "wideTables": 0
     },
     "md": {

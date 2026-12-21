@@ -4,12 +4,12 @@
   "local_path": "hardware.md",
   "source_url": "https://manual.mikrotik.com/docs/hardware.md",
   "html_url": "https://manual.mikrotik.com/docs/hardware",
-  "md_sha256": "34eba4a2ac60b73ea9b423658c784b1ae0623feffae2c07d001c8bd7c89fb697",
-  "html_sha256": "1e0652748b5bbb9f94e314bd4abc4740be9cdd603f4ee246351cc94abba4b366",
+  "md_sha256": "e4b3606f98cad47f0fe7d36a3032f32fc29118383db6724f1fb8f4f4a2f792f9",
+  "html_sha256": "3d29d2f60462829b544a2ebf6b5116b935a80497209b5237273556b804445c49",
   "body": {
     "html": {
-      "lists": 0,
-      "listItems": 0,
+      "lists": 1,
+      "listItems": 14,
       "br": 0,
       "details": 0,
       "tables": 0,
@@ -18,8 +18,8 @@
       "wideTables": 0
     },
     "md": {
-      "lists": 0,
-      "listItems": 0,
+      "lists": 14,
+      "listItems": 14,
       "br": 0,
       "details": 0,
       "tables": 0,
@@ -37,7 +37,12 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        14,
+        0
+      ]
+    }
   },
   "kind": "page",
   "tables": [],

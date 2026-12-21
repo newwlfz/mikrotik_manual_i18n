@@ -2,7 +2,7 @@
 title: "RB260-series"
 slug: /rb260-series
 source: https://manual.mikrotik.com/hardware/rb260-series
-captured_at: '2026-12-21T07:33:13.116Z'
+captured_at: '2026-12-21T10:04:38.427Z'
 ---
 
 ![RB260-series switch with five Ethernet ports and one SFP port, angled view](/img/fe10609610848792.jpg) ![RB260-series switch, angled view](/img/bef265ac73043df8.webp)

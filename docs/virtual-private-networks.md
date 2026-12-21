@@ -7,7 +7,7 @@ tags:
   - 'ipsec'
   - 'openvpn'
 source: https://manual.mikrotik.com/docs/virtual-private-networks
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 RouterOS has several ways to connect networks and remote users over another network. Some encrypt the traffic and some only carry it, so choose by what you need:

@@ -4,8 +4,8 @@
   "local_path": "cli-reference/port.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/port.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/port",
-  "md_sha256": "0ba34f66970a65ba91f5d53015322fe7f239f2ec9e7063d0505720bd05973480",
-  "html_sha256": "d1b3c7ab83e73b261dfd65e2cf262eed7204e10f0e5d2daf304a25c194ddcffe",
+  "md_sha256": "9e5cbcc70d3703e315b21297941bb22a4c5137bcd3a52473ca0eb3212227adfb",
+  "html_sha256": "516ec7ed6db5649bd9a33f411656e42e0f21377bbee246c97207da1701e84651",
   "body": {
     "html": {
       "lists": 0,
@@ -18,8 +18,8 @@
       "wideTables": 0
     },
     "md": {
-      "lists": 0,
-      "listItems": 0,
+      "lists": 8,
+      "listItems": 8,
       "br": 0,
       "details": 0,
       "tables": 0,

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/console/settings"
 sidebar_position: 2
 title: "settings"
 source: https://manual.mikrotik.com/docs/cli-reference/console/settings
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

@@ -1,6 +1,6 @@
 # vlan
 
-> Matches VLAN priorities (802.1p PCP/DEI fields) to QoS profiles. By default, all values are matched to the default QoS profile.
+> Matches VLAN priorities (802.1p PCP/DEI fields) to QoS profiles. By default, all values are matched to the default QoS profile. A profile with automap=yes adds a dynamic entry (D flag) for its PCP value; a static...
 
 -----------
 
@@ -8,7 +8,7 @@
 **Syscap:** rbswitch and crs_prestera
 **Type:** Directory
 
-Matches VLAN priorities (802.1p PCP/DEI fields) to QoS profiles. By default, all values are matched to the default QoS profile.
+Matches VLAN priorities (802.1p PCP/DEI fields) to QoS profiles. By default, all values are matched to the default QoS profile. A profile with `automap=yes` adds a dynamic entry (`D` flag) for its PCP value; a static entry for the same value replaces it.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default"></ArgTableRow>

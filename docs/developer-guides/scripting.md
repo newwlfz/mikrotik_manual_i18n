@@ -6,7 +6,7 @@ tags:
   - 'scripting'
   - 'management'
 source: https://manual.mikrotik.com/docs/developer-guides/scripting
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 RouterOS includes a powerful scripting language for automating maintenance tasks. You create user-defined scripts and bind them to events.
@@ -443,20 +443,26 @@ add name=myLeaseScript policy=\
 /ip dhcp-server set myServer lease-script=myLeaseScript
 ```
 
-Except for built-in RouterOS variables, declare every variable with the `local` or `global` keyword before you assign a value to it. Assigning a value to an undeclared variable is a syntax error. For example:
+Except for built-in RouterOS variables, declare every variable with the `local` or `global` keyword before you assign a value to it. Assigning a value to an undeclared variable is a syntax error. For example, the following script uses `myVar` without declaring it:
 
 ```ros
-# following code is a syntax error, because myVar is used without declaration
+# syntax error: myVar is used without declaration
 :set myVar "my value";
 :put $myVar
 ```
 
-Correct code:
+Correct script code:
 
 ```ros
 :local myVar;
 :set myVar "my value";
 :put $myVar;
+```
+
+In the interactive CLI, each line is a separate [local scope](/docs/developer-guides/scripting#local-scope), so enter these commands on one line or enclose them in a block:
+
+```ros
+{ :local myVar; :set myVar "my value"; :put $myVar; }
 ```
 
 Valid characters in variable names are letters and digits. If a variable name contains any character other than letters or digits (including operators), enclose it in double quotes (`""`). Example:

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/swos/save-config"
 sidebar_position: 4
 title: "save-config"
 source: https://manual.mikrotik.com/docs/cli-reference/system/swos/save-config
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

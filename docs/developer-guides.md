@@ -7,7 +7,7 @@ tags:
   - 'scripting'
   - 'rest-api'
 source: https://manual.mikrotik.com/docs/developer-guides
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 This section covers RouterOS automation and integration interfaces — the API, scripting, and the REST API. Use it when building tools, scripts, or applications that interact with RouterOS. The API and the REST API let external tools talk to the router over the network; scripting runs on the router itself.

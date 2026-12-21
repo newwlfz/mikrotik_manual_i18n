@@ -4,8 +4,8 @@
   "local_path": "high-availability-solutions/multi-chassis-link-aggregation-group.md",
   "source_url": "https://manual.mikrotik.com/docs/high-availability-solutions/multi-chassis-link-aggregation-group.md",
   "html_url": "https://manual.mikrotik.com/docs/high-availability-solutions/multi-chassis-link-aggregation-group",
-  "md_sha256": "62f6ae0b35f6296b7015b90f38ee35cf5c564c44442c729614b5dd09c2f34a5b",
-  "html_sha256": "7666ef54ec68331a14440764fe265661f2e83f3ffd0887453837a99d4fd24cfe",
+  "md_sha256": "efbb33e21e7f3a424886e5be9ba82e2c92ce243b59d75dd1c35384e974ac75b9",
+  "html_sha256": "7fe6e1767a966c88836a4b91599736214b82f86d20ab22b52032b07485b65b2c",
   "body": {
     "html": {
       "lists": 1,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 47,
+      "code": 56,
       "wideTables": 0
     },
     "md": {

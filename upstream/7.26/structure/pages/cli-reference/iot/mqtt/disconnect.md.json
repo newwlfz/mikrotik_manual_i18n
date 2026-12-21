@@ -4,8 +4,8 @@
   "local_path": "cli-reference/iot/mqtt/disconnect.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/disconnect.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/disconnect",
-  "md_sha256": "a1fc88bbfed8a179b2303e476979fe22bfe8572b96654de38d69db628c47f537",
-  "html_sha256": "a089a8f5470e44a2764a82fb37676f0ece512cb7c78c83f4a49c76d71842e4ba",
+  "md_sha256": "7baa85d7391f4f930a8b5df6398013bf6a6f12ec5601a4a4d97f7c6b568d0151",
+  "html_sha256": "8feb9637bc91b0d922291036020f3774bd0f17fe3a28d9735cc0f4f51585c80f",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 1,
       "sup": 0,
-      "code": 0,
+      "code": 2,
       "wideTables": 0
     },
     "md": {

@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/bridge/calea.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/bridge/calea.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/bridge/calea",
-  "md_sha256": "8c3129a9fed75ed8585939720ed4fc533f06d9f0842187fdb7b968e3b3a0bbec",
-  "html_sha256": "feddcda8d786abebcc1d7fb5c54987ccea84a5d432f8b49e5e40e5719af3abc5",
+  "md_sha256": "33662cbefb551e1c284d9c92a9f600f6a05d3cad73e94cca91a08cf344a234cc",
+  "html_sha256": "d06a2ad67078f2d45f772cb8e626e5bdc06379439c8bdbaebbc35c596c835468",
   "body": {
     "html": {
       "lists": 0,
@@ -18,8 +18,8 @@
       "wideTables": 0
     },
     "md": {
-      "lists": 0,
-      "listItems": 0,
+      "lists": 83,
+      "listItems": 83,
       "br": 0,
       "details": 0,
       "tables": 0,

@@ -11,7 +11,7 @@ tags:
   - 'acme'
   - 'scep'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/certificates
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 RouterOS keeps certificates and their private keys in the `/certificate` menu. Services such as WebFig over HTTPS, the API, VPN servers and clients, CAPsMAN, RADIUS and Fetch refer to a certificate by its name, and verify the certificates of other devices against the authorities this menu trusts.

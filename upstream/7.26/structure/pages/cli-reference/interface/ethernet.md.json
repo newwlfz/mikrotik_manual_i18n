@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/ethernet.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet",
-  "md_sha256": "632063464cbc0aac90639f579516b52e6a53d2c88ca3c8bcf91c558dca9ba701",
-  "html_sha256": "ae657d34a081559583dcc2833483a2371117724d8de5e80061c5cbdfd740b29e",
+  "md_sha256": "550e682a9306c80528f90669bd797a42ec0c6b6f68e69d6fee29b1d532a6771c",
+  "html_sha256": "ed03749de09357618adc5d7344d49121adf006c9620fce9664e9da874271205a",
   "body": {
     "html": {
       "lists": 0,
@@ -18,8 +18,8 @@
       "wideTables": 0
     },
     "md": {
-      "lists": 4,
-      "listItems": 4,
+      "lists": 26,
+      "listItems": 26,
       "br": 0,
       "details": 0,
       "tables": 0,

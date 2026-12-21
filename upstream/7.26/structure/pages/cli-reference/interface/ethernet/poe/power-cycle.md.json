@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/ethernet/poe/power-cycle.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/poe/power-cycle.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/poe/power-cycle",
-  "md_sha256": "252d274bfe85bb10d5236ff9ea97d95e16d18889eb7105a74cb04ed3b8bb89dc",
-  "html_sha256": "f5254a27740831b37a5eb5d37e84b5b1fdcecdca8bda850b0554d9d4bf97f1bc",
+  "md_sha256": "93b1d070707df2752da5479aee37626d9fb605ea190b36fc90b1c6d092ed2364",
+  "html_sha256": "c98e7088ee6cbcee52a24ce63e424254f087874814e3b7bb922ba22eb0748148",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 1,
       "sup": 0,
-      "code": 0,
+      "code": 3,
       "wideTables": 0
     },
     "md": {

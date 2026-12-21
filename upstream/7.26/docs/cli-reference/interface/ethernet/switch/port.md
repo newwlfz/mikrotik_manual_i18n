@@ -1,6 +1,6 @@
 # port
 
-> RouterOS directory reference for /interface/ethernet/switch/port.
+> The ports of the switch chips. Which properties a port has depends on the switch chip model, see Switch chip features and Marvell Prestera switch chip features.
 
 -----------
 
@@ -356,30 +356,43 @@ Enables or disables PCP propagation for initial PCP assignment on ingress.
 **Syscap:** rbswitch
 **Type:** Directory
 
+The ports of the switch chips. Which properties a port has depends on the switch chip model, see [Switch chip features](./docs/bridging-and-switching/switch-chip-features/) and [Marvell Prestera switch chip features](./docs/bridging-and-switching/marvell-prestera-switch-chip-features/).
+
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="R" typ="running"></ArgTableRow>
+<ArgTableRow arg="R" typ="running">Running: the port has a link.</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="vlan-mode" typ="enum (disabled | fallback | check | secure) { disabled:0, fallback:1, check:2, secure:3 }" syscap="oldswitch">Changes the VLAN lookup mechanism against the VLAN Table for ingress traffic. `disabled` - disables checking against the VLAN Table completely, no traffic is dropped. `fallback` - checks tagged traffic against the VLAN Table, forwards all untagged traffic. `check` - checks tagged traffic, drops all untagged traffic. `secure` - checks tagged traffic, drops all untagged traffic, both ingress and egress ports must be found in the VLAN Table otherwise traffic is dropped.</ArgTableRow>
-<ArgTableRow arg="vlan-header" typ="enum (leave-as-is | always-strip | add-if-missing) { leave-as-is:0, always-strip:1, add-if-missing:2 }" syscap="oldswitch">Sets the action performed on the port for egress traffic. `add-if-missing` - adds a VLAN tag using `default-vlan-id` from the ingress port, used for trunk ports. `always-strip` - removes a VLAN tag, used for access ports. `leave-as-is` - does not add or remove a VLAN tag, used for hybrid ports.</ArgTableRow>
-<ArgTableRow arg="default-vlan-id" typ="num" syscap="oldswitch">Adds a VLAN tag with the specified VLAN ID on all untagged ingress traffic on a port. Should be used with `vlan-header=always-strip` to configure the port as an access port. For hybrid ports `default-vlan-id` is used to tag untagged traffic. If two ports have the same `default-vlan-id`, the VLAN tag is not added since the switch chip assumes traffic is being forwarded between access ports.</ArgTableRow>
-<ArgTableRow arg="mirror-ingress" typ="bool" syscap="switch-mirror-prestera">Whether to send ingress packet copy to the `mirror-target` port.</ArgTableRow>
-<ArgTableRow arg="mirror-egress" typ="bool" syscap="switch-mirror-prestera">Whether to send egress packet copy to the `mirror-target` port.</ArgTableRow>
-<ArgTableRow arg="mirror-ingress-target" typ="enum (none) { none:0 }" syscap="switch-mv88e6xxx">Selects a single mirroring ingress target port. Mirrored packets from `mirror-ingress` will be sent to the selected port.</ArgTableRow>
-<ArgTableRow arg="ingress-rate" typ="num" syscap="oldswitch">Limits the received (ingress) traffic with packet drops. Everything that exceeds the defined limit will be dropped.</ArgTableRow>
-<ArgTableRow arg="egress-rate" typ="num" syscap="oldswitch">Limits the transmitted (egress) traffic. The shaper tries to queue packets that exceed the limit instead of dropping them.</ArgTableRow>
-<ArgTableRow arg="storm-rate" typ="num" syscap="crs_prestera">Amount of broadcast, unknown multicast and/or unknown unicast traffic limited to a percentage of the link speed.</ArgTableRow>
-<ArgTableRow arg="limit-unknown-unicasts" typ="bool" syscap="crs_prestera">Limit unknown unicast traffic on a switch port.</ArgTableRow>
-<ArgTableRow arg="limit-unknown-multicasts" typ="bool" syscap="crs_prestera">Limit unknown multicast traffic on a switch port.</ArgTableRow>
-<ArgTableRow arg="limit-broadcasts" typ="bool" syscap="crs_prestera">Limit broadcast traffic on a switch port.</ArgTableRow>
-<ArgTableRow arg="l3-hw-offloading" typ="bool" syscap="crs_prestera">Layer 3 Hardware Offloading. Hardware routing via this port. Only disables hardware routing from/to this particular port when set to `no`.</ArgTableRow>
+<ArgTableRow arg="vlan-mode" typ="enum (disabled | fallback | check | secure) { disabled:0, fallback:1, check:2, secure:3 }" syscap="oldswitch">
+Changes the VLAN lookup mechanism against the VLAN table (`/interface/ethernet/switch/vlan`) for ingress traffic. Only on switch chips with a VLAN table in this menu (QCA8337, Atheros8327, Atheros8316, Atheros8227, Atheros7240).
+- `disabled` (default) - Disables checking against the VLAN table completely for ingress traffic. No traffic is dropped when set on the ingress port.
+- `fallback` - Checks tagged traffic against the VLAN table for ingress traffic and forwards all untagged traffic. If ingress traffic is tagged and the egress port is not found in the VLAN table for the appropriate VLAN ID, traffic is dropped. If a VLAN ID is not found in the VLAN table, traffic is forwarded. Used to allow known VLANs only in specific ports.
+- `check` - Checks tagged traffic against the VLAN table for ingress traffic and drops all untagged traffic. If ingress traffic is tagged and the egress port is not found in the VLAN table for the appropriate VLAN ID, traffic is dropped.
+- `secure` - Checks tagged traffic against the VLAN table for ingress traffic and drops all untagged traffic. Both ingress and egress ports must be found in the VLAN table for the appropriate VLAN ID, otherwise traffic is dropped.
+</ArgTableRow>
+<ArgTableRow arg="vlan-header" typ="enum (leave-as-is | always-strip | add-if-missing) { leave-as-is:0, always-strip:1, add-if-missing:2 }" syscap="oldswitch">
+Sets the action performed on the port for egress traffic. Only on switch chips with a VLAN table in this menu.
+- `leave-as-is` (default) - Does not add or remove a VLAN tag on egress traffic. Used for hybrid ports.
+- `always-strip` - Removes a VLAN tag on egress traffic. Used for access ports.
+- `add-if-missing` - Adds a VLAN tag on egress traffic, using `default-vlan-id` from the ingress port. Used for trunk ports.
+</ArgTableRow>
+<ArgTableRow arg="default-vlan-id" typ="num" syscap="oldswitch">Adds a VLAN tag with the specified VLAN ID on all untagged ingress traffic on a port. Use it with `vlan-header=always-strip` to configure the port as an access port. For hybrid ports, `default-vlan-id` is used to tag untagged traffic. If two ports have the same `default-vlan-id`, the VLAN tag is not added, because the switch chip assumes that traffic is forwarded between access ports. Values: `auto` or 0..4095. Default: `auto`.</ArgTableRow>
+<ArgTableRow arg="mirror-ingress" typ="bool" syscap="switch-mirror-prestera">Whether to send a copy of the ingress packets to the mirroring target: `mirror-target` in `/interface/ethernet/switch`, or `mirror-ingress-target` on the 88E6393X, 88E6191X and 88E6190 switch chips. Default: `no`.</ArgTableRow>
+<ArgTableRow arg="mirror-egress" typ="bool" syscap="switch-mirror-prestera">Whether to send a copy of the egress packets to the mirroring target: `mirror-target` in `/interface/ethernet/switch`, or `mirror-egress-target` on the 88E6393X, 88E6191X and 88E6190 switch chips. Default: `no`.</ArgTableRow>
+<ArgTableRow arg="mirror-ingress-target" typ="enum (none) { none:0 }" syscap="switch-mv88e6xxx">Selects a single mirroring ingress target port. Mirrored packets from `mirror-ingress` will be sent to the selected port. Only on the 88E6393X, 88E6191X and 88E6190 switch chips. Default: `none`.</ArgTableRow>
+<ArgTableRow arg="ingress-rate" typ="num" syscap="oldswitch">Limits the received (ingress) traffic on the port, in bits per second (for example `10M`). Traffic that exceeds the limit is dropped, which can make TCP reach less than the set rate. On the QCA8337, Atheros8327, Atheros8316, Atheros8227 and Atheros7240 switch chips, use the `bandwidth` property in `/interface/ethernet` instead.</ArgTableRow>
+<ArgTableRow arg="egress-rate" typ="num" syscap="oldswitch">Limits the transmitted (egress) traffic on the port, in bits per second (for example `5M`). The shaper queues packets that exceed the limit instead of dropping them, and drops packets when the queue is full. On the 98DX224S, 98DX226S, 98DX2528 and 98DX3236 switch chips, the limit does not work correctly on 10 Gbps ports that are linked at 10 Mbps, 100 Mbps, 1 Gbps, 2.5 Gbps or 5 Gbps. On the QCA8337, Atheros8327, Atheros8316, Atheros8227 and Atheros7240 switch chips, use the `bandwidth` property in `/interface/ethernet` instead.</ArgTableRow>
+<ArgTableRow arg="storm-rate" typ="num" syscap="crs_prestera">Traffic storm control: limits the ingress traffic types selected with `limit-broadcasts`, `limit-unknown-multicasts` and `limit-unknown-unicasts` to this percentage of the link speed. For example, `storm-rate=10` on a 1 Gbps link allows 100 Mbps of that traffic. On the 98DX224S, 98DX226S, 98DX2528 and 98DX3236 switch chips, the limit does not work correctly on 10 Gbps ports that are linked at 10 Mbps, 100 Mbps, 1 Gbps, 2.5 Gbps or 5 Gbps. Range: 0..100. Default: `100`.</ArgTableRow>
+<ArgTableRow arg="limit-unknown-unicasts" typ="bool" syscap="crs_prestera">Whether `storm-rate` limits unknown unicast traffic on the port: frames whose destination MAC address has no host entry in the switch. Default: `no`.</ArgTableRow>
+<ArgTableRow arg="limit-unknown-multicasts" typ="bool" syscap="crs_prestera">Whether `storm-rate` limits unknown multicast traffic on the port: multicast frames whose group has no entry in `/interface/bridge/mdb`. The 98DX224S, 98DX226S, 98DX2528 and 98DX3236 switch chips cannot tell unknown multicast from other multicast traffic and limit all multicast traffic. Default: `no`.</ArgTableRow>
+<ArgTableRow arg="limit-broadcasts" typ="bool" syscap="crs_prestera">Whether `storm-rate` limits broadcast traffic on the port. Default: `yes`.</ArgTableRow>
+<ArgTableRow arg="l3-hw-offloading" typ="bool" syscap="crs_prestera">Layer 3 hardware offloading on this port. With `no`, it disables hardware routing from and to this port only; the port can still take part in FastTrack connection offloading. Set it on both the ingress and the egress port: with `no` only on the ingress port, the hardware can still route the packets. See [L3 hardware offloading](./docs/bridging-and-switching/l3-hardware-offloading.md).</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string"></ArgTableRow>
-<ArgTableRow arg="switch" typ="enum"></ArgTableRow>
+<ArgTableRow arg="name" typ="string">Name of the switch port.</ArgTableRow>
+<ArgTableRow arg="switch" typ="enum">Switch chip the port belongs to.</ArgTableRow>
 <ArgTableRow arg="driver-rx-byte" typ="multi { counter: num
  }"></ArgTableRow>
 <ArgTableRow arg="driver-rx-packet" typ="multi { counter: num

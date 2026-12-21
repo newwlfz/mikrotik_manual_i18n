@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/dhcp-server/lease/make-static"
 sidebar_position: 2
 title: "make-static"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/lease/make-static
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

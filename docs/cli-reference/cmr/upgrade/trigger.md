@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/cmr/upgrade/trigger"
 sidebar_position: 3
 title: "trigger"
 source: https://manual.mikrotik.com/docs/cli-reference/cmr/upgrade/trigger
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

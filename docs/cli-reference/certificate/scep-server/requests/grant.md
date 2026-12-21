@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/certificate/scep-server/requests/grant"
 sidebar_position: 1
 title: "grant"
 source: https://manual.mikrotik.com/docs/cli-reference/certificate/scep-server/requests/grant
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

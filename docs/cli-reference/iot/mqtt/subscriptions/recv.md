@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/iot/mqtt/subscriptions/recv"
 title: "recv"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/subscriptions/recv
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -11,9 +11,11 @@ captured_at: '2026-12-18T09:09:40.362Z'
 **Package:** iot
 **Type:** Directory
 
+Messages received on the subscriptions. The list keeps about the last 1024 messages: new messages push out the oldest ones. A message is added even when its `on-message` script does not start.
+
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="broker" typ="enum ()"></ArgTableRow>
-<ArgTableRow arg="topic" typ="string"></ArgTableRow>
-<ArgTableRow arg="data" typ="string"></ArgTableRow>
-<ArgTableRow arg="time" typ="date"></ArgTableRow>
+<ArgTableRow arg="broker" typ="enum ()">Broker the message came from.</ArgTableRow>
+<ArgTableRow arg="topic" typ="string">Topic the message was published to.</ArgTableRow>
+<ArgTableRow arg="data" typ="string">The message.</ArgTableRow>
+<ArgTableRow arg="time" typ="date">When the router received the message.</ArgTableRow>
 </ArgTable>

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/reverse-proxy"
 sidebar_position: 18
 title: "reverse-proxy"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/reverse-proxy
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

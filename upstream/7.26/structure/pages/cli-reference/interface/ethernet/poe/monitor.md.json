@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/ethernet/poe/monitor.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/poe/monitor.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/poe/monitor",
-  "md_sha256": "2ac8307c58db9e501dff832f1208a276c12a56a3402e90b8554f68ec6e86d6e9",
-  "html_sha256": "bc8c8873544aa0a7b3b890f9a9004f756866ee636029defac5be4757812e40fb",
+  "md_sha256": "bdf400254605622375431494e3ff126df1a637e7951a7c5454dbaf0a3fb2d119",
+  "html_sha256": "9648fe241f04a9f4c7978887d64a65f3290dcbb24a08eb8c516482da124e7449",
   "body": {
     "html": {
       "lists": 0,
@@ -14,12 +14,12 @@
       "details": 0,
       "tables": 1,
       "sup": 0,
-      "code": 0,
+      "code": 1,
       "wideTables": 0
     },
     "md": {
-      "lists": 0,
-      "listItems": 0,
+      "lists": 3,
+      "listItems": 3,
       "br": 0,
       "details": 0,
       "tables": 0,

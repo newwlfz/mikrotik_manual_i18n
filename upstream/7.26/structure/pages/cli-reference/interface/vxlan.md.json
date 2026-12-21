@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/vxlan.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/vxlan.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/vxlan",
-  "md_sha256": "4e90cb9597a8114f2d17c5d18aaed872ec6ed8c90dcc63a26c493d32ee161cde",
-  "html_sha256": "b3f4ba0689a48602901e2c086c383864457549c5f51efb25d48f3fbc52ec9dfb",
+  "md_sha256": "df3dbdd4d1a7528b94499f116a88dbbea2671dc3785bc6f43b81f09b7db6bcf7",
+  "html_sha256": "32ef77150b252e981dd73421b8dfa24809310f3587a859ba85c555c0656157b3",
   "body": {
     "html": {
       "lists": 0,
@@ -18,8 +18,8 @@
       "wideTables": 0
     },
     "md": {
-      "lists": 25,
-      "listItems": 25,
+      "lists": 22,
+      "listItems": 22,
       "br": 0,
       "details": 0,
       "tables": 0,
