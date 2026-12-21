@@ -19,7 +19,6 @@ import {
   isNotationEcho,
   isNotationOnly,
   isNotationToken,
-  isParameterTable,
   isScriptLikeBlock,
   isTranslatableProse,
   naturalLanguageWords,
@@ -195,23 +194,6 @@ test('a header that already carries target text is judged by balance', () => {
     tableRowIsEnglish('| 说明 | This is a long English explanation of the option |', {header: true}),
     true,
   );
-});
-
-test('a parameter table stays one after its description column is translated', () => {
-  const table = [
-    '| Property | Description |',
-    '| :-- | :-- |',
-    '| **channel** (*list*; Default: ) | 从 Channel 名称中获取的用户自定义列表 |',
-    '| **comment** (*string*; Default: ) | 配置模板的简短描述 |',
-  ].join('\n');
-  assert.equal(isParameterTable(table), true);
-  assert.deepEqual(tableRowsUntranslated(table), []);
-  // An untranslated English description still rejects the exemption.
-  const withEnglish = table.replace(
-    '配置模板的简短描述',
-    'A short description of the configuration template',
-  );
-  assert.equal(isParameterTable(withEnglish), false);
 });
 
 test('a heading that is only inline code is technical', () => {

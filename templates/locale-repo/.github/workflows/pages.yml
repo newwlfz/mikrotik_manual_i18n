@@ -469,6 +469,14 @@ jobs:
           set -euo pipefail
           npm run translate:labels
           npm run translate:cli-headers
+          # A table whose body is translated but whose header row is English
+          # cannot be finished by the model (it reads the label row as a
+          # parameter row and answers with the input); the reviewed label map
+          # in config/table-headers.yml is deterministic.
+          npm run translate:table-headers
+          # The batch translates block text but never re-stamps heading ids;
+          # an overlay that gained or lost a heading leaves stale anchors.
+          npm run translate:anchors
           # Deterministic post-passes the batch does not run. The Newsletter
           # titles have one canonical wording per locale and it must win over a
           # stale title memory; the sidebar catalogue carries the reviewed

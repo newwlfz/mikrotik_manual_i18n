@@ -1712,14 +1712,6 @@ export function isParameterTable(text, {names = []} = {}) {
     .filter(Boolean);
   if (lines.length < 2) return false;
   if (!lines.every((line) => line.startsWith('|'))) return false;
-  // A parameter signature in the key column (`**name** (*type*; Default: )`)
-  // is what makes a table a parameter table rather than a prose table whose
-  // header happens to be English. Without it, a translated description cell is
-  // judged as before, so an ordinary table with a translated body still keeps
-  // its English header pending.
-  const parameterShape = lines.some(
-    (line) => /\*\*[^*]+\*\*\s*\(/.test(line) || /\bDefault\s*:/.test(line),
-  );
   let cells = 0;
   let notationCells = 0;
   for (const line of lines) {
@@ -1756,20 +1748,7 @@ export function isParameterTable(text, {names = []} = {}) {
         if (hadMarkup) notationCells += 1;
         continue;
       }
-      // A cell that already carries target-language text is not English left
-      // to translate. It used to count against the notation ratio, so a
-      // parameter table whose description column had been translated stopped
-      // being a parameter table and its English header was retried forever.
-      // The English still has to be a small remainder of the cell (the same
-      // balance rule `tableRowIsEnglish` uses); a cell where English dominates
-      // is real debt and rejects the table.
       const words = naturalLanguageWords(value);
-      const language = cellLanguage(value, names);
-      if (parameterShape && language.cjk > 0) {
-        if (language.lower >= 2 && language.lower * 1.5 >= language.cjk) return false;
-        notationCells += 1;
-        continue;
-      }
       if (words.length >= 3) return false;
       if (/[.!?](?:\s|$)/.test(value)) return false;
       // A short label wrapped in markup (`<code>enabled</code>`) is notation,

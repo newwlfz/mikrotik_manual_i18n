@@ -1,0 +1,22 @@
+# English Markdown table-header labels and their reviewed wording.
+#
+# A table header is prose: `| Profile | profile= | Use |` above already
+# translated rows is a half-translated table no model will finish, because the
+# row-level retry treats a label row like a parameter row and answers with the
+# input. `tools/translate/normalize-table-headers.mjs` rewrites a header cell
+# only when
+#
+#   - the cell is exactly one label below (no markup, no extra words), and
+#   - the body of the same table already carries target-language text.
+#
+# An all-English parameter table is never touched: its header stays English
+# with the rest of the table, which is the documented CLI parameter-table
+# policy. A locale without an entry keeps its current headers.
+schema: 1
+
+headers:
+  zh-Hans:
+    Profile: 配置文件
+    Use: 用途
+    Property: 属性
+    Description: 描述

@@ -36,6 +36,7 @@ import {
   codeParagraphs,
   isTranslatableProse,
   matchesEnglishOnly,
+  mdxTagSequence,
   naturalLanguageWords,
   tableRowsUntranslated,
 } from './blocks.mjs';
@@ -615,6 +616,35 @@ export function overlayInflation(sourceBody, targetBody, options = {}) {
 }
 
 /**
+ * The source block a target JSX block should be compared with.
+ *
+ * The translation planner splits a heading from a paragraph glued to it
+ * (`## page \n**Type:** Directory` becomes two blocks), so every later block
+ * shifts by one and a component row is compared with its neighbour:
+ * `arg="I"` against `arg="X"` is reported as a changed identifier even though
+ * the overlay is a correct translation. Prefer the aligned block when its tag
+ * sequence matches; otherwise look a few blocks around for one with the same
+ * tag sequence (and the same `arg` when the block has one). Falling back to the
+ * aligned block keeps a genuinely broken answer reportable.
+ */
+function jsxSourceBlock(source, index, target) {
+  const tags = mdxTagSequence(target).join('\u0000');
+  const argOf = (text) => /\barg="([^"]*)"/.exec(String(text ?? ''))?.[1] ?? null;
+  const targetArg = argOf(target);
+  const aligned = source[index]?.text ?? '';
+  const same = (text) =>
+    mdxTagSequence(text).join('\u0000') === tags && (targetArg === null || argOf(text) === targetArg);
+  if (same(aligned)) return aligned;
+  for (let distance = 1; distance <= 4; distance++) {
+    for (const at of [index - distance, index + distance]) {
+      const text = source[at]?.text ?? '';
+      if (same(text)) return text;
+    }
+  }
+  return aligned;
+}
+
+/**
  * Split the English-vs-overlay comparison into prose and admonition misses.
  *
  * Both lists are index-aligned with `splitBlocks`, which keeps an admonition as
@@ -683,7 +713,7 @@ export function untranslatedBlocks(sourceBody, targetBody, options = {}) {
     // that stayed English is debt, and so is a changed identifier: both are
     // reported, never silently skipped.
     if (/^\s*</.test(words)) {
-      const sourceBlock = source[i]?.text ?? '';
+      const sourceBlock = jsxSourceBlock(source, i, block);
       const verdict = jsxPropsVerdict(sourceBlock, block);
       for (const miss of verdict.untranslated) {
         prose.push(`JSX ${miss.pointer}: ${miss.source}`.slice(0, 80));

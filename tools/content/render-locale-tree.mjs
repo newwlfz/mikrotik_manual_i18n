@@ -81,6 +81,7 @@ export const INCLUDE_RULES = [
         'config/force-translate.yml',
         'config/known-translations.yml',
         'config/policy-blocks.yml',
+        'config/table-headers.yml',
         'config/technical-headings.yml',
         'config/translation.yml',
       ].includes(rel),

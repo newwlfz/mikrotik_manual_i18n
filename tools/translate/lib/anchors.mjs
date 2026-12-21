@@ -114,21 +114,31 @@ function englishIds(englishBody) {
 function pairHeadings(chinese, english) {
   const pairs = [];
   let cursor = 0;
-  for (const heading of chinese) {
+  for (let position = 0; position < chinese.length; position++) {
+    const heading = chinese[position];
     let found = -1;
     const slug = slugify(heading.text);
-    // Preferred: an exact id or slug match at or after the cursor.
+    // Preferred: an exact id or slug match at or after the cursor. An
+    // explicit id is authoritative and is matched regardless of level: the
+    // overlay may demote an example heading (`#### STP example` for a source
+    // `### STP example`), and requiring the same level left it unpaired.
     for (let index = cursor; index < english.length; index++) {
+      if (heading.id && english[index].id === heading.id) {
+        found = index;
+        break;
+      }
       if (english[index].level !== heading.level) continue;
-      if ((heading.id && english[index].id === heading.id) || english[index].id === slug) {
+      if (english[index].id === slug) {
         found = index;
         break;
       }
     }
-    // Fallback: the first same-level heading after the cursor. Headings the
-    // translation dropped (usually a deeper level) are skipped, so one missing
-    // `###` does not shift every anchor after it.
-    if (found === -1) {
+    // Fallback: the first same-level heading after the cursor, but only when
+    // the remaining lists line up exactly. A heading the translation added
+    // (or one the source dropped) must not consume the English heading that
+    // belongs to the next translated one - that is what shifted every anchor
+    // after an extra `## Attributes` by one.
+    if (found === -1 && english.length - cursor === chinese.length - position) {
       for (let index = cursor; index < english.length; index++) {
         if (english[index].level === heading.level) {
           found = index;

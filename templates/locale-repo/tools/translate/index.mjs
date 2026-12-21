@@ -1490,6 +1490,21 @@ function identityRetryPrompt(locale, block) {
       `attribute, link target and inline code span exactly as written. Output only the table:\n\n${block}`
     );
   }
+  // A JSX element with text content is structure around a sentence: the model
+  // kept the body English because it read the whole line as a component tag.
+  // Name the text to translate and repeat that only the tags/attributes are
+  // structure, so the answer is the complete element with its body rendered.
+  const wrapped = /^(\s*<[A-Za-z][^>]*>)([\s\S]*?)(<\/[A-Za-z][^>]*>\s*)$/.exec(block);
+  const inner = wrapped?.[2]?.trim() ?? '';
+  if (inner && /[A-Za-z]{2,}/.test(inner) && !/</.test(inner)) {
+    return (
+      `Translate the text between the MDX tags in this block into ${targetLanguage(locale)}. ` +
+      'The tags and their attributes are structure: keep every tag, attribute name and identifier ' +
+      'byte for byte. Translate the sentence between the tags (and any natural-language attribute ' +
+      'value); keep inline code spans unchanged. Output only the complete block:\n\n' +
+      block
+    );
+  }
   return (
     `Translate this documentation paragraph into ${targetLanguage(locale)}. ` +
     'Keep only tool names, product names, commands, paths, code and other ' +
@@ -1497,6 +1512,20 @@ function identityRetryPrompt(locale, block) {
     'sentence. Output only the translation:\n\n' +
     block
   );
+}
+
+/**
+ * One JSX element split into its opening tag, body and matching closing tag.
+ *
+ * Only a simple element (`<Tag ...>body</Tag>`, no `>` inside an attribute
+ * value) is returned; anything else is null and keeps the ordinary path.
+ */
+function splitJsxBody(block) {
+  const match = /^(\s*<([A-Za-z][\w.:-]*)\b[^>]*>)([\s\S]*?)(<\/\2\s*>\s*)$/.exec(
+    String(block ?? ''),
+  );
+  if (!match) return null;
+  return {open: match[1], inner: match[3], close: match[4]};
 }
 
 /**
@@ -2414,6 +2443,33 @@ async function processItem(section, item, client0, state, modelMemory, commentMe
             run.countBlocks(1);
           }
           continue;
+        }
+        // A JSX element whose body is one prose sentence is translated by unit.
+        // The block prompt presents the line as a component tag, and the model
+        // keeps the body English even after the identity retry; the sentence
+        // alone is an ordinary paragraph it can translate. The whole element is
+        // assessed again before it is written, so a bad unit answer costs one
+        // request and falls through to the ordinary path.
+        {
+          const wrapped = splitJsxBody(item.blocks[sent]);
+          if (wrapped && isTranslatableProse(wrapped.inner) && !/[<>]/.test(wrapped.inner)) {
+            const translated = await translateUnit(wrapped.inner, client, {locale, file, run});
+            if (translated) {
+              const rebuilt = `${wrapped.open}${translated}${wrapped.close}`;
+              const verdict = assessTranslation({
+                source: item.blocks[sent],
+                output: rebuilt,
+                locale,
+                kind: 'block',
+                section: section.name,
+              });
+              if (verdict.ok) {
+                applyBlock(sent, rebuilt);
+                run.countBlocks(1);
+                continue;
+              }
+            }
+          }
         }
         const start = sent;
         const batch = [];
