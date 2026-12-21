@@ -42,13 +42,31 @@ function mdxPreprocess() {
 }
 
 /**
+ * Compile options that mirror the Docusaurus MDX pipeline.
+ *
+ * Docusaurus enables GitHub-flavoured Markdown, so a pipe table is parsed as a
+ * table before MDX sees it. Compiling without GFM parses the same bytes as one
+ * paragraph and can accept a document the real build rejects (an unclosed
+ * `<kbd>` inside a table cell stayed invisible until the build). `remark-gfm`
+ * is a transitive dependency of the site, so it is loaded when present and the
+ * check degrades to the plain compile when it is not.
+ */
+let mdxOptionsPromise;
+function mdxCompileOptions() {
+  mdxOptionsPromise ??= import('remark-gfm')
+    .then(({default: remarkGfm}) => ({format: 'mdx', remarkPlugins: [remarkGfm]}))
+    .catch(() => ({format: 'mdx'}));
+  return mdxOptionsPromise;
+}
+
+/**
  * Compile one document the way the Docusaurus build parses it: preprocess, then
  * MDX. Throws on real MDX errors.
  */
 export async function compileMdxDocument(text) {
   const {compileSync} = await import('@mdx-js/mdx');
   const preprocess = await mdxPreprocess();
-  compileSync(preprocess(text), {format: 'mdx'});
+  compileSync(preprocess(text), await mdxCompileOptions());
 }
 
 /**
@@ -62,7 +80,7 @@ export async function validateMdxDocument(text) {
   const {compileSync} = await import('@mdx-js/mdx');
   const preprocess = await mdxPreprocess();
   try {
-    compileSync(preprocess(text), {format: 'mdx'});
+    compileSync(preprocess(text), await mdxCompileOptions());
     return {ok: true, reason: null};
   } catch (error) {
     return {ok: false, reason: String(error?.message ?? error).split('\n')[0]};

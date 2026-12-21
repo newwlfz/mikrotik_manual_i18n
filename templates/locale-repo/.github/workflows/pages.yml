@@ -477,6 +477,9 @@ jobs:
           # The batch translates block text but never re-stamps heading ids;
           # an overlay that gained or lost a heading leaves stale anchors.
           npm run translate:anchors
+          # A closing tag the model escaped (`\</kbd\>`) inside a real element
+          # is text to MDX and makes the whole build fail.
+          npm run translate:mdx-escapes
           # Deterministic post-passes the batch does not run. The Newsletter
           # titles have one canonical wording per locale and it must win over a
           # stale title memory; the sidebar catalogue carries the reviewed
