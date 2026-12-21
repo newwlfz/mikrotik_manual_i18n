@@ -1,0 +1,654 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-21T03:45:41.200Z",
+  "thresholds": {
+    "consecutiveStalls": 3,
+    "quarantineFailures": 2,
+    "quarantineActive": 5,
+    "deadAssetWarnDays": 14,
+    "growthPercent": 0.2,
+    "growthMinDelta": 5,
+    "growthAbsoluteDelta": 25
+  },
+  "policy": {
+    "authoritative": "templates/locale-repo/config",
+    "today": "2026-12-21",
+    "files": [
+      {
+        "name": "english-only-blocks.yml",
+        "source": "template",
+        "path": "templates/locale-repo/config/english-only-blocks.yml",
+        "exists": true,
+        "entries": 76,
+        "counts": {
+          "prefixes": 50,
+          "policy-words": 26
+        },
+        "entries_without_documented_reason": [],
+        "parse_error": null
+      },
+      {
+        "name": "technical-headings.yml",
+        "source": "template",
+        "path": "templates/locale-repo/config/technical-headings.yml",
+        "exists": true,
+        "entries": 559,
+        "counts": {
+          "keep_exact": 443,
+          "acronym_patterns": 1,
+          "model_prefixes": 20,
+          "model_patterns": 1,
+          "version_patterns": 5,
+          "must_translate": 89
+        },
+        "entries_without_documented_reason": [],
+        "parse_error": null
+      },
+      {
+        "name": "force-translate.yml",
+        "source": "template",
+        "path": "templates/locale-repo/config/force-translate.yml",
+        "exists": true,
+        "entries": 8,
+        "counts": {
+          "blocks": 8
+        },
+        "entries_without_documented_reason": [
+          {
+            "line": 13,
+            "value": "'IS-IS adjacencies. Read-only.'"
+          },
+          {
+            "line": 14,
+            "value": "'Read-only values:'"
+          },
+          {
+            "line": 15,
+            "value": "'Plain-text password:'"
+          },
+          {
+            "line": 16,
+            "value": "'Available SNMP OIDs:'"
+          },
+          {
+            "line": 17,
+            "value": "'Add \"Payload codec\":'"
+          },
+          {
+            "line": 18,
+            "value": "'RouterOS LPA supports:'"
+          },
+          {
+            "line": 19,
+            "value": "'Read-only properties:'"
+          },
+          {
+            "line": 20,
+            "value": "'On DHCP-Relay:'"
+          }
+        ],
+        "parse_error": null
+      },
+      {
+        "name": "policy-blocks.yml",
+        "source": "template",
+        "path": "templates/locale-repo/config/policy-blocks.yml",
+        "exists": true,
+        "entries": 1,
+        "counts": {
+          "blocks": 1
+        },
+        "entries_without_documented_reason": [],
+        "parse_error": null
+      },
+      {
+        "name": "dead-asset-refs.yml",
+        "source": "template",
+        "path": "templates/locale-repo/config/dead-asset-refs.yml",
+        "exists": true,
+        "entries": 8,
+        "counts": {
+          "entries": 8
+        },
+        "entries_without_documented_reason": [],
+        "parse_error": null
+      },
+      {
+        "name": "known-translations.yml",
+        "source": "template",
+        "path": "templates/locale-repo/config/known-translations.yml",
+        "exists": true,
+        "entries": 0,
+        "counts": {
+          "{{LOCALE}}": 0
+        },
+        "entries_without_documented_reason": [],
+        "parse_error": null
+      },
+      {
+        "name": "translation-exclusions.yml",
+        "source": "template",
+        "path": "templates/locale-repo/config/translation-exclusions.yml",
+        "exists": true,
+        "entries": 1,
+        "counts": {
+          "exclusions": 1
+        },
+        "entries_without_documented_reason": [],
+        "parse_error": null
+      },
+      {
+        "name": "translation-rules.yml",
+        "source": "template",
+        "path": "templates/locale-repo/config/translation-rules.yml",
+        "exists": true,
+        "entries": 23,
+        "counts": {
+          "rules": 23
+        },
+        "entries_without_documented_reason": [],
+        "parse_error": null
+      },
+      {
+        "name": "compliance-headings.yml",
+        "source": "template",
+        "path": "templates/locale-repo/config/compliance-headings.yml",
+        "exists": true,
+        "entries": 16,
+        "counts": {
+          "headings": 16
+        },
+        "entries_without_documented_reason": [],
+        "parse_error": null
+      },
+      {
+        "name": "english-only-blocks.yml",
+        "source": "hub",
+        "path": "config/english-only-blocks.yml",
+        "exists": true,
+        "entries": 75,
+        "counts": {
+          "prefixes": 49,
+          "policy-words": 26
+        },
+        "entries_without_documented_reason": [],
+        "parse_error": null
+      },
+      {
+        "name": "technical-headings.yml",
+        "source": "hub",
+        "path": "config/technical-headings.yml",
+        "exists": false,
+        "entries": 0,
+        "counts": {},
+        "entries_without_documented_reason": [],
+        "parse_error": null
+      },
+      {
+        "name": "force-translate.yml",
+        "source": "hub",
+        "path": "config/force-translate.yml",
+        "exists": false,
+        "entries": 0,
+        "counts": {},
+        "entries_without_documented_reason": [],
+        "parse_error": null
+      },
+      {
+        "name": "policy-blocks.yml",
+        "source": "hub",
+        "path": "config/policy-blocks.yml",
+        "exists": false,
+        "entries": 0,
+        "counts": {},
+        "entries_without_documented_reason": [],
+        "parse_error": null
+      },
+      {
+        "name": "dead-asset-refs.yml",
+        "source": "hub",
+        "path": "config/dead-asset-refs.yml",
+        "exists": true,
+        "entries": 8,
+        "counts": {
+          "entries": 8
+        },
+        "entries_without_documented_reason": [],
+        "parse_error": null
+      },
+      {
+        "name": "known-translations.yml",
+        "source": "hub",
+        "path": "config/known-translations.yml",
+        "exists": true,
+        "entries": 19,
+        "counts": {
+          "zh-Hans": 19
+        },
+        "entries_without_documented_reason": [],
+        "parse_error": null
+      },
+      {
+        "name": "translation-exclusions.yml",
+        "source": "hub",
+        "path": "config/translation-exclusions.yml",
+        "exists": false,
+        "entries": 0,
+        "counts": {},
+        "entries_without_documented_reason": [],
+        "parse_error": null
+      },
+      {
+        "name": "translation-rules.yml",
+        "source": "hub",
+        "path": "config/translation-rules.yml",
+        "exists": true,
+        "entries": 22,
+        "counts": {
+          "rules": 22
+        },
+        "entries_without_documented_reason": [],
+        "parse_error": null
+      },
+      {
+        "name": "compliance-headings.yml",
+        "source": "hub",
+        "path": "config/compliance-headings.yml",
+        "exists": true,
+        "entries": 6,
+        "counts": {
+          "headings": 6
+        },
+        "entries_without_documented_reason": [],
+        "parse_error": null
+      }
+    ],
+    "template_total_entries": 692,
+    "hub_total_entries": 130,
+    "total_entries": 692,
+    "force_translate": {
+      "count": 8,
+      "file": "templates/locale-repo/config/force-translate.yml",
+      "entries": [
+        "IS-IS adjacencies. Read-only.",
+        "Read-only values:",
+        "Plain-text password:",
+        "Available SNMP OIDs:",
+        "Add \"Payload codec\":",
+        "RouterOS LPA supports:",
+        "Read-only properties:",
+        "On DHCP-Relay:"
+      ]
+    },
+    "dead_assets": {
+      "count": 8,
+      "expired": [],
+      "expiring": [
+        {
+          "index": 0,
+          "ref": "/hardware/img/intercell-b38-cfg-example.pdf",
+          "reason": "upstream no longer serves this PDF; link suppressed until the asset is recovered",
+          "until": "2026-12-31",
+          "days_left": 10,
+          "state": "expiring"
+        },
+        {
+          "index": 1,
+          "ref": "/hardware/img/intercell-built-in-epc.pdf",
+          "reason": "upstream no longer serves this PDF; link suppressed until the asset is recovered",
+          "until": "2026-12-31",
+          "days_left": 10,
+          "state": "expiring"
+        },
+        {
+          "index": 2,
+          "ref": "/hardware/img/intercell-cfg-import.pdf",
+          "reason": "upstream no longer serves this PDF; link suppressed until the asset is recovered",
+          "until": "2026-12-31",
+          "days_left": 10,
+          "state": "expiring"
+        },
+        {
+          "index": 3,
+          "ref": "/hardware/img/intercell-dual-carrier-configuration.pdf",
+          "reason": "upstream no longer serves this PDF; link suppressed until the asset is recovered",
+          "until": "2026-12-31",
+          "days_left": 10,
+          "state": "expiring"
+        },
+        {
+          "index": 4,
+          "ref": "/hardware/img/intercell-monitoring.pdf",
+          "reason": "upstream no longer serves this PDF; link suppressed until the asset is recovered",
+          "until": "2026-12-31",
+          "days_left": 10,
+          "state": "expiring"
+        },
+        {
+          "index": 5,
+          "ref": "/hardware/img/intercell-reset-serial-console.pdf",
+          "reason": "upstream no longer serves this PDF; link suppressed until the asset is recovered",
+          "until": "2026-12-31",
+          "days_left": 10,
+          "state": "expiring"
+        },
+        {
+          "index": 6,
+          "ref": "/hardware/img/intercell-upgrade-example.pdf",
+          "reason": "upstream no longer serves this PDF; link suppressed until the asset is recovered",
+          "until": "2026-12-31",
+          "days_left": 10,
+          "state": "expiring"
+        },
+        {
+          "index": 7,
+          "ref": "/hardware/img/rds-tray-sticker-set.pdf",
+          "reason": "upstream no longer serves this PDF; link suppressed until the asset is recovered",
+          "until": "2026-12-31",
+          "days_left": 10,
+          "state": "expiring"
+        }
+      ],
+      "invalid": [],
+      "entries": [
+        {
+          "index": 0,
+          "ref": "/hardware/img/intercell-b38-cfg-example.pdf",
+          "reason": "upstream no longer serves this PDF; link suppressed until the asset is recovered",
+          "until": "2026-12-31",
+          "days_left": 10,
+          "state": "expiring"
+        },
+        {
+          "index": 1,
+          "ref": "/hardware/img/intercell-built-in-epc.pdf",
+          "reason": "upstream no longer serves this PDF; link suppressed until the asset is recovered",
+          "until": "2026-12-31",
+          "days_left": 10,
+          "state": "expiring"
+        },
+        {
+          "index": 2,
+          "ref": "/hardware/img/intercell-cfg-import.pdf",
+          "reason": "upstream no longer serves this PDF; link suppressed until the asset is recovered",
+          "until": "2026-12-31",
+          "days_left": 10,
+          "state": "expiring"
+        },
+        {
+          "index": 3,
+          "ref": "/hardware/img/intercell-dual-carrier-configuration.pdf",
+          "reason": "upstream no longer serves this PDF; link suppressed until the asset is recovered",
+          "until": "2026-12-31",
+          "days_left": 10,
+          "state": "expiring"
+        },
+        {
+          "index": 4,
+          "ref": "/hardware/img/intercell-monitoring.pdf",
+          "reason": "upstream no longer serves this PDF; link suppressed until the asset is recovered",
+          "until": "2026-12-31",
+          "days_left": 10,
+          "state": "expiring"
+        },
+        {
+          "index": 5,
+          "ref": "/hardware/img/intercell-reset-serial-console.pdf",
+          "reason": "upstream no longer serves this PDF; link suppressed until the asset is recovered",
+          "until": "2026-12-31",
+          "days_left": 10,
+          "state": "expiring"
+        },
+        {
+          "index": 6,
+          "ref": "/hardware/img/intercell-upgrade-example.pdf",
+          "reason": "upstream no longer serves this PDF; link suppressed until the asset is recovered",
+          "until": "2026-12-31",
+          "days_left": 10,
+          "state": "expiring"
+        },
+        {
+          "index": 7,
+          "ref": "/hardware/img/rds-tray-sticker-set.pdf",
+          "reason": "upstream no longer serves this PDF; link suppressed until the asset is recovered",
+          "until": "2026-12-31",
+          "days_left": 10,
+          "state": "expiring"
+        }
+      ]
+    },
+    "parse_errors": []
+  },
+  "locales": {
+    "zh-Hans": {
+      "tag": "zh-Hans",
+      "repo": "newwlfz/mikrotik_manual_zh_hans",
+      "files": {
+        "chain": {
+          "path": "state/chain.json",
+          "status": "ok",
+          "http_status": null
+        },
+        "run": {
+          "path": "work/translate/run.json",
+          "status": "ok",
+          "http_status": null
+        },
+        "intentional_english": {
+          "path": "work/translate/intentional-english.json",
+          "status": "ok",
+          "http_status": null
+        },
+        "quarantine": {
+          "path": "work/translate/quarantine.json",
+          "status": "ok",
+          "http_status": null
+        },
+        "keep_english": {
+          "path": "work/translate/keep-english.json",
+          "status": "ok",
+          "http_status": null
+        }
+      },
+      "errors": [],
+      "chain": {
+        "pending": 8,
+        "halted": false,
+        "consecutive_stalls": 2,
+        "consecutive_429": 0,
+        "last_outcome": "no_progress",
+        "next_attempt": "2026-12-21T03:49:51.543Z",
+        "llm_error": null,
+        "preflight_failure": null,
+        "updated_at": "2026-12-21T03:39:51.543Z",
+        "history": [
+          {
+            "at": "2026-12-20T23:16:27.979Z",
+            "pending": 9,
+            "outcome": "no_progress"
+          },
+          {
+            "at": "2026-12-21T00:44:05.379Z",
+            "pending": 9,
+            "outcome": "no_progress"
+          },
+          {
+            "at": "2026-12-21T03:11:18.752Z",
+            "pending": 8,
+            "outcome": "pass"
+          },
+          {
+            "at": "2026-12-21T03:20:31.685Z",
+            "pending": 8,
+            "outcome": "no_progress"
+          },
+          {
+            "at": "2026-12-21T03:39:51.543Z",
+            "pending": 8,
+            "outcome": "no_progress"
+          }
+        ]
+      },
+      "run": {
+        "started_at": "2026-12-21T03:32:39.293Z",
+        "finished_at": "2026-12-21T03:38:10.753Z",
+        "stopped": "done",
+        "limit": null,
+        "budget_minutes": 30,
+        "translated": 0,
+        "llm_translated": 0,
+        "tm_reused": 0,
+        "pending_units": 8,
+        "block_errors": 2,
+        "block_error_reasons": {
+          "echo": 2
+        },
+        "heading_untranslated": 0,
+        "script_warnings": 0,
+        "intentional_english": {
+          "blocks": 1978,
+          "rules": {
+            "heading-exempt": 1945,
+            "policy-satisfied": 10,
+            "tm-identity": 23
+          },
+          "unidentified": 0
+        },
+        "error": null
+      },
+      "intentional_english": {
+        "available": true,
+        "entries": 1978,
+        "by_rule": {
+          "heading-exempt": 1945,
+          "tm-identity": 23,
+          "policy-satisfied": 10
+        },
+        "unidentified": 0,
+        "ledger_errors": 0,
+        "updated_at": null
+      },
+      "quarantine": {
+        "available": true,
+        "active": 23,
+        "failures_ge_2": 8,
+        "max_failures": 4,
+        "by_reason": {
+          "not_translated": 1,
+          "echo": 7,
+          "table-rows-untranslated:1": 15
+        },
+        "fingerprint": "deepseek-v4.1-flash@https://opencode.ai/inference/go/v1/chat/completions|tool:7",
+        "updated_at": "2026-12-21T03:36:15.448Z"
+      },
+      "keep_english": {
+        "available": true,
+        "blocks": 4,
+        "titles": 368,
+        "labels": 0
+      }
+    }
+  },
+  "previous": {
+    "found": false
+  },
+  "growth": {
+    "available": false,
+    "reason": "no previous report",
+    "files": [],
+    "locales": {},
+    "totals": {}
+  },
+  "triggers": [
+    {
+      "id": "quarantine-review",
+      "severity": "high",
+      "message": "zh-Hans: quarantine has 23 entries (>= 5 threshold) and 8 with failures >= 2; these blocks stay English and pending.",
+      "why": "zh-Hans: quarantine has 23 entries (>= 5 threshold) and 8 with failures >= 2; these blocks stay English and pending.",
+      "evidence": {
+        "locale": "zh-Hans",
+        "active": 23,
+        "failures_ge_2": 8,
+        "max_failures": 4,
+        "by_reason": {
+          "not_translated": 1,
+          "echo": 7,
+          "table-rows-untranslated:1": 15
+        },
+        "fingerprint": "deepseek-v4.1-flash@https://opencode.ai/inference/go/v1/chat/completions|tool:7"
+      }
+    },
+    {
+      "id": "dead-asset-expiry",
+      "severity": "medium",
+      "message": "dead-asset allowlist: 0 expired, 8 expiring within 14 days, 0 without a valid until date. An expired entry fails verify:dead-asset-refs; recover the file, rewrite the reference or renew with a reason.",
+      "why": "dead-asset allowlist: 0 expired, 8 expiring within 14 days, 0 without a valid until date. An expired entry fails verify:dead-asset-refs; recover the file, rewrite the reference or renew with a reason.",
+      "evidence": {
+        "expired": [],
+        "expiring": [
+          {
+            "ref": "/hardware/img/intercell-b38-cfg-example.pdf",
+            "until": "2026-12-31",
+            "days_left": 10
+          },
+          {
+            "ref": "/hardware/img/intercell-built-in-epc.pdf",
+            "until": "2026-12-31",
+            "days_left": 10
+          },
+          {
+            "ref": "/hardware/img/intercell-cfg-import.pdf",
+            "until": "2026-12-31",
+            "days_left": 10
+          },
+          {
+            "ref": "/hardware/img/intercell-dual-carrier-configuration.pdf",
+            "until": "2026-12-31",
+            "days_left": 10
+          },
+          {
+            "ref": "/hardware/img/intercell-monitoring.pdf",
+            "until": "2026-12-31",
+            "days_left": 10
+          },
+          {
+            "ref": "/hardware/img/intercell-reset-serial-console.pdf",
+            "until": "2026-12-31",
+            "days_left": 10
+          },
+          {
+            "ref": "/hardware/img/intercell-upgrade-example.pdf",
+            "until": "2026-12-31",
+            "days_left": 10
+          },
+          {
+            "ref": "/hardware/img/rds-tray-sticker-set.pdf",
+            "until": "2026-12-31",
+            "days_left": 10
+          }
+        ],
+        "invalid": []
+      }
+    },
+    {
+      "id": "force-translate-review",
+      "severity": "medium",
+      "message": "force-translate.yml has 8 temporary entries; each one is a notation-heuristic miss and must be re-justified (or removed) every review.",
+      "why": "force-translate.yml has 8 temporary entries; each one is a notation-heuristic miss and must be re-justified (or removed) every review.",
+      "evidence": {
+        "file": "templates/locale-repo/config/force-translate.yml",
+        "entries": [
+          "IS-IS adjacencies. Read-only.",
+          "Read-only values:",
+          "Plain-text password:",
+          "Available SNMP OIDs:",
+          "Add \"Payload codec\":",
+          "RouterOS LPA supports:",
+          "Read-only properties:",
+          "On DHCP-Relay:"
+        ]
+      }
+    }
+  ],
+  "summary": "evolution-audit: 3 trigger(s) (quarantine-review, dead-asset-expiry, force-translate-review) across 1 locale(s), policy 692 entries"
+}
