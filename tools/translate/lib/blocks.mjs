@@ -1824,12 +1824,14 @@ function cellLanguage(cell, names = []) {
 export function tableRowIsEnglish(row, {names = [], header = false} = {}) {
   const cells = rowCells(row);
   // A header row is a phrase per cell (`| Profile | profile= | Use |`), so the
-  // per-cell sentence test below would skip it forever. Every header that
-  // carries Latin letters is translatable; a parameter table never reaches this
-  // point because `tableRowsUntranslated` exempts it as a whole.
+  // per-cell sentence test below would skip it forever. A header is judged
+  // word by word (see `headerCellIsEnglish`); a parameter table never reaches
+  // this point because `tableRowsUntranslated` exempts it as a whole.
   if (header) {
-    const visible = stripHtmlMarkup(row).replace(/`[^`]*`/g, ' ');
-    return /[A-Za-z]{2,}/.test(visible);
+    // Latin letters alone are not a debt: a translated header keeps acronyms
+    // and identifiers (`PTP 端口`, `vendor-id`, `AES-CBC`, `DSCP 标签`). Flag
+    // only a word that is language by the same notation test the body uses.
+    return cells.some((cell) => headerCellIsEnglish(cell));
   }
   for (let index = 0; index < cells.length; index++) {
     // In a multi-column table the first cell is the row's key: a parameter name,
@@ -1849,6 +1851,23 @@ export function tableRowIsEnglish(row, {names = [], header = false} = {}) {
     // Forwarding 实例`) has a few English words next to a few Han characters
     // and is not untranslated.
     if (prose && !listIsNotation && lower * 1.5 >= cjk && lower >= 2) return true;
+  }
+  return false;
+}
+
+/**
+ * Does one header cell still carry an English word?
+ *
+ * The header is labels, not sentences, so "has Latin letters" is too coarse:
+ * it keeps a fully translated header pending forever because of the acronyms
+ * a technical label must keep. Extract the Latin runs and judge each with the
+ * shared notation rule; a plain word (`Property`, `Offload`, `Home`) is
+ * language, an acronym or identifier (`PTP`, `vendor-id`, `AES-CBC`) is not.
+ */
+function headerCellIsEnglish(cell) {
+  const text = stripHtmlMarkup(String(cell ?? '')).replace(/`[^`]*`/g, ' ');
+  for (const word of text.match(/[A-Za-z0-9][A-Za-z0-9._-]*/g) || []) {
+    if (!isNotationToken(word)) return true;
   }
   return false;
 }

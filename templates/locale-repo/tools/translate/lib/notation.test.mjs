@@ -149,6 +149,27 @@ test('a table header carrying Latin letters is translatable', () => {
   assert.deepEqual(tableRowsUntranslated(parameter), []);
 });
 
+test('a translated header keeps its acronyms and identifiers', () => {
+  // Latin letters alone are not a translation debt: these headers are done,
+  // and treating them as English kept whole tables pending forever.
+  for (const header of [
+    '| 型号 | PTP 端口 | 透明时钟 |',
+    '| 型号 | vendor-id | device-id | 测试的 RouterOS 版本 | 备注 | 格式 |',
+    '| CPU | DES 和 3DES |  |  |  | AES-CBC |  |  |  | AES-CTR |  |  |  | AES-GCM |  |  |  |',
+    '| 交换芯片 | 端口交换 | 端口镜像 | TX 限制¹ | RX 限制¹ | 主机表 | VLAN 表² | 规则表 |',
+  ]) {
+    assert.equal(tableRowIsEnglish(header, {header: true}), false, header);
+  }
+  // A real English label is still reported.
+  assert.equal(tableRowIsEnglish('| 功能 | HW Offload |', {header: true}), true);
+  assert.equal(tableRowIsEnglish('| Property | Description |', {header: true}), true);
+  // The mixed table keeps its English header pending, the translated one clears.
+  const mixed = ['| 型号 | PTP 端口 | 透明时钟 |', '| :-- | :-- | :-- |', '| CCR2116 | 所有端口 | 否 |'].join('\n');
+  assert.deepEqual(tableRowsUntranslated(mixed), []);
+  const stillEnglish = ['| 功能 | HW Offload |', '| :-- | :--: |', '| STP/RSTP | ✓ |'].join('\n');
+  assert.deepEqual(tableRowsUntranslated(stillEnglish), [0]);
+});
+
 test('a quoted RouterOS transcript is script, not prose', () => {
   assert.equal(isScriptLikeBlock('> :local broker "tb"\n> :local topic "t"'), true);
   assert.equal(isScriptLikeBlock(':local broker "name"'), true);

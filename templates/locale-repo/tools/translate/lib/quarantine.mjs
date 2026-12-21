@@ -49,8 +49,10 @@ export const QUARANTINE_FILE = 'quarantine.json';
  * 10 (2026-12-21): the header row of a prose table is repaired when it is the
  * only English row left, so a table quarantined for an echoed header retries
  * instead of serving out the old cooldown.
+ * 11 (2026-12-21): a header is judged word by word, so a translated header
+ * that keeps acronyms and identifiers is no longer counted as English.
  */
-export const QUARANTINE_TOOLCHAIN = 10;
+export const QUARANTINE_TOOLCHAIN = 11;
 export const DEFAULT_FAILURE_THRESHOLD = 3;
 export const DEFAULT_COOLDOWN_MS = 6 * 60 * 60 * 1000;
 
