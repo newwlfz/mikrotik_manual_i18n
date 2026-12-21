@@ -229,19 +229,19 @@ See the [MikroTik wired interface compatibility table](./docs/wired-connections/
 
 ## Upgrade example
 
-[Download the firmware upgrade example (PDF)](./img/intercell-upgrade-example.pdf), with screenshots for checking the firmware version, selecting an image, and verifying the upgrade.
+[Download the firmware upgrade example (PDF)](/hardware/img/intercell-upgrade-example.pdf), with screenshots for checking the firmware version, selecting an image, and verifying the upgrade.
 
 ## B38 configuration example 
 
-[Download the B38 configuration example (PDF)](./img/intercell-b38-cfg-example.pdf), with screenshots for adapting the cell configuration to band 38 and rebooting the device.
+[Download the B38 configuration example (PDF)](/hardware/img/intercell-b38-cfg-example.pdf), with screenshots for adapting the cell configuration to band 38 and rebooting the device.
 
 ## Intercell built-in EPC 
 
-[Download the built-in EPC configuration document (PDF)](./img/intercell-built-in-epc.pdf), covering network topology, Evolved Packet Core (EPC) parameters, and subscriber configuration.
+[Download the built-in EPC configuration document (PDF)](/hardware/img/intercell-built-in-epc.pdf), covering network topology, Evolved Packet Core (EPC) parameters, and subscriber configuration.
 
 ## Reset configuration through the serial console 
 
-[Download the serial-console reset instructions (PDF)](./img/intercell-reset-serial-console.pdf), including chassis access, serial connection, and configuration-file removal.
+[Download the serial-console reset instructions (PDF)](/hardware/img/intercell-reset-serial-console.pdf), including chassis access, serial connection, and configuration-file removal.
 
 :::warning
 The serial-console procedure removes configuration files and restores the default configuration after a reboot.
@@ -249,15 +249,15 @@ The serial-console procedure removes configuration files and restores the defaul
 
 ## Configuration import 
 
-[Download the configuration import example (PDF)](./img/intercell-cfg-import.pdf), covering data-model version matching and import of the Device and Cndata configuration files.
+[Download the configuration import example (PDF)](/hardware/img/intercell-cfg-import.pdf), covering data-model version matching and import of the Device and Cndata configuration files.
 
 ## Monitoring 
 
-[Download the protocol-stack log viewer document (PDF)](./img/intercell-monitoring.pdf), covering the monitoring tool and log analysis.
+[Download the protocol-stack log viewer document (PDF)](/hardware/img/intercell-monitoring.pdf), covering the monitoring tool and log analysis.
 
 ## Full dual-carrier configuration 
 
-[Download the full dual-carrier configuration document (PDF)](./img/intercell-dual-carrier-configuration.pdf), covering initial setup, network and radio configuration, and maintenance.
+[Download the full dual-carrier configuration document (PDF)](/hardware/img/intercell-dual-carrier-configuration.pdf), covering initial setup, network and radio configuration, and maintenance.
 
 ## Operating system support
 

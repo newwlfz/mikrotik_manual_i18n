@@ -91,7 +91,7 @@ To install disks:
 
    
 
-[Download the tray sticker set (PDF)](./img/rds-tray-sticker-set.pdf) to label the disk trays.
+[Download the tray sticker set (PDF)](/hardware/img/rds-tray-sticker-set.pdf) to label the disk trays.
 
 :::warning
 Forced removal is possible on the RDS2216-2XG-4S+4XS-2XQ, but use `/disk/eject` before physically removing any drives. The U.2 drive trays are hot-swappable.
