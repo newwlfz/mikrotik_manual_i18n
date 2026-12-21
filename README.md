@@ -109,3 +109,6 @@ Variables used:
 `CROSS_REPO_TOKEN` is the name of a secret, not a value to write into documentation: locally it comes from an environment variable or `.env.local`, in CI from GitHub Secrets (this repository's Settings → Secrets and variables → Actions). Publish fails with an explicit error when it is missing; a dry run does not need it.
 
 For more design notes, see `ARCHITECTURE.md`, `TRANSLATION.md`, and `guides/`.
+The operating and inheritance guide is
+[`guides/EVOLUTION.md`](guides/EVOLUTION.md), and the open work is in
+[`guides/EVOLUTION-BACKLOG.md`](guides/EVOLUTION-BACKLOG.md).

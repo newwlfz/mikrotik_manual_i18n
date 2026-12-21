@@ -170,3 +170,11 @@ Locale sites remain 404 until `pending == 0` for that locale (content fully tran
 - Do **not** hand-edit `build/index.html` (or other build artifacts).
 - Do **not** commit generated content into the base (the base is source-only).
 - Do **not** force-push `main`.
+
+## Related guides
+
+- [`EVOLUTION.md`](EVOLUTION.md) — how a defect is triaged, how policy data is
+  governed and consolidated, and how a change is validated, propagated,
+  observed and rolled back.
+- [`EVOLUTION-BACKLOG.md`](EVOLUTION-BACKLOG.md) — the open items, with status,
+  next step and acceptance criteria.
