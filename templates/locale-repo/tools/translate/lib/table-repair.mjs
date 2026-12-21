@@ -238,15 +238,23 @@ export async function repairTableWithModel({
   let translated = 0;
   let failed = 0;
   const rows = [];
+  // The separator is punctuation, never language. The header is normally the
+  // block pass's job (its cells are labels, not prose runs), but when it is
+  // the *only* row left English nobody else will ever retry it: the block
+  // verdict keeps failing on it and the table stays pending forever. In that
+  // one case repair the header like any other row. Parameter tables are
+  // deliberately English and keep their header.
+  const englishRows = [];
   for (let index = 0; index < src.rows.length; index++) {
-    // The separator is punctuation, never language, and the header is not a
-    // broken row: it is translated with the block (its cells are labels, not
-    // prose runs), so repairing it here would spend a request on a row the
-    // block pass owns.
-    if (index === 0 || index === 1) continue;
+    if (index === 1) continue;
+    if (tableRowIsEnglish(tgt.rows[index], {header: index === 0})) englishRows.push(index);
+  }
+  const headerOnly =
+    englishRows.length === 1 && englishRows[0] === 0 && !isParameterTable(source);
+  for (const index of englishRows) {
+    if (index === 0 && !headerOnly) continue;
     const sourceRow = src.rows[index];
     let row = tgt.rows[index];
-    if (!tableRowIsEnglish(row, {header: index === 0})) continue;
     if (rows.length >= maxRows || budget.left <= 0 || !canContinue()) break;
     let done = null;
     const rejected = [];

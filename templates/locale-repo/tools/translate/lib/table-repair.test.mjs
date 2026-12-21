@@ -375,3 +375,49 @@ test('a mixed run keeps its Chinese and its inline code while the English is tra
   assert.match(result.text, /`node tools\/x\.mjs --json`/);
   assert.deepEqual(tableRowsUntranslated(result.text), []);
 });
+
+test('a header-only English table gets its header repaired', async () => {
+  // The block pass translated the first header cell and echoed the rest; the
+  // body rows are notation, so the header is the only English row left. The
+  // row repair used to skip row 0 unconditionally, so nothing ever retried it
+  // and the table stayed pending forever (observed: 68 of 73 pending tables
+  // were header-only).
+  const source = [
+    '| Feature | HW Offload |',
+    '| :-- | :--: |',
+    '| STP/RSTP | ✓ |',
+    '| MLAG | ✓ |',
+  ].join('\n');
+  const target = source.replace('Feature', '功能');
+  const chat = (prompt) => {
+    if (prompt.includes('Markdown table row') && prompt.includes('HW Offload')) {
+      return '| 功能 | 硬件卸载 |';
+    }
+    return prompt;
+  };
+  const result = await repairTableWithModel({source, target, chat, locale: 'zh-Hans'});
+  assert.equal(result.translated, 1);
+  assert.deepEqual(result.rows, []);
+  assert.deepEqual(tableRowsUntranslated(result.text), []);
+});
+
+test('a header-only parameter table still costs no request', async () => {
+  const parameter = [
+    '| Model | MTU |',
+    '| :-- | :-- |',
+    '| RB4011iGS+ | 9578 |',
+    '| CCR2116-12G-4S+ | 9570 |',
+  ].join('\n');
+  let requests = 0;
+  const result = await repairTableWithModel({
+    source: parameter,
+    target: parameter,
+    chat: () => {
+      requests += 1;
+      return '';
+    },
+    locale: 'zh-Hans',
+  });
+  assert.equal(requests, 0);
+  assert.equal(result.text, parameter);
+});
