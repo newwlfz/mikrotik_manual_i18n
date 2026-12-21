@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-21T06:55:52.262Z",
+  "generated_at": "2026-12-21T07:41:43.449Z",
   "thresholds": {
     "consecutiveStalls": 3,
     "quarantineFailures": 2,
@@ -282,24 +282,14 @@
       "chain": {
         "pending": 0,
         "halted": false,
-        "consecutive_stalls": 2,
+        "consecutive_stalls": 0,
         "consecutive_429": 0,
-        "last_outcome": "no_progress",
-        "next_attempt": "2026-12-21T07:03:13.159Z",
+        "last_outcome": "pass",
+        "next_attempt": null,
         "llm_error": null,
         "preflight_failure": null,
-        "updated_at": "2026-12-21T06:53:13.159Z",
+        "updated_at": "2026-12-21T07:26:40.864Z",
         "history": [
-          {
-            "at": "2026-12-21T05:45:22.101Z",
-            "pending": 1,
-            "outcome": "no_progress"
-          },
-          {
-            "at": "2026-12-21T06:01:40.596Z",
-            "pending": 1,
-            "outcome": "no_progress"
-          },
           {
             "at": "2026-12-21T06:18:01.839Z",
             "pending": 0,
@@ -314,12 +304,22 @@
             "at": "2026-12-21T06:53:13.159Z",
             "pending": 0,
             "outcome": "no_progress"
+          },
+          {
+            "at": "2026-12-21T07:09:51.143Z",
+            "pending": 0,
+            "outcome": "no_progress"
+          },
+          {
+            "at": "2026-12-21T07:26:40.864Z",
+            "pending": 0,
+            "outcome": "pass"
           }
         ]
       },
       "run": {
-        "started_at": "2026-12-21T06:48:37.939Z",
-        "finished_at": "2026-12-21T06:51:47.013Z",
+        "started_at": "2026-12-21T07:23:12.257Z",
+        "finished_at": "2026-12-21T07:25:33.248Z",
         "stopped": "done",
         "limit": null,
         "budget_minutes": 30,
@@ -373,19 +373,19 @@
   },
   "previous": {
     "found": true,
-    "generated_at": "2026-12-21T03:45:41.200Z",
-    "policy_total_entries": 692,
+    "generated_at": "2026-12-21T06:55:52.262Z",
+    "policy_total_entries": 676,
     "locales": {
       "zh-Hans": {
-        "pending": 8,
+        "pending": 0,
         "intentional_english": 1978,
-        "quarantine": 23
+        "quarantine": 0
       }
     }
   },
   "growth": {
     "available": true,
-    "since": "2026-12-21T03:45:41.200Z",
+    "since": "2026-12-21T06:55:52.262Z",
     "files": [
       {
         "path": "templates/locale-repo/config/english-only-blocks.yml",
@@ -408,10 +408,10 @@
       {
         "path": "templates/locale-repo/config/force-translate.yml",
         "source": "template",
-        "previous": 8,
+        "previous": 0,
         "current": 0,
-        "delta": -8,
-        "percent": -1,
+        "delta": 0,
+        "percent": 0,
         "from_zero": false
       },
       {
@@ -426,10 +426,10 @@
       {
         "path": "templates/locale-repo/config/dead-asset-refs.yml",
         "source": "template",
-        "previous": 8,
+        "previous": 0,
         "current": 0,
-        "delta": -8,
-        "percent": -1,
+        "delta": 0,
+        "percent": 0,
         "from_zero": false
       },
       {
@@ -507,10 +507,10 @@
       {
         "path": "config/dead-asset-refs.yml",
         "source": "hub",
-        "previous": 8,
+        "previous": 0,
         "current": 0,
-        "delta": -8,
-        "percent": -1,
+        "delta": 0,
+        "percent": 0,
         "from_zero": false
       },
       {
@@ -552,20 +552,20 @@
     ],
     "totals": {
       "policy": {
-        "previous": 692,
+        "previous": 676,
         "current": 676,
-        "delta": -16,
-        "percent": -0.023121387283236993,
+        "delta": 0,
+        "percent": 0,
         "from_zero": false
       }
     },
     "locales": {
       "zh-Hans": {
         "pending": {
-          "previous": 8,
+          "previous": 0,
           "current": 0,
-          "delta": -8,
-          "percent": -1,
+          "delta": 0,
+          "percent": 0,
           "from_zero": false
         },
         "intentional_english": {
@@ -576,10 +576,10 @@
           "from_zero": false
         },
         "quarantine": {
-          "previous": 23,
+          "previous": 0,
           "current": 0,
-          "delta": -23,
-          "percent": -1,
+          "delta": 0,
+          "percent": 0,
           "from_zero": false
         },
         "keep_english": {
