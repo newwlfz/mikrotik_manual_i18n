@@ -39,8 +39,12 @@ export const QUARANTINE_FILE = 'quarantine.json';
  * Part of `llmFingerprint`: bump it whenever a fix changes which answers the
  * structure check, the assessment or the repairs accept, so the first batch
  * after the fix retries the blocks instead of serving out the old cooldown.
+ *
+ * 8 (2026-12-21): a table row that is only an enum/value list no longer counts
+ * as untranslated English, and a long HTML cell is retried run by run up to
+ * eight runs; entries recorded under the old rules must retry.
  */
-export const QUARANTINE_TOOLCHAIN = 7;
+export const QUARANTINE_TOOLCHAIN = 8;
 export const DEFAULT_FAILURE_THRESHOLD = 3;
 export const DEFAULT_COOLDOWN_MS = 6 * 60 * 60 * 1000;
 

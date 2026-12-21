@@ -258,3 +258,52 @@ test('a mixed table identity answer is not a notation echo', () => {
   const notation = '| ether1 | 2028 |\n| :-- | :-- |\n| ether2 | 4076 |';
   assert.equal(isNotationEcho(notation, notation), true, 'a parameter table is notation');
 });
+
+test('a long HTML-heavy cell is finished run by run, not abandoned at three', async () => {
+  // Eight prose runs separated by tags: the shape of a long parameter
+  // description that the model answers with its input. The row and the cell
+  // are echoed; only the short sentences are translated.
+  const runs = [
+    'Channel frequency value in MHz.',
+    'Allowed values depend on the band.',
+    'This setting has no effect in station mode.',
+    'If DFS is active the value is restricted.',
+    'In WinBox the scan list is shown in bold.',
+  ];
+  const CELL = ` ${runs[0]} <strong>${runs[1]}</strong> <br/>${runs[2]} <em>${runs[3]}</em> ${runs[4]} `;
+  const ROW = `| **frequency** (*integer*; Default: ) |${CELL}|`;
+  const source = ['| 属性 | 描述 |', '| :-- | :-- |', ROW].join('\n');
+  const chat = (prompt) => {
+    if (prompt.includes('Markdown table row')) return ROW;
+    if (prompt.includes('Markdown table cell')) return CELL;
+    for (const [index, sentence] of runs.entries()) {
+      if (prompt.includes(sentence)) return `第 ${index + 1} 句中文。`;
+    }
+    return prompt;
+  };
+  const result = await repairTableWithModel({source, target: source, chat, locale: 'zh-Hans'});
+  assert.equal(result.translated, 1);
+  assert.deepEqual(result.rows, []);
+  assert.match(result.text, /第 5 句中文。/);
+  assert.match(result.text, /<strong>/, 'the tag skeleton survives');
+  assert.deepEqual(tableRowsUntranslated(result.text), []);
+});
+
+test('enum values and value qualifiers are notation, not untranslated rows', () => {
+  // raw.md: the chain cells are enum values.
+  assert.equal(tableRowIsEnglish('| 内置链 | input、forward、output | prerouting、output |'), false);
+  // configuration-management.md: the default column is an enum list.
+  assert.equal(tableRowIsEnglish('| `/system/logging/action` | memory、disk、echo、remote |'), false);
+  // dot1x.md: a translated description followed by the values it accepts.
+  assert.equal(
+    tableRowIsEnglish(
+      '| **auth-info** (*string*) | 认证信息：<br/><ul><li>dot1x</li><li>dot1x (guest vlan)</li><li>mac-auth</li></ul> |',
+    ),
+    false,
+  );
+  // A real English phrase in a cell with no Han characters and no list
+  // separator is still prose.
+  assert.equal(tableRowIsEnglish('| **port** | Enable port forwarding |'), true);
+  // A sentence next to a translated cell is still prose.
+  assert.equal(tableRowIsEnglish('| **frequency** | Channel frequency value in MHz on which AP will operate. |'), true);
+});

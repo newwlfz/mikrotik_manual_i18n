@@ -1732,17 +1732,20 @@ function sentenceEvidence(text) {
   const words = naturalLanguageWords(text);
   if (words.length < 3) return false;
   if (words.some((word) => FUNCTION_WORDS.has(word))) return true;
-  const tokens = (String(text).match(/[A-Za-z][A-Za-z'’-]*/g) || []).filter(
-    (token) => !isNotationToken(token),
-  );
-  const lower = tokens.filter((token) => /^[a-z]{3,}/.test(token));
-  for (let index = 1; index < tokens.length; index++) {
-    if (
-      /^[a-z]{3,}/.test(tokens[index - 1]) &&
-      /^[a-z]{3,}/.test(tokens[index])
-    ) {
-      return true;
-    }
+  const source = String(text);
+  const matches = [...source.matchAll(/[A-Za-z][A-Za-z'’-]*/g)];
+  const meaningful = matches.filter((match) => !isNotationToken(match[0]));
+  const lower = meaningful.filter((match) => /^[a-z]{3,}/.test(match[0]));
+  for (let index = 1; index < meaningful.length; index++) {
+    const previous = meaningful[index - 1];
+    const current = meaningful[index];
+    // Adjacency is a property of the text, not of the filtered token list:
+    // `memory、disk` are two names in a list, not two adjacent words of a
+    // sentence. Dropping notation first used to hide the separator and made
+    // every enum list read as English prose.
+    const gap = source.slice(previous.index + previous[0].length, current.index);
+    if (!/^\s+$/.test(gap)) continue;
+    if (/^[a-z]{3,}/.test(previous[0]) && /^[a-z]{3,}/.test(current[0])) return true;
   }
   if (/[.:;!?]\s*$/.test(String(text).trim()) && words.length >= 4) return true;
   return words.length >= 8 && lower.length >= 3;
@@ -1777,11 +1780,22 @@ function cellLanguage(cell, names = []) {
   const lower = (text.match(/[A-Za-z][A-Za-z'’-]*/g) || []).filter(
     (token) => /^[a-z]{2,}/.test(token) && !isNotationToken(token),
   ).length;
+  // A cell that is a list of names or values has no sentence in it: no
+  // function word and no sentence punctuation. `memory、disk、echo、remote` is
+  // an enum list, and `dot1x (guest vlan)` is a value with its qualifier; both
+  // used to be counted as untranslated English rows and kept their pages
+  // pending forever.
+  const tokens = text.split(/\s+/).filter(Boolean);
+  const hasFunctionWord = tokens.some((token) =>
+    FUNCTION_WORDS.has(token.toLowerCase().replace(/^[^a-z]+|[^a-z']+$/g, '')),
+  );
+  const sentenceMark = /[.!?](?:\s|$)/.test(text);
   return {
     words: naturalLanguageWords(text).length,
     lower,
     cjk: (text.match(/[\u3400-\u9fff\uf900-\ufaff]/g) || []).length,
     prose: sentenceEvidence(text),
+    list: !hasFunctionWord && !sentenceMark,
   };
 }
 
@@ -1804,12 +1818,17 @@ export function tableRowIsEnglish(row, {names = [], header = false} = {}) {
     // decide that a translated row is English. The header has no key cell.
     if (!header && index === 0 && cells.length > 1) continue;
     const cell = cells[index];
-    const {lower, cjk, prose} = cellLanguage(cell, names);
+    const {lower, cjk, prose, list} = cellLanguage(cell, names);
+    // A list of names or values is notation, not an untranslated sentence.
+    // The exemption is limited to cells that already carry Han characters or
+    // that use a Chinese list separator: a plain English cell such as
+    // `Enable port forwarding` has no separator and stays prose.
+    const listIsNotation = list && (cjk > 0 || /[、，]/.test(cell));
     // The English must outweigh the translated text, not merely exist: a
     // translated row that keeps a technical phrase (`Virtual Routing and
     // Forwarding 实例`) has a few English words next to a few Han characters
     // and is not untranslated.
-    if (prose && lower * 1.5 >= cjk && lower >= 2) return true;
+    if (prose && !listIsNotation && lower * 1.5 >= cjk && lower >= 2) return true;
   }
   return false;
 }
@@ -2085,7 +2104,25 @@ export function isTranslatableProse(text) {
     // heading glued to a translated paragraph stay the planner's unit.
     return /[A-Za-z]{2,}/.test(heading);
   }
-  return naturalLanguageWords(t).length >= 2;
+  // A short lead-in label (`Read-only values:`, `On DHCP-Relay:`) is prose even
+  // though it has one ordinary word: the colon promises a list or explanation
+  // and `verify` counts the line as English debt. A one-token line without a
+  // sentence mark (`R1:`, `192.168.88.1`) has no natural word and stays
+  // notation. Two or more words are prose as before.
+  const words = naturalLanguageWords(t);
+  if (words.length >= 2) return true;
+  if (words.length !== 1) return false;
+  if (!/[.:]$/.test(t.trim())) return false;
+  // The label must also carry a notation token (`Read-only values:`,
+  // `On DHCP-Relay:`, `Available SNMP OIDs:`): a bare fragment (`to:`), a
+  // plain word (`Where:`) or a console prompt (`R1:`) is not a lead-in label.
+  const tokens = t.trim().split(/\s+/).filter(Boolean);
+  if (tokens.length < 2 || tokens.length > 4) return false;
+  if (!tokens.some((token) => isNotationToken(token))) return false;
+  // Guard the widening to a short Latin label. A line of Cyrillic or Greek
+  // legal text whose only Latin token is a vendor name
+  // (`Производитель: Mikrotikls SIA…`) is not English prose.
+  return !/[^\x00-\x7F\u2018\u2019\u201c\u201d\u2013\u2014\u2026]/.test(t);
 }
 
 export function englishSegments(body) {

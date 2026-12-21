@@ -37,6 +37,16 @@ import {ANCHOR_RULE, productNameRule, targetLanguage} from './prompts.mjs';
 import {scriptIssues} from './script-check.mjs';
 import {cjkCount} from './cjk.mjs';
 
+/**
+ * Prose runs one HTML-heavy cell may retry before the row is reported.
+ *
+ * A cell the model answers with its input is retried run by run; three was too
+ * few for the long parameter descriptions, where tags split one paragraph into
+ * eight fragments and the row never converged. The request budget still bounds
+ * the total, so this is a shape limit, not a cost limit.
+ */
+const MAX_CELL_RUNS = 8;
+
 /** Same values in the same order (link targets and code spans). */
 function sameSequence(left, right) {
   return left.length === right.length && left.every((value, index) => value === right[index]);
@@ -112,7 +122,9 @@ function rowPrompt(locale, row, {strict = false} = {}) {
     'an English sentence or phrase must be translated, while parameter names, enum values, ' +
     'model names, commands, paths and other identifiers stay English. ' +
     'Keep every `|` separator, HTML/MDX tag, attribute, link target and inline code span exactly ' +
-    'as written, on the same row. Output only the translated row, with no fence and no explanation:\n\n' +
+    'as written, on the same row. Some cells may already be translated: keep that text and ' +
+    'translate the English that remains. Never answer with the row unchanged. ' +
+    'Output only the translated row, with no fence and no explanation:\n\n' +
     (strict
       ? 'The previous answer changed the row structure. Repeat it and reproduce every tag, attribute and pipe exactly.\n\n'
       : '') +
@@ -127,6 +139,7 @@ function cellPrompt(locale, cell) {
     `Translate the prose in this Markdown table cell into ${targetLanguage(locale)}. ` +
     'Keep every HTML/MDX tag, attribute, link target and inline code span exactly as written; ' +
     'translate only the English sentences, not identifiers or product names. ' +
+    'Text that is already in the target language stays as it is, and an unchanged answer is wrong. ' +
     'Output only the cell content:\n\n' +
     cell +
     `\n\n${productNameRule(locale)} ${ANCHOR_RULE}`
@@ -151,7 +164,7 @@ async function translateCellRuns(cell, {chat, locale, budget}) {
     if (/[\u3400-\u9fff]/.test(pieces[index])) continue;
     runs.push(index);
   }
-  if (runs.length === 0 || runs.length > 3) return null;
+  if (runs.length === 0 || runs.length > MAX_CELL_RUNS) return null;
   let changed = false;
   for (const index of runs) {
     if (budget.left <= 0) break;

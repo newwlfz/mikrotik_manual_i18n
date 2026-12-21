@@ -9,12 +9,9 @@
 #
 # Keep entries exact (the lookup is `normalize()`d): a line that changes
 # upstream stops matching and is simply planned as before.
-blocks:
-  - 'IS-IS adjacencies. Read-only.'
-  - 'Read-only values:'
-  - 'Plain-text password:'
-  - 'Available SNMP OIDs:'
-  - 'Add "Payload codec":'
-  - 'RouterOS LPA supports:'
-  - 'Read-only properties:'
-  - 'On DHCP-Relay:'
+#
+# Empty since 2026-12-21: a label of one natural word plus at least one
+# notation token ending in `:` or `.` is now prose in the generic rule
+# (`isTranslatableProse`), so the eight temporary entries are no longer needed.
+# Add an entry only for a block the heuristic still misses, with the reason why.
+blocks: []
