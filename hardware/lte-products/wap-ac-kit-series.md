@@ -2,7 +2,7 @@
 title: "wAP ac kit-series"
 slug: /wap-ac-kit-series
 source: https://manual.mikrotik.com/hardware/wap-ac-kit-series
-captured_at: '2026-12-20T08:59:41.843Z'
+captured_at: '2026-12-21T07:33:13.116Z'
 ---
 
 :::info[This article covers]

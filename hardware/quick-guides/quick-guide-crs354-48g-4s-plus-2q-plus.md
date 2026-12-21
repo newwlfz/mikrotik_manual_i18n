@@ -2,7 +2,7 @@
 title: "Quick Guide - CRS354-48G-4S+2Q+RM"
 slug: /quick-guide-crs354-48g-4s-plus-2q-plus
 source: https://manual.mikrotik.com/hardware/quick-guide-crs354-48g-4s-plus-2q-plus
-captured_at: '2026-12-20T08:59:41.843Z'
+captured_at: '2026-12-21T07:33:13.116Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-crs354-48g-4s-plus-2q-plus-3462e62877fcea78a8b03d3c06085145.pdf" target="_blank" rel="noopener">PDF file</a>.

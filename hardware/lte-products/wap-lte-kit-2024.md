@@ -2,7 +2,7 @@
 title: "wAP LTE kit (2024)"
 slug: /wap-lte-kit-2024
 source: https://manual.mikrotik.com/hardware/wap-lte-kit-2024
-captured_at: '2026-12-20T08:59:41.843Z'
+captured_at: '2026-12-21T07:33:13.116Z'
 ---
 
 ![wAP LTE kit (2024)](/img/24902baaeda47684.jpg)

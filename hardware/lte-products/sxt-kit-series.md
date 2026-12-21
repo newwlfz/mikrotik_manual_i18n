@@ -2,7 +2,7 @@
 title: "SXT kit-series"
 slug: /sxt-kit-series
 source: https://manual.mikrotik.com/hardware/sxt-kit-series
-captured_at: '2026-12-20T08:59:41.843Z'
+captured_at: '2026-12-21T07:33:13.116Z'
 ---
 
 ![SXT kit-series](/img/7b4d436fcd14582c.webp)

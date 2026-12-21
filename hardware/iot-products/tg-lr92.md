@@ -2,7 +2,7 @@
 title: "TG-LR92"
 slug: /tg-lr92
 source: https://manual.mikrotik.com/hardware/tg-lr92
-captured_at: '2026-12-20T08:59:41.843Z'
+captured_at: '2026-12-21T07:33:13.116Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/tg-lr92-8a6d0117f62f9c262e34369cb2d654fe.pdf" target="_blank" rel="noopener">PDF file</a>.

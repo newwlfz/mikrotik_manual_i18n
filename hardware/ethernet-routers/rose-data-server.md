@@ -2,7 +2,7 @@
 title: "ROSE Data Server"
 slug: /rose-data-server
 source: https://manual.mikrotik.com/hardware/rose-data-server
-captured_at: '2026-12-20T08:59:41.843Z'
+captured_at: '2026-12-21T07:33:13.116Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/rose-data-server-cfc3682039f5697828ed466251ecc33f.pdf" target="_blank" rel="noopener">PDF file</a>.
@@ -91,7 +91,7 @@ To install disks:
 
    
 
-[Download the tray sticker set (PDF)](/hardware/img/rds-tray-sticker-set.pdf) to label the disk trays.
+[Download the tray sticker set (PDF)](./img/rds-tray-sticker-set.pdf) to label the disk trays.
 
 :::warning
 Forced removal is possible on the RDS2216-2XG-4S+4XS-2XQ, but use `/disk/eject` before physically removing any drives. The U.2 drive trays are hot-swappable.

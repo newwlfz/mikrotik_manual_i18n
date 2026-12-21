@@ -2,7 +2,7 @@
 title: "RB2011UiAS-2HnD-IN"
 slug: /rb2011uias-2hnd-in
 source: https://manual.mikrotik.com/hardware/rb2011uias-2hnd-in
-captured_at: '2026-12-20T08:59:41.843Z'
+captured_at: '2026-12-21T07:33:13.116Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/rb2011uias-2hnd-in-c4f77c987d5f8a0e867e83cba999575b.pdf" target="_blank" rel="noopener">PDF file</a>.

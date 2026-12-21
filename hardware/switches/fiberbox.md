@@ -2,7 +2,7 @@
 title: "FiberBox"
 slug: /fiberbox
 source: https://manual.mikrotik.com/hardware/fiberbox
-captured_at: '2026-12-20T08:59:41.843Z'
+captured_at: '2026-12-21T07:33:13.116Z'
 ---
 
 ## FiberBox (CRS105-5S-FB)

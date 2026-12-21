@@ -2,7 +2,7 @@
 title: "Cube 60G ac"
 slug: /cube-60g-ac
 source: https://manual.mikrotik.com/hardware/cube-60g-ac
-captured_at: '2026-12-20T08:59:41.843Z'
+captured_at: '2026-12-21T07:33:13.116Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/cube-60g-ac-7e3dd676a4ff5db95f246423cacbfc1a.pdf" target="_blank" rel="noopener">PDF file</a>.
