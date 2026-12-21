@@ -2560,8 +2560,26 @@ async function processItem(section, item, client0, state, modelMemory, commentMe
                 ),
             });
             if (rowRepair.requests > 0) {
-              const realigned = alignMdxStructure(block, rowRepair.text);
-              if (!realigned.unfixable) kept = realigned.text;
+              if (rowRepair.translated > 0) {
+                // Do not run the table-row repair again on rows this pass just
+                // wrote: it reverts a row it judges broken, which threw away a
+                // row translation that had already passed the row-level shape
+                // check and left the block English. Align the surrounding tags
+                // only; the MDX validation before the write is still the gate.
+                const code = repairInlineCode(block, rowRepair.text);
+                let text = code.text;
+                if (!sameMdxSequence(block, text)) {
+                  const repaired = repairMdxTags(block, text);
+                  if (!repaired.unfixable) text = repaired.text;
+                }
+                kept = text;
+                progress.write(
+                  `table_row_kept=${file} changed=${normalize(kept) !== normalize(block)}\n`,
+                );
+              } else {
+                const realigned = alignMdxStructure(block, rowRepair.text);
+                if (!realigned.unfixable) kept = realigned.text;
+              }
             }
           }
 
@@ -2612,6 +2630,10 @@ async function processItem(section, item, client0, state, modelMemory, commentMe
                   ? 'model-kept-english-after-retry'
                   : verdict.reason;
               recordFailedBlock(run, {file: `${section.name}/${item.rel}`, block, reason});
+              progress.write(
+                `block_failed=${file} reason=${reason} kept_changed=${normalize(kept) !== normalize(block)} ` +
+                  `rows=${tableRowsUntranslated(kept, {names: policyNames(locale)}).length}\n`,
+              );
               applyEnglish(start + i, block);
             }
           } else {
