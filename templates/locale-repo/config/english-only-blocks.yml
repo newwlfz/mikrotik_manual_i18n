@@ -73,6 +73,12 @@ prefixes:
   # Acronym pair kept verbatim as a heading; no Chinese wording exists for it.
   - '## CGNAT（NAT444）'
   - 'CGNAT（NAT444）'
+  # A heading that is one link to a product page, labelled with the product's
+  # own name. The model answers it with itself in every batch (there is no
+  # Chinese wording for "The Things Stack"), so it is policy English: the same
+  # rule covers the three version trees, whose link targets differ.
+  - '## [The Things Stack]'
+  - '[The Things Stack]'
   # Bare identifier lists: RouterOS property names, MIB names, dotted field
   # names, disk/controller types and product names. They are notation, not
   # English prose, so a translator has nothing to render; leaving them queued
@@ -118,6 +124,12 @@ prefixes:
   #                    prose phrase in any cell.
   - {matcher: notation-list}
   - {matcher: parameter-table}
+  # A catalogue of hardware/software models, one per list item
+  # (`- RB750Gr3 (hEX)`): the leading token is a model designation, and the
+  # rest is a parenthesised product name, a model alias or a revision. One
+  # ordinary English word outside those names rejects the list, so prose is
+  # still translated.
+  - {matcher: model-list}
 
 # Product/platform designations that may stay English inside a block that is
 # otherwise in the target language. The planner treats such a block as done

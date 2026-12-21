@@ -153,7 +153,7 @@ test('named matchers cover a notation list: links, placeholders, commands, produ
   const matchers = config.prefixes.filter((entry) => typeof entry === 'object' && entry.matcher);
   assert.deepEqual(
     matchers.map((entry) => entry.matcher),
-    ['notation-list', 'parameter-table'],
+    ['notation-list', 'parameter-table', 'model-list'],
   );
   for (const block of [
     // DoH server lists: vendor names only.
@@ -183,6 +183,22 @@ test('a list of prose items is not a notation list', () => {
   ]) {
     assert.equal(matchesEnglishOnly(block, matchers, {names}), false, `expected prose: ${block}`);
   }
+});
+
+test('a model list is notation, a prose list is not', () => {
+  const names = policyNames('zh-Hans');
+  const matchers = config.prefixes.filter((entry) => typeof entry === 'object' && entry.matcher);
+  const models = [
+    '- RBcAP-2nD (cAP)',
+    '- RB750Gr3 (hEX)',
+    '- CCR1016-12G r2',
+    '- L009UiGS-RM, L009UiGS-2HaxD-IN',
+    '- C53UiG+5HPaxD2HPaxD (hAP ax³)',
+  ].join('\n');
+  assert.equal(matchesEnglishOnly(models, matchers, {names}), true);
+  // An ordinary word outside the names rejects the list.
+  assert.equal(matchesEnglishOnly('- RB5009 has eight ports', matchers, {names}), false);
+  assert.equal(matchesEnglishOnly('- Windows is supported', matchers, {names}), false);
 });
 
 test('named matchers cover a parameter table but not a table with sentences', () => {

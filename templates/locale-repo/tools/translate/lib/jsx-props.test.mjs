@@ -109,6 +109,17 @@ test('reconcile refuses an answer with a different leaf count', () => {
   assert.equal(reconcileJsxProps(CARDS, answer), null);
 });
 
+test('reconcile keeps the delimiters of a plain string attribute', () => {
+  // The leaf offsets of a quoted attribute point inside its quotes; adding
+  // another pair produced `typ=""…""` and turned a good answer into a
+  // structure failure.
+  const source = '<ArgTableRow arg="W" typ="Will message enabled"></ArgTableRow>';
+  const answer = '<ArgTableRow arg="W" typ="遗嘱消息已启用"></ArgTableRow>';
+  const result = reconcileJsxProps(source, answer);
+  assert.equal(result.text, '<ArgTableRow arg="W" typ="遗嘱消息已启用"></ArgTableRow>');
+  assert.equal(result.changed, true);
+});
+
 test('notation inside a JSON value is not natural language', () => {
   assert.deepEqual(naturalWords('60 GHz'), []);
   assert.deepEqual(naturalWords('RouterBOARD'), []);

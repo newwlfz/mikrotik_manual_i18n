@@ -1647,6 +1647,52 @@ export function isNotationList(text, {names = []} = {}) {
   return true;
 }
 
+/**
+ * A list whose items are hardware/software model names: `- RB750Gr3 (hEX)`.
+ *
+ * A product catalogue writes one model per item, and the model token mixes
+ * letters and digits (`RBcAP-2nD`, `CRS328-4C-20S-4S+RM`, `L41G-2axD`). The
+ * rest of an item is a parenthesised product name, a comma-separated model
+ * alias or a revision (`r2`) - names and notation, never a sentence.
+ *
+ * This is a class rule, not a word list: one ordinary English word outside
+ * the parentheses rejects the item (`- RB5009 has eight ports`), so a prose
+ * list is still queued. The leading token must look like a model designation
+ * (see `isModelToken`), so `- Windows is supported` is not a model list either.
+ */
+export function isModelList(text) {
+  const items = listItems(text);
+  if (!items || items.length === 0) return false;
+  for (const item of items) {
+    const value = stripHtmlMarkup(String(item)).trim();
+    const match = /^([A-Za-z0-9+._/-]+)(.*)$/.exec(value);
+    if (!match) return false;
+    if (!isModelToken(match[1])) return false;
+    // Parenthesised product names and the alias after a comma are names.
+    const rest = match[2].replace(/\([^)]*\)/g, ' ').replace(/[,，].*$/, ' ');
+    for (const token of rest.split(/\s+/)) {
+      if (!token) continue;
+      if (!isNotationToken(token)) return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * Is one leading list token a model/part number?
+ *
+ * A digit is the ordinary signal (`RB750Gr3`, `CRS328-4C-20S-4S+RM`). Some
+ * models are letters only (`RBLHGR`, `RBSXTR`), so an all-caps designation or
+ * an internal capital (`cAPGi`, `hEX`) also counts. An ordinary capitalised
+ * English word (`Windows`, `Chateau`) does not, which keeps a prose list out.
+ */
+function isModelToken(token) {
+  const value = String(token ?? '');
+  if (!/[A-Za-z]/.test(value)) return false;
+  if (/\d/.test(value)) return true;
+  return /^[A-Z0-9+._/-]{2,}$/.test(value) || /[a-z][A-Z]/.test(value);
+}
+
 const TABLE_SEPARATOR = /^\|?[\s:|-]+\|?$/;
 
 /**
@@ -1666,6 +1712,14 @@ export function isParameterTable(text, {names = []} = {}) {
     .filter(Boolean);
   if (lines.length < 2) return false;
   if (!lines.every((line) => line.startsWith('|'))) return false;
+  // A parameter signature in the key column (`**name** (*type*; Default: )`)
+  // is what makes a table a parameter table rather than a prose table whose
+  // header happens to be English. Without it, a translated description cell is
+  // judged as before, so an ordinary table with a translated body still keeps
+  // its English header pending.
+  const parameterShape = lines.some(
+    (line) => /\*\*[^*]+\*\*\s*\(/.test(line) || /\bDefault\s*:/.test(line),
+  );
   let cells = 0;
   let notationCells = 0;
   for (const line of lines) {
@@ -1702,7 +1756,20 @@ export function isParameterTable(text, {names = []} = {}) {
         if (hadMarkup) notationCells += 1;
         continue;
       }
+      // A cell that already carries target-language text is not English left
+      // to translate. It used to count against the notation ratio, so a
+      // parameter table whose description column had been translated stopped
+      // being a parameter table and its English header was retried forever.
+      // The English still has to be a small remainder of the cell (the same
+      // balance rule `tableRowIsEnglish` uses); a cell where English dominates
+      // is real debt and rejects the table.
       const words = naturalLanguageWords(value);
+      const language = cellLanguage(value, names);
+      if (parameterShape && language.cjk > 0) {
+        if (language.lower >= 2 && language.lower * 1.5 >= language.cjk) return false;
+        notationCells += 1;
+        continue;
+      }
       if (words.length >= 3) return false;
       if (/[.!?](?:\s|$)/.test(value)) return false;
       // A short label wrapped in markup (`<code>enabled</code>`) is notation,
@@ -1831,7 +1898,7 @@ export function tableRowIsEnglish(row, {names = [], header = false} = {}) {
     // Latin letters alone are not a debt: a translated header keeps acronyms
     // and identifiers (`PTP 端口`, `vendor-id`, `AES-CBC`, `DSCP 标签`). Flag
     // only a word that is language by the same notation test the body uses.
-    return cells.some((cell) => headerCellIsEnglish(cell));
+    return cells.some((cell) => headerCellIsEnglish(cell, names));
   }
   for (let index = 0; index < cells.length; index++) {
     // In a multi-column table the first cell is the row's key: a parameter name,
@@ -1864,8 +1931,18 @@ export function tableRowIsEnglish(row, {names = [], header = false} = {}) {
  * shared notation rule; a plain word (`Property`, `Offload`, `Home`) is
  * language, an acronym or identifier (`PTP`, `vendor-id`, `AES-CBC`) is not.
  */
-function headerCellIsEnglish(cell) {
-  const text = stripHtmlMarkup(String(cell ?? '')).replace(/`[^`]*`/g, ' ');
+function headerCellIsEnglish(cell, names = []) {
+  const text = stripPolicyNames(
+    stripHtmlMarkup(String(cell ?? '')).replace(/`[^`]*`/g, ' '),
+    names,
+  );
+  // A header cell that already carries target text is a translated label with
+  // technical terms left in English (`硬件卸载（HW Offload）`, `Dante 优先级`,
+  // `容量 (Ah)`). Judge the remainder with the body's balance rule instead of
+  // flagging every plain word: Latin letters next to more Han characters are
+  // not untranslated English.
+  const {lower, cjk} = cellLanguage(text, names);
+  if (cjk > 0) return lower >= 2 && lower * 1.5 >= cjk;
   for (const word of text.match(/[A-Za-z0-9][A-Za-z0-9._-]*/g) || []) {
     if (!isNotationToken(word)) return true;
   }
@@ -1909,6 +1986,7 @@ export function tableRowsUntranslated(text, {names = []} = {}) {
 const ENGLISH_ONLY_MATCHERS = {
   'notation-list': (text, options) => isNotationList(text, options),
   'parameter-table': (text, options) => isParameterTable(text, options),
+  'model-list': (text) => isModelList(text),
 };
 
 /**

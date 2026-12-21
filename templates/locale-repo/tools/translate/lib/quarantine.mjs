@@ -51,8 +51,13 @@ export const QUARANTINE_FILE = 'quarantine.json';
  * instead of serving out the old cooldown.
  * 11 (2026-12-21): a header is judged word by word, so a translated header
  * that keeps acronyms and identifiers is no longer counted as English.
+ * 12 (2026-12-21): a header cell that carries target text is judged by the
+ * English-outweighs-translated-text rule, a parameter table whose description
+ * column is translated is still a parameter table, a heading that is only
+ * inline code is technical, and a model list is policy English; blocks
+ * recorded under the old rules must retry.
  */
-export const QUARANTINE_TOOLCHAIN = 11;
+export const QUARANTINE_TOOLCHAIN = 12;
 export const DEFAULT_FAILURE_THRESHOLD = 3;
 export const DEFAULT_COOLDOWN_MS = 6 * 60 * 60 * 1000;
 

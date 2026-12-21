@@ -19,6 +19,7 @@ import {
   isNotationEcho,
   isNotationOnly,
   isNotationToken,
+  isParameterTable,
   isScriptLikeBlock,
   isTranslatableProse,
   naturalLanguageWords,
@@ -168,6 +169,61 @@ test('a translated header keeps its acronyms and identifiers', () => {
   assert.deepEqual(tableRowsUntranslated(mixed), []);
   const stillEnglish = ['| 功能 | HW Offload |', '| :-- | :--: |', '| STP/RSTP | ✓ |'].join('\n');
   assert.deepEqual(tableRowsUntranslated(stillEnglish), [0]);
+  // A prose table is not exempt: the English header and the English body row
+  // both stay pending.
+  const proseTable = [
+    '| Feature | Notes |',
+    '| :-- | :-- |',
+    '| STP/RSTP | Keeps the spanning tree running |',
+  ].join('\n');
+  assert.deepEqual(tableRowsUntranslated(proseTable), [0, 2]);
+});
+
+test('a header that already carries target text is judged by balance', () => {
+  // A translated label may keep a technical term or unit in English; every
+  // Latin word used to count, so these headers were retried forever.
+  for (const header of [
+    '| 功能 | 硬件卸载（HW Offload） |',
+    '| Dante 优先级 | 用途 | DSCP 标签 | DSCP 值 |',
+    '| 制造商数据 | Hex（十六进制） | 说明 |',
+    '| 待机 | 2 · **容量 (Ah)** 小时，并保持启用状态 | 用于 UPS 应用场景的铅酸电池 |',
+  ]) {
+    assert.equal(tableRowIsEnglish(header, {header: true}), false, header);
+  }
+  // English that outweighs the translated text is still debt.
+  assert.equal(
+    tableRowIsEnglish('| 说明 | This is a long English explanation of the option |', {header: true}),
+    true,
+  );
+});
+
+test('a parameter table stays one after its description column is translated', () => {
+  const table = [
+    '| Property | Description |',
+    '| :-- | :-- |',
+    '| **channel** (*list*; Default: ) | 从 Channel 名称中获取的用户自定义列表 |',
+    '| **comment** (*string*; Default: ) | 配置模板的简短描述 |',
+  ].join('\n');
+  assert.equal(isParameterTable(table), true);
+  assert.deepEqual(tableRowsUntranslated(table), []);
+  // An untranslated English description still rejects the exemption.
+  const withEnglish = table.replace(
+    '配置模板的简短描述',
+    'A short description of the configuration template',
+  );
+  assert.equal(isParameterTable(withEnglish), false);
+});
+
+test('a heading that is only inline code is technical', () => {
+  assert.equal(isTranslatableHeading('#### `VLAN Map`', {locale: 'zh-Hans'}), false);
+  assert.equal(isTranslatableHeading('## `bridge` and `switch`', {locale: 'zh-Hans'}), true);
+  // The product-link heading is declared English by the policy data.
+  assert.equal(
+    isTranslatableHeading('## [The Things Stack](/docs/internet-of-things/lora/user-guides/the-things-stack)', {
+      locale: 'zh-Hans',
+    }),
+    false,
+  );
 });
 
 test('a quoted RouterOS transcript is script, not prose', () => {

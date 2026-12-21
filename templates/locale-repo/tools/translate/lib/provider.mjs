@@ -269,7 +269,8 @@ export function baseSystem(profile) {
     'Rules, in order of importance:\n' +
       '1. Preserve block structure exactly: the same headings, the same list markers, the same table rows,\n' +
       '   the same paragraph boundaries, the same number of blank-line separated blocks.\n' +
-      '2. Reproduce every HTML/MDX tag and attribute character for character.\n' +
+      '2. Reproduce every HTML/MDX tag name, attribute name and structural attribute value exactly.\n' +
+      '   A string attribute that carries human-readable text is prose: translate it under rule 9.\n' +
       '3. Translate prose only: headings, paragraphs, list items, table cells, image alt text.\n' +
       '4. Never translate identifiers: CLI commands, menu paths, parameter and property names, enum\n' +
       '   values, flags, protocol and product names, RouterOS and MikroTik, anything in backticks,\n' +

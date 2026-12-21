@@ -613,7 +613,7 @@ export function reconcileJsxProps(source, target) {
     if (replacements.size === 0) continue;
     let raw = entry.raw;
     for (const [start, {end, value}] of [...replacements].sort((a, b) => b[0] - a[0])) {
-      raw = raw.slice(0, start) + JSON.stringify(value) + raw.slice(end);
+      raw = raw.slice(0, start) + encodeLeaf(entry.kind, raw[0], value) + raw.slice(end);
     }
     // Re-parse the rebuilt literal: a value with an unbalanced quote or brace
     // would break the MDX compile, so it is rejected here instead.
@@ -635,4 +635,23 @@ export function reconcileJsxProps(source, target) {
     text = text.slice(0, edit.start) + edit.text + text.slice(edit.end);
   }
   return {text, changed, replaced};
+}
+
+/**
+ * One translated leaf, escaped for the literal it replaces.
+ *
+ * A JSON expression is replaced inside its braces, so `JSON.stringify` is the
+ * right encoding. A plain quoted attribute or a backtick template keeps its
+ * own delimiters in `raw`: the leaf offsets point *inside* them, so stringifying
+ * again produced `typ=""Will 消息已启用""` and turned a good answer into a
+ * structure failure.
+ */
+function encodeLeaf(kind, quote, value) {
+  const text = String(value ?? '');
+  if (kind === 'json') return JSON.stringify(text);
+  if (kind === 'template') {
+    return text.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${');
+  }
+  if (quote === "'") return text.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  return JSON.stringify(text).slice(1, -1);
 }

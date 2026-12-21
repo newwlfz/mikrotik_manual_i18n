@@ -499,6 +499,18 @@ export function isTranslatableHeading(line, options = {}) {
   if (!heading || CJK.test(languageText(heading))) return false;
   const policy = headingTranslationVerdict(heading, options);
   if (policy !== null) return policy;
+  // A heading that is only inline code (plus link/emphasis punctuation) names
+  // an identifier, not a sentence: `#### `VLAN Map`` is a property name the
+  // model answers with itself. Data policy above still wins, so a heading
+  // listed in `must_translate` is translated even when it is code-shaped.
+  if (
+    heading
+      .replace(/`[^`]*`/g, ' ')
+      .replace(/\]\([^)]*\)/g, ' ')
+      .replace(/[\s*_~[\]()]+/g, '') === ''
+  ) {
+    return false;
+  }
   if (/^[a-z0-9/._-]+$/.test(heading)) return false;
   if (/^[A-Za-z0-9./_+:-]+$/.test(heading) && /\d/.test(heading)) return false;
   if (/\s/.test(heading)) {
