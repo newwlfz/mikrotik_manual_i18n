@@ -24,6 +24,20 @@ Status vocabulary: `open` (nobody started), `in-progress` (a session is on it),
 `blocked` (needs a human, a credential or another item), `watch` (monitor, no
 change now), `done` (acceptance met; keep the row for one cycle, then delete it).
 
+## How you know it's time
+
+The weekly **Evolution audit** (`.github/workflows/evolution-audit.yml`) reads
+the policy data and every locale ledger and writes
+`state/evolution-report.json`. When a review trigger fires it opens or updates
+one GitHub Issue labelled `evolution`, titled `[evolution-audit] review needed`;
+when nothing fires it stays quiet (and closes a stale issue). The trigger table,
+thresholds and manual commands are in
+[`EVOLUTION.md` §4.6](EVOLUTION.md#46-how-you-know-its-time-the-evolution-audit).
+
+So the loop is: the issue appears → read the linked report → pick the matching
+item below (or add one) → triage with `EVOLUTION.md` → update this file → close
+the issue when the trigger is resolved or accepted.
+
 ## Index
 
 | Id | Item | Band | Status |
@@ -39,6 +53,7 @@ change now), `done` (acceptance met; keep the row for one cycle, then delete it)
 | EVO-09 | Review the 30-minute batch budget after throughput data | P1 | watch |
 | EVO-10 | Review keep-English locks for hidden prose | P1 | open |
 | EVO-11 | Make `fanout-check` a CI hard gate on a three-checkout runner | P2 | open |
+| EVO-12 | Tune the evolution-audit thresholds after a few weekly reports | P2 | watch |
 
 ---
 
@@ -194,3 +209,17 @@ change now), `done` (acceptance met; keep the row for one cycle, then delete it)
 | Next step | Provide a runner (or job) with all three checkouts and their built `build/index.html`, or a documented way to reconstruct the build meta; then switch the advisory step to fail-closed. Do not relax the assertion to get there. |
 | Relevant files | `.github/workflows/pages.yml`, `tools/content/fanout-check.mjs`, `tools/content/sync-contract.mjs`, `guides/FANOUT.md`, `guides/CONTRACT.md` |
 | Acceptance | CI fails on real registry/structure/build-meta drift; the check is clean on a real three-checkout run; the advisory marker is removed. |
+
+---
+
+## EVO-12 Tune the evolution-audit thresholds after a few weekly reports
+
+| Field | Value |
+| --- | --- |
+| Status | `watch` |
+| Band | P2 |
+| Why | The audit's first thresholds are guesses grounded in the 2026-12-21 counts (`consecutive_stalls >= 3`, quarantine `>= 5` active or `failures >= 2`, dead-asset warning 14 days, policy growth `> 20%` with `>= 5` new entries or `>= 25` absolute). Too tight and the issue becomes noise that gets ignored; too loose and a real accumulation hides. |
+| Check first | The last few `state/evolution-report.json` commits and the closed `evolution` issues: which trigger repeated without a matching fix, and which was missed. |
+| Next step | After 3–4 weekly runs, compare each trigger's firings with what a session actually did. Adjust only `THRESHOLDS` in `tools/ci/evolution-audit.mjs` (with the test fixtures updated in the same commit), never the workflow's decision logic. |
+| Relevant files | `tools/ci/evolution-audit.mjs`, `tools/ci/evolution-audit.test.mjs`, `state/evolution-report.json`, `guides/EVOLUTION.md` §4.6 |
+| Acceptance | A written decision with the observed firing counts (keep or change each threshold), updated tests, and one audit run confirming the new behaviour. |

@@ -89,8 +89,9 @@ language repository ──► its pages.yml: translate → build → deploy
 
 ### 2.2 Hub workflows
 
-Eight workflows live in `.github/workflows/`. Only `pages.yml` also writes to
-language repositories (through the publisher).
+Nine workflows live in `.github/workflows/`. Only `pages.yml` also writes to
+language repositories (through the publisher); `evolution-audit.yml` only
+reads them.
 
 | Workflow | Trigger | Role | Writes |
 | --- | --- | --- | --- |
@@ -102,6 +103,7 @@ language repositories (through the publisher).
 | `bootstrap-locales.yml` | manual (`locales`, optional `repos`) | Generate the skeleton Release locally, render it offline per locale, push the first commit to an empty repository, register the locale, dispatch publish and the locale workflow | New locale repositories; `locales.json` |
 | `fidelity.yml` | manual; backup cron | Sample 20 pages, compare structural metrics with the official site, commit the report | `state/fidelity.json` |
 | `release-skeleton.yml` | manual `version`; tag `skeleton-v*` | Package `templates/locale-repo/` into a Release (tar.gz + manifest with per-file SHA-256) | GitHub Release |
+| `evolution-audit.yml` | weekly `17 2 * * 1` UTC; manual `dry_run` | Audit policy data, locale ledgers and chain health; write the report; open/update one tracking issue when review is due (§4.6) | `state/evolution-report.json`; the `evolution` issue |
 
 The heartbeat exists because GitHub `schedule` has been observed not to fire in
 this repository at all for 30+ hours. Cron entries are kept as backups; the
@@ -587,6 +589,62 @@ data entries in the same commit series so the data stays a short exception list.
 - The ledger is audit, not policy: thresholds come from the caller
   (`config/translation.yml` or environment variables), never from the ledger.
 
+### 4.6 How you know it's time (the evolution audit)
+
+The review triggers above are now checked automatically, so "when is a new
+session needed?" is visible without reading every ledger by hand:
+
+- **Workflow**: `.github/workflows/evolution-audit.yml`, weekly
+  (`17 2 * * 1` UTC) and `workflow_dispatch`. It reads the hub policy data and
+  each locale repository's committed state through the GitHub API, never writes
+  to a locale.
+- **Report**: `state/evolution-report.json`, committed by the workflow
+  (`[skip ci]`; `pages.yml` ignores `state/**`, so no site rebuild). It carries
+  per-locale chain/run/ledger facts, policy entry counts, growth since the
+  previous report and the trigger list with evidence.
+- **Notification**: one GitHub Issue with label `evolution` and title
+  `[evolution-audit] review needed`. The workflow creates it, comments fresh
+  evidence on it, or comments "audit clean" and closes it. No issue means no
+  review is due.
+- **Tool**: `tools/ci/evolution-audit.mjs` (audit and report) and
+  `tools/ci/evolution-issue.mjs` (issue only). Thresholds are the documented
+  `THRESHOLDS` constant in the audit, not a second gate.
+
+| Trigger id | Severity | Fires when |
+| --- | --- | --- |
+| `chain-halted` | critical | `state/chain.json` has `halted: true` |
+| `chain-stalls` | high | `consecutive_stalls >= 3` (the chain itself halts a 429 at 3) |
+| `no-progress-stuck` | high | `last_outcome=no_progress` and `pending` did not move since the previous report |
+| `quarantine-review` | high | quarantine has `>= 5` active entries, or any entry has `failures >= 2` |
+| `intentional-ledger` | high | an `unidentified` entry or a malformed ledger entry (`verify` already fails) |
+| `locale-read-failure` | high | any non-404 API/network/JSON read failure (a missing `chain.json` counts) |
+| `force-translate-review` | medium | `force-translate.yml` has any entry (it is temporary by definition) |
+| `dead-asset-expiry` | high / medium | an allowlist entry is expired or invalid / expires within 14 days |
+| `policy-growth` | medium | a policy file grows `> 20%` with `>= 5` new entries, or `>= 25` in one file |
+| `policy-parse-error` | high | a policy YAML does not parse |
+| `previous-report-invalid` | medium | the committed report cannot be read, so growth is blind |
+
+Run it by hand when you want the current answer before the next Monday:
+
+```bash
+node tools/ci/evolution-audit.mjs --dry-run     # print the report, write nothing
+node tools/ci/evolution-audit.mjs               # write state/evolution-report.json
+node tools/ci/evolution-audit.mjs --summary     # Markdown summary of the last report
+# or dispatch .github/workflows/evolution-audit.yml with dry_run=true
+```
+
+**When the issue appears**, a new session should: open the issue and the report
+it links; refresh the live state (`§3.1`, `§6`) because the issue may be a week
+old; match each trigger to a backlog item (or write one); classify it with the
+buckets in `§3.5` and fix the layer, not the number; update
+`EVOLUTION-BACKLOG.md` with what was learned; and close the issue only when the
+trigger is resolved or deliberately accepted (the next audit will reopen the
+conversation if it is not).
+
+The audit detects and points; it does not decide. Genericization, a threshold
+change or a policy entry still needs a session with judgment, and the issue is
+the hand-off, not the fix.
+
 ---
 
 ## 5. Change management
@@ -732,8 +790,9 @@ These are snapshots, not guarantees. Refresh them with the commands above.
 | Hub `main` | `60ecd03cf` (`fix(translate): a mixed table identity is not a notation echo`), 2026-12-21 04:01 +08, before this guide's commit | `git log -1` |
 | Registered locales | `en`, `zh-Hans` (zh-Hant is not in `locales.json` yet) | `locales.json` |
 | zh-Hans chain | `pending=9`, `halted=false`, `consecutive_stalls=5`, `last_outcome=no_progress`, `next_attempt=2026-12-21T02:44:05Z` | live `state/chain.json`, fetched 2026-12-21 ~10:40 +08 |
-| zh-Hans quarantine | 21 entries across 10 files; reasons `table-rows-untranslated:1` ×13, `echo` ×7, `not_translated` ×1 | live `quarantine.json` |
+| zh-Hans quarantine | 21 entries; reasons `table-rows-untranslated:1` ×15, `echo` ×5, `not_translated` ×1 | live `quarantine.json`, 2026-12-21 ~11:10 +08 |
 | zh-Hans intentional ledger | 1978 entries: `heading-exempt` 1945, `tm-identity` 23, `policy-satisfied` 10 | live `intentional-english.json` |
+| Latest evolution audit | 4 triggers: `chain-stalls`, `quarantine-review`, `dead-asset-expiry` (8 entries expiring), `force-translate-review` (8 entries) | `node tools/ci/evolution-audit.mjs --dry-run`, 2026-12-21 ~11:12 +08 |
 | Sites | hub and zh-Hans both answered HTTP 200 | `curl -o /dev/null -w '%{http_code}'` |
 
 The nine remaining pending units are the current tail of the zh-Hans chain. A

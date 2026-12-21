@@ -175,6 +175,19 @@ const WHITELIST = [
     reason: 'hub-only: tests the shared Pages provisioning helper (404 create, legacy switch, explicit failure)',
   },
   {
+    path: 'tools/ci/evolution-audit.mjs',
+    reason:
+      'hub-only: audits the hub policy data and every locale ledger through the GitHub API and writes state/evolution-report.json; locale repositories neither own the registry nor the policy-data review cycle',
+  },
+  {
+    path: 'tools/ci/evolution-issue.mjs',
+    reason: 'hub-only: opens/updates/closes the single evolution-audit issue in the hub; locale repositories have no tracking issue',
+  },
+  {
+    path: 'tools/ci/evolution-audit.test.mjs',
+    reason: 'hub-only: tests the evolution audit trigger thresholds, fail-visible reads and the audit workflow',
+  },
+  {
     path: 'tools/sync/orphan-regression.test.mjs',
     reason: 'hub-only: regression guard for 404/410 orphan cleanup and fail-closed upstream verify behavior',
   },

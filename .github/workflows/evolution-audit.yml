@@ -1,0 +1,153 @@
+name: Evolution audit
+
+# Weekly "is a new session needed?" audit of the case-specific policy data, the
+# locale ledgers and the chain health. It writes `state/evolution-report.json`,
+# puts a summary in the job summary, and opens (or updates) exactly one GitHub
+# Issue when review is due. A clean audit stays quiet.
+#
+# This workflow only reads the locale repositories through the GitHub API. It
+# never pushes to them, and its own state commit is under `state/`, which
+# `pages.yml` ignores, so it does not rebuild any site.
+#
+# Triage instructions: guides/EVOLUTION.md · Open items: guides/EVOLUTION-BACKLOG.md
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Print the report only: do not commit it and do not touch the tracking issue'
+        type: boolean
+        default: false
+  schedule:
+    # Weekly, Monday 02:17 UTC. Cron in this repository has been unreliable;
+    # a missed week is harmless because the report is cumulative and the next
+    # run re-reads the live state. Manual dispatch is the reliable path.
+    - cron: '17 2 * * 1'
+
+permissions:
+  contents: write # commit state/evolution-report.json
+  issues: write # create / comment / close the tracking issue
+  actions: read
+
+concurrency:
+  group: evolution-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Same npm cache setup as pages.yml: the repository `.npmrc` points at
+      # ../work/npm-cache for local convenience, CI uses the runner temp dir.
+      - name: Prepare npm cache directory
+        env:
+          NPM_CONFIG_CACHE: ${{ runner.temp }}/npm-cache
+        run: mkdir -p "$NPM_CONFIG_CACHE"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        env:
+          NPM_CONFIG_CACHE: ${{ runner.temp }}/npm-cache
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        env:
+          NPM_CONFIG_CACHE: ${{ runner.temp }}/npm-cache
+        run: npm ci
+
+      # The audit is a report, not a gate: triggers never fail this step.
+      # Exit 1 means the script itself broke (bad registry, unwritable file).
+      # Tokens are only read from the environment and never printed.
+      - name: Run the evolution audit
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CROSS_REPO_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ '${{ inputs.dry_run }}' = 'true' ]; then
+            node tools/ci/evolution-audit.mjs --dry-run | tee "$RUNNER_TEMP/evolution-report.json"
+          else
+            node tools/ci/evolution-audit.mjs
+          fi
+
+      - name: Write the job summary
+        if: always()
+        run: |
+          set -euo pipefail
+          if [ -f state/evolution-report.json ]; then
+            report=state/evolution-report.json
+          elif [ -f "$RUNNER_TEMP/evolution-report.json" ]; then
+            report="$RUNNER_TEMP/evolution-report.json"
+          else
+            echo '### Evolution audit' >> "$GITHUB_STEP_SUMMARY"
+            echo '' >> "$GITHUB_STEP_SUMMARY"
+            echo 'No report was written; see the audit step log.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          node tools/ci/evolution-audit.mjs --summary --report="$report" >> "$GITHUB_STEP_SUMMARY"
+
+      # Rebase-and-retry like the heartbeat/fidelity state writes: the heartbeat
+      # commits a lease every 30 minutes, so a plain push is almost always
+      # rejected. `[skip ci]` keeps the commit from starting any workflow.
+      - name: Commit the report
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if [ -z "$(git status --porcelain -- state/evolution-report.json)" ]; then
+            echo '[evolution-audit] no change in state/evolution-report.json'
+            exit 0
+          fi
+          git add state/evolution-report.json
+          git commit -m "chore(evolution): audit report $(date -u +%F) [skip ci]"
+          branch=main
+          attempt=0
+          while :; do
+            attempt=$((attempt + 1))
+            git fetch origin "$branch"
+            if ! git rebase --autostash "origin/$branch"; then
+              echo "::warning title=evolution-audit rebase 失败::第 $attempt 次 rebase 冲突，中止并保留远端状态。"
+              git rebase --abort || true
+              break
+            fi
+            if git push origin "HEAD:$branch"; then
+              echo "[evolution-audit] pushed to $branch (attempt $attempt)"
+              exit 0
+            fi
+            if [ "$attempt" -ge 3 ]; then
+              break
+            fi
+            backoff=$((attempt * 5))
+            [ "$attempt" -ge 2 ] && backoff=15
+            [ "$attempt" -ge 3 ] && backoff=45
+            echo "::warning title=push 被拒::第 $attempt 次被拒（远端又有新提交），${backoff}s 后重试。"
+            sleep "$backoff"
+          done
+          echo "::warning title=evolution-audit 报告未提交::连续 3 次 push 被拒；state/evolution-report.json 未更新，下一轮会重试。"
+
+      # Dry runs still answer "would an issue be created?" without writing.
+      - name: Preview the tracking-issue action
+        if: ${{ inputs.dry_run == true }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SERVER_URL: ${{ github.server_url }}
+        run: node tools/ci/evolution-issue.mjs --dry-run --report="$RUNNER_TEMP/evolution-report.json"
+
+      # One issue, updated in place. API errors are workflow warnings, not a
+      # failed audit (and never a token in the log).
+      - name: Open or update the tracking issue
+        if: ${{ !cancelled() && inputs.dry_run != true }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SERVER_URL: ${{ github.server_url }}
+        run: node tools/ci/evolution-issue.mjs --report=state/evolution-report.json
