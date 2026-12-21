@@ -161,23 +161,40 @@ async function translateCellRuns(cell, {chat, locale, budget}) {
     if (pieces[index].startsWith('<')) continue;
     const words = pieces[index].trim().match(/[A-Za-z][A-Za-z'’-]*/g) || [];
     if (words.length < 3) continue;
-    if (/[\u3400-\u9fff]/.test(pieces[index])) continue;
-    runs.push(index);
+    // A run that already carries Han characters is still retried when English
+    // remains next to them (`Actions log + the 需重建 list from`): the answer
+    // must keep the Chinese and the inline code, which is checked below.
+    runs.push({index, mixed: /[\u3400-\u9fff]/.test(pieces[index])});
   }
   if (runs.length === 0 || runs.length > MAX_CELL_RUNS) return null;
   let changed = 0;
-  for (const index of runs) {
+  for (const {index, mixed} of runs) {
     if (budget.left <= 0) break;
     budget.left -= 1;
     const original = pieces[index];
     const answer = await chat(
-      `Translate this documentation sentence into ${targetLanguage(locale)}. ` +
-        'Output only the translation, without the English original:\n\n' +
-        original.trim(),
+      mixed
+        ? `Translate only the English in this documentation fragment into ${targetLanguage(locale)}. ` +
+            'Keep the existing Chinese text and every inline code span exactly as written. ' +
+            'Output only the fragment:\n\n' +
+            original.trim()
+        : `Translate this documentation sentence into ${targetLanguage(locale)}. ` +
+            'Output only the translation, without the English original:\n\n' +
+            original.trim(),
     );
-    const value = String(answer ?? '').trim();
+    let value = String(answer ?? '').trim();
     if (!value || !/[\u3400-\u9fff]/.test(value) || /[<>]/.test(value)) continue;
     if (scriptIssues(value, locale).length) continue;
+    if (inlineCodeEntries(original).length > 0) {
+      // Restore code spans the answer left as plain text, then require the
+      // same spans as the source: a fragment that dropped or translated a
+      // command is not a translation of the fragment.
+      value = repairInlineCode(original, value).text;
+      // Order is not structure here: a translated sentence may move a code
+      // span; losing or rewriting one is what must be rejected.
+      const spans = (text) => inlineCodeEntries(text).map((entry) => entry.value).sort();
+      if (!sameSequence(spans(original), spans(value))) continue;
+    }
     // A model that answers with the prompt instead of the translation would
     // otherwise be accepted: the prompt names the target language, so it
     // contains Han characters. A translation neither repeats the English run
@@ -290,20 +307,27 @@ export async function repairTableWithModel({
         budget.left -= 1;
         const answer = await chat(cellPrompt(locale, cell));
         let candidate = String(answer ?? '').trim();
-        if (!candidate || (candidate.includes('\n') && /^\s*\|/m.test(candidate))) continue;
-        if (!sameRowShape(cell, candidate)) {
+        if (candidate.includes('\n') && /^\s*\|/m.test(candidate)) candidate = '';
+        if (candidate && !sameRowShape(cell, candidate)) {
           const repaired = repairMdxTags(cell, candidate);
-          if (repaired.unfixable || !sameRowShape(cell, repaired.text)) continue;
-          candidate = repairInlineCode(cell, repaired.text).text;
-          if (!sameRowShape(cell, candidate)) continue;
+          if (!repaired.unfixable && sameRowShape(cell, repaired.text)) {
+            candidate = repairInlineCode(cell, repaired.text).text;
+          }
+          if (!sameRowShape(cell, candidate)) {
+            // The answer changed the tag/link/code skeleton. Do not give up:
+            // the run pass below edits text between tags only, so it cannot
+            // change the skeleton and is the safe way to finish this cell.
+            rejected.push('cell-shape');
+            candidate = '';
+          }
         }
-        lastAnswer = candidate;
-        if (tableRowIsEnglish(`|${candidate}|`) && !madeProgress(cell, candidate)) {
+        if (candidate) lastAnswer = candidate;
+        if (!candidate || tableRowIsEnglish(`|${candidate}|`)) {
           // The runs of a long HTML cell are translated in rounds: one round
           // may leave a fragment English, and the next round only sees the
           // fragments that are still English. Stop as soon as a round changes
           // nothing (the model is repeating itself) or the row reads translated.
-          let current = cell;
+          let current = candidate || cell;
           for (let round = 0; round < 3 && budget.left > 0; round++) {
             const runs = await translateCellRuns(current, {chat, locale, budget});
             if (!runs || runs.translated === 0) break;

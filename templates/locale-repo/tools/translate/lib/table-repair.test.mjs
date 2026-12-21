@@ -330,3 +330,43 @@ test('a cell run that is echoed once is retried in the next round', async () => 
   assert.match(result.text, /第二句中文/);
   assert.deepEqual(tableRowsUntranslated(result.text), []);
 });
+
+test('a cell answer that breaks the tag skeleton is finished by the run pass', async () => {
+  const CELL = ' First sentence here. <strong>Second sentence here.</strong> ';
+  const ROW = `| **mode** |${CELL}|`;
+  const source = ['| 属性 | 描述 |', '| :-- | :-- |', ROW].join('\n');
+  const chat = (prompt) => {
+    if (prompt.includes('Markdown table row')) return ROW;
+    // The cell answer drops the <strong> pair: the shape check must reject it.
+    if (prompt.includes('Markdown table cell')) return '第一句中文。第二句中文。';
+    if (prompt.includes('First sentence here.')) return '第一句中文。';
+    if (prompt.includes('Second sentence here.')) return '第二句中文。';
+    return prompt;
+  };
+  const result = await repairTableWithModel({source, target: source, chat, locale: 'zh-Hans'});
+  assert.equal(result.translated, 1);
+  assert.deepEqual(result.rows, []);
+  assert.match(result.text, /<strong>/, 'the tag skeleton is the source one');
+  assert.deepEqual(tableRowsUntranslated(result.text), []);
+});
+
+test('a mixed run keeps its Chinese and its inline code while the English is translated', async () => {
+  const CELL = ' 已完成。 Actions log + the `需重建` list from `node tools/x.mjs --json` ';
+  const ROW = `| **step** |${CELL}|`;
+  const source = ['| 属性 | 描述 |', '| :-- | :-- |', ROW].join('\n');
+  const chat = (prompt) => {
+    if (prompt.includes('Markdown table row')) return ROW;
+    if (prompt.includes('Markdown table cell')) return CELL;
+    if (prompt.includes('Actions log')) {
+      // The code spans are reordered but both survive.
+      return '操作日志 + 来自 `node tools/x.mjs --json` 的 `需重建` 列表';
+    }
+    return prompt;
+  };
+  const result = await repairTableWithModel({source, target: source, chat, locale: 'zh-Hans'});
+  assert.equal(result.translated, 1);
+  assert.match(result.text, /操作日志/);
+  assert.match(result.text, /`需重建`/);
+  assert.match(result.text, /`node tools\/x\.mjs --json`/);
+  assert.deepEqual(tableRowsUntranslated(result.text), []);
+});
