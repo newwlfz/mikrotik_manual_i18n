@@ -46,7 +46,7 @@ the issue when the trigger is resolved or accepted.
 | EVO-02 | P1 mirror reconciliation engine | P1 | open |
 | EVO-03 | P2 hub asset manifest for offline locale verification | P2 | open |
 | EVO-04 | Static orphan cleanup for the non-image static subtrees | P2 | open |
-| EVO-05 | Eight dead-asset hardware PDFs (expire 2026-12-31) | P1 | watch |
+| EVO-05 | Eight dead-asset hardware PDFs (expire 2026-12-31) | P1 | done |
 | EVO-06 | Consolidate policy data (force-translate and English-only review) | P1 | in-progress |
 | EVO-07 | Review the intentional-English ledger | P1 | in-progress |
 | EVO-08 | Final tail: 9 pending blocks and site deployment | P0 | in-progress |
@@ -54,6 +54,7 @@ the issue when the trigger is resolved or accepted.
 | EVO-10 | Review keep-English locks for hidden prose | P1 | open |
 | EVO-11 | Make `fanout-check` a CI hard gate on a three-checkout runner | P2 | open |
 | EVO-12 | Tune the evolution-audit thresholds after a few weekly reports | P2 | watch |
+| EVO-13 | Restore the eight hardware PDF attachments | P2 | open |
 
 ---
 
@@ -118,13 +119,14 @@ the issue when the trigger is resolved or accepted.
 
 | Field | Value |
 | --- | --- |
-| Status | `watch` |
+| Status | `done` (allowlist resolved 2026-12-21; attachment repair follows in EVO-13) |
 | Band | P1 |
 | Why | Eight Intercel/RDS hardware PDF references are suppressed by `config/dead-asset-refs.yml` because upstream no longer serves them. The entries expire on 2026-12-31; an expired entry fails the gate. They also hide real user-facing attachments. |
 | Check first | `grep -n 'ref:\|until:' config/dead-asset-refs.yml`; `npm run verify:dead-asset-refs`; check the official hardware pages for a recovered file |
 | Next step | Before the expiry, either recover the files (upstream or an archive) and remove the entry, or rewrite the reference to a live target, or renew the entry with a new documented date and an issue. Never extend silently: the `until` field is the reminder. |
 | Relevant files | `config/dead-asset-refs.yml`, `tools/verify/dead-asset-refs.mjs`, `hardware/lte-products/intercell.md`, `tools/lib/dead-asset-refs.mjs` |
-| Acceptance | No expired entry; each remaining entry has a reason and a future date; the gate passes; the reader no longer sees a dead link (or the suppression is still intentional and documented). |
+| Resolution | 2026-12-21: `git grep '/hardware/img/' -- '*.md' '*.mdx' '*.ts' '*.json' '*.yml'` matched only `config/dead-asset-refs.yml` and its template copy, so the eight entries suppressed no live reference; their expiry was the only remaining effect. Both allowlists are now empty. The PDF bytes survive in `archive/2026-12-04-pre-session/.../static/assets/files/` (content-addressed), while the hardware pages still link them relatively (`./img/…`), which the dead-asset gate does not scan. Restoring them is a content task (EVO-13), not an allowlist entry. |
+| Acceptance | Met for the allowlist: no entry, no expiry trigger, the gate has nothing to suppress. |
 
 ---
 
@@ -136,7 +138,7 @@ the issue when the trigger is resolved or accepted.
 | Band | P1 |
 | Why | `force-translate.yml`, `english-only-blocks.yml`, heading exemptions and dead-asset entries accumulate one case at a time. Left alone, the data becomes a second, unreviewed classifier that hides debt. The review triggers in `EVOLUTION.md` §4.4 say when a shape must become generic. |
 | Check first | Counts: `grep -c '^  - ' templates/locale-repo/config/english-only-blocks.yml`, `grep -c '^  - ' templates/locale-repo/config/force-translate.yml`, `grep -c '^  - ' templates/locale-repo/config/technical-headings.yml`. Then read the last `run.json.block_errors` and the intentional ledger rule counts. |
-| Next step | Run the consolidation ritual in `EVOLUTION.md` §4.4.1. Priorities: (a) every `force-translate.yml` entry has a comment and a removal condition; (b) English-only prefixes that match real prose are narrowed or replaced by a named matcher; (c) repeated shape ≥3 or in ≥2 locales becomes a generic matcher with a selftest case; (d) obsolete entries removed with the test that justified them. |
+| Next step | 2026-12-21: the eight `force-translate.yml` entries were all the same shape (one natural word + a notation token + a trailing `:`/`.`), so `isTranslatableProse` now accepts that shape and the list is empty. Remaining: review the English-only prefixes and heading exemptions with the ritual in `EVOLUTION.md` §4.4.1; a repeated shape ≥3 or in ≥2 locales becomes a generic matcher with a test. |
 | Relevant files | `templates/locale-repo/config/force-translate.yml`, `english-only-blocks.yml`, `technical-headings.yml`, `policy-blocks.yml`, `dead-asset-refs.yml`, `templates/locale-repo/tools/translate/lib/units.mjs`, `blocks.mjs`, `tools/translate/selftest.mjs` |
 | Acceptance | Each remaining data entry has a stated reason and scope; every remaining entry was re-justified in this review; promoted shapes have fixtures; the data entry count went down or every remaining entry was re-justified; `translate:selftest` and `translate:verify` pass. |
 
@@ -223,3 +225,17 @@ the issue when the trigger is resolved or accepted.
 | Next step | After 3–4 weekly runs, compare each trigger's firings with what a session actually did. Adjust only `THRESHOLDS` in `tools/ci/evolution-audit.mjs` (with the test fixtures updated in the same commit), never the workflow's decision logic. |
 | Relevant files | `tools/ci/evolution-audit.mjs`, `tools/ci/evolution-audit.test.mjs`, `state/evolution-report.json`, `guides/EVOLUTION.md` §4.6 |
 | Acceptance | A written decision with the observed firing counts (keep or change each threshold), updated tests, and one audit run confirming the new behaviour. |
+
+---
+
+## EVO-13 Restore the eight hardware PDF attachments
+
+| Field | Value |
+| --- | --- |
+| Status | `open` |
+| Band | P2 |
+| Why | The hardware pages link eight PDFs relatively (`./img/intercell-….pdf`, `./img/rds-tray-sticker-set.pdf`) and the files are gone from the tree, so a reader gets a 404. The dead-asset allowlist never covered this shape (it only matches root-absolute refs), so removing those entries changed nothing for the reader. The bytes survive in the offline archive, and the RDS file is still served upstream. |
+| Check first | `grep -rn './img/.*\.pdf' hardware`; `find archive -name 'intercell-*.pdf' -o -name 'rds-tray-*.pdf'`; `curl -sI https://manual.mikrotik.com/assets/files/rds-tray-sticker-set-321bec8e5d4d6671e9f982018c3e5e4d.pdf` |
+| Next step | Restore the recovered PDFs to the location the pages resolve (`hardware/<page>/img/`) and let the sync's `fix-links` + PDF cache rewrite them, or teach the pipeline to rewrite relative attachment links through `data/manifests/hardware-pdf.json`. Then `npm run verify:dead-asset-refs`, `verify:assets` and `verify:orphan-assets` must pass. Do not re-add an allowlist entry. |
+| Relevant files | `hardware/lte-products/intercell.md`, `hardware/ethernet-routers/rose-data-server.md`, `tools/sync/fix-links.mjs`, `tools/sync/sync-pdfs.mjs`, `data/manifests/hardware-pdf.json`, `archive/2026-12-04-pre-session/` |
+| Acceptance | Every hardware PDF link resolves in the build; the recovered files are reachable from the page; no dead-asset allowlist entry is needed; the verifiers pass. |
