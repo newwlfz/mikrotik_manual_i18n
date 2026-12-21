@@ -2985,9 +2985,9 @@
       "local_path": "hardware/ethernet-routers/rose-data-server.md",
       "source_url": "https://manual.mikrotik.com/hardware/rose-data-server.md",
       "pdf_notice": "This guide can be downloaded as a <a href=\"/assets/files/rose-data-server-cfc3682039f5697828ed466251ecc33f.pdf\" target=\"_blank\" rel=\"noopener\">PDF file</a>.",
-      "sha256": "058cb18a1c3e2953e81722cf2206aee47661454f865e0eb56f096c7b8b9b9deb",
+      "sha256": "081c0a7669d759bd5f462a5dc20a923b22a4c99c62af795f70640de7d0e8df13",
       "body_sha256": "354f5fa96c1ed4eb46c65ad99201d18cc14ea0ed82842f098cfbfc6f0b8215b7",
-      "bytes": 15039
+      "bytes": 15047
     },
     {
       "slug": "indoor-wireless",
@@ -4124,9 +4124,9 @@
       "category_source": "heading",
       "local_path": "hardware/lte-products/intercell.md",
       "source_url": "https://manual.mikrotik.com/hardware/intercell.md",
-      "sha256": "afde1faf6d6aa17f94773de78f3f32c5ce31f5e344a62a13e42eee980411912a",
+      "sha256": "467e4f54722dd2dea2a74ade7916f47a8aef00d7558b26f4442fd1b87b399c94",
       "body_sha256": "9247c3aa5f33440b62ef4c1f61b5a801ee26537468f847ef2a01afde5988dfeb",
-      "bytes": 12012
+      "bytes": 12068
     },
     {
       "slug": "lamp-5g-r16",
