@@ -1088,7 +1088,13 @@ jobs:
             // `prev` 是链上显式传入的上一批 pending；手动/定时触发的 run 没有
             // 这个 input，就回退到 state.pending（正是上一次写入的 chain.pending）。
             const previousPending = prev !== null ? prev : num(state.pending);
-            if (pending !== null && previousPending !== null && pending > previousPending) {
+            if (pending === 0) {
+              // 收敛是终态：pending=0 时没有可下降的数字，内容 push 之后的空跑
+              // 不能因为「没有下降」累加 stall（会把链推进退避并触发审计的
+              // chain-stalls 告警）。下一次内容增加会把 pending 抬高并清零。
+              stalls = 0;
+              nextAttempt = 0;
+            } else if (pending !== null && previousPending !== null && pending > previousPending) {
               // 内容变多了（总管仓刚推送了新内容）：pending 上升不是"翻译没进展"。
               // 不能写退避，否则下一轮 chain preflight 会因为旧 next_attempt 空转；
               // 等价于把 next_attempt 清零，下一批立刻可跑。幂等：重复的同一
