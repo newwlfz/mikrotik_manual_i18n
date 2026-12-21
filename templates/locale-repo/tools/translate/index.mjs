@@ -2551,8 +2551,13 @@ async function processItem(section, item, client0, state, modelMemory, commentMe
               chat: (prompt) => client.chat(prompt),
               locale,
               canContinue: () => !stopped && !capped && !pageClock.expired(),
-              onRow: ({index, status}) =>
-                progress.write(`table_row_${status}=${file} row=${index}\n`),
+              onRow: ({index, status, requests = 0, reasons = [], last = null}) =>
+                progress.write(
+                  `table_row_${status}=${file} row=${index} requests=${requests}` +
+                    (reasons.length ? ` reasons=${reasons.join(',')}` : '') +
+                    (last ? ` last=${JSON.stringify(last)}` : '') +
+                    '\n',
+                ),
             });
             if (rowRepair.requests > 0) {
               const realigned = alignMdxStructure(block, rowRepair.text);

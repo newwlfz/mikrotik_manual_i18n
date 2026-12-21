@@ -2113,6 +2113,9 @@ export function isTranslatableProse(text) {
   if (words.length >= 2) return true;
   if (words.length !== 1) return false;
   if (!/[.:]$/.test(t.trim())) return false;
+  // A list item is not a lead-in label: `- K-25 set.` is a model name plus one
+  // word and the model correctly keeps it English.
+  if (/^\s*(?:[-*+]|\d+[.)])\s+/.test(t)) return false;
   // The label must also carry a notation token (`Read-only values:`,
   // `On DHCP-Relay:`, `Available SNMP OIDs:`): a bare fragment (`to:`), a
   // plain word (`Where:`) or a console prompt (`R1:`) is not a lead-in label.

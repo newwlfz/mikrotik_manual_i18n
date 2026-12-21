@@ -165,7 +165,7 @@ async function translateCellRuns(cell, {chat, locale, budget}) {
     runs.push(index);
   }
   if (runs.length === 0 || runs.length > MAX_CELL_RUNS) return null;
-  let changed = false;
+  let changed = 0;
   for (const index of runs) {
     if (budget.left <= 0) break;
     budget.left -= 1;
@@ -184,9 +184,9 @@ async function translateCellRuns(cell, {chat, locale, budget}) {
     // nor grows several times over it.
     if (value.includes(original.trim()) || value.length > original.length * 4) continue;
     pieces[index] = original.replace(original.trim(), value);
-    changed = true;
+    changed += 1;
   }
-  return changed ? pieces.join('') : null;
+  return changed > 0 ? {text: pieces.join(''), translated: changed} : null;
 }
 
 /** Cells of one row, outer pipes removed, with the separators kept. */
@@ -238,22 +238,40 @@ export async function repairTableWithModel({
     if (!tableRowIsEnglish(row, {header: index === 0})) continue;
     if (rows.length >= maxRows || budget.left <= 0 || !canContinue()) break;
     let done = null;
+    const rejected = [];
+    let lastAnswer = null;
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
       if (budget.left <= 0 || !canContinue()) break;
       budget.left -= 1;
       const answer = parseRowAnswer(await chat(rowPrompt(locale, sourceRow, {strict: attempt > 1})));
-      if (!answer) continue;
+      if (!answer) {
+        rejected.push('no-row');
+        continue;
+      }
+      lastAnswer = answer;
       // The model rewraps code spans as often as it drops tags; restore them
       // before judging the row, exactly like the block writer does.
       let candidate = repairInlineCode(sourceRow, answer).text;
       if (!sameRowShape(sourceRow, candidate)) {
         const repaired = repairMdxTags(sourceRow, candidate);
-        if (repaired.unfixable || !sameRowShape(sourceRow, repaired.text)) continue;
+        if (repaired.unfixable || !sameRowShape(sourceRow, repaired.text)) {
+          rejected.push('shape');
+          continue;
+        }
         candidate = repairInlineCode(sourceRow, repaired.text).text;
-        if (!sameRowShape(sourceRow, candidate)) continue;
+        if (!sameRowShape(sourceRow, candidate)) {
+          rejected.push('shape');
+          continue;
+        }
       }
-      if (tableRowIsEnglish(candidate) && !madeProgress(sourceRow, candidate)) continue;
-      if (scriptIssues(candidate, locale).length) continue;
+      if (tableRowIsEnglish(candidate) && !madeProgress(sourceRow, candidate)) {
+        rejected.push('english');
+        continue;
+      }
+      if (scriptIssues(candidate, locale).length) {
+        rejected.push('script');
+        continue;
+      }
       done = candidate;
       break;
     }
@@ -279,12 +297,29 @@ export async function repairTableWithModel({
           candidate = repairInlineCode(cell, repaired.text).text;
           if (!sameRowShape(cell, candidate)) continue;
         }
+        lastAnswer = candidate;
         if (tableRowIsEnglish(`|${candidate}|`) && !madeProgress(cell, candidate)) {
-          const runs = await translateCellRuns(cell, {chat, locale, budget});
-          if (!runs) continue;
-          candidate = runs;
+          // The runs of a long HTML cell are translated in rounds: one round
+          // may leave a fragment English, and the next round only sees the
+          // fragments that are still English. Stop as soon as a round changes
+          // nothing (the model is repeating itself) or the row reads translated.
+          let current = cell;
+          for (let round = 0; round < 3 && budget.left > 0; round++) {
+            const runs = await translateCellRuns(current, {chat, locale, budget});
+            if (!runs || runs.translated === 0) break;
+            current = runs.text;
+            if (!tableRowIsEnglish(`|${current}|`)) break;
+          }
+          if (tableRowIsEnglish(`|${current}|`) && !madeProgress(cell, current)) {
+            rejected.push('runs');
+            continue;
+          }
+          candidate = current;
         }
-        if (scriptIssues(candidate, locale).length) continue;
+        if (scriptIssues(candidate, locale).length) {
+          rejected.push('cell-script');
+          continue;
+        }
         cells[cellIndex] = candidate;
         row = joinRow(cells);
         if (!tableRowIsEnglish(row)) {
@@ -296,11 +331,19 @@ export async function repairTableWithModel({
     if (done) {
       tgt.rows[index] = done;
       translated += 1;
-      onRow({index, status: 'translated'});
+      onRow({index, status: 'translated', requests: maxRequests - budget.left});
     } else {
       failed += 1;
       rows.push(index);
-      onRow({index, status: 'failed'});
+      // Bounded diagnostics: why the row was rejected and the last answer, so
+      // the batch log says what to fix instead of only that it failed.
+      onRow({
+        index,
+        status: 'failed',
+        requests: maxRequests - budget.left,
+        reasons: [...new Set(rejected)].slice(0, 6),
+        last: lastAnswer ? lastAnswer.replace(/\s+/g, ' ').slice(0, 160) : null,
+      });
     }
   }
   return {

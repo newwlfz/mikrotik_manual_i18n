@@ -307,3 +307,26 @@ test('enum values and value qualifiers are notation, not untranslated rows', () 
   // A sentence next to a translated cell is still prose.
   assert.equal(tableRowIsEnglish('| **frequency** | Channel frequency value in MHz on which AP will operate. |'), true);
 });
+
+test('a cell run that is echoed once is retried in the next round', async () => {
+  const CELL = ' First sentence here. <br/> Second sentence with several more English words here. ';
+  const ROW = `| **mode** |${CELL}|`;
+  const source = ['| 属性 | 描述 |', '| :-- | :-- |', ROW].join('\n');
+  let secondAsks = 0;
+  const chat = (prompt) => {
+    if (prompt.includes('Markdown table row')) return ROW;
+    if (prompt.includes('Markdown table cell')) return CELL;
+    if (prompt.includes('First sentence here.')) return '第一句中文。';
+    if (prompt.includes('Second sentence with several more English words here.')) {
+      secondAsks += 1;
+      return secondAsks === 1 ? 'Second sentence with several more English words here.' : '第二句中文。';
+    }
+    return prompt;
+  };
+  const result = await repairTableWithModel({source, target: source, chat, locale: 'zh-Hans'});
+  assert.equal(secondAsks, 2, 'the echoed run was asked again in the next round');
+  assert.equal(result.translated, 1);
+  assert.deepEqual(result.rows, []);
+  assert.match(result.text, /第二句中文/);
+  assert.deepEqual(tableRowsUntranslated(result.text), []);
+});
