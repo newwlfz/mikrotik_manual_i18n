@@ -2,11 +2,15 @@ name: Hub heartbeat (mutual keep-alive)
 
 # The autonomous scheduler that does not depend on cron.
 #
-# Why: this repository has fired `schedule` **zero** times in 30+ hours (16:23Z
-# included), and the translation chain stops for good once a locale run hits its
-# 429 retry cap. A scheduled workflow cannot be the only clock, so the hub keeps
-# one long-lived run alive and hands the baton to the next one before the 6-hour
-# job limit (docs: "Each job in a workflow can run up to 6 hours").
+# Why: `schedule` in this repository is unreliable (runs do fire, but delayed by
+# hours; a 30+ hour gap has been observed), and the translation chain stops for
+# good once a locale run hits its 429 retry cap. A scheduled workflow cannot be
+# the only clock, so the hub keeps one long-lived run alive and hands the baton
+# to the next one before the 6-hour job limit (docs: "Each job in a workflow can
+# run up to 6 hours").
+#
+# Trigger: the hand-off chain dispatches this workflow with `workflow_dispatch`
+# (generation + 1); `schedule` below is only a best-effort backup.
 #
 # Mutual keep-alive:
 #   * this run wakes every 30 min, reads each locale repository's
@@ -32,14 +36,14 @@ on:
         required: false
         default: ''
   schedule:
-    # Backup only. Observed 0 triggers in 30+ hours; do not rely on it.
-    # Hand-off is the primary clock. 6-hourly keeps a safety net while reducing
-    # duplicate pending runs (observed unreliable/late cron).
+    # Backup only: cron does fire, but late and unpredictably (observed gaps of
+    # 30+ hours). The hand-off chain is the primary clock; 6-hourly keeps a
+    # safety net while limiting duplicate pending runs.
     - cron: '23 */6 * * *'
 
 permissions:
   contents: write # rewrite state/heartbeat.json (lease)
-  actions: write  # dispatch pages.yml / this workflow
+  actions: write  # dispatch pages.yml / this workflow; also the read scope for repo variables
 
 # One heartbeat at a time. `cancel-in-progress: false` so a handing-off run is
 # never killed mid-commit; the lease in state/heartbeat.json decides who is the
@@ -335,21 +339,71 @@ jobs:
             };
             // 上一次打印过的指纹：只在变化时记一行，避免每轮刷屏。
             let llmFp = null;
+            // 只在第一次走 REST 兜底时提示一行。
+            let llmFallbackLogged = false;
 
             /**
-             * 读当前 LLM 配置并算指纹。变量 API 失败时退回 job-start 的 env 值
-             * （只 warning，绝不让心跳崩掉）。
+             * 用 CROSS_REPO_TOKEN 走 REST 读仓库变量。
+             *
+             * `github.token` 在线上对 `actions/variables` 返回 403
+             * "Resource not accessible by integration"，即使 workflow 声明了
+             * `actions: write`。没有 token 或读取失败返回 null（调用方再退回 env）。
+             * token 只进请求头，绝不打印。
+             */
+            async function readRepoVariablesViaRest() {
+              const token = process.env.CROSS_REPO_TOKEN || '';
+              if (!token) return null;
+              try {
+                const response = await fetch(
+                  'https://api.github.com/repos/' + SELF + '/actions/variables?per_page=100',
+                  {
+                    headers: {
+                      Authorization: 'Bearer ' + token,
+                      Accept: 'application/vnd.github+json',
+                      'X-GitHub-Api-Version': '2022-11-28',
+                    },
+                  },
+                );
+                if (!response.ok) return null;
+                const data = await response.json();
+                return Array.isArray(data && data.variables) ? data.variables : [];
+              } catch (error) {
+                return null;
+              }
+            }
+
+            /**
+             * 读当前 LLM 配置并算指纹。变量 API 失败时先尝试 CROSS_REPO_TOKEN 的
+             * REST 兜底，再退回 job-start 的 env 值（只 warning，绝不让心跳崩掉）。
              */
             async function refreshLlmConfig() {
               let source = 'live';
               let config = LLM_ENV;
+              let variables = null;
               try {
                 const res = await github.rest.actions.listRepoVariables({
                   owner: OWNER,
                   repo: REPO,
                   per_page: 100,
                 });
-                const variables = (res && res.data && res.data.variables) || [];
+                variables = (res && res.data && res.data.variables) || [];
+              } catch (error) {
+                variables = await readRepoVariablesViaRest();
+                if (variables !== null) {
+                  if (!llmFallbackLogged) {
+                    llmFallbackLogged = true;
+                    log('llm-config live read fell back to CROSS_REPO_TOKEN REST (github.token refused)');
+                  }
+                } else {
+                  source = 'env';
+                  core.warning(
+                    '[heartbeat] cannot read the live LLM variables: ' +
+                      ((error && error.message) || String(error)) +
+                      '; using the job-start env values',
+                  );
+                }
+              }
+              if (variables !== null) {
                 const read = (name) => {
                   const entry = variables.find((item) => item && item.name === name);
                   return entry ? String(entry.value == null ? '' : entry.value) : '';
@@ -361,13 +415,6 @@ jobs:
                   // secret 永远读不回来：只能沿用 env 里的值。
                   apiKey: LLM_ENV.apiKey,
                 };
-              } catch (error) {
-                source = 'env';
-                core.warning(
-                  '[heartbeat] cannot read the live LLM variables: ' +
-                    ((error && error.message) || String(error)) +
-                    '; using the job-start env values',
-                );
               }
               const fingerprint = llmFingerprint(config.baseUrl, config.model, config.timeoutMs, config.apiKey);
               if (fingerprint !== llmFp) {
@@ -400,39 +447,58 @@ jobs:
             const LLM_SYNC_MAX_AGE_MS = 24 * 60 * 60 * 1000;
             const LLM_SYNC_DEDUPE_MS = 24 * 60 * 60 * 1000;
             const LLM_SYNC_FAILURE_RETRY_MS = 10 * 60 * 1000;
+            // 刚派发过、状态却还没前进时的最小间隔：失败/卡住的同步不要每轮重派。
+            // 心跳每轮 30 分钟，所以实际效果是"下一轮再试"，而不是同轮刷屏。
+            const LLM_SYNC_ATTEMPT_THROTTLE_MS = 10 * 60 * 1000;
 
             /**
              * 是否需要把 hub 的 LLM 配置重新推给语种仓。
              *
-             * 三条触发条件：指纹变了（hub 改了 vars/secret）、上次同步超过 24 小时
-             * （自愈：某次同步失败或新仓漏配）、状态文件缺失。去重：24 小时内最多
-             * 派发一次，避免每 30 分钟一轮都去写别人的仓。
+             * 判定顺序（前面的优先）：
+             *   1. 上次同步失败且还在 10 分钟退避内 -> 等（failure-backoff）；
+             *   2. 刚派发过、`state/llm-config.json` 的 updated_at 还没超过派发时刻
+             *      -> 等（attempt-throttle），避免失败时每轮重派；
+             *   3. 上次同步失败已过退避 -> 重试（retry-after-failure）；
+             *   4. 没有状态文件 -> 派发（no-state）；
+             *   5. 读不到当前配置 -> 不派发（no-config）；
+             *   6. 指纹变了 -> 立即派发，**不受 24 小时去重限制**（fingerprint-changed）；
+             *   7. 同一指纹且 24 小时内成功同步过 -> 去重（dedupe）；
+             *   8. 超过 24 小时没有成功同步 -> 自愈（stale-24h）；
+             *   9. 否则新鲜（fresh）。
+             *
+             * `lastSyncMs` 必须来自"成功同步"（state 的 updated_at），不是派发时刻；
+             * `lastDispatchMs` 只用于尝试节流。
              */
             function shouldSyncLlm(input) {
               const nowMs = input.nowMs;
-              const lastSync = input.lastSyncMs === null || input.lastSyncMs === undefined
-                ? null
-                : input.lastSyncMs;
-              // 上一次同步**失败**过：10 分钟后立刻重试，不受 24 小时去重限制。
-              // 否则一次 PAT 权限问题就能让配置卡一整天。
-              const lastFailure = input.lastFailureMs === null || input.lastFailureMs === undefined
-                ? null
-                : input.lastFailureMs;
-              if (lastFailure !== null && nowMs - lastFailure > LLM_SYNC_FAILURE_RETRY_MS) {
-                return {dispatch: true, reason: 'retry-after-failure'};
+              const opt = (value) => (value === null || value === undefined ? null : value);
+              const lastSync = opt(input.lastSyncMs);
+              const lastDispatch = opt(input.lastDispatchMs);
+              const lastFailure = opt(input.lastFailureMs);
+              const updatedAt = opt(input.updatedAtMs);
+
+              if (lastFailure !== null && nowMs - lastFailure < LLM_SYNC_FAILURE_RETRY_MS) {
+                return {dispatch: false, reason: 'failure-backoff'};
               }
-              if (lastSync !== null && nowMs - lastSync < LLM_SYNC_DEDUPE_MS) {
-                return {dispatch: false, reason: 'dedupe'};
+              if (
+                lastDispatch !== null &&
+                nowMs - lastDispatch < LLM_SYNC_ATTEMPT_THROTTLE_MS &&
+                (updatedAt === null || updatedAt <= lastDispatch)
+              ) {
+                return {dispatch: false, reason: 'attempt-throttle'};
+              }
+              if (lastFailure !== null) {
+                return {dispatch: true, reason: 'retry-after-failure'};
               }
               const stored = String(input.storedFingerprint || '').trim();
               const current = String(input.currentFingerprint || '').trim();
               if (!stored) return {dispatch: true, reason: 'no-state'};
               if (!current) return {dispatch: false, reason: 'no-config'};
               if (stored !== current) return {dispatch: true, reason: 'fingerprint-changed'};
-              const updatedAt = input.updatedAtMs;
-              if (updatedAt === null || updatedAt === undefined) {
-                return {dispatch: true, reason: 'no-updated-at'};
+              if (lastSync !== null && nowMs - lastSync < LLM_SYNC_DEDUPE_MS) {
+                return {dispatch: false, reason: 'dedupe'};
               }
+              if (updatedAt === null) return {dispatch: true, reason: 'no-updated-at'};
               if (nowMs - updatedAt > LLM_SYNC_MAX_AGE_MS) {
                 return {dispatch: true, reason: 'stale-24h'};
               }
@@ -556,18 +622,35 @@ jobs:
               try {
                 const currentFp = llmLive.fingerprint;
                 const stored = await readPublicJson('state/llm-config.json');
+                const storedFp = stored && stored.fingerprint ? String(stored.fingerprint) : '';
+                const updatedAtMs = toMs(stored && stored.updated_at);
+                // last_llm_sync 只代表**成功同步**：只有当 state 记录的指纹与当前
+                // 配置一致（或更新）时，才把它的 updated_at 采纳为上次成功时间。
+                // 派发时刻另记 last_llm_dispatch，只用于尝试节流。
+                let lastSyncMs = toMs(next.last_llm_sync);
+                if (
+                  storedFp &&
+                  currentFp &&
+                  storedFp === String(currentFp) &&
+                  updatedAtMs !== null &&
+                  (lastSyncMs === null || updatedAtMs > lastSyncMs)
+                ) {
+                  lastSyncMs = updatedAtMs;
+                  next.last_llm_sync = updatedAtMs;
+                }
                 const llmDecision = shouldSyncLlm({
                   nowMs: roundNow,
-                  lastSyncMs: toMs(next.last_llm_sync),
-                  storedFingerprint: stored && stored.fingerprint,
-                  updatedAtMs: toMs(stored && stored.updated_at),
+                  lastSyncMs,
+                  lastDispatchMs: toMs(next.last_llm_dispatch),
+                  storedFingerprint: storedFp,
+                  updatedAtMs,
                   lastFailureMs: toMs(stored && stored.last_failure && stored.last_failure.at),
                   currentFingerprint: currentFp,
                 });
                 if (llmDecision.dispatch) {
                   const ok = await dispatchWorkflow(SELF, 'sync-llm-config.yml', {dry_run: 'false'});
                   if (ok) {
-                    next.last_llm_sync = roundNow;
+                    next.last_llm_dispatch = roundNow;
                     lines.push('llm-config: dispatched (' + llmDecision.reason + ')');
                   } else {
                     lines.push('llm-config: dispatch FAILED');

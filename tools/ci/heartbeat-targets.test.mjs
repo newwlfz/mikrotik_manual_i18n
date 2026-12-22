@@ -108,6 +108,9 @@ async function runHeartbeat({
   // One entry per `listRepoVariables` call (the last entry repeats). An Error
   // entry makes that call reject, modelling an API failure.
   variables = [[]],
+  // The REST fallback (`/repos/<self>/actions/variables`) used when
+  // `listRepoVariables` fails: an array of variables, or null for a 403.
+  restVariables = null,
   llmConfig = null,
   initialState = {},
   env: envOverrides = {},
@@ -198,6 +201,15 @@ async function runHeartbeat({
 
     if (/^\/repos\/[^/]+\/[^/]+\/actions\/workflows\/[^/]+\/runs\?per_page=\d+$/.test(route)) {
       return reply(200, {workflow_runs: []});
+    }
+
+    // REST fallback for repository variables (used when the github-script
+    // client is refused). null models the production 403.
+    if (route === `/repos/${SELF}/actions/variables?per_page=100`) {
+      if (Array.isArray(restVariables)) {
+        return reply(200, {total_count: restVariables.length, variables: restVariables});
+      }
+      return reply(403, {message: 'Resource not accessible by integration'});
     }
 
     return reply(404);
@@ -427,8 +439,29 @@ test('a failing variables API falls back to the env snapshot without crashing', 
   ]);
 });
 
-test('the dedupe window still suppresses a dispatch right after a successful sync', async () => {
+test('an unchanged fingerprint within the dedupe window is not dispatched', async () => {
   const {events, logs} = await runHeartbeat({
+    rounds: 1,
+    variables: [llmVars('model-a')],
+    llmConfig: {
+      fingerprint: fingerprint(LLM_BASE, 'model-a', LLM_TIMEOUT, LLM_KEY),
+      updated_at: new Date().toISOString(),
+    },
+    initialState: {last_llm_sync: Date.now() - 60 * 1000},
+    env: llmEnv('model-a'),
+  });
+
+  assert.deepEqual(llmDispatches(events), []);
+  assert.ok(
+    logs.some((line) => line.includes('llm-config: dedupe')),
+    'the round reports the dedupe reason',
+  );
+});
+
+test('a changed fingerprint dispatches even inside the dedupe window', async () => {
+  // The old ordering checked dedupe first, so a real hub config change could be
+  // suppressed for up to 24 hours.
+  const {events, logs, state} = await runHeartbeat({
     rounds: 1,
     variables: [llmVars('model-b')],
     llmConfig: {
@@ -439,9 +472,110 @@ test('the dedupe window still suppresses a dispatch right after a successful syn
     env: llmEnv('model-b'),
   });
 
-  assert.deepEqual(llmDispatches(events), [], 'dedupe wins over the changed fingerprint');
+  const dispatches = llmDispatches(events);
+  assert.equal(dispatches.length, 1, 'the changed fingerprint is dispatched');
   assert.ok(
-    logs.some((line) => line.includes('llm-config: dedupe')),
-    'the round reports the dedupe reason',
+    logs.some((line) => line.includes('llm-config: dispatched (fingerprint-changed)')),
+    'the reason is fingerprint-changed, not dedupe',
   );
+  assert.equal(typeof state.last_llm_dispatch, 'number', 'the attempt time is recorded');
+});
+
+test('a successful sync advances last_llm_sync from the state file, not from dispatch', async () => {
+  const updatedAt = new Date(Date.now() - 2 * 60 * 1000).toISOString();
+  const {events, state} = await runHeartbeat({
+    rounds: 1,
+    variables: [llmVars('model-a')],
+    llmConfig: {
+      fingerprint: fingerprint(LLM_BASE, 'model-a', LLM_TIMEOUT, LLM_KEY),
+      updated_at: updatedAt,
+    },
+    initialState: {last_llm_sync: 1},
+    env: llmEnv('model-a'),
+  });
+
+  assert.deepEqual(llmDispatches(events), [], 'a matching state is fresh, no dispatch');
+  assert.equal(state.last_llm_sync, Date.parse(updatedAt), 'last_llm_sync comes from state.updated_at');
+});
+
+test('a stale state older than 24 h is dispatched again', async () => {
+  const old = new Date(Date.now() - 25 * 60 * 60 * 1000).toISOString();
+  const {events, logs} = await runHeartbeat({
+    rounds: 1,
+    variables: [llmVars('model-a')],
+    llmConfig: {
+      fingerprint: fingerprint(LLM_BASE, 'model-a', LLM_TIMEOUT, LLM_KEY),
+      updated_at: old,
+    },
+    env: llmEnv('model-a'),
+  });
+
+  assert.equal(llmDispatches(events).length, 1);
+  assert.ok(logs.some((line) => line.includes('llm-config: dispatched (stale-24h)')));
+});
+
+test('a missing state file is dispatched', async () => {
+  const {events, logs} = await runHeartbeat({
+    rounds: 1,
+    variables: [llmVars('model-a')],
+    llmConfig: null,
+    env: llmEnv('model-a'),
+  });
+
+  assert.equal(llmDispatches(events).length, 1);
+  assert.ok(logs.some((line) => line.includes('llm-config: dispatched (no-state)')));
+});
+
+test('a failed sync retries after the attempt throttle', async () => {
+  const failureAt = Date.now() - 11 * 60 * 1000;
+  const failedState = {
+    fingerprint: fingerprint(LLM_BASE, 'model-a', LLM_TIMEOUT, LLM_KEY),
+    updated_at: new Date(Date.now() - 60 * 60 * 1000).toISOString(),
+    last_failure: {at: new Date(failureAt).toISOString(), repos: {}, errors: {}},
+  };
+  const env = llmEnv('model-a');
+
+  const throttled = await runHeartbeat({
+    rounds: 1,
+    variables: [llmVars('model-a')],
+    llmConfig: failedState,
+    initialState: {last_llm_dispatch: Date.now() - 5 * 60 * 1000},
+    env,
+  });
+  assert.deepEqual(llmDispatches(throttled.events), [], 'a recent attempt is throttled');
+  assert.ok(throttled.logs.some((line) => line.includes('llm-config: attempt-throttle')));
+
+  const retried = await runHeartbeat({
+    rounds: 1,
+    variables: [llmVars('model-a')],
+    llmConfig: failedState,
+    initialState: {last_llm_dispatch: Date.now() - 11 * 60 * 1000},
+    env,
+  });
+  assert.equal(llmDispatches(retried.events).length, 1, 'after the throttle the retry happens');
+  assert.ok(retried.logs.some((line) => line.includes('llm-config: dispatched (retry-after-failure)')));
+});
+
+test('a refused github-script variables read falls back to the CROSS_REPO_TOKEN REST call', async () => {
+  const {events, logs} = await runHeartbeat({
+    rounds: 1,
+    variables: [new Error('Resource not accessible by integration')],
+    restVariables: llmVars('model-b'),
+    llmConfig: {
+      fingerprint: fingerprint(LLM_BASE, 'model-a', LLM_TIMEOUT, LLM_KEY),
+      updated_at: new Date().toISOString(),
+    },
+    env: llmEnv('model-a'),
+  });
+
+  assert.equal(llmDispatches(events).length, 1, 'the live model-b fingerprint is used');
+  assert.ok(
+    logs.some((line) => line.includes('fell back to CROSS_REPO_TOKEN REST')),
+    'the fallback is reported without the token',
+  );
+  assert.ok(
+    logs.some((line) => line.includes(`fingerprint=${fingerprint(LLM_BASE, 'model-b', LLM_TIMEOUT, LLM_KEY).slice(0, 8)} (live)`)),
+    'the fingerprint is the live one, not the env snapshot',
+  );
+  assert.ok(!logs.some((line) => line.includes('test-token')), 'the token is never logged');
 });

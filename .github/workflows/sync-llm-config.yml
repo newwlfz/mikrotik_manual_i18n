@@ -5,9 +5,11 @@ name: Sync LLM configuration to locale repositories
 # 把它们推给每个 `available: true` 的语种仓（variables + secret + Pages）。
 #
 # 触发：
-#   * 手动 dispatch（`dry_run` 默认 false）
-#   * `repository_dispatch: llm-config-sync`（心跳发现指纹变了就发这个）
-#   * `schedule: '37 4 * * *'` —— **仅备份**：本仓的 cron 至今 0 次触发，别指望它
+#   * 手动 `workflow_dispatch`（`dry_run` 默认 false）
+#   * 心跳 `heartbeat.yml` 的 `workflow_dispatch`（指纹变了、超过 24 小时没成功
+#     同步、或上次失败已过退避时）—— 这是主路径
+#   * `repository_dispatch: llm-config-sync`（可选外部钩子；当前没有代码发送它）
+#   * `schedule: '37 4 * * *'` —— **仅备份**：cron 会触发但延迟不可控，别指望它
 #
 # 幂等：写的是"当前配置"，重复执行只会重复写同样的值；`state/llm-config.json`
 # 记录指纹与每个仓的结果，`updated_at` 超过 24 小时会由心跳强制再推一次。

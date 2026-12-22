@@ -85,7 +85,7 @@ const REQUIRED_WORKFLOWS = [
  * 字段来自 `.github/workflows/heartbeat.yml` 实际读写的那些（`schema`、`owner`、
  * `owner_generation`、`lease_until`、`acquired_at`、`updated_at`、`resumed`、
  * `handed_off_by`、`dispatches`、`rounds`、`generation`、`last_run_id`、
- * `handed_off_at`、`last_llm_sync`），一个不多一个不少。
+ * `handed_off_at`、`last_llm_sync`、`last_llm_dispatch`），一个不多一个不少。
  */
 const HEARTBEAT_RESET = {
   schema: 1,
@@ -102,6 +102,8 @@ const HEARTBEAT_RESET = {
   last_run_id: null,
   handed_off_at: null,
   last_llm_sync: null,
+  // 上一次 LLM 配置同步**派发**的时刻（尝试节流用）；成功时间另记 last_llm_sync。
+  last_llm_dispatch: null,
   // 心跳每天派发一次 `sync.yml`，这里记上次的时间戳（缺失时心跳回退查最近一次 run）。
   last_upstream_sync: null,
   // 每轮结束写一次（`heartbeat.yml`）；重置态给 null，而不是留空字段。
@@ -200,6 +202,7 @@ function isHeartbeatReset(value) {
     ['rounds', (v) => Number(v) === 0],
     ['last_run_id', (v) => v === null],
     ['last_llm_sync', (v) => v === null || v === undefined],
+    ['last_llm_dispatch', (v) => v === null || v === undefined],
     ['dispatches', (v) => v && typeof v === 'object' && Object.keys(v).length === 0],
   ];
   return checks.every(([key, ok]) => ok(value[key]));
