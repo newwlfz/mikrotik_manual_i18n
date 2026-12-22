@@ -48,6 +48,7 @@ import {
 import {splitAdmonitions, bodyParagraphs} from './admonitions.mjs';
 import {languageText} from './prose.mjs';
 import {jsxPropsVerdict, opaqueProse} from './jsx-props.mjs';
+import {tableRowsWithEnglishProse} from './arg-tables.mjs';
 import {
   fenceRoles,
   isCommentLanguage,
@@ -671,6 +672,17 @@ export function untranslatedBlocks(sourceBody, targetBody, options = {}) {
     // table is deliberately English and reports none.
     if (tableRowsUntranslated(block, {names: policyNames(options.locale)}).length > 0) {
       prose.push(block.trim().slice(0, 80));
+      continue;
+    }
+    // The CLI Reference argument tables are JSX, so every branch below treats
+    // them as structure and a page of English descriptions passed as `full`.
+    // The row test is the planner's own (`tableCellTextSpans` in units.mjs
+    // cuts exactly these rows into units), so pending and verify cannot
+    // disagree about what is still English.
+    const englishRows = tableRowsWithEnglishProse(block);
+    if (englishRows.length > 0) {
+      const first = englishRows[0];
+      prose.push(`ArgTable row ${first.rowIndex}: ${first.text.trim().replace(/\s+/g, ' ').slice(0, 60)}`);
       continue;
     }
     // `### Title {#id}` used to be skipped by the `#` guard below, so an

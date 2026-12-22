@@ -32,6 +32,7 @@ import {
 } from './blocks.mjs';
 import {splitAdmonitions, bodyParagraphs, isTranslatableAdmonition} from './admonitions.mjs';
 import {splitTranslatableHeadingParts, isPlannableHeading} from './headings.mjs';
+import {hasProse, parseTables} from './arg-tables.mjs';
 import {lookupBlock} from './tm.mjs';
 import {languageText} from './prose.mjs';
 import {CJK} from './legacy.mjs';
@@ -93,6 +94,51 @@ export function isPartlyEnglishAdmonition(text) {
   );
 }
 
+/**
+ * `planParts`, with argument tables kept whole.
+ *
+ * `<ArgTable>`/`<ArgTableRow>` descriptions are prose inside a JSX element:
+ * the block-level prose test sees a `<` and calls the whole table structure,
+ * so every description stayed English forever while the page was reported
+ * `full`. The row text is the only translatable part; the tags (and the
+ * `arg`/`typ` attributes) are structure and must never reach the model.
+ *
+ * The ordinary splitter cuts on line breaks, which also cuts a row whose
+ * `typ` attribute spans lines, so the table cannot be reassembled from its
+ * fragments. A table region is therefore emitted here as its exact sequence:
+ * header/tags as structure parts and each row description as one marked text
+ * part. Everything outside a table goes through `planParts` unchanged, and
+ * re-joining the result reproduces the body byte for byte.
+ */
+export function planPartsWithTables(body) {
+  const source = String(body ?? '');
+  const tables = parseTables(source);
+  if (tables.length === 0) return planParts(source);
+  const parts = [];
+  let cursor = 0;
+  for (const table of tables) {
+    if (table.start > cursor) parts.push(...planParts(source.slice(cursor, table.start)));
+    parts.push({kind: 'text', value: source.slice(table.start, table.headerEnd)});
+    let at = table.headerEnd;
+    for (const row of table.rows) {
+      if (row.start > at) parts.push({kind: 'text', value: source.slice(at, row.start)});
+      parts.push({kind: 'text', value: row.open});
+      if (row.text) {
+        parts.push({kind: 'text', value: source.slice(row.start + row.open.length, row.start + row.open.length + row.text.length), tableCell: 'arg-table-row'});
+      }
+      if (row.close) parts.push({kind: 'text', value: row.close});
+      at = row.end;
+    }
+    if (table.end > at) parts.push({kind: 'text', value: source.slice(at, table.end)});
+    cursor = table.end;
+  }
+  if (cursor < source.length) parts.push(...planParts(source.slice(cursor)));
+  if (parts.map((part) => part.value).join('') !== source) {
+    throw new Error('planPartsWithTables lost bytes');
+  }
+  return parts;
+}
+
 /** Text segments of a body that are still English prose (fence-aware). */
 export function pendingSegments(body, {locale = DEFAULT_TARGET_LOCALE, englishOnly = null} = {}) {
   const policyEntries = englishOnly ?? englishOnlyEntries();
@@ -101,7 +147,7 @@ export function pendingSegments(body, {locale = DEFAULT_TARGET_LOCALE, englishOn
   // the unconfigured `## History` alike). Split it off before the gate so a
   // glued paragraph is not re-sent with it; lib/headings.mjs delegates to
   // verify's own `isTranslatableHeading`, so the two gates cannot diverge.
-  const parts = splitTranslatableHeadingParts(planParts(body), {locale});
+  const parts = splitTranslatableHeadingParts(planPartsWithTables(body), {locale});
   const indices = [];
   const blocks = [];
   const admonitions = [];
@@ -112,6 +158,17 @@ export function pendingSegments(body, {locale = DEFAULT_TARGET_LOCALE, englishOn
     // part never mixes code with prose.
     if (part.code) continue;
     const text = part.value;
+    // A table-cell text part carries no tags: the row element stayed in the
+    // surrounding structure parts. Parameter values and enum spellings
+    // (`managed`, `yes/no`, `BGP VPLS`) are not prose and stay English; a
+    // description sentence is a normal unit.
+    if (part.tableCell) {
+      if (hasProse(text)) {
+        indices.push(i);
+        blocks.push(text);
+      }
+      continue;
+    }
     // A table where only some rows were translated still contains Han
     // characters, so the prose test below answers "already Chinese" and the
     // remaining English rows are never planned again. Count the English rows
