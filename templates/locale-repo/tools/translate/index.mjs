@@ -171,6 +171,7 @@ import {
   formatRefreshSummary,
   loadRefreshTm,
   refreshChanged,
+  rulesFingerprint,
   refreshEnabled,
   refreshJournal,
 } from './lib/refresh.mjs';
@@ -3932,6 +3933,7 @@ async function main() {
             tm,
             only,
             files,
+            rulesVersion: rulesFingerprint(),
             dryRun: Boolean(args['dry-run']),
             log: (line) => progress.write(`${line}\n`),
           });

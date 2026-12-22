@@ -105,6 +105,49 @@ import {currentVersion, versionForSection} from '../../sync/lib/versions.mjs';
 export const BOOTSTRAP_MIN_BLOCKS = 20;
 /** Below this share of attributable English the overlay is a different version. */
 export const BOOTSTRAP_COVERAGE = 0.6;
+/**
+ * Version of the classifier/validator rules that built an overlay.
+ *
+ * A page is only ever refreshed when its English source changed, so a rule
+ * improvement (a heading class that is now translatable, a table row that is
+ * now a unit) silently missed every page already marked `full`: their source
+ * was byte-identical, so nothing re-read them. This version is recorded per
+ * page; when it differs, the same safe rebuild runs once (it keeps Chinese
+ * through the memory and the aligned previous overlay and is still stopped by
+ * the CJK guard), and the page is re-evaluated under the new rules.
+ *
+ * Bump it whenever a change in `tools/translate` or the policy YAML can make a
+ * previously-skipped block translatable. The policy files are hashed in too,
+ * so a data edit re-evaluates without a code bump.
+ */
+export const TRANSLATION_RULES_VERSION = '2026-12-22-arg-table-prose-1';
+
+/** Policy files whose content changes what counts as translatable. */
+const RULES_POLICY_FILES = [
+  'config/technical-headings.yml',
+  'config/english-only-blocks.yml',
+  'config/force-translate.yml',
+  'config/policy-blocks.yml',
+  'config/table-headers.yml',
+  'config/cli-labels.yml',
+  'config/translation-rules.yml',
+  'config/translation.yml',
+];
+
+/**
+ * Fingerprint of the rule set, stored per page in `state/translation-state.json`.
+ *
+ * `TRANSLATION_RULES_VERSION` covers code changes; the policy YAML covers data
+ * changes. Both together decide whether a `full` page must be re-read.
+ */
+export function rulesFingerprint(repo = REPO) {
+  const digest = sha256Hex(TRANSLATION_RULES_VERSION);
+  const parts = RULES_POLICY_FILES.map((rel) => {
+    const file = path.join(repo, rel);
+    return fs.existsSync(file) ? `${rel}\u0000${sha256Hex(fs.readFileSync(file, 'utf8'))}` : `${rel}\u0000-`;
+  });
+  return sha256Hex(`${digest}\u0000${parts.join('\u0000')}`).slice(0, 16);
+}
 
 // Re-exported: callers of the refresh pass already import from here, and the
 // definitions belong to `digest.mjs` so `apply.mjs` can share them.
@@ -272,6 +315,22 @@ export function preservedCjk({overlayBody, sourceBody, reverse, previousHashes =
   return {budget, mapped, attributed: 'memory'};
 }
 
+/**
+ * Does the memory answer carry less Chinese than the aligned previous overlay?
+ *
+ * The rebuild keeps a block the source still has, but the memory is consulted
+ * first and can answer with a partial translation (`## title \n**Type:** 目录`
+ * was rebuilt as `## title \n**Type:** Directory` from a stale entry). Trading
+ * Chinese for English is exactly what the CJK guard then blocks, page after
+ * page. When the previous wording is a translation of the same unchanged
+ * English, it is the better answer; the memory still wins when it is at least
+ * as complete.
+ */
+export function memoryAnswerLosesToOverlay(value, previous) {
+  if (value == null || !previous) return false;
+  return cjkCount(previous) > cjkCount(value);
+}
+
 /** Blocks that are still English prose in a rebuilt body. */
 function pendingBlockCount(body) {
   let count = 0;
@@ -331,24 +390,6 @@ function rebuildPage({
   const {frontMatter: sourceFm, body: sourceBody} = splitFrontMatter(source);
   const {frontMatter: overlayFm, body: overlayBody} = splitFrontMatter(overlay);
   const patch = loadPatch(locale, section.name, rel);
-  const lookup = (block) => {
-    if (patch && patch.keepEnglish.has(normalize(block))) return block;
-    const value = lookupBlockLines(tm, block);
-    if (value === null) return null;
-    // An identity entry means "this block stays English" (notation, a legal
-    // statement already in its official language). It is not a translation:
-    // handing it to the rebuild would replace the previous overlay's Chinese
-    // with the English source and then the CJK guard would (rightly) block the
-    // page forever. Treat it as a miss so `reuse` can keep the old wording.
-    if (normalize(value) === normalize(block)) return null;
-    // A value with no Chinese is not a translation either: the memory keeps
-    // English fragments (tables captured from the source, notation), and
-    // rebuilding with one would overwrite the previous overlay's wording with
-    // English. Fall through to `reuse`, which keeps a block the source still has.
-    if (cjkCount(value) === 0) return null;
-    return value;
-  };
-
   // A block whose fingerprint is unchanged can keep the previous overlay's
   // wording even when the memory has no entry for it. The positional map is
   // only trusted when the overlay was written from exactly these blocks, which
@@ -366,6 +407,30 @@ function rebuildPage({
     }
   }
   const reuse = (block) => reusable.get(blockHash(block)) ?? null;
+  const lookup = (block) => {
+    if (patch && patch.keepEnglish.has(normalize(block))) return block;
+    const value = lookupBlockLines(tm, block);
+    if (value === null) return null;
+    // An identity entry means "this block stays English" (notation, a legal
+    // statement already in its official language). It is not a translation:
+    // handing it to the rebuild would replace the previous overlay's Chinese
+    // with the English source and then the CJK guard would (rightly) block the
+    // page forever. Treat it as a miss so `reuse` can keep the old wording.
+    if (normalize(value) === normalize(block)) return null;
+    // A value with no Chinese is not a translation either: the memory keeps
+    // English fragments (tables captured from the source, notation), and
+    // rebuilding with one would overwrite the previous overlay's wording with
+    // English. Fall through to `reuse`, which keeps a block the source still has.
+    if (cjkCount(value) === 0) return null;
+    // The memory can answer with a partial translation while the aligned
+    // previous overlay holds a fuller one (`## title \n**Type:** 目录` was
+    // rebuilt as `## title \n**Type:** Directory` from a stale entry). The
+    // rebuild exists to carry the old wording forward, not to trade Chinese
+    // for English: a memory answer that carries less Chinese than the block it
+    // would replace is treated as a miss, and `reuse` keeps the better one.
+    if (memoryAnswerLosesToOverlay(value, reuse(block))) return null;
+    return value;
+  };
 
   const rebuilt = rebuildChangedPage(sourceBody, {lookup, reuse});
   let body = rebuilt.body;
@@ -465,6 +530,7 @@ export function refreshChanged({
   warn = (line) => process.stderr.write(`${line}\n`),
   locale = null,
   reverse = null,
+  rulesVersion = null,
 }) {
   const summary = {
     dryRun,
@@ -476,6 +542,8 @@ export function refreshChanged({
     created: 0,
     preserved: 0,
     stale: 0,
+    /** Pages re-read only because the rules changed (their source did not). */
+    rechecked: 0,
     rebuilt: 0,
     blocked: 0,
     /** True when this run changed `state` and the caller has to write it. */
@@ -541,19 +609,29 @@ export function refreshChanged({
       let reason = null;
       if (baseline) {
         if (baseline === sourceSha) {
-          summary.unchanged += 1;
-          // Backfill the block fingerprints once, for pages written before this
-          // field existed. The overlay bytes are not touched.
-          if (!dryRun && !entry.source_blocks) {
-            summary.dirty = true;
-            state.files[key] = {
-              ...entry,
-              source_blocks: encodeBlockHashes(blockHashes(sourceBody)),
-            };
+          // A page is re-read when the rules that built it changed, even
+          // though its English source did not: otherwise a classifier fix
+          // never reaches the pages already marked `full`. The rebuild is the
+          // same safe one below (memory + aligned previous overlay, CJK guard).
+          if (rulesVersion && entry.rules_version !== rulesVersion) {
+            reason = 'rules-changed';
+            summary.rechecked += 1;
+          } else {
+            summary.unchanged += 1;
+            // Backfill the block fingerprints once, for pages written before this
+            // field existed. The overlay bytes are not touched.
+            if (!dryRun && !entry.source_blocks) {
+              summary.dirty = true;
+              state.files[key] = {
+                ...entry,
+                source_blocks: encodeBlockHashes(blockHashes(sourceBody)),
+              };
+            }
+            continue;
           }
-          continue;
+        } else {
+          reason = 'source-changed';
         }
-        reason = 'source-changed';
       } else {
         const judgement = looksLikeDifferentSource({overlayBody, sourceBody, reverse: reverseIndex});
         if (!judgement.stale) {
@@ -568,6 +646,7 @@ export function refreshChanged({
               source_sha256: sourceSha,
               overlay_sha256: sha256Hex(overlay),
               source_blocks: encodeBlockHashes(blockHashes(sourceBody)),
+              rules_version: rulesVersion ?? entry?.rules_version,
             };
             delete state.files[key].stale;
           }
@@ -658,6 +737,7 @@ export function refreshChanged({
           source_sha256: sourceSha,
           overlay_sha256: sha256Hex(rendered),
           source_blocks: encodeBlockHashes(blockHashes(rebuilt.sourceBody)),
+          rules_version: rulesVersion || entry?.rules_version,
           refreshed_at: new Date().toISOString().replace(/\.\d+Z$/, '+00:00'),
           refresh: {
             reason,
@@ -689,6 +769,7 @@ export function formatRefreshSummary(summary) {
   if (summary.skipped) return `refresh: skipped (${summary.reason})`;
   return (
     `refresh: scanned=${summary.scanned} stale=${summary.stale} ` +
+    `rechecked=${summary.rechecked || 0} ` +
     `rebuilt=${summary.rebuilt} blocked=${summary.blocked} ` +
     `baselined=${summary.baselined} created=${summary.created} preserved=${summary.preserved} ` +
     `tm=${summary.tmHits} reused=${summary.reusedOverlay} pending=${summary.pendingBlocks}` +
