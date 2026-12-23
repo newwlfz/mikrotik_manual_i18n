@@ -29,6 +29,8 @@ import {currentVersion} from '../../sync/lib/versions.mjs';
 import {lookupBlockLines, lookupCommentKey, lookupTitle, translateTableLines} from './tm.mjs';
 import {rewriteLinks, pageTitles} from './links.mjs';
 import {addHeadingAnchors} from './anchors.mjs';
+import {escapeLeadingCommandWords} from './leading-commands.mjs';
+import {normaliseMdxAnchors} from '../../sync/lib/mdx-normalise.mjs';
 import YAML from 'yaml';
 import {loadPatch, applyReplacements} from './patches.mjs';
 
@@ -660,9 +662,16 @@ function restoreCode(sourceBody, targetBody) {
  * source. Only a block whose tags cannot be restored falls back to English.
  * `tags` (optional) collects the repairs for the run report.
  */
-function resolveCandidate(english, translated, tags = null, {trustMatchingTags = false} = {}) {
-  if (imageTagCount(translated) < imageTagCount(english)) return null;
-  const fixed = repairMdxTags(english, translated);
+export function resolveCandidate(english, translated, tags = null, {trustMatchingTags = false} = {}) {
+  // The English source and an older overlay can spell the same anchor two
+  // ways (`<Anchor id="x" />` from the capture vs `<span id="x"></span>` from
+  // an earlier normalisation pass). Normalise both before comparing structure;
+  // otherwise a translated table with anchors looked "moved" and the rebuild
+  // either dropped its Chinese or shoved the source's Anchor tags to the end.
+  const source = normaliseMdxAnchors(english).body;
+  const candidate = normaliseMdxAnchors(translated).body;
+  if (imageTagCount(candidate) < imageTagCount(source)) return null;
+  const fixed = repairMdxTags(source, candidate);
   if (fixed.unfixable) {
     // A block can be a fragment of a larger component container: the opener is
     // in an earlier block and the closer here, so the fragment cannot compile
@@ -670,8 +679,8 @@ function resolveCandidate(english, translated, tags = null, {trustMatchingTags =
     // caller trusts that proof (the refresh path, where the candidate came from
     // the same page or the memory for this very block), keep the candidate
     // instead of dropping a valid translation back to English.
-    if (trustMatchingTags && sameMdxTagSequence(english, translated)) {
-      return translated;
+    if (trustMatchingTags && sameMdxTagSequence(source, candidate)) {
+      return candidate;
     }
     if (tags) tags.unfixable += 1;
     return null;
@@ -684,7 +693,7 @@ function resolveCandidate(english, translated, tags = null, {trustMatchingTags =
   }
   // JSX attribute literals: keep the source's keys, hrefs, icons and numbers,
   // take the translated values. null means the answer cannot be mapped.
-  const jsx = reconcileJsxProps(english, fixed.text);
+  const jsx = reconcileJsxProps(source, fixed.text);
   if (jsx === null) {
     if (tags) tags.unfixable += 1;
     return null;
@@ -1305,6 +1314,10 @@ export function applySection(section, memory, legacyIndex, {write = true, titleM
     translated = anchors.body;
     state.anchorsAdded += anchors.added;
     state.anchorsRetargeted += anchors.retargeted;
+    // A translated line that starts with a bare RouterOS command word
+    // (`import`/`export`, ...) is parsed as ESM by MDX/acorn. Escape it in the
+    // offline writer too, not only in the batch writer and the post-pass.
+    translated = escapeLeadingCommandWords(translated);
 
     // The `description` shows up in `<meta name="description">` and in the tag
     // pages (`/tags/<tag>` lists every doc with its description), so it belongs

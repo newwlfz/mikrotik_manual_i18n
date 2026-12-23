@@ -33,6 +33,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+import {findUnresolvedRelativeImports} from './relative-imports.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const HUB = path.join(REPO, 'tools');
@@ -68,6 +69,14 @@ const WHITELIST = [
   {
     path: 'tools/verify/lock-integrity.mjs',
     reason: 'hub-only: package-lock integrity gate; the hub owns the root lockfile that npm ci installs, locale repositories do not',
+  },
+  {
+    path: 'tools/verify/relative-imports.mjs',
+    reason: 'hub-only: verifies the relative import closure of the hub tools subset; locale repositories carry the whole template toolchain instead of a subset',
+  },
+  {
+    path: 'tools/verify/relative-imports.test.mjs',
+    reason: 'hub-only: tests the relative import closure check',
   },
   {
     path: 'tools/verify/cold-start.mjs',
@@ -257,6 +266,14 @@ const identical = [];
 const allowed = [];
 const unexpected = [];
 const templateOnly = [...templateFiles].filter((rel) => !hubSet.has(rel)).sort();
+
+for (const issue of findUnresolvedRelativeImports(REPO, hubFiles)) {
+  unexpected.push({
+    kind: 'missing-import',
+    path: issue.file,
+    reason: `relative import ${issue.specifier} does not resolve in the hub`,
+  });
+}
 
 for (const rel of hubFiles) {
   if (!templateFiles.has(rel)) {

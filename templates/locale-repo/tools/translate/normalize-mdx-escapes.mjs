@@ -36,6 +36,7 @@ import {
   writeFileAtomic,
 } from './lib/paths.mjs';
 import {fenceMask} from './lib/blocks.mjs';
+import {escapeLeadingCommandWords} from './lib/leading-commands.mjs';
 
 /**
  * One closing tag with its backslash run, or one ordinary tag, in source order.
@@ -142,6 +143,16 @@ function trimTrailingCloses(line) {
   return {line: prefix + kept, removed};
 }
 
+function countChangedLines(before, after) {
+  const left = String(before ?? '').split('\n');
+  const right = String(after ?? '').split('\n');
+  let count = 0;
+  for (let i = 0; i < Math.max(left.length, right.length); i++) {
+    if (left[i] !== right[i]) count += 1;
+  }
+  return count;
+}
+
 function main(argv) {
   const args = argv.slice(2);
   const check = args.includes('--check');
@@ -158,32 +169,40 @@ function main(argv) {
     console.error(error.message);
     process.exit(1);
   }
-  const report = {schema: 1, locale, mode: check ? 'check' : 'write', sections: {}, totals: {files: 0, changed: 0, replacements: 0, removed: 0}};
+  const report = {schema: 1, locale, mode: check ? 'check' : 'write', sections: {}, totals: {files: 0, changed: 0, replacements: 0, removed: 0, commands: 0}};
   for (const section of sectionsFor(locale)) {
     const dir = path.join(REPO, section.overlay);
-    const stat = {files: 0, changed: 0, replacements: 0, removed: 0};
+    const stat = {files: 0, changed: 0, replacements: 0, removed: 0, commands: 0};
     for (const file of walkMarkdown(dir)) {
       stat.files += 1;
       report.totals.files += 1;
       const text = fs.readFileSync(file, 'utf8');
       const result = unescapeClosingTags(text);
-      if (result.replacements === 0 && result.removed === 0) continue;
+      // A line-leading bare command word (`import 命令...`) is ESM to
+      // MDX/acorn. Repair old overlays in this deterministic post-pass too,
+      // not only pages the batch happens to rewrite.
+      const escaped = escapeLeadingCommandWords(result.text);
+      const commandLines = escaped === result.text ? 0 : countChangedLines(result.text, escaped);
+      const changed = result.replacements > 0 || result.removed > 0 || commandLines > 0;
+      if (!changed) continue;
       stat.changed += 1;
       stat.replacements += result.replacements;
       stat.removed += result.removed;
+      stat.commands += commandLines;
       report.totals.changed += 1;
       report.totals.replacements += result.replacements;
       report.totals.removed += result.removed;
-      if (check) console.log(`would unescape ${relative(dir, file)} (${result.replacements})`);
-      else writeFileAtomic(file, result.text);
+      report.totals.commands += commandLines;
+      if (check) console.log(`would normalize ${relative(dir, file)} (tags=${result.replacements} close=${result.removed} commands=${commandLines})`);
+      else writeFileAtomic(file, escaped);
     }
     report.sections[section.name] = stat;
   }
   console.log(JSON.stringify(report, null, 1));
   console.log(
     check
-      ? `mdx escapes would repair ${report.totals.changed} overlay file(s), ${report.totals.replacements} tag(s), drop ${report.totals.removed} surplus close(s)`
-      : `mdx escapes repaired ${report.totals.changed} overlay file(s), ${report.totals.replacements} tag(s), dropped ${report.totals.removed} surplus close(s)`,
+      ? `mdx escapes would repair ${report.totals.changed} overlay file(s), ${report.totals.replacements} tag(s), drop ${report.totals.removed} surplus close(s), wrap ${report.totals.commands} leading command line(s)`
+      : `mdx escapes repaired ${report.totals.changed} overlay file(s), ${report.totals.replacements} tag(s), dropped ${report.totals.removed} surplus close(s), wrapped ${report.totals.commands} leading command line(s)`,
   );
   if (check && report.totals.changed > 0) process.exit(1);
 }

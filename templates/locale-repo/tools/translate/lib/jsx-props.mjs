@@ -297,7 +297,12 @@ export function naturalWords(text) {
   const words = [];
   for (const token of String(text ?? '').replace(/[`*~]+/g, ' ').split(/\s+/)) {
     if (isNotationToken(token)) continue;
-    for (const word of token.match(/[A-Za-z]{2,}/g) || []) words.push(word.toLowerCase());
+    for (const word of token.match(/[A-Za-z]{2,}/g) || []) {
+      // Judge a Latin word glued to CJK punctuation on its own: `CHR：安装`
+      // carries an acronym, not an English word that still needs translation.
+      if (isNotationToken(word)) continue;
+      words.push(word.toLowerCase());
+    }
   }
   return words;
 }
@@ -317,18 +322,36 @@ function hasNonAsciiLetter(text) {
  */
 const NON_TEXT_KEYS = new Set([
   'className',
+  'class',
   'color',
+  'colspan',
+  'rowspan',
+  'decoding',
   'defaultValue',
+  'dir',
+  'download',
+  'for',
   'from',
   'href',
+  'hreflang',
   'icon',
   'id',
   'key',
+  'lang',
+  'loading',
+  'name',
   'path',
+  'referrerpolicy',
+  'rel',
+  'role',
   'size',
+  'sizes',
   'slug',
   'src',
+  'srcset',
   'style',
+  'tabindex',
+  'target',
   'to',
   'type',
   'url',
@@ -355,9 +378,14 @@ const NON_TEXT_KEYS = new Set([
  */
 export function isNaturalText(value, {json = true, key = ''} = {}) {
   const text = String(value ?? '');
+  // HTML/JSX structural attributes (href, rel, target, class, ...) are never
+  // prose, whether they appear in a JSON expression or as `rel="..."`. A value
+  // that already carries a non-Latin letter is still reported as language so a
+  // planner assessing a partly translated overlay sees it as finished.
+  if (NON_TEXT_KEYS.has(key) && !hasNonAsciiLetter(text)) return false;
   const words = naturalWords(text);
   if (hasNonAsciiLetter(text)) return true;
-  if (json) return !NON_TEXT_KEYS.has(key) && words.length > 0;
+  if (json) return words.length > 0;
   if (/[{[\]()]|=>?/.test(text)) return false;
   if (words.length >= 2) return true;
   return words.length === 1 && /[.!?。！？:：]\s*$/.test(text.trim());
@@ -384,7 +412,7 @@ function leavesOf(attr, attributeName = '') {
     }
     return {
       kind: 'string',
-      leaves: [{pointer: '', value, start: 1, end: raw.length - 1, natural: isNaturalText(value, {json: false})}],
+      leaves: [{pointer: '', value, start: 1, end: raw.length - 1, natural: isNaturalText(value, {json: false, key: attributeName})}],
       tree: null,
     };
   }
@@ -403,7 +431,7 @@ function leavesOf(attr, attributeName = '') {
             value: trimmed.slice(1, -1),
             start: offset + 2,
             end: offset + trimmed.length,
-            natural: isNaturalText(trimmed.slice(1, -1), {json: false}),
+            natural: isNaturalText(trimmed.slice(1, -1), {json: false, key: attributeName}),
           },
         ],
         tree: null,
@@ -598,41 +626,35 @@ export function opaqueProse(block) {
  */
 export function reconcileJsxProps(source, target) {
   const sourceEntries = jsxAttributeEntries(source);
-  if (!sourceEntries.some((entry) => entry.leaves.some((leaf) => leaf.natural))) {
+  if (sourceEntries.length === 0) {
     return {text: String(target ?? source), changed: false, replaced: 0};
   }
-  const sourceLeafCount = sourceEntries.reduce((sum, entry) => sum + entry.leaves.length, 0);
   const targetEntries = jsxAttributeEntries(target);
-  const targetByKey = new Map();
-  const targetFlat = [];
-  for (const entry of targetEntries) {
-    for (const leaf of entry.leaves) {
-      targetByKey.set(`${entry.tagIndex}:${entry.name}:${leaf.pointer}`, leaf.value);
-      targetFlat.push(leaf.value);
-    }
-  }
-  // A target with a different leaf count cannot be mapped by position: one
-  // dropped string would shift every later value into the wrong key.
-  if (targetFlat.length !== sourceLeafCount) return null;
-  let ordinal = 0;
-  let changed = false;
+  if (targetEntries.length !== sourceEntries.length) return null;
   let replaced = 0;
   const edits = [];
-  for (const entry of sourceEntries) {
-    if (entry.leaves.length === 0) continue;
-    const replacements = new Map();
-    for (const leaf of entry.leaves) {
-      const key = `${entry.tagIndex}:${entry.name}:${leaf.pointer}`;
-      const targetValue = targetByKey.has(key) ? targetByKey.get(key) : targetFlat[ordinal];
-      ordinal += 1;
+  for (let index = 0; index < sourceEntries.length; index++) {
+    const entry = sourceEntries[index];
+    const targetEntry = targetEntries[index];
+    if (
+      !targetEntry ||
+      targetEntry.tagName !== entry.tagName ||
+      targetEntry.name !== entry.name ||
+      targetEntry.leaves.length !== entry.leaves.length
+    ) {
+      return null;
+    }
+    let raw = entry.raw;
+    const replacements = [];
+    for (let leafIndex = 0; leafIndex < entry.leaves.length; leafIndex++) {
+      const leaf = entry.leaves[leafIndex];
       if (!leaf.natural) continue;
+      const targetValue = targetEntry.leaves[leafIndex]?.value;
       if (typeof targetValue !== 'string' || targetValue === leaf.value) continue;
-      replacements.set(leaf.start, {end: leaf.end, value: targetValue});
+      replacements.push({start: leaf.start, end: leaf.end, value: targetValue});
       replaced += 1;
     }
-    if (replacements.size === 0) continue;
-    let raw = entry.raw;
-    for (const [start, {end, value}] of [...replacements].sort((a, b) => b[0] - a[0])) {
+    for (const {start, end, value} of replacements.sort((a, b) => b.start - a.start)) {
       raw = raw.slice(0, start) + encodeLeaf(entry.kind, raw[0], value) + raw.slice(end);
     }
     // Re-parse the rebuilt literal: a value with an unbalanced quote or brace
@@ -646,15 +668,21 @@ export function reconcileJsxProps(source, target) {
         return null;
       }
     }
-    changed = true;
-    edits.push({start: entry.start, end: entry.end, text: raw});
+    // Every structural attribute value still comes from the source. The
+    // surrounding rendered prose stays the target's: a translated Markdown
+    // table that merely contains `<a rel="noopener noreferrer">` has no
+    // natural attribute to change, and returning the source block here used
+    // to erase the whole table's Chinese and trip the CJK regression guard.
+    if (raw !== targetEntry.raw) {
+      edits.push({start: targetEntry.start, end: targetEntry.end, text: raw});
+    }
   }
-  if (edits.length === 0) return {text: String(source), changed: false, replaced};
-  let text = String(source);
+  if (edits.length === 0) return {text: String(target), changed: replaced > 0, replaced};
+  let text = String(target);
   for (const edit of edits.sort((a, b) => b.start - a.start)) {
     text = text.slice(0, edit.start) + edit.text + text.slice(edit.end);
   }
-  return {text, changed, replaced};
+  return {text, changed: true, replaced};
 }
 
 /**

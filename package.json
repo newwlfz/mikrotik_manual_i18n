@@ -47,6 +47,7 @@
     "test:ensure-pages": "node --test tools/ci/ensure-pages.test.mjs",
     "test:evolution-audit": "node --test tools/ci/evolution-audit.test.mjs",
     "test:heartbeat": "node --test tools/ci/heartbeat-targets.test.mjs",
+    "test:hub-imports": "node --test tools/verify/relative-imports.test.mjs",
     "test:dead-asset-refs": "node --test tools/verify/dead-asset-refs.test.mjs",
     "test:locale": "node tools/verify/locale-path.test.mjs",
     "test:redirect": "node --test tools/verify/zh-redirect.test.mjs",

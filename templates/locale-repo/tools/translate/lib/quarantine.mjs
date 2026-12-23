@@ -56,8 +56,15 @@ export const QUARANTINE_FILE = 'quarantine.json';
  * column is translated is still a parameter table, a heading that is only
  * inline code is technical, and a model list is policy English; blocks
  * recorded under the old rules must retry.
+ * 13 (2026-12-24): multiline ArgTableRow cells keep their edge newlines, so a
+ * trimmed memory/model answer no longer glues `</ArgTableRow>` to a list item
+ * and reverts the page; JSX reconciliation keeps translated prose around
+ * structural attributes (`rel`, `target`, ...) and no longer replaces a
+ * translated table with its English source; short technical descriptions use
+ * the 120-character floor; acronyms in mixed CJK tokens are notation; and a
+ * line-leading `import`/`export` command is escaped by the post-pass.
  */
-export const QUARANTINE_TOOLCHAIN = 12;
+export const QUARANTINE_TOOLCHAIN = 13;
 export const DEFAULT_FAILURE_THRESHOLD = 3;
 export const DEFAULT_COOLDOWN_MS = 6 * 60 * 60 * 1000;
 

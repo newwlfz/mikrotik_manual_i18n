@@ -181,6 +181,42 @@ test('a short source may compress into a few target-script characters', () => {
   assert.equal(zh(long, '网桥。').reason, 'length_ratio');
 });
 
+test('short technical descriptions may compress into dense Chinese', () => {
+  // Observed failing CLI/table descriptions (49, 64, 107, 113 characters) whose
+  // faithful Chinese answers are 9-21 characters (ratios 0.17-0.196). The old
+  // 40-character window rejected them as length_ratio on every batch.
+  const cases = [
+    ['command that should be executed in the background', '应在后台执行的命令'],
+    [
+      'Whether data is transmitted in both directions at the same time.',
+      '数据是否同时双向传输。',
+    ],
+    [
+      'Total count of transmitted frames that made more than one collision and were then transmitted successfully.',
+      '传输帧中发生多次冲突但随后成功传输的总数。',
+    ],
+    [
+      'Total count of transmitted frames that were deferred for an excessive period of time because the medium was busy.',
+      '因介质繁忙而被过度延迟的传输帧总数。',
+    ],
+  ];
+  for (const [source, output] of cases) {
+    const verdict = zh(source, output);
+    assert.equal(verdict.ok, true, `${source} -> ${output}: ${JSON.stringify(verdict.metrics)}`);
+    assert.equal(verdict.metrics.length_ratio_min, 0.1);
+    assert.ok(verdict.metrics.length_ratio < 0.2);
+  }
+  // One- or two-character answers are still rejected on these sources.
+  assert.equal(zh(cases[0][0], '好。').reason, 'length_ratio');
+  // A source past the short window keeps the ordinary 0.2 floor.
+  const long = `${'The interface forwards frames between ports and records counters. '.repeat(3)}`.trim();
+  assert.ok([...long].length >= 120);
+  const verdict = zh(long, '网桥。');
+  assert.equal(verdict.ok, false);
+  assert.equal(verdict.reason, 'length_ratio');
+  assert.equal(verdict.metrics.length_ratio_min, 0.2);
+});
+
 test('the lower short-source floor is only for non-Latin targets', () => {
   // Latin-to-Latin measures comparable text, so the ordinary floor stays.
   const verdict = assessTranslation({

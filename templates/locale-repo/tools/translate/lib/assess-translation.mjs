@@ -48,13 +48,18 @@ export const LENGTH_RATIO_MAX = 3;
  * its correct translation "负温度：" is 4, a ratio of 0.19 that the ordinary
  * 0.2 floor rejects. The floor exists to catch a one-word answer for a
  * paragraph, so it can be lower when the source is short and the answer already
- * carries several characters of the target writing system: a 21-character
- * source cannot hide a paragraph, and the language rule above has already
- * required target-script characters that the source did not have. At 40+
- * characters the ordinary floor applies unchanged, and a Latin target keeps it
- * for every length (both sides measure comparable text).
+ * carries several characters of the target writing system: a source of this
+ * size cannot hide a paragraph, and the language rule above has already
+ * required target-script characters that the source did not have. Technical
+ * CLI/table descriptions around 50-120 characters compress the same way
+ * (`command that should be executed in the background` 49 -> 9, 0.18;
+ * `Whether data is transmitted in both directions at the same time.` 64 -> 11,
+ * 0.17; 107-113 character frame counters -> ~20, ~0.18-0.20), so the lenient
+ * window reaches 120 characters. At 120+ the ordinary floor applies unchanged,
+ * and a Latin target keeps it for every length (both sides measure comparable
+ * text).
  */
-export const SHORT_SOURCE_CHARS = 40;
+export const SHORT_SOURCE_CHARS = 120;
 export const SHORT_SOURCE_LENGTH_RATIO_MIN = 0.1;
 /** Target-script characters a short answer needs before the lower floor applies. */
 export const SHORT_SOURCE_SCRIPT_CHARS = 2;

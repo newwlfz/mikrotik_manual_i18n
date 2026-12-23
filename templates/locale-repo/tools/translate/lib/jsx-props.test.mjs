@@ -138,3 +138,63 @@ test('notation inside a JSON value is not natural language', () => {
   assert.deepEqual(naturalWords('RouterBOARD'), []);
   assert.deepEqual(naturalWords('60 GHz products'), ['products']);
 });
+
+test('a structural HTML attribute is not prose', () => {
+  assert.equal(isNaturalText('noopener noreferrer', {json: false, key: 'rel'}), false);
+  assert.equal(isNaturalText('_blank', {json: false, key: 'target'}), false);
+  const block =
+    '<a href="https://example.test" target="_blank" rel="noopener noreferrer">链接</a>';
+  const entries = jsxAttributeEntries(block);
+  assert.deepEqual(
+    entries.map((entry) => [entry.name, entry.leaves.map((leaf) => leaf.natural)]),
+    [
+      ['href', [false]],
+      ['target', [false]],
+      ['rel', [false]],
+    ],
+  );
+});
+
+test('a translated table with an HTML link is not rejected for its rel attribute', () => {
+  const source =
+    '| Property | Description |\n| :-- | :-- |\n| **flag** | <a href="https://example.test" target="_blank" rel="noopener noreferrer">See the table</a> |';
+  const target =
+    '| 属性 | 说明 |\n| :-- | :-- |\n| **flag** | <a href="https://example.test" target="_blank" rel="noopener noreferrer">查看表格</a> |';
+  const verdict = jsxPropsVerdict(source, target, {locale: 'zh-Hans'});
+  assert.equal(verdict.ok, true, JSON.stringify(verdict));
+});
+
+test('reconcile keeps translated prose around an unchanged structural attribute', () => {
+  // The bluetooth parameter table: an English source and a translated target
+  // differ only in prose, while `<a rel="noopener noreferrer">` is unchanged.
+  // Returning the source skeleton here erased the whole translated table and
+  // made refresh report cjk-regression on 22 pages.
+  const source =
+    '| Property | Description |\n| :-- | :-- |\n| **ad-structures** | Choose a <a href="https://example.test" rel="noopener noreferrer">structure</a>. |';
+  const target =
+    '| 属性 | 说明 |\n| :-- | :-- |\n| **ad-structures** | 选择<a href="https://example.test" rel="noopener noreferrer">结构</a>。 |';
+  const result = reconcileJsxProps(source, target);
+  assert.ok(result);
+  assert.equal(result.text, target);
+  assert.equal(result.changed, false);
+});
+
+test('reconcile keeps translated element prose when an attribute leaf changes', () => {
+  // An ArgTableRow body is rendered prose; a translated `typ` attribute must
+  // not make reconcile return the English body.
+  const source = '<ArgTableRow arg="W" typ="Will message enabled">The broker sends it.</ArgTableRow>';
+  const target = '<ArgTableRow arg="W" typ="遗嘱消息已启用">代理会发送它。</ArgTableRow>';
+  const result = reconcileJsxProps(source, target);
+  assert.ok(result);
+  assert.equal(result.text, target);
+  assert.equal(result.changed, true);
+});
+
+test('reconcile still enforces source structural attribute values on translated prose', () => {
+  const source = '<a href="https://ok.test" rel="noopener">Old sentence</a>';
+  const target = '<a href="https://evil.test" rel="noopener">新句子</a>';
+  const result = reconcileJsxProps(source, target);
+  assert.ok(result);
+  assert.ok(result.text.includes('href="https://ok.test"'));
+  assert.ok(result.text.includes('新句子'));
+});

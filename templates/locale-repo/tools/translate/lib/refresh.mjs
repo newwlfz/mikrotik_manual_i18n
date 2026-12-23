@@ -92,6 +92,8 @@ import {
   translateTableLines,
 } from './tm.mjs';
 import {addHeadingAnchors} from './anchors.mjs';
+import {escapeLeadingCommandWords} from './leading-commands.mjs';
+import {normaliseMdxAnchors} from '../../sync/lib/mdx-normalise.mjs';
 import {translateCodeComments} from './code-comments.mjs';
 import {applyInlineColors, loadInlineColors} from '../../sync/lib/inline-colors.mjs';
 import {annotateDocumentTerms} from './term-annotate.mjs';
@@ -292,10 +294,18 @@ export function preservedCjk({overlayBody, sourceBody, reverse, previousHashes =
   const nextHashes = blockHashes(sourceBody);
   const oldBlocks = overlayBlocks || splitBlocks(oldBody);
   if (previousHashes.length > 0 && previousHashes.length === oldBlocks.length) {
-    const stillThere = new Set(nextHashes);
+    // Count occurrences, not just membership: a page that had the same source
+    // block twice and now has it once must not budget the deleted copy's
+    // Chinese as "still supported". The old Set membership credited both
+    // duplicates and blocked the refresh of pages whose source simply dropped
+    // one repeated paragraph.
+    const remaining = new Map();
+    for (const hash of nextHashes) remaining.set(hash, (remaining.get(hash) || 0) + 1);
     let budget = 0;
     for (let index = 0; index < previousHashes.length; index++) {
-      if (!stillThere.has(previousHashes[index])) continue;
+      const left = remaining.get(previousHashes[index]) || 0;
+      if (left <= 0) continue;
+      remaining.set(previousHashes[index], left - 1);
       budget += cjkCount(oldBlocks[index]);
     }
     return {budget, mapped: previousHashes.length, attributed: 'blocks'};
@@ -460,6 +470,8 @@ function rebuildPage({
   body = translateCodeComments(body, (key) => lookupCommentKey(tm, key)).body;
   body = addHeadingAnchors(body, sourceBody).body;
   body = applyInlineColors(body, loadInlineColors(version)[rel.replace(/\.md$/i, '')]).body;
+  body = escapeLeadingCommandWords(body);
+  body = normaliseMdxAnchors(body).body;
 
   // Front matter follows the same rules as `apply`: the source's own keys stay
   // byte-identical, only the three translatable fields change. A title or

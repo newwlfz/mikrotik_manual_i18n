@@ -2027,9 +2027,39 @@ export function naturalLanguageWords(text) {
   const source = stripHtmlMarkup(text).replace(/[`*~]+/g, ' ');
   for (const token of source.split(/\s+/)) {
     if (isNotationToken(token)) continue;
-    for (const word of token.match(/[A-Za-z]{2,}/g) || []) words.push(word.toLowerCase());
+    for (const word of token.match(/[A-Za-z]{2,}/g) || []) {
+      // A Latin word glued to CJK punctuation or text (`CHR：安装`, `使用Windows`)
+      // is judged on its own: an acronym or a mixed-case product name is
+      // notation, not an English word left in a translated block. Without this,
+      // one acronym inside a policy-name list made the whole block "English"
+      // and the model was asked to translate a finished list forever.
+      if (isNotationToken(word)) continue;
+      words.push(word.toLowerCase());
+    }
   }
   return words;
+}
+
+/**
+ * Keep a block's structural edge whitespace when its translation is spliced
+ * into a page part.
+ *
+ * A multiline `<ArgTableRow>` description is one unit whose source slice starts
+ * and ends with the newline that separates it from the tags. A trimmed answer
+ * written back without those newlines put `</ArgTableRow>` directly after a
+ * Markdown list item, and MDX rejected the page ("Unexpected lazy line in
+ * container" / "Expected a closing tag"); the whole page was then reverted. The
+ * separators belong to the structure, not to the sentence, so they come from
+ * the source. Blocks without edge whitespace are returned unchanged.
+ */
+export function preserveBlockEdgeWhitespace(source, target) {
+  const src = String(source ?? '');
+  const tgt = String(target ?? '');
+  const lead = /^\s*/.exec(src)?.[0] ?? '';
+  const trail = /\s*$/.exec(src)?.[0] ?? '';
+  if (!lead && !trail) return tgt;
+  const core = tgt.trim();
+  return core === '' ? tgt : `${lead}${core}${trail}`;
 }
 
 /** Natural-word and notation-token counts of one block. */

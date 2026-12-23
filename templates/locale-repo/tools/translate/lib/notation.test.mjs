@@ -271,3 +271,11 @@ test('MDX module lines are notation, not prose', () => {
   assert.equal(isTranslatableProse('Import the file from the server.'), true);
   assert.equal(isTranslatableProse('Export the configuration to a backup file.'), true);
 });
+
+test('an acronym glued to CJK punctuation is notation, not an English word', () => {
+  // `- [CHR：VMWare ESXi 安装](...)` was counted as prose because the token
+  // `CHR：VMWare` was not notation, so the translated platform list stayed
+  // pending forever and the model returned it unchanged.
+  assert.deepEqual(naturalLanguageWords('- [CHR：VMWare ESXi 安装](./chr-installation/esxi.md)'), []);
+  assert.deepEqual(naturalLanguageWords('使用 CHR 设备'), []);
+});
