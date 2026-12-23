@@ -2249,8 +2249,9 @@ async function processItem(section, item, client0, state, modelMemory, commentMe
     // between the opening and closing tag). A trimmed memory/model answer
     // glued the closing tag to a list item and made the whole page invalid;
     // keep the source's edge whitespace around the translated wording.
-    const applied = preserveBlockEdgeWhitespace(block, text);
-    item.parts[item.indices[offset]].value = applied;
+    const part = item.parts[item.indices[offset]];
+    const applied = preserveBlockEdgeWhitespace(block, text, {padMultiline: Boolean(part.tableCell)});
+    part.value = applied;
     sent += 1;
     if (normalize(applied) !== normalize(block)) {
       appliedBlocks.push({part: item.indices[offset], source: block, text: applied});

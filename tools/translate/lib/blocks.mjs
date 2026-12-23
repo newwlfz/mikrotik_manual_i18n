@@ -2052,14 +2052,25 @@ export function naturalLanguageWords(text) {
  * separators belong to the structure, not to the sentence, so they come from
  * the source. Blocks without edge whitespace are returned unchanged.
  */
-export function preserveBlockEdgeWhitespace(source, target) {
+export function preserveBlockEdgeWhitespace(source, target, {padMultiline = false} = {}) {
   const src = String(source ?? '');
   const tgt = String(target ?? '');
-  const lead = /^\s*/.exec(src)?.[0] ?? '';
-  const trail = /\s*$/.exec(src)?.[0] ?? '';
-  if (!lead && !trail) return tgt;
   const core = tgt.trim();
-  return core === '' ? tgt : `${lead}${core}${trail}`;
+  if (core === '') return tgt;
+  let lead = /^\s*/.exec(src)?.[0] ?? '';
+  let trail = /\s*$/.exec(src)?.[0] ?? '';
+  // A one-line source cell (`...use:- **bootp** ...`) can legitimately come
+  // back as a multiline list. Inside `<ArgTableRow>...</ArgTableRow>` MDX only
+  // accepts that when the cell text has a newline before the first child and
+  // before the closing tag; otherwise the closing tag is glued to the last
+  // list item and the page fails to compile. Callers that know the part is a
+  // table cell pass `padMultiline` and keep at least one newline on both edges.
+  if (padMultiline && core.includes('\n')) {
+    if (!lead.includes('\n')) lead = `\n${lead}`;
+    if (!trail.includes('\n')) trail = `${trail}\n`;
+  }
+  if (!lead && !trail) return tgt;
+  return `${lead}${core}${trail}`;
 }
 
 /** Natural-word and notation-token counts of one block. */
