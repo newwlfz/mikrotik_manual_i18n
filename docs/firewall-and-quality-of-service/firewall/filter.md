@@ -7,7 +7,7 @@ tags:
   - 'firewall'
   - 'filtering'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 The firewall filter decides which packets the router accepts and which it drops: packets that pass through the router to and from your network, packets for the router itself, and packets that the router sends.

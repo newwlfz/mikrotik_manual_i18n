@@ -4,8 +4,8 @@
   "local_path": "cli-reference/iot/bluetooth/reset-counters.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/reset-counters.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/reset-counters",
-  "md_sha256": "6c89cdc096e0f7c36c571fd458349df1f03b16833273e1e56551d455d9ae10c1",
-  "html_sha256": "5708f44b7cff01d97149a1daf095d91135ce3b40ce3e14ff7343aaa964676186",
+  "md_sha256": "9317d5957fe3842c0228b3691158552aac34e167c500acfa867ffd638a6ce09c",
+  "html_sha256": "277270db61e31ba8605c3f442715fe7ae8de832d39d50458c2ccfc9f44a1b2a7",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 0,
+      "code": 2,
       "wideTables": 0
     },
     "md": {

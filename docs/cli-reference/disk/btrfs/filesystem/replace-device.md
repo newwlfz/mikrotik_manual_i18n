@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/disk/btrfs/filesystem/replace-device"
 sidebar_position: 6
 title: "replace-device"
 source: https://manual.mikrotik.com/docs/cli-reference/disk/btrfs/filesystem/replace-device
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

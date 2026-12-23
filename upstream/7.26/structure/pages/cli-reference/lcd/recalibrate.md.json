@@ -4,8 +4,8 @@
   "local_path": "cli-reference/lcd/recalibrate.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/lcd/recalibrate.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/lcd/recalibrate",
-  "md_sha256": "753d3f3f7a7ca7d1da81b91cba4e265154bfc540fe9a4232b36cd0b5a93ca2e1",
-  "html_sha256": "db2e0f4c85ae43bd1660598341a7bdd5a09305acb32961391aab7b8225160ef2",
+  "md_sha256": "01ecdddf77b94f58685105c9a992ae6a97d9f9c61797a85bc1dd9768edf4bb76",
+  "html_sha256": "3b5c0849bfe8fc823e914b8b19f6372828a83d5c70b9e73f6e92d543ee14732e",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 0,
+      "code": 2,
       "wideTables": 0
     },
     "md": {

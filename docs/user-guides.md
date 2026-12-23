@@ -5,7 +5,7 @@ description: 'User guides offer detailed RouterOS configuration and design guida
 tags:
   - 'routing'
 source: https://manual.mikrotik.com/docs/user-guides
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 User guides provide deeper RouterOS configuration and design guidance. These guides now live in the relevant top-level documentation sections.

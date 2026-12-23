@@ -6,7 +6,7 @@ description: 'WAN failover in RouterOS: use a second internet link when the firs
 tags:
   - 'failover'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 A router with two internet links can use the second link when the first one fails. This page shows two ways to do it with routes only:

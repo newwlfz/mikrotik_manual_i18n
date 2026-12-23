@@ -3,20 +3,20 @@
  "section": "docs",
  "version": "7.26",
  "route_version": "7.26",
- "generated_at": "2026-12-21T10:04:37.938Z",
+ "generated_at": "2026-12-23T17:12:36.472Z",
  "source": "https://manual.mikrotik.com/llms.txt",
- "corpus_etag": "W/\"6b28e5cc-1fd0bf9\"",
+ "corpus_etag": "W/\"6b2b88b8-1fd4b3d\"",
  "docs_dir": "docs",
  "upstream_dir": "upstream/7.26",
  "totals": {
-  "official": 1513,
+  "official": 1511,
   "local": 0,
-  "pages": 1513,
-  "written": 123,
-  "unchanged": 1390,
+  "pages": 1511,
+  "written": 83,
+  "unchanged": 1428,
   "failed": 0,
   "skipped": 0,
-  "deleted": 0
+  "deleted": 2
  },
  "pages": [
   {
@@ -401,8 +401,8 @@
    "mapping": "route-heuristic",
    "local_path": "bridging-and-switching/quality-of-service.md",
    "source_url": "https://manual.mikrotik.com/docs/bridging-and-switching/quality-of-service.md",
-   "sha256": "938596bc61a7a8d1bab7adf2b017167f1748285899918adfa8796c1094116a4e",
-   "bytes": 58499,
+   "sha256": "5a4e882f453e87140f3a67ab5998c8317460634e274352c1bba5b4b4673a5d56",
+   "bytes": 59201,
    "official_title": "Quality of Service",
    "official_summary": "Switch chip Quality of Service (QoS) on MikroTik devices with Marvell Prestera switch chips: QoS profiles, DSCP and PCP trust, maps, switch rule marking, Tx queues and scheduling, CPU queues, WRED, ECN, PFC and...",
    "frontmatter": {
@@ -480,8 +480,8 @@
    "mapping": "route-heuristic",
    "local_path": "bridging-and-switching/swos/crs3.md",
    "source_url": "https://manual.mikrotik.com/docs/bridging-and-switching/swos/crs3.md",
-   "sha256": "fa9307c4fee5ab4d956529a8bd4b3f849b8c9293af9b89098bf573edcc48206e",
-   "bytes": 9489,
+   "sha256": "a52e2a3217488d76b55aa7c372d324a5f81cc5aadf2c131ba4552e4dd8d90895",
+   "bytes": 10935,
    "official_title": "CRS3xx and CSS3xx Series Manual",
    "official_summary": "SwOS is an operating system designed specifically for the administration of MikroTik switch products. It provides fundamental managed switch functionalities alongside advanced features such as port-to-port...",
    "frontmatter": {
@@ -582,10 +582,10 @@
    "mapping": "route-heuristic",
    "local_path": "bridging-and-switching/swos/troubleshooting.md",
    "source_url": "https://manual.mikrotik.com/docs/bridging-and-switching/swos/troubleshooting.md",
-   "sha256": "2333498db8f6a4d8e77596dff4562bbae0af4e4afdc6e03b654e073361bf2b46",
-   "bytes": 5974,
+   "sha256": "91fcf232f199d68d675ba93dfbc2cd8d6479ba7e0839ba1159c1431b3839091f",
+   "bytes": 7036,
    "official_title": "Cannot upgrade SwOS",
-   "official_summary": "MikroTik switches that support SwOS store two separate firmware images in flash memory: a primary (active) image and a backup image. Under normal operation, the device boots from the primary image. When a firmware...",
+   "official_summary": "MikroTik switches that support SwOS store two separate firmware images in flash memory: a main (active) image and a backup image. The boot menu calls the backup image primary SwOS, and its version number ends with...",
    "frontmatter": {
     "official": {
      "title": "Cannot upgrade SwOS"
@@ -713,8 +713,8 @@
    "mapping": "route-heuristic",
    "local_path": "bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
    "source_url": "https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
-   "sha256": "937b0f1f9c392a1b8c19c41e61675b9f8ab945f28300963b09b48f50862c3a5e",
-   "bytes": 45063,
+   "sha256": "1c70f011b27665001edd384944e0470c866249d1b6804d51e14572119648efd7",
+   "bytes": 45284,
    "official_title": "CRS1xx/2xx series switch examples",
    "official_summary": "This page provides configuration examples and use cases for Cloud Router Switch features on CRS1xx/2xx series switches, covering port switching, management access setup with VLAN filtering, and security...",
    "frontmatter": {
@@ -871,8 +871,8 @@
    "mapping": "route-heuristic",
    "local_path": "bridging-and-switching/user-guides/spanning-tree-protocol.md",
    "source_url": "https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol.md",
-   "sha256": "d29d9db98cc8f600655f38c824604dcedd2b7a10bf812a11fc650fc83ad9453f",
-   "bytes": 39337,
+   "sha256": "f01f1a0fb610ebfde5c796c94581acd159aaf540dd36260c5011a9837c85355f",
+   "bytes": 39718,
    "official_title": "Spanning Tree Protocol",
    "official_summary": "How the Spanning Tree Protocol (STP, RSTP and MSTP) works on RouterOS bridges: root bridge and root port election, port roles and states, path costs and priorities, MSTP regions and instances, with monitoring...",
    "frontmatter": {
@@ -4775,8 +4775,8 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/interface/bridge.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/bridge.md",
-   "sha256": "db96626e39afb75c31934d267a1ff66fc60e7ffbf3d94228f3d4ca23a143fe7b",
-   "bytes": 29936,
+   "sha256": "ba7de053efaf1d29a1cea3679fe3ebc9ce90e0d989cc58f9f1c05bc6ca1b296e",
+   "bytes": 30223,
    "official_title": "bridge",
    "official_summary": "Changing certain properties restarts the bridge spanning tree, so non-edge ports can be blocked for a while until the topology is recalculated and packets are dropped in the meantime. Take this into account on...",
    "frontmatter": {
@@ -5415,8 +5415,8 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/interface/ethernet.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet.md",
-   "sha256": "550e682a9306c80528f90669bd797a42ec0c6b6f68e69d6fee29b1d532a6771c",
-   "bytes": 29212,
+   "sha256": "44bdd54ddd91407f5863904d326031e2dc2ac92c5be130a176384e993d464de3",
+   "bytes": 29640,
    "official_title": "ethernet",
    "official_summary": "Ethernet interfaces: link modes, flow control, SFP settings, PoE out, ARP and loop protect. Guide: Ethernet.",
    "frontmatter": {
@@ -6266,8 +6266,8 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/interface/ethernet/switch/qos/port.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/port.md",
-   "sha256": "97d23aa797eb767a7d55b55c9ea8a013907c5030f72ea0b7d80a1097823911fc",
-   "bytes": 32929,
+   "sha256": "89790334cda1853bc562b39bdc3b1a036bdb2195d1ad25f34173c93afe635008",
+   "bytes": 33141,
    "official_title": "port",
    "official_summary": "This sub-menu configures QoS settings for individual switch ports. It allows you to assign a QoS profile to ingress packets arriving on a specific port. If the port is configured as trusted, the assigned profile can...",
    "frontmatter": {
@@ -8550,10 +8550,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/interface/w60g.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/w60g.md",
-   "sha256": "a468c40dbacd8138f4c0b01925411bc867ebfcdae341fad05193ce0eb176507d",
-   "bytes": 3036,
+   "sha256": "d648c46106a333e09b6e0c3f0774dea76728d7005330d2ca109001930f4aaf96",
+   "bytes": 6058,
    "official_title": "w60g",
-   "official_summary": "RouterOS directory reference for /interface/w60g.",
+   "official_summary": "Settings of the 60 GHz (802.11ad and 802.11ay) interfaces. For link examples, see W60G.",
    "frontmatter": {
     "official": {
      "title": "w60g"
@@ -8570,10 +8570,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/interface/w60g/align.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/w60g/align.md",
-   "sha256": "094951c8799c79c6fc271dea149a868ac87284699e0591f31ef90f47e00e308c",
-   "bytes": 1371,
+   "sha256": "b446e4b3f840de55650bc5d218b377bfade9e7a13a0f79602a7f490feebbcba9",
+   "bytes": 2524,
    "official_title": "align",
-   "official_summary": "RouterOS command reference for /interface/w60g/align.",
+   "official_summary": "Shows the state of the link while you align the devices. The devices exchange frames more often than in normal operation, and the values are refreshed faster. The link is lost for a few seconds when the devices enter...",
    "frontmatter": {
     "official": {
      "title": "align"
@@ -8591,10 +8591,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/interface/w60g/monitor.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/w60g/monitor.md",
-   "sha256": "73390c0fe06e005492a3641f2b1e5480ed605e2152c2aac80e843880265069ad",
-   "bytes": 1277,
+   "sha256": "06b30fecde63968418ec4113936f83c4ad8c03835e7d72d26e6493b80ef5f466",
+   "bytes": 1989,
    "official_title": "monitor",
-   "official_summary": "RouterOS command reference for /interface/w60g/monitor.",
+   "official_summary": "Shows the current state of the link.",
    "frontmatter": {
     "official": {
      "title": "monitor"
@@ -8612,10 +8612,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/interface/w60g/reset-configuration.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/w60g/reset-configuration.md",
-   "sha256": "b6be3310178457379d4176b746f4b750cc3ff0fb7e643acabf3d6fa10a427070",
-   "bytes": 208,
+   "sha256": "276c85b23be551e322b88e09a607137012e74b60d656ed8c0f7fbeaa304f4cd8",
+   "bytes": 315,
    "official_title": "reset-configuration",
-   "official_summary": "RouterOS command reference for /interface/w60g/reset-configuration.",
+   "official_summary": "Resets the settings of the interface to the default values and disables the interface.",
    "frontmatter": {
     "official": {
      "title": "reset-configuration"
@@ -8633,10 +8633,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/interface/w60g/scan.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/w60g/scan.md",
-   "sha256": "c1f82392c513dee4bc413d8ad89576a43630ab0d6dc962b78333cb713123aeb9",
-   "bytes": 615,
+   "sha256": "49cbcc3aa45e14df88ee8506302ac9ffa11cfc256cc3ce75e9713ac66ad22776",
+   "bytes": 1023,
    "official_title": "scan",
-   "official_summary": "RouterOS command reference for /interface/w60g/scan.",
+   "official_summary": "Searches for access points on the frequencies that the interface supports. The link of the interface is down during the scan.",
    "frontmatter": {
     "official": {
      "title": "scan"
@@ -8654,10 +8654,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/interface/w60g/station.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/w60g/station.md",
-   "sha256": "440e37812376386c08c97f44c26a7b4c20f195eacbc0c4d6199b3340688c0889",
-   "bytes": 1278,
+   "sha256": "d2ab202a6d599617009ad7cc8b112a55fb205ec4a60fbd938fb509a8cb06f49d",
+   "bytes": 2893,
    "official_title": "station",
-   "official_summary": "RouterOS directory reference for /interface/w60g/station.",
+   "official_summary": "Interfaces of the stations that connect to this device in the bridge or ap-bridge mode. RouterOS adds an interface when a station connects for the first time and keeps it after the station disconnects.",
    "frontmatter": {
     "official": {
      "title": "station"
@@ -8674,10 +8674,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/interface/w60g/station/monitor.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/w60g/station/monitor.md",
-   "sha256": "0f5ccf172ed408c1fde652f97ea76802b3c254f5dc1a59b58038a0f8dd21c546",
-   "bytes": 950,
+   "sha256": "bbc39b160a5b51dd0a7a528e2ff92d8b5cac5db3f7b22b817f62b46421a28cf9",
+   "bytes": 1435,
    "official_title": "monitor",
-   "official_summary": "RouterOS command reference for /interface/w60g/station/monitor.",
+   "official_summary": "Shows the current state of the link to one station.",
    "frontmatter": {
     "official": {
      "title": "monitor"
@@ -10714,10 +10714,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/bluetooth.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth.md",
-   "sha256": "25e0b412b1d91f2b74462d521284ea9c4cce0ea25fe3f6643d7482bbb5e47959",
-   "bytes": 1089,
+   "sha256": "b3498365afba260137125f394230f5bbc1f39bed325f989ed20af45cbfd0615f",
+   "bytes": 2954,
    "official_title": "bluetooth",
-   "official_summary": "RouterOS directory reference for /iot/bluetooth.",
+   "official_summary": "Bluetooth devices (chips) of the router, with their addresses, antenna and traffic counters. print stats shows the counters and reset-counters clears them. The scanner, advertiser and whitelist settings of a device...",
    "frontmatter": {
     "official": {
      "title": "bluetooth"
@@ -10734,10 +10734,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/bluetooth/advertisers.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/advertisers.md",
-   "sha256": "f594126249fc9d0a2475511ed41ce8ad2973c37f5ae56ec1ff797798c0d6c242",
-   "bytes": 1101,
+   "sha256": "3465ba6f763e79a9acb4bd9c5dcd0027cb21044896f9e54344c7f384886f2023",
+   "bytes": 4007,
    "official_title": "advertisers",
-   "official_summary": "RouterOS directory reference for /iot/bluetooth/advertisers.",
+   "official_summary": "Advertiser settings of each Bluetooth device. An enabled advertiser broadcasts advertising packets whose payload is built from the selected ad-structures. The menu has one entry per Bluetooth device. See Bluetooth.",
    "frontmatter": {
     "official": {
      "title": "advertisers"
@@ -10754,10 +10754,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/bluetooth/advertisers/ad-structures.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/advertisers/ad-structures.md",
-   "sha256": "2f670e260953cfe007a8bee8d9dc48296a32d5d066f1f873c3f90340d68da440",
-   "bytes": 612,
+   "sha256": "aa9a50f492589f888b450489584b4a8d0dc4f5ef216fb2740601cb2452017393",
+   "bytes": 1766,
    "official_title": "ad-structures",
-   "official_summary": "RouterOS directory reference for /iot/bluetooth/advertisers/ad-structures.",
+   "official_summary": "AD structures: the pieces of payload that an advertiser broadcasts. Create the structures here, then list their names in the ad-structures property of the advertiser. Removing a structure also removes it from the...",
    "frontmatter": {
     "official": {
      "title": "ad-structures"
@@ -10775,10 +10775,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/bluetooth/connections.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections.md",
-   "sha256": "4084686ef37fe87cad37b2bef2bb5094e81bec0cd2bc56ae45c4741c9b7e274e",
-   "bytes": 396,
+   "sha256": "e66e7206c72fb9c2f9772b710360ecf17c42b8dc2891947522cdc783b1f7144c",
+   "bytes": 1853,
    "official_title": "connections",
-   "official_summary": "RouterOS directory reference for /iot/bluetooth/connections.",
+   "official_summary": "Bluetooth connections of the router. The router connects to other devices in the central role: the peripheral role, pairing and encryption are not supported. Open a connection with connect and close it with...",
    "frontmatter": {
     "official": {
      "title": "connections"
@@ -10795,10 +10795,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/bluetooth/connections/async-data.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/async-data.md",
-   "sha256": "4b7ea54dd055dce263813292f8b6bbdf7a10d04d075273560a8de7d372083863",
-   "bytes": 722,
+   "sha256": "6be2f6fb85eac534759bd93590e2065a43a1ba37621fd48d80edcd2afe543be8",
+   "bytes": 1078,
    "official_title": "async-data",
-   "official_summary": "RouterOS directory reference for /iot/bluetooth/connections/async-data.",
+   "official_summary": "Data received from the characteristics that the router is subscribed to with subscribe. clear empties the list. See Bluetooth.",
    "frontmatter": {
     "official": {
      "title": "async-data"
@@ -10815,10 +10815,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/bluetooth/connections/async-data/clear.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/async-data/clear.md",
-   "sha256": "b7c449246c6214b27a3e83d1d9f9ca04247ace17f6b64a51f6d3445637452188",
-   "bytes": 183,
+   "sha256": "acb2c613eca19971a1d31fff61872239de8d9ad8869a40a44f89c078719c9a60",
+   "bytes": 334,
    "official_title": "clear",
-   "official_summary": "RouterOS command reference for /iot/bluetooth/connections/async-data/clear.",
+   "official_summary": "Removes all entries from the async-data list. See Bluetooth.",
    "frontmatter": {
     "official": {
      "title": "clear"
@@ -10836,10 +10836,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/bluetooth/connections/characteristics.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/characteristics.md",
-   "sha256": "7b14a73a76feef5cf6dc1e97f8448a895b570d5d5b22e8e7d4ec56e4dd8c6b1b",
-   "bytes": 869,
+   "sha256": "b9e2ab06701bc914e8f188ee9e9c612b3f994386642a4e15ee3e66fe0b37763e",
+   "bytes": 1197,
    "official_title": "characteristics",
-   "official_summary": "RouterOS directory reference for /iot/bluetooth/connections/characteristics.",
+   "official_summary": "Characteristics that the connected devices support. See Bluetooth.",
    "frontmatter": {
     "official": {
      "title": "characteristics"
@@ -10857,10 +10857,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/bluetooth/connections/connect.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/connect.md",
-   "sha256": "a4121e1ea192a926f0b2974838b6874bd24e294dcbc4b469a6fc7f49a4ac32ce",
-   "bytes": 282,
+   "sha256": "a9513376633a53466e531f431bb8a3127803cb0c1ed4f5d6086f25a9022d2a23",
+   "bytes": 819,
    "official_title": "connect",
-   "official_summary": "RouterOS command reference for /iot/bluetooth/connections/connect.",
+   "official_summary": "Connects to a Bluetooth device that is in the connectable state. If the connection cannot be established, the command ends with Connection failed. See Bluetooth.",
    "frontmatter": {
     "official": {
      "title": "connect"
@@ -10878,10 +10878,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/bluetooth/connections/disconnect.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/disconnect.md",
-   "sha256": "00281ab1e9e1fd7ca9a37b3e7d15bb5a94c625990dea4e3757d7e0d5486666f5",
-   "bytes": 294,
+   "sha256": "03b636435cbff0040267abeaf6090c4a2aacefee6d011f7a7b934c35879953d8",
+   "bytes": 513,
    "official_title": "disconnect",
-   "official_summary": "RouterOS command reference for /iot/bluetooth/connections/disconnect.",
+   "official_summary": "Disconnects from a connected Bluetooth device. See Bluetooth.",
    "frontmatter": {
     "official": {
      "title": "disconnect"
@@ -10899,10 +10899,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/bluetooth/connections/read.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/read.md",
-   "sha256": "52de11edacc6e9906a03988733882937f6ef7e545d9dc7cf8a6ed722b90d2edc",
-   "bytes": 586,
+   "sha256": "2f4f7d18e373fac937b6ccc718c23fdf93f788626294b1c3f96481e449df83e7",
+   "bytes": 969,
    "official_title": "read",
-   "official_summary": "RouterOS command reference for /iot/bluetooth/connections/read.",
+   "official_summary": "Reads the value of a characteristic of a connected device. See Bluetooth.",
    "frontmatter": {
     "official": {
      "title": "read"
@@ -10920,10 +10920,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/bluetooth/connections/subscribe.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/subscribe.md",
-   "sha256": "82337f37cff2cd0b87c7b181eba87edc789646074bd51def0412ca151d4ba9c1",
-   "bytes": 461,
+   "sha256": "98a1c6680f46f368391622c950b2abfff3be7959cf2a7b8465fba4c52b04bda2",
+   "bytes": 1039,
    "official_title": "subscribe",
-   "official_summary": "RouterOS command reference for /iot/bluetooth/connections/subscribe.",
+   "official_summary": "Subscribes to the value of a characteristic of a connected device. The values that the device then sends are listed in async-data. See Bluetooth.",
    "frontmatter": {
     "official": {
      "title": "subscribe"
@@ -10941,10 +10941,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/bluetooth/connections/unsubscribe.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/unsubscribe.md",
-   "sha256": "cd60cfd02319ed1994c741141dd8743bf72905c3e8beb629b077547ddccdfd34",
-   "bytes": 467,
+   "sha256": "cd6d20516186e2c9643a3e3b3ef9929d0c68a60666f2ec5370ca26b3519437f8",
+   "bytes": 859,
    "official_title": "unsubscribe",
-   "official_summary": "RouterOS command reference for /iot/bluetooth/connections/unsubscribe.",
+   "official_summary": "Unsubscribes from the value of a characteristic of a connected device. See Bluetooth.",
    "frontmatter": {
     "official": {
      "title": "unsubscribe"
@@ -10962,10 +10962,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/bluetooth/connections/write-no-resp.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/write-no-resp.md",
-   "sha256": "bd45e6ea5709bd929edf19562ebc64b9341b0ba22fa6e1ba37a17aee09fe8ef7",
-   "bytes": 551,
+   "sha256": "3bc41dd4b1cd22d878a2f2dfa90abacd24d63610768b2a75dda17e9910c90348",
+   "bytes": 1020,
    "official_title": "write-no-resp",
-   "official_summary": "RouterOS command reference for /iot/bluetooth/connections/write-no-resp.",
+   "official_summary": "Writes the value of a characteristic of a connected device with a write that the device does not confirm. See Bluetooth.",
    "frontmatter": {
     "official": {
      "title": "write-no-resp"
@@ -10983,10 +10983,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/bluetooth/connections/write.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/write.md",
-   "sha256": "169e771257454e977eb2e45a4507384242426314c4caecbe9e7ed1de2c641302",
-   "bytes": 527,
+   "sha256": "d540f676f77411e39f9176eee5b2929f90e59cef620004ff085ef79c39f74ae0",
+   "bytes": 912,
    "official_title": "write",
-   "official_summary": "RouterOS command reference for /iot/bluetooth/connections/write.",
+   "official_summary": "Writes the value of a characteristic of a connected device. See Bluetooth.",
    "frontmatter": {
     "official": {
      "title": "write"
@@ -11004,10 +11004,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/bluetooth/decode-ad.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/decode-ad.md",
-   "sha256": "c7d0ed55297b5c54c1d8a2ef2b858b2338ba94b0880a60f3ba532cde7c5043c0",
-   "bytes": 1819,
+   "sha256": "6172ed026e58a197767abd3fbb872cf411f475b9a1ce2514400aad784773158b",
+   "bytes": 3682,
    "official_title": "decode-ad",
-   "official_summary": "RouterOS command reference for /iot/bluetooth/decode-ad.",
+   "official_summary": "Decodes one advertisement payload given in hex format and prints its content. MikroTik, iBeacon, Eddystone-UID and Eddystone-TLM payloads are decoded. Other data is refused with No viable ad structure in raw data....",
    "frontmatter": {
     "official": {
      "title": "decode-ad"
@@ -11025,10 +11025,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/bluetooth/peripheral-devices.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/peripheral-devices.md",
-   "sha256": "4b736417a13a1bdcf49a8f2cc6119ac029755d51b5150eb535c6bd90526112c7",
-   "bytes": 2668,
+   "sha256": "4b5ed978d1cbc9071c5c3694681270597b6e6f9ec1b851385cec355094eda6cb",
+   "bytes": 5880,
    "official_title": "peripheral-devices",
-   "official_summary": "RouterOS directory reference for /iot/bluetooth/peripheral-devices.",
+   "official_summary": "Bluetooth devices whose advertisements the scanner has received, with the decoded content of MikroTik, iBeacon and Eddystone payloads. The entries are created by the scanner, so the list follows its filter-policy:...",
    "frontmatter": {
     "official": {
      "title": "peripheral-devices"
@@ -11046,10 +11046,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/bluetooth/reset-counters.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/reset-counters.md",
-   "sha256": "6c89cdc096e0f7c36c571fd458349df1f03b16833273e1e56551d455d9ae10c1",
-   "bytes": 164,
+   "sha256": "9317d5957fe3842c0228b3691158552aac34e167c500acfa867ffd638a6ce09c",
+   "bytes": 491,
    "official_title": "reset-counters",
-   "official_summary": "RouterOS command reference for /iot/bluetooth/reset-counters.",
+   "official_summary": "Sets the counters that /iot/bluetooth/print stats shows back to zero. The command needs the Bluetooth device, for example /iot/bluetooth/reset-counters bt1. See Bluetooth.",
    "frontmatter": {
     "official": {
      "title": "reset-counters"
@@ -11067,10 +11067,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/bluetooth/scanners.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/scanners.md",
-   "sha256": "7fc42d8c07bae30d51dd94f32a119bb877556a511ccdb4c012530b4ab3a9e349",
-   "bytes": 1326,
+   "sha256": "5927783bd648114ee89bf69d521255fd2663b22ca295f1f43e104cadde3d52a0",
+   "bytes": 4882,
    "official_title": "scanners",
-   "official_summary": "RouterOS directory reference for /iot/bluetooth/scanners.",
+   "official_summary": "Scanner settings of each Bluetooth device. An enabled scanner receives the advertising reports of nearby devices: the reports are listed in advertisements, and the devices that sent them in peripheral-devices. The...",
    "frontmatter": {
     "official": {
      "title": "scanners"
@@ -11087,10 +11087,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/bluetooth/scanners/advertisements.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/scanners/advertisements.md",
-   "sha256": "868581687fb3be4bc7b4f969e9db3add96b1e25d04f47d9e4f437e101807e498",
-   "bytes": 1592,
+   "sha256": "8c84a5204ad739c285fe0775edb38157bf67566d345423c7a9bb17acbcc60719",
+   "bytes": 2696,
    "official_title": "advertisements",
-   "official_summary": "RouterOS directory reference for /iot/bluetooth/scanners/advertisements.",
+   "official_summary": "Advertising reports that the scanner has received. The list holds 1024 reports: when it is full, each new report replaces the oldest one. Every property can be used to filter the list with print where. clear empties...",
    "frontmatter": {
     "official": {
      "title": "advertisements"
@@ -11107,10 +11107,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/bluetooth/scanners/advertisements/clear.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/scanners/advertisements/clear.md",
-   "sha256": "c92abae003ad3b0c8c7fbe06ac2ce875203b1289cec7d26890f5c20448dc1fe6",
-   "bytes": 185,
+   "sha256": "e0711ab1bb4e68ddc7c7f9f37e078e2a4bb4ac5aee376ba2ded24a33c20ef9a3",
+   "bytes": 368,
    "official_title": "clear",
-   "official_summary": "RouterOS command reference for /iot/bluetooth/scanners/advertisements/clear.",
+   "official_summary": "Removes all advertising reports from the advertisements list. See Bluetooth.",
    "frontmatter": {
     "official": {
      "title": "clear"
@@ -11128,10 +11128,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/bluetooth/whitelist.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/whitelist.md",
-   "sha256": "eff186d44266a4e7661dd4e872ad386508f87d83ae8f2489f3e7d255f6f26895",
-   "bytes": 591,
+   "sha256": "4352364e39beea873bd656e1da0a7a40e9807ec90fb96d49e10788a65dfa60d8",
+   "bytes": 1749,
    "official_title": "whitelist",
-   "official_summary": "RouterOS directory reference for /iot/bluetooth/whitelist.",
+   "official_summary": "Advertiser addresses that the scanner accepts when its filter-policy is whitelist (see scanners). An entry can have a comment, and the comment is shown as filter-comment in the advertising reports that the entry...",
    "frontmatter": {
     "official": {
      "title": "whitelist"
@@ -11149,10 +11149,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/gpio.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/gpio.md",
-   "sha256": "890f17023b5315c8a9cdf8e26ffd3eead7b4a16e0013b30be474f4e166ad0141",
-   "bytes": 135,
+   "sha256": "74541394a9f21244697c7c54e312abb7ea8eca0a4723b60c97d889e2ee0420f0",
+   "bytes": 257,
    "official_title": "gpio",
-   "official_summary": "RouterOS directory reference for /iot/gpio.",
+   "official_summary": "Settings of the general-purpose input and output pins. See GPIO.",
    "frontmatter": {
     "official": {
      "title": "gpio"
@@ -11169,10 +11169,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/gpio/analog.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/gpio/analog.md",
-   "sha256": "69a4ca0b14e9096e2b0e1048de293db14291660f167faf9d4df423345bc823a1",
-   "bytes": 444,
+   "sha256": "e41269ec42c729cc7331dbe9ad5b71e6655b49e1d0a57708dc8e22528423bd58",
+   "bytes": 752,
    "official_title": "analog",
-   "official_summary": "RouterOS directory reference for /iot/gpio/analog.",
+   "official_summary": "Analog input pins and their measured voltage. See GPIO.",
    "frontmatter": {
     "official": {
      "title": "analog"
@@ -11190,10 +11190,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/gpio/digital.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/gpio/digital.md",
-   "sha256": "607b4cbd5d1c39587b11fa4138183cb5524826c0069733976102741f1002e936",
-   "bytes": 746,
+   "sha256": "dccb544c4cde6e56c2e7d4df601960ddf285e3a5b00d1852fc1374626838dff5",
+   "bytes": 1290,
    "official_title": "digital",
-   "official_summary": "RouterOS directory reference for /iot/gpio/digital.",
+   "official_summary": "Digital input and output pins. See GPIO.",
    "frontmatter": {
     "official": {
      "title": "digital"
@@ -11439,10 +11439,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/modbus.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/modbus.md",
-   "sha256": "e3d7deef82142d5bb659eb51f548b83377e611592e8d4ebe065dcc39f6435950",
-   "bytes": 603,
+   "sha256": "ffc7c65b35610001da1cc08b9cd651590c9679b6c535a8e3d15c70d5a255c9c3",
+   "bytes": 1461,
    "official_title": "modbus",
-   "official_summary": "RouterOS settings reference for /iot/modbus.",
+   "official_summary": "Settings of the Modbus service. See Modbus.",
    "frontmatter": {
     "official": {
      "title": "modbus"
@@ -11480,10 +11480,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/modbus/security-rules.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/modbus/security-rules.md",
-   "sha256": "d17df29ba460d1d972b24c6be03d98985313df5b6503cf2d8593d47dfe165cb0",
-   "bytes": 519,
+   "sha256": "095b329873cea61bbd32d8029f538d3f9a6fa64c6bed86b708a2a06fd18e29d4",
+   "bytes": 819,
    "official_title": "security-rules",
-   "official_summary": "RouterOS directory reference for /iot/modbus/security-rules.",
+   "official_summary": "Rules that limit which addresses can send which function codes over Modbus TCP. See Modbus.",
    "frontmatter": {
     "official": {
      "title": "security-rules"
@@ -11501,10 +11501,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/modbus/transceive.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/modbus/transceive.md",
-   "sha256": "840e20cdabcbee54ddf54c1c4dae419f5000830093156c42b08551968e21293e",
-   "bytes": 1067,
+   "sha256": "50fde0db8ec962732c299475c8bf196c8588f43b737ffce87c13aec26850fad4",
+   "bytes": 1705,
    "official_title": "transceive",
-   "official_summary": "RouterOS command reference for /iot/modbus/transceive.",
+   "official_summary": "Sends a function code command to a device over Modbus RTU and shows the reply. Without a reply the command ends with failure: Timeout. See Modbus.",
    "frontmatter": {
     "official": {
      "title": "transceive"
@@ -11750,10 +11750,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/wiliot.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/wiliot.md",
-   "sha256": "e3b6792fc1678c9cc576e261d446f81d635db6b1e7f4dc199696ecc9cd79c830",
-   "bytes": 1002,
+   "sha256": "3edb982821233d970b24afcc79f21015b1a8c8399f0b0609170c799e50f3b932",
+   "bytes": 2300,
    "official_title": "wiliot",
-   "official_summary": "RouterOS settings reference for /iot/wiliot.",
+   "official_summary": "General settings and status of the Wiliot gateway. Change the settings while Wiliot is disabled. See Wiliot.",
    "frontmatter": {
     "official": {
      "title": "wiliot"
@@ -11915,10 +11915,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/wiliot/options.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/wiliot/options.md",
-   "sha256": "f9540d0b86c5f9fc9a1df68b22c6e8c2aa7250aed38d1df35a30eea6e3cef7e5",
-   "bytes": 386,
+   "sha256": "cd573f821036cede7e0db1046e23b8bbb5ee4f504974f206545a6bd5a2f05419",
+   "bytes": 509,
    "official_title": "options",
-   "official_summary": "RouterOS settings reference for /iot/wiliot/options.",
+   "official_summary": "Token refresh and MQTT log limits of the Wiliot gateway. See Wiliot.",
    "frontmatter": {
     "official": {
      "title": "options"
@@ -11936,10 +11936,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/iot/wiliot/servers.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/wiliot/servers.md",
-   "sha256": "f8b4a70426989f5ba59d8cac9670e688324ca563437e291c4e18c2aaf91e1cc7",
-   "bytes": 503,
+   "sha256": "8b10f1cd4e53219baa638c52f6afae333f17191ba11a6d0538f072b0617ee373",
+   "bytes": 851,
    "official_title": "servers",
-   "official_summary": "RouterOS directory reference for /iot/wiliot/servers.",
+   "official_summary": "MQTT servers that the Wiliot gateway can connect to. See Wiliot.",
    "frontmatter": {
     "official": {
      "title": "servers"
@@ -16075,10 +16075,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/lcd.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/lcd.md",
-   "sha256": "d775f77732302f7b7132ddedfab3951adcf72723b095430f86ba787cc8e972f4",
-   "bytes": 137,
+   "sha256": "558ed053402952f760da98463068534f6c32c9f5ae199ecf6cdf6eb194361477",
+   "bytes": 550,
    "official_title": "lcd",
-   "official_summary": "RouterOS settings reference for /lcd.",
+   "official_summary": "Settings of the LCD touchscreen: whether it is enabled, the backlight, the colour scheme, the screen shown after startup, and read-only mode. The LCD touchscreen page describes the settings and the screens.",
    "frontmatter": {
     "official": {
      "title": "lcd"
@@ -16095,10 +16095,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/lcd/backlight.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/lcd/backlight.md",
-   "sha256": "277b42390929261b36938d1e2486655ab1636015b9ff5aea64dd58adb9204080",
-   "bytes": 278,
+   "sha256": "5e7df16aa3adcb181d53fd9d7de7248c50c74087499862374ac527154f8dfad0",
+   "bytes": 635,
    "official_title": "backlight",
-   "official_summary": "RouterOS command reference for /lcd/backlight.",
+   "official_summary": "Turns the LCD backlight on or off. Fails with lcd is disabled when the LCD is disabled in /lcd. See LCD touchscreen.",
    "frontmatter": {
     "official": {
      "title": "backlight"
@@ -16116,10 +16116,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/lcd/interface.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/lcd/interface.md",
-   "sha256": "c87dd9854f0e8b3012c63e7908bb5877bf48d812793df494157ac31e75a9605a",
-   "bytes": 788,
+   "sha256": "e851966d5db3d6b79bdca3e9da2361a65b4652401860d6b4430dd4e532669ec1",
+   "bytes": 1675,
    "official_title": "interface",
-   "official_summary": "RouterOS directory reference for /lcd/interface.",
+   "official_summary": "Interfaces that the LCD screens show, with their slideshow time and graph scale. See LCD touchscreen.",
    "frontmatter": {
     "official": {
      "title": "interface"
@@ -16136,10 +16136,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/lcd/interface/default-wireless.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/lcd/interface/default-wireless.md",
-   "sha256": "c89523eefc346d2f8ebca3f206423269757cc86d98a133d20b3ea050fac5fbd5",
-   "bytes": 192,
+   "sha256": "3cc3a53deacdefba80e9056742ee3e5f30245821d1725a13c19a80d318fbd49e",
+   "bytes": 481,
    "official_title": "default-wireless",
-   "official_summary": "RouterOS command reference for /lcd/interface/default-wireless.",
+   "official_summary": "Marks a wireless interface as the default wireless interface; the entry gets the W flag. Refused for an interface that is not wireless. See LCD touchscreen.",
    "frontmatter": {
     "official": {
      "title": "default-wireless"
@@ -16157,10 +16157,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/lcd/interface/display.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/lcd/interface/display.md",
-   "sha256": "c383f0a64ba394cfb59a3e2fed86ea9be2d9d8d45e5c5bfe69848cb620048006",
-   "bytes": 165,
+   "sha256": "b1e01122ec9ee932d8ad3a1fa5fce2790be53efaa5d61c450e74189d0546de9b",
+   "bytes": 347,
    "official_title": "display",
-   "official_summary": "RouterOS command reference for /lcd/interface/display.",
+   "official_summary": "Selects the interface that the Stats screen shows; the entry gets the D flag. See LCD touchscreen.",
    "frontmatter": {
     "official": {
      "title": "display"
@@ -16178,10 +16178,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/lcd/interface/pages.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/lcd/interface/pages.md",
-   "sha256": "fffeeed998a143c40c6bc6bad1182fdcf2faf991a77e52180943365a8220a9de",
-   "bytes": 454,
+   "sha256": "e27bfce8db3de47c5c952b9e13e183c09bb11190c682430c47157624f97d7580",
+   "bytes": 723,
    "official_title": "pages",
-   "official_summary": "RouterOS directory reference for /lcd/interface/pages.",
+   "official_summary": "Pages of the All Interface Graph screen. Up to 5 pages. See LCD touchscreen.",
    "frontmatter": {
     "official": {
      "title": "pages"
@@ -16199,10 +16199,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/lcd/pin.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/lcd/pin.md",
-   "sha256": "805b35a6ab2aa271990deeb5323056aa2d362ac535758843b306972c1d5a73d0",
-   "bytes": 329,
+   "sha256": "34dd0374cecdeb9e45f613e4868237c6a3500356c9504f0d308fd36ba8c846d7",
+   "bytes": 686,
    "official_title": "pin",
-   "official_summary": "RouterOS settings reference for /lcd/pin.",
+   "official_summary": "PIN that protects the LCD menus that change the router. See LCD touchscreen.",
    "frontmatter": {
     "official": {
      "title": "pin"
@@ -16220,10 +16220,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/lcd/recalibrate.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/lcd/recalibrate.md",
-   "sha256": "753d3f3f7a7ca7d1da81b91cba4e265154bfc540fe9a4232b36cd0b5a93ca2e1",
-   "bytes": 157,
+   "sha256": "01ecdddf77b94f58685105c9a992ae6a97d9f9c61797a85bc1dd9768edf4bb76",
+   "bytes": 407,
    "official_title": "recalibrate",
-   "official_summary": "RouterOS command reference for /lcd/recalibrate.",
+   "official_summary": "Starts the touchscreen calibration on the LCD. Fails with lcd is disabled when the LCD is disabled in /lcd. See LCD touchscreen.",
    "frontmatter": {
     "official": {
      "title": "recalibrate"
@@ -16241,10 +16241,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/lcd/screen.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/lcd/screen.md",
-   "sha256": "65342a7a68ee31c31be721c088eb469eab46460b6d21ae59bfe05a91ca4e1a97",
-   "bytes": 568,
+   "sha256": "3700b562235966dd5124667ddfe008c0fb39fc819eb7f76874a77f7addf44764",
+   "bytes": 1023,
    "official_title": "screen",
-   "official_summary": "RouterOS directory reference for /lcd/screen.",
+   "official_summary": "Slides of the Informative Slideshow and how long each is shown. See LCD touchscreen.",
    "frontmatter": {
     "official": {
      "title": "screen"
@@ -16262,10 +16262,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/lcd/show.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/lcd/show.md",
-   "sha256": "3ba39867b17ba859827663494b641534aed2aeb18199da66e92c6798576a0394",
-   "bytes": 361,
+   "sha256": "2cb8fbfb006d073ccbe18892912a3fb9b16e20190c9be4d34cca762b46788cb8",
+   "bytes": 1078,
    "official_title": "show",
-   "official_summary": "RouterOS command reference for /lcd/show.",
+   "official_summary": "Switches the LCD to the given screen. Fails with lcd is disabled when the LCD is disabled in /lcd. See LCD touchscreen.",
    "frontmatter": {
     "official": {
      "title": "show"
@@ -16283,10 +16283,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/lcd/take-screenshot.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/lcd/take-screenshot.md",
-   "sha256": "7011f68c8911472b4bdf194e16e17d138b0a1306946af3082bcda8d62b8548d4",
-   "bytes": 291,
+   "sha256": "e18b8f19a5716eeeb52c4d9d2e5c770e2f84b4cd5b445002e7484f57cafe3830",
+   "bytes": 713,
    "official_title": "take-screenshot",
-   "official_summary": "RouterOS command reference for /lcd/take-screenshot.",
+   "official_summary": "Saves the current LCD picture as a BMP image in the router's file list. Fails with lcd is disabled when the LCD is disabled in /lcd. See LCD touchscreen.",
    "frontmatter": {
     "official": {
      "title": "take-screenshot"
@@ -19763,10 +19763,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/system/gps.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/gps.md",
-   "sha256": "3b11beaaadd035b162efab2f9b5ad956bb5980fb199482bcc88b95441a279a0e",
-   "bytes": 813,
+   "sha256": "be0f1bfdaac7aed4958e247a2ad800afaf8adaf26423138716a8b024bbf24595",
+   "bytes": 1564,
    "official_title": "gps",
-   "official_summary": "RouterOS settings reference for /system/gps.",
+   "official_summary": "Settings of the GPS receiver. See GPS.",
    "frontmatter": {
     "official": {
      "title": "gps"
@@ -19783,10 +19783,10 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/system/gps/monitor.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/gps/monitor.md",
-   "sha256": "b6b64d760204a486d567af96aac8b553d0468ad0b1d9556ffa57d41e2f619633",
-   "bytes": 1013,
+   "sha256": "7719fc1e990265d4f9bd5f085a5c662bbff3e5a4fa6e749ea086bd642b7ee71c",
+   "bytes": 1752,
    "official_title": "monitor",
-   "official_summary": "RouterOS command reference for /system/gps/monitor.",
+   "official_summary": "Shows the data received from the GPS receiver. See GPS.",
    "frontmatter": {
     "official": {
      "title": "monitor"
@@ -22358,8 +22358,8 @@
    "mapping": "route-heuristic",
    "local_path": "cli-reference/tool/mac-telnet.md",
    "source_url": "https://manual.mikrotik.com/docs/cli-reference/tool/mac-telnet.md",
-   "sha256": "73c95dd5469ff196203e5d3b5d52ae2addaa17ba5eb66ab38ff5c0745f862b0a",
-   "bytes": 946,
+   "sha256": "4ec61a9acf4a863bf70fd65be6f7878397bb8babc4b1df95c0ff21427e8233b1",
+   "bytes": 1132,
    "official_title": "mac-telnet",
    "official_summary": "Opens a MAC Telnet session to a device on the same layer-2 segment, by its MAC address. The client asks for a user name and password. When the device does not answer or refuses the connection, the command returns to...",
    "frontmatter": {
@@ -24242,8 +24242,8 @@
    "mapping": "route-heuristic",
    "local_path": "containers/user-guides/claire-homeassistant.md",
    "source_url": "https://manual.mikrotik.com/docs/containers/user-guides/claire-homeassistant.md",
-   "sha256": "133fb5cb3826f0c5c6ecb4e23bd013d61cc2413cb6192c04fdd8903af068e080",
-   "bytes": 7415,
+   "sha256": "d49c4e54054bbcc2a3deb5821d93e566ae3b779c1f68938c98b4d241f36b05c0",
+   "bytes": 8205,
    "official_title": "Pair Claire with Home Assistant on hAP be³ Media",
    "official_summary": "Install the Thread-enabled Home Assistant app on hAP be³ Media and pair a Claire air quality sensor with the Home Assistant Companion app.",
    "frontmatter": {
@@ -24614,8 +24614,8 @@
    "mapping": "route-heuristic",
    "local_path": "developer-guides/scripting.md",
    "source_url": "https://manual.mikrotik.com/docs/developer-guides/scripting.md",
-   "sha256": "fb0ec2742a94c365a0f7ccc03aab70ca5a57d6eceb8d70bbf1954b7f758322a4",
-   "bytes": 47533,
+   "sha256": "e26bb7bf6db4d3222b910262174adc08df3dea814a5ddaa53f1291a28ea08f02",
+   "bytes": 47506,
    "official_title": "Scripting",
    "official_summary": "RouterOS scripting enables automation through user-defined scripts triggered by events like system scheduling or traffic monitoring. Scripts use a command-line syntax with optional prefixes, named parameters, and...",
    "frontmatter": {
@@ -24667,8 +24667,8 @@
    "mapping": "route-heuristic",
    "local_path": "developer-guides/scripting/scripting-examples.md",
    "source_url": "https://manual.mikrotik.com/docs/developer-guides/scripting/scripting-examples.md",
-   "sha256": "0d81e8aa7a0aa02ce3323d5e7cd4f9d7d5774a183653b0fa569622cf52fab468",
-   "bytes": 13483,
+   "sha256": "d49929e98f0a540364f5cac127632d17eb7ae7737f28806bd7ce095ae1c5611b",
+   "bytes": 13462,
    "official_title": "Scripting examples",
    "official_summary": "This page provides scripting examples for MikroTik RouterOS, demonstrating how to create and modify files, append text, check IP changes, strip netmasks, and resolve hostnames using RouterOS scripting commands.",
    "frontmatter": {
@@ -27443,8 +27443,8 @@
    "mapping": "route-heuristic",
    "local_path": "hardware/lcd-touchscreen.md",
    "source_url": "https://manual.mikrotik.com/docs/hardware/lcd-touchscreen.md",
-   "sha256": "fc62c5c801a163f51d079207e4c775878719255718740064be596e0665c6fe00",
-   "bytes": 11692,
+   "sha256": "584274136442b09c3c30495724c3660730357ae93c8c40773345d5e5b810728d",
+   "bytes": 12045,
    "official_title": "LCD Touchscreen",
    "official_summary": "The page documents the LCD touchscreen functionality on MikroTik RouterOS, covering configuration options like backlight timeout, color schemes, and screen defaults. It explains calibration procedures, screenshot...",
    "frontmatter": {
@@ -27996,13 +27996,13 @@
    "mapping": "route-heuristic",
    "local_path": "internet-of-things/bluetooth.md",
    "source_url": "https://manual.mikrotik.com/docs/internet-of-things/bluetooth.md",
-   "sha256": "20b8bee435ec984a01f19bb70fa868940395f538cdaf48315178253b763a92a7",
-   "bytes": 28101,
+   "sha256": "1bf565dd65102f4ec7b7da7ea3dc2ae020096fec54ca5fb884f273f8759008e6",
+   "bytes": 23227,
    "official_title": "Bluetooth",
-   "official_summary": "This page documents MikroTik RouterOS's Bluetooth IoT functionality, covering Bluetooth channel structure, advertising packet formats, and configuration via the /iot/bluetooth submenu. It explains PDU types, antenna...",
+   "official_summary": "Bluetooth Low Energy in RouterOS: scan for nearby devices and tags, read decoded MikroTik, iBeacon and Eddystone payloads, limit the scanner with a whitelist, filter duplicate reports, advertise from the router and...",
    "frontmatter": {
     "official": {
-     "description": "This page documents MikroTik RouterOS's Bluetooth IoT functionality, covering Bluetooth channel structure, advertising packet formats, and configuration via the `/iot/bluetooth` submenu. It explains PDU types, antenna selection, and device naming for Bluetooth chip management, with requirements for the iot package or USB-Bluetooth dongle support.",
+     "description": "Bluetooth Low Energy in RouterOS: scan for nearby devices and tags, read decoded MikroTik, iBeacon and Eddystone payloads, limit the scanner with a whitelist, filter duplicate reports, advertise from the router and connect to a device.",
      "title": "Bluetooth"
     },
     "mirror": {
@@ -28106,8 +28106,8 @@
    "mapping": "route-heuristic",
    "local_path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md",
    "source_url": "https://manual.mikrotik.com/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md",
-   "sha256": "70f86a87e2dcbf8e8a8e30242c5cf5b82679eacf25ad2090b37dc9b08fa3afc5",
-   "bytes": 26174,
+   "sha256": "b04529d8c18c49b63ee0e6cd259ef887055696f396d773dbe3a41b15bdc7004a",
+   "bytes": 26528,
    "official_title": "MikroTik Tag advertisement formats",
    "official_summary": "TG-BT5-XX tags can operate in 4 different modes:",
    "frontmatter": {
@@ -28154,8 +28154,8 @@
    "mapping": "route-heuristic",
    "local_path": "internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s.md",
    "source_url": "https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s.md",
-   "sha256": "2b32aa08cc14883a77c4ed2a5034d68f94f575563285c20d1e58e184c87c5b09",
-   "bytes": 17734,
+   "sha256": "9d0439604d9769659e59ed54c3f7d9f571cd37923f321cff3c51ad22c6fca16f",
+   "bytes": 17580,
    "official_title": "Email notification on the MikroTik BLE tag's accelerometer triggers",
    "official_summary": "In this guide, we will show a quick step-by-step on how you can set up your KNOT to send an e-mail notification, whenever it detects a \"triggered\" condition reported by the TG-BT5-IN or TG-BT5-OUT tag.",
    "frontmatter": {
@@ -28175,8 +28175,8 @@
    "mapping": "route-heuristic",
    "local_path": "internet-of-things/bluetooth/user-guides/https-post-and-azure-configuration.md",
    "source_url": "https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/https-post-and-azure-configuration.md",
-   "sha256": "d2642ebafc1d2a3f6d4941ed9f6ac1a27a97808c818fc5c858bc42597d5ed05b",
-   "bytes": 10991,
+   "sha256": "e11d2658c161014947ad532fe17ea8423eeedad005b080cca11d35a0be27cfea",
+   "bytes": 10745,
    "official_title": "HTTPS post and Azure configuration",
    "official_summary": "This article will demonstrate how to configure both Azure and RouterOS to publish the data using the HTTPS protocol. RouterOS, in this scenario, is going to act as a gateway and publish the data that is broadcasted...",
    "frontmatter": {
@@ -28196,8 +28196,8 @@
    "mapping": "route-heuristic",
    "local_path": "internet-of-things/bluetooth/user-guides/ifttt-app-notifications-ble-tag.md",
    "source_url": "https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/ifttt-app-notifications-ble-tag.md",
-   "sha256": "cea76434806a7ca5f1fc2dc493d6ceb1401b6500c93cbe842cf3bfa3ab3ea351",
-   "bytes": 11932,
+   "sha256": "59acfb3ab3b03074dc4f2556de25c08a60e586f3c8bfca10423f327ccce61d61",
+   "bytes": 11870,
    "official_title": "IFTTT app notifications on BLE tag appearance in KNOT's range",
    "official_summary": "Our Bluetooth tags and the KNOT can be used in different scenarios for IoT asset tracking.",
    "frontmatter": {
@@ -28217,8 +28217,8 @@
    "mapping": "route-heuristic",
    "local_path": "internet-of-things/bluetooth/user-guides/mqtt-and-azure-configuration.md",
    "source_url": "https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/mqtt-and-azure-configuration.md",
-   "sha256": "15e9ab7cb249447878713c60ce8f026d1c1b3616367042543234c22023f55ece",
-   "bytes": 15471,
+   "sha256": "dc78bd5ed8a805f2f45925ab55c0bbe9699d676bf62a41e5db4ba1a57c27e0fe",
+   "bytes": 15217,
    "official_title": "MQTT and Azure configuration",
    "official_summary": "Publish MikroTik MQTT data to Microsoft Azure IoT, covering Azure account setup, device credentials, and MQTT broker configuration.",
    "frontmatter": {
@@ -28239,8 +28239,8 @@
    "mapping": "route-heuristic",
    "local_path": "internet-of-things/bluetooth/user-guides/mqtt-https-and-aws-configuration.md",
    "source_url": "https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/mqtt-https-and-aws-configuration.md",
-   "sha256": "b64e0488b301e4f1bca05361135e5f9bdb6b2a880dcae405927c175083814f57",
-   "bytes": 21783,
+   "sha256": "45faac87a98ba797cabcfee7e002329c43ea773c4136d7545813fd2a4efd5f46",
+   "bytes": 21281,
    "official_title": "MQTT/HTTPS and AWS configuration",
    "official_summary": "Forward MikroTik Bluetooth tag data to Amazon AWS using MQTT over HTTPS, covering AWS account setup, certificates, and broker configuration.",
    "frontmatter": {
@@ -28261,8 +28261,8 @@
    "mapping": "route-heuristic",
    "local_path": "internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
    "source_url": "https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
-   "sha256": "67973204f6a396238d75fd0b889a6e404d809368ca2394f67e95993c39e27147",
-   "bytes": 17899,
+   "sha256": "30c971dcf3c84b2b8e128aea9a777dbc5dcb07910e5f7aa36c2a6aa3839f1261",
+   "bytes": 17591,
    "official_title": "Sending temperature readings from the TG-BT5-OUT tag to ThingsBoard",
    "official_summary": "Our TG-BT5-OUT Bluetooth tag model has a temperature sensor built in. This means that it can be used to measure the surrounding temperature.",
    "frontmatter": {
@@ -28282,8 +28282,8 @@
    "mapping": "route-heuristic",
    "local_path": "internet-of-things/gpio.md",
    "source_url": "https://manual.mikrotik.com/docs/internet-of-things/gpio.md",
-   "sha256": "b55b4691c096f95b865f03c26c477f447e5922c6073aa09a300a1c291eef301d",
-   "bytes": 12484,
+   "sha256": "1666e9b1018916b5f53adc187f90b78be0d5eb4f7bb277a967d9b5b8b92d9c57",
+   "bytes": 11372,
    "official_title": "GPIO",
    "official_summary": "GPIO allows configuring digital and analog input/output pins on MikroTik routers for tasks like voltage measurement, dry contact sensing, and relay control. Settings are managed via CLI under /iot/gpio with submenus...",
    "frontmatter": {
@@ -28513,8 +28513,8 @@
    "mapping": "route-heuristic",
    "local_path": "internet-of-things/modbus.md",
    "source_url": "https://manual.mikrotik.com/docs/internet-of-things/modbus.md",
-   "sha256": "513176711b5a590e2deab9831c57ef313f69a7383b459f83c75c3856daed9cda",
-   "bytes": 10234,
+   "sha256": "f50d44f24811655967428bfc208855074020ec48a8aef61b5d87866ffd26a5c7",
+   "bytes": 8579,
    "official_title": "Modbus",
    "official_summary": "You can find more information about this protocol by following this link.",
    "frontmatter": {
@@ -28614,8 +28614,8 @@
    "mapping": "route-heuristic",
    "local_path": "internet-of-things/wiliot.md",
    "source_url": "https://manual.mikrotik.com/docs/internet-of-things/wiliot.md",
-   "sha256": "85ffde22df7aa25437e61118e45fa44130b69a16e214fdbbf93b59763861243e",
-   "bytes": 13589,
+   "sha256": "2a661ed5ab472102856fccbc4236764455b22c9248d8a92b163c4809184d1cbe",
+   "bytes": 12542,
    "official_title": "Wiliot",
    "official_summary": "Wiliot is an IoT company offering battery-free Bluetooth tags that broadcast telemetry data, requiring MikroTik RouterOS devices with Bluetooth support for gateway and bridge modes. The documentation guides users...",
    "frontmatter": {
@@ -28849,8 +28849,8 @@
    "mapping": "route-heuristic",
    "local_path": "management-tools/mac-server.md",
    "source_url": "https://manual.mikrotik.com/docs/management-tools/mac-server.md",
-   "sha256": "f7234c67c1b5e3e1a9032b34a2600e95d9a7b82b35193c740112b74a5b2e09c1",
-   "bytes": 8688,
+   "sha256": "a16da3b09cd63fc14a1040e24ff2cfe7610d2f1dc2358f2ceb8a53ad9ce9ef65",
+   "bytes": 8917,
    "official_title": "MAC server",
    "official_summary": "The RouterOS MAC server lets you reach a router by its MAC address on the same layer-2 segment, without IP configuration: connect with MAC Telnet, find routers with MAC scan, limit MAC Telnet and MAC WinBox to...",
    "frontmatter": {
@@ -28901,8 +28901,8 @@
    "mapping": "route-heuristic",
    "local_path": "management-tools/quick-set.md",
    "source_url": "https://manual.mikrotik.com/docs/management-tools/quick-set.md",
-   "sha256": "01a252afd28701e090f9b1f57a5f20fae2cbf052b516c036cead6b31ea2fe5b6",
-   "bytes": 13562,
+   "sha256": "6d548c9dc0e58fd47562c4374b2cc715f7ebaf00d4b8bfca91d4be7ca54e1f0c",
+   "bytes": 15532,
    "official_title": "Quick Set",
    "official_summary": "Set up a MikroTik home router with Quick Set in WinBox: choose a mode, configure Wi-Fi, select the internet connection type, and review local network settings with annotated screenshots.",
    "frontmatter": {
@@ -29144,8 +29144,8 @@
    "mapping": "route-heuristic",
    "local_path": "mobile-networking/bg77-modem-at-commands.md",
    "source_url": "https://manual.mikrotik.com/docs/mobile-networking/bg77-modem-at-commands.md",
-   "sha256": "21aa61ed803b477db2cf8e5fa1550cf96e97f7fd53c0be050ac768e8c30452bf",
-   "bytes": 14344,
+   "sha256": "1c677fa067112f7cf3bcf92d29e1c3ac48299617ae6d0d76fcd85cbc74a2367e",
+   "bytes": 14304,
    "official_title": "BG77 modem AT commands",
    "official_summary": "This short guide will help you understand how to troubleshoot issues/problems with the CAT-M/NB-IoT connection. A lot of information about the connection can be obtained using modem \"AT\" commands. By definition, \"AT\"...",
    "frontmatter": {
@@ -29164,8 +29164,8 @@
    "mapping": "route-heuristic",
    "local_path": "mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization.md",
    "source_url": "https://manual.mikrotik.com/docs/mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization.md",
-   "sha256": "c598d5ffd8ccf91e0ee4bd927d3f2d5bfe4c21f9d290aca6bd53e7702d6e0db5",
-   "bytes": 20111,
+   "sha256": "5cfcd01af98e7860a2120636e87a3d8f9d1716984b68c790f6f8afeaef6f870a",
+   "bytes": 19090,
    "official_title": "WWAN and GNSS priority automatization",
    "official_summary": "Cellular connection and GNSS can not work simultaneously (WWAN and GNSS Rx chains in the BG77 module share certain hardware blocks, meaning the module does not support concurrent operation of WWAN and GNSS.). That is...",
    "frontmatter": {
@@ -29211,8 +29211,8 @@
    "mapping": "route-heuristic",
    "local_path": "mobile-networking/gps.md",
    "source_url": "https://manual.mikrotik.com/docs/mobile-networking/gps.md",
-   "sha256": "1d76bb70ea2a0e7da24a1260a49726e2f64caa0516eda705213d8a3affc8298b",
-   "bytes": 5922,
+   "sha256": "5b065f01711cb23819cf9bc1b3434848ad97daed1218c76fc8aea26c0cead257",
+   "bytes": 4462,
    "official_title": "GPS",
    "official_summary": "This page documents GPS configuration and monitoring in MikroTik RouterOS, covering properties like channel selection, coordinate formats, GPS initialization strings, and monitoring commands with parameters such as...",
    "frontmatter": {
@@ -32986,13 +32986,13 @@
    "mapping": "route-heuristic",
    "local_path": "wireless/w60g.md",
    "source_url": "https://manual.mikrotik.com/docs/wireless/w60g.md",
-   "sha256": "baef16bcc22bb0e4d75ac016577f8b9e48a95f348d71ee3cea687fcb4b511c1a",
-   "bytes": 18114,
+   "sha256": "cae2b6ac75f0ac382573b36655748b4beaa7d541930efe3f8cdfc80b465998ab",
+   "bytes": 15565,
    "official_title": "W60G",
-   "official_summary": "This page documents MikroTik RouterOS W60G wireless interface configuration, covering setup for 60GHz point-to-point/multipoint links, ARP/MAC settings, encryption, and station management with detailed stats monitoring.",
+   "official_summary": "Configure 60 GHz (W60G) wireless links in RouterOS: point-to-point and point-to-multipoint setup, link monitoring and alignment, regions, device characteristics and SNMP OIDs.",
    "frontmatter": {
     "official": {
-     "description": "This page documents MikroTik RouterOS W60G wireless interface configuration, covering setup for 60GHz point-to-point/multipoint links, ARP/MAC settings, encryption, and station management with detailed stats monitoring.",
+     "description": "Configure 60 GHz (W60G) wireless links in RouterOS: point-to-point and point-to-multipoint setup, link monitoring and alignment, regions, device characteristics and SNMP OIDs.",
      "title": "W60G"
     },
     "mirror": {
@@ -33039,13 +33039,13 @@
    "mapping": "route-heuristic",
    "local_path": "wireless/w60g/fail-over-ptmp-cli-example.md",
    "source_url": "https://manual.mikrotik.com/docs/wireless/w60g/fail-over-ptmp-cli-example.md",
-   "sha256": "af80ad0e6e2678f461faea050546865b540ac63ab5dd12832444ece0bbe9bbb7",
-   "bytes": 8322,
+   "sha256": "3cfc04a5b59700edfcd83a1415d3d28412a7ce20252e98302b30e2e90a67f3ab",
+   "bytes": 5554,
    "official_title": "Fail-over PtMP CLI example",
-   "official_summary": "This page provides a step-by-step CLI guide for configuring automatic failover between 60Ghz and 5Ghz wireless links using MikroTik RouterOS, including bridge setup, interface bonding, and W60G device connection...",
+   "official_summary": "Configure automatic failover from 60 GHz to 5 GHz for several stations of one access point with bonding and bridging from the RouterOS command line.",
    "frontmatter": {
     "official": {
-     "description": "This page provides a step-by-step CLI guide for configuring automatic failover between 60Ghz and 5Ghz wireless links using MikroTik RouterOS, including bridge setup, interface bonding, and W60G device connection instructions.",
+     "description": "Configure automatic failover from 60 GHz to 5 GHz for several stations of one access point with bonding and bridging from the RouterOS command line.",
      "title": "Fail-over PtMP CLI example"
     },
     "mirror": {
@@ -33065,13 +33065,13 @@
    "mapping": "route-heuristic",
    "local_path": "wireless/w60g/fail-over-ptp-cli-example.md",
    "source_url": "https://manual.mikrotik.com/docs/wireless/w60g/fail-over-ptp-cli-example.md",
-   "sha256": "df3c597d012f9394ad10c3591de4b6e63894eb5743d526b96a93982c6fdf950d",
-   "bytes": 7250,
+   "sha256": "2988d2bbd6638682372b97ce49caba782db11c98134625b4fbd19a5c943b7148",
+   "bytes": 6002,
    "official_title": "Fail-over PtP CLI example",
-   "official_summary": "This page provides a step-by-step CLI example for configuring automatic failover between 60Ghz and 5Ghz wireless links using bonding, including bridge setup and W60G interface configuration for both bridge and...",
+   "official_summary": "Configure automatic failover from a 60 GHz point-to-point link to a 5 GHz link with active-backup bonding from the RouterOS command line.",
    "frontmatter": {
     "official": {
-     "description": "This page provides a step-by-step CLI example for configuring automatic failover between 60Ghz and 5Ghz wireless links using bonding, including bridge setup and W60G interface configuration for both bridge and station modes.",
+     "description": "Configure automatic failover from a 60 GHz point-to-point link to a 5 GHz link with active-backup bonding from the RouterOS command line.",
      "title": "Fail-over PtP CLI example"
     },
     "mirror": {
@@ -33087,45 +33087,18 @@
    }
   },
   {
-   "route": "wireless/w60g/fail-over-ptp-gui-example",
-   "origin": "official",
-   "mapping": "route-heuristic",
-   "local_path": "wireless/w60g/fail-over-ptp-gui-example.md",
-   "source_url": "https://manual.mikrotik.com/docs/wireless/w60g/fail-over-ptp-gui-example.md",
-   "sha256": "258c6be94d125b5cce5c55e388181f0110cdc5730243531a9d88fd1343388368",
-   "bytes": 6711,
-   "official_title": "Fail-over PtP GUI example",
-   "official_summary": "This guide demonstrates configuring automatic failover between a 60GHz wireless bridge and a bonded 5GHz interface using MikroTik RouterOS GUI, including bridge setup, wireless mode selection, and security profile...",
-   "frontmatter": {
-    "official": {
-     "description": "This guide demonstrates configuring automatic failover between a 60GHz wireless bridge and a bonded 5GHz interface using MikroTik RouterOS GUI, including bridge setup, wireless mode selection, and security profile creation for seamless redundancy.",
-     "title": "Fail-over PtP GUI example"
-    },
-    "mirror": {
-     "source": "https://manual.mikrotik.com/docs/wireless/w60g/fail-over-ptp-gui-example",
-     "tags": [
-      "bonding",
-      "wireless",
-      "winbox"
-     ],
-     "sidebar_key": "wireless/w60g/fail-over-ptp-gui-example",
-     "sidebar_position": 4
-    }
-   }
-  },
-  {
    "route": "wireless/w60g/ptp-cli-example",
    "origin": "official",
    "mapping": "route-heuristic",
    "local_path": "wireless/w60g/ptp-cli-example.md",
    "source_url": "https://manual.mikrotik.com/docs/wireless/w60g/ptp-cli-example.md",
-   "sha256": "fe3849f86dc0b3fab2e9c7cc1832aa860ee117d28f5ed0611305b046f65d797a",
-   "bytes": 4963,
+   "sha256": "32a0600daf972c1fb8096510099e2ba1a82773405f034295573c607564a0f2d0",
+   "bytes": 3282,
    "official_title": "PtP CLI example",
-   "official_summary": "This page provides a step-by-step CLI example for configuring a transparent wireless bridge between two MikroTik W60G devices, including connecting via MAC-Telnet, setting up a bridge with interface members, and...",
+   "official_summary": "Configure a transparent point-to-point bridge between two MikroTik 60 GHz devices from the command line.",
    "frontmatter": {
     "official": {
-     "description": "This page provides a step-by-step CLI example for configuring a transparent wireless bridge between two MikroTik W60G devices, including connecting via MAC-Telnet, setting up a bridge with interface members, and establishing wireless connectivity in bridge mode.",
+     "description": "Configure a transparent point-to-point bridge between two MikroTik 60 GHz devices from the command line.",
      "title": "PtP CLI example"
     },
     "mirror": {
@@ -33136,34 +33109,7 @@
       "ptp"
      ],
      "sidebar_key": "wireless/w60g/ptp-cli-example",
-     "sidebar_position": 5
-    }
-   }
-  },
-  {
-   "route": "wireless/w60g/ptp-gui-example",
-   "origin": "official",
-   "mapping": "route-heuristic",
-   "local_path": "wireless/w60g/ptp-gui-example.md",
-   "source_url": "https://manual.mikrotik.com/docs/wireless/w60g/ptp-gui-example.md",
-   "sha256": "2757ac87b2d90549a123b1c1c525ad67f9ac9060c906ffbbb344c305d1a64a71",
-   "bytes": 2975,
-   "official_title": "PtP GUI example",
-   "official_summary": "This guide demonstrates configuring a transparent wireless bridge between two MikroTik W60G devices using WinBox, covering interface setup, bridge creation, wireless mode configuration for both bridge and station...",
-   "frontmatter": {
-    "official": {
-     "description": "This guide demonstrates configuring a transparent wireless bridge between two MikroTik W60G devices using WinBox, covering interface setup, bridge creation, wireless mode configuration for both bridge and station roles, and additional security recommendations.",
-     "title": "PtP GUI example"
-    },
-    "mirror": {
-     "source": "https://manual.mikrotik.com/docs/wireless/w60g/ptp-gui-example",
-     "tags": [
-      "bridging",
-      "wireless",
-      "winbox"
-     ],
-     "sidebar_key": "wireless/w60g/ptp-gui-example",
-     "sidebar_position": 6
+     "sidebar_position": 4
     }
    }
   },
@@ -33577,6 +33523,9 @@
    }
   }
  ],
- "deleted": [],
+ "deleted": [
+  "wireless/w60g/fail-over-ptp-gui-example.md",
+  "wireless/w60g/ptp-gui-example.md"
+ ],
  "failures": []
 }

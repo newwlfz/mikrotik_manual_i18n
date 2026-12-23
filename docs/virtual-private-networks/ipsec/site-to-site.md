@@ -8,7 +8,7 @@ tags:
   - 'ike'
   - 'site-to-site'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 A site-to-site tunnel connects the local networks of two offices over the internet. Each router encrypts the traffic for the other network and sends it to the other router. This page shows a tunnel between two routers with static public addresses, and a GRE tunnel over IPsec for an office without a static address.

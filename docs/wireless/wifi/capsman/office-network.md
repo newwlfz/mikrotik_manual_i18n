@@ -8,7 +8,7 @@ tags:
   - 'capsman'
   - 'vlan'
 source: https://manual.mikrotik.com/docs/wireless/wifi/capsman/office-network
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 **Package:** `wifi-qcom`, `wifi-qcom-ac`

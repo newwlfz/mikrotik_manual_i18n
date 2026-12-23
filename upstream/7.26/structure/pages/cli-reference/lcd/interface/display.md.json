@@ -4,8 +4,8 @@
   "local_path": "cli-reference/lcd/interface/display.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/lcd/interface/display.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/lcd/interface/display",
-  "md_sha256": "c383f0a64ba394cfb59a3e2fed86ea9be2d9d8d45e5c5bfe69848cb620048006",
-  "html_sha256": "82647de6507af68e0f18b1ece51b61d1724dc46dc1a45984f71ff17cb5552e56",
+  "md_sha256": "b1e01122ec9ee932d8ad3a1fa5fce2790be53efaa5d61c450e74189d0546de9b",
+  "html_sha256": "124cace1ee9cf8e13536c5f8f2ca1d200352f70cffe9d86577cc0f004691c501",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 0,
+      "code": 1,
       "wideTables": 0
     },
     "md": {

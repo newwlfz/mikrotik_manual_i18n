@@ -7,7 +7,7 @@ tags:
   - 'firewall'
   - 'packet-flow'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 A packet passes through several RouterOS facilities on its way through the router: bridging, routing, MPLS, the firewall, queues and others. This page shows the order in which these facilities process a packet. Use it when a configuration combines several facilities, for example packet marks with queues, or NAT with policy routing.

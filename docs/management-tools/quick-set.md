@@ -8,7 +8,7 @@ tags:
   - 'quickset'
   - 'wireless'
 source: https://manual.mikrotik.com/docs/management-tools/quick-set
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 ## Summary
@@ -116,6 +116,26 @@ If you want to access your local network (and your router) from the internet, us
 After you review the wireless, internet, and LAN settings, select **OK** to save them and close Quick Set, or **Apply** to save them and keep the window open. A change to the LAN IP address can disconnect an IP-based WinBox session; reconnect to the router at its new address. After a Wi-Fi change, reconnect wireless devices with the new network name and password.
 
 Leave **Reset Configuration** alone during ordinary setup: it resets the router configuration rather than saving your edits.
+
+## Home AP on hAP be³ Media
+
+On hAP be³ Media, Quick Set has one mode, **Home AP**, and no mode selector. A badge below the title shows **INACTIVE** on a router with the default configuration and **ACTIVE** after you apply a configuration with Quick Set. Select **Apply Configuration** to save your changes.
+
+The **Wireless** part has these fields:
+
+- **Network Name**: One name for the main network on all three bands (2.4 GHz, 5 GHz, and 6 GHz).
+- **Country**: The country where you use the router.
+- **WiFi Password**: The password of the main network.
+- **WPS Accept**: Lets a device that is in WPS mode join the network.
+- **Guest Network**: Adds a separate network for visitors with its own name and password. Quick Set suggests a name based on the main network name, and enables client isolation on the guest network.
+- **IoT Network** and **IoT WiFi Password**: A separate network on the 2.4 GHz band only, with WPA2.
+- **Local Clients**: The connected devices with their name, MAC address, uptime, and signal strength.
+
+Quick Set saves the Wi-Fi settings as entries in the `/interface/wifi/network` menu, with the comments `quickset: main`, `quickset: iot`, and `quickset: guest`. See [Network](/docs/wireless/wifi#network) for this menu and [First steps with hAP be³ Media](/docs/wireless/wifi/first-steps-hap-be3-media) for the same setup in the terminal.
+
+The **Internet**, **Local Network**, **VPN**, and system controls have the fields described for HomeAP, with these differences: **Internet** has no **Port**, **MAC server**, or **Discovery** fields, and **Local Network** adds **DHCP Server Range** and **Port Mapping**.
+
+**VPN Access** enables the L2TP server with IPsec and the user `vpn`, and turns on the DDNS name shown in **VPN Address**. PPTP stays disabled. Quick Set also adds the firewall rules that accept L2TP/IPsec connections from the internet (UDP ports 500, 1701, and 4500), and VPN clients get addresses from `192.168.89.0/24`.
 
 ## FAQ
 

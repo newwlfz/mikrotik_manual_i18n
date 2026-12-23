@@ -4,22 +4,22 @@
   "local_path": "bridging-and-switching/swos/crs3.md",
   "source_url": "https://manual.mikrotik.com/docs/bridging-and-switching/swos/crs3.md",
   "html_url": "https://manual.mikrotik.com/docs/bridging-and-switching/swos/crs3",
-  "md_sha256": "fa9307c4fee5ab4d956529a8bd4b3f849b8c9293af9b89098bf573edcc48206e",
-  "html_sha256": "7f1e599b5434a7e4f6336908642e012d91ba65f2527e8ca963ef15418f629b04",
+  "md_sha256": "a52e2a3217488d76b55aa7c372d324a5f81cc5aadf2c131ba4552e4dd8d90895",
+  "html_sha256": "de635544e7f0fcdc522788ad64cbab3a7f2ebfa5e338124a25652fd4327dccbd",
   "body": {
     "html": {
       "lists": 13,
-      "listItems": 27,
+      "listItems": 28,
       "br": 0,
       "details": 0,
       "tables": 1,
       "sup": 0,
-      "code": 9,
+      "code": 16,
       "wideTables": 0
     },
     "md": {
-      "lists": 27,
-      "listItems": 27,
+      "lists": 28,
+      "listItems": 28,
       "br": 0,
       "details": 0,
       "tables": 1,
@@ -37,7 +37,12 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        28,
+        27
+      ]
+    }
   },
   "kind": "page",
   "tables": [

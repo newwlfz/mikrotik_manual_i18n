@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/caps-man/datapath"
 sidebar_position: 6
 title: "datapath"
 source: https://manual.mikrotik.com/docs/cli-reference/caps-man/datapath
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

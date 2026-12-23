@@ -7480,19 +7480,9 @@
     "id": "wireless/w60g/fail-over-ptp-cli-example/index"
   },
   {
-    "href": "/docs/wireless/w60g/fail-over-ptp-gui-example/",
-    "label": "Fail-over PtP GUI example",
-    "id": "wireless/w60g/fail-over-ptp-gui-example/index"
-  },
-  {
     "href": "/docs/wireless/w60g/ptp-cli-example/",
     "label": "PtP CLI example",
     "id": "wireless/w60g/ptp-cli-example/index"
-  },
-  {
-    "href": "/docs/wireless/w60g/ptp-gui-example/",
-    "label": "PtP GUI example",
-    "id": "wireless/w60g/ptp-gui-example/index"
   },
   {
     "href": "/docs/wireless/wifi/capsman/",

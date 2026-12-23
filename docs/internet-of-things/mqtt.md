@@ -7,7 +7,7 @@ tags:
   - 'iot'
   - 'publish-subscribe'
 source: https://manual.mikrotik.com/docs/internet-of-things/mqtt
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 MQTT is an open OASIS and ISO standard, a lightweight publish-subscribe protocol that transports messages between devices. A typical MQTT setup has three roles:

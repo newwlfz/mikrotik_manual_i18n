@@ -8,7 +8,7 @@ tags:
   - 'marvell-prestera'
   - 'active-queue-management'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/quality-of-service
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 This page describes the switch chip **Quality of Service (QoS)** in RouterOS for devices with **[Marvell Prestera switch chips](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)**. The switch chip applies it to the packets it forwards between switch ports; packets sent to the CPU use separate queues (see To CPU QoS).
@@ -679,6 +679,10 @@ Priority-based Flow Control (PFC) enables lossless operation for up to eight tra
 PFC-capable switch chips comply with IEEE 802.1Qbb PFC standard, meaning they can generate and respond to PFC frames. When congestion occurs on an egress port, the source port transmits a PFC frame for the affected traffic class. The generated PFC frames use timer value 0xFFFF for pause (XOFF) and 0x0 for resume (XON), with the appropriate bit set in the priority enable vector. On the receiving end, the PFC frame pauses the specific priority queues on the destination port for the duration specified in the PFC frame.
 
 In RouterOS, PFC configuration is organized into profiles. Each port can be assigned to a specific PFC profile, which defines the traffic classes to enable PFC on, the pause threshold for sending XOFF frames, the resume threshold for sending XON frames, and whether the assigned ports should transmit and/or receive PFC frames.
+
+A port assigned a PFC profile (except the builtin `disabled` profile) uses PFC instead of IEEE 802.3x flow control, so the `tx-flow-control` and `rx-flow-control` settings of [`/interface/ethernet`](/docs/wired-connections/ethernet) do not apply. The `disabled` profile leaves the 802.3x flow control settings in effect.
+
+On switches running the [switch-marvell package](/docs/getting-started/installation-and-upgrade/packages#extra-packages), use PFC instead of IEEE 802.3x flow control even when only one traffic class is used and all traffic goes through one queue. Use IEEE 802.3x flow control only as a backward-compatibility option when the device on the other end does not support PFC.
 
 When congestion occurs on an egress port, PFC is triggered on the ingress port. Shared buffers must be used to associate the amount of ingress traffic with the packets waiting in Tx queues. For each PFC-enabled traffic class, set **use-shared-buffers=yes** on the corresponding Tx queue.
 

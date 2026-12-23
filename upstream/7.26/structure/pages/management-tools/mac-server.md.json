@@ -4,8 +4,8 @@
   "local_path": "management-tools/mac-server.md",
   "source_url": "https://manual.mikrotik.com/docs/management-tools/mac-server.md",
   "html_url": "https://manual.mikrotik.com/docs/management-tools/mac-server",
-  "md_sha256": "f7234c67c1b5e3e1a9032b34a2600e95d9a7b82b35193c740112b74a5b2e09c1",
-  "html_sha256": "312ef6d35839be458465b7b03b061114048b112048daa6028c51026dbdb83f03",
+  "md_sha256": "a16da3b09cd63fc14a1040e24ff2cfe7610d2f1dc2358f2ceb8a53ad9ce9ef65",
+  "html_sha256": "1b7439b23f6cf35c45a3ada4e532dd74ed4c6741657e257d499eadd3f87d322b",
   "body": {
     "html": {
       "lists": 1,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 36,
+      "code": 39,
       "wideTables": 0
     },
     "md": {

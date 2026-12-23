@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/mac-telnet"
 sidebar_position: 13
 title: "mac-telnet"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/mac-telnet
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
@@ -15,5 +15,5 @@ Opens a MAC Telnet session to a device on the same layer-2 segment, by its MAC a
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="host" typ="enum ()">MAC address of the device to connect to.</ArgTableRow>
-<ArgTableRow arg="interface" typ="iface_enum" unset="1">Interface to send the connection attempts out of. Without it, the client sends them out of every interface.</ArgTableRow>
+<ArgTableRow arg="interface" typ="iface_enum" unset="1">Interface or interface list to send the connection attempts out of. With an interface list, the client sends only out of the listed interfaces. Without `interface`, the client sends them out of every interface. `interface=none` blocks client traffic, and `interface=all` allows all interfaces.</ArgTableRow>
 </ArgTable>

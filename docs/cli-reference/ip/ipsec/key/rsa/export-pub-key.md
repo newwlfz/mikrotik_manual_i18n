@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/ipsec/key/rsa/export-pub-key"
 sidebar_position: 1
 title: "export-pub-key"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/ipsec/key/rsa/export-pub-key
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

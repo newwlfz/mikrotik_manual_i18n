@@ -6,7 +6,7 @@ tags:
   - 'swos'
   - 'switchos'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/swos
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 SwitchOS (SwOS) is a lightweight operating system built exclusively for the administration of MikroTik switching hardware. It delivers maximum wire-speed Layer 2 forwarding capability across all standard Ethernet frames, handling IPv4, IPv6, and non-IP traffic seamlessly.

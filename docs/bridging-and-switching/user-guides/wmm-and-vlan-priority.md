@@ -8,7 +8,7 @@ tags:
   - 'vlan-priority'
   - 'qos'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 RouterOS gives every packet a priority from 0 to 7. The priority sets the WMM access category of packets sent over a wireless interface and the VLAN priority (PCP) of packets sent with a VLAN header. This page explains both and shows how to set the priority.

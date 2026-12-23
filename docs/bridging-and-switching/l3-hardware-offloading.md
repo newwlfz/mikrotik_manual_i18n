@@ -7,7 +7,7 @@ tags:
   - 'l3hw'
   - 'switching'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/l3-hardware-offloading
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 **Layer 3 hardware offloading** (**L3HW**, also known as IP switching or hardware routing) offloads some router features to the switch chip. Routing then reaches wire speed, which is not possible with the CPU.

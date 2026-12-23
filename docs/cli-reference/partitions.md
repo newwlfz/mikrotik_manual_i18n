@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/partitions"
 title: "partitions"
 source: https://manual.mikrotik.com/docs/cli-reference/partitions
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

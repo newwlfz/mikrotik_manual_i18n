@@ -4,8 +4,8 @@
   "local_path": "internet-of-things/bluetooth/user-guides/mqtt-and-azure-configuration.md",
   "source_url": "https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/mqtt-and-azure-configuration.md",
   "html_url": "https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/mqtt-and-azure-configuration",
-  "md_sha256": "15e9ab7cb249447878713c60ce8f026d1c1b3616367042543234c22023f55ece",
-  "html_sha256": "783d96555a09bba8df4d55dc3c7f4efeeee46b987c64593a35e21101db853c74",
+  "md_sha256": "dc78bd5ed8a805f2f45925ab55c0bbe9699d676bf62a41e5db4ba1a57c27e0fe",
+  "html_sha256": "2a69b4cc42a61ddc554af90c4e7f330f6d82b5f9c4f662db92596958016b906b",
   "body": {
     "html": {
       "lists": 2,

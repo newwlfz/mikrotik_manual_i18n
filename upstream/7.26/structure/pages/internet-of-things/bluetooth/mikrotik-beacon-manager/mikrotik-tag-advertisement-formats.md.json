@@ -4,8 +4,8 @@
   "local_path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md",
   "source_url": "https://manual.mikrotik.com/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md",
   "html_url": "https://manual.mikrotik.com/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats",
-  "md_sha256": "70f86a87e2dcbf8e8a8e30242c5cf5b82679eacf25ad2090b37dc9b08fa3afc5",
-  "html_sha256": "9eb71ef675db5edee4fbcef576afc4808dd91d0e7ac32bd4e0bbca9950303259",
+  "md_sha256": "b04529d8c18c49b63ee0e6cd259ef887055696f396d773dbe3a41b15bdc7004a",
+  "html_sha256": "6dcecfb08d0b0bb3346668b4d80dec71194f34a564747d6da76a5c2d6525d60d",
   "body": {
     "html": {
       "lists": 5,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 12,
       "sup": 5,
-      "code": 13,
+      "code": 18,
       "wideTables": 0
     },
     "md": {

@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/ethernet/switch/qos/port.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/port.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/port",
-  "md_sha256": "97d23aa797eb767a7d55b55c9ea8a013907c5030f72ea0b7d80a1097823911fc",
-  "html_sha256": "ee65f90f8f1aae7c43472308ebf592bb965277ec563c26aa36e02a5af8ace7b7",
+  "md_sha256": "89790334cda1853bc562b39bdc3b1a036bdb2195d1ad25f34173c93afe635008",
+  "html_sha256": "12028a9ee02f60c3d4489fbb8541452a98126ddb2d580c54289a4601ca2941e4",
   "body": {
     "html": {
       "lists": 0,
@@ -28,8 +28,8 @@
       "wideTables": 0
     },
     "local": {
-      "lists": 0,
-      "listItems": 0,
+      "lists": 6,
+      "listItems": 6,
       "br": 0,
       "details": 0,
       "tables": 0,

@@ -8,7 +8,7 @@ tags:
   - 'reoptimization'
   - 'explicit-route'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls/traffic-eng
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 A traffic engineering (TE) tunnel is a label switched path that the head-end router sets up with RSVP-TE.

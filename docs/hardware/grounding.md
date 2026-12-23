@@ -6,7 +6,7 @@ description: 'Grounding requirements for MikroTik RouterOS devices emphasize pro
 tags:
   - 'grounding'
 source: https://manual.mikrotik.com/docs/hardware/grounding
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 Ground the shielded cable installation infrastructure (towers and masts), the antennas and the router itself properly. Install lightning arresters on all external antenna cables, near the antennas or on the antennas themselves, to prevent equipment damage and human injury. A lightning arrester is not effective if it is not properly grounded.

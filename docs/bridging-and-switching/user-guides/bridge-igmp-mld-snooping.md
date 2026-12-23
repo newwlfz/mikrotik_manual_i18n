@@ -8,7 +8,7 @@ tags:
   - 'mld'
   - 'sdvoe'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 IGMP (Internet Group Management Protocol) and MLD (Multicast Listener Discovery) snooping let the bridge listen to the IGMP and MLD messages in the network and use them to forward multicast traffic. By default, a bridge floods all multicast traffic to every bridge port, as it does with broadcast traffic. That does not suit applications such as multicast video streaming or SDVoE (Software Defined Video over Ethernet). With IGMP/MLD snooping, the bridge forwards multicast traffic only to the ports with subscribed clients, as the following diagram shows.

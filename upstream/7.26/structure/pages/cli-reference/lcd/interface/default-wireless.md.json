@@ -4,8 +4,8 @@
   "local_path": "cli-reference/lcd/interface/default-wireless.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/lcd/interface/default-wireless.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/lcd/interface/default-wireless",
-  "md_sha256": "c89523eefc346d2f8ebca3f206423269757cc86d98a133d20b3ea050fac5fbd5",
-  "html_sha256": "d585986a2f9c5e6cb5a72ccf42c12af28610e02bf3b7d3464b66a8b7a2d89678",
+  "md_sha256": "3cc3a53deacdefba80e9056742ee3e5f30245821d1725a13c19a80d318fbd49e",
+  "html_sha256": "2eb40686f3414e7122ca338b1e5838df43b584d3027b78648928de7181651f2e",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 0,
+      "code": 1,
       "wideTables": 0
     },
     "md": {

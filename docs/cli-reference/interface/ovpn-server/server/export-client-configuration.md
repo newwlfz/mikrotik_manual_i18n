@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ovpn-server/server/export-client-configura
 sidebar_position: 1
 title: "export-client-configuration"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ovpn-server/server/export-client-configuration
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

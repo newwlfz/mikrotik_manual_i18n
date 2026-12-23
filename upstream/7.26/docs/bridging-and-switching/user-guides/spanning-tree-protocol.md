@@ -144,7 +144,7 @@ STP describes ports mainly by their state. The spanning tree algorithm decides w
 - **Backup port** - A port away from the root bridge that does not forward traffic. It is a backup for a designated port on the same segment.
 - **Disabled port** - A disabled or inactive port.
 
-Neighbouring bridges see each other through BPDUs: designated ports send BPDUs to root ports. When a port receives no BPDU for three times the Hello time (6 seconds with the 2-second Hello time), the bridge considers the link down and the topology converges again. In some setups you can reduce the STP convergence time by lowering `forward-delay`, which sets how long a port stays in the listening and learning states.
+Neighbouring bridges see each other through BPDUs: designated ports send BPDUs to root ports. The root bridge advertises the spanning tree timers in its BPDUs, and other bridges use the Hello time, Max Age and Forward Delay learned from the root bridge, not their own configured values. Configure `hello-time` (1 to 10 seconds, default 2 seconds), `max-message-age` and `forward-delay` on the bridge that should be the root. When a port receives no BPDU for three times the Hello time (6 seconds with the 2-second Hello time), the bridge considers the link down and the topology converges again. In some setups you can reduce the STP convergence time by lowering `forward-delay`, which sets how long a port stays in the listening and learning states.
 
 An edge port is a port that does not receive BPDUs. It skips the listening and learning states and goes straight to forwarding, which other vendors call PortFast. The default `edge=auto` detects edge ports automatically: a port that receives no BPDUs becomes an edge port. Set `edge=yes` manually only on ports that never have other bridges behind them, usually access ports.
 
@@ -158,7 +158,7 @@ A new bridge and a new bridge port get these STP values:
 - Port priority: `0x80`.
 - Port path cost: based on the interface speed (see the following table).
 - BPDU message age increment: 1.
-- Hello time: 2 seconds.
+- Hello time (`hello-time`): 2 seconds, configurable from 1 to 10 seconds.
 - Max message age (`max-message-age`): 20 seconds.
 - Forward delay (`forward-delay`): 15 seconds.
 

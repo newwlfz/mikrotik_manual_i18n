@@ -7,7 +7,7 @@ tags:
   - 'qos'
   - 'security-policies'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 The case studies are complete firewall and QoS configurations for one task each: brute-force prevention, DDoS protection, traffic prioritization by connection rate, port knocking and an advanced firewall for IPv4 and IPv6.

@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/iot/wiliot/bluetooth-traffic"
 title: "bluetooth-traffic"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/wiliot/bluetooth-traffic
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

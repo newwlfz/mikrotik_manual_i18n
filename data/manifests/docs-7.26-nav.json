@@ -1,6 +1,6 @@
 {
   "version": "7.26",
-  "generation": "7.26\u001ff42f63ea5dca7ea9",
+  "generation": "7.26\u001f804a5e1590eaf1c1",
   "pagination": {
     "authentication-authorization-accounting/certificates": {
       "previous": "authentication-authorization-accounting/index",
@@ -5955,7 +5955,7 @@
       "next": "mobile-networking/index"
     },
     "wireless/user-guides": {
-      "previous": "wireless/w60g/ptp-gui-example/index",
+      "previous": "wireless/w60g/ptp-cli-example/index",
       "next": "wireless/user-guides/enterprise-wireless-security-user/index"
     },
     "wireless/w60g/distance-guide": {
@@ -5968,18 +5968,10 @@
     },
     "wireless/w60g/fail-over-ptp-cli-example": {
       "previous": "wireless/w60g/fail-over-ptmp-cli-example/index",
-      "next": "wireless/w60g/fail-over-ptp-gui-example/index"
-    },
-    "wireless/w60g/fail-over-ptp-gui-example": {
-      "previous": "wireless/w60g/fail-over-ptp-cli-example/index",
       "next": "wireless/w60g/ptp-cli-example/index"
     },
     "wireless/w60g/ptp-cli-example": {
-      "previous": "wireless/w60g/fail-over-ptp-gui-example/index",
-      "next": "wireless/w60g/ptp-gui-example/index"
-    },
-    "wireless/w60g/ptp-gui-example": {
-      "previous": "wireless/w60g/ptp-cli-example/index",
+      "previous": "wireless/w60g/fail-over-ptp-cli-example/index",
       "next": "wireless/user-guides/index"
     },
     "wireless/w60g": {
@@ -7548,9 +7540,7 @@
     "wireless/w60g/distance-guide/index": "Distance guide",
     "wireless/w60g/fail-over-ptmp-cli-example/index": "Fail-over PtMP CLI example",
     "wireless/w60g/fail-over-ptp-cli-example/index": "Fail-over PtP CLI example",
-    "wireless/w60g/fail-over-ptp-gui-example/index": "Fail-over PtP GUI example",
     "wireless/w60g/ptp-cli-example/index": "PtP CLI example",
-    "wireless/w60g/ptp-gui-example/index": "PtP GUI example",
     "wireless/wifi/capsman/index": "WiFi CAPsMAN",
     "wireless/wifi/capsman/office-network/index": "Wi-Fi for an office with CAPsMAN",
     "wireless/wifi/configuring-easymesh/index": "Configuring EasyMesh",
@@ -7566,9 +7556,9 @@
     "wireless/wifi/multi-link-operation/index": "Multi-Link Operation (MLO)"
   },
   "totals": {
-    "pages": 1513,
+    "pages": 1511,
     "fetched": 0,
-    "cached": 1513,
+    "cached": 1511,
     "stale": 0,
     "failed": 0,
     "categoryConflicts": 0

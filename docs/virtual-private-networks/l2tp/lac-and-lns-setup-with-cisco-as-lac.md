@@ -8,7 +8,7 @@ tags:
   - 'l2tp'
   - 'ppp'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/lac-and-lns-setup-with-cisco-as-lac
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 A LAC/LNS setup, also known as a Virtual Private Dial-up Network (VPDN), connects remote dial-up users to a private network over a long distance.

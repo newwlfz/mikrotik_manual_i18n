@@ -8,7 +8,7 @@ tags:
   - 'source-nat'
   - 'destination-nat'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 Network address translation (NAT) lets the hosts of a local network use one set of IP addresses inside the network and another set of addresses outside it. The NAT router rewrites the addresses of the packets on their way to and from the local network.

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/cap"
 sidebar_position: 3
 title: "cap"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/cap
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

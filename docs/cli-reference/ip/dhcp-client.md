@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/dhcp-client"
 title: "dhcp-client"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

@@ -4,8 +4,8 @@
   "local_path": "cli-reference/lcd/take-screenshot.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/lcd/take-screenshot.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/lcd/take-screenshot",
-  "md_sha256": "7011f68c8911472b4bdf194e16e17d138b0a1306946af3082bcda8d62b8548d4",
-  "html_sha256": "7f0f9cff9ceb1aac01b86afebd6c9b797dac4f11c6cbecff7f674ac0c36fec9a",
+  "md_sha256": "e18b8f19a5716eeeb52c4d9d2e5c770e2f84b4cd5b445002e7484f57cafe3830",
+  "html_sha256": "e01a08e4849728c80844f8b388bbb7c4c357f1ac3c884f523607c1ad735cdacc",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 1,
       "sup": 0,
-      "code": 0,
+      "code": 2,
       "wideTables": 0
     },
     "md": {

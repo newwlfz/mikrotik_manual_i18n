@@ -8,7 +8,7 @@ tags:
   - 'ethernet'
   - 'vlan'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/loop-protect
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 Loop protect prevents Layer 2 loops. An interface with loop protect enabled sends loop protect packets, and when an interface with loop protect enabled receives a loop protect packet that the router itself sent, loop protect disables the receiving interface. To detect this, it compares the source MAC address of the received packet with the MAC addresses of the router's interfaces that have loop protect enabled. When the interface is disabled, the router writes a warning to the log and adds a comment to the interface. You can use loop protect on bridged interfaces and on Ethernet interfaces that are set for switching in the switch chip of a RouterBOARD.

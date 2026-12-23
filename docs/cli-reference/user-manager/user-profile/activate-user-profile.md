@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/user-manager/user-profile/activate-user-profile"
 sidebar_position: 1
 title: "activate-user-profile"
 source: https://manual.mikrotik.com/docs/cli-reference/user-manager/user-profile/activate-user-profile
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

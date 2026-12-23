@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ipv6/nd"
 title: "nd"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/nd
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

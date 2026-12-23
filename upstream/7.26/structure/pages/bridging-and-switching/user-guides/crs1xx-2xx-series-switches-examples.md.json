@@ -4,8 +4,8 @@
   "local_path": "bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
   "source_url": "https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
   "html_url": "https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples",
-  "md_sha256": "937b0f1f9c392a1b8c19c41e61675b9f8ab945f28300963b09b48f50862c3a5e",
-  "html_sha256": "3195a5d58cd34d7490c0e5aaece0e9d5bdf7a04b361ec6136bce35c8030d9b05",
+  "md_sha256": "1c70f011b27665001edd384944e0470c866249d1b6804d51e14572119648efd7",
+  "html_sha256": "e7f0231d12dc5c1ce19d9738fccc2725d4ca62ea328a96078d33d48ae32181e3",
   "body": {
     "html": {
       "lists": 10,
@@ -92,7 +92,7 @@
     },
     {
       "index": 1,
-      "rows": 11,
+      "rows": 12,
       "cols": 7,
       "official_wide": false,
       "md_wide": false,

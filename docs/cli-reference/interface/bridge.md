@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/bridge"
 title: "bridge"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/bridge
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
@@ -104,6 +104,7 @@ When `auto-mac=no` is configured, you can set a static MAC address manually with
 , priority: num [0 .. 65535]
  }">Bridge priority, used by STP and RSTP to determine the root bridge and by MSTP to determine the CIST and IST regional root bridge. This property has no effect when `protocol-mode` is set to `none`. The bridge priority must be set in steps of 4096 (0x1000), the 12 lowest bits are ignored. Valid values are 0x0000, 0x1000, 0x2000, 0x3000, 0x4000, 0x5000, 0x6000, 0x7000, 0x8000, 0x9000, 0xa000, 0xb000, 0xc000, 0xd000, 0xe000, 0xf000, or their decimal equivalents 0, 4096, 8192, 12288, 16384, 20480, 24576, 28672, 32768, 36864, 40960, 45056, 49152, 53248, 57344, 61440. Default: 32768 (0x8000).</ArgTableRow>
 <ArgTableRow arg="max-message-age" typ="time">Changes the Max Age value in BPDU packets transmitted by the root bridge. A root bridge sends BPDUs with Max Age set to the `max-message-age` value and a Message Age of 0. Every sequential bridge increments the Message Age before sending its BPDUs. When a bridge receives a BPDU where Message Age is equal to or greater than Max Age, the BPDU is ignored. This property only has an effect when `protocol-mode` is set to `stp` or `rstp`. Default: 20s.</ArgTableRow>
+<ArgTableRow arg="hello-time" typ="time">The interval between BPDUs sent by the root bridge. Other bridges learn the Hello time from the root bridge BPDUs. Accepted values are 1 to 10 seconds. This property has no effect when `protocol-mode` is set to `none`. Default: 2s.</ArgTableRow>
 <ArgTableRow arg="forward-delay" typ="time">The time spent during the initialization phase of the bridge interface, after router startup or after enabling the interface, in the listening and learning state before the bridge starts to function normally. Default: 15s.</ArgTableRow>
 <ArgTableRow arg="transmit-hold-count" typ="num">The Transmit Hold Count used by the Port Transmit state machine to limit the transmission rate. Default: 6.</ArgTableRow>
 <ArgTableRow arg="region-name" typ="string">MSTP region name. This property only has an effect when `protocol-mode` is set to `mstp`. Default: empty.</ArgTableRow>

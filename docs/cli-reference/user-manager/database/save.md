@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/user-manager/database/save"
 sidebar_position: 4
 title: "save"
 source: https://manual.mikrotik.com/docs/cli-reference/user-manager/database/save
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

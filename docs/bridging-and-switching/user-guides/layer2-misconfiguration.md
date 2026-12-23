@@ -8,7 +8,7 @@ tags:
   - 'hardware-offloading'
   - 'mac-learning'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/layer2-misconfiguration
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 Some configurations have major flaws by design, and you should avoid them. A misconfigured Layer 2 network can cause errors that are hard to detect, random performance drops, unreachable network segments, malfunctioning network services or a complete network failure. This page lists common and less common configurations that cause issues in your network, with the symptoms and the correct configuration.

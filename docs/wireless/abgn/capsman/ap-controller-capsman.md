@@ -8,7 +8,7 @@ tags:
   - 'wireless-management'
   - 'dtls'
 source: https://manual.mikrotik.com/docs/wireless/abgn/capsman/ap-controller-capsman
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 **Package:** `wireless`

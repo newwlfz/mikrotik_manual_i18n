@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/ssh-exec"
 sidebar_position: 31
 title: "ssh-exec"
 source: https://manual.mikrotik.com/docs/cli-reference/system/ssh-exec
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/mpls/ldp/remote-mapping"
 sidebar_position: 6
 title: "remote-mapping"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/ldp/remote-mapping
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

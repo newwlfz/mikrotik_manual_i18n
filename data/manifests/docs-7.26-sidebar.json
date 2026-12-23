@@ -885,18 +885,8 @@
             },
             {
               "type": "doc",
-              "id": "wireless/w60g/fail-over-ptp-gui-example/index",
-              "label": "Fail-over PtP GUI example"
-            },
-            {
-              "type": "doc",
               "id": "wireless/w60g/ptp-cli-example/index",
               "label": "PtP CLI example"
-            },
-            {
-              "type": "doc",
-              "id": "wireless/w60g/ptp-gui-example/index",
-              "label": "PtP GUI example"
             }
           ]
         },

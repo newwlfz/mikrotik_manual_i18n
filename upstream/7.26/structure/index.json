@@ -1,13 +1,13 @@
 {
   "schema": 2,
   "version": "7.26",
-  "generated_at": "2026-12-21T10:07:11.100Z",
+  "generated_at": "2026-12-23T17:16:02.646Z",
   "source_manifest": "upstream/7.26/manifest.json",
   "totals": {
-    "pages": 1513,
-    "tables": 457,
-    "cells": 222,
-    "flagged": 51,
+    "pages": 1511,
+    "tables": 437,
+    "cells": 209,
+    "flagged": 56,
     "failed": 0
   },
   "pages": [
@@ -735,8 +735,8 @@
     },
     {
       "local_path": "bridging-and-switching/quality-of-service.md",
-      "md_sha256": "938596bc61a7a8d1bab7adf2b017167f1748285899918adfa8796c1094116a4e",
-      "html_sha256": "0f44fe7f73ca0cb9a9da679ea2273e46455da03c883fddf1474e839b7830e63f",
+      "md_sha256": "5a4e882f453e87140f3a67ab5998c8317460634e274352c1bba5b4b4673a5d56",
+      "html_sha256": "fc6dfae128955d7b70ff6970184c86dd9721d3e2780673e9858ceab02cee8225",
       "body": {
         "html": {
           "lists": 14,
@@ -745,7 +745,7 @@
           "details": 0,
           "tables": 4,
           "sup": 4,
-          "code": 140,
+          "code": 145,
           "wideTables": 2
         },
         "md": {
@@ -759,8 +759,8 @@
           "wideTables": 2
         },
         "local": {
-          "lists": 56,
-          "listItems": 56,
+          "lists": 55,
+          "listItems": 55,
           "br": 0,
           "details": 0,
           "tables": 4,
@@ -768,12 +768,7 @@
           "code": 0,
           "wideTables": 2
         },
-        "flags": {
-          "listItems": [
-            55,
-            56
-          ]
-        }
+        "flags": {}
       },
       "tables": 4,
       "mdTables": 4,
@@ -784,12 +779,7 @@
         "local": 2
       },
       "unaligned": 0,
-      "flags": {
-        "listItems": [
-          55,
-          56
-        ]
-      },
+      "flags": {},
       "cache": "upstream/7.26/structure/pages/bridging-and-switching/quality-of-service.md.json"
     },
     {
@@ -910,22 +900,22 @@
     },
     {
       "local_path": "bridging-and-switching/swos/crs3.md",
-      "md_sha256": "fa9307c4fee5ab4d956529a8bd4b3f849b8c9293af9b89098bf573edcc48206e",
-      "html_sha256": "7f1e599b5434a7e4f6336908642e012d91ba65f2527e8ca963ef15418f629b04",
+      "md_sha256": "a52e2a3217488d76b55aa7c372d324a5f81cc5aadf2c131ba4552e4dd8d90895",
+      "html_sha256": "de635544e7f0fcdc522788ad64cbab3a7f2ebfa5e338124a25652fd4327dccbd",
       "body": {
         "html": {
           "lists": 13,
-          "listItems": 27,
+          "listItems": 28,
           "br": 0,
           "details": 0,
           "tables": 1,
           "sup": 0,
-          "code": 9,
+          "code": 16,
           "wideTables": 0
         },
         "md": {
-          "lists": 27,
-          "listItems": 27,
+          "lists": 28,
+          "listItems": 28,
           "br": 0,
           "details": 0,
           "tables": 1,
@@ -943,7 +933,12 @@
           "code": 0,
           "wideTables": 0
         },
-        "flags": {}
+        "flags": {
+          "listItems": [
+            28,
+            27
+          ]
+        }
       },
       "tables": 1,
       "mdTables": 1,
@@ -954,7 +949,12 @@
         "local": 0
       },
       "unaligned": 0,
-      "flags": {},
+      "flags": {
+        "listItems": [
+          28,
+          27
+        ]
+      },
       "cache": "upstream/7.26/structure/pages/bridging-and-switching/swos/crs3.md.json"
     },
     {
@@ -1106,8 +1106,8 @@
     },
     {
       "local_path": "bridging-and-switching/swos/troubleshooting.md",
-      "md_sha256": "2333498db8f6a4d8e77596dff4562bbae0af4e4afdc6e03b654e073361bf2b46",
-      "html_sha256": "42b39e44983183e900724ca88b783b76372f906cad49d6ad9030bcc0db4d4557",
+      "md_sha256": "91fcf232f199d68d675ba93dfbc2cd8d6479ba7e0839ba1159c1431b3839091f",
+      "html_sha256": "ccbd19b145834788f9f8a5292aec35237ce7dd69d4694e012e46e8bba200903a",
       "body": {
         "html": {
           "lists": 3,
@@ -1116,7 +1116,7 @@
           "details": 0,
           "tables": 1,
           "sup": 0,
-          "code": 2,
+          "code": 7,
           "wideTables": 0
         },
         "md": {
@@ -1361,8 +1361,8 @@
     },
     {
       "local_path": "bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
-      "md_sha256": "937b0f1f9c392a1b8c19c41e61675b9f8ab945f28300963b09b48f50862c3a5e",
-      "html_sha256": "3195a5d58cd34d7490c0e5aaece0e9d5bdf7a04b361ec6136bce35c8030d9b05",
+      "md_sha256": "1c70f011b27665001edd384944e0470c866249d1b6804d51e14572119648efd7",
+      "html_sha256": "e7f0231d12dc5c1ce19d9738fccc2725d4ca62ea328a96078d33d48ae32181e3",
       "body": {
         "html": {
           "lists": 10,
@@ -1681,8 +1681,8 @@
     },
     {
       "local_path": "bridging-and-switching/user-guides/spanning-tree-protocol.md",
-      "md_sha256": "d29d9db98cc8f600655f38c824604dcedd2b7a10bf812a11fc650fc83ad9453f",
-      "html_sha256": "fae19e19ad3b7e839d3a3b5fa5001d4428b0691b7c3509be3310aa024e16b3df",
+      "md_sha256": "f01f1a0fb610ebfde5c796c94581acd159aaf540dd36260c5011a9837c85355f",
+      "html_sha256": "37afc823f5bc8dada9700856fafee34c89f3a4adbfafad2f018f42896084626d",
       "body": {
         "html": {
           "lists": 14,
@@ -1691,7 +1691,7 @@
           "details": 0,
           "tables": 2,
           "sup": 0,
-          "code": 177,
+          "code": 181,
           "wideTables": 0
         },
         "md": {
@@ -1705,25 +1705,16 @@
           "wideTables": 0
         },
         "local": {
-          "lists": 59,
-          "listItems": 59,
+          "lists": 50,
+          "listItems": 50,
           "br": 0,
           "details": 0,
-          "tables": 5,
+          "tables": 2,
           "sup": 0,
           "code": 0,
           "wideTables": 0
         },
-        "flags": {
-          "listItems": [
-            50,
-            59
-          ],
-          "tables": [
-            2,
-            5
-          ]
-        }
+        "flags": {}
       },
       "tables": 2,
       "mdTables": 2,
@@ -1734,16 +1725,7 @@
         "local": 0
       },
       "unaligned": 0,
-      "flags": {
-        "listItems": [
-          50,
-          59
-        ],
-        "tables": [
-          2,
-          5
-        ]
-      },
+      "flags": {},
       "cache": "upstream/7.26/structure/pages/bridging-and-switching/user-guides/spanning-tree-protocol.md.json"
     },
     {
@@ -10833,8 +10815,8 @@
     },
     {
       "local_path": "cli-reference/interface/bridge.md",
-      "md_sha256": "db96626e39afb75c31934d267a1ff66fc60e7ffbf3d94228f3d4ca23a143fe7b",
-      "html_sha256": "4b4c53231238e8c7ed001c006b6578d5eb410b4583d0619c4e05684ec1c1c823",
+      "md_sha256": "ba7de053efaf1d29a1cea3679fe3ebc9ce90e0d989cc58f9f1c05bc6ca1b296e",
+      "html_sha256": "0856202f4e5de242fc402840b189e621948bb4cbc3aa30686985fd945a850683",
       "body": {
         "html": {
           "lists": 0,
@@ -12352,8 +12334,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet.md",
-      "md_sha256": "550e682a9306c80528f90669bd797a42ec0c6b6f68e69d6fee29b1d532a6771c",
-      "html_sha256": "ed03749de09357618adc5d7344d49121adf006c9620fce9664e9da874271205a",
+      "md_sha256": "44bdd54ddd91407f5863904d326031e2dc2ac92c5be130a176384e993d464de3",
+      "html_sha256": "735a76b23354c824a5edb892675ce127fe6b96242971cf17db851386ac0b88f3",
       "body": {
         "html": {
           "lists": 0,
@@ -12376,8 +12358,8 @@
           "wideTables": 0
         },
         "local": {
-          "lists": 4,
-          "listItems": 4,
+          "lists": 26,
+          "listItems": 26,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -14361,8 +14343,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/qos/port.md",
-      "md_sha256": "97d23aa797eb767a7d55b55c9ea8a013907c5030f72ea0b7d80a1097823911fc",
-      "html_sha256": "ee65f90f8f1aae7c43472308ebf592bb965277ec563c26aa36e02a5af8ace7b7",
+      "md_sha256": "89790334cda1853bc562b39bdc3b1a036bdb2195d1ad25f34173c93afe635008",
+      "html_sha256": "12028a9ee02f60c3d4489fbb8541452a98126ddb2d580c54289a4601ca2941e4",
       "body": {
         "html": {
           "lists": 0,
@@ -14385,8 +14367,8 @@
           "wideTables": 0
         },
         "local": {
-          "lists": 0,
-          "listItems": 0,
+          "lists": 6,
+          "listItems": 6,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -19751,8 +19733,8 @@
     },
     {
       "local_path": "cli-reference/interface/w60g.md",
-      "md_sha256": "a468c40dbacd8138f4c0b01925411bc867ebfcdae341fad05193ce0eb176507d",
-      "html_sha256": "979c6a2de43e5686fe22902ae4b0422ef0016017bd983443dd70e6b50b56bf66",
+      "md_sha256": "d648c46106a333e09b6e0c3f0774dea76728d7005330d2ca109001930f4aaf96",
+      "html_sha256": "164cf2380beef7ae411b22c6fffd92e3b48e3da3c95ab2d5a11a3eb6c5a9c426",
       "body": {
         "html": {
           "lists": 0,
@@ -19765,8 +19747,8 @@
           "wideTables": 0
         },
         "md": {
-          "lists": 0,
-          "listItems": 0,
+          "lists": 9,
+          "listItems": 9,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -19800,8 +19782,8 @@
     },
     {
       "local_path": "cli-reference/interface/w60g/align.md",
-      "md_sha256": "094951c8799c79c6fc271dea149a868ac87284699e0591f31ef90f47e00e308c",
-      "html_sha256": "9fffceb74d98b2d5f27ac1446f8ebaf9cdaf72c7a97fa6de0e72be2d7f1c9f43",
+      "md_sha256": "b446e4b3f840de55650bc5d218b377bfade9e7a13a0f79602a7f490feebbcba9",
+      "html_sha256": "efd487069a906bbbbecb8b192f900a1d7500dc4b49a033983406ad80041ee526",
       "body": {
         "html": {
           "lists": 0,
@@ -19849,8 +19831,8 @@
     },
     {
       "local_path": "cli-reference/interface/w60g/monitor.md",
-      "md_sha256": "73390c0fe06e005492a3641f2b1e5480ed605e2152c2aac80e843880265069ad",
-      "html_sha256": "44a884cb2a908084e0f6e273e37c46673205a9aba74832344be66d05a396574c",
+      "md_sha256": "06b30fecde63968418ec4113936f83c4ad8c03835e7d72d26e6493b80ef5f466",
+      "html_sha256": "8edf786b3a54200650a1021538c5b92ca75f24883ab61d9508da2ab45c6f3e0e",
       "body": {
         "html": {
           "lists": 0,
@@ -19898,8 +19880,8 @@
     },
     {
       "local_path": "cli-reference/interface/w60g/reset-configuration.md",
-      "md_sha256": "b6be3310178457379d4176b746f4b750cc3ff0fb7e643acabf3d6fa10a427070",
-      "html_sha256": "a1d91e3d57ac2ed1b1b7b7881fc05fa810d0de29105ed818f54dd77f6e4fa328",
+      "md_sha256": "276c85b23be551e322b88e09a607137012e74b60d656ed8c0f7fbeaa304f4cd8",
+      "html_sha256": "bcfe0b6df238342d75693886dda228ab4e09ea73735b3fed96f57423d1965bdf",
       "body": {
         "html": {
           "lists": 0,
@@ -19947,8 +19929,8 @@
     },
     {
       "local_path": "cli-reference/interface/w60g/scan.md",
-      "md_sha256": "c1f82392c513dee4bc413d8ad89576a43630ab0d6dc962b78333cb713123aeb9",
-      "html_sha256": "4acd87e977f220c028f39cd44db5c9ddf983c20383339bbcd0419a2f69ac0058",
+      "md_sha256": "49cbcc3aa45e14df88ee8506302ac9ffa11cfc256cc3ce75e9713ac66ad22776",
+      "html_sha256": "0b2eb32c378839dcb3e187d71ad41de935d2d4530d506d34b79add3579bbcc07",
       "body": {
         "html": {
           "lists": 0,
@@ -19996,8 +19978,8 @@
     },
     {
       "local_path": "cli-reference/interface/w60g/station.md",
-      "md_sha256": "440e37812376386c08c97f44c26a7b4c20f195eacbc0c4d6199b3340688c0889",
-      "html_sha256": "e7ab8c57b9e8e9d5e520f6b055df1083149b232f9fe2602c448af0baae750612",
+      "md_sha256": "d2ab202a6d599617009ad7cc8b112a55fb205ec4a60fbd938fb509a8cb06f49d",
+      "html_sha256": "b2228be66234f799ff7ed4b18526cc7cc46fbd710201314852a06d0d5a888d23",
       "body": {
         "html": {
           "lists": 0,
@@ -20006,12 +19988,12 @@
           "details": 0,
           "tables": 3,
           "sup": 0,
-          "code": 0,
+          "code": 2,
           "wideTables": 0
         },
         "md": {
-          "lists": 0,
-          "listItems": 0,
+          "lists": 8,
+          "listItems": 8,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -20045,8 +20027,8 @@
     },
     {
       "local_path": "cli-reference/interface/w60g/station/monitor.md",
-      "md_sha256": "0f5ccf172ed408c1fde652f97ea76802b3c254f5dc1a59b58038a0f8dd21c546",
-      "html_sha256": "eb156a7f67d89887be642cf40a4177211b72a7fdac2bc7e5af854fa339b88324",
+      "md_sha256": "bbc39b160a5b51dd0a7a528e2ff92d8b5cac5db3f7b22b817f62b46421a28cf9",
+      "html_sha256": "5dbad1b41bcf7c3d46d86b5f203a50ff7ee160e6c8440c712c5cc7a8e6c6182b",
       "body": {
         "html": {
           "lists": 0,
@@ -24847,8 +24829,8 @@
     },
     {
       "local_path": "cli-reference/iot/bluetooth.md",
-      "md_sha256": "25e0b412b1d91f2b74462d521284ea9c4cce0ea25fe3f6643d7482bbb5e47959",
-      "html_sha256": "2a03e3aa2bed24edbae2c81a21b445fad2a37f0c4ccbc0e28052604cc45de8c0",
+      "md_sha256": "b3498365afba260137125f394230f5bbc1f39bed325f989ed20af45cbfd0615f",
+      "html_sha256": "54d6799665ab1a493aac587750f32313d93856664f7cb03cf1f3466e729445bb",
       "body": {
         "html": {
           "lists": 0,
@@ -24857,12 +24839,12 @@
           "details": 0,
           "tables": 3,
           "sup": 0,
-          "code": 0,
+          "code": 5,
           "wideTables": 0
         },
         "md": {
-          "lists": 0,
-          "listItems": 0,
+          "lists": 2,
+          "listItems": 2,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -24896,8 +24878,8 @@
     },
     {
       "local_path": "cli-reference/iot/bluetooth/advertisers.md",
-      "md_sha256": "f594126249fc9d0a2475511ed41ce8ad2973c37f5ae56ec1ff797798c0d6c242",
-      "html_sha256": "36374e2d8cfcd677f736e0549337875fb74204745adc766b1b7ea74709fd17e5",
+      "md_sha256": "3465ba6f763e79a9acb4bd9c5dcd0027cb21044896f9e54344c7f384886f2023",
+      "html_sha256": "d65bd85cff00b82f5386789423615edb1794ecc48d8935558c0c9907ff91d22c",
       "body": {
         "html": {
           "lists": 0,
@@ -24906,12 +24888,12 @@
           "details": 0,
           "tables": 3,
           "sup": 0,
-          "code": 0,
+          "code": 1,
           "wideTables": 0
         },
         "md": {
-          "lists": 0,
-          "listItems": 0,
+          "lists": 9,
+          "listItems": 9,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -24945,8 +24927,8 @@
     },
     {
       "local_path": "cli-reference/iot/bluetooth/advertisers/ad-structures.md",
-      "md_sha256": "2f670e260953cfe007a8bee8d9dc48296a32d5d066f1f873c3f90340d68da440",
-      "html_sha256": "d8015aa431238f683799144899f249befed4076e11320d5bdb0dd7cb5fc89d84",
+      "md_sha256": "aa9a50f492589f888b450489584b4a8d0dc4f5ef216fb2740601cb2452017393",
+      "html_sha256": "335ed0f7137c663c3627c7241dc60764783b106b916b4cbca70c6dadf2cb4f32",
       "body": {
         "html": {
           "lists": 0,
@@ -24955,12 +24937,12 @@
           "details": 0,
           "tables": 1,
           "sup": 0,
-          "code": 0,
+          "code": 1,
           "wideTables": 0
         },
         "md": {
-          "lists": 0,
-          "listItems": 0,
+          "lists": 4,
+          "listItems": 4,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -24994,8 +24976,8 @@
     },
     {
       "local_path": "cli-reference/iot/bluetooth/connections.md",
-      "md_sha256": "4084686ef37fe87cad37b2bef2bb5094e81bec0cd2bc56ae45c4741c9b7e274e",
-      "html_sha256": "c46f0f96eb2ce4c268bf23b8a643cd11bad3ed0d0491f8d79a5e84a878d3304e",
+      "md_sha256": "e66e7206c72fb9c2f9772b710360ecf17c42b8dc2891947522cdc783b1f7144c",
+      "html_sha256": "f2ff30dc17c3339cdc246e3bf3d5bc477b4c4ccad6ea1f067210bdcd066dcae8",
       "body": {
         "html": {
           "lists": 0,
@@ -25004,7 +24986,7 @@
           "details": 0,
           "tables": 1,
           "sup": 0,
-          "code": 0,
+          "code": 9,
           "wideTables": 0
         },
         "md": {
@@ -25043,8 +25025,8 @@
     },
     {
       "local_path": "cli-reference/iot/bluetooth/connections/async-data.md",
-      "md_sha256": "4b7ea54dd055dce263813292f8b6bbdf7a10d04d075273560a8de7d372083863",
-      "html_sha256": "0c85d64d48103b4e1a67cd10013312abf5cba7de1943d91668286d0afe489803",
+      "md_sha256": "6be2f6fb85eac534759bd93590e2065a43a1ba37621fd48d80edcd2afe543be8",
+      "html_sha256": "45a9c11e9d6d85aa1f0d357364b0ff799eff0d7883e7c270883fccb389d5f2ef",
       "body": {
         "html": {
           "lists": 0,
@@ -25053,7 +25035,7 @@
           "details": 0,
           "tables": 1,
           "sup": 0,
-          "code": 0,
+          "code": 2,
           "wideTables": 0
         },
         "md": {
@@ -25092,8 +25074,8 @@
     },
     {
       "local_path": "cli-reference/iot/bluetooth/connections/async-data/clear.md",
-      "md_sha256": "b7c449246c6214b27a3e83d1d9f9ca04247ace17f6b64a51f6d3445637452188",
-      "html_sha256": "bd05920318f24f79c9e8a3000993c43938cf33669dc5f71a02ab77f66e209ea5",
+      "md_sha256": "acb2c613eca19971a1d31fff61872239de8d9ad8869a40a44f89c078719c9a60",
+      "html_sha256": "87004f84972e17d52f9ee394a96b6995763209f283a90d5fa39fdc570e010bf5",
       "body": {
         "html": {
           "lists": 0,
@@ -25102,7 +25084,7 @@
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 0,
+          "code": 1,
           "wideTables": 0
         },
         "md": {
@@ -25141,8 +25123,8 @@
     },
     {
       "local_path": "cli-reference/iot/bluetooth/connections/characteristics.md",
-      "md_sha256": "7b14a73a76feef5cf6dc1e97f8448a895b570d5d5b22e8e7d4ec56e4dd8c6b1b",
-      "html_sha256": "5c48dac42341aabb5da1ebc4dd55dfd5c199e333b6d92c86848e404654f641cc",
+      "md_sha256": "b9e2ab06701bc914e8f188ee9e9c612b3f994386642a4e15ee3e66fe0b37763e",
+      "html_sha256": "18a5f6a9815a64deadad85a45f8b9dd8d224a198194f851c14dc37a1d753b0cc",
       "body": {
         "html": {
           "lists": 0,
@@ -25190,8 +25172,8 @@
     },
     {
       "local_path": "cli-reference/iot/bluetooth/connections/connect.md",
-      "md_sha256": "a4121e1ea192a926f0b2974838b6874bd24e294dcbc4b469a6fc7f49a4ac32ce",
-      "html_sha256": "aac080b23d31d6165b08d7bab97ddd441c4f5496e13d42fd5aa9e553f0327fe8",
+      "md_sha256": "a9513376633a53466e531f431bb8a3127803cb0c1ed4f5d6086f25a9022d2a23",
+      "html_sha256": "ab3818c96ea6ef04bdbb40b8d83ebfe288d957ddb4d7bc0fe0df82e1a4ee853a",
       "body": {
         "html": {
           "lists": 0,
@@ -25200,7 +25182,7 @@
           "details": 0,
           "tables": 1,
           "sup": 0,
-          "code": 0,
+          "code": 1,
           "wideTables": 0
         },
         "md": {
@@ -25239,8 +25221,8 @@
     },
     {
       "local_path": "cli-reference/iot/bluetooth/connections/disconnect.md",
-      "md_sha256": "00281ab1e9e1fd7ca9a37b3e7d15bb5a94c625990dea4e3757d7e0d5486666f5",
-      "html_sha256": "5676708b1fbdc8e52a15c35cd95c0e78af8dcf10b0ce239709c29c3f4d4f3e31",
+      "md_sha256": "03b636435cbff0040267abeaf6090c4a2aacefee6d011f7a7b934c35879953d8",
+      "html_sha256": "affb4c5a0a6e910e0eaa324abccb723506cf147c8875b5fc09577fdeadc3c7c2",
       "body": {
         "html": {
           "lists": 0,
@@ -25288,8 +25270,8 @@
     },
     {
       "local_path": "cli-reference/iot/bluetooth/connections/read.md",
-      "md_sha256": "52de11edacc6e9906a03988733882937f6ef7e545d9dc7cf8a6ed722b90d2edc",
-      "html_sha256": "ac6b3659abc16686b8e0176ae063ef2bb2ae1e11356f7fa03e602888b509a1a9",
+      "md_sha256": "2f4f7d18e373fac937b6ccc718c23fdf93f788626294b1c3f96481e449df83e7",
+      "html_sha256": "1ec795f387f900cbcf1bc7e1f64d08bfc3f0ece471eb5cdd06cde6ff12d3ccb2",
       "body": {
         "html": {
           "lists": 0,
@@ -25337,8 +25319,8 @@
     },
     {
       "local_path": "cli-reference/iot/bluetooth/connections/subscribe.md",
-      "md_sha256": "82337f37cff2cd0b87c7b181eba87edc789646074bd51def0412ca151d4ba9c1",
-      "html_sha256": "1ffa8f7768320c70d2f4a7745e394c5d87f7f3d409b32e4a7deeb8ec6a42332b",
+      "md_sha256": "98a1c6680f46f368391622c950b2abfff3be7959cf2a7b8465fba4c52b04bda2",
+      "html_sha256": "5482bcaba0411c4992bf546f875c5e6b66c4784af52290d13f865c7b695f9c7c",
       "body": {
         "html": {
           "lists": 0,
@@ -25347,7 +25329,7 @@
           "details": 0,
           "tables": 1,
           "sup": 0,
-          "code": 0,
+          "code": 1,
           "wideTables": 0
         },
         "md": {
@@ -25386,8 +25368,8 @@
     },
     {
       "local_path": "cli-reference/iot/bluetooth/connections/unsubscribe.md",
-      "md_sha256": "cd60cfd02319ed1994c741141dd8743bf72905c3e8beb629b077547ddccdfd34",
-      "html_sha256": "cb18894878aa6a0177c829659aa3f0c04d41302d274853e6bfac17238721b306",
+      "md_sha256": "cd6d20516186e2c9643a3e3b3ef9929d0c68a60666f2ec5370ca26b3519437f8",
+      "html_sha256": "a925b8cf204737c44a4afae89c31620a6449ce1c183c19a9b3bb3792e0243ef3",
       "body": {
         "html": {
           "lists": 0,
@@ -25435,8 +25417,8 @@
     },
     {
       "local_path": "cli-reference/iot/bluetooth/connections/write-no-resp.md",
-      "md_sha256": "bd45e6ea5709bd929edf19562ebc64b9341b0ba22fa6e1ba37a17aee09fe8ef7",
-      "html_sha256": "adbe1c0206231bfaeede57e6709a5537972fd71609edb4cc91a31a44401ca913",
+      "md_sha256": "3bc41dd4b1cd22d878a2f2dfa90abacd24d63610768b2a75dda17e9910c90348",
+      "html_sha256": "b4072194672b7bad82519a473f8c43396262e30483a230bfe7300e2eb28c160c",
       "body": {
         "html": {
           "lists": 0,
@@ -25484,8 +25466,8 @@
     },
     {
       "local_path": "cli-reference/iot/bluetooth/connections/write.md",
-      "md_sha256": "169e771257454e977eb2e45a4507384242426314c4caecbe9e7ed1de2c641302",
-      "html_sha256": "918c78f6588b7a87e5500fe929518edde5365a8e7d6fa6c75f7662f5d1626575",
+      "md_sha256": "d540f676f77411e39f9176eee5b2929f90e59cef620004ff085ef79c39f74ae0",
+      "html_sha256": "aa515a7940f981bd40fd22cd9ab986c21cd355ea31e4f153039bd59b17381ef8",
       "body": {
         "html": {
           "lists": 0,
@@ -25533,8 +25515,8 @@
     },
     {
       "local_path": "cli-reference/iot/bluetooth/decode-ad.md",
-      "md_sha256": "c7d0ed55297b5c54c1d8a2ef2b858b2338ba94b0880a60f3ba532cde7c5043c0",
-      "html_sha256": "b76ec347942d69b505d726b4f88275e314643acc1dd5402d9118d1da9bdae7de",
+      "md_sha256": "6172ed026e58a197767abd3fbb872cf411f475b9a1ce2514400aad784773158b",
+      "html_sha256": "40c99f0ad878fe80d4ddddac1a2ff67ba20ce2f606d8fef60dd40ef9645ce704",
       "body": {
         "html": {
           "lists": 0,
@@ -25543,7 +25525,7 @@
           "details": 0,
           "tables": 2,
           "sup": 0,
-          "code": 0,
+          "code": 1,
           "wideTables": 0
         },
         "md": {
@@ -25582,8 +25564,8 @@
     },
     {
       "local_path": "cli-reference/iot/bluetooth/peripheral-devices.md",
-      "md_sha256": "4b736417a13a1bdcf49a8f2cc6119ac029755d51b5150eb535c6bd90526112c7",
-      "html_sha256": "08be15f1e77f63a5d9f02382d0a28119ce83fca98a7bb4c855432d40f70405ae",
+      "md_sha256": "4b5ed978d1cbc9071c5c3694681270597b6e6f9ec1b851385cec355094eda6cb",
+      "html_sha256": "2ca28c4b580e9bd9a0f63ccc8c6bee45437d920540326d045642d421b51a9727",
       "body": {
         "html": {
           "lists": 0,
@@ -25592,12 +25574,12 @@
           "details": 0,
           "tables": 2,
           "sup": 0,
-          "code": 0,
+          "code": 5,
           "wideTables": 0
         },
         "md": {
-          "lists": 0,
-          "listItems": 0,
+          "lists": 2,
+          "listItems": 2,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -25631,8 +25613,8 @@
     },
     {
       "local_path": "cli-reference/iot/bluetooth/reset-counters.md",
-      "md_sha256": "6c89cdc096e0f7c36c571fd458349df1f03b16833273e1e56551d455d9ae10c1",
-      "html_sha256": "5708f44b7cff01d97149a1daf095d91135ce3b40ce3e14ff7343aaa964676186",
+      "md_sha256": "9317d5957fe3842c0228b3691158552aac34e167c500acfa867ffd638a6ce09c",
+      "html_sha256": "277270db61e31ba8605c3f442715fe7ae8de832d39d50458c2ccfc9f44a1b2a7",
       "body": {
         "html": {
           "lists": 0,
@@ -25641,7 +25623,7 @@
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 0,
+          "code": 2,
           "wideTables": 0
         },
         "md": {
@@ -25680,8 +25662,8 @@
     },
     {
       "local_path": "cli-reference/iot/bluetooth/scanners.md",
-      "md_sha256": "7fc42d8c07bae30d51dd94f32a119bb877556a511ccdb4c012530b4ab3a9e349",
-      "html_sha256": "ccfc07708eb751a0a132a00ae564b1895378432ba97ff023fad98067a438c980",
+      "md_sha256": "5927783bd648114ee89bf69d521255fd2663b22ca295f1f43e104cadde3d52a0",
+      "html_sha256": "3e2573aad1f2eaa89273f83ebc94649895c9a692974ca76b4f27fdb81cb85aff",
       "body": {
         "html": {
           "lists": 0,
@@ -25690,12 +25672,12 @@
           "details": 0,
           "tables": 3,
           "sup": 0,
-          "code": 0,
+          "code": 2,
           "wideTables": 0
         },
         "md": {
-          "lists": 0,
-          "listItems": 0,
+          "lists": 15,
+          "listItems": 15,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -25729,8 +25711,8 @@
     },
     {
       "local_path": "cli-reference/iot/bluetooth/scanners/advertisements.md",
-      "md_sha256": "868581687fb3be4bc7b4f969e9db3add96b1e25d04f47d9e4f437e101807e498",
-      "html_sha256": "8112751225b4f88ffc19d7ff3ef84e1a7b4c402e69f3163042fdb002c82291b2",
+      "md_sha256": "8c84a5204ad739c285fe0775edb38157bf67566d345423c7a9bb17acbcc60719",
+      "html_sha256": "0d8f3a4a742d07fe057d6fbf34853374d46e7aa0660e6cd42009911312a14326",
       "body": {
         "html": {
           "lists": 0,
@@ -25739,7 +25721,7 @@
           "details": 0,
           "tables": 1,
           "sup": 0,
-          "code": 0,
+          "code": 2,
           "wideTables": 0
         },
         "md": {
@@ -25778,8 +25760,8 @@
     },
     {
       "local_path": "cli-reference/iot/bluetooth/scanners/advertisements/clear.md",
-      "md_sha256": "c92abae003ad3b0c8c7fbe06ac2ce875203b1289cec7d26890f5c20448dc1fe6",
-      "html_sha256": "65052c1ffb4b6e48ed6d37ae66b445d29bd8ba3d9775d999818a40f4031de347",
+      "md_sha256": "e0711ab1bb4e68ddc7c7f9f37e078e2a4bb4ac5aee376ba2ded24a33c20ef9a3",
+      "html_sha256": "8d5178c0c9993824bc0dba1a8816d4167a84b2142bf3424057e8f3144afa7891",
       "body": {
         "html": {
           "lists": 0,
@@ -25788,7 +25770,7 @@
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 0,
+          "code": 1,
           "wideTables": 0
         },
         "md": {
@@ -25827,8 +25809,8 @@
     },
     {
       "local_path": "cli-reference/iot/bluetooth/whitelist.md",
-      "md_sha256": "eff186d44266a4e7661dd4e872ad386508f87d83ae8f2489f3e7d255f6f26895",
-      "html_sha256": "056ad0ff3ed20efaed101704bb83d51a404cf286d9fa31c4af9a6b186aa3a4ab",
+      "md_sha256": "4352364e39beea873bd656e1da0a7a40e9807ec90fb96d49e10788a65dfa60d8",
+      "html_sha256": "c2ba6d47ced9eaf0d25ea6b7181575fa9c49a0b696b1edc02dc37064048ec6fc",
       "body": {
         "html": {
           "lists": 0,
@@ -25837,12 +25819,12 @@
           "details": 0,
           "tables": 2,
           "sup": 0,
-          "code": 0,
+          "code": 4,
           "wideTables": 0
         },
         "md": {
-          "lists": 0,
-          "listItems": 0,
+          "lists": 3,
+          "listItems": 3,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -25876,8 +25858,8 @@
     },
     {
       "local_path": "cli-reference/iot/gpio.md",
-      "md_sha256": "890f17023b5315c8a9cdf8e26ffd3eead7b4a16e0013b30be474f4e166ad0141",
-      "html_sha256": "1536cb9176fb6cc8344f83ffe224ebb8b82443b0f3d1c0ff91742a1e9a86b235",
+      "md_sha256": "74541394a9f21244697c7c54e312abb7ea8eca0a4723b60c97d889e2ee0420f0",
+      "html_sha256": "139f49957a3a78cbbb89ff67f175ff5b929e86c0a8d2a4be68de7d49e06f40a4",
       "body": {
         "html": {
           "lists": 0,
@@ -25925,8 +25907,8 @@
     },
     {
       "local_path": "cli-reference/iot/gpio/analog.md",
-      "md_sha256": "69a4ca0b14e9096e2b0e1048de293db14291660f167faf9d4df423345bc823a1",
-      "html_sha256": "d23ae6ff83feca0acdc8c0eb5e7da1d60d931d144e36f6f1aef0680f500678c1",
+      "md_sha256": "e41269ec42c729cc7331dbe9ad5b71e6655b49e1d0a57708dc8e22528423bd58",
+      "html_sha256": "2a432d8b37126bf11007d25d05e491311cdcf79829b41ddaf8281cbc4dcf0a98",
       "body": {
         "html": {
           "lists": 0,
@@ -25974,8 +25956,8 @@
     },
     {
       "local_path": "cli-reference/iot/gpio/digital.md",
-      "md_sha256": "607b4cbd5d1c39587b11fa4138183cb5524826c0069733976102741f1002e936",
-      "html_sha256": "ac57815d8b4e21e59743fc9c0f127a4e81a1c0e75bd251f15ec60468e4771574",
+      "md_sha256": "dccb544c4cde6e56c2e7d4df601960ddf285e3a5b00d1852fc1374626838dff5",
+      "html_sha256": "185a824cc361dca7133ab14aeb89c7beb712c2c220b5e44168616d461420a515",
       "body": {
         "html": {
           "lists": 0,
@@ -26562,8 +26544,8 @@
     },
     {
       "local_path": "cli-reference/iot/modbus.md",
-      "md_sha256": "e3d7deef82142d5bb659eb51f548b83377e611592e8d4ebe065dcc39f6435950",
-      "html_sha256": "59baff3b3d3230bdf8be4bc7d9003aed877e957b46bb8da9b19f1158ba56e369",
+      "md_sha256": "ffc7c65b35610001da1cc08b9cd651590c9679b6c535a8e3d15c70d5a255c9c3",
+      "html_sha256": "c0e6cb7255ab8dc2df8e6a494d73fd54feed87c3095613a63c804eb8b90aa8cd",
       "body": {
         "html": {
           "lists": 0,
@@ -26660,8 +26642,8 @@
     },
     {
       "local_path": "cli-reference/iot/modbus/security-rules.md",
-      "md_sha256": "d17df29ba460d1d972b24c6be03d98985313df5b6503cf2d8593d47dfe165cb0",
-      "html_sha256": "3a7838b6d941c05b5d62bd385f1b6d6d293ad76111f764fcc30ac6fb14b5f676",
+      "md_sha256": "095b329873cea61bbd32d8029f538d3f9a6fa64c6bed86b708a2a06fd18e29d4",
+      "html_sha256": "52c7168c5cb93bd0b4e56779d90c58e5e3b5e10e3ecf8b738df8612bcbcaaf4e",
       "body": {
         "html": {
           "lists": 0,
@@ -26709,8 +26691,8 @@
     },
     {
       "local_path": "cli-reference/iot/modbus/transceive.md",
-      "md_sha256": "840e20cdabcbee54ddf54c1c4dae419f5000830093156c42b08551968e21293e",
-      "html_sha256": "159b45351fb0fad9a159d31057784c5668fc95d1614e5a74cf0e5f12806ca681",
+      "md_sha256": "50fde0db8ec962732c299475c8bf196c8588f43b737ffce87c13aec26850fad4",
+      "html_sha256": "9b9c20393be0ad277f2d019970e4db914b5111edd104cb030b4f75cdd17a4f09",
       "body": {
         "html": {
           "lists": 0,
@@ -26719,7 +26701,7 @@
           "details": 0,
           "tables": 2,
           "sup": 0,
-          "code": 0,
+          "code": 1,
           "wideTables": 0
         },
         "md": {
@@ -27297,8 +27279,8 @@
     },
     {
       "local_path": "cli-reference/iot/wiliot.md",
-      "md_sha256": "e3b6792fc1678c9cc576e261d446f81d635db6b1e7f4dc199696ecc9cd79c830",
-      "html_sha256": "cbb16fd821e9451b91410da8c24c308ddd934f5c19d2afa720ec48ff9675ae4c",
+      "md_sha256": "3edb982821233d970b24afcc79f21015b1a8c8399f0b0609170c799e50f3b932",
+      "html_sha256": "4e4c68a36c354e31cdf02e09d9f3d637ba7f0a87d36748cd30b4d6b47c1f0a97",
       "body": {
         "html": {
           "lists": 0,
@@ -27311,8 +27293,8 @@
           "wideTables": 0
         },
         "md": {
-          "lists": 0,
-          "listItems": 0,
+          "lists": 2,
+          "listItems": 2,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -27689,8 +27671,8 @@
     },
     {
       "local_path": "cli-reference/iot/wiliot/options.md",
-      "md_sha256": "f9540d0b86c5f9fc9a1df68b22c6e8c2aa7250aed38d1df35a30eea6e3cef7e5",
-      "html_sha256": "70f6882c754798473107f416f8f11f47d939c6e64565439947ce557ee2403893",
+      "md_sha256": "cd573f821036cede7e0db1046e23b8bbb5ee4f504974f206545a6bd5a2f05419",
+      "html_sha256": "e19b6c2d0ac36807412215ecbd691276337dd14ab622907ffed9962f246c3060",
       "body": {
         "html": {
           "lists": 0,
@@ -27738,8 +27720,8 @@
     },
     {
       "local_path": "cli-reference/iot/wiliot/servers.md",
-      "md_sha256": "f8b4a70426989f5ba59d8cac9670e688324ca563437e291c4e18c2aaf91e1cc7",
-      "html_sha256": "96434cc9065e691c8bcb32064bb4e6ec31513c91fb4c508356aec06d8b066820",
+      "md_sha256": "8b10f1cd4e53219baa638c52f6afae333f17191ba11a6d0538f072b0617ee373",
+      "html_sha256": "5034bf6cfd5ad94a121def60a9147da19066eca465bca246dafdeb0ff79e2e5c",
       "body": {
         "html": {
           "lists": 0,
@@ -37538,8 +37520,8 @@
     },
     {
       "local_path": "cli-reference/lcd.md",
-      "md_sha256": "d775f77732302f7b7132ddedfab3951adcf72723b095430f86ba787cc8e972f4",
-      "html_sha256": "1145a9cbfe6323b3b5febb897c3e60e42a3667bc0988b0ed20dfe8cbf6c247c6",
+      "md_sha256": "558ed053402952f760da98463068534f6c32c9f5ae199ecf6cdf6eb194361477",
+      "html_sha256": "785f811d09c8a1d4df6cdf1071209fbdbdb40492d1834899aaeebf62554419c3",
       "body": {
         "html": {
           "lists": 0,
@@ -37587,8 +37569,8 @@
     },
     {
       "local_path": "cli-reference/lcd/backlight.md",
-      "md_sha256": "277b42390929261b36938d1e2486655ab1636015b9ff5aea64dd58adb9204080",
-      "html_sha256": "c491ca76eb6f58d01e7127ed7b37f27cc6f2b26d7afe12a9674afbc412f3edbb",
+      "md_sha256": "5e7df16aa3adcb181d53fd9d7de7248c50c74087499862374ac527154f8dfad0",
+      "html_sha256": "76884b0e972bb240b69d17bc1cd4652d4934170d6e328d040a759716b55e742d",
       "body": {
         "html": {
           "lists": 0,
@@ -37597,7 +37579,7 @@
           "details": 0,
           "tables": 1,
           "sup": 0,
-          "code": 0,
+          "code": 2,
           "wideTables": 0
         },
         "md": {
@@ -37636,8 +37618,8 @@
     },
     {
       "local_path": "cli-reference/lcd/interface.md",
-      "md_sha256": "c87dd9854f0e8b3012c63e7908bb5877bf48d812793df494157ac31e75a9605a",
-      "html_sha256": "0f14c740a9a3737367b5fde2e74190f836b9c2397b7bb1332dccf133a9f7bf25",
+      "md_sha256": "e851966d5db3d6b79bdca3e9da2361a65b4652401860d6b4430dd4e532669ec1",
+      "html_sha256": "26479d7bcd1e321b71a458be20d008669cd47f6e21aef836d7df8bf8523685a3",
       "body": {
         "html": {
           "lists": 0,
@@ -37685,8 +37667,8 @@
     },
     {
       "local_path": "cli-reference/lcd/interface/default-wireless.md",
-      "md_sha256": "c89523eefc346d2f8ebca3f206423269757cc86d98a133d20b3ea050fac5fbd5",
-      "html_sha256": "d585986a2f9c5e6cb5a72ccf42c12af28610e02bf3b7d3464b66a8b7a2d89678",
+      "md_sha256": "3cc3a53deacdefba80e9056742ee3e5f30245821d1725a13c19a80d318fbd49e",
+      "html_sha256": "2eb40686f3414e7122ca338b1e5838df43b584d3027b78648928de7181651f2e",
       "body": {
         "html": {
           "lists": 0,
@@ -37695,7 +37677,7 @@
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 0,
+          "code": 1,
           "wideTables": 0
         },
         "md": {
@@ -37734,8 +37716,8 @@
     },
     {
       "local_path": "cli-reference/lcd/interface/display.md",
-      "md_sha256": "c383f0a64ba394cfb59a3e2fed86ea9be2d9d8d45e5c5bfe69848cb620048006",
-      "html_sha256": "82647de6507af68e0f18b1ece51b61d1724dc46dc1a45984f71ff17cb5552e56",
+      "md_sha256": "b1e01122ec9ee932d8ad3a1fa5fce2790be53efaa5d61c450e74189d0546de9b",
+      "html_sha256": "124cace1ee9cf8e13536c5f8f2ca1d200352f70cffe9d86577cc0f004691c501",
       "body": {
         "html": {
           "lists": 0,
@@ -37744,7 +37726,7 @@
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 0,
+          "code": 1,
           "wideTables": 0
         },
         "md": {
@@ -37783,8 +37765,8 @@
     },
     {
       "local_path": "cli-reference/lcd/interface/pages.md",
-      "md_sha256": "fffeeed998a143c40c6bc6bad1182fdcf2faf991a77e52180943365a8220a9de",
-      "html_sha256": "25762166c6fcd8b93b737257f03159339ce5adb56bdcb083f5cc654aaa0b03a9",
+      "md_sha256": "e27bfce8db3de47c5c952b9e13e183c09bb11190c682430c47157624f97d7580",
+      "html_sha256": "8a041c05df2958cb1294f1eec326277f07ff4f4ff6f89dd57bb33acbb5667c49",
       "body": {
         "html": {
           "lists": 0,
@@ -37832,8 +37814,8 @@
     },
     {
       "local_path": "cli-reference/lcd/pin.md",
-      "md_sha256": "805b35a6ab2aa271990deeb5323056aa2d362ac535758843b306972c1d5a73d0",
-      "html_sha256": "ab5ef59eb54bdd61da232b19bb32be953a2adf7396cd776c2a9c67c80ae646ae",
+      "md_sha256": "34dd0374cecdeb9e45f613e4868237c6a3500356c9504f0d308fd36ba8c846d7",
+      "html_sha256": "1293ffcab681b5f508db3c78175170261d28811c61af4236a9e65c3967503fb2",
       "body": {
         "html": {
           "lists": 0,
@@ -37881,8 +37863,8 @@
     },
     {
       "local_path": "cli-reference/lcd/recalibrate.md",
-      "md_sha256": "753d3f3f7a7ca7d1da81b91cba4e265154bfc540fe9a4232b36cd0b5a93ca2e1",
-      "html_sha256": "db2e0f4c85ae43bd1660598341a7bdd5a09305acb32961391aab7b8225160ef2",
+      "md_sha256": "01ecdddf77b94f58685105c9a992ae6a97d9f9c61797a85bc1dd9768edf4bb76",
+      "html_sha256": "3b5c0849bfe8fc823e914b8b19f6372828a83d5c70b9e73f6e92d543ee14732e",
       "body": {
         "html": {
           "lists": 0,
@@ -37891,7 +37873,7 @@
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 0,
+          "code": 2,
           "wideTables": 0
         },
         "md": {
@@ -37930,8 +37912,8 @@
     },
     {
       "local_path": "cli-reference/lcd/screen.md",
-      "md_sha256": "65342a7a68ee31c31be721c088eb469eab46460b6d21ae59bfe05a91ca4e1a97",
-      "html_sha256": "5be61b5670c945e9bba7bf7250393ef5de87ffc6684c312998d4eccbca563d6f",
+      "md_sha256": "3700b562235966dd5124667ddfe008c0fb39fc819eb7f76874a77f7addf44764",
+      "html_sha256": "aa57a112f7ec6616ce6f31c05e190ac37bac2dbe65ce3611bcd5466320b1f3fe",
       "body": {
         "html": {
           "lists": 0,
@@ -37979,8 +37961,8 @@
     },
     {
       "local_path": "cli-reference/lcd/show.md",
-      "md_sha256": "3ba39867b17ba859827663494b641534aed2aeb18199da66e92c6798576a0394",
-      "html_sha256": "3ff53b4b3997bd73b755bea67deb5977d5a42726c408cc0519cbfb0c3961d4cf",
+      "md_sha256": "2cb8fbfb006d073ccbe18892912a3fb9b16e20190c9be4d34cca762b46788cb8",
+      "html_sha256": "55b21678af2c518681a11d05031b060db9bf09b02eadfb119bfe73885aa9f1ef",
       "body": {
         "html": {
           "lists": 0,
@@ -37989,12 +37971,12 @@
           "details": 0,
           "tables": 1,
           "sup": 0,
-          "code": 0,
+          "code": 2,
           "wideTables": 0
         },
         "md": {
-          "lists": 0,
-          "listItems": 0,
+          "lists": 8,
+          "listItems": 8,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -38028,8 +38010,8 @@
     },
     {
       "local_path": "cli-reference/lcd/take-screenshot.md",
-      "md_sha256": "7011f68c8911472b4bdf194e16e17d138b0a1306946af3082bcda8d62b8548d4",
-      "html_sha256": "7f0f9cff9ceb1aac01b86afebd6c9b797dac4f11c6cbecff7f674ac0c36fec9a",
+      "md_sha256": "e18b8f19a5716eeeb52c4d9d2e5c770e2f84b4cd5b445002e7484f57cafe3830",
+      "html_sha256": "e01a08e4849728c80844f8b388bbb7c4c357f1ac3c884f523607c1ad735cdacc",
       "body": {
         "html": {
           "lists": 0,
@@ -38038,7 +38020,7 @@
           "details": 0,
           "tables": 1,
           "sup": 0,
-          "code": 0,
+          "code": 2,
           "wideTables": 0
         },
         "md": {
@@ -46211,8 +46193,8 @@
     },
     {
       "local_path": "cli-reference/system/gps.md",
-      "md_sha256": "3b11beaaadd035b162efab2f9b5ad956bb5980fb199482bcc88b95441a279a0e",
-      "html_sha256": "40594196e21df00f173b1dbce80793e1d172be8047f9315ca578f7efd4dfac27",
+      "md_sha256": "be0f1bfdaac7aed4958e247a2ad800afaf8adaf26423138716a8b024bbf24595",
+      "html_sha256": "782930cfc4053ef268b7a1d9d347a6c2f2832c3105812b5700baebc8431a7356",
       "body": {
         "html": {
           "lists": 0,
@@ -46225,8 +46207,8 @@
           "wideTables": 0
         },
         "md": {
-          "lists": 0,
-          "listItems": 0,
+          "lists": 3,
+          "listItems": 3,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -46260,8 +46242,8 @@
     },
     {
       "local_path": "cli-reference/system/gps/monitor.md",
-      "md_sha256": "b6b64d760204a486d567af96aac8b553d0468ad0b1d9556ffa57d41e2f619633",
-      "html_sha256": "e77711f4bd18b54de9335228b0539e0db70ea198b9ce1977ecc3d6bdcd24ab2d",
+      "md_sha256": "7719fc1e990265d4f9bd5f085a5c662bbff3e5a4fa6e749ea086bd642b7ee71c",
+      "html_sha256": "4b963f898f29b807603980c424e7b492e052bd265fdef8e2a448aa8c256f0287",
       "body": {
         "html": {
           "lists": 0,
@@ -52336,8 +52318,8 @@
     },
     {
       "local_path": "cli-reference/tool/mac-telnet.md",
-      "md_sha256": "73c95dd5469ff196203e5d3b5d52ae2addaa17ba5eb66ab38ff5c0745f862b0a",
-      "html_sha256": "c121186d90b671edafa0007193447583c6fc5b77b8cec5738fdadaec85c80c7e",
+      "md_sha256": "4ec61a9acf4a863bf70fd65be6f7878397bb8babc4b1df95c0ff21427e8233b1",
+      "html_sha256": "bd6699dcacc18bd2f6cfd72589b821d07799ec1b137c2465de85f6d89826f5aa",
       "body": {
         "html": {
           "lists": 0,
@@ -56756,8 +56738,8 @@
     },
     {
       "local_path": "containers/user-guides/claire-homeassistant.md",
-      "md_sha256": "133fb5cb3826f0c5c6ecb4e23bd013d61cc2413cb6192c04fdd8903af068e080",
-      "html_sha256": "d39ed5de7ae6226f59adbf641ef43dd2d4c9d957236850555a433d46092b8651",
+      "md_sha256": "d49c4e54054bbcc2a3deb5821d93e566ae3b779c1f68938c98b4d241f36b05c0",
+      "html_sha256": "b63999515da76ee1658118cef40e636621c31cde6cc15b68a30e930c10927209",
       "body": {
         "html": {
           "lists": 7,
@@ -56766,7 +56748,7 @@
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 7,
+          "code": 8,
           "wideTables": 0
         },
         "md": {
@@ -57442,8 +57424,8 @@
     },
     {
       "local_path": "developer-guides/scripting.md",
-      "md_sha256": "fb0ec2742a94c365a0f7ccc03aab70ca5a57d6eceb8d70bbf1954b7f758322a4",
-      "html_sha256": "1cbd116c5a8e156b159aeb6fd913900a88a1dfbb700be40e1e5e6431f4a641b5",
+      "md_sha256": "e26bb7bf6db4d3222b910262174adc08df3dea814a5ddaa53f1291a28ea08f02",
+      "html_sha256": "4a23115e5493c3666869d2810eaa3948b0b18aabc0b9fe681cbe35d21f6ce9be",
       "body": {
         "html": {
           "lists": 10,
@@ -57540,8 +57522,8 @@
     },
     {
       "local_path": "developer-guides/scripting/scripting-examples.md",
-      "md_sha256": "0d81e8aa7a0aa02ce3323d5e7cd4f9d7d5774a183653b0fa569622cf52fab468",
-      "html_sha256": "5608bcc5a3e7112c17ee662dc824412e86aac8d252220d7de22ba6fcc57405df",
+      "md_sha256": "d49929e98f0a540364f5cac127632d17eb7ae7737f28806bd7ce095ae1c5611b",
+      "html_sha256": "1fde9ad290eba71e8b2b98f43a6e93ef8a789878846d7f2ebff696259fc42160",
       "body": {
         "html": {
           "lists": 0,
@@ -62794,17 +62776,17 @@
     },
     {
       "local_path": "hardware/lcd-touchscreen.md",
-      "md_sha256": "fc62c5c801a163f51d079207e4c775878719255718740064be596e0665c6fe00",
-      "html_sha256": "2d069ca1c76ce011b8d61a9eb351404c281922a4a8d0813eafd2d0b5aa7090dd",
+      "md_sha256": "584274136442b09c3c30495724c3660730357ae93c8c40773345d5e5b810728d",
+      "html_sha256": "4976345869a8ddcd6e367d171b4b549d4cf341fc67750e9548792afd1088c3eb",
       "body": {
         "html": {
           "lists": 10,
           "listItems": 31,
           "br": 0,
           "details": 0,
-          "tables": 7,
+          "tables": 3,
           "sup": 0,
-          "code": 12,
+          "code": 24,
           "wideTables": 0
         },
         "md": {
@@ -62812,7 +62794,7 @@
           "listItems": 31,
           "br": 0,
           "details": 0,
-          "tables": 7,
+          "tables": 3,
           "sup": 0,
           "code": 0,
           "wideTables": 0
@@ -62827,18 +62809,28 @@
           "code": 0,
           "wideTables": 0
         },
-        "flags": {}
+        "flags": {
+          "tables": [
+            3,
+            7
+          ]
+        }
       },
-      "tables": 7,
-      "mdTables": 7,
-      "htmlTables": 7,
+      "tables": 3,
+      "mdTables": 3,
+      "htmlTables": 3,
       "wide": {
         "md": 0,
         "html": 0,
         "local": 0
       },
-      "unaligned": 3,
-      "flags": {},
+      "unaligned": 0,
+      "flags": {
+        "tables": [
+          3,
+          7
+        ]
+      },
       "cache": "upstream/7.26/structure/pages/hardware/lcd-touchscreen.md.json"
     },
     {
@@ -63951,25 +63943,25 @@
     },
     {
       "local_path": "internet-of-things/bluetooth.md",
-      "md_sha256": "20b8bee435ec984a01f19bb70fa868940395f538cdaf48315178253b763a92a7",
-      "html_sha256": "42540915b1a1c2eca30d365092a9c9cd85a5a6073a99b8ea02c17bcfb6435b00",
+      "md_sha256": "1bf565dd65102f4ec7b7da7ea3dc2ae020096fec54ca5fb884f273f8759008e6",
+      "html_sha256": "0918ae8774f26787cfc516d4f15f28796d7671ad4c70e4fbc782b1939fcb7e01",
       "body": {
         "html": {
-          "lists": 2,
-          "listItems": 10,
-          "br": 1,
+          "lists": 8,
+          "listItems": 33,
+          "br": 0,
           "details": 0,
-          "tables": 8,
+          "tables": 1,
           "sup": 0,
-          "code": 25,
+          "code": 118,
           "wideTables": 0
         },
         "md": {
-          "lists": 10,
-          "listItems": 10,
+          "lists": 33,
+          "listItems": 33,
           "br": 0,
           "details": 0,
-          "tables": 8,
+          "tables": 1,
           "sup": 0,
           "code": 0,
           "wideTables": 0
@@ -63984,18 +63976,44 @@
           "code": 0,
           "wideTables": 0
         },
-        "flags": {}
+        "flags": {
+          "listItems": [
+            33,
+            10
+          ],
+          "br": [
+            0,
+            1
+          ],
+          "tables": [
+            1,
+            8
+          ]
+        }
       },
-      "tables": 8,
-      "mdTables": 8,
-      "htmlTables": 8,
+      "tables": 1,
+      "mdTables": 1,
+      "htmlTables": 1,
       "wide": {
         "md": 0,
         "html": 0,
         "local": 0
       },
-      "unaligned": 1,
-      "flags": {},
+      "unaligned": 0,
+      "flags": {
+        "listItems": [
+          33,
+          10
+        ],
+        "br": [
+          0,
+          1
+        ],
+        "tables": [
+          1,
+          8
+        ]
+      },
       "cache": "upstream/7.26/structure/pages/internet-of-things/bluetooth.md.json"
     },
     {
@@ -64196,8 +64214,8 @@
     },
     {
       "local_path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md",
-      "md_sha256": "70f86a87e2dcbf8e8a8e30242c5cf5b82679eacf25ad2090b37dc9b08fa3afc5",
-      "html_sha256": "9eb71ef675db5edee4fbcef576afc4808dd91d0e7ac32bd4e0bbca9950303259",
+      "md_sha256": "b04529d8c18c49b63ee0e6cd259ef887055696f396d773dbe3a41b15bdc7004a",
+      "html_sha256": "6dcecfb08d0b0bb3346668b4d80dec71194f34a564747d6da76a5c2d6525d60d",
       "body": {
         "html": {
           "lists": 5,
@@ -64206,7 +64224,7 @@
           "details": 0,
           "tables": 12,
           "sup": 5,
-          "code": 13,
+          "code": 18,
           "wideTables": 0
         },
         "md": {
@@ -64294,8 +64312,8 @@
     },
     {
       "local_path": "internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s.md",
-      "md_sha256": "2b32aa08cc14883a77c4ed2a5034d68f94f575563285c20d1e58e184c87c5b09",
-      "html_sha256": "781f7c842de74542fb07b5d5ac6cbc915a538bd9cbe0c5813cd0ce7d987ce28a",
+      "md_sha256": "9d0439604d9769659e59ed54c3f7d9f571cd37923f321cff3c51ad22c6fca16f",
+      "html_sha256": "2e8c341ff6fbbfc76ff7ceee559edf9feef5d98e4cf88c874834133530ac392d",
       "body": {
         "html": {
           "lists": 4,
@@ -64353,8 +64371,8 @@
     },
     {
       "local_path": "internet-of-things/bluetooth/user-guides/https-post-and-azure-configuration.md",
-      "md_sha256": "d2642ebafc1d2a3f6d4941ed9f6ac1a27a97808c818fc5c858bc42597d5ed05b",
-      "html_sha256": "bbcd6f1f2c398bab00d01ae66995f9267e97681e88d2bcfc66e9266786750af3",
+      "md_sha256": "e11d2658c161014947ad532fe17ea8423eeedad005b080cca11d35a0be27cfea",
+      "html_sha256": "d49532f5a4d405906eff92fce89b880bf6aba811e6653cbc9eea689de4a73e85",
       "body": {
         "html": {
           "lists": 0,
@@ -64402,8 +64420,8 @@
     },
     {
       "local_path": "internet-of-things/bluetooth/user-guides/ifttt-app-notifications-ble-tag.md",
-      "md_sha256": "cea76434806a7ca5f1fc2dc493d6ceb1401b6500c93cbe842cf3bfa3ab3ea351",
-      "html_sha256": "056570bf9e7e33bbcd35e3a8a56e2fd81f4a8a7f94b2d5bf1c49453ce9b6fa08",
+      "md_sha256": "59acfb3ab3b03074dc4f2556de25c08a60e586f3c8bfca10423f327ccce61d61",
+      "html_sha256": "6cafd94cdb863ce7c0fb29985d871ecb869585aa98ae9879c3644358e6aa760d",
       "body": {
         "html": {
           "lists": 4,
@@ -64461,8 +64479,8 @@
     },
     {
       "local_path": "internet-of-things/bluetooth/user-guides/mqtt-and-azure-configuration.md",
-      "md_sha256": "15e9ab7cb249447878713c60ce8f026d1c1b3616367042543234c22023f55ece",
-      "html_sha256": "783d96555a09bba8df4d55dc3c7f4efeeee46b987c64593a35e21101db853c74",
+      "md_sha256": "dc78bd5ed8a805f2f45925ab55c0bbe9699d676bf62a41e5db4ba1a57c27e0fe",
+      "html_sha256": "2a69b4cc42a61ddc554af90c4e7f330f6d82b5f9c4f662db92596958016b906b",
       "body": {
         "html": {
           "lists": 2,
@@ -64510,8 +64528,8 @@
     },
     {
       "local_path": "internet-of-things/bluetooth/user-guides/mqtt-https-and-aws-configuration.md",
-      "md_sha256": "b64e0488b301e4f1bca05361135e5f9bdb6b2a880dcae405927c175083814f57",
-      "html_sha256": "efb793917c685195ef9eec1a0f35290970eef437f19781880a2c23b52d10d47f",
+      "md_sha256": "45faac87a98ba797cabcfee7e002329c43ea773c4136d7545813fd2a4efd5f46",
+      "html_sha256": "3bcf48c938a62d33d2deb08e8d3c1c78cfcb4736ee23443d6a0a4fa5aa18bbc1",
       "body": {
         "html": {
           "lists": 0,
@@ -64559,8 +64577,8 @@
     },
     {
       "local_path": "internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
-      "md_sha256": "67973204f6a396238d75fd0b889a6e404d809368ca2394f67e95993c39e27147",
-      "html_sha256": "f89cca26eca31c2a479064419f7d42e13725cefb80e0dc46557190863b171a2d",
+      "md_sha256": "30c971dcf3c84b2b8e128aea9a777dbc5dcb07910e5f7aa36c2a6aa3839f1261",
+      "html_sha256": "c972f6f3aa3f67dc3692d75d3b9fd975e8e09d30e3de2b87e7734bf1bf6dd1db",
       "body": {
         "html": {
           "lists": 0,
@@ -64608,8 +64626,8 @@
     },
     {
       "local_path": "internet-of-things/gpio.md",
-      "md_sha256": "b55b4691c096f95b865f03c26c477f447e5922c6073aa09a300a1c291eef301d",
-      "html_sha256": "c53145e3284f8bb0b1fa1f1546b77a667482106a265782a16f59b5c0c871f7c7",
+      "md_sha256": "1666e9b1018916b5f53adc187f90b78be0d5eb4f7bb277a967d9b5b8b92d9c57",
+      "html_sha256": "288ddefac242a167ab8d7cca8ee9280a70019f0ed03ed6eeeb96e7f0efdd8015",
       "body": {
         "html": {
           "lists": 3,
@@ -64618,7 +64636,7 @@
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 10,
+          "code": 16,
           "wideTables": 0
         },
         "md": {
@@ -65059,17 +65077,17 @@
     },
     {
       "local_path": "internet-of-things/modbus.md",
-      "md_sha256": "513176711b5a590e2deab9831c57ef313f69a7383b459f83c75c3856daed9cda",
-      "html_sha256": "146db62f5047a5f8b6ed5c2ad67ed11c52bfb82c585a82e49280595eb04975d5",
+      "md_sha256": "f50d44f24811655967428bfc208855074020ec48a8aef61b5d87866ffd26a5c7",
+      "html_sha256": "faef1939f85fbd104547e0736cd11abe3d6131a420667178ac99c759c7ff823d",
       "body": {
         "html": {
           "lists": 2,
           "listItems": 8,
           "br": 0,
           "details": 0,
-          "tables": 3,
+          "tables": 0,
           "sup": 0,
-          "code": 3,
+          "code": 24,
           "wideTables": 0
         },
         "md": {
@@ -65077,7 +65095,7 @@
           "listItems": 8,
           "br": 0,
           "details": 0,
-          "tables": 3,
+          "tables": 0,
           "sup": 0,
           "code": 0,
           "wideTables": 0
@@ -65092,18 +65110,28 @@
           "code": 0,
           "wideTables": 0
         },
-        "flags": {}
+        "flags": {
+          "tables": [
+            0,
+            3
+          ]
+        }
       },
-      "tables": 3,
-      "mdTables": 3,
-      "htmlTables": 3,
+      "tables": 0,
+      "mdTables": 0,
+      "htmlTables": 0,
       "wide": {
         "md": 0,
         "html": 0,
         "local": 0
       },
       "unaligned": 0,
-      "flags": {},
+      "flags": {
+        "tables": [
+          0,
+          3
+        ]
+      },
       "cache": "upstream/7.26/structure/pages/internet-of-things/modbus.md.json"
     },
     {
@@ -65273,17 +65301,17 @@
     },
     {
       "local_path": "internet-of-things/wiliot.md",
-      "md_sha256": "85ffde22df7aa25437e61118e45fa44130b69a16e214fdbbf93b59763861243e",
-      "html_sha256": "14385e815aa6947922c8b74b4c6d512f0302654832c807f7dfe8ce16c8936056",
+      "md_sha256": "2a661ed5ab472102856fccbc4236764455b22c9248d8a92b163c4809184d1cbe",
+      "html_sha256": "ea85e860d560ff3f3622348f23e6f66d6c1c806c8c40f58e05ccb3b74af64f67",
       "body": {
         "html": {
           "lists": 8,
           "listItems": 15,
           "br": 0,
           "details": 0,
-          "tables": 3,
+          "tables": 1,
           "sup": 0,
-          "code": 12,
+          "code": 23,
           "wideTables": 0
         },
         "md": {
@@ -65291,7 +65319,7 @@
           "listItems": 15,
           "br": 0,
           "details": 0,
-          "tables": 3,
+          "tables": 1,
           "sup": 0,
           "code": 0,
           "wideTables": 0
@@ -65306,18 +65334,28 @@
           "code": 0,
           "wideTables": 0
         },
-        "flags": {}
+        "flags": {
+          "tables": [
+            1,
+            3
+          ]
+        }
       },
-      "tables": 3,
-      "mdTables": 3,
-      "htmlTables": 3,
+      "tables": 1,
+      "mdTables": 1,
+      "htmlTables": 1,
       "wide": {
         "md": 0,
         "html": 0,
         "local": 0
       },
       "unaligned": 0,
-      "flags": {},
+      "flags": {
+        "tables": [
+          1,
+          3
+        ]
+      },
       "cache": "upstream/7.26/structure/pages/internet-of-things/wiliot.md.json"
     },
     {
@@ -65734,8 +65772,8 @@
     },
     {
       "local_path": "management-tools/mac-server.md",
-      "md_sha256": "f7234c67c1b5e3e1a9032b34a2600e95d9a7b82b35193c740112b74a5b2e09c1",
-      "html_sha256": "312ef6d35839be458465b7b03b061114048b112048daa6028c51026dbdb83f03",
+      "md_sha256": "a16da3b09cd63fc14a1040e24ff2cfe7610d2f1dc2358f2ceb8a53ad9ce9ef65",
+      "html_sha256": "1b7439b23f6cf35c45a3ada4e532dd74ed4c6741657e257d499eadd3f87d322b",
       "body": {
         "html": {
           "lists": 1,
@@ -65744,7 +65782,7 @@
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 36,
+          "code": 39,
           "wideTables": 0
         },
         "md": {
@@ -65832,22 +65870,22 @@
     },
     {
       "local_path": "management-tools/quick-set.md",
-      "md_sha256": "01a252afd28701e090f9b1f57a5f20fae2cbf052b516c036cead6b31ea2fe5b6",
-      "html_sha256": "0e1502267f7d79467484d7eac8cf36105c58f9732ab49e74a2033bde542f8843",
+      "md_sha256": "6d548c9dc0e58fd47562c4374b2cc715f7ebaf00d4b8bfca91d4be7ca54e1f0c",
+      "html_sha256": "2dd2f824a6855f76948da64c7ccad532cbabcdff1ad18df4ad9b275cd8a58403",
       "body": {
         "html": {
-          "lists": 8,
-          "listItems": 42,
+          "lists": 9,
+          "listItems": 49,
           "br": 0,
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 4,
+          "code": 10,
           "wideTables": 0
         },
         "md": {
-          "lists": 42,
-          "listItems": 42,
+          "lists": 49,
+          "listItems": 49,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -65865,7 +65903,12 @@
           "code": 0,
           "wideTables": 0
         },
-        "flags": {}
+        "flags": {
+          "listItems": [
+            49,
+            42
+          ]
+        }
       },
       "tables": 0,
       "mdTables": 0,
@@ -65876,7 +65919,12 @@
         "local": 0
       },
       "unaligned": 0,
-      "flags": {},
+      "flags": {
+        "listItems": [
+          49,
+          42
+        ]
+      },
       "cache": "upstream/7.26/structure/pages/management-tools/quick-set.md.json"
     },
     {
@@ -66273,8 +66321,8 @@
     },
     {
       "local_path": "mobile-networking/bg77-modem-at-commands.md",
-      "md_sha256": "21aa61ed803b477db2cf8e5fa1550cf96e97f7fd53c0be050ac768e8c30452bf",
-      "html_sha256": "2011fb0b65705a66d78e2171777f587c936e6cce8c51b89bae70e1b4aa21326a",
+      "md_sha256": "1c677fa067112f7cf3bcf92d29e1c3ac48299617ae6d0d76fcd85cbc74a2367e",
+      "html_sha256": "a50a309e0dc49a6e7cdc0963a7d26480fee401a3c6fbe02a1ffe52f5f921f2fa",
       "body": {
         "html": {
           "lists": 1,
@@ -66322,8 +66370,8 @@
     },
     {
       "local_path": "mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization.md",
-      "md_sha256": "c598d5ffd8ccf91e0ee4bd927d3f2d5bfe4c21f9d290aca6bd53e7702d6e0db5",
-      "html_sha256": "a09dd945e3503b639c48132ae039d489d671d152d56bda8c1d14ccb28ba12022",
+      "md_sha256": "5cfcd01af98e7860a2120636e87a3d8f9d1716984b68c790f6f8afeaef6f870a",
+      "html_sha256": "00a4836b6d4ddbe02850ebed4abdb7c9c9211fbb05b75b488471f2cbaf994ba8",
       "body": {
         "html": {
           "lists": 1,
@@ -66420,17 +66468,17 @@
     },
     {
       "local_path": "mobile-networking/gps.md",
-      "md_sha256": "1d76bb70ea2a0e7da24a1260a49726e2f64caa0516eda705213d8a3affc8298b",
-      "html_sha256": "2f63903df81b7cd614988985ebccd19489dbc67180ecbca98361fc410334af03",
+      "md_sha256": "5b065f01711cb23819cf9bc1b3434848ad97daed1218c76fc8aea26c0cead257",
+      "html_sha256": "b8c307108c226662e65fe234f975c4640d96ae8d836550420df4bd2e690145ed",
       "body": {
         "html": {
           "lists": 0,
           "listItems": 0,
           "br": 0,
           "details": 0,
-          "tables": 2,
+          "tables": 0,
           "sup": 0,
-          "code": 7,
+          "code": 20,
           "wideTables": 0
         },
         "md": {
@@ -66438,7 +66486,7 @@
           "listItems": 0,
           "br": 0,
           "details": 0,
-          "tables": 2,
+          "tables": 0,
           "sup": 0,
           "code": 0,
           "wideTables": 0
@@ -66453,18 +66501,28 @@
           "code": 0,
           "wideTables": 0
         },
-        "flags": {}
+        "flags": {
+          "tables": [
+            0,
+            2
+          ]
+        }
       },
-      "tables": 2,
-      "mdTables": 2,
-      "htmlTables": 2,
+      "tables": 0,
+      "mdTables": 0,
+      "htmlTables": 0,
       "wide": {
         "md": 0,
         "html": 0,
         "local": 0
       },
       "unaligned": 0,
-      "flags": {},
+      "flags": {
+        "tables": [
+          0,
+          2
+        ]
+      },
       "cache": "upstream/7.26/structure/pages/mobile-networking/gps.md.json"
     },
     {
@@ -73678,25 +73736,25 @@
     },
     {
       "local_path": "wireless/w60g.md",
-      "md_sha256": "baef16bcc22bb0e4d75ac016577f8b9e48a95f348d71ee3cea687fcb4b511c1a",
-      "html_sha256": "c8d15cf80bc156b11457beef56c01984147fa11f45c323805ee4e7eb1056cd14",
+      "md_sha256": "cae2b6ac75f0ac382573b36655748b4beaa7d541930efe3f8cdfc80b465998ab",
+      "html_sha256": "7c41c44f9cc8caf080d38186dc993d095a6a8a1d027a6dcbc415843aeccd15fb",
       "body": {
         "html": {
-          "lists": 2,
-          "listItems": 5,
-          "br": 1,
+          "lists": 4,
+          "listItems": 15,
+          "br": 0,
           "details": 0,
-          "tables": 4,
+          "tables": 2,
           "sup": 0,
-          "code": 13,
+          "code": 60,
           "wideTables": 0
         },
         "md": {
-          "lists": 5,
-          "listItems": 5,
+          "lists": 15,
+          "listItems": 15,
           "br": 0,
           "details": 0,
-          "tables": 4,
+          "tables": 2,
           "sup": 0,
           "code": 0,
           "wideTables": 0
@@ -73712,15 +73770,19 @@
           "wideTables": 0
         },
         "flags": {
-          "br": [
-            1,
-            0
+          "listItems": [
+            15,
+            5
+          ],
+          "tables": [
+            2,
+            4
           ]
         }
       },
-      "tables": 4,
-      "mdTables": 4,
-      "htmlTables": 4,
+      "tables": 2,
+      "mdTables": 2,
+      "htmlTables": 2,
       "wide": {
         "md": 0,
         "html": 0,
@@ -73728,9 +73790,13 @@
       },
       "unaligned": 0,
       "flags": {
-        "br": [
-          1,
-          0
+        "listItems": [
+          15,
+          5
+        ],
+        "tables": [
+          2,
+          4
         ]
       },
       "cache": "upstream/7.26/structure/pages/wireless/w60g.md.json"
@@ -73786,22 +73852,22 @@
     },
     {
       "local_path": "wireless/w60g/fail-over-ptmp-cli-example.md",
-      "md_sha256": "af80ad0e6e2678f461faea050546865b540ac63ab5dd12832444ece0bbe9bbb7",
-      "html_sha256": "e38ab9e4782cf05fbe3a097781c2df0279bd5cf01abed080bfa6491807b4a8d5",
+      "md_sha256": "3cfc04a5b59700edfcd83a1415d3d28412a7ce20252e98302b30e2e90a67f3ab",
+      "html_sha256": "5be2fbda134a7e3286cd83a14c583ce1c9afe17d13813ee01425c826d99ec5f4",
       "body": {
         "html": {
-          "lists": 11,
-          "listItems": 17,
-          "br": 2,
+          "lists": 1,
+          "listItems": 2,
+          "br": 0,
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 6,
+          "code": 21,
           "wideTables": 0
         },
         "md": {
-          "lists": 17,
-          "listItems": 17,
+          "lists": 2,
+          "listItems": 2,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -73820,8 +73886,12 @@
           "wideTables": 0
         },
         "flags": {
-          "br": [
+          "listItems": [
             2,
+            17
+          ],
+          "br": [
+            0,
             5
           ]
         }
@@ -73836,8 +73906,12 @@
       },
       "unaligned": 0,
       "flags": {
-        "br": [
+        "listItems": [
           2,
+          17
+        ],
+        "br": [
+          0,
           5
         ]
       },
@@ -73845,22 +73919,22 @@
     },
     {
       "local_path": "wireless/w60g/fail-over-ptp-cli-example.md",
-      "md_sha256": "df3c597d012f9394ad10c3591de4b6e63894eb5743d526b96a93982c6fdf950d",
-      "html_sha256": "4f95926f68207892e70303d906b8247627919d562aa621acf47c330855bccf36",
+      "md_sha256": "2988d2bbd6638682372b97ce49caba782db11c98134625b4fbd19a5c943b7148",
+      "html_sha256": "4e8474a7fcd96197520e7ad9183f62ec6f755c19ef7b6b0e32127bd47354fc1d",
       "body": {
         "html": {
-          "lists": 10,
-          "listItems": 14,
-          "br": 2,
+          "lists": 1,
+          "listItems": 2,
+          "br": 0,
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 6,
+          "code": 22,
           "wideTables": 0
         },
         "md": {
-          "lists": 14,
-          "listItems": 14,
+          "lists": 2,
+          "listItems": 2,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -73879,8 +73953,12 @@
           "wideTables": 0
         },
         "flags": {
-          "br": [
+          "listItems": [
             2,
+            14
+          ],
+          "br": [
+            0,
             3
           ]
         }
@@ -73895,80 +73973,35 @@
       },
       "unaligned": 0,
       "flags": {
-        "br": [
+        "listItems": [
           2,
+          14
+        ],
+        "br": [
+          0,
           3
         ]
       },
       "cache": "upstream/7.26/structure/pages/wireless/w60g/fail-over-ptp-cli-example.md.json"
     },
     {
-      "local_path": "wireless/w60g/fail-over-ptp-gui-example.md",
-      "md_sha256": "258c6be94d125b5cce5c55e388181f0110cdc5730243531a9d88fd1343388368",
-      "html_sha256": "f35f6299ba7cba276f74eddfd5fda3dec6163459713753c68240afd189b245cf",
-      "body": {
-        "html": {
-          "lists": 12,
-          "listItems": 60,
-          "br": 3,
-          "details": 0,
-          "tables": 0,
-          "sup": 0,
-          "code": 6,
-          "wideTables": 0
-        },
-        "md": {
-          "lists": 60,
-          "listItems": 60,
-          "br": 0,
-          "details": 0,
-          "tables": 0,
-          "sup": 0,
-          "code": 0,
-          "wideTables": 0
-        },
-        "local": {
-          "lists": 60,
-          "listItems": 60,
-          "br": 0,
-          "details": 0,
-          "tables": 0,
-          "sup": 0,
-          "code": 0,
-          "wideTables": 0
-        },
-        "flags": {}
-      },
-      "tables": 0,
-      "mdTables": 0,
-      "htmlTables": 0,
-      "wide": {
-        "md": 0,
-        "html": 0,
-        "local": 0
-      },
-      "unaligned": 0,
-      "flags": {},
-      "cache": "upstream/7.26/structure/pages/wireless/w60g/fail-over-ptp-gui-example.md.json"
-    },
-    {
       "local_path": "wireless/w60g/ptp-cli-example.md",
-      "md_sha256": "fe3849f86dc0b3fab2e9c7cc1832aa860ee117d28f5ed0611305b046f65d797a",
-      "html_sha256": "b83de83b6694bad52dc2aab7984d53ef5b33ea13a4a0916d8f5bc64fc1969b90",
+      "md_sha256": "32a0600daf972c1fb8096510099e2ba1a82773405f034295573c607564a0f2d0",
+      "html_sha256": "f1dbaef8fbc9a05d62b35fefa1c09a709cec1e56136bc599006cf646d6aeba39",
       "body": {
         "html": {
-          "lists": 7,
-          "listItems": 9,
+          "lists": 1,
+          "listItems": 2,
           "br": 0,
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 4,
+          "code": 13,
           "wideTables": 0
         },
         "md": {
-          "lists": 9,
-          "listItems": 9,
+          "lists": 2,
+          "listItems": 2,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -73987,6 +74020,10 @@
           "wideTables": 0
         },
         "flags": {
+          "listItems": [
+            2,
+            9
+          ],
           "br": [
             0,
             2
@@ -74003,61 +74040,16 @@
       },
       "unaligned": 0,
       "flags": {
+        "listItems": [
+          2,
+          9
+        ],
         "br": [
           0,
           2
         ]
       },
       "cache": "upstream/7.26/structure/pages/wireless/w60g/ptp-cli-example.md.json"
-    },
-    {
-      "local_path": "wireless/w60g/ptp-gui-example.md",
-      "md_sha256": "2757ac87b2d90549a123b1c1c525ad67f9ac9060c906ffbbb344c305d1a64a71",
-      "html_sha256": "9df9cc27a6a1e54d1fa8444776005b43574a8315c042e1a023ab3a5af1cc429d",
-      "body": {
-        "html": {
-          "lists": 4,
-          "listItems": 20,
-          "br": 0,
-          "details": 0,
-          "tables": 0,
-          "sup": 0,
-          "code": 3,
-          "wideTables": 0
-        },
-        "md": {
-          "lists": 20,
-          "listItems": 20,
-          "br": 0,
-          "details": 0,
-          "tables": 0,
-          "sup": 0,
-          "code": 0,
-          "wideTables": 0
-        },
-        "local": {
-          "lists": 20,
-          "listItems": 20,
-          "br": 0,
-          "details": 0,
-          "tables": 0,
-          "sup": 0,
-          "code": 0,
-          "wideTables": 0
-        },
-        "flags": {}
-      },
-      "tables": 0,
-      "mdTables": 0,
-      "htmlTables": 0,
-      "wide": {
-        "md": 0,
-        "html": 0,
-        "local": 0
-      },
-      "unaligned": 0,
-      "flags": {},
-      "cache": "upstream/7.26/structure/pages/wireless/w60g/ptp-gui-example.md.json"
     },
     {
       "local_path": "wireless/wifi-ac.md",

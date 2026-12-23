@@ -4,7 +4,7 @@ sidebar_position: 6
 title: "MQTT/HTTPS and AWS configuration"
 description: 'Forward MikroTik Bluetooth tag data to Amazon AWS using MQTT over HTTPS, covering AWS account setup, certificates, and broker configuration.'
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/mqtt-https-and-aws-configuration
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 ## Introduction
@@ -164,7 +164,7 @@ Every line that begins with a symbol `#` is instructional and it describes the p
 :local freeMemory [/system resource get free-memory]
 :local usedMemory ([/system resource get total-memory] - $freeMemory)
 :local rosVersion [/system package get value-name=version \
-    [/system package find where name ~ "^routeros"]]
+    [/system package find where name ~ "^routeros"]]
 :local model [/system routerboard get value-name=model]
 :local serialNumber [/system routerboard get value-name=serial-number]
 ## Health is a bit iffy since '/system health' does not have 'find' in ROS6
@@ -172,25 +172,25 @@ Every line that begins with a symbol `#` is instructional and it describes the p
 :local supplyVoltage 0
 :local boardTemp 0
 :foreach entry in=$health do={
-    :if ($entry->"name" = "voltage") do={:set $supplyVoltage ($entry->"value")}
-    :if ($entry->"name" = "board-temperature1") do={:set $boardTemp ($entry->"value")}
+    :if ($entry->"name" = "voltage") do={:set $supplyVoltage ($entry->"value")}
+    :if ($entry->"name" = "board-temperature1") do={:set $boardTemp ($entry->"value")}
 }
 
 ################################## Bluetooth ##################################
 :put ("[*] Gathering Bluetooth info...")
 :global btOldestAdvertisementTimestamp
 :if ([:typeof $btOldestAdvertisementTimestamp] = "nothing") do={
-    # First time this script has been run since booting, need to initialize
-    # persistent variables
-    :set $btOldestAdvertisementTimestamp 0
+    # First time this script has been run since booting, need to initialize
+    # persistent variables
+    :set $btOldestAdvertisementTimestamp 0
 }
 :local btProcessingStart [/system clock get time]
 :local advertisements [/iot bluetooth scanners advertisements print detail \
-    as-value where \
-        epoch > $btOldestAdvertisementTimestamp and \
-        address ~ $addressRegex and \
-        data ~ $advertisingDataRegex and \
-        rssi > $rssiThreshold
+    as-value where \
+        epoch > $btOldestAdvertisementTimestamp and \
+        address ~ $addressRegex and \
+        data ~ $advertisingDataRegex and \
+        rssi > $rssiThreshold
 ]
 :local advJson ""
 :local advCount 0
@@ -198,72 +198,72 @@ Every line that begins with a symbol `#` is instructional and it describes the p
 :local lastAdvTimestamp 0
 ## Remove semicolons from MAC/Bluetooth addresses
 :local minimizeMac do={
-    :local minimized
-    :local lastIdx ([:len $address] - 1)
-    :for idx from=0 to=$lastIdx step=1 do={
-        :local char [:pick $address $idx]
-        :if ($char != ":") do={
-            :set $minimized "$minimized$char"
-        }
-    }
-    :return $minimized
+    :local minimized
+    :local lastIdx ([:len $address] - 1)
+    :for idx from=0 to=$lastIdx step=1 do={
+        :local char [:pick $address $idx]
+        :if ($char != ":") do={
+            :set $minimized "$minimized$char"
+        }
+    }
+    :return $minimized
 }
 
 :foreach adv in=$advertisements do={
-    :local address ($adv->"address")
-    :local ts ($adv->"epoch")
-    :local rssi ($adv->"rssi")
-    :local ad ($adv->"data")
-    :local obj "\
-        {\
-            \"id\":\"$[$minimizeMac address=$address]\",\
-            \"ts\":$ts,\
-            \"rssi\":$rssi,\
-            \"ed\":{\
-                \"ad\":\"$ad\"\
-            }\
-        }"
-    :set $advCount ($advCount + 1)
-    :set $lastAdvTimestamp $ts
-    # Ensure that the last object is not terminated by a comma
-    :set $advJson "$advJson$advSeparator$obj"
-    :if ($advSeparator = "") do={
-        :set $advSeparator ","
-    }
+    :local address ($adv->"address")
+    :local ts ($adv->"epoch")
+    :local rssi ($adv->"rssi")
+    :local ad ($adv->"data")
+    :local obj "\
+        {\
+            \"id\":\"$[$minimizeMac address=$address]\",\
+            \"ts\":$ts,\
+            \"rssi\":$rssi,\
+            \"ed\":{\
+                \"ad\":\"$ad\"\
+            }\
+        }"
+    :set $advCount ($advCount + 1)
+    :set $lastAdvTimestamp $ts
+    # Ensure that the last object is not terminated by a comma
+    :set $advJson "$advJson$advSeparator$obj"
+    :if ($advSeparator = "") do={
+        :set $advSeparator ","
+    }
 }
 
 :if ($advCount > 0) do={
 
-    :set $btOldestAdvertisementTimestamp $lastAdvTimestamp
+    :set $btOldestAdvertisementTimestamp $lastAdvTimestamp
 
 }
 
 :put ("[*] Found $advCount new advertisements \
-    (processing time: $[([/system clock get time] - $btProcessingStart)])")
+    (processing time: $[([/system clock get time] - $btProcessingStart)])")
 
 #################################### MQTT #####################################
 :local message \
-    "{\
-        \"clientId\":\"$[/iot mqtt brokers get value-name=client-id \
-            [/iot mqtt brokers find name=$broker]]\",\
-        \"t\":0,\
-        \"v\":1,\
-        \"OldestAdvertisementTimestamp\":$btOldestAdvertisementTimestamp,\
-        \"locs\":[{\
-            \"id\":\"$[$minimizeMac address=$ifaceMac]\",\
-            \"tags\":[$advJson],\
-            \"ed\":{\
-                \"model\":\"$model\",\
-                \"sn\":\"$serialNumber\",\
-                \"ros\":\"$rosVersion\",\
-                \"cpu\":$cpuLoad,\
-                \"umem\":$usedMemory,\
-                \"fmem\":$freeMemory,\
-                \"psu\":$supplyVoltage,\
-                \"temp\":$boardTemp\
-            }\
-        }]\
-    }"
+    "{\
+        \"clientId\":\"$[/iot mqtt brokers get value-name=client-id \
+            [/iot mqtt brokers find name=$broker]]\",\
+        \"t\":0,\
+        \"v\":1,\
+        \"OldestAdvertisementTimestamp\":$btOldestAdvertisementTimestamp,\
+        \"locs\":[{\
+            \"id\":\"$[$minimizeMac address=$ifaceMac]\",\
+            \"tags\":[$advJson],\
+            \"ed\":{\
+                \"model\":\"$model\",\
+                \"sn\":\"$serialNumber\",\
+                \"ros\":\"$rosVersion\",\
+                \"cpu\":$cpuLoad,\
+                \"umem\":$usedMemory,\
+                \"fmem\":$freeMemory,\
+                \"psu\":$supplyVoltage,\
+                \"temp\":$boardTemp\
+            }\
+        }]\
+    }"
 :log info "$message";
 :put ("[*] Total message size: $[:len $message] bytes")
 :put ("[*] Sending message to MQTT broker...")
@@ -329,7 +329,7 @@ Every line that begins with a symbol `#` is instructional and it describes the p
 :local freeMemory [/system resource get free-memory]
 :local usedMemory ([/system resource get total-memory] - $freeMemory)
 :local rosVersion [/system package get value-name=version \
-    [/system package find where name ~ "^routeros"]]
+    [/system package find where name ~ "^routeros"]]
 :local model [/system routerboard get value-name=model]
 :local serialNumber [/system routerboard get value-name=serial-number]
 ## Health is a bit iffy since '/system health' does not have 'find' in ROS6
@@ -337,25 +337,25 @@ Every line that begins with a symbol `#` is instructional and it describes the p
 :local supplyVoltage 0
 :local boardTemp 0
 :foreach entry in=$health do={
-    :if ($entry->"name" = "voltage") do={:set $supplyVoltage ($entry->"value")}
-    :if ($entry->"name" = "board-temperature1") do={:set $boardTemp ($entry->"value")}
+    :if ($entry->"name" = "voltage") do={:set $supplyVoltage ($entry->"value")}
+    :if ($entry->"name" = "board-temperature1") do={:set $boardTemp ($entry->"value")}
 }
 
 ################################## Bluetooth ##################################
 :put ("[*] Gathering Bluetooth info...")
 :global btOldestAdvertisementTimestamp
 :if ([:typeof $btOldestAdvertisementTimestamp] = "nothing") do={
-    # First time this script has been run since booting, need to initialize
-    # persistent variables
-    :set $btOldestAdvertisementTimestamp 0
+    # First time this script has been run since booting, need to initialize
+    # persistent variables
+    :set $btOldestAdvertisementTimestamp 0
 }
 :local btProcessingStart [/system clock get time]
 :local advertisements [/iot bluetooth scanners advertisements print detail \
-    as-value where \
-        epoch > $btOldestAdvertisementTimestamp and \
-        address ~ $addressRegex and \
-        data ~ $advertisingDataRegex and \
-        rssi > $rssiThreshold
+    as-value where \
+        epoch > $btOldestAdvertisementTimestamp and \
+        address ~ $addressRegex and \
+        data ~ $advertisingDataRegex and \
+        rssi > $rssiThreshold
 ]
 :local advJson ""
 :local advCount 0
@@ -363,70 +363,70 @@ Every line that begins with a symbol `#` is instructional and it describes the p
 :local lastAdvTimestamp 0
 ## Remove semicolons from MAC/Bluetooth addresses
 :local minimizeMac do={
-    :local minimized
-    :local lastIdx ([:len $address] - 1)
-    :for idx from=0 to=$lastIdx step=1 do={
-        :local char [:pick $address $idx]
-        :if ($char != ":") do={
-            :set $minimized "$minimized$char"
-        }
-    }
-    :return $minimized
+    :local minimized
+    :local lastIdx ([:len $address] - 1)
+    :for idx from=0 to=$lastIdx step=1 do={
+        :local char [:pick $address $idx]
+        :if ($char != ":") do={
+            :set $minimized "$minimized$char"
+        }
+    }
+    :return $minimized
 }
 
 :foreach adv in=$advertisements do={
-    :local address ($adv->"address")
-    :local ts ($adv->"epoch")
-    :local rssi ($adv->"rssi")
-    :local ad ($adv->"data")
-    :local obj "\
-        {\
-            \"id\":\"$[$minimizeMac address=$address]\",\
-            \"ts\":$ts,\
-            \"rssi\":$rssi,\
-            \"ed\":{\
-                \"ad\":\"$ad\"\
-            }\
-        }"
-    :set $advCount ($advCount + 1)
-    :set $lastAdvTimestamp $ts
-    # Ensure that the last object is not terminated by a comma
-    :set $advJson "$advJson$advSeparator$obj"
-    :if ($advSeparator = "") do={
-        :set $advSeparator ","
-    }
+    :local address ($adv->"address")
+    :local ts ($adv->"epoch")
+    :local rssi ($adv->"rssi")
+    :local ad ($adv->"data")
+    :local obj "\
+        {\
+            \"id\":\"$[$minimizeMac address=$address]\",\
+            \"ts\":$ts,\
+            \"rssi\":$rssi,\
+            \"ed\":{\
+                \"ad\":\"$ad\"\
+            }\
+        }"
+    :set $advCount ($advCount + 1)
+    :set $lastAdvTimestamp $ts
+    # Ensure that the last object is not terminated by a comma
+    :set $advJson "$advJson$advSeparator$obj"
+    :if ($advSeparator = "") do={
+        :set $advSeparator ","
+    }
 }
 
 :if ($advCount > 0) do={
 
-    :set $btOldestAdvertisementTimestamp $lastAdvTimestamp
+    :set $btOldestAdvertisementTimestamp $lastAdvTimestamp
 
 }
 
 :put ("[*] Found $advCount new advertisements \
-    (processing time: $[([/system clock get time] - $btProcessingStart)])")
+    (processing time: $[([/system clock get time] - $btProcessingStart)])")
 
 #################################### MQTT #####################################
 :local message \
-    "{\
-        \"t\":0,\
-        \"v\":1,\
-        \"OldestAdvertisementTimestamp\":$btOldestAdvertisementTimestamp,\
-        \"locs\":[{\
-            \"id\":\"$[$minimizeMac address=$ifaceMac]\",\
-            \"tags\":[$advJson],\
-            \"ed\":{\
-                \"model\":\"$model\",\
-                \"sn\":\"$serialNumber\",\
-                \"ros\":\"$rosVersion\",\
-                \"cpu\":$cpuLoad,\
-                \"umem\":$usedMemory,\
-                \"fmem\":$freeMemory,\
-                \"psu\":$supplyVoltage,\
-                \"temp\":$boardTemp\
-            }\
-        }]\
-    }"
+    "{\
+        \"t\":0,\
+        \"v\":1,\
+        \"OldestAdvertisementTimestamp\":$btOldestAdvertisementTimestamp,\
+        \"locs\":[{\
+            \"id\":\"$[$minimizeMac address=$ifaceMac]\",\
+            \"tags\":[$advJson],\
+            \"ed\":{\
+                \"model\":\"$model\",\
+                \"sn\":\"$serialNumber\",\
+                \"ros\":\"$rosVersion\",\
+                \"cpu\":$cpuLoad,\
+                \"umem\":$usedMemory,\
+                \"fmem\":$freeMemory,\
+                \"psu\":$supplyVoltage,\
+                \"temp\":$boardTemp\
+            }\
+        }]\
+    }"
 :log info "$message";
 :put ("[*] Total message size: $[:len $message] bytes")
 /tool fetch certificate=f79dda4ec5-certificate.pem.crt.txt_0 http-method=post output=user http-header-field="Content-Type:application/json" http-data=$message url="https://xxxxx.iot.us-east-2.amazonaws.com:8443/topics/my/test/topic"

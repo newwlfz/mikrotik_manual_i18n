@@ -4,8 +4,8 @@
   "local_path": "cli-reference/iot/modbus/transceive.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/modbus/transceive.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/iot/modbus/transceive",
-  "md_sha256": "840e20cdabcbee54ddf54c1c4dae419f5000830093156c42b08551968e21293e",
-  "html_sha256": "159b45351fb0fad9a159d31057784c5668fc95d1614e5a74cf0e5f12806ca681",
+  "md_sha256": "50fde0db8ec962732c299475c8bf196c8588f43b737ffce87c13aec26850fad4",
+  "html_sha256": "9b9c20393be0ad277f2d019970e4db914b5111edd104cb030b4f75cdd17a4f09",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 2,
       "sup": 0,
-      "code": 0,
+      "code": 1,
       "wideTables": 0
     },
     "md": {

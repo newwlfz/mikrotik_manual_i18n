@@ -2,7 +2,7 @@
 title: "TG-BT5-IN"
 slug: /tg-bt5-in
 source: https://manual.mikrotik.com/hardware/tg-bt5-in
-captured_at: '2026-12-21T10:04:38.427Z'
+captured_at: '2026-12-23T17:12:37.001Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/tg-bt5-in-c808773bd63bcc571c9cefe268e5bc79.pdf" target="_blank" rel="noopener">PDF file</a>.

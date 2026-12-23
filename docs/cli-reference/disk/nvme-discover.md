@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/disk/nvme-discover"
 sidebar_position: 8
 title: "nvme-discover"
 source: https://manual.mikrotik.com/docs/cli-reference/disk/nvme-discover
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

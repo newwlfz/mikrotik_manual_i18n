@@ -5,7 +5,7 @@ title: "CLI Reference Version Comparison"
 sidebar_label: 'Version comparison'
 description: 'Compare parameters between two RouterOS CLI reference versions.'
 source: https://manual.mikrotik.com/docs/cli-reference/compare-versions
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 Every RouterOS release brings a new CLI reference: commands and parameters are

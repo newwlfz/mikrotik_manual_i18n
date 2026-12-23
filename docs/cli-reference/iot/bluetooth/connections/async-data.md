@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/iot/bluetooth/connections/async-data"
 title: "async-data"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/async-data
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
@@ -10,6 +10,8 @@ captured_at: '2026-12-21T10:04:37.938Z'
 ## iot/bluetooth/connections/async-data 
 **Package:** iot
 **Type:** Directory
+
+Data received from the characteristics that the router is subscribed to with [`subscribe`](/docs/cli-reference/iot/bluetooth/connections/subscribe). [`clear`](/docs/cli-reference/iot/bluetooth/connections/async-data/clear) empties the list. See [Bluetooth](/docs/internet-of-things).
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="pdev" typ="string"></ArgTableRow>

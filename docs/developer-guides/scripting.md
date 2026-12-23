@@ -6,7 +6,7 @@ tags:
   - 'scripting'
   - 'management'
 source: https://manual.mikrotik.com/docs/developer-guides/scripting
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 RouterOS includes a powerful scripting language for automating maintenance tasks. You create user-defined scripts and bind them to events.
@@ -35,7 +35,7 @@ The end of the command line is represented by the token `;` or *NEWLINE*.
 A command enclosed in `()`, `[]` or `{}` does not require any end-of-command character. The end of the command is determined by the content of the whole script
 
 ```ros
-:if ( true ) do={ :put "lala" }
+:if ( true ) do={ :put "lala" }
 ```
 
 Each command line inside another command line starts and ends with square brackets `[]` [(command concatenation operator)](/docs/developer-guides/scripting#other-operators).
@@ -104,11 +104,11 @@ The following rules apply to using backslash as a line-joining tool:
 Whitespace can be used to separate tokens. Whitespace is necessary between two tokens only if their concatenation could be interpreted as a different token. Example:
 
 ```ros
-{  
+{  
 	:local a true; :local b false;
 # whitespace is not required
 	:put (a&&b);
-# whitespace is required  
+# whitespace is required  
 	:put (a and b);
 }
 
@@ -123,11 +123,11 @@ Example:
 
 ```ros
 #incorrect:
-:for i from = 1 to = 2 do = { :put $i }
+:for i from = 1 to = 2 do = { :put $i }
 
 #correct syntax:
-:for i from=1 to=2 do={ :put $i }
-:for i from= 1 to= 2 do={ :put $i }
+:for i from=1 to=2 do={ :put $i }
+:for i from= 1 to= 2 do={ :put $i }
 
 #incorrect
 /ip route add gateway = 3.3.3.3
@@ -172,12 +172,12 @@ myVar=3
 You can define groups to limit variable access; these are called local scopes. Each local scope is enclosed in curly braces (`{}`).
 
 ```ros
-{  
+{  
     :local a 3;
-    {  
-	:local b 4;  
+    {  
+	:local b 4;  
 	:put ($a+$b);
-    } #line below will show variable b in light red color since it is not defined in this scope  
+    } #line below will show variable b in light red color since it is not defined in this scope  
     :put ($a+$b);
 }
 
@@ -234,7 +234,7 @@ and       or       in
 The following tokens serve as delimiters in the grammar:
 
 ```text
-()  []  {}  :   ;   $   /
+()  []  {}  :   ;   $   /
 
 ```
 
@@ -409,7 +409,7 @@ Using `$[]` and `$()` you can execute expressions and insert the resulting value
 :local b 6;
 :put " 5x6 = $($a * $b)";
 
-:put " We have $[ :len [/ip route find] ] routes";
+:put " We have $[ :len [/ip route find] ] routes";
 ```
 
 ### Other Operators
@@ -675,9 +675,9 @@ More than one parameter can be specified at a time, for example, `/ip route prin
 Example:
 
 ```ros
-{  
-	:local myBool true;  
-	:if ($myBool = false) do={ :put "value is false" } else={ :put "value is true" }
+{  
+	:local myBool true;  
+	:if ($myBool = false) do={ :put "value is false" } else={ :put "value is true" }
 }
 ```
 
@@ -699,7 +699,7 @@ output:
 hello from function
 
 #pass arguments to the function
-:global myFunc do={:put "arg a=$a"; :put "arg '1'=$1"}
+:global myFunc do={:put "arg a=$a"; :put "arg '1'=$1"}
 $myFunc a="this is arg a value" "this is arg1 value"
 
 output:
@@ -739,7 +739,7 @@ For example:
 ```ros
 :global my2 "123"
 
-:global myFunc do={ :global my2; :put $my2; :set my2 "lala"; :put $my2 }
+:global myFunc do={ :global my2; :put $my2; :set my2 "lala"; :put $my2 }
 $myFunc my2=1234
 :put "global value $my2"
 ```
@@ -756,9 +756,9 @@ global value 123
 To call one function from another (a nested function), refer to it by name. Declaring its name inside the calling function, as you would a variable, is optional, but it makes the dependency explicit:
 
 ```ros
-:global funcA do={ :return 5 }
-:global funcB do={  
-	:global funcA;  
+:global funcA do={ :return 5 }
+:global funcB do={  
+	:global funcA;  
 	:return ([$funcA] + 4)
 }
 :put [$funcB]
@@ -776,7 +776,7 @@ The called function must be defined before the calling function runs: earlier in
 RouterOS scripting allows to catch runtime errors, which otherwise would exit script unexpectedly. For example, the `:resolve` command will throw an error and break the script if failed.
 
 ```text
-[admin@MikroTik] > { :put [:resolve www.example.com]; :put "lala";}
+[admin@MikroTik] > { :put [:resolve www.example.com]; :put "lala";}
 failure: dns name does not exist
 
 ```

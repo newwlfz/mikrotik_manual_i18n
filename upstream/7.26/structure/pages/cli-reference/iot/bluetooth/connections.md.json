@@ -4,8 +4,8 @@
   "local_path": "cli-reference/iot/bluetooth/connections.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections",
-  "md_sha256": "4084686ef37fe87cad37b2bef2bb5094e81bec0cd2bc56ae45c4741c9b7e274e",
-  "html_sha256": "c46f0f96eb2ce4c268bf23b8a643cd11bad3ed0d0491f8d79a5e84a878d3304e",
+  "md_sha256": "e66e7206c72fb9c2f9772b710360ecf17c42b8dc2891947522cdc783b1f7144c",
+  "html_sha256": "f2ff30dc17c3339cdc246e3bf3d5bc477b4c4ccad6ea1f067210bdcd066dcae8",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 1,
       "sup": 0,
-      "code": 0,
+      "code": 9,
       "wideTables": 0
     },
     "md": {

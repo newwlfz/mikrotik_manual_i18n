@@ -7,7 +7,7 @@ tags:
   - 'stp'
   - 'arp'
 source: https://manual.mikrotik.com/docs/bridging-and-switching
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 ![Station A on LAN 1 and Station B on LAN 2, joined by a bridge device whose bridge connects MAC 1 and MAC 2 below the IP layer](/img/341670d0f71b9c56.webp)

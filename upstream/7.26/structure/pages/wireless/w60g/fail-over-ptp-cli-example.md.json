@@ -4,22 +4,22 @@
   "local_path": "wireless/w60g/fail-over-ptp-cli-example.md",
   "source_url": "https://manual.mikrotik.com/docs/wireless/w60g/fail-over-ptp-cli-example.md",
   "html_url": "https://manual.mikrotik.com/docs/wireless/w60g/fail-over-ptp-cli-example",
-  "md_sha256": "df3c597d012f9394ad10c3591de4b6e63894eb5743d526b96a93982c6fdf950d",
-  "html_sha256": "4f95926f68207892e70303d906b8247627919d562aa621acf47c330855bccf36",
+  "md_sha256": "2988d2bbd6638682372b97ce49caba782db11c98134625b4fbd19a5c943b7148",
+  "html_sha256": "4e8474a7fcd96197520e7ad9183f62ec6f755c19ef7b6b0e32127bd47354fc1d",
   "body": {
     "html": {
-      "lists": 10,
-      "listItems": 14,
-      "br": 2,
+      "lists": 1,
+      "listItems": 2,
+      "br": 0,
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 6,
+      "code": 22,
       "wideTables": 0
     },
     "md": {
-      "lists": 14,
-      "listItems": 14,
+      "lists": 2,
+      "listItems": 2,
       "br": 0,
       "details": 0,
       "tables": 0,
@@ -38,8 +38,12 @@
       "wideTables": 0
     },
     "flags": {
-      "br": [
+      "listItems": [
         2,
+        14
+      ],
+      "br": [
+        0,
         3
       ]
     }

@@ -2,7 +2,7 @@
 title: "Quick Guide - nRAY series"
 slug: /quick-guide-nray-series
 source: https://manual.mikrotik.com/hardware/quick-guide-nray-series
-captured_at: '2026-12-21T10:04:38.427Z'
+captured_at: '2026-12-23T17:12:37.001Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-nray-series-b2cfec11cb75b81d167a50d252917f3d.pdf" target="_blank" rel="noopener">PDF file</a>.

@@ -2,7 +2,7 @@
 title: "hEX PoE"
 slug: /hex-poe
 source: https://manual.mikrotik.com/hardware/hex-poe
-captured_at: '2026-12-21T10:04:38.427Z'
+captured_at: '2026-12-23T17:12:37.001Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/hex-poe-2f5edcc9b1722016007068f3a6317967.pdf" target="_blank" rel="noopener">PDF file</a>.

@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/l2tp-server"
 title: "l2tp-server"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/l2tp-server
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

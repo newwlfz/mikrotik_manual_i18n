@@ -8,7 +8,7 @@ tags:
   - 'bridge-hardware-offloading'
   - 'management-access'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 The Cloud Router Switch series is highly integrated switches with a high-performance MIPS CPU and feature-rich packet processors. The CRS switches can be designed into various Ethernet applications including unmanaged switch, Layer 2 managed switch, carrier switch, and wireless/wired unified packet processing.
@@ -40,6 +40,7 @@ This table clarifies the main differences between Cloud Router Switch models.
 | **CRS105-5S-FB** | QCA-8511 | 400MHz | - | - | + | 9204 |
 | **CRS106-1C-5S** | QCA-8511 | 400MHz | - | - | + | 9204 |
 | **CRS112-8G-4S** | QCA-8511 | 400MHz | - | - | + | 9204 |
+| **CRS112-8P-4S** | QCA-8511 | 400MHz | - | - | + | 9204 |
 | **CRS210-8G-2S+** | QCA-8519 | 400MHz | - | + | + | 9204 |
 | **CRS212-1G-10S-1S+** | QCA-8519 | 400MHz | - | + | + | 9204 |
 | **CRS226-24G-2S+** | QCA-8519 | 400MHz | - | + | + | 9204 |
@@ -317,28 +318,38 @@ Set VLAN for IP and ARP protocols:
 
 ```ros
 /interface/ethernet/switch/protocol-based-vlan
-add port=ether2 protocol=arp set-customer-vid-for=all new-customer-vid=0
-add port=ether6 protocol=arp set-customer-vid-for=all new-customer-vid=200
-add port=ether2 protocol=ip set-customer-vid-for=all new-customer-vid=0
-add port=ether6 protocol=ip set-customer-vid-for=all new-customer-vid=200
+add ports=ether2 protocol=arp set-customer-vid-for=all \
+    new-customer-vid=0
+add ports=ether6 protocol=arp set-customer-vid-for=all \
+    new-customer-vid=200
+add ports=ether2 protocol=ip set-customer-vid-for=all \
+    new-customer-vid=0
+add ports=ether6 protocol=ip set-customer-vid-for=all \
+    new-customer-vid=200
 ```
 
 Set VLAN for IPX protocol:
 
 ```ros
 /interface/ethernet/switch/protocol-based-vlan
-add port=ether2 protocol=ipx set-customer-vid-for=all new-customer-vid=0
-add port=ether7 protocol=ipx set-customer-vid-for=all new-customer-vid=300
+add ports=ether2 protocol=ipx set-customer-vid-for=all \
+    new-customer-vid=0
+add ports=ether7 protocol=ipx set-customer-vid-for=all \
+    new-customer-vid=300
 ```
 
 Set VLAN for AppleTalk AARP and AppleTalk DDP protocols:
 
 ```ros
 /interface/ethernet/switch/protocol-based-vlan
-add port=ether2 protocol=0x80F3 set-customer-vid-for=all new-customer-vid=0
-add port=ether8 protocol=0x80F3 set-customer-vid-for=all new-customer-vid=400
-add port=ether2 protocol=0x809B set-customer-vid-for=all new-customer-vid=0
-add port=ether8 protocol=0x809B set-customer-vid-for=all new-customer-vid=400
+add ports=ether2 protocol=0x80F3 set-customer-vid-for=all \
+    new-customer-vid=0
+add ports=ether8 protocol=0x80F3 set-customer-vid-for=all \
+    new-customer-vid=400
+add ports=ether2 protocol=0x809B set-customer-vid-for=all \
+    new-customer-vid=0
+add ports=ether8 protocol=0x809B set-customer-vid-for=all \
+    new-customer-vid=400
 ```
 
 ### MAC Based VLAN
@@ -370,9 +381,9 @@ Add MAC-to-VLAN mapping entries in the MAC-based VLAN table:
 
 ```ros
 /interface/ethernet/switch/mac-based-vlan
-add src-mac=A4:12:6D:77:94:43 new-customer-vid=200
-add src-mac=84:37:62:DF:04:20 new-customer-vid=300
-add src-mac=E7:16:34:A1:CD:18 new-customer-vid=400
+add src-mac-address=A4:12:6D:77:94:43 new-customer-vid=200
+add src-mac-address=84:37:62:DF:04:20 new-customer-vid=300
+add src-mac-address=E7:16:34:A1:CD:18 new-customer-vid=400
 ```
 
 Add VLAN200, VLAN300, and VLAN400 tagging on the ether2 port to create it as a VLAN trunk port:
@@ -756,6 +767,7 @@ The Cloud Router Switches use port-level isolation profiles for Private VLAN imp
 add name=bridge1
 /interface/bridge/port
 add bridge=bridge1 interface=ether2 hw=yes
+add bridge=bridge1 interface=ether5 hw=yes
 add bridge=bridge1 interface=ether6 hw=yes
 add bridge=bridge1 interface=ether7 hw=yes
 add bridge=bridge1 interface=ether8 hw=yes
@@ -781,7 +793,7 @@ set ether6 isolation-leakage-profile-override=1
 add port-profile=1 ports=ether2 type=dst
 ```
 
-Configuration to set Community 2 and Community 3 ports is similar:
+Configuration to set Community 0 and Community 1 ports (port profiles 2 and 3) is similar:
 
 ```ros
 /interface/ethernet/switch/port

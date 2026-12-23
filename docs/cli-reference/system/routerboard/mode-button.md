@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/routerboard/mode-button"
 sidebar_position: 1
 title: "mode-button"
 source: https://manual.mikrotik.com/docs/cli-reference/system/routerboard/mode-button
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

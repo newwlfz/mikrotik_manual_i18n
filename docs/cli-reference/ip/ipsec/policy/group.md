@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/ipsec/policy/group"
 sidebar_position: 1
 title: "group"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/ipsec/policy/group
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

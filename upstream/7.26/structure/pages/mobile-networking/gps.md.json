@@ -4,17 +4,17 @@
   "local_path": "mobile-networking/gps.md",
   "source_url": "https://manual.mikrotik.com/docs/mobile-networking/gps.md",
   "html_url": "https://manual.mikrotik.com/docs/mobile-networking/gps",
-  "md_sha256": "1d76bb70ea2a0e7da24a1260a49726e2f64caa0516eda705213d8a3affc8298b",
-  "html_sha256": "2f63903df81b7cd614988985ebccd19489dbc67180ecbca98361fc410334af03",
+  "md_sha256": "5b065f01711cb23819cf9bc1b3434848ad97daed1218c76fc8aea26c0cead257",
+  "html_sha256": "b8c307108c226662e65fe234f975c4640d96ae8d836550420df4bd2e690145ed",
   "body": {
     "html": {
       "lists": 0,
       "listItems": 0,
       "br": 0,
       "details": 0,
-      "tables": 2,
+      "tables": 0,
       "sup": 0,
-      "code": 7,
+      "code": 20,
       "wideTables": 0
     },
     "md": {
@@ -22,7 +22,7 @@
       "listItems": 0,
       "br": 0,
       "details": 0,
-      "tables": 2,
+      "tables": 0,
       "sup": 0,
       "code": 0,
       "wideTables": 0
@@ -37,26 +37,14 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "tables": [
+        0,
+        2
+      ]
+    }
   },
   "kind": "page",
-  "tables": [
-    {
-      "index": 0,
-      "rows": 9,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": []
-    },
-    {
-      "index": 1,
-      "rows": 14,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": []
-    }
-  ],
+  "tables": [],
   "unaligned": []
 }

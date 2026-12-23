@@ -10,7 +10,7 @@ tags:
   - 'radius'
   - 'user-manager'
 source: https://manual.mikrotik.com/docs/wireless/wifi/configuring-enterprise-and-mac-authentication
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 **Packages:** `wifi-qcom`, `wifi-qcom-ac`, `user-manager`

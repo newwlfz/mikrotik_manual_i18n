@@ -4,8 +4,8 @@
   "local_path": "cli-reference/iot/bluetooth/scanners/advertisements.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/scanners/advertisements.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/scanners/advertisements",
-  "md_sha256": "868581687fb3be4bc7b4f969e9db3add96b1e25d04f47d9e4f437e101807e498",
-  "html_sha256": "8112751225b4f88ffc19d7ff3ef84e1a7b4c402e69f3163042fdb002c82291b2",
+  "md_sha256": "8c84a5204ad739c285fe0775edb38157bf67566d345423c7a9bb17acbcc60719",
+  "html_sha256": "0d8f3a4a742d07fe057d6fbf34853374d46e7aa0660e6cd42009911312a14326",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 1,
       "sup": 0,
-      "code": 0,
+      "code": 2,
       "wideTables": 0
     },
     "md": {

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/mpls/ldp/advertise-filter"
 sidebar_position: 2
 title: "advertise-filter"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/ldp/advertise-filter
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

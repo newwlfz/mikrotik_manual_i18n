@@ -2,7 +2,7 @@
 title: "wAP 60G series"
 slug: /wap-60g-series
 source: https://manual.mikrotik.com/hardware/wap-60g-series
-captured_at: '2026-12-21T10:04:38.427Z'
+captured_at: '2026-12-23T17:12:37.001Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/wap-60g-series-9b51ea18dc11beafdef583ebaff01300.pdf" target="_blank" rel="noopener">PDF file</a>.

@@ -8,7 +8,7 @@ tags:
   - 'storage'
   - 'sshfs'
 source: https://manual.mikrotik.com/docs/storage/sshfs
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 SSHFS (SSH Filesystem) mounts a remote folder over SSH as a local disk on the router. It is configured with `/disk/add type=sshfs`, and the remote directory then appears under `/file` like other mounted storage, so files can be browsed and copied locally. SSHFS is part of the base system; the [Storage](/docs/storage) package is not needed. The remote side can be any SSH server with SFTP, including another RouterOS device.

@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/w60g.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/w60g.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/w60g",
-  "md_sha256": "a468c40dbacd8138f4c0b01925411bc867ebfcdae341fad05193ce0eb176507d",
-  "html_sha256": "979c6a2de43e5686fe22902ae4b0422ef0016017bd983443dd70e6b50b56bf66",
+  "md_sha256": "d648c46106a333e09b6e0c3f0774dea76728d7005330d2ca109001930f4aaf96",
+  "html_sha256": "164cf2380beef7ae411b22c6fffd92e3b48e3da3c95ab2d5a11a3eb6c5a9c426",
   "body": {
     "html": {
       "lists": 0,
@@ -18,8 +18,8 @@
       "wideTables": 0
     },
     "md": {
-      "lists": 0,
-      "listItems": 0,
+      "lists": 9,
+      "listItems": 9,
       "br": 0,
       "details": 0,
       "tables": 0,

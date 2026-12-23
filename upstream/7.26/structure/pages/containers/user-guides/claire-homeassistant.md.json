@@ -4,8 +4,8 @@
   "local_path": "containers/user-guides/claire-homeassistant.md",
   "source_url": "https://manual.mikrotik.com/docs/containers/user-guides/claire-homeassistant.md",
   "html_url": "https://manual.mikrotik.com/docs/containers/user-guides/claire-homeassistant",
-  "md_sha256": "133fb5cb3826f0c5c6ecb4e23bd013d61cc2413cb6192c04fdd8903af068e080",
-  "html_sha256": "d39ed5de7ae6226f59adbf641ef43dd2d4c9d957236850555a433d46092b8651",
+  "md_sha256": "d49c4e54054bbcc2a3deb5821d93e566ae3b779c1f68938c98b4d241f36b05c0",
+  "html_sha256": "b63999515da76ee1658118cef40e636621c31cde6cc15b68a30e930c10927209",
   "body": {
     "html": {
       "lists": 7,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 7,
+      "code": 8,
       "wideTables": 0
     },
     "md": {

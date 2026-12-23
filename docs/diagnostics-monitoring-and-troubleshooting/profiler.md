@@ -7,7 +7,7 @@ tags:
   - 'cpu-usage'
   - 'profiler'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/profiler
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 The Profiler tool shows CPU usage for each process running in RouterOS. It helps to identify which process is using most of the CPU resources. See the [video about this feature](https://youtu.be/BkRaW14p8_s).

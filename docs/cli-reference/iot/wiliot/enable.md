@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/iot/wiliot/enable"
 sidebar_position: 4
 title: "enable"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/wiliot/enable
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

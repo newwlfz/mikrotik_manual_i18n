@@ -4,8 +4,8 @@
   "local_path": "cli-reference/iot/wiliot.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/wiliot.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/iot/wiliot",
-  "md_sha256": "e3b6792fc1678c9cc576e261d446f81d635db6b1e7f4dc199696ecc9cd79c830",
-  "html_sha256": "cbb16fd821e9451b91410da8c24c308ddd934f5c19d2afa720ec48ff9675ae4c",
+  "md_sha256": "3edb982821233d970b24afcc79f21015b1a8c8399f0b0609170c799e50f3b932",
+  "html_sha256": "4e4c68a36c354e31cdf02e09d9f3d637ba7f0a87d36748cd30b4d6b47c1f0a97",
   "body": {
     "html": {
       "lists": 0,
@@ -18,8 +18,8 @@
       "wideTables": 0
     },
     "md": {
-      "lists": 0,
-      "listItems": 0,
+      "lists": 2,
+      "listItems": 2,
       "br": 0,
       "details": 0,
       "tables": 0,

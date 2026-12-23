@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/dashboard/show-clients"
 sidebar_position: 2
 title: "show-clients"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/dashboard/show-clients
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/ethernet/switch/qos/port"
 title: "port"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/port
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
@@ -43,7 +43,7 @@ The CPU port (`switch1-cpu`) uses `keep`.
 </ArgTableRow>
 <ArgTableRow arg="cut-through" typ="enum (auto | tagged-only | all | disabled) { auto:0, tagged-only:1, all:2, disabled:3 }" syscap="switch-marvell">Cut-through forwarding mode for packets received on this port</ArgTableRow>
 <ArgTableRow arg="tx-manager" typ="enum" syscap="crs_prestera">QoS Tx Manager for egress traffic on this port. The built-in `offline` Tx Manager reserves the minimum queue buffers, which frees buffers for the other ports; use it only for ports that stay disconnected, and not on the CPU port. Default: `default`.</ArgTableRow>
-<ArgTableRow arg="pfc" typ="enum" syscap="!prestera-ac3">Priority Flow Control profile for ingress traffic on this port.</ArgTableRow>
+<ArgTableRow arg="pfc" typ="enum" syscap="!prestera-ac3">Priority Flow Control profile for ingress traffic on this port. A port assigned a PFC profile (except the builtin `disabled` profile) uses PFC instead of IEEE 802.3x flow control, see [PFC](/docs/bridging-and-switching/quality-of-service#priority-based-flow-control-pfc).</ArgTableRow>
 <ArgTableRow arg="egress-rate-queue0" typ="num" syscap="switch-rate">Egress rate limit for queue 0. PFC receive also uses the rate to calculate the pause time. For a PFC-enabled traffic class without a set rate, the switch uses the link speed.</ArgTableRow>
 <ArgTableRow arg="egress-rate-queue1" typ="num" syscap="switch-rate">Egress rate limit for queue 1. PFC receive also uses the rate to calculate the pause time. For a PFC-enabled traffic class without a set rate, the switch uses the link speed.</ArgTableRow>
 <ArgTableRow arg="egress-rate-queue2" typ="num" syscap="switch-rate">Egress rate limit for queue 2. PFC receive also uses the rate to calculate the pause time. For a PFC-enabled traffic class without a set rate, the switch uses the link speed.</ArgTableRow>

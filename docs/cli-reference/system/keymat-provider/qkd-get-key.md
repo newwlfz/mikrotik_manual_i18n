@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/keymat-provider/qkd-get-key"
 sidebar_position: 2
 title: "qkd-get-key"
 source: https://manual.mikrotik.com/docs/cli-reference/system/keymat-provider/qkd-get-key
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

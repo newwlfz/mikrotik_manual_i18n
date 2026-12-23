@@ -6,7 +6,7 @@ description: 'The RouterOS DHCP server assigns IPv4 addresses and network settin
 tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/network-management/dhcp/server
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 **Sub-menu:** `/ip/dhcp-server`

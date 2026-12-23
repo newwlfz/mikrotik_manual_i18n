@@ -4288,24 +4288,28 @@
         "command": "/interface/w60g"
       },
       {
-        "href": "/docs/cli-reference/interface/bonding/",
-        "command": "/interface/bonding"
+        "href": "/docs/cli-reference/interface/w60g/station/",
+        "command": "/interface/w60g/station"
       },
       {
-        "href": "/docs/cli-reference/tool/mac-telnet/",
-        "command": "/tool/mac-telnet"
+        "href": "/docs/cli-reference/interface/bonding/",
+        "command": "/interface/bonding"
       },
       {
         "href": "/docs/cli-reference/interface/bridge/",
         "command": "/interface/bridge"
       },
       {
+        "href": "/docs/cli-reference/interface/bridge/port/",
+        "command": "/interface/bridge/port"
+      },
+      {
         "href": "/docs/cli-reference/interface/wireless/",
         "command": "/interface/wireless"
       },
       {
-        "href": "/docs/cli-reference/interface/bridge/port/",
-        "command": "/interface/bridge/port"
+        "href": "/docs/cli-reference/tool/mac-telnet/",
+        "command": "/tool/mac-telnet"
       }
     ],
     "wireless/w60g/fail-over-ptp-cli-example": [
@@ -4314,30 +4318,8 @@
         "command": "/interface/w60g"
       },
       {
-        "href": "/docs/cli-reference/interface/bonding/",
-        "command": "/interface/bonding"
-      },
-      {
-        "href": "/docs/cli-reference/tool/mac-telnet/",
-        "command": "/tool/mac-telnet"
-      },
-      {
-        "href": "/docs/cli-reference/interface/bridge/",
-        "command": "/interface/bridge"
-      },
-      {
-        "href": "/docs/cli-reference/interface/wireless/",
-        "command": "/interface/wireless"
-      },
-      {
-        "href": "/docs/cli-reference/system/routerboard/",
-        "command": "/system/routerboard"
-      }
-    ],
-    "wireless/w60g/fail-over-ptp-gui-example": [
-      {
-        "href": "/docs/cli-reference/interface/w60g/",
-        "command": "/interface/w60g"
+        "href": "/docs/cli-reference/interface/w60g/station/",
+        "command": "/interface/w60g/station"
       },
       {
         "href": "/docs/cli-reference/interface/bonding/",
@@ -4346,18 +4328,18 @@
       {
         "href": "/docs/cli-reference/interface/bridge/",
         "command": "/interface/bridge"
-      },
-      {
-        "href": "/docs/cli-reference/interface/wireless/",
-        "command": "/interface/wireless"
-      },
-      {
-        "href": "/docs/cli-reference/interface/wireless/security-profiles/",
-        "command": "/interface/wireless/security-profiles"
       },
       {
         "href": "/docs/cli-reference/interface/bridge/port/",
         "command": "/interface/bridge/port"
+      },
+      {
+        "href": "/docs/cli-reference/interface/wireless/",
+        "command": "/interface/wireless"
+      },
+      {
+        "href": "/docs/cli-reference/tool/mac-telnet/",
+        "command": "/tool/mac-telnet"
       }
     ],
     "wireless/w60g/ptp-cli-example": [
@@ -4366,30 +4348,20 @@
         "command": "/interface/w60g"
       },
       {
-        "href": "/docs/cli-reference/tool/mac-telnet/",
-        "command": "/tool/mac-telnet"
+        "href": "/docs/cli-reference/interface/w60g/station/",
+        "command": "/interface/w60g/station"
       },
       {
         "href": "/docs/cli-reference/interface/bridge/",
         "command": "/interface/bridge"
       },
       {
-        "href": "/docs/cli-reference/interface/wireless/",
-        "command": "/interface/wireless"
-      }
-    ],
-    "wireless/w60g/ptp-gui-example": [
-      {
-        "href": "/docs/cli-reference/interface/w60g/",
-        "command": "/interface/w60g"
+        "href": "/docs/cli-reference/interface/bridge/port/",
+        "command": "/interface/bridge/port"
       },
       {
         "href": "/docs/cli-reference/tool/mac-telnet/",
         "command": "/tool/mac-telnet"
-      },
-      {
-        "href": "/docs/cli-reference/interface/bridge/",
-        "command": "/interface/bridge"
       }
     ],
     "wireless/wifi-ac": [

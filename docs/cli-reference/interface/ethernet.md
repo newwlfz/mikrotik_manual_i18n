@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/ethernet"
 title: "ethernet"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
@@ -32,12 +32,16 @@ Whether the port sends pause frames to the other end to stop its transmission fo
 - `off` (default) - The port does not send pause frames.
 - `on` - The port sends pause frames.
 - `auto` - The same as `on`, except when `auto-negotiation=yes`: then flow control is resolved by taking into account what the other end advertises.
+
+Ignored on a switch port assigned a PFC profile (except the builtin `disabled` profile), see [Priority-based Flow Control (PFC)](/docs/bridging-and-switching/quality-of-service#priority-based-flow-control-pfc).
 </ArgTableRow>
 <ArgTableRow arg="rx-flow-control" typ="enum (off | on | auto) { off:0, on:1, auto:2 }">
 Whether the port processes received pause frames and suspends its transmission when required.
 - `off` (default) - The port ignores pause frames.
 - `on` - The port processes pause frames.
 - `auto` - The same as `on`, except when `auto-negotiation=yes`: then flow control is resolved by taking into account what the other end advertises.
+
+Ignored on a switch port assigned a PFC profile (except the builtin `disabled` profile), see [Priority-based Flow Control (PFC)](/docs/bridging-and-switching/quality-of-service#priority-based-flow-control-pfc).
 </ArgTableRow>
 <ArgTableRow arg="cable-settings" typ="enum (short | standard | default) { short:0, standard:1, default:2 }">Cable length setting. Only for NS DP83815/6 network cards. Default: `default`.</ArgTableRow>
 <ArgTableRow arg="mdix-enable" typ="bool">Whether the automatic MDI/MDI-X crossover cable correction is enabled on the port. It can be changed only on some hardware, for example ether1 on RB500; on other hardware it is fixed to `yes`. Default: `yes`.</ArgTableRow>

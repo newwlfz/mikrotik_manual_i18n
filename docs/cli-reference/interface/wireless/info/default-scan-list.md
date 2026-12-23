@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wireless/info/default-scan-list"
 sidebar_position: 4
 title: "default-scan-list"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/info/default-scan-list
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

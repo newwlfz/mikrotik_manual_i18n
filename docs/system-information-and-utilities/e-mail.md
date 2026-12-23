@@ -8,7 +8,7 @@ tags:
   - 'smtp'
   - 'tls'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/e-mail
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 The router sends email through an SMTP server: the server of your email provider or your own mail server. Scripts and the [scheduler](/docs/system-information-and-utilities/scheduler) use it to send alerts, backups and configuration exports, and the [watchdog](/docs/diagnostics-monitoring-and-troubleshooting/watchdog) uses it to send support output files.

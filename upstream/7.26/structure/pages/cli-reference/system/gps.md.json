@@ -4,8 +4,8 @@
   "local_path": "cli-reference/system/gps.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/system/gps.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/system/gps",
-  "md_sha256": "3b11beaaadd035b162efab2f9b5ad956bb5980fb199482bcc88b95441a279a0e",
-  "html_sha256": "40594196e21df00f173b1dbce80793e1d172be8047f9315ca578f7efd4dfac27",
+  "md_sha256": "be0f1bfdaac7aed4958e247a2ad800afaf8adaf26423138716a8b024bbf24595",
+  "html_sha256": "782930cfc4053ef268b7a1d9d347a6c2f2832c3105812b5700baebc8431a7356",
   "body": {
     "html": {
       "lists": 0,
@@ -18,8 +18,8 @@
       "wideTables": 0
     },
     "md": {
-      "lists": 0,
-      "listItems": 0,
+      "lists": 3,
+      "listItems": 3,
       "br": 0,
       "details": 0,
       "tables": 0,

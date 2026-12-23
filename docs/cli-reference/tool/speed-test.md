@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/speed-test"
 sidebar_position: 23
 title: "speed-test"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/speed-test
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

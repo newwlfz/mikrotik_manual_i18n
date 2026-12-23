@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/eoipv6"
 sidebar_position: 8
 title: "eoipv6"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/eoipv6
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

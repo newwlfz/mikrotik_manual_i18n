@@ -8,7 +8,7 @@ tags:
   - 'firmware-upgrades'
   - 'settings'
 source: https://manual.mikrotik.com/docs/hardware/routerboard
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 On RouterBOARD devices, you can view basic hardware and firmware information from the `/system/routerboard` menu.

@@ -4,8 +4,8 @@
   "local_path": "bridging-and-switching/quality-of-service.md",
   "source_url": "https://manual.mikrotik.com/docs/bridging-and-switching/quality-of-service.md",
   "html_url": "https://manual.mikrotik.com/docs/bridging-and-switching/quality-of-service",
-  "md_sha256": "938596bc61a7a8d1bab7adf2b017167f1748285899918adfa8796c1094116a4e",
-  "html_sha256": "0f44fe7f73ca0cb9a9da679ea2273e46455da03c883fddf1474e839b7830e63f",
+  "md_sha256": "5a4e882f453e87140f3a67ab5998c8317460634e274352c1bba5b4b4673a5d56",
+  "html_sha256": "fc6dfae128955d7b70ff6970184c86dd9721d3e2780673e9858ceab02cee8225",
   "body": {
     "html": {
       "lists": 14,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 4,
       "sup": 4,
-      "code": 140,
+      "code": 145,
       "wideTables": 2
     },
     "md": {
@@ -28,8 +28,8 @@
       "wideTables": 2
     },
     "local": {
-      "lists": 56,
-      "listItems": 56,
+      "lists": 55,
+      "listItems": 55,
       "br": 0,
       "details": 0,
       "tables": 4,
@@ -37,12 +37,7 @@
       "code": 0,
       "wideTables": 2
     },
-    "flags": {
-      "listItems": [
-        55,
-        56
-      ]
-    }
+    "flags": {}
   },
   "kind": "page",
   "tables": [

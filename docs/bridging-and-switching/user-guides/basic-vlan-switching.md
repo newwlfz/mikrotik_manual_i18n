@@ -8,7 +8,7 @@ tags:
   - 'switch-chip'
   - 'bridging'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/basic-vlan-switching
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 Many MikroTik devices have a built-in switch chip that switches VLANs in hardware, at wire speed, when the configuration uses the method that the switch chip supports. The method differs between models. This guide shows, for each type of device, how to configure a basic setup: one trunk port, two access ports, and management access to the device from the trunk port, with the configuration that gives the best performance on that hardware.

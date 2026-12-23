@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/isis/instance"
 sidebar_position: 1
 title: "instance"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/isis/instance
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

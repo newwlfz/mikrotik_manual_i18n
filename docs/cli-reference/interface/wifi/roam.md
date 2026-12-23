@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/roam"
 sidebar_position: 22
 title: "roam"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/roam
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

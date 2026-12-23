@@ -5,7 +5,7 @@ description: 'Start here for wireless on MikroTik RouterOS: find the section for
 tags:
   - 'wireless'
 source: https://manual.mikrotik.com/docs/wireless
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 This section covers Wi-Fi (802.11) and 60 GHz (W60G) wireless in RouterOS: access points and clients for homes and offices, controllers for many access points, and point-to-point and point-to-multipoint links.

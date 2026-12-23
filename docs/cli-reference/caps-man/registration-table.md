@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/caps-man/registration-table"
 sidebar_position: 12
 title: "registration-table"
 source: https://manual.mikrotik.com/docs/cli-reference/caps-man/registration-table
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

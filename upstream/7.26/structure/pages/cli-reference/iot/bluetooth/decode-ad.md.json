@@ -4,8 +4,8 @@
   "local_path": "cli-reference/iot/bluetooth/decode-ad.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/decode-ad.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/decode-ad",
-  "md_sha256": "c7d0ed55297b5c54c1d8a2ef2b858b2338ba94b0880a60f3ba532cde7c5043c0",
-  "html_sha256": "b76ec347942d69b505d726b4f88275e314643acc1dd5402d9118d1da9bdae7de",
+  "md_sha256": "6172ed026e58a197767abd3fbb872cf411f475b9a1ce2514400aad784773158b",
+  "html_sha256": "40c99f0ad878fe80d4ddddac1a2ff67ba20ce2f606d8fef60dd40ef9645ce704",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 2,
       "sup": 0,
-      "code": 0,
+      "code": 1,
       "wideTables": 0
     },
     "md": {

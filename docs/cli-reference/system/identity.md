@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/identity"
 sidebar_position: 12
 title: "identity"
 source: https://manual.mikrotik.com/docs/cli-reference/system/identity
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

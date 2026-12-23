@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/cmr/push-button"
 sidebar_position: 5
 title: "push-button"
 source: https://manual.mikrotik.com/docs/cli-reference/cmr/push-button
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

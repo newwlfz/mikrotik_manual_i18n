@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/app/check-update"
 sidebar_position: 1
 title: "check-update"
 source: https://manual.mikrotik.com/docs/cli-reference/app/check-update
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

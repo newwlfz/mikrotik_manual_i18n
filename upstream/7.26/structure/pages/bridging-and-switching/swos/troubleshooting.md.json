@@ -4,8 +4,8 @@
   "local_path": "bridging-and-switching/swos/troubleshooting.md",
   "source_url": "https://manual.mikrotik.com/docs/bridging-and-switching/swos/troubleshooting.md",
   "html_url": "https://manual.mikrotik.com/docs/bridging-and-switching/swos/troubleshooting",
-  "md_sha256": "2333498db8f6a4d8e77596dff4562bbae0af4e4afdc6e03b654e073361bf2b46",
-  "html_sha256": "42b39e44983183e900724ca88b783b76372f906cad49d6ad9030bcc0db4d4557",
+  "md_sha256": "91fcf232f199d68d675ba93dfbc2cd8d6479ba7e0839ba1159c1431b3839091f",
+  "html_sha256": "ccbd19b145834788f9f8a5292aec35237ce7dd69d4694e012e46e8bba200903a",
   "body": {
     "html": {
       "lists": 3,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 1,
       "sup": 0,
-      "code": 2,
+      "code": 7,
       "wideTables": 0
     },
     "md": {

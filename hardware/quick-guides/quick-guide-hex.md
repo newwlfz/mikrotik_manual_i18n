@@ -2,7 +2,7 @@
 title: "Quick Guide - hEX"
 slug: /quick-guide-hex
 source: https://manual.mikrotik.com/hardware/quick-guide-hex
-captured_at: '2026-12-21T10:04:38.427Z'
+captured_at: '2026-12-23T17:12:37.001Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-hex-cef4bb5c1ca6e26b944426a5eee63018.pdf" target="_blank" rel="noopener">PDF file</a>.

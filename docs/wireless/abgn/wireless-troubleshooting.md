@@ -8,7 +8,7 @@ tags:
   - 'debug-logs'
   - 'station-mode'
 source: https://manual.mikrotik.com/docs/wireless/abgn/wireless-troubleshooting
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 **Package:** `wireless`

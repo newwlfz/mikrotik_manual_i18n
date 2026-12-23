@@ -6,7 +6,7 @@ tags:
   - 'swos'
   - 'switchos'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/swos/crs3
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 ## Summary
@@ -23,7 +23,7 @@ Open a web browser and enter the default management IP address.
 
 ![Swos login css326](/img/6264ffe6828480e0.webp)
 
-* **Default IP Address**: `192.168.88.1`
+* **Default IP Address**: `192.168.88.1`. The default **Address Acquisition** mode is `DHCP with fallback`: when a DHCP server answers, the switch uses the leased address instead.
 * **Default Username**: `admin`
 * **Default Password**: *(blank)*
 
@@ -56,13 +56,16 @@ SwOS features built-in security mechanics to block unauthorized or rogue DHCP se
 
 ### Configuration Security and Maintenance
 
-The lower section handles backups and administrative passwords.
+The lower section handles backups and administrative passwords. Its **Password Change** and **Backup** sections have these buttons:
 
 ![Swos system3 css326](/img/3ba4a76afdcc03bc.webp)
 
-* **Change Password**: Updates the device access keys.
-* **Backup Configuration**: Saves current settings to a local file.
-* **Restore Configuration**: Uploads and applies existing configuration states.
+* **Change Password**: Sets a new login password. The password is at most 15 ASCII characters long.
+* **Save Backup**: Saves current settings to a local `.swb` file. A switch with the default configuration has nothing to save.
+* **Restore Backup**: Uploads and applies the backup file selected in **Backup to Restore**, then reboots the switch.
+* **Reset Configuration**: Resets the settings after a confirmation.
+
+The **Reboot** button is at the bottom of the tab.
 
 ---
 
@@ -72,7 +75,7 @@ The Link tab configures physical link parameters and monitors active connection 
 
 ![Swos link css326](/img/8dec2ad5f0c9b5e2.webp)
 
-* **Link Profiles**: Manage interface states, toggle speed/duplex auto-negotiation, and control flow control pause frames.
+* **Link settings**: Manage interface states and names, toggle speed/duplex auto-negotiation, and control flow control pause frames separately for transmit and receive (**Flow Control Tx/Rx**). SFP ports also have **SFP Rate Select** (`low` or `high`).
 
 ---
 
@@ -126,7 +129,7 @@ Provides loop avoidance architectures and structural redundancy parameters.
 
 ![Swos rstp css326](/img/6e7df850ef26634b.webp)
 
-* Supports configuring custom bridge path costs utilizing classic short or modern long path evaluation structures.
+* Supports setting the bridge priority (as a hexadecimal value) and selecting the **Port Cost Mode**: classic `short` or modern `long` path costs. RSTP is enabled or disabled per port.
 
 ---
 
@@ -171,7 +174,7 @@ Defines broadcast memberships and handling across target trunk ports.
 
 ## Private VLANs
 
-Enforces secure structural port communication profiles across shared infrastructure spaces.
+Enforces secure structural port communication profiles across shared infrastructure spaces. SwOS has no separate tab for private VLANs: the allowed forwarding between ports is set in the **Port Isolation** tab.
 
 ![SwOS Private VLAN](/img/606fbb63c2620b62.webp)
 
@@ -179,7 +182,7 @@ Enforces secure structural port communication profiles across shared infrastruct
 
 ## Hosts Tab
 
-Exposes the active hardware Forwarding Database (FDB) dynamic entries discovered via incoming source addresses.
+Exposes the active hardware Forwarding Database (FDB) dynamic entries discovered via incoming source addresses. The **Static Hosts** table at the top of the tab holds manually added entries with their **Drop** and **Mirror** options.
 
 ![Swos shost css326](/img/24da5f09ba887bf8.webp)
 
@@ -197,7 +200,7 @@ Filters multicast distributions, tracking active group subscriptions to block mu
 
 ## SNMP Tab
 
-Enables monitoring via standard SNMP structures.
+Enables monitoring via standard SNMP structures. The settings are **Enabled**, **Community**, **Contact Info** and **Location**. On the CRS326-24G-2S+, SNMP is enabled by default with the community `public`.
 
 ![Swos snmp2 1](/img/f3b87569bbcad587.webp)
 
@@ -213,7 +216,7 @@ Executes hardware-offloaded filtering rules matching patterns across L2/L3/L4 fr
 
 ## Diagnostics: Stats, Errors, and Histograms
 
-Tracks interface counters, dropped frames, error patterns, and detailed structural link history diagnostics.
+Tracks interface counters in the **Stats** tab, error patterns in the **Errors** tab, and packet counts by frame size (from 64 bytes to 1024 bytes and more) in the **Hist** tab.
 
 ![Swos stat1 css326](/img/bc002e2ae29c54ca.webp)
 ![Swos stat2 css326](/img/a1256a0deac7e870.webp)
@@ -227,6 +230,8 @@ Monitors hardware operating environments, tracking system core temperatures and 
 
 ![SwOS CRS328 health](/img/c32f28c61507fb8f.webp)
 
+Not every device has a Health tab. The CRS326-24G-2S+ shows its temperature in the **Health** section of the System tab.
+
 ---
 
 ## Dual Boot Operation
@@ -239,9 +244,11 @@ Many CRS hardware units support a dual-boot design, allowing toggle operations b
 
 Swapping operating systems toward SwOS using the RouterOS CLI interface utilizes the following system command structure:
 
-```bash
+```ros
 /system routerboard settings set boot-os=swos
 ```
+
+When a CRS device runs SwOS, its System tab has a **Boot RouterOS** button next to **Reboot**.
 
 ## Reset and Reinstall
 
@@ -252,7 +259,7 @@ The CSS326-24G-2S+ and CSS318-16G-2S+IN devices have built-in backup SwOS firmwa
 * Holding Reset button for few seconds while CSS326-24G-2S+ and CSS318-16G-2S+IN is booting resets configuration and loads backup firmware.
 * After loading backup firmware, it is possible to connect to 192.168.88.1 (or leased address from a DHCP server) using web browser and install new SwOS firmware.
 
-The Dual Boot devices can boot RouterOS using a reset button. Power the device while holding the reset button and wait till user LED starts flashing (around 5 seconds). This will reset the RouterOS configuration and the device will now boot into RouterOS. After device is accessible by RouterOS, it is possible to upgrade and reset SwOS configuration. See the article - Configuring SwOS using RouterOS.
+The Dual Boot devices can boot RouterOS using a reset button. Power the device while holding the reset button and wait till user LED starts flashing (around 5 seconds). This will reset the RouterOS configuration and the device will now boot into RouterOS. After device is accessible by RouterOS, it is possible to upgrade and reset SwOS configuration. See [Configuring SwOS using RouterOS](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#configuring-swos-using-routeros).
 
 CRS3xx devices with a serial console have additional options.
 

@@ -8,7 +8,7 @@ tags:
   - 'baud-rate'
   - 'remote-access'
 source: https://manual.mikrotik.com/docs/hardware/ports
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 The `/port` menu lists the router's serial ports: the built-in serial port and the ports of USB serial adapters and modems. The most common use of the serial port is the serial console, which gives access to RouterOS for the initial configuration after installation. By default, `serial0` is used by the serial console.

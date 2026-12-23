@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/dude/ros/health"
 sidebar_position: 3
 title: "health"
 source: https://manual.mikrotik.com/docs/cli-reference/dude/ros/health
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

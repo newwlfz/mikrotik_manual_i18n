@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/mpls/traffic-eng/path"
 sidebar_position: 3
 title: "path"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/traffic-eng/path
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

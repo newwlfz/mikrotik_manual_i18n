@@ -4,17 +4,17 @@
   "local_path": "internet-of-things/wiliot.md",
   "source_url": "https://manual.mikrotik.com/docs/internet-of-things/wiliot.md",
   "html_url": "https://manual.mikrotik.com/docs/internet-of-things/wiliot",
-  "md_sha256": "85ffde22df7aa25437e61118e45fa44130b69a16e214fdbbf93b59763861243e",
-  "html_sha256": "14385e815aa6947922c8b74b4c6d512f0302654832c807f7dfe8ce16c8936056",
+  "md_sha256": "2a661ed5ab472102856fccbc4236764455b22c9248d8a92b163c4809184d1cbe",
+  "html_sha256": "ea85e860d560ff3f3622348f23e6f66d6c1c806c8c40f58e05ccb3b74af64f67",
   "body": {
     "html": {
       "lists": 8,
       "listItems": 15,
       "br": 0,
       "details": 0,
-      "tables": 3,
+      "tables": 1,
       "sup": 0,
-      "code": 12,
+      "code": 23,
       "wideTables": 0
     },
     "md": {
@@ -22,7 +22,7 @@
       "listItems": 15,
       "br": 0,
       "details": 0,
-      "tables": 3,
+      "tables": 1,
       "sup": 0,
       "code": 0,
       "wideTables": 0
@@ -37,35 +37,18 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "tables": [
+        1,
+        3
+      ]
+    }
   },
   "kind": "page",
   "tables": [
     {
       "index": 0,
       "rows": 5,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": []
-    },
-    {
-      "index": 1,
-      "rows": 8,
-      "cols": 2,
-      "official_wide": false,
-      "md_wide": false,
-      "cells": [
-        {
-          "row": 6,
-          "col": 1,
-          "html": "Select a role for the device: <br/><ul><li><strong>gateway</strong>. In this mode, the device establishes MQTT connection with the server and forwards scanner's captured IoT Pixel beacons to it. It also advertises commands to the nearby bridges received from the subscribed topic.</li><li><strong>bridge</strong>. In this mode, the device energizes surrounding IoT Pixels (powering them up).</li></ul><br/><strong>Caution:</strong><code>bridge</code> mode is not implemented yet. <br/>"
-        }
-      ]
-    },
-    {
-      "index": 2,
-      "rows": 6,
       "cols": 2,
       "official_wide": false,
       "md_wide": false,

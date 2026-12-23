@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/log"
 sidebar_position: 20
 title: "log"
 source: https://manual.mikrotik.com/docs/cli-reference/log
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

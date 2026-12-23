@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/ipsec/key/rsa/import"
 sidebar_position: 3
 title: "import"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/ipsec/key/rsa/import
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

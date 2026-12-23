@@ -7,7 +7,7 @@ tags:
   - 'upgrade'
   - 'netinstall'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 These pages explain how to install RouterOS, keep it up to date and recover a device that does not start.

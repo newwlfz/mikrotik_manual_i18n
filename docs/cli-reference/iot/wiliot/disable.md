@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/iot/wiliot/disable"
 sidebar_position: 3
 title: "disable"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/wiliot/disable
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/filter/rule"
 sidebar_position: 7
 title: "rule"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/filter/rule
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

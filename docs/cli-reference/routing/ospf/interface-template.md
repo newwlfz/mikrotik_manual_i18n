@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/ospf/interface-template"
 sidebar_position: 3
 title: "interface-template"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/ospf/interface-template
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

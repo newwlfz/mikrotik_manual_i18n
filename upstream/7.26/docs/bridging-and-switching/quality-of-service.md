@@ -673,6 +673,10 @@ PFC-capable switch chips comply with IEEE 802.1Qbb PFC standard, meaning they ca
 
 In RouterOS, PFC configuration is organized into profiles. Each port can be assigned to a specific PFC profile, which defines the traffic classes to enable PFC on, the pause threshold for sending XOFF frames, the resume threshold for sending XON frames, and whether the assigned ports should transmit and/or receive PFC frames.
 
+A port assigned a PFC profile (except the builtin `disabled` profile) uses PFC instead of IEEE 802.3x flow control, so the `tx-flow-control` and `rx-flow-control` settings of [`/interface/ethernet`](./docs/wired-connections/ethernet.md) do not apply. The `disabled` profile leaves the 802.3x flow control settings in effect.
+
+On switches running the [switch-marvell package](./docs/getting-started/installation-and-upgrade/packages.md#extra-packages), use PFC instead of IEEE 802.3x flow control even when only one traffic class is used and all traffic goes through one queue. Use IEEE 802.3x flow control only as a backward-compatibility option when the device on the other end does not support PFC.
+
 When congestion occurs on an egress port, PFC is triggered on the ingress port. Shared buffers must be used to associate the amount of ingress traffic with the packets waiting in Tx queues. For each PFC-enabled traffic class, set **use-shared-buffers=yes** on the corresponding Tx queue.
 
 :::info

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-21T10:05:12.864Z",
+  "generated_at": "2026-12-23T17:13:24.406Z",
   "base_url": "https://manual.mikrotik.com",
   "index_url": "https://manual.mikrotik.com/changelog/",
   "concurrency": 4,
@@ -17,7 +17,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-12-10.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-12-10",
-      "sha256": "2f0dd9e513a1f859b60bd9487bee8b6f41da787803c84b946dde428930299dd2",
+      "sha256": "69312ec47f581d9a726abbef27281141b35b410598a073c21fdb63d13ebba522",
       "body_sha256": "abfc38d41b2ef5517e6fd20239e6cd29897ec3407b6dc7289729caf2a356c48b",
       "bytes": 1303
     },
@@ -29,7 +29,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-12-09.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-12-09",
-      "sha256": "99f408f6cbed3d7f6e1e130f33b3dde37758ee0387645c39065e20bfc6e16ac6",
+      "sha256": "77d59a9449411f4e32e15a335df5f88f12a26d025eda46f470f70a01731cb6e7",
       "body_sha256": "1e733e7b716453b79edfaa7b806526e8962cf077c56a52491bc69ba8eb281913",
       "bytes": 797
     },
@@ -41,7 +41,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-12-08.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-12-08",
-      "sha256": "774c9e7713a88ec88a8d12e1d5b363783c09bc175513aeba86b560c6620c3d69",
+      "sha256": "dcb2e6bc752f2b7bbe9072af6a44584b5933f99a5d3ecd503144b5cf66781df8",
       "body_sha256": "898a01ae64165015275acf4fc5baf04774c30ca391654bcfe18e275747a9ae04",
       "bytes": 1008
     },
@@ -53,7 +53,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-12-07.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-12-07",
-      "sha256": "92d3de13f57c07641ccc8f91a928dcaf24bf80e3ca97f8dc4302980fa1d68a96",
+      "sha256": "cd3c9511caedf3156fcc01a6c2a9045c1009575b9b3f116d9707f073389ff678",
       "body_sha256": "59a5d5bf8a09143eb23fc9fe157bd430035057b486caa32f9dc0cf6034814efe",
       "bytes": 1048
     },
@@ -65,7 +65,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-12-04.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-12-04",
-      "sha256": "c7cc1acd34459638bee546e33dd190f5c29d10e907a4f13871d35c6cdd1f1705",
+      "sha256": "6a65bc2e26290da833a2e7aaf265b2d4480e622e112f985cb4d0f61544c16ffa",
       "body_sha256": "da1b5d415de8bf6ccd22227049e1c78c2dfb06bc8dbf37ddcb6acba2ab65393e",
       "bytes": 1042
     },
@@ -77,7 +77,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-12-03.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-12-03",
-      "sha256": "5b4c901204f4168b072f4ffd5c47689c5dbfd5ee8efefdcf0f75732d81c35fbb",
+      "sha256": "89761c5508947594de272b617beccb9166996a1cf05c588162fa602b07b0f977",
       "body_sha256": "6d39e4af140e1f12405c33aa08219013884b7f7c5067a409cd5db543497addb5",
       "bytes": 4775
     },
@@ -89,7 +89,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-12-02.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-12-02",
-      "sha256": "851bc08bdf4f744e5fd066e38dcfb656a9be9bac913765ca305a555513308091",
+      "sha256": "69b34c99ace670f0a81f83f4105fad6da0f225c6e96cbed61ebd6babf74f4417",
       "body_sha256": "4ba842770b2937ba5f281d2039d80ad0e7baa3d52b07bd5f57385c3c94598fed",
       "bytes": 4609
     },
@@ -101,7 +101,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-12-01.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-12-01",
-      "sha256": "2e8f135a4a44e278655d5c436d85c0065a7b059e37078cd277079af8f5f5cea4",
+      "sha256": "533709f032e8efa072a4e801e3ab810046d7b06c29710d1d67090dcda583d1bc",
       "body_sha256": "0a97c27c72ea41f8104b15f060725df7f6c012e0e4e4030f6008b73de8cd4429",
       "bytes": 5037
     },
@@ -113,7 +113,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-11-30.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-11-30",
-      "sha256": "f3186ef764a22e896ae090fb8a7d3a1a981fbfd0ceff47a04ea436bdaab3f8c7",
+      "sha256": "321f2b58099c2376238fcb5366e0008f4c606eca6b95f047efa656ef007f218f",
       "body_sha256": "0e761cabc6b413324551a5564c4f18b02fdd01f15e50e4ef620b05ed4327d470",
       "bytes": 3685
     },
@@ -125,7 +125,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-11-29.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-11-29",
-      "sha256": "f8448b68575a69a9db597de1e24e35081b23af9075eae345d39a7d580236c0bc",
+      "sha256": "1459b3653c3177aa9faa171a1c59a353ed298cf9d91041d1c7cedda2ba5b044b",
       "body_sha256": "4e3a8483a67d900d41a71da95042005b93288fdaec871a86c48cbe69f80c3b65",
       "bytes": 1870
     },
@@ -137,7 +137,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-11-28.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-11-28",
-      "sha256": "2e57989aa9061f68ea8c328148778fdb405865b7c87aed430513d754621a28fd",
+      "sha256": "a1d6f0fe10d8e5248949d99b78d213f825e0e30be1ffbf3495e2726a2e687747",
       "body_sha256": "7a0a885de297839be98e79d6bb401df6cbd32b318f2cf0312f455a586fd719c6",
       "bytes": 2584
     },
@@ -149,7 +149,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-11-27.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-11-27",
-      "sha256": "365ed054b9f6186672c35a95fa12076b46ed4a3398bcc4e7212ca5bf247ce157",
+      "sha256": "7e21cf31b1aed42d79e58e873b7af0e7fa989687b2198f653a9ca9faece83206",
       "body_sha256": "5244dbe1d85c2156ca43ce760c963a994b96b09e7fd1862292d8a859880776a6",
       "bytes": 4891
     },
@@ -161,7 +161,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-11-26.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-11-26",
-      "sha256": "2385879cef5ba08c39f244e3eaeac3688da8fd7a757561e4987716132a4d3fdf",
+      "sha256": "7e7334726288216a3dfe05fdd958bcb3454059b26cd6dde81ebaa497c4e42a56",
       "body_sha256": "d16db7a129dee8fbf83c8b511b958b8125b161e8a5216031493b3f9dacbc75b1",
       "bytes": 6303
     },
@@ -173,7 +173,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-11-25.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-11-25",
-      "sha256": "0c334d1b8a588c67b496a9e0337ba204bacfe9c7f72ca182b7d2de822d81a96c",
+      "sha256": "7df72ecf6c6c08d1d2c6800a9f424ee21a8b9a341dd765d6dd050a6cc07aaa63",
       "body_sha256": "a5ee10187f401c9d848866dd05d82d09bca8e860964d5c8fb732a8878983b1c3",
       "bytes": 8615
     },
@@ -185,7 +185,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-11-24.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-11-24",
-      "sha256": "fc138d1d1269d5f3d2e0a399e6fc7d56ff85b6c5cfafa729272deb34273a76a3",
+      "sha256": "3cdf2319acc5edfc57609aed62c304b8fb08469a8c119d26a900480ab3f1d0e0",
       "body_sha256": "34419733c78df1ab5affa6d5f7da9bfdb4e169a2f5560c845ce0824f6c4fede2",
       "bytes": 7634
     },
@@ -197,7 +197,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-11-23.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-11-23",
-      "sha256": "48a27256ab8bdbdc8746fcc942876c6a5f414cfa53c52eea68b137cab734d249",
+      "sha256": "d9b2407b1d1f2fd0d45ab967a3ac5f76eadfe605e56be70e00dcd5d9ffe95c41",
       "body_sha256": "5d9d7da202649c7d82008c13c47a37d7225ca923d7adc765feb1bd20ae7aaf6a",
       "bytes": 9293
     },
@@ -209,7 +209,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-11-21.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-11-21",
-      "sha256": "d0a64ce61c2872dc49c195998f4c8e99fa581a5f52892879a7f49d47b89309bf",
+      "sha256": "12ee3ca61de7588a53c38486614d6523fedd66914ec3d1b22416ce6e86328065",
       "body_sha256": "4dc2da60cf721ada4d479ea922188615c901576c945086c1ff27e9c67802e357",
       "bytes": 1819
     },
@@ -221,7 +221,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-11-20.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-11-20",
-      "sha256": "ebc7c9736bc3cf5cc50a45436a2e1650fc7b1272db74d12d2f28779c520d061b",
+      "sha256": "a0191b422a6f689c6d5f4e614cd645354ea48c04c4d7eaf9a069c18c71baf89a",
       "body_sha256": "f7e65115fb1d6a615cbdac47bec45cc3f724a2dbc99636a3258e2c414a607c22",
       "bytes": 6688
     },
@@ -233,7 +233,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-11-19.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-11-19",
-      "sha256": "ba5f880656e34ef2bf050015bc8a5866d9b1e0a3c535e36e130d36cf86550042",
+      "sha256": "8b4c66ae0c947603b37e2c36a68d34f4203ec7f6a09e57386e37ba84438f4c26",
       "body_sha256": "edf6f054f29e13896b2ee2a332c18b081ba3bad212196fc8ba8cf47c7380a1a3",
       "bytes": 5578
     },
@@ -245,7 +245,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-11-17.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-11-17",
-      "sha256": "3100b9ecf84eb52b8c458a29fb103c2e3c44a1a9237bae2f6d957d0acf01a48f",
+      "sha256": "354725927f127aa6f9c3838257d9d598e4e4dbc0d330a16aeccea237c498acd3",
       "body_sha256": "c3ed41fc897f063c6e1c2cb11bb3aff6c173c457866b6c828bf678b0d4e60760",
       "bytes": 2180
     },
@@ -257,7 +257,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-11-13.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-11-13",
-      "sha256": "05f0f5a057d918096e6299a6feec6814a29f001dcf0316344e15e981ebdd7110",
+      "sha256": "485f8b25c95b89fe217c1883bd356cc73aefb7683a435cb3e9a5f9e3e69e53c6",
       "body_sha256": "262cd4d7c315978530d05f60e4a1879f6e736352e3c2d61cbc0d15de38d4b9a2",
       "bytes": 3154
     },
@@ -269,7 +269,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-11-12.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-11-12",
-      "sha256": "83f557d14ccf53debf3f4bee700079538bdaa734d712f5861b99a2406d6189cb",
+      "sha256": "7db72bd4893780b2fe6eff18c88a0cb118326172a43c4cf51517c95017e88f0f",
       "body_sha256": "6d960a8cbd2a83bd9d6a9e6a6e3c13e612d52828976435ef831d3e383e1a65d3",
       "bytes": 1526
     },
@@ -281,7 +281,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-11-11.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-11-11",
-      "sha256": "75f799cf394312626a0719f9832f0cc1c37b6ae43a90016e21e49e061c57ff13",
+      "sha256": "19b9cb0f930aec8afc4c5402c72d40733219d3792f8dbea49d8c05b936af2756",
       "body_sha256": "eb7b7cc1e6b163b7af02fb8a67763b79a5896469e26a1a14c882f8514a4c3576",
       "bytes": 1398
     },
@@ -293,7 +293,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-11-10.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-11-10",
-      "sha256": "f1a069577bdbec808c0711ff21280b740d95b6ffd7b4b7f1f8c495d360c893f0",
+      "sha256": "767bc43412f9cb9149aebf6a6cc4ea1f3d22aa7c7e1a4d37a09b0814b8182d3f",
       "body_sha256": "d737cc756da6763fbb0b05427c2fa77e3ce050b03968316a7befc748cf9df49d",
       "bytes": 1006
     },
@@ -305,7 +305,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-11-09.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-11-09",
-      "sha256": "1697a9df0a45c4ef984aacf63f9a082edcc5d11a04b9c43fea6c08cb215bc2dd",
+      "sha256": "844a97989c23f6902882ceb1f5ca144e11790a16d0bad2d94940e617b4046623",
       "body_sha256": "5e06863a1c095dfd54e20b6c925dc83b40e2fbfe6a1b4581eeb2f5a55be07c17",
       "bytes": 1392
     },
@@ -317,7 +317,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-11-06.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-11-06",
-      "sha256": "579f7fde2c1d41f2aae5ecf668231ad485394fb53ab50e7e76b1dbf7090db2ac",
+      "sha256": "95ec81c3a88e0bb625209f22335f8408eaeaf51245efc682e67c6a05254b18fc",
       "body_sha256": "4cffd804d9182a329167b0b5f16bbc83737c37703a1f4189c302c48c21106960",
       "bytes": 1604
     },
@@ -329,7 +329,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-11-05.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-11-05",
-      "sha256": "a5b9ab69ecf71ecd6d0162b738b1374c1c3a8c9e3ecdfc941233cb23e7b26ef0",
+      "sha256": "4599f8b802030c7cd3c58b8d7ac0078882b4dd7eeab2654218fb5be6c629f48f",
       "body_sha256": "73d23e729b7a5f2885b7919d383833641a8fb76030c861fa80202401b2971222",
       "bytes": 6046
     },
@@ -341,7 +341,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-11-04.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-11-04",
-      "sha256": "e5db103834962c565c2411af885b1c263b40825a993204a556cb169b739070df",
+      "sha256": "4ebcb3bf3bb837829a413e23970794072163415d783551b634787f2d19079dd5",
       "body_sha256": "c59666392c10d36cd01f0771a8c501cac762763b8902a48973d7b58141ccfc14",
       "bytes": 1044
     },
@@ -353,7 +353,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-11-03.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-11-03",
-      "sha256": "5c8775faa8c0dbe5fba9a288f1f908c6950f4a0b3c3ce4ab2210a5486a805d69",
+      "sha256": "57a14ceac309685e6147260a019ef6dd2e9f019b60b7767f295da9b6f93c59d6",
       "body_sha256": "14f0fd9c2111ecc2a7aab9da0ed2ba98aa59adee9f702a9d450e9d5727f9fae1",
       "bytes": 1842
     },
@@ -365,7 +365,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-11-02.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-11-02",
-      "sha256": "34edfe7a3290be306d062c976226dddba87f39450dfad9d12c439bc444012407",
+      "sha256": "ec744baccd4c41d2cca42d1c0aafc223f7f983d48c199e5436bfd5ca11647b51",
       "body_sha256": "e62abe8e3ded1909674d05ffac59ff9ccf35267134b39fad85e5ac60f577d187",
       "bytes": 2070
     },
@@ -377,7 +377,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-10-30.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-10-30",
-      "sha256": "17db91602245be99632444edb0e6022ae92984a5713baeb8942e43af44c2ffe5",
+      "sha256": "81b8f6048f5ba3d54803caf269b969cdd9e81d2d08e4844f73effd786d3e468f",
       "body_sha256": "50876fea400d26a8bb7206dc7324ae755881ed747252babff95fb8c8aa7106e2",
       "bytes": 6116
     },
@@ -389,7 +389,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-10-29.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-10-29",
-      "sha256": "8a7954f60741d6b99864e2b30d2bf1eb23772379a6672bd619679196b259d729",
+      "sha256": "ec5dd3d56967a07c8a39e3b94d4ee3ac12c53cbc71136686c3e8115ed4cfc731",
       "body_sha256": "4191bb03bcadcb3aa07b6e55887c7230166b9207858782f54ff89c689a5dc32b",
       "bytes": 1203
     },
@@ -401,7 +401,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-10-28.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-10-28",
-      "sha256": "6ce5492dcdf977a8f1f34cf7aab46fd000479b7dcb9ca5cbb972b736bbbd9f79",
+      "sha256": "bc506579b1ac10ed1d17e142f4708ab6af540dfd935cb3b0b8703bb743499a84",
       "body_sha256": "fe645a847c9255e1e8c7e88fd28d8b3da6fdf464c22ebf14ac0ce46cb2164ea6",
       "bytes": 998
     },
@@ -413,7 +413,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-10-27.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-10-27",
-      "sha256": "40d58ec1369f7e1d2e62ec55299e3e49a6e83595ce21cbb6c6bebb4537aa6b82",
+      "sha256": "2d3351de9c8886e1d7ddce3ad15a734d6887f66992995e8225a7b177dc13eefc",
       "body_sha256": "18d200eacf3dbfe5c7ab87a187d3e83175089bed3b973cb3fb8a378e497f8b20",
       "bytes": 4034
     },
@@ -425,7 +425,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-10-23.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-10-23",
-      "sha256": "ead1b32f4a315f31679bd1b350468a0fc521c89d8b9088df1c1f76bb28347f5f",
+      "sha256": "aa0a6d059b0ee70512bbfddef190b93c8081c60b75b6669d2824b8bdaaadcdd7",
       "body_sha256": "d84cba0e72ee1c4620f9cfe63240c30f9836fc6ff0052f66f7ed98b5751cd696",
       "bytes": 1194
     },
@@ -437,7 +437,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-10-22.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-10-22",
-      "sha256": "6ba00662281a1fdbebb168577ab33f48cbd46822d77bd5505d3424218cfcd0e2",
+      "sha256": "0a8a47fe459fc7a351d3e8ee9770de828d06f3fd86bdfb4991027d34061bed36",
       "body_sha256": "a50dae4c4e3a9c01e7055eb65e5e1aff5323dfe81c93e6dc53594ae2ac2c8fbd",
       "bytes": 2463
     },
@@ -449,7 +449,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-10-21.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-10-21",
-      "sha256": "377108d1e2797e8500df0a901b934e2361ba94c2f4bf5a3677d0cb3ee496f020",
+      "sha256": "a062df3a1b1fd99611888dc7184f6e6427d414b61bf984ce1e3faa9324d4c40e",
       "body_sha256": "1ff55406cb0b0174202cf2971459b4ec57e772ce496ad3f0d8c5c04d853474d9",
       "bytes": 1389
     },
@@ -461,7 +461,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-10-20.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-10-20",
-      "sha256": "9f67b193d122ad5c42b27c5d1f7e9c5c8b1408f1ae178feb5d08f5607945c9cc",
+      "sha256": "94d178bde97ca1209ae95867fd69ce9da6002ee8f5d8ed156adae7b4fd7de2a8",
       "body_sha256": "3ec3e76b8928fd9b59e4ebec29ef792b9ecd1d92d6f5c6b7915ce69b60239714",
       "bytes": 2438
     },
@@ -473,7 +473,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-10-19.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-10-19",
-      "sha256": "43b118246261ef43b08dc2eb5eb49f9bfb858d2c92dd7afa65959abdd340316f",
+      "sha256": "717824bc7ea52f27c89c8ab7d9050f3af06f310415d70cb83cd255dc1b1b748a",
       "body_sha256": "647a291538d04432146cc34c70866f1ebbbaa7d53d0389c545de49a4de95385e",
       "bytes": 2200
     },
@@ -485,7 +485,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-10-16.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-10-16",
-      "sha256": "33d001e4835da44353c5c0ba16cfbd8f9d24b402a39f47b8238b6b838dc56281",
+      "sha256": "8f58fdb38cc645154385e89e6582b8b7326e8fe1f9483f3cebeec019ef02069f",
       "body_sha256": "f75d34eb9d186f378316f4936ba33f131313645e89ccd5c1e1e4beddab79ee02",
       "bytes": 10668
     },
@@ -497,7 +497,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-10-15.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-10-15",
-      "sha256": "f04c540fa5edc24e6b92b564914727e1c570ff2b9898c0d26cc3b4b3cb85ccfa",
+      "sha256": "96763009d4b02e18d40a1c1bb11477e1d80feda13b175ae9a9641d7ab36e5386",
       "body_sha256": "5fcd3cc3fb56041d198e1ee24dd0969fb2cfc5b51a47f2d929fc14138dd699f0",
       "bytes": 3523
     },
@@ -509,7 +509,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-10-14.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-10-14",
-      "sha256": "6d22bdd6fe5f5a04107d9f9114de0cfc9520ce903717dcdf2b3e2efd218281b4",
+      "sha256": "19d3ba2295aa24912bb99d7b1922effdc54b6e7d4ab3e944792f5c140f0704ee",
       "body_sha256": "b0dd752cdf03fa67cd6fcae82d5a3ac68bce0e7aa58151d8a6c2173b8fec3c58",
       "bytes": 1480
     },
@@ -521,7 +521,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-10-13.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-10-13",
-      "sha256": "e2842c2dea9db0eb288f77af83a572598b8bedb529922d1b6ccacb3d3405d120",
+      "sha256": "ddeb95d2c0965d9d36ba913da98f98f59e535e053b397ea9faa83c2aeaf94886",
       "body_sha256": "cf5539380fea11d0af42e7760a33bf8e08cf0d5d8082be41aff3b77dd1aceff2",
       "bytes": 2628
     },
@@ -533,7 +533,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-10-12.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-10-12",
-      "sha256": "707580b7fafe1e440330d40410f6a1f074e7c16dd8580346527bb3a5ce984de4",
+      "sha256": "b3c84439b530037e9843030680aeaf482cc5379e7b5411976e2163e219576885",
       "body_sha256": "d8820c83a178fa9e9dc8f81620faf8d04e57a5b5062a493ba9c2d8fc40b7861c",
       "bytes": 929
     },
@@ -545,7 +545,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-10-09.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-10-09",
-      "sha256": "c219937e416a065dd26211cfb755fc4b534c51150135029b06c2fc58e1e71956",
+      "sha256": "6b3c602bf25d5f2be0268ad4bc7d258a214fd4f8c1178658299e419c2567dd9c",
       "body_sha256": "d56d6ac390f0be9f6008537bfc469876365e1b6c008cb172843de7ffb4c05d4c",
       "bytes": 5519
     },
@@ -557,7 +557,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-10-08.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-10-08",
-      "sha256": "e7a5d822167deb5ac1a8a055b8359a0c3fb9357dced29a8f980077dcd6c8c1ae",
+      "sha256": "6bf2859757d56b2fa878148ea3692e82085205085860c0fb8a44eeb7da69708e",
       "body_sha256": "b5fb87cc405a0b300b451f750f5cb7c4a9ce4c5de879248d1edbc19db1423713",
       "bytes": 2481
     },
@@ -569,7 +569,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-10-07.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-10-07",
-      "sha256": "baf9abcdda6a07acf1b63e64a4663fc29688bfe2c04ba9bfab224b15be1d8b86",
+      "sha256": "3c1871eb4bdfd3ead49cc83f30e7b11d5eefb517032e9fad8a099df329e82b5d",
       "body_sha256": "2c6f64de22c499a8f9d62e042db813927d5cc3453b9fcebbb010ab59857b1011",
       "bytes": 2423
     },
@@ -581,7 +581,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-10-06.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-10-06",
-      "sha256": "cea6bb13193913c2307022eb3886c5090698915078a34ff933aff266f40fd234",
+      "sha256": "aa3cef40908843c0c7a0a8639abb1b156cf7a5a615f1271a02c549920e757c45",
       "body_sha256": "16e8ec45bf58c1246c4e1840499545a73baf23120c3596a2f4fbd0181840b0eb",
       "bytes": 9507
     },
@@ -593,7 +593,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-10-05.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-10-05",
-      "sha256": "a1ef57659aace10e67f37fade991a2e06074947721ff56c345a36a212136c3dd",
+      "sha256": "b35cd01099b62b86cf63dee5e88024bfc15510df3918f167b3e292a2d0c4ba50",
       "body_sha256": "bb08c48d726364a98ffd5a4c5a022d5c0145fb300fa5af5e1f82ec309fcc822b",
       "bytes": 5903
     },
@@ -605,7 +605,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-10-02.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-10-02",
-      "sha256": "3b1159a51002777637c22ae2442ecc30364ca388351fc3e03af67201e01c9b12",
+      "sha256": "1b31cd5c92c990605a6c3e635b8df351251f8622d45daadb1b40fa071c882b1c",
       "body_sha256": "3e351001d88468e9978062898757d75a85644f41dd6ef4236a83345c6459ee07",
       "bytes": 7248
     },
@@ -617,7 +617,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-10-01.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-10-01",
-      "sha256": "c64e49c063a87e5dada1b70cbe21467c163b98c4a6326476d7eab922dc34593d",
+      "sha256": "207dd468bd603c67c5a8b05f72842ceeecb77a9d6c1e246b828c20ca27703107",
       "body_sha256": "0a4410d2e980e8e64607209a355df74b7155bef03097528ee4c10f2e72c1b9ba",
       "bytes": 9380
     },
@@ -629,7 +629,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-09-30.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-09-30",
-      "sha256": "92c1fac4466e1d0c4b6096c0adf5d5011970f72afbae1adaac7298dc510713b9",
+      "sha256": "a0546d89f5d788401b24523e42cf200155d960a369f92b6ec80db8c74d9fd724",
       "body_sha256": "a1d52963c48ec639b9bebdc7b77cbeee58ee65004a696b2d62c1297adde576bd",
       "bytes": 10326
     },
@@ -641,7 +641,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-09-29.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-09-29",
-      "sha256": "edc0712b576cc85f7d69bb6f1d2e3a2c8e5a7c08fe6ad1530eba18a483321c4b",
+      "sha256": "9d42040875be6f7bd84208227464c6efd5cfa7f66684bebe5541c0edd5831716",
       "body_sha256": "02ddfb2a94b43b8e7033bd89eaa15083f602cb0192c6e93039c3d3642eec0a21",
       "bytes": 6576
     },
@@ -653,7 +653,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-09-28.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-09-28",
-      "sha256": "e33988ccfcbb136cc92444b6a8e76e25cbeb9a926ffa54773452e8d2c62b1246",
+      "sha256": "b9e0b32ada1a3fc5d1a7e8eba9577d195d61e15bbb2ebb173dca8c6969d9cd21",
       "body_sha256": "427db5abfdb6c17119a989bce47be3d576dbd8c33e5b5fdef4dd4f180084e2b2",
       "bytes": 5708
     },
@@ -665,7 +665,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-09-25.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-09-25",
-      "sha256": "991bd682728f6c7d79711292c397a26d72d9b3ebb27988444d8395ee8c79a5cd",
+      "sha256": "60776afbb301c9bfca346a3226f5e332a5f7aceca7ed9547defe9a682cf78d82",
       "body_sha256": "c9c94ec6fbb309d81111e454711239d43673b516cd723977fdede1bc633faa90",
       "bytes": 8422
     },
@@ -677,7 +677,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-09-24.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-09-24",
-      "sha256": "1c84c2f951b9f0cba9c2f3d701c3447dedbff9d9a6ea79d56bd815c977a0f7cc",
+      "sha256": "f401c0cc5bb3a1e0fc5408f0780e1d61879360730a753651f770266feed6c3c9",
       "body_sha256": "01616acfd88cbb1e1c167da075b5c9aeb17e30be1d9f63508499aaaf789af025",
       "bytes": 11156
     },
@@ -689,7 +689,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-09-23.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-09-23",
-      "sha256": "3906ccb4462aabfebcb83092f0ef8e0730d59d8be88d01a4f2518dd36c7b2dc8",
+      "sha256": "0c5603409b04b0f733dc005ce22930ffb322bf0a06422d05fc5b85faa66ce43e",
       "body_sha256": "6b1b5ed9b030e6aa80342af204adbed8e378ebdef397937e28fd080fdb9f0f35",
       "bytes": 6249
     },
@@ -701,7 +701,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-09-22.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-09-22",
-      "sha256": "7c06ed6714db56350cd6be8c2744f6aae5a2afa371d11af167a52a97788b4f52",
+      "sha256": "d8771048444a72196528cdef55f6dede2aaf7d46180832845912490548d6a362",
       "body_sha256": "297bbe917579198da77934dbb8950678c558ebf88897e37e1e9351e8b0dcf6a3",
       "bytes": 1224
     },
@@ -713,7 +713,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-09-21.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-09-21",
-      "sha256": "f1fb5873fdda3c74841015b9d747a81c941c142e01de38cafb53a023e635975d",
+      "sha256": "ecbb6b92adceba5fb549364fe0e14eae8200163efa4589969c48508c729ac1ad",
       "body_sha256": "bcb1cbc9fc26f00f9a5064dda5bf64eedd822daf8233139c17b96bcabbbac037",
       "bytes": 527
     },
@@ -725,7 +725,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-09-17.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-09-17",
-      "sha256": "8c29f00f9d3820b4752099565c0e8a5c667748a010ba713e4caab848905127ea",
+      "sha256": "94c07f70d3a924ce7561a75eb2e3341f02ba7238e1a56c9fd6f84d1a08718439",
       "body_sha256": "f3cc24901253571ca18af4fff48f11bed716a73bd5542268ef6e6007a683ab6a",
       "bytes": 996
     },
@@ -737,7 +737,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-09-16.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-09-16",
-      "sha256": "84ae87cdf23471714a9b1f7061a2a055b30b2215326a1ecd86ed4285d5e2af2a",
+      "sha256": "50ed09fecd77cba2ad8dec2a7c500c174c58b4d8a1d6f69638601fd0ebbe12e1",
       "body_sha256": "c6e7ebd1e6481a16f0cc652c7bd84b5a2d87e0545cb7e84c14abae0b28efc787",
       "bytes": 639
     },
@@ -749,7 +749,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-09-15.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-09-15",
-      "sha256": "a383eb14a3a24265abf2a2ba28b7dbb29550d48facf53de194d807c35f4e3a98",
+      "sha256": "8e536fd01db3cf8b1c27ade76480b4fe21da1e3130d239ba90fe6725f533fb97",
       "body_sha256": "4045e2851195b9f1963fe48ec50c7d457c9ec60e1b0e340bac3bc39537225d27",
       "bytes": 1029
     },
@@ -761,7 +761,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-09-10.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-09-10",
-      "sha256": "5f26ad6b1c0dd0c6a03fbe50f29aca88837f8a6e8ab181b9b10c81517d9e7639",
+      "sha256": "bf9175cc5e1d5218787781d10b7a54b362972d8ffb27cbbf2548c2129b619eb7",
       "body_sha256": "bd1aff2004fd2e2af3fc6f04e83bc89bc48806f94a190e7a5f59b1fc6b95bf69",
       "bytes": 653
     },
@@ -773,7 +773,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-09-09.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-09-09",
-      "sha256": "92ee6eb11972272833b422c5131c65bbad12b9c168fad4286aa4eef7ade17e88",
+      "sha256": "debede5b8bf6a99ece24d1ac03f3a2f3606b417f43d09c57a1142510f8698572",
       "body_sha256": "6b661267c6f00abcac7ed0540cf016a18b3b831089fe08441914546b4bf7396d",
       "bytes": 1069
     },
@@ -785,7 +785,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-09-08.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-09-08",
-      "sha256": "179a479c8c17be1772a6d3669e84dc8bed89252a74756d3342271ac20835ec7a",
+      "sha256": "d67318d02cecf62f16048c6fe369117f5593d856100216dae97cd8fcfaf66246",
       "body_sha256": "89b96133da1a4caa84e2167f7e0bc50ba9b8d275e42b7fe221eb96dabf50fef4",
       "bytes": 923
     },
@@ -797,7 +797,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-09-07.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-09-07",
-      "sha256": "0c5c2a5e3aaf75fc6642aaaf82dc2465130310afd48bdd353152141fc7e9e5d5",
+      "sha256": "23ef0e0132920a5e8df8725eb114b149ca2514c3cae26860e54623616f0aba2a",
       "body_sha256": "28b79f07e350a04cc8c6f04a1bb39baa9ae7da541bfb4b6bc79ea80ec5e507bc",
       "bytes": 783
     },
@@ -809,7 +809,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-09-03.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-09-03",
-      "sha256": "b01e5b40877f2f3f0fe8154ab1a19c5274ba29fa3f261cd6ae81e01c2de1671d",
+      "sha256": "e967176c351f1045fa1c0895e9521363400cac45a15f386081285a2ccfccaceb",
       "body_sha256": "5c337e39031d11162ac9ee339e63cbbf5deac964e521755dd8b9013501608885",
       "bytes": 1012
     },
@@ -821,7 +821,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-09-02.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-09-02",
-      "sha256": "926b0cd2d47af924db03ac839748bf07d87e625741b78f270f2c6a666a3c7883",
+      "sha256": "6b7c38a99284bcb56375c72950534530cc6b701437033c93be4923bec0127a0c",
       "body_sha256": "2796edfc641bf103a85c56224f99829111c830c194ebfbde74d8c3a60267a779",
       "bytes": 715
     },
@@ -833,7 +833,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-09-01.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-09-01",
-      "sha256": "26f23a5769be4fe65981d51a5c85daa813b1adb32347a6a01d11757a96527091",
+      "sha256": "7f6aea8161d77a6a6401aa688fffa36e43f4d525d1d45edabc5234ee4aca58b5",
       "body_sha256": "640a6ca418e6519151c97ac76af67a8f5a33de4e8adf544ad4031f285980c890",
       "bytes": 1874
     },
@@ -845,7 +845,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-08-31.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-08-31",
-      "sha256": "9a6ccfa0a1c3ebccf9fe4c16dfb2bdb15964ac24394f87ae2ab0065907e7611e",
+      "sha256": "98507173a46b0e7bace4d82f3cc5ed336bae2d395a91dfc6ab290f1556fb87bf",
       "body_sha256": "7d2bc156203fe3bf7df7fe9487fbc0be4645b8cc1f2da8a314247798f477237f",
       "bytes": 512
     },
@@ -857,7 +857,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-08-28.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-08-28",
-      "sha256": "4f229f9c2da7ece1d55c5bd74e789b6317834bd34f93394addecd965420229b3",
+      "sha256": "849737fa5f514c1d675a5455380909fb45af29b1ac7179e09406b370a378240a",
       "body_sha256": "4046d326722d1bbdd5dd0649e73e637c24bf3556b1b9994ec20282815b3753f4",
       "bytes": 1061
     },
@@ -869,7 +869,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-08-26.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-08-26",
-      "sha256": "d4b3158cf2a60f206ed72b9845565883c5ac5db29b56061e03eb50ef1be378de",
+      "sha256": "300979d9e87f49a5ad8ac22a7da8471b1ce8680750f15aa133dec4ad36773413",
       "body_sha256": "6083ca723c8018e6ccfac365f334dad93267919eef0556703f9ae604b35e05f2",
       "bytes": 540
     },
@@ -881,7 +881,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-08-25.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-08-25",
-      "sha256": "9c11da2f1dde59138d8e45e899bbda65c637c342300bbce3e23c8e1b4a826fde",
+      "sha256": "279c70a27362d6fd24847fec63cf23bacd632f7addd73f1d4907b040d9543655",
       "body_sha256": "d3f1a6191b4ff8beddfc7c1458110eb8bb118522b7e7ca84b3df374defc6cec2",
       "bytes": 2224
     },
@@ -893,7 +893,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-08-24.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-08-24",
-      "sha256": "b4259335e96dcc7c4f9d5ee27580e7edf291ec8a6da6088c1c6d7b3defa99b9b",
+      "sha256": "b7f5f3539efb6997ef37057bbce55f9cf7bea213391ddbac3862e77191d35f7d",
       "body_sha256": "3c2bb712046bd3d45c70d532b4288fbce3dba03ed22b681786810e86b9cded7f",
       "bytes": 1386
     },
@@ -905,7 +905,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-08-21.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-08-21",
-      "sha256": "f275e0e0628d914671077670fc96f25abbcd1f5aaf43c0d4ef700895df028ad6",
+      "sha256": "e57f54a2f1aa5310636987dc9fb631f4476928e7d0a943bd5aa1a3b0b5b40a3b",
       "body_sha256": "9045c7774d66e54ff874dc4879b25afd75b8f7796ed10927ccdb2d8f5247e01a",
       "bytes": 573
     },
@@ -917,7 +917,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-08-20.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-08-20",
-      "sha256": "8f75e3564fe0f039a55c53d25037a309df4cc82deea25232f48da17e7c8f70cc",
+      "sha256": "3e4ca38fe14b43f29fe4a2ba46ea948528f76c8622d469b660127aa77913c752",
       "body_sha256": "b62a74a6095ca37739158ed0b222fad9311c56a44161341d79fda4473ac6aa2d",
       "bytes": 1129
     },
@@ -929,7 +929,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-08-19.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-08-19",
-      "sha256": "dbef287beca67a3db424b8104f3ccf4d6b8032a9a91712cb80cbe59a4bf78a77",
+      "sha256": "e3117fc1b60acb1818b93d7a459eb6f5f88a41efe41bbbb3ec4c5d7774efb295",
       "body_sha256": "b342cf82f89ff741d2691d1ab25e39d3750ad58021a0f594cabaea7859aba82c",
       "bytes": 1121
     },
@@ -941,7 +941,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-08-18.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-08-18",
-      "sha256": "9f6472497309462fc7b2ac13091884cd04f41919048770289f04d9f4a8dcaf06",
+      "sha256": "e9a3c309edc15ebfb7ddb8abdc866496f846d3100cc7f5d35583e85d960f911a",
       "body_sha256": "cae62d290c6609b0d2e9f28ff8c3b99501e63283c66450e3420fb9dee77a8e24",
       "bytes": 895
     },
@@ -953,7 +953,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-08-17.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-08-17",
-      "sha256": "6b0681565ca8d07442f53ac9f7f68b655bcfe0ae14c79e7faa1a272d94d988a1",
+      "sha256": "2182d98f428fa4eb6b627626e2bdde6094a65fbae76b127f5b548d46e11626a3",
       "body_sha256": "ae942386b54824c4ce9cab9dd53556ef9bb5a0baba17cc760ee48d970d51e8a6",
       "bytes": 779
     },
@@ -965,7 +965,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-08-14.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-08-14",
-      "sha256": "6b15bf00953e92bec3adf260c62007fc21979443447faf67a6e992e929558235",
+      "sha256": "e9c920c952b80e60d5a0f8f4f993963e73e69b1ef5e4721450859dbcc9821196",
       "body_sha256": "cfe86d351f008ed9337a2a214270c186743135d537a8658186b73d1a955228e3",
       "bytes": 525
     },
@@ -977,7 +977,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-08-13.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-08-13",
-      "sha256": "7dfbca0d85718a5e52c6d78422535d92c8c362d9e99729374c871f08ab099ea6",
+      "sha256": "aef6b217cda12c586709be0693709b5ca4ef7dec5d5e1c99d192054495ee3cb2",
       "body_sha256": "9bb5ae27f039ebb239b0f97a6af902d52b0a2d875dc91927db7324e6da9a53f8",
       "bytes": 513
     },
@@ -989,7 +989,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-08-12.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-08-12",
-      "sha256": "37433f433e48a34d5afc93c138169908465224f521b3ad9f6aa7f556237c7b2b",
+      "sha256": "802972157cc37d893e589034ee7b494d049ec88e3250df26af91f36aaba2b63d",
       "body_sha256": "d179e7395dc4dadc0bf4b04e43c87d46732f054912a64eb9c668569deab1a193",
       "bytes": 520
     },
@@ -1001,7 +1001,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-08-11.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-08-11",
-      "sha256": "9667a3e7c2d845a12f618fb01cd3961fe1bbe970ffa81628259ebe87f73f82df",
+      "sha256": "3dd200d111f5f346b31ff27cfbaa6fdeb771359ee598d5afc7017a7744f7f585",
       "body_sha256": "1812a8b4c9ed029c211290b83033f0c380f0ace34e87d3f2035f7c3a409023e5",
       "bytes": 2202
     },
@@ -1013,7 +1013,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-08-10.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-08-10",
-      "sha256": "a482e642f328ac85cb139777cbcf6f630f7d92650e3a17cbc8ca33c02717840e",
+      "sha256": "6c5f50dfa1deb77e19e6c7623ca2599ada2c6a9caf095b2d11bdda506969040e",
       "body_sha256": "3381019895f05b78847aaf03b25c1397eb5c7f39e2501f380f1f2b229b297318",
       "bytes": 1096
     },
@@ -1025,7 +1025,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-08-07.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-08-07",
-      "sha256": "b88c854835be6b67c797aaba117367b28212960429bb6265c9815258f5b17776",
+      "sha256": "b396f8bae79e8ca21241666dd849cac186c3c306042a7a25b7b9c920240e3424",
       "body_sha256": "6b4549f192b1f5a4055de02e530b00ec316b189b6e86fa18b301ed3b9559d44a",
       "bytes": 943
     },
@@ -1037,7 +1037,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-08-06.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-08-06",
-      "sha256": "d4f8ea741b3f063046a8d19bf9283add03d57f15c49c995b3c9cb3d7a088f29b",
+      "sha256": "8d997c46b8cda6e917333ff97842b9d715f90890a728dae9ce80dfe2b10091d6",
       "body_sha256": "13d61a3570ff6e8766ab1c6b7ec0c2d82cb618a5cdd07c3be186af9408e24ecc",
       "bytes": 1115
     },
@@ -1049,7 +1049,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-08-05.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-08-05",
-      "sha256": "7d7412c82d976a2d9d23dbb5b781d937ad66b16f36acaf3bc73a0434ad52aef4",
+      "sha256": "ba7e2618d6eb9d5d0a3896972e36975b4d23ea2aee11ab3835794fdd7120f4c6",
       "body_sha256": "4181dbece5a386990569f731ff551dca79aa3537d6428f851c9cb9289443be00",
       "bytes": 558
     },
@@ -1061,7 +1061,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-08-04.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-08-04",
-      "sha256": "f50fc951a779be320e22a4216dcd7fd77ae6e778f8b2d9f29f432d517cc511ae",
+      "sha256": "bc30b32b5d943cd5007e970421bc2a742e1307fb348539a6c43070d498f883d9",
       "body_sha256": "3d21b3a562bc491ac38998ab8d7860c5fbd8fd96ffab97d28db7ed5e1cf6d65b",
       "bytes": 730
     },
@@ -1073,7 +1073,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-07-31.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-07-31",
-      "sha256": "8ec0c6c73885d0241481e1c0e6f7280604332ea8d1bb936e51ab062e712e624f",
+      "sha256": "566f2f92e868e6e8a82241b94d2ec98387235ff0c52644f6324ccfa088784188",
       "body_sha256": "e446257bc55fb4253f30205939423fa8b45270b0763afb056477bdd8e5476eef",
       "bytes": 496
     },
@@ -1085,7 +1085,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-07-30.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-07-30",
-      "sha256": "e12d170b95cc4413a6a2f9ed67f4be719bf30b00153eb872ca10edb182e56e89",
+      "sha256": "ac959f64b3b538f8bb8abe9f132e668ac554af6b67e2a7d722644be9b9edc19b",
       "body_sha256": "61d441445767b2692f828e14074a2242d3bf356ef81320ccc113a9646c4d229b",
       "bytes": 1060
     },
@@ -1097,7 +1097,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-07-29.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-07-29",
-      "sha256": "71986c824c6e345ba8459fe03c5091d340cad239dda0e63f7a2973bed85e3bc4",
+      "sha256": "75bd12a73f301acd7fce0c6d6108f1702637a399b419df22315255c8951b9f57",
       "body_sha256": "ad86ce2540b08caeb5d81d878125868c0e04f5b5ea60e8472c97e8ef95b1e616",
       "bytes": 532
     },
@@ -1109,7 +1109,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-07-28.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-07-28",
-      "sha256": "3f0aafb311ca598f50ff3233df4e4ff3c1b334fc00b27d421724a18852c1fe37",
+      "sha256": "a51a18fdf9194e179a572ce6b639cb3e6d97c57b148bfb2de0aa514b64e5612b",
       "body_sha256": "6ec8e30497b4902568eaad742c59aaee90bd7d81d75c3066d87b15c6ea80fb75",
       "bytes": 556
     },
@@ -1121,7 +1121,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-07-27.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-07-27",
-      "sha256": "8fb7712b44513228613a35a786480bf7cb22dea82611183f71f6febbbb449473",
+      "sha256": "d333d6c9857f4ac7c6dab7fafe7c58ae86335025e61a31ec8c295a17c810df52",
       "body_sha256": "bbeb447e3d9c831a21fe9ec9b3d26fd263b97128571ea8579a58c708b63f2923",
       "bytes": 606
     },
@@ -1133,7 +1133,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-07-24.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-07-24",
-      "sha256": "4ec56c06ec1ff22cfb5e7d4bdbc2a86df9b064b635ee5a146816798313124009",
+      "sha256": "057a2e294cbdc3e09f99ff8fae6015a8e67c0bffe81f5c651d7970df08dcf7de",
       "body_sha256": "fce5f28a180ea4f010b06fe140dcc086b5dd3fb99e0300f77a86725ee188b68b",
       "bytes": 473
     },
@@ -1145,7 +1145,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-07-23.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-07-23",
-      "sha256": "618c7b2ef98e86fcf64303119a0dd81ca9064d6e96a6c3d3d2b9655a0d44274d",
+      "sha256": "79ae7da25076537a40078245ee6bac189285b474ace3e61f501430cbf41ee2f8",
       "body_sha256": "4256247b649107ca6d0e371af107125e459c37e215e20748d43f37942bdc842c",
       "bytes": 504
     },
@@ -1157,7 +1157,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-07-22.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-07-22",
-      "sha256": "e5a9a796046adf8f3fefdfbdf85a1fcb454a19c529b2666ec5ab76c174318d9d",
+      "sha256": "c07ad7f09329dae96d1ab90b9fa0672fb3ba703cbc64d6060f27e35d27e0d636",
       "body_sha256": "74f77e5306451cc0ab1ec045372a9b854f926d9a8ec108e06d09cf2bf8bb6fe6",
       "bytes": 654
     },
@@ -1169,7 +1169,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-07-21.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-07-21",
-      "sha256": "e57e3b14137780b88c597b000f20fa13b2ba9e4d6d01553fad30b1440d69dc41",
+      "sha256": "4353d763ba290b11233ad928e20c7bc47393cd0765ad2be391d5dfb58be24a4e",
       "body_sha256": "27bb96fbdf7b42af29feaf1775a1269a99c9e1921cc93fb25493cb30fe360fbf",
       "bytes": 1513
     },
@@ -1181,7 +1181,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-07-20.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-07-20",
-      "sha256": "599b23ebe1a6c7f9d4c87f2d3ef7bf148b7e827e732b9ddccaca8e30f9117913",
+      "sha256": "0942ac305eff3b3e4353ebb106cc35e557a9998d30f99c89d4f8501b7f83216d",
       "body_sha256": "7829e290bbead6f60ad4a94c7a3dedbf544223ea4cc5327ba58f1430398ecbec",
       "bytes": 1819
     },
@@ -1193,7 +1193,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-07-17.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-07-17",
-      "sha256": "55c83af75f63849d1eedce7ef3218b9ff115e64025e5484e4e2a32bed4ae02a7",
+      "sha256": "d7a26aa8aa85829bbaf2ae2f927ad2d104f338dda7495300481128f1668eb610",
       "body_sha256": "ef4af91c292d877b50643d612f6bf4845cc0abbd5f88a8273bb6d46e7fe70938",
       "bytes": 1647
     },
@@ -1205,7 +1205,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-07-16.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-07-16",
-      "sha256": "c27443bfbd6b833323b690d29461454f6cd1c95c015a2ac1298d7b9959bd1cc9",
+      "sha256": "8e3fde35704cf7d8d9553eb29622d06146cfe7698bb622dd2f6061915f5c65ef",
       "body_sha256": "f69ee56f110f772392d370ea249d8886a8b917b188a554f2791861868c554920",
       "bytes": 2663
     },
@@ -1217,7 +1217,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-07-14.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-07-14",
-      "sha256": "0d9901e6fcb1500a5575270ad56a5fd394821e26e3bae4242e6c740ea415500e",
+      "sha256": "f0f5533dcc8d08433f74a735aaed0b8f744ab09802c3435de0f213675c209a52",
       "body_sha256": "86fd9ded27ca93b76db36b5158c14bc36b1f806739cd3c19972b21ab5c5ef63a",
       "bytes": 1490
     },
@@ -1229,7 +1229,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-07-13.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-07-13",
-      "sha256": "6704db65b249ad752c09ae2e14acb4b4fd9057b816cbc5ca710235b661a6c4d5",
+      "sha256": "93b27fb1b829f9ff23dcc1833a2e6dea3373571ba2d3d43fb1442291295c9090",
       "body_sha256": "4ec2d94f6ef761205075c1cda30fcb1606c4ea3b3de5e6b0267e3416f84a6748",
       "bytes": 586
     },
@@ -1241,7 +1241,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-07-10.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-07-10",
-      "sha256": "fca485a7a9cf85c95dc8c8f8180853172ca794368f8170077261703f21fab75d",
+      "sha256": "7eb93a36bbfbf59f6d2996f3a50c22338eb8d61622066ba14cbc6335930d2062",
       "body_sha256": "bfebe6185b520e6e86881aa2d62cfd2e7542d7b18d32974bc7d5d7b650f650b8",
       "bytes": 932
     },
@@ -1253,7 +1253,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-07-09.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-07-09",
-      "sha256": "a98fc3f27eeb740da29ef4ca3f181f6dc68a0a3c8fa0c429cee49cccac4b1d10",
+      "sha256": "9ae48696670848f6346789b4d5460b7f078a57aacaa5082253d8ef3475999e3d",
       "body_sha256": "d7c44ebdeea32d228b9c28896043e05be2f6bcbc82dd8ec2a4d11ca73976baf3",
       "bytes": 991
     },
@@ -1265,7 +1265,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-07-08.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-07-08",
-      "sha256": "6ee01c5e6b8fb2f405b1377ef8dbaad4ab3a96e99aab166cf698790be85987fa",
+      "sha256": "e29e34a4e4181ac888e4844627164584207bbb4e479c82ea7638e6fad02edbc2",
       "body_sha256": "30325e14f3bd41e2d615ec0a2dec9149745ca545c7506dcd73d0b315f68c7c2b",
       "bytes": 1402
     },
@@ -1277,7 +1277,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-07-07.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-07-07",
-      "sha256": "c405689cd79f34672bd3f13124c11305074a90c1eca6b2de6bc8975af91e1b5f",
+      "sha256": "076ffc1933b11e3b3a5c3cc4cb9a295baa85917a45110f7ccf73cf33afa38d60",
       "body_sha256": "923f87790ebcd755fdc633d8c8b49a3e5a50c4d5d5157bf8949cd4440debbaa6",
       "bytes": 2175
     },
@@ -1289,7 +1289,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-07-06.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-07-06",
-      "sha256": "9d094ccf710d22a43cea6f8bc3a0f2eb8ac05297f2d9b8b525cb27f975cea02e",
+      "sha256": "7a7f26348b147284a4d6264e87253827a52c1f20e08f30d7f911d3613b6d2de6",
       "body_sha256": "a026c7795fc29a67b3e56c171b57d626da9fbf8c9715badfcd065ee96a5a0045",
       "bytes": 1550
     },
@@ -1301,7 +1301,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-07-03.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-07-03",
-      "sha256": "1844fc33c089bf18856695de7863445c80493230a981696b436ec98eda838a55",
+      "sha256": "552a240ba86c5346d38a8e01f9c154e7bd3c6d530870234f19040d99661091dc",
       "body_sha256": "1b78cf60002bcef12bedf552769c612253b9ea1d33ebe83d976a33c9c828e111",
       "bytes": 786
     },
@@ -1313,7 +1313,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-07-02.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-07-02",
-      "sha256": "a205e76fefbe09e4fca45728c07756e67c71e7ce90fa2738af4556dbcc696e2f",
+      "sha256": "1cec7faeae4e33baaa839b47f28a60bc39fb4c58896ba97fcaa65fe59f82a857",
       "body_sha256": "2142c0b35bdc01f1274c01b922d9ccd04ec4083a0ced61d57942d7b803849cc8",
       "bytes": 1433
     },
@@ -1325,7 +1325,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-07-01.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-07-01",
-      "sha256": "762800adf9f2fd5f7bf2919eb88d9744367041b7664660ae01f2859f8a840e7a",
+      "sha256": "127a8c3890876c346afca6aa40901080d9707a28c589fec84b7707a2a25ae307",
       "body_sha256": "ea532d42578e658282cc1cc2939483c5377a52c94741b2a8fffad80257f844c1",
       "bytes": 1713
     },
@@ -1337,7 +1337,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-06-30.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-06-30",
-      "sha256": "b6db7bbd962b5d73bf52a4706f8ceb1f453b805f81c2ae00f77213b6984c69f0",
+      "sha256": "6255aac3b1f36871bb3c9da2cc7203ad1ae29144da425e4e4910a043289f9edc",
       "body_sha256": "cbde9fa37f2bd5fff1853baabee36839f0dbc2322e51736f6bd5d2c1739da23c",
       "bytes": 789
     },
@@ -1349,7 +1349,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-06-29.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-06-29",
-      "sha256": "842e058525fb62772a8f095719ee6c8d8bc03e95c5c822a377937badd60b4ce3",
+      "sha256": "30f3d32a28094f1ddc10a9b6d857f7acbfa4e8bcd17bb4dc52d8c399df4bbfa9",
       "body_sha256": "e2639d5c4f537c5c55a04ed3f867e9fd62fe29afc265fcfe8b35e76d9fee5d61",
       "bytes": 772
     },
@@ -1361,7 +1361,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-06-26.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-06-26",
-      "sha256": "e9b87550f83d3cecaab178c3201ae6317f93c33e1687729e21cf4fbbab86517a",
+      "sha256": "f6d73920ee39eaf43fea288a51d17f4eedd3249a50b00948c9c8d870ff5c34eb",
       "body_sha256": "1bc9a6a4e4cff688c33dd27bce0a31e3db5348c04ce17be4b52c25d73dbba2bc",
       "bytes": 981
     },
@@ -1373,7 +1373,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-06-19.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-06-19",
-      "sha256": "104e27c9a658fab53f9bc8831118db3a9976d03232e3055a4b2a8d5b80abfcdc",
+      "sha256": "ae6869c60fa7a953724fabad1eabe235b82ae3b7d28320a64736f0e3a3a1ba13",
       "body_sha256": "f59c914f39f0da2f19e29d966d885a6ba1d958fc1e6b2ed1c61bbd6e84297c6b",
       "bytes": 1646
     },
@@ -1385,7 +1385,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-06-18.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-06-18",
-      "sha256": "d91ef4effe85e4e56e1278759541c96c4fcf4297f29d8843b6f1c402347731ca",
+      "sha256": "8524dc5aa5aa2cb67e7fa9439da90476479d3ca6f7160c41db98413e228d4bcf",
       "body_sha256": "840ae53e74d7974320510664ac5535219e27bb13fda9830f46fb9287fd3700f8",
       "bytes": 1918
     },
@@ -1397,7 +1397,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-06-17.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-06-17",
-      "sha256": "2495282d831925e5c2c8af3a1be800fd2006b0e56a3a660857be44825a63b0f3",
+      "sha256": "04ceda9e64a1f569fad70d42e37a58a79333ca4d8182a86f2560fc908db0d29b",
       "body_sha256": "7d7998c581ae5f980fe3a97a06f1391a819d09ae870f19b8119730704c11b617",
       "bytes": 1468
     },
@@ -1409,7 +1409,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-06-16.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-06-16",
-      "sha256": "7768a6a8ece3d1312151ca7a5e44fab42a7e79474fff1b8a6fef6a67dececd1e",
+      "sha256": "60c3c4af2930dfc30e124eca18519ec5a560ef0b966ca2debcb7724134748b59",
       "body_sha256": "3bc3b5ad64bb04b77083b166f8ce97f332046b204ba85197d8f4204a961ae334",
       "bytes": 5908
     },
@@ -1421,7 +1421,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-06-15.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-06-15",
-      "sha256": "58971251a1cf1699c7566c891d6b810e979d75cd577e8c5266cd824b172e57d7",
+      "sha256": "a74be088450b899b550a2b7346fec8094f18390003a30f30e48e5ce1f82a6c79",
       "body_sha256": "a274a1d5fdd1e9cea3f869dbc77e216f3281df3bf16f4686bb39e501455f8413",
       "bytes": 3567
     },
@@ -1433,7 +1433,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-06-12.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-06-12",
-      "sha256": "cbce59a9b5e4cc61940eb3a5de22f9dec447b69a97da7c601a61504ba63bf7ff",
+      "sha256": "54b640c8cd69e9300b33e218b585a9cfc1f92dba985abf6b1de99f25aee821d2",
       "body_sha256": "cc9925988592a3766ce73487eeddb1539c3a8118b0e387800e96f2b2ad8ee1d5",
       "bytes": 1017
     },
@@ -1445,7 +1445,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-06-11.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-06-11",
-      "sha256": "796de698851e87d8b576512af7e5678fae5b9495bd9cff32b1efe0314ee3cbfd",
+      "sha256": "96edcaeb602a382f73380ac73580f8584cf78cd97c811c8bb80f9c3272fc78ef",
       "body_sha256": "7b5448a2d8ec040644f55560af206e47dc1a69d6e83220c7e439f85f6850b3eb",
       "bytes": 1355
     },
@@ -1457,7 +1457,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-06-10.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-06-10",
-      "sha256": "3cf22e72add56f38df507980b0caef1a8917fb14d8a07765437112ddba0c9327",
+      "sha256": "424038c61c03885a24c4119d9daad15877ba0c3a6b176b756d9feda5608aa334",
       "body_sha256": "0b8023f3b64e9d35bff84f62a14b01ccd93e111241bf373da9384a94ddc73284",
       "bytes": 4976
     },
@@ -1469,7 +1469,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-06-09.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-06-09",
-      "sha256": "f0af7b68e8a1bc199162d654a86238f78e6fd42c57884af17b082ec4c35c4c4c",
+      "sha256": "dbbb69a49800df253b1995e5c32d69556ab7f9b94fe5ba7c42507f52deda3bf1",
       "body_sha256": "c664ff7e2a99d7b4eed528b3aa576780a772fd8f050a0f874c0cfa223ccde04b",
       "bytes": 2161
     },
@@ -1481,7 +1481,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-06-08.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-06-08",
-      "sha256": "574064aa48fb5fe5451d0bc4da87cacf9751103f4673858755ddc648075a665a",
+      "sha256": "46a120f5f610a64ca0fa695f207e91413a556ee3f676674caed1c0fba8902dfc",
       "body_sha256": "cca632896463ede1a7f3f1387abee79c53c3e1d5d41b02a849c97474442935f9",
       "bytes": 4399
     },
@@ -1493,7 +1493,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-06-05.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-06-05",
-      "sha256": "1400107e1c3436d4b5a8f2ee87f369a72bca9d2a4e96d4227de018e7aa1ee5c3",
+      "sha256": "b935a593812b108dc36260de04a83054ea2bba32f21c4ed99035794820096efd",
       "body_sha256": "1c7a0eb791fbf5315cb59f6ebf39e5d4220e85a7732bcbaeb98bbecf30ccc57a",
       "bytes": 4336
     },
@@ -1505,7 +1505,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-06-04.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-06-04",
-      "sha256": "0407956470d524d01b897e3a56844930499d15ea9fcbb7c210bc5d9abf7793ba",
+      "sha256": "2913891a63ac7f0a576291c7ec268eb7f1c1d88261e4752adf4266bc68c71af0",
       "body_sha256": "6c313bbbf5f38cdf86362bf552aea9f8023e1e0532f444a410da289aa0122547",
       "bytes": 1587
     },
@@ -1517,7 +1517,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-06-03.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-06-03",
-      "sha256": "44213a402945a00f8f11b267804f3d557361f5f66a2262f9c2f822199c253e3c",
+      "sha256": "e7b774f009775b295041185aa3d26836ee81e5ed804ee3972c3c29f5b5b0f0db",
       "body_sha256": "be1055a48b063eb3e17deb87ed75b5545e2bfde809dc6724b77e26168730078e",
       "bytes": 1445
     },
@@ -1529,7 +1529,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-06-02.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-06-02",
-      "sha256": "c531cef9cc9eca4a4bbd22b0cf897da845af88888114621f101b79f931e60904",
+      "sha256": "bd012db11ab9460380fdd876ccb47789478d462dc97274353dc50c83cfd0fbc6",
       "body_sha256": "252c28d6115a44478aca750d1f1c98c787444a67e8440c9f40f4d867b95a5bc5",
       "bytes": 870
     },
@@ -1541,7 +1541,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-06-01.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-06-01",
-      "sha256": "6d5ea3e4acd24447003b2d8d7acd49d675712382b1ab8b07e95f8414bc61c3d0",
+      "sha256": "ffad05ebc29e8c76611e2dd73631b1e3ad710056c39910620d644e6b67f7d656",
       "body_sha256": "22762e44c37fdc22b6b4f2b1ddd097e5748920cbe0041a8080be183a75c18321",
       "bytes": 1441
     },
@@ -1553,7 +1553,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-05-29.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-05-29",
-      "sha256": "a3fdc22caa5dffebbc688cbf7ccf40610ef7fb1cb91871d7918eba33adcdb1a5",
+      "sha256": "265d38c3bf2f95261f7fe892097aaad56fb84806b16ba683960f4475d4c598d2",
       "body_sha256": "2a1adf81137a44a3c350d73345e484a41002cdc90df003ead549eb8bba7c9cf1",
       "bytes": 727
     },
@@ -1565,7 +1565,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-05-28.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-05-28",
-      "sha256": "488d197cc6c2c7f3d2805ead6f90a4a48f6dff72f553299de13f758c08ccd8d5",
+      "sha256": "cd04a7cc01055517917ba93939c688a5ea93f65f131eec318ded7f29ec81b6b6",
       "body_sha256": "2442597b48b1f517673fcab742ee20fa5dd5ed8701da8fc3aee1efc8f0ecb3de",
       "bytes": 2172
     },
@@ -1577,7 +1577,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-05-27.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-05-27",
-      "sha256": "df4ebda28ad9614bc2abdb221036a8f117463b9887131a5c93eaac11f77ae023",
+      "sha256": "1714c78598f3f56d0c7414bae25d0858be7d3594dcd69304f51676aa2625f88f",
       "body_sha256": "b5acd5a25668067b2aed108002bd8ad538310aa528fa6162c1a9ecfa9d06c43d",
       "bytes": 925
     },
@@ -1589,7 +1589,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-05-26.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-05-26",
-      "sha256": "9f3fdd649e85bc89cb8e0a2cdbd1adb4b1ab1df10d9fcfe94344e00e3586e9ac",
+      "sha256": "32f8f367a3ac62cb302f8969e56a4851e2e74c536f69920f9dc0a71db3bbee56",
       "body_sha256": "82b46d5249befbcf63984ed2743b246da2b1dd26690f12decb576ed1d2c70fa2",
       "bytes": 2748
     },
@@ -1601,7 +1601,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-05-25.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-05-25",
-      "sha256": "f46b6dc411787d79661091735dffba1e3b5c23f588bdd2daa9002f62091c91db",
+      "sha256": "50d869f76fe1cd4d6b482e35f5d3e4b8571a24967eb4d45ef10302f014db7913",
       "body_sha256": "dac1befc188d3d727c1e6820d5ed51403f085e2111c093cbf84fdec6f6a65a7e",
       "bytes": 2417
     },
@@ -1613,7 +1613,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-05-22.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-05-22",
-      "sha256": "da5d8865615ecfa2e9bc37e3d9b6e9422713479cd82a4a748ba76cd357e0909b",
+      "sha256": "bbe29f4709ea7dd2351470541f14726b4d44858355adce93fd8998f94f8df5ee",
       "body_sha256": "677aed0e65555cd63fe2b59e03b1e7c36a95c60818891b6ab0e53b92c1be1702",
       "bytes": 1461
     },
@@ -1625,7 +1625,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-05-21.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-05-21",
-      "sha256": "afe8b18d89bd5d772ef456ada4f2dd12b5b05a75e220720f0f5910e2eb647644",
+      "sha256": "462bc01ec77d2b7496b98b535d52b87938ff8537328849edba64f218a448f61d",
       "body_sha256": "737d8b026d79aa5464a102257f04d0afb5f903972a33fb683f9f2a26116de767",
       "bytes": 1951
     },
@@ -1637,7 +1637,7 @@
       "from_seed": false,
       "local_path": "changelog/changelog-2026-05-20.md",
       "source_url": "https://manual.mikrotik.com/changelog/changelog-2026-05-20",
-      "sha256": "160f75b8a42867fa3c60141cb3f3f088e54a53c88ecb2da4bb51f05568d81da8",
+      "sha256": "19e362bcb8da587783acb21f052b8b0b7dc53e216986c1bc9a5bfae31e1341fd",
       "body_sha256": "2e12b5a4b1331a865377ad93d18e4473bd8991d8e24efb1c0d08e15162f541c8",
       "bytes": 1336
     }

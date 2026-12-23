@@ -2,7 +2,7 @@
 title: "Quick Guide - CCR2004-1G-2XS-PCIe"
 slug: /quick-guide-ccr2004-1g-2xs-pcie
 source: https://manual.mikrotik.com/hardware/quick-guide-ccr2004-1g-2xs-pcie
-captured_at: '2026-12-21T10:04:38.427Z'
+captured_at: '2026-12-23T17:12:37.001Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-ccr2004-1g-2xs-pcie-94bf5280f8f9d8048e68fb4d828c8475.pdf" target="_blank" rel="noopener">PDF file</a>.

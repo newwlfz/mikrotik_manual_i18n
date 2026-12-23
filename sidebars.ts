@@ -1037,21 +1037,9 @@ const sidebars: SidebarsConfig = {
             },
             {
               "type": "doc",
-              "id": "wireless/w60g/fail-over-ptp-gui-example",
-              "label": "Fail-over PtP GUI example",
-              "key": "wireless/w60g/fail-over-ptp-gui-example"
-            },
-            {
-              "type": "doc",
               "id": "wireless/w60g/ptp-cli-example",
               "label": "PtP CLI example",
               "key": "wireless/w60g/ptp-cli-example"
-            },
-            {
-              "type": "doc",
-              "id": "wireless/w60g/ptp-gui-example",
-              "label": "PtP GUI example",
-              "key": "wireless/w60g/ptp-gui-example"
             }
           ],
           "key": "wireless/w60g"
