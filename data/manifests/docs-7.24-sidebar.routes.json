@@ -1975,11 +1975,6 @@
     "id": "cli-reference/interface/pwr-line/upgrade-firmware/index"
   },
   {
-    "href": "/docs/7.24/cli-reference/interface/sstp-client/monitor/",
-    "label": "monitor",
-    "id": "cli-reference/interface/sstp-client/monitor/index"
-  },
-  {
     "href": "/docs/7.24/cli-reference/interface/sstp-server/monitor/",
     "label": "monitor",
     "id": "cli-reference/interface/sstp-server/monitor/index"
@@ -1988,6 +1983,11 @@
     "href": "/docs/7.24/cli-reference/interface/sstp-server/server/",
     "label": "server",
     "id": "cli-reference/interface/sstp-server/server/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/interface/sstp-client/monitor/",
+    "label": "monitor",
+    "id": "cli-reference/interface/sstp-client/monitor/index"
   },
   {
     "href": "/docs/7.24/cli-reference/interface/vpls/monitor/",
@@ -3055,6 +3055,16 @@
     "id": "cli-reference/ip/firewall/calea/index"
   },
   {
+    "href": "/docs/7.24/cli-reference/ip/firewall/calea/reset-counters-all/",
+    "label": "reset-counters-all",
+    "id": "cli-reference/ip/firewall/calea/reset-counters-all/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/ip/firewall/calea/reset-counters/",
+    "label": "reset-counters",
+    "id": "cli-reference/ip/firewall/calea/reset-counters/index"
+  },
+  {
     "href": "/docs/7.24/cli-reference/ip/firewall/connection/",
     "label": "connection",
     "id": "cli-reference/ip/firewall/connection/index"
@@ -3088,16 +3098,6 @@
     "href": "/docs/7.24/cli-reference/ip/firewall/service-port/",
     "label": "service-port",
     "id": "cli-reference/ip/firewall/service-port/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/ip/firewall/calea/reset-counters-all/",
-    "label": "reset-counters-all",
-    "id": "cli-reference/ip/firewall/calea/reset-counters-all/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/ip/firewall/calea/reset-counters/",
-    "label": "reset-counters",
-    "id": "cli-reference/ip/firewall/calea/reset-counters/index"
   },
   {
     "href": "/docs/7.24/cli-reference/ip/firewall/connection/tracking/",

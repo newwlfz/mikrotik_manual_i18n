@@ -2,7 +2,7 @@
 title: "LHG 60G"
 slug: /lhg-60g
 source: https://manual.mikrotik.com/hardware/lhg-60g
-captured_at: '2026-12-23T17:12:37.001Z'
+captured_at: '2026-12-24T07:49:32.659Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/lhg-60g-d834c6f77e358b33f6d3fd47663765b4.pdf" target="_blank" rel="noopener">PDF file</a>.

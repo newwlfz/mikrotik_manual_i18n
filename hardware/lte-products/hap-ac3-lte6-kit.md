@@ -2,7 +2,7 @@
 title: "hAP ac3 LTE6 kit"
 slug: /hap-ac3-lte6-kit
 source: https://manual.mikrotik.com/hardware/hap-ac3-lte6-kit
-captured_at: '2026-12-23T17:12:37.001Z'
+captured_at: '2026-12-24T07:49:32.659Z'
 ---
 
 ![hAP ac3 LTE6 kit](/img/83624341ad069f13.webp)

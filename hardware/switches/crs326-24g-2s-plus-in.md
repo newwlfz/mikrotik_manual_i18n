@@ -2,7 +2,7 @@
 title: "CRS326-24G-2S+IN"
 slug: /crs326-24g-2s-plus-in
 source: https://manual.mikrotik.com/hardware/crs326-24g-2s-plus-in
-captured_at: '2026-12-23T17:12:37.001Z'
+captured_at: '2026-12-24T07:49:32.659Z'
 ---
 
 ![CRS326-24G-2S+IN](/img/031cab841274d763.jpg)

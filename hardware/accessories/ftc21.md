@@ -2,7 +2,7 @@
 title: "FTC21"
 slug: /ftc21
 source: https://manual.mikrotik.com/hardware/ftc21
-captured_at: '2026-12-23T17:12:37.001Z'
+captured_at: '2026-12-24T07:49:32.659Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/ftc21-dc1c278aa668074cb0e4860f0b811b57.pdf" target="_blank" rel="noopener">PDF file</a>.

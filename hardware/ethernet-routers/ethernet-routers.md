@@ -2,7 +2,7 @@
 title: "Ethernet routers"
 slug: /ethernet-routers
 source: https://manual.mikrotik.com/hardware/ethernet-routers
-captured_at: '2026-12-23T17:12:37.001Z'
+captured_at: '2026-12-24T07:49:32.659Z'
 ---
 
 RouterBOARD Ethernet routers, from the hEX and PowerBox to the CCR series, RB5009 and ROSE Data Server. Pages cover ports, powering, expansion slots and specifications.

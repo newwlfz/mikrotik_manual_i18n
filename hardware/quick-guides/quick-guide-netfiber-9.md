@@ -2,7 +2,7 @@
 title: "Quick Guide - netFiber 9"
 slug: /quick-guide-netfiber-9
 source: https://manual.mikrotik.com/hardware/quick-guide-netfiber-9
-captured_at: '2026-12-23T17:12:37.001Z'
+captured_at: '2026-12-24T07:49:32.659Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-netfiber-9-04985394e7e049c6c4ca6f2a201a7b39.pdf" target="_blank" rel="noopener">PDF file</a>.

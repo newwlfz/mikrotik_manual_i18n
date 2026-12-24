@@ -2,7 +2,7 @@
 title: "Quick Guide G12-b"
 slug: /quick-guide-g12-b
 source: https://manual.mikrotik.com/hardware/quick-guide-g12-b
-captured_at: '2026-12-23T17:12:37.001Z'
+captured_at: '2026-12-24T07:49:32.659Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g12-b-67344a30d8e3e9cb81dbdcea53edfcc7.pdf" target="_blank" rel="noopener">PDF file</a>.

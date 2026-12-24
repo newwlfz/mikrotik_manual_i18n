@@ -2,7 +2,7 @@
 title: "hAP ac3"
 slug: /hap-ac3
 source: https://manual.mikrotik.com/hardware/hap-ac3
-captured_at: '2026-12-23T17:12:37.001Z'
+captured_at: '2026-12-24T07:49:32.659Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/hap-ac3-ac4a68263c5a1a9480ee244cc095f3a2.pdf" target="_blank" rel="noopener">PDF file</a>.

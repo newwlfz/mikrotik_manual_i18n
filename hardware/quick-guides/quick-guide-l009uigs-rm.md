@@ -2,7 +2,7 @@
 title: "Quick Guide - L009UiGS-RM"
 slug: /quick-guide-l009uigs-rm
 source: https://manual.mikrotik.com/hardware/quick-guide-l009uigs-rm
-captured_at: '2026-12-23T17:12:37.001Z'
+captured_at: '2026-12-24T07:49:32.659Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-l009uigs-rm-83ac93cdca3bcae00184fdedce960d12.pdf" target="_blank" rel="noopener">PDF file</a>.

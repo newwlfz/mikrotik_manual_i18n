@@ -2,7 +2,7 @@
 title: "mAP lite"
 slug: /map-lite
 source: https://manual.mikrotik.com/hardware/map-lite
-captured_at: '2026-12-23T17:12:37.001Z'
+captured_at: '2026-12-24T07:49:32.659Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/map-lite-eebd47b68b75729630b81b2a9e1268ac.pdf" target="_blank" rel="noopener">PDF file</a>.
