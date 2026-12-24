@@ -255,11 +255,14 @@ export function normalizeTableHeaders(markdown, {locale, labels}) {
   // never rewritten.
   for (let index = 0; index < lines.length; index++) {
     const line = lines[index];
-    if (inFence) continue;
+    // A closing fence must be recognised while `inFence` is true, otherwise the
+    // first fence in the document swallows every later line (and a translated
+    // table after an example fence is never rewritten).
     if (FENCE_LINE.test(line)) {
       inFence = !inFence;
       continue;
     }
+    if (inFence) continue;
     if (!ARG_TABLE_HEADER.test(line)) continue;
     const table = parseTables(lines.slice(index).join('\n'))[0];
     if (!table) continue;

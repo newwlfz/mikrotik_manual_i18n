@@ -193,3 +193,26 @@ test('the shared config carries the reviewed CLI header labels', () => {
   assert.equal(labels.get('argument'), '参数');
   assert.equal(labels.get('flag'), '标志');
 });
+
+test('a table after a fenced example is still normalized (the closing fence must close)', () => {
+  // The second loop used to `continue` while `inFence` was true, so the first
+  // opening fence never closed and every later table was skipped. A translated
+  // table after one fenced example must still get its header rewritten.
+  const markdown = [
+    '```md',
+    '| Property | Description |',
+    '| :-- | :-- |',
+    '| a | 已翻译。 |',
+    '```',
+    '',
+    '<ArgTable c1="Flag" c2="Name" c3="Description">',
+    '<ArgTableRow arg="I" typ="inactive">非活动。</ArgTableRow>',
+    '</ArgTable>',
+  ].join('\n');
+  const result = normalizeTableHeaders(markdown, {locale: 'zh-Hans', labels: CLI_LABELS});
+  assert.equal(result.changed, true);
+  assert.ok(
+    result.text.includes('<ArgTable c1="标志" c2="名称" c3="描述">'),
+    result.text,
+  );
+});
