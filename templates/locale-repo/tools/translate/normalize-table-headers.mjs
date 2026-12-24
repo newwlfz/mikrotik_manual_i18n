@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Translate the header row of a Markdown table whose body is already translated.
+ * Translate the header row of a table whose body is already translated.
  *
  * A table header is prose, but the row-level retry cannot finish it: the model
  * sees a label row such as `| Profile | profile= | Use |` above rows that
@@ -8,12 +8,22 @@
  * with the input. The block then stays pending forever (or is quarantined),
  * while every other row of the same table is translated.
  *
+ * Two table shapes share one pass:
+ *
+ *   - Markdown pipe tables (`| Profile | profile= | Use |`), headers from
+ *     `config/table-headers.yml`;
+ *   - the CLI Reference MDX argument tables (`<ArgTable c1="Argument"
+ *     c2="Type" c3="Description">`), headers from `config/cli-labels.yml`
+ *     `headers` / `headers_by_locale` — the same reviewed table
+ *     `cli-tables.mjs` reads. The CLI pages are generated MDX, the header is
+ *     one attribute row, and nothing in the batch chain rewrites it: the
+ *     planner classifies the header line as component structure, so the label
+ *     stayed English on every translated CLI page.
+ *
  * This pass is deterministic and data-driven:
  *
- *   - `config/table-headers.yml` maps one English label to its reviewed
- *     wording per locale;
- *   - a header cell is rewritten only when it is exactly one configured label
- *     (no markup, no extra words);
+ *   - a header cell / attribute value is rewritten only when it is exactly
+ *     one configured label (no markup, no extra words);
  *   - and only when the body of the same table already carries target-language
  *     text. An all-English parameter table is untouched: its header stays
  *     English with the rest of the table, which is the documented CLI
@@ -42,8 +52,10 @@ import {
   writeFileAtomic,
 } from './lib/paths.mjs';
 import {scriptClassForLocale, scriptCount} from './lib/scripts.mjs';
+import {parseTables} from './lib/arg-tables.mjs';
 
 const CONFIG_FILE = path.join(REPO, 'config/table-headers.yml');
+const CLI_LABELS_FILE = path.join(REPO, 'config/cli-labels.yml');
 
 /** A line that opens or closes a fenced code block (info string included). */
 const FENCE_LINE = /^\s{0,3}(?:`{3,}|~{3,})/;
@@ -51,6 +63,8 @@ const FENCE_LINE = /^\s{0,3}(?:`{3,}|~{3,})/;
 const TABLE_LINE = /^\s*\|/;
 /** The `| :-- | --: |` row under a header. */
 const TABLE_SEPARATOR = /^\s*\|?[\s:|-]+\|?$/;
+/** The `<ArgTable c1="…" c2="…" c3="…">` header of a CLI Reference table. */
+const ARG_TABLE_HEADER = /^\s*<ArgTable\b[^>]*\/?>/;
 
 /**
  * Read `config/table-headers.yml`.
@@ -82,6 +96,56 @@ export function loadTableHeaders(file = CONFIG_FILE) {
 }
 
 /**
+ * Read the CLI Reference header wording (`config/cli-labels.yml`
+ * `headers` / `headers_by_locale`), the same table `cli-tables.mjs` reads.
+ *
+ * The CLI pages are MDX: their table header is the attribute row of an
+ * `<ArgTable>` element, not a Markdown `|`-row. The reviewed wording lives in
+ * the same reviewed table as the widget labels, keyed by the English header
+ * (`Argument`, `Type`, `Description`, `Flag`, `Name`, ...). A missing or
+ * malformed file yields no mapping, so the pass is a no-op.
+ *
+ * @returns {Map<string, Map<string, string>>} locale -> lower-case label -> wording
+ */
+export function loadCliTableHeaders(file = CLI_LABELS_FILE) {
+  const byLocale = new Map();
+  let parsed = {};
+  try {
+    if (fs.existsSync(file)) parsed = YAML.parse(fs.readFileSync(file, 'utf8')) || {};
+  } catch {
+    parsed = {};
+  }
+  for (const [locale, entries] of Object.entries(parsed.headers_by_locale || {})) {
+    const labels = new Map();
+    for (const [english, target] of Object.entries(entries || {})) {
+      const key = String(english ?? '').trim().toLowerCase();
+      const value = String(target ?? '').trim();
+      if (!key || !value) continue;
+      labels.set(key, value);
+    }
+    if (labels.size) byLocale.set(String(locale).trim(), labels);
+  }
+  // The flat `headers` map is the reviewed wording for the default locale
+  // (and the fallback for a locale that has not filled its row yet), exactly
+  // like `cli-tables.mjs` reads it.
+  const flat = parsed.headers;
+  if (flat && typeof flat === 'object' && Object.keys(flat).length) {
+    const labels = new Map();
+    for (const [english, target] of Object.entries(flat)) {
+      const key = String(english ?? '').trim().toLowerCase();
+      const value = String(target ?? '').trim();
+      if (!key || !value) continue;
+      labels.set(key, value);
+    }
+    if (labels.size) {
+      const def = String(DEFAULT_TARGET_LOCALE).trim();
+      if (!byLocale.has(def)) byLocale.set(def, labels);
+    }
+  }
+  return byLocale;
+}
+
+/**
  * Does `text` carry the locale's writing system?
  *
  * Mirrors `targetScriptPresent` (units.mjs) without importing the planner:
@@ -100,7 +164,7 @@ function splitRow(line) {
 }
 
 /**
- * Rewrite the configured labels of one header line.
+ * Rewrite the configured labels of one Markdown pipe-table header row.
  *
  * Only a whole cell is matched: `Property` is rewritten, `**Property**` or
  * `Property (see below)` is not, because the wording of a decorated label is
@@ -119,6 +183,31 @@ export function rewriteHeaderRow(line, labels) {
     return `${before}${target}${after}`;
   });
   return {line: cells.join('|'), replacements};
+}
+
+/**
+ * Rewrite the configured labels of one `<ArgTable c1="…" c2="…" c3="…">`
+ * header line.
+ *
+ * The CLI Reference header is a JSX attribute row, so the attributes are
+ * matched by name (`c1`/`c2`/`c3`, and `c4`+ when a locale's reviewed wording
+ * carries more columns) and only a value that is *exactly* one configured label
+ * is rewritten: `c1="Argument"` becomes `c1="参数"`, while `c1="Read-only Argument"`
+ * is rewritten only when the reviewed table carries that exact label, and a
+ * decorated value (`c1="**Argument**"`) is left alone because the wording of a
+ * decorated label is the page's own. Attribute names, order and spacing are
+ * preserved byte for byte.
+ */
+export function rewriteArgTableHeader(line, labels) {
+  if (!labels || labels.size === 0) return {line: String(line), replacements: 0};
+  let replacements = 0;
+  const next = String(line).replace(/(\b(c\d+)=")([^"]*)(")/g, (whole, open, name, value, close) => {
+    const target = labels.get(String(value ?? '').trim().toLowerCase());
+    if (!target) return whole;
+    replacements += 1;
+    return `${open}${target}${close}`;
+  });
+  return {line: next, replacements};
 }
 
 /**
@@ -157,6 +246,31 @@ export function normalizeTableHeaders(markdown, {locale, labels}) {
     }
     index = end - 1;
   }
+  // The CLI Reference tables are MDX: the header is the attribute row of an
+  // `<ArgTable>` element and the body is the run of `<ArgTableRow>` elements
+  // after it. The same "body already translated" rule applies: an all-English
+  // parameter table keeps its English header (the documented CLI policy), a
+  // table whose rows carry target text gets its reviewed header wording.
+  // Fenced code is skipped line by line, so a table shown as an example is
+  // never rewritten.
+  for (let index = 0; index < lines.length; index++) {
+    const line = lines[index];
+    if (inFence) continue;
+    if (FENCE_LINE.test(line)) {
+      inFence = !inFence;
+      continue;
+    }
+    if (!ARG_TABLE_HEADER.test(line)) continue;
+    const table = parseTables(lines.slice(index).join('\n'))[0];
+    if (!table) continue;
+    const body = table.rows.map((row) => row.text || '');
+    if (!body.some((row) => carriesTargetText(row, locale))) continue;
+    const rewritten = rewriteArgTableHeader(line, labels);
+    if (rewritten.replacements > 0) {
+      lines[index] = rewritten.line;
+      replacements += rewritten.replacements;
+    }
+  }
   const text = lines.join('\n');
   return {text, changed: replacements > 0, replacements};
 }
@@ -179,7 +293,12 @@ function main(argv) {
     console.error(error.message);
     process.exit(1);
   }
-  const labels = loadTableHeaders().get(locale) || new Map();
+  // The reviewed wording is the union of the two reviewed tables: Markdown
+  // table headers from `config/table-headers.yml`, CLI Reference `<ArgTable>`
+  // headers from `config/cli-labels.yml` (the same table `cli-tables.mjs`
+  // reads). A label configured in either table is rewritten; a locale without
+  // any wording keeps its current headers.
+  const labels = new Map([...(loadTableHeaders().get(locale) || new Map()), ...(loadCliTableHeaders().get(locale) || new Map())]);
   const report = {schema: 1, locale, mode: check ? 'check' : 'write', sections: {}, totals: {files: 0, changed: 0, replacements: 0}};
   for (const section of sectionsFor(locale)) {
     const dir = path.join(REPO, section.overlay);

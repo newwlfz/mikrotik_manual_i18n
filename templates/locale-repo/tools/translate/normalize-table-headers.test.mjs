@@ -1,11 +1,13 @@
 /**
- * Unit tests for the Markdown table-header normalizer.
+ * Unit tests for the table-header normalizer.
  *
  * The observed failure: a table whose body is already Chinese keeps an
  * English label row, the model answers the header with its input, and the
  * table stays pending or quarantined. These tests pin the three rules that
- * keep the pass safe: only configured whole cells, only when the body is
- * translated, and never inside a fence.
+ * keep the pass safe: only configured whole cells / attribute values, only
+ * when the body is translated, and never inside a fence. The CLI Reference
+ * MDX argument tables follow the same rules through their `<ArgTable>`
+ * attribute header.
  *
  * Run from the hub root:
  *   node --test templates/locale-repo/tools/translate/normalize-table-headers.test.mjs
@@ -16,8 +18,10 @@ import assert from 'node:assert/strict';
 
 import {
   carriesTargetText,
+  loadCliTableHeaders,
   loadTableHeaders,
   normalizeTableHeaders,
+  rewriteArgTableHeader,
   rewriteHeaderRow,
 } from './normalize-table-headers.mjs';
 
@@ -101,4 +105,91 @@ test('the shared config carries the reviewed zh-Hans labels', () => {
   assert.ok(labels);
   assert.equal(labels.get('profile'), '配置文件');
   assert.equal(labels.get('use'), '用途');
+});
+
+// --- CLI Reference MDX argument tables ---------------------------------------
+//
+// The CLI pages are generated MDX: the header is the attribute row of an
+// `<ArgTable>` element. The planner classifies that line as component
+// structure, so nothing in the batch chain rewrote it and every translated
+// CLI page kept English headers (`Flag | Name | Description`). These cases pin
+// the same three rules the pipe tables follow: only configured whole values,
+// only when the body is translated, never inside a fence.
+
+const CLI_LABELS = new Map([
+  ['argument', '参数'],
+  ['type', '类型'],
+  ['description', '描述'],
+  ['flag', '标志'],
+  ['name', '名称'],
+  ['read-only argument', '只读参数'],
+]);
+
+test('a translated ArgTable body gets its configured header labels', () => {
+  const markdown = [
+    '<ArgTable c1="Flag" c2="Name" c3="Description">',
+    '<ArgTableRow arg="I" typ="inactive">非活动；`about` 属性会说明原因。</ArgTableRow>',
+    '<ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>',
+    '</ArgTable>',
+  ].join('\n');
+  const result = normalizeTableHeaders(markdown, {locale: 'zh-Hans', labels: CLI_LABELS});
+  assert.equal(result.changed, true);
+  assert.equal(result.replacements, 3);
+  assert.ok(result.text.startsWith('<ArgTable c1="标志" c2="名称" c3="描述">'));
+  // The body rows are untouched.
+  assert.ok(result.text.includes('<ArgTableRow arg="I" typ="inactive">非活动'));
+});
+
+test('an all-English ArgTable parameter table keeps its English header', () => {
+  const markdown = [
+    '<ArgTable c1="Argument" c2="Type" c3="Description">',
+    '<ArgTableRow arg="mode" typ="enum">managed</ArgTableRow>',
+    '<ArgTableRow arg="flag" typ="enum">yes/no</ArgTableRow>',
+    '</ArgTable>',
+  ].join('\n');
+  const result = normalizeTableHeaders(markdown, {locale: 'zh-Hans', labels: CLI_LABELS});
+  assert.equal(result.changed, false);
+  assert.equal(result.text, markdown);
+});
+
+test('only a whole plain attribute value is rewritten', () => {
+  const row = '<ArgTable c1="Read-only Argument" c2="Type" c3="**Description**" c1x="Argument">';
+  const result = rewriteArgTableHeader(row, CLI_LABELS);
+  assert.equal(result.replacements, 2);
+  assert.equal(result.line, '<ArgTable c1="只读参数" c2="类型" c3="**Description**" c1x="Argument">');
+});
+
+test('an ArgTable inside a fence is not touched', () => {
+  const markdown = [
+    '```md',
+    '<ArgTable c1="Argument" c2="Type" c3="Description">',
+    '<ArgTableRow arg="disk" typ="file">用于应用数据的磁盘。</ArgTableRow>',
+    '</ArgTable>',
+    '```',
+  ].join('\n');
+  const result = normalizeTableHeaders(markdown, {locale: 'zh-Hans', labels: CLI_LABELS});
+  assert.equal(result.changed, false);
+});
+
+test('the ArgTable pass is idempotent', () => {
+  const markdown = [
+    '<ArgTable c1="Argument" c2="Type" c3="Description">',
+    '<ArgTableRow arg="disk" typ="file">用于应用数据的磁盘。</ArgTableRow>',
+    '</ArgTable>',
+  ].join('\n');
+  const once = normalizeTableHeaders(markdown, {locale: 'zh-Hans', labels: CLI_LABELS});
+  const twice = normalizeTableHeaders(once.text, {locale: 'zh-Hans', labels: CLI_LABELS});
+  assert.equal(twice.changed, false);
+  assert.equal(twice.text, once.text);
+});
+
+test('the shared config carries the reviewed CLI header labels', () => {
+  // The locale scaffold carries the reviewed wording under its `{{LOCALE}}`
+  // placeholder row (a fresh repository substitutes its own locale there);
+  // the hub config carries the same wording in its flat `headers` map. Both
+  // are valid states the loader must survive; this checkout is the scaffold.
+  const labels = loadCliTableHeaders().get('{{LOCALE}}');
+  assert.ok(labels);
+  assert.equal(labels.get('argument'), '参数');
+  assert.equal(labels.get('flag'), '标志');
 });
