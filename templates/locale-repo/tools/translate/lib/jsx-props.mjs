@@ -581,7 +581,18 @@ export function jsxPropsVerdict(source, target, {locale = null} = {}) {
           untranslated.push({pointer: leaf.pointer, source: leaf.value});
         }
       } else if (targetValue !== leaf.value) {
-        structural.push({pointer: leaf.pointer, source: leaf.value, target: targetValue ?? null});
+        // `<ArgTable c1/c2/c3>` are reviewed table-header labels, not stable
+        // identifiers. normalize-table-headers localizes them from
+        // config/cli-labels.yml; a target-language value is the expected
+        // translation, while any other attribute change stays structural.
+        const localizedArgTableHeader =
+          entry.tagName === 'ArgTable' &&
+          (entry.name === 'c1' || entry.name === 'c2' || entry.name === 'c3') &&
+          typeof targetValue === 'string' &&
+          carriesTargetScript(targetValue, locale);
+        if (!localizedArgTableHeader) {
+          structural.push({pointer: leaf.pointer, source: leaf.value, target: targetValue ?? null});
+        }
       }
     }
   }

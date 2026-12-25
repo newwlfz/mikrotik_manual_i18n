@@ -50,6 +50,15 @@ test('a shifted but correct JSX row is not reported as a changed identifier', ()
   assert.deepEqual(result.prose, []);
 });
 
+test('localized ArgTable headers are labels, not structural changes', () => {
+  const localized = TARGET.replace(
+    '<ArgTable c1="Flag" c2="Name" c3="Description">',
+    '<ArgTable c1="标志" c2="名称" c3="描述">',
+  );
+  const result = untranslatedBlocks(SOURCE, localized, {locale: 'zh-Hans'});
+  assert.deepEqual(result.prose, []);
+});
+
 test('a real attribute change is still reported', () => {
   const broken = TARGET.replace('arg="I" typ="invalid"', 'arg="I" typ="无效"');
   const result = untranslatedBlocks(SOURCE, broken, {locale: 'zh-Hans'});
