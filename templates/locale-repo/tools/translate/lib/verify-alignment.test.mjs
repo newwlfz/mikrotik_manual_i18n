@@ -64,3 +64,37 @@ test('a real attribute change is still reported', () => {
   const result = untranslatedBlocks(SOURCE, broken, {locale: 'zh-Hans'});
   assert.ok(result.prose.some((line) => line.startsWith('JSX structure')), JSON.stringify(result.prose));
 });
+
+
+test('a model refusal in place of the translation is counted as untranslated', () => {
+  const source = [
+    '-----------',
+    '',
+    '## interface/lte/esim/delete ',
+    '**Conditions:** !smips',
+    '**Type:** Command',
+    '',
+    '<ArgTable c1="Argument" c2="Type" c3="Description">',
+    '<ArgTableRow arg="force-delete" typ="bool">disables profile before deleting it, default: no</ArgTableRow>',
+    '</ArgTable>',
+  ].join('\n');
+  const refusal =
+    '我还没有收到需要翻译的内容。请把 RouterOS 文档的英文原文（或文件路径）发给我，我会按简体中文（中国大陆）的文档风格翻译，并原样保留代码块、命令、参数名、锚点和 HTML/MDX 标签。';
+  const target = source
+    .replace('## interface/lte/esim/delete \n**Conditions:** !smips\n**Type:** Command', refusal)
+    .replace('disables profile before deleting it, default: no', '删除前禁用配置文件，默认：否');
+  const result = untranslatedBlocks(source, target, {locale: 'zh-Hans'});
+  assert.ok(
+    result.prose.some((line) => line.startsWith('我还没有收到需要翻译的内容')),
+    JSON.stringify(result.prose),
+  );
+});
+
+test('ordinary Chinese that asks for information is not counted as a refusal', () => {
+  const target = TARGET.replace(
+    '路由器通告消息中发送的前缀信息。',
+    '如果密码丢失，请提供设备的序列号。',
+  );
+  const result = untranslatedBlocks(SOURCE, target, {locale: 'zh-Hans'});
+  assert.deepEqual(result.prose, []);
+});

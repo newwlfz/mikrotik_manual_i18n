@@ -76,6 +76,7 @@ import {
 import {createGlobalTm} from './tm.mjs';
 import {loadPatch} from './patches.mjs';
 import {needsSidebarLabelTranslation} from './labels.mjs';
+import {metaPhrase} from './assess-translation.mjs';
 // `verify` owns no private description rule: `index.mjs` calls the same verdict
 // for `pending`, so re-export it for the selftest and any other consumer.
 export {descriptionVerdict};
@@ -666,6 +667,16 @@ export function untranslatedBlocks(sourceBody, targetBody, options = {}) {
     const span = target[i];
     const block = span.text;
     if (span.code) continue;
+    // A model refusal or meta reply in the target is not a translation. It
+    // carries Han characters, so the English-prose test below cannot see it;
+    // treat the block as untranslated so `verify` reports the debt and the
+    // release gate cannot pass it off as translated. The source text is
+    // compared too: documentation that legitimately contains a phrase such as
+    // "please send..." is not a refusal.
+    if (metaPhrase(block, source[i]?.text ?? '')) {
+      prose.push(block.trim().slice(0, 80));
+      continue;
+    }
     // A table where only some rows were translated already carries Han
     // characters, so every language test below skips it while English rows
     // remain. The row-level test is the same one the planner uses; a parameter

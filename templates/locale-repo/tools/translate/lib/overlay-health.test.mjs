@@ -15,6 +15,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {overlayHealth, planOverlay} from './overlay-health.mjs';
+import {pendingSegments} from './units.mjs';
 
 const SOURCE = [
   '# Bridge',
@@ -73,4 +74,35 @@ test('a healthy translated overlay is kept', () => {
   const health = overlayHealth({sourceBody: SOURCE, overlayBody: overlay});
   assert.equal(health.rebuild, false);
   assert.equal(health.reason, null);
+});
+
+
+test('a refusal in a CLI page is rebuilt and becomes pending for retranslation', () => {
+  const source = [
+    '-----------',
+    '',
+    '## interface/lte/esim/delete ',
+    '**Conditions:** !smips',
+    '**Type:** Command',
+    '',
+    '<ArgTable c1="Argument" c2="Type" c3="Description">',
+    '<ArgTableRow arg="force-delete" typ="bool">disables profile before deleting it, default: no</ArgTableRow>',
+    '</ArgTable>',
+  ].join('\n');
+  const refusal =
+    '我还没有收到需要翻译的内容。请把 RouterOS 文档的英文原文（或文件路径）发给我，我会按简体中文（中国大陆）的文档风格翻译，并原样保留代码块、命令、参数名、锚点和 HTML/MDX 标签。';
+  const overlay = source.replace(
+    '## interface/lte/esim/delete \n**Conditions:** !smips\n**Type:** Command',
+    refusal,
+  );
+  const planned = planOverlay({
+    sourceFm: {title: 'delete'},
+    sourceBody: source,
+    overlayFm: {title: 'delete'},
+    overlayBody: overlay,
+  });
+  assert.equal(planned.rebuilt, true);
+  assert.equal(planned.health.reason, 'meta_reply');
+  assert.equal(planned.body, source);
+  assert.ok(pendingSegments(planned.body).blocks.length > 0);
 });

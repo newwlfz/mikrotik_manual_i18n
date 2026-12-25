@@ -31,6 +31,7 @@ import {normalize, fenceMask} from './blocks.mjs';
 import {commentKey} from './code-comments.mjs';
 import {readModelMemory} from './model-memory.mjs';
 import {canonicalProductName, productNames} from './keep-english.mjs';
+import {metaPhrase} from './assess-translation.mjs';
 
 /**
  * A letter outside ASCII means the value is already in the target script, be it
@@ -679,6 +680,11 @@ export function lookupBlock(tm, english) {
   const exact = exactGlossaryTerm(english, locale);
   const text = tm.entries.get(blockKey(english))?.text ?? null;
   const value = exact ?? applyGlossaryTerms(text, locale);
+  // A refusal/meta reply stored in the memory is not a translation. Every
+  // consumer (refresh, apply, derive, table repair) reads this lookup, so
+  // filtering here keeps one bad model answer from being replayed even when it
+  // bypasses the write-back assessment.
+  if (metaPhrase(value, english)) return null;
   return productHeadingGuard(english, value, locale);
 }
 
@@ -712,7 +718,9 @@ export function lookupBlockLines(tm, english) {
   if (lines.length < 2) return null;
   const parts = lines.map((line) => (line.trim() === '' ? line : lookupBlock(tm, line)));
   if (parts.some((part, index) => part === null && lines[index].trim() !== '')) return null;
-  return applyGlossaryTerms(parts.join('\n'), tm?.locale || DEFAULT_TARGET_LOCALE);
+  const joined = applyGlossaryTerms(parts.join('\n'), tm?.locale || DEFAULT_TARGET_LOCALE);
+  if (metaPhrase(joined, english)) return null;
+  return joined;
 }
 
 /**

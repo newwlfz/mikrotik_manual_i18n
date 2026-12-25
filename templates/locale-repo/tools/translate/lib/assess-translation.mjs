@@ -78,9 +78,43 @@ export const META_PHRASES = [
   '以下是翻译',
   '这是翻译',
   '我将翻译',
+  '我还没有收到需要翻译的内容',
+  '没有收到需要翻译的内容',
+  '请提供需要翻译的',
+  '请把需要翻译的',
+  '请发送需要翻译的',
+  '未提供需要翻译的',
+  '英文原文（或文件路径）',
   'paste the',
   'i will translate',
   'here is the translation',
+  'please send the documentation text',
+];
+
+/**
+ * Refusal/meta replies that vary sentence by sentence.
+ *
+ * The same model answers the same missing-content situation with many wordings:
+ * "我还没有收到需要翻译的内容", "你发来的内容只有一串字段名", "请把需要翻译的
+ * 文档内容发给我", "本次消息中没有包含…". This list keeps the *kind* of reply
+ * (a request for the source, a claim that no source arrived, a first-person
+ * promise to translate) instead of enumerating every sentence. Each pattern is
+ * tested against the English source too, so a documentation sentence that
+ * legitimately talks about sending files or translating content is not rejected
+ * when the source carried the same phrase. Only meta talk about the translation
+ * task itself belongs here.
+ */
+export const META_PATTERNS = [
+  /(?:还|尚)?(?:没有|未|没)(?:收到|包含|提供)[^。]{0,30}(?:需要|要)翻译的/u,
+  /(?:请|麻烦)?(?:把|将|提供|发送)[^。]{0,40}(?:需要|要)翻译的[^。]{0,30}(?:内容|文本|文档|原文|正文|块|脚本|消息)/u,
+  /(?:请|麻烦)(?:把|将)[^。]{0,60}(?:英文原文|原文块|整段文档|文档块|文档内容|文档正文)[^。]{0,30}发给我/u,
+  /收到(?:内容|文档|原文)?后我会/u,
+  /你发来的(?:内容|文档|消息)[^。]{0,20}(?:只有|没有)/u,
+  /(?:本次|当前|这条)消息中(?:没有|只有)/u,
+  /(?:haven't|have not|did not|didn't) receive[^.]{0,50}to translate/iu,
+  /(?:no|nothing)[^.]{0,30}to translate/iu,
+  /please (?:send|provide|paste|share)[^.]{0,100}(?:to translate|translated|for translation)/iu,
+  /i(?:'ll| will) (?:preserve|translate)[^.]{0,100}/iu,
 ];
 
 /** Every fenced region, fence lines included, in document order. */
@@ -209,6 +243,12 @@ function phraseKey(text) {
     .trim();
 }
 
+/** Every match of one meta pattern in the already-normalised text. */
+function allMatches(text, pattern) {
+  const flags = pattern.flags.includes('g') ? pattern.flags : `${pattern.flags}g`;
+  return [...String(text ?? '').matchAll(new RegExp(pattern.source, flags))].map((match) => match[0]);
+}
+
 /**
  * How often the documented meta phrases occur in `text`.
  *
@@ -230,16 +270,27 @@ export function metaPhraseOccurrences(text) {
       from = at + needle.length;
     }
   }
+  for (const pattern of META_PATTERNS) total += allMatches(key, pattern).length;
   return total;
 }
 
-/** The first meta phrase of `output` that `source` does not itself contain. */
-function metaPhrase(output, source) {
+/**
+ * The first meta phrase of `output` that `source` does not itself contain.
+ *
+ * Exported so the overlay health check and the verifier can apply the same
+ * refusal rule without keeping a second phrase list.
+ */
+export function metaPhrase(output, source) {
   const outKey = phraseKey(output);
   const srcKey = phraseKey(source);
   for (const phrase of META_PHRASES) {
     const needle = phrase.toLowerCase();
     if (outKey.includes(needle) && !srcKey.includes(needle)) return phrase;
+  }
+  for (const pattern of META_PATTERNS) {
+    for (const match of allMatches(outKey, pattern)) {
+      if (!srcKey.includes(match)) return match.trim();
+    }
   }
   return null;
 }

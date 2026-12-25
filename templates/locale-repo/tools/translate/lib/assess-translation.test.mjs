@@ -14,6 +14,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {assessTranslation, scriptClassForLocale} from './assess-translation.mjs';
 import {retargetLinks} from './blocks.mjs';
+import {assessmentRetryPrompt} from './prompts.mjs';
 
 const zh = (source, output) => assessTranslation({source, output, locale: 'zh-Hans', kind: 'block'});
 
@@ -264,6 +265,70 @@ test('a meta reply that asks for the text is still rejected', () => {
     const verdict = zh(source, output);
     assert.equal(verdict.ok, false, output);
     assert.equal(verdict.reason, 'meta_reply', output);
+  }
+});
+
+// The exact value the zh-Hans TM stored for
+// cli-reference/interface/lte/esim/delete.md (the 7.24/7.25/current overlays
+// carried it verbatim). The block is three lines of CLI metadata with no code
+// identifiers, so the old acceptance test passed it on length and Han count.
+const CLI_SOURCE = '## interface/lte/esim/delete \n**Conditions:** !smips\n**Type:** Command';
+const CLI_REFUSAL =
+  '我还没有收到需要翻译的内容。请把 RouterOS 文档的英文原文（或文件路径）发给我，我会按简体中文（中国大陆）的文档风格翻译，并原样保留代码块、命令、参数名、锚点和 HTML/MDX 标签。';
+const CLI_TRANSLATION = '## interface/lte/esim/delete\n**条件：** !smips\n**类型：** 命令';
+
+test('the stored CLI refusal is a meta reply, not a translation (block or TM)', () => {
+  for (const kind of ['block', 'tm']) {
+    const verdict = assessTranslation({
+      source: CLI_SOURCE,
+      output: CLI_REFUSAL,
+      locale: 'zh-Hans',
+      kind,
+    });
+    assert.equal(verdict.ok, false, kind);
+    assert.equal(verdict.reason, 'meta_reply', kind);
+    assert.ok(verdict.metrics.meta_phrase, kind);
+  }
+});
+
+test('refusal variants that ask for the source are rejected as meta replies', () => {
+  const variants = [
+    '我这边没有收到需要翻译的英文文档正文。你发来的内容只有一串字段名：dst-mac-address、mac-protocol。',
+    '请把需要翻译的文档内容发给我，我会按简体中文的技术文档风格翻译。',
+    '请提供需要翻译的 RouterOS 文档内容。',
+    '请发送需要翻译的英文原文，我会按简体中文（中国大陆）技术文档风格输出译文。',
+    '未提供需要翻译的内容，请提供英文原文。',
+    '本次消息中没有包含需要翻译的文档内容，因此没有可输出的译文。',
+    "Please send the documentation text you'd like translated into 简体中文（中国大陆）. I'll preserve its structure, tags, code blocks and anchors exactly, and translate only the prose.",
+  ];
+  for (const output of variants) {
+    const verdict = zh('Condition: !smips\nType: Command', output);
+    assert.equal(verdict.ok, false, output);
+    assert.equal(verdict.reason, 'meta_reply', output);
+  }
+});
+
+test('a rejection produces the meta-reply retry; a real retry passes', () => {
+  const first = zh(CLI_SOURCE, CLI_REFUSAL);
+  assert.equal(first.reason, 'meta_reply');
+  const prompt = assessmentRetryPrompt('zh-Hans', CLI_SOURCE, 'meta_reply', first.metrics);
+  assert.match(prompt, /meta reply/i);
+  assert.match(prompt, /do not ask for it again/i);
+  const retry = zh(CLI_SOURCE, CLI_TRANSLATION);
+  assert.equal(retry.ok, true, JSON.stringify(retry.metrics));
+});
+
+test('ordinary Chinese that asks for information is not a meta reply', () => {
+  const cases = [
+    ['If the password is lost, provide the serial number of the device.', '如果密码丢失，请提供设备的序列号。'],
+    ['Send the log file to the support team.', '请把日志文件发送给支持团队。'],
+    ['If you did not receive the message, check the logs.', '如果没有收到消息，请检查日志。'],
+    ['Keep the code blocks unchanged when copying.', '复制时请原样保留代码块。'],
+    ['The English original is in the repository.', '英文原文位于仓库中。'],
+  ];
+  for (const [source, output] of cases) {
+    const verdict = zh(source, output);
+    assert.equal(verdict.ok, true, `${output}: ${JSON.stringify(verdict.metrics)}`);
   }
 });
 
