@@ -457,6 +457,14 @@ jobs:
           npm run translate:batch -- "${args[@]}" | tee "$RUNNER_TEMP/translate.json" || status=$?
           echo "exit_code=$status" >> "$GITHUB_OUTPUT"
           exit 0
+      # The CLI Reference table-header pass is deterministic and offline, and
+      # it walks every overlay file. Run it even when the LLM preflight fails
+      # (but not when the chain is halted/backing off): otherwise a quota or
+      # model-config failure blocks a purely local repair of existing pages.
+      # The commit step below persists the result without needing a batch.
+      - name: Localize CLI Reference table headers
+        if: always() && steps.chain_preflight.outputs.skip != 'true'
+        run: npm run translate:table-headers
       # 批次只跑 `translate` 命令，不做后处理。`fill-sidebar-labels` 与
       # `normalize-cli-headers` 是 `pipeline:translate` 的确定性后置 stage；
       # CI 直接跑 `translate:batch` 时它们从不执行，于是已译页面仍挂着英文
@@ -469,11 +477,6 @@ jobs:
           set -euo pipefail
           npm run translate:labels
           npm run translate:cli-headers
-          # A table whose body is translated but whose header row is English
-          # cannot be finished by the model (it reads the label row as a
-          # parameter row and answers with the input); the reviewed label map
-          # in config/table-headers.yml is deterministic.
-          npm run translate:table-headers
           # The batch translates block text but never re-stamps heading ids;
           # an overlay that gained or lost a heading leaves stale anchors.
           npm run translate:anchors
@@ -520,7 +523,7 @@ jobs:
       # 预检失败时这一批根本没跑，**不提交任何东西**。
       - name: Commit translation progress
         id: commit_progress
-        if: always() && steps.run.outputs.exit_code != ''
+        if: always() && steps.chain_preflight.outputs.skip != 'true'
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -545,7 +548,11 @@ jobs:
             exit 0
           fi
           pending="${{ steps.summary.outputs.pending }}"
-          git commit -m "translate: batch (pending ${pending}) [skip ci]"
+          if [ -n "$pending" ]; then
+            git commit -m "translate: batch (pending ${pending}) [skip ci]"
+          else
+            git commit -m "translate: deterministic post-passes [skip ci]"
+          fi
           # 远端可能在 checkout 之后被 hub content sync / 另一轮提交推进：先 fetch，
           # 再把本地翻译提交 rebase 到 origin/<branch> 顶端，最后普通 push（不 force、
           # 不覆盖他人提交）。幂等：没有新提交时 rebase/push 都是 no-op。
@@ -1444,6 +1451,12 @@ jobs:
         # real translation run is the failure this gate is for.
         if: ${{ needs.translate.result == 'success' }}
         run: npm run translate:sidebar-catalog -- --check
+      # The table-header pass is deterministic and offline. Run it in the build
+      # job as well so a build that skipped translation (skip_translate, or a
+      # chain-skipped run publishing committed overlays) still renders localized
+      # CLI Reference headers; it is a no-op when the overlays are already fixed.
+      - name: Localize CLI Reference table headers
+        run: npm run translate:table-headers
       - name: Verify translation overlays
         id: verify_overlays
         run: |
