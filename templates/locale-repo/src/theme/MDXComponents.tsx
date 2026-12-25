@@ -3,6 +3,7 @@ import MDXComponents from '@theme-original/MDXComponents';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import DocCardList from '@theme/DocCardList';
+import QuickGuideCardList from '@site/src/components/QuickGuideCardList';
 import ArgTable from '@site/src/components/ArgTable';
 import SectionCardList from '@site/src/components/SectionCardList';
 import ArgTableRow from '@site/src/components/ArgTableRow';
@@ -31,4 +32,5 @@ export default {
   Tabs,
   TabItem,
   DocCardList,
+  QuickGuideCardList,
 };

@@ -444,6 +444,27 @@ async function writeIndex(generatedAt, categories = [], pages = []) {
   };
 }
 
+/** The Quick Guides category landing page (the only DocCardList index). */
+export const QUICK_GUIDES_LANDING_SLUG = 'quick-guides';
+
+/**
+ * Use the locale-aware card list on the Quick Guides landing page.
+ *
+ * The landing page is the only hardware page whose body is a card index, and
+ * its 135 children stay in the English source bytes because each guide is
+ * already multilingual. The default `<DocCardList />` would therefore render
+ * English label prefixes and the English PDF excerpt on every locale. The
+ * local component reads the same sidebar siblings and localizes only those
+ * fixed strings (model names stay verbatim); `fetch-hardware` must keep the
+ * tag in place so a re-fetch cannot silently revert the landing page.
+ *
+ * Pure and exported for the offline regression test.
+ */
+export function rewriteQuickGuidesLanding(slug, markdown) {
+  if (slug !== QUICK_GUIDES_LANDING_SLUG) return String(markdown ?? '');
+  return String(markdown ?? '').replace(/<DocCardList\s*\/>/g, '<QuickGuideCardList />');
+}
+
 async function main() {
   if (CHECK) {
     const result = checkManifest({name: 'hardware', manifestFile: MANIFEST, dir: 'hardware'});
@@ -512,9 +533,12 @@ async function main() {
     // Cross-plugin doc links are normalised here, before the md is written, so
     // a re-fetch cannot bring back relative `../../docs/...` targets that lose
     // baseUrl in the built page.
-    const body = stripDuplicateHeading(
-      normalizeCrossPluginDocLinks(injectPdfNotice(stripOfficialLead(officialMd), notice)),
-      item.title,
+    const body = rewriteQuickGuidesLanding(
+      item.slug,
+      stripDuplicateHeading(
+        normalizeCrossPluginDocLinks(injectPdfNotice(stripOfficialLead(officialMd), notice)),
+        item.title,
+      ),
     );
     const fields = {
       title: item.title,

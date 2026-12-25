@@ -1,0 +1,9 @@
+/* Matches @docusaurus/theme-classic DocCardList so the landing cards keep their
+   original spacing and full-height links. */
+.docCardListItem {
+  margin-bottom: 2rem;
+}
+
+.docCardListItem > * {
+  height: 100%;
+}

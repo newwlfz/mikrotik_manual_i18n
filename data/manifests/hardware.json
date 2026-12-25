@@ -134,9 +134,9 @@
       "category_source": "quick-guide",
       "local_path": "hardware/quick-guides/quick-guides.md",
       "source_url": "https://manual.mikrotik.com/hardware/quick-guides.md",
-      "sha256": "caa7220b2e56ad53fc196d5d038be98e0d3a59ca7828249e0a69e7e17334d929",
-      "body_sha256": "168e025140eecccc25fd62208bc0338722b9650a6a5da180ad5fe51673d58016",
-      "bytes": 330
+      "sha256": "7f04a1c674925bcfc3044e2d0728eae8d0b75f3ddbc4de863c60788ac0d525a3",
+      "body_sha256": "712662748cd5b0e3290e4ad7b50700e044179be0a55aa75b731f8eea7af24565",
+      "bytes": 337
     },
     {
       "slug": "quick-guide-5ghz-routerboard-ax-series",

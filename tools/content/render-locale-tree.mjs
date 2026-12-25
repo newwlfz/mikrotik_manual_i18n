@@ -18,6 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
+import YAML from 'yaml';
 import localeRegistry from './locales.js';
 
 /** 与 `from-release.mjs#NAMES` 相同的 token 集合。 */
@@ -84,6 +85,7 @@ export const INCLUDE_RULES = [
         'config/table-headers.yml',
         'config/technical-headings.yml',
         'config/translation.yml',
+        'config/translation-exclusions.yml',
       ].includes(rel),
     reason: 'shared config',
   },
@@ -280,6 +282,43 @@ export function mergePackageJson(localText, renderedText) {
     merged[section] = {...(local[section] || {}), ...(rendered[section] || {})};
   }
   return `${JSON.stringify(merged, null, 2)}\n`;
+}
+
+/**
+ * `config/translation-exclusions.yml` 的确定性合并规则：
+ *   - 规则、source/overlay 前缀与 reason 以 hub 模板为准（上游结构变化会下发）；
+ *   - `preserved_labels[].expected` 是语种自己的译文，**本地非空值优先**。
+ *
+ * 这样共享的排除规则能随 sync-locale-code 更新，而各语种已填好的侧边栏标签
+ * 不会被模板里的空值覆盖；注释与模板格式由 yaml Document 保留。
+ */
+export function mergeTranslationExclusions(localText, renderedText) {
+  const local = YAML.parse(localText) || {};
+  const templateDoc = YAML.parseDocument(renderedText);
+  if (templateDoc.errors.length) return renderedText;
+  const expected = new Map();
+  for (const rule of Array.isArray(local.exclusions) ? local.exclusions : []) {
+    for (const label of Array.isArray(rule?.preserved_labels) ? rule.preserved_labels : []) {
+      if (!rule?.id || !label?.key || typeof label.expected !== 'string' || !label.expected.trim()) continue;
+      expected.set(`${rule.id}\u0000${label.key}`, label.expected);
+    }
+  }
+  const exclusions = templateDoc.get('exclusions');
+  if (YAML.isSeq(exclusions)) {
+    for (const rule of exclusions.items) {
+      if (!YAML.isMap(rule)) continue;
+      const id = rule.get('id');
+      const labels = rule.get('preserved_labels');
+      if (!YAML.isSeq(labels)) continue;
+      for (const label of labels.items) {
+        if (!YAML.isMap(label)) continue;
+        const key = label.get('key');
+        const value = expected.get(`${id}\u0000${key}`);
+        if (value) label.set('expected', value);
+      }
+    }
+  }
+  return templateDoc.toString({lineWidth: 0});
 }
 
 /** CLI：给一次渲染结果做自检（不写任何目标仓）。 */

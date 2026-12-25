@@ -15,7 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {mergePackageJson, renderTree, resolveTokens, shouldSync} from './render-locale-tree.mjs';
+import {mergePackageJson, mergeTranslationExclusions, renderTree, resolveTokens, shouldSync} from './render-locale-tree.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -80,6 +80,19 @@ export function syncLocale({locale, target, template, localesFile, dryRun = fals
     if (file.path === 'package.json' && current) {
       try {
         next = Buffer.from(mergePackageJson(current.toString('utf8'), file.content.toString('utf8')), 'utf8');
+      } catch (error) {
+        errors.push({path: file.path, reason: `merge failed: ${error.message}`});
+        continue;
+      }
+    }
+
+    // 排除规则来自 hub，但 preserved_labels 的 expected 是语种自己的译文：合并时保留非空值。
+    if (file.path === 'config/translation-exclusions.yml' && current) {
+      try {
+        next = Buffer.from(
+          mergeTranslationExclusions(current.toString('utf8'), file.content.toString('utf8')),
+          'utf8',
+        );
       } catch (error) {
         errors.push({path: file.path, reason: `merge failed: ${error.message}`});
         continue;

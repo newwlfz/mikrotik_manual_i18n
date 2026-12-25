@@ -8,10 +8,14 @@
 # translation-patches) — those govern single blocks inside a translated page.
 #
 # Matching is generic and configuration-driven: no product slug is named here.
-# `source_prefixes` are repo-relative prefixes of the English source path
-# (the D-phase hardware/quick-guides/ tree); `overlay_segment_prefixes` match
-# any path segment of the overlay-relative path, which also covers a
-# pre-rebase tree where quick-guide-*.md pages sit under hardware/<category>/.
+# `source_prefixes` are repo-relative prefixes of the English source path for
+# the child guide/safety pages only; `overlay_segment_prefixes` match any path
+# segment of the overlay-relative path, which also covers a pre-rebase tree
+# where quick-guide-*.md pages sit under hardware/<category>/. The category's
+# landing page (`hardware/quick-guides/quick-guides.md`) matches neither and is
+# intentionally translated: its title and intro are prose and its card labels,
+# descriptions and model names are rendered by QuickGuideCardList from the
+# still-English child metadata.
 #
 # Sidebar category labels are catalogue entries, NOT pages. They stay
 # translatable: the English key below keeps its reviewed per-locale wording in
@@ -25,18 +29,20 @@ exclusions:
   - id: official-multilingual-quick-guides
     section: hardware
     source_prefixes:
-      - 'hardware/quick-guides/'
+      - 'hardware/quick-guides/quick-guide-'
+      - 'hardware/quick-guides/safety-'
     overlay_segment_prefixes:
       - 'quick-guide-'
     preserved_labels:
       - key: 'Quick Guides'
         expected: ''
     reason: >-
-      Every official Quick Guide already ships dozens of language sections in
-      the page itself (29 in the CCR2216 guide alone), including an official
-      PRC Chinese section. Translating the surrounding page only wraps that
-      multilingual document in a second Chinese frame. Only the category name
-      is translated.
+      Every official Quick Guide / safety page already ships dozens of language
+      sections in the page itself (29 in the CCR2216 guide alone), including an
+      official PRC Chinese section, so only the pages themselves stay in the
+      English source bytes. The category landing page is translated normally;
+      the QuickGuideCardList wrapper localizes its card prefixes and PDF excerpt
+      deterministically while preserving model names.
 
 # Downstream note: tools/translate/normalize-hardware-titles.mjs (the POST stage
 # in tools/pipeline/translate-stages.mjs) rewrites hardware titles independently
