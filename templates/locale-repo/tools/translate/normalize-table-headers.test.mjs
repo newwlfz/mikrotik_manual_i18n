@@ -3,11 +3,11 @@
  *
  * The observed failure: a table whose body is already Chinese keeps an
  * English label row, the model answers the header with its input, and the
- * table stays pending or quarantined. These tests pin the three rules that
- * keep the pass safe: only configured whole cells / attribute values, only
- * when the body is translated, and never inside a fence. The CLI Reference
- * MDX argument tables follow the same rules through their `<ArgTable>`
- * attribute header.
+ * table stays pending or quarantined. These tests pin the rules that keep the
+ * pass safe: only configured whole cells / attribute values, the pipe-table
+ * body check, and never inside a fence. The CLI Reference MDX argument tables
+ * are structural component labels, so their `<ArgTable>` attribute header is
+ * localized even when the parameter rows are mostly identifiers.
  *
  * Run from the hub root:
  *   node --test templates/locale-repo/tools/translate/normalize-table-headers.test.mjs
@@ -113,8 +113,9 @@ test('the shared config carries the reviewed zh-Hans labels', () => {
 // `<ArgTable>` element. The planner classifies that line as component
 // structure, so nothing in the batch chain rewrote it and every translated
 // CLI page kept English headers (`Flag | Name | Description`). These cases pin
-// the same three rules the pipe tables follow: only configured whole values,
-// only when the body is translated, never inside a fence.
+// the rules the pipe tables follow: only configured whole values and never
+// inside a fence. Unlike a pipe table, the ArgTable header is structural UI
+// copy in a locale overlay, so the body-translated check does not apply.
 
 const CLI_LABELS = new Map([
   ['argument', '参数'],
@@ -140,7 +141,7 @@ test('a translated ArgTable body gets its configured header labels', () => {
   assert.ok(result.text.includes('<ArgTableRow arg="I" typ="inactive">非活动'));
 });
 
-test('an all-English ArgTable parameter table keeps its English header', () => {
+test('an ArgTable parameter table localizes structural headers even when rows are mostly identifiers', () => {
   const markdown = [
     '<ArgTable c1="Argument" c2="Type" c3="Description">',
     '<ArgTableRow arg="mode" typ="enum">managed</ArgTableRow>',
@@ -148,8 +149,9 @@ test('an all-English ArgTable parameter table keeps its English header', () => {
     '</ArgTable>',
   ].join('\n');
   const result = normalizeTableHeaders(markdown, {locale: 'zh-Hans', labels: CLI_LABELS});
-  assert.equal(result.changed, false);
-  assert.equal(result.text, markdown);
+  assert.equal(result.changed, true);
+  assert.equal(result.replacements, 3);
+  assert.ok(result.text.startsWith('<ArgTable c1="参数" c2="类型" c3="描述">'));
 });
 
 test('only a whole plain attribute value is rewritten', () => {

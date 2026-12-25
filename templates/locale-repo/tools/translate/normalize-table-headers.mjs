@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Translate the header row of a table whose body is already translated.
+ * Translate the header row of a table in a locale overlay, including the CLI
+ * Reference `<ArgTable>` headers.
  *
  * A table header is prose, but the row-level retry cannot finish it: the model
  * sees a label row such as `| Profile | profile= | Use |` above rows that
@@ -24,10 +25,14 @@
  *
  *   - a header cell / attribute value is rewritten only when it is exactly
  *     one configured label (no markup, no extra words);
- *   - and only when the body of the same table already carries target-language
- *     text. An all-English parameter table is untouched: its header stays
- *     English with the rest of the table, which is the documented CLI
- *     parameter-table policy.
+ *   - a Markdown pipe-table header is rewritten only when the body of the
+ *     same table already carries target-language text. An all-English
+ *     parameter table is untouched: its header stays English with the rest of
+ *     the table, which is the documented CLI parameter-table policy;
+ *   - an `<ArgTable>` header is structural UI copy in a locale overlay, so it
+ *     is localized even when the parameter rows are mostly identifiers or
+ *     empty descriptions. These tables are generated MDX and the translated
+ *     row bodies may legitimately stay English (`disabled`, `yes/no`).
  *
  * Fenced code is skipped line by line, so a table shown as an example is never
  * rewritten. The pass is idempotent and writes a file only when a cell changed.
@@ -213,9 +218,10 @@ export function rewriteArgTableHeader(line, labels) {
 /**
  * Normalize every table header in one Markdown document.
  *
- * The table body is the run of table lines after the separator; it is scanned
- * for target text before the header is touched, so a table that is still
- * English keeps its English header.
+ * For a Markdown pipe table the body is the run of table lines after the
+ * separator; it is scanned for target text before the header is touched, so a
+ * table that is still English keeps its English header. `<ArgTable>` headers
+ * are structural component labels and are rewritten without that check.
  *
  * @returns {{text: string, changed: boolean, replacements: number}}
  */
@@ -248,11 +254,12 @@ export function normalizeTableHeaders(markdown, {locale, labels}) {
   }
   // The CLI Reference tables are MDX: the header is the attribute row of an
   // `<ArgTable>` element and the body is the run of `<ArgTableRow>` elements
-  // after it. The same "body already translated" rule applies: an all-English
-  // parameter table keeps its English header (the documented CLI policy), a
-  // table whose rows carry target text gets its reviewed header wording.
+  // after it. These pages live in the locale overlay, so localizing the
+  // structural header (Argument/Type/Description/Flag/Name/Read-only …) is safe
+  // even when parameter rows are mostly identifiers or empty descriptions.
   // Fenced code is skipped line by line, so a table shown as an example is
   // never rewritten.
+  inFence = false;
   for (let index = 0; index < lines.length; index++) {
     const line = lines[index];
     // A closing fence must be recognised while `inFence` is true, otherwise the
@@ -264,10 +271,6 @@ export function normalizeTableHeaders(markdown, {locale, labels}) {
     }
     if (inFence) continue;
     if (!ARG_TABLE_HEADER.test(line)) continue;
-    const table = parseTables(lines.slice(index).join('\n'))[0];
-    if (!table) continue;
-    const body = table.rows.map((row) => row.text || '');
-    if (!body.some((row) => carriesTargetText(row, locale))) continue;
     const rewritten = rewriteArgTableHeader(line, labels);
     if (rewritten.replacements > 0) {
       lines[index] = rewritten.line;
