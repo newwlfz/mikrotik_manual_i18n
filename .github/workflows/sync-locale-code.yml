@@ -58,6 +58,11 @@ jobs:
         with:
           node-version: '22'
 
+      # 渲染器会合并 config/translation-exclusions.yml，需要 package.json 里的
+      # `yaml` 依赖；缺依赖时渲染失败，且下面的摘要会掩盖成 0 changed（已不再）。
+      - name: Install dependencies
+        run: npm ci
+
       - name: Resolve the target locales
         id: targets
         env:
@@ -137,7 +142,10 @@ jobs:
             changes=$(node -e 'try{process.stdout.write(String(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).changed.length))}catch{process.stdout.write("0")}' "$RUNNER_TEMP/sync-$locale.json")
             orphans=$(node -e 'try{process.stdout.write(String(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).orphans.length))}catch{process.stdout.write("0")}' "$RUNNER_TEMP/sync-$locale.json")
 
-            if [ "${DRY_RUN:-false}" = 'true' ]; then
+            # 渲染失败时保持 failed：不能因为 count 为 0 就改写成 unchanged。
+            if [ "$outcome" = 'failed' ]; then
+              :
+            elif [ "${DRY_RUN:-false}" = 'true' ]; then
               outcome='dry-run'
             elif [ "$changes" -gt 0 ]; then
               if git -C "$work" add -A >/dev/null 2>&1 && \
