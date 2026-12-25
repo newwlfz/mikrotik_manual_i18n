@@ -2,20 +2,20 @@
   "schema": 1,
   "owner": "51843514888",
   "owner_generation": 44,
-  "lease_until": 1798235001110,
+  "lease_until": 1798236807359,
   "acquired_at": "2026-12-25T20:28:12.055Z",
-  "updated_at": "2026-12-25T20:58:21.110Z",
+  "updated_at": "2026-12-25T21:28:27.359Z",
   "resumed": false,
   "handed_off_by": "51810658679",
   "dispatches": {
-    "newwlfz/mikrotik_manual_zh_hans": 1798232296314
+    "newwlfz/mikrotik_manual_zh_hans": 1798234102549
   },
-  "rounds": 2,
+  "rounds": 3,
   "generation": 44,
   "last_run_id": "51810658679",
   "handed_off_at": "2026-12-25T20:27:50.396Z",
   "last_llm_sync": 1798208811190,
   "last_upstream_sync": 1798185303567,
   "last_round": "zh-Hans: dispatched (due) | llm-config: dispatched (no-state) | fidelity: dispatched (daily) | upstream-sync: fresh",
-  "last_llm_dispatch": 1798232296314
+  "last_llm_dispatch": 1798234102549
 }
