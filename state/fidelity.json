@@ -1,71 +1,43 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-25T23:59:23.334Z",
-  "seed": "2026-12-25",
+  "checked_at": "2026-12-26T00:29:23.983Z",
+  "seed": "2026-12-26",
   "origin": "https://newwlfz.github.io/mikrotik_manual_i18n",
   "sampled": 20,
   "differing": 0,
   "results": [
     {
-      "file": "hardware/wireless-systems/lhg-5axd.md",
-      "officialUrl": "https://manual.mikrotik.com/hardware/lhg-5axd",
-      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/hardware/lhg-5axd",
+      "file": "docs/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
+      "officialUrl": "https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg",
+      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg",
       "officialStatus": 200,
       "ourStatus": 200,
       "official": {
-        "headings": 8,
-        "images": 10,
-        "tables": 0,
-        "tablesAll": 0,
-        "codeBlocks": 0,
+        "headings": 11,
+        "images": 14,
+        "tables": 1,
+        "tablesAll": 1,
+        "codeBlocks": 11,
         "links": 89,
         "cards": 0,
-        "textLength": 8583
+        "textLength": 16147
       },
       "ours": {
-        "headings": 8,
-        "images": 10,
-        "tables": 0,
-        "tablesAll": 0,
-        "codeBlocks": 0,
+        "headings": 11,
+        "images": 14,
+        "tables": 1,
+        "tablesAll": 1,
+        "codeBlocks": 11,
         "links": 93,
         "cards": 0,
-        "textLength": 8733
+        "textLength": 17629
       },
       "differences": []
     },
     {
-      "file": "docs/cli-reference/disk/nvme-discover.md",
-      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/disk/nvme-discover",
-      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/disk/nvme-discover",
-      "officialStatus": 200,
-      "ourStatus": 200,
-      "official": {
-        "headings": 2,
-        "images": 2,
-        "tables": 2,
-        "tablesAll": 2,
-        "codeBlocks": 0,
-        "links": 106,
-        "cards": 0,
-        "textLength": 1773
-      },
-      "ours": {
-        "headings": 2,
-        "images": 2,
-        "tables": 2,
-        "tablesAll": 2,
-        "codeBlocks": 0,
-        "links": 110,
-        "cards": 0,
-        "textLength": 1894
-      },
-      "differences": []
-    },
-    {
-      "file": "docs/cli-reference/cmr/layout/add-devices.md",
-      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/cmr/layout/add-devices",
-      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/cmr/layout/add-devices",
+      "file": "docs/cli-reference/system/swos/save-config.md",
+      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/system/swos/save-config",
+      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/system/swos/save-config",
       "officialStatus": 200,
       "ourStatus": 200,
       "official": {
@@ -73,139 +45,167 @@
         "images": 2,
         "tables": 1,
         "tablesAll": 1,
-        "codeBlocks": 0,
-        "links": 102,
-        "cards": 0,
-        "textLength": 1721
-      },
-      "ours": {
-        "headings": 2,
-        "images": 2,
-        "tables": 1,
-        "tablesAll": 1,
-        "codeBlocks": 0,
-        "links": 106,
-        "cards": 0,
-        "textLength": 1821
-      },
-      "differences": []
-    },
-    {
-      "file": "hardware/iot-products/tg-bt5-out.md",
-      "officialUrl": "https://manual.mikrotik.com/hardware/tg-bt5-out",
-      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/hardware/tg-bt5-out",
-      "officialStatus": 200,
-      "ourStatus": 200,
-      "official": {
-        "headings": 15,
-        "images": 16,
-        "tables": 4,
-        "tablesAll": 4,
-        "codeBlocks": 0,
-        "links": 100,
-        "cards": 0,
-        "textLength": 13951
-      },
-      "ours": {
-        "headings": 15,
-        "images": 16,
-        "tables": 4,
-        "tablesAll": 4,
-        "codeBlocks": 0,
-        "links": 104,
-        "cards": 0,
-        "textLength": 14170
-      },
-      "differences": []
-    },
-    {
-      "file": "hardware/quick-guides/quick-guide-netfiber-9.md",
-      "officialUrl": "https://manual.mikrotik.com/hardware/quick-guide-netfiber-9",
-      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/hardware/quick-guide-netfiber-9",
-      "officialStatus": 200,
-      "ourStatus": 200,
-      "official": {
-        "headings": 32,
-        "images": 34,
-        "tables": 1,
-        "tablesAll": 29,
-        "codeBlocks": 0,
-        "links": 404,
-        "cards": 0,
-        "textLength": 116823
-      },
-      "ours": {
-        "headings": 32,
-        "images": 34,
-        "tables": 0,
-        "tablesAll": 0,
-        "codeBlocks": 0,
-        "links": 408,
-        "cards": 0,
-        "textLength": 118898
-      },
-      "differences": []
-    },
-    {
-      "file": "hardware/switches/crs106-1c-5s.md",
-      "officialUrl": "https://manual.mikrotik.com/hardware/crs106-1c-5s",
-      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/hardware/crs106-1c-5s",
-      "officialStatus": 200,
-      "ourStatus": 200,
-      "official": {
-        "headings": 16,
-        "images": 7,
-        "tables": 1,
-        "tablesAll": 1,
-        "codeBlocks": 0,
-        "links": 120,
-        "cards": 0,
-        "textLength": 10136
-      },
-      "ours": {
-        "headings": 16,
-        "images": 7,
-        "tables": 1,
-        "tablesAll": 1,
-        "codeBlocks": 0,
-        "links": 124,
-        "cards": 0,
-        "textLength": 10311
-      },
-      "differences": []
-    },
-    {
-      "file": "docs/cli-reference/tool/traffic-generator/quick.md",
-      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/tool/traffic-generator/quick",
-      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/tool/traffic-generator/quick",
-      "officialStatus": 200,
-      "ourStatus": 200,
-      "official": {
-        "headings": 2,
-        "images": 2,
-        "tables": 2,
-        "tablesAll": 2,
-        "codeBlocks": 0,
-        "links": 127,
-        "cards": 0,
-        "textLength": 3826
-      },
-      "ours": {
-        "headings": 2,
-        "images": 2,
-        "tables": 2,
-        "tablesAll": 2,
         "codeBlocks": 0,
         "links": 131,
         "cards": 0,
-        "textLength": 3952
+        "textLength": 1694
+      },
+      "ours": {
+        "headings": 2,
+        "images": 2,
+        "tables": 1,
+        "tablesAll": 1,
+        "codeBlocks": 0,
+        "links": 135,
+        "cards": 0,
+        "textLength": 1815
       },
       "differences": []
     },
     {
-      "file": "docs/cli-reference/interface/wireless/sniffer.md",
-      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/interface/wireless/sniffer",
-      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/interface/wireless/sniffer",
+      "file": "docs/cli-reference/ip/kid-control/device/reset-counters.md",
+      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/ip/kid-control/device/reset-counters",
+      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/ip/kid-control/device/reset-counters",
+      "officialStatus": 200,
+      "ourStatus": 200,
+      "official": {
+        "headings": 2,
+        "images": 2,
+        "tables": 0,
+        "tablesAll": 0,
+        "codeBlocks": 0,
+        "links": 124,
+        "cards": 0,
+        "textLength": 1591
+      },
+      "ours": {
+        "headings": 2,
+        "images": 2,
+        "tables": 0,
+        "tablesAll": 0,
+        "codeBlocks": 0,
+        "links": 128,
+        "cards": 0,
+        "textLength": 1725
+      },
+      "differences": []
+    },
+    {
+      "file": "hardware/ethernet-routers/ccr2004-1g-12s-plus-2xs.md",
+      "officialUrl": "https://manual.mikrotik.com/hardware/ccr2004-1g-12s-plus-2xs",
+      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/hardware/ccr2004-1g-12s-plus-2xs",
+      "officialStatus": 200,
+      "ourStatus": 200,
+      "official": {
+        "headings": 18,
+        "images": 9,
+        "tables": 0,
+        "tablesAll": 0,
+        "codeBlocks": 0,
+        "links": 119,
+        "cards": 0,
+        "textLength": 11869
+      },
+      "ours": {
+        "headings": 18,
+        "images": 9,
+        "tables": 0,
+        "tablesAll": 0,
+        "codeBlocks": 0,
+        "links": 123,
+        "cards": 0,
+        "textLength": 12110
+      },
+      "differences": []
+    },
+    {
+      "file": "hardware/routerboard/rb450gx4.md",
+      "officialUrl": "https://manual.mikrotik.com/hardware/rb450gx4",
+      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/hardware/rb450gx4",
+      "officialStatus": 200,
+      "ourStatus": 200,
+      "official": {
+        "headings": 16,
+        "images": 6,
+        "tables": 1,
+        "tablesAll": 1,
+        "codeBlocks": 0,
+        "links": 82,
+        "cards": 0,
+        "textLength": 11510
+      },
+      "ours": {
+        "headings": 16,
+        "images": 6,
+        "tables": 1,
+        "tablesAll": 1,
+        "codeBlocks": 0,
+        "links": 86,
+        "cards": 0,
+        "textLength": 11651
+      },
+      "differences": []
+    },
+    {
+      "file": "hardware/ethernet-routers/ccr1016-12g.md",
+      "officialUrl": "https://manual.mikrotik.com/hardware/ccr1016-12g",
+      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/hardware/ccr1016-12g",
+      "officialStatus": 200,
+      "ourStatus": 200,
+      "official": {
+        "headings": 17,
+        "images": 8,
+        "tables": 1,
+        "tablesAll": 1,
+        "codeBlocks": 0,
+        "links": 114,
+        "cards": 0,
+        "textLength": 11715
+      },
+      "ours": {
+        "headings": 17,
+        "images": 8,
+        "tables": 1,
+        "tablesAll": 1,
+        "codeBlocks": 0,
+        "links": 118,
+        "cards": 0,
+        "textLength": 11934
+      },
+      "differences": []
+    },
+    {
+      "file": "docs/cli-reference/ip/dns/cache/flush.md",
+      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/ip/dns/cache/flush",
+      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/ip/dns/cache/flush",
+      "officialStatus": 200,
+      "ourStatus": 200,
+      "official": {
+        "headings": 2,
+        "images": 2,
+        "tables": 0,
+        "tablesAll": 0,
+        "codeBlocks": 0,
+        "links": 127,
+        "cards": 0,
+        "textLength": 1530
+      },
+      "ours": {
+        "headings": 2,
+        "images": 2,
+        "tables": 0,
+        "tablesAll": 0,
+        "codeBlocks": 0,
+        "links": 131,
+        "cards": 0,
+        "textLength": 1646
+      },
+      "differences": []
+    },
+    {
+      "file": "docs/cli-reference/ip/firewall/calea.md",
+      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/ip/firewall/calea",
+      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/ip/firewall/calea",
       "officialStatus": 200,
       "ourStatus": 200,
       "official": {
@@ -214,9 +214,9 @@
         "tables": 1,
         "tablesAll": 1,
         "codeBlocks": 0,
-        "links": 161,
+        "links": 128,
         "cards": 0,
-        "textLength": 3189
+        "textLength": 15962
       },
       "ours": {
         "headings": 2,
@@ -224,156 +224,72 @@
         "tables": 1,
         "tablesAll": 1,
         "codeBlocks": 0,
-        "links": 165,
+        "links": 132,
         "cards": 0,
-        "textLength": 3323
+        "textLength": 16100
       },
       "differences": []
     },
     {
-      "file": "docs/cli-reference/interface/mesh/port.md",
-      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/interface/mesh/port",
-      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/interface/mesh/port",
+      "file": "docs/cli-reference/disk/monitor-traffic.md",
+      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/disk/monitor-traffic",
+      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/disk/monitor-traffic",
       "officialStatus": 200,
       "ourStatus": 200,
       "official": {
         "headings": 2,
         "images": 2,
-        "tables": 3,
-        "tablesAll": 3,
+        "tables": 1,
+        "tablesAll": 1,
         "codeBlocks": 0,
-        "links": 138,
+        "links": 106,
         "cards": 0,
-        "textLength": 2914
+        "textLength": 2644
       },
       "ours": {
         "headings": 2,
         "images": 2,
-        "tables": 3,
-        "tablesAll": 3,
+        "tables": 1,
+        "tablesAll": 1,
         "codeBlocks": 0,
-        "links": 142,
+        "links": 110,
         "cards": 0,
-        "textLength": 3046
+        "textLength": 2762
       },
       "differences": []
     },
     {
-      "file": "hardware/quick-guides/quick-guide-g17-a-wap-lr8-kit.md",
-      "officialUrl": "https://manual.mikrotik.com/hardware/quick-guide-g17-a-wap-lr8-kit",
-      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/hardware/quick-guide-g17-a-wap-lr8-kit",
+      "file": "hardware/switches/crs326-24s-plus-2q-plus-rm.md",
+      "officialUrl": "https://manual.mikrotik.com/hardware/crs326-24s-plus-2q-plus-rm",
+      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/hardware/crs326-24s-plus-2q-plus-rm",
       "officialStatus": 200,
       "ourStatus": 200,
       "official": {
-        "headings": 33,
-        "images": 34,
-        "tables": 3,
-        "tablesAll": 33,
-        "codeBlocks": 0,
-        "links": 408,
-        "cards": 0,
-        "textLength": 171390
-      },
-      "ours": {
-        "headings": 33,
-        "images": 34,
-        "tables": 2,
-        "tablesAll": 2,
-        "codeBlocks": 0,
-        "links": 412,
-        "cards": 0,
-        "textLength": 174257
-      },
-      "differences": []
-    },
-    {
-      "file": "hardware/switches/crs326-24g-2s-plus-in.md",
-      "officialUrl": "https://manual.mikrotik.com/hardware/crs326-24g-2s-plus-in",
-      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/hardware/crs326-24g-2s-plus-in",
-      "officialStatus": 200,
-      "ourStatus": 200,
-      "official": {
-        "headings": 12,
-        "images": 4,
-        "tables": 1,
-        "tablesAll": 1,
-        "codeBlocks": 0,
-        "links": 109,
-        "cards": 0,
-        "textLength": 7955
-      },
-      "ours": {
-        "headings": 12,
-        "images": 4,
-        "tables": 1,
-        "tablesAll": 1,
-        "codeBlocks": 0,
-        "links": 113,
-        "cards": 0,
-        "textLength": 8147
-      },
-      "differences": []
-    },
-    {
-      "file": "hardware/switches/crs354-48g-4s-plus-2q-plus-rm.md",
-      "officialUrl": "https://manual.mikrotik.com/hardware/crs354-48g-4s-plus-2q-plus-rm",
-      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/hardware/crs354-48g-4s-plus-2q-plus-rm",
-      "officialStatus": 200,
-      "ourStatus": 200,
-      "official": {
-        "headings": 10,
-        "images": 5,
-        "tables": 1,
-        "tablesAll": 1,
-        "codeBlocks": 0,
-        "links": 104,
-        "cards": 0,
-        "textLength": 8139
-      },
-      "ours": {
-        "headings": 10,
+        "headings": 11,
         "images": 5,
         "tables": 1,
         "tablesAll": 1,
         "codeBlocks": 0,
         "links": 108,
         "cards": 0,
-        "textLength": 8379
-      },
-      "differences": []
-    },
-    {
-      "file": "hardware/quick-guides/quick-guide-g14-a-hap-ac-lte6.md",
-      "officialUrl": "https://manual.mikrotik.com/hardware/quick-guide-g14-a-hap-ac-lte6",
-      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/hardware/quick-guide-g14-a-hap-ac-lte6",
-      "officialStatus": 200,
-      "ourStatus": 200,
-      "official": {
-        "headings": 34,
-        "images": 35,
-        "tables": 5,
-        "tablesAll": 34,
-        "codeBlocks": 0,
-        "links": 434,
-        "cards": 0,
-        "textLength": 135774
+        "textLength": 8291
       },
       "ours": {
-        "headings": 34,
-        "images": 35,
-        "tables": 4,
-        "tablesAll": 4,
+        "headings": 11,
+        "images": 5,
+        "tables": 1,
+        "tablesAll": 1,
         "codeBlocks": 0,
-        "links": 438,
+        "links": 112,
         "cards": 0,
-        "textLength": 136727
+        "textLength": 8478
       },
       "differences": []
     },
     {
-      "file": "docs/cli-reference/interface/wifi/reset-mac-address.md",
-      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/reset-mac-address",
-      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/interface/wifi/reset-mac-address",
+      "file": "docs/cli-reference/app/remove.md",
+      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/app/remove",
+      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/app/remove",
       "officialStatus": 200,
       "ourStatus": 200,
       "official": {
@@ -382,9 +298,9 @@
         "tables": 0,
         "tablesAll": 0,
         "codeBlocks": 0,
-        "links": 164,
+        "links": 97,
         "cards": 0,
-        "textLength": 1927
+        "textLength": 1364
       },
       "ours": {
         "headings": 2,
@@ -392,72 +308,100 @@
         "tables": 0,
         "tablesAll": 0,
         "codeBlocks": 0,
-        "links": 168,
+        "links": 101,
         "cards": 0,
-        "textLength": 2057
+        "textLength": 1472
       },
       "differences": []
     },
     {
-      "file": "docs/diagnostics-monitoring-and-troubleshooting/speed-test.md",
-      "officialUrl": "https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/speed-test",
-      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/diagnostics-monitoring-and-troubleshooting/speed-test",
+      "file": "docs/cli-reference/interface/macsec/reset-counters.md",
+      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/interface/macsec/reset-counters",
+      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/interface/macsec/reset-counters",
       "officialStatus": 200,
       "ourStatus": 200,
       "official": {
-        "headings": 11,
+        "headings": 2,
         "images": 2,
-        "tables": 1,
-        "tablesAll": 1,
-        "codeBlocks": 9,
-        "links": 93,
+        "tables": 0,
+        "tablesAll": 0,
+        "codeBlocks": 0,
+        "links": 138,
         "cards": 0,
-        "textLength": 10151
+        "textLength": 1834
       },
       "ours": {
-        "headings": 11,
+        "headings": 2,
         "images": 2,
-        "tables": 1,
-        "tablesAll": 1,
-        "codeBlocks": 9,
-        "links": 97,
+        "tables": 0,
+        "tablesAll": 0,
+        "codeBlocks": 0,
+        "links": 142,
         "cards": 0,
-        "textLength": 10368
+        "textLength": 1963
       },
       "differences": []
     },
     {
-      "file": "docs/system-information-and-utilities/fetch.md",
-      "officialUrl": "https://manual.mikrotik.com/docs/system-information-and-utilities/fetch",
-      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/system-information-and-utilities/fetch",
+      "file": "hardware/ethernet-routers/ethernet-routers.md",
+      "officialUrl": "https://manual.mikrotik.com/hardware/ethernet-routers",
+      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/hardware/ethernet-routers",
       "officialStatus": 200,
       "ourStatus": 200,
       "official": {
-        "headings": 11,
+        "headings": 38,
         "images": 2,
         "tables": 0,
         "tablesAll": 0,
-        "codeBlocks": 15,
-        "links": 94,
-        "cards": 0,
-        "textLength": 11296
+        "codeBlocks": 0,
+        "links": 109,
+        "cards": 185,
+        "textLength": 12162
       },
       "ours": {
-        "headings": 11,
+        "headings": 38,
         "images": 2,
         "tables": 0,
         "tablesAll": 0,
-        "codeBlocks": 15,
-        "links": 97,
-        "cards": 0,
-        "textLength": 11725
+        "codeBlocks": 0,
+        "links": 113,
+        "cards": 185,
+        "textLength": 3694
       },
       "differences": []
     },
     {
-      "file": "docs/cli-reference/tool/netwatch.md",
-      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/tool/netwatch",
-      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/tool/netwatch",
+      "file": "docs/wireless/wifi-ac.md",
+      "officialUrl": "https://manual.mikrotik.com/docs/wireless/wifi-ac",
+      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/wireless/wifi-ac",
+      "officialStatus": 200,
+      "ourStatus": 200,
+      "official": {
+        "headings": 3,
+        "images": 2,
+        "tables": 1,
+        "tablesAll": 1,
+        "codeBlocks": 0,
+        "links": 63,
+        "cards": 0,
+        "textLength": 3162
+      },
+      "ours": {
+        "headings": 3,
+        "images": 2,
+        "tables": 1,
+        "tablesAll": 1,
+        "codeBlocks": 0,
+        "links": 67,
+        "cards": 0,
+        "textLength": 3272
+      },
+      "differences": []
+    },
+    {
+      "file": "docs/cli-reference/file.md",
+      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/file",
+      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/file",
       "officialStatus": 200,
       "ourStatus": 200,
       "official": {
@@ -466,93 +410,37 @@
         "tables": 3,
         "tablesAll": 3,
         "codeBlocks": 0,
-        "links": 162,
+        "links": 99,
         "cards": 0,
-        "textLength": 11178
+        "textLength": 2746
       },
       "ours": {
         "headings": 2,
         "images": 2,
         "tables": 3,
         "tablesAll": 3,
-        "codeBlocks": 0,
-        "links": 166,
-        "cards": 0,
-        "textLength": 11184
-      },
-      "differences": []
-    },
-    {
-      "file": "hardware/lte-products/chateau-lte7-ax.md",
-      "officialUrl": "https://manual.mikrotik.com/hardware/chateau-lte7-ax",
-      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/hardware/chateau-lte7-ax",
-      "officialStatus": 200,
-      "ourStatus": 200,
-      "official": {
-        "headings": 17,
-        "images": 9,
-        "tables": 5,
-        "tablesAll": 5,
-        "codeBlocks": 0,
-        "links": 114,
-        "cards": 0,
-        "textLength": 10632
-      },
-      "ours": {
-        "headings": 17,
-        "images": 9,
-        "tables": 5,
-        "tablesAll": 5,
-        "codeBlocks": 0,
-        "links": 118,
-        "cards": 0,
-        "textLength": 10909
-      },
-      "differences": []
-    },
-    {
-      "file": "docs/cli-reference/system/default-configuration/script.md",
-      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/system/default-configuration/script",
-      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/system/default-configuration/script",
-      "officialStatus": 200,
-      "ourStatus": 200,
-      "official": {
-        "headings": 2,
-        "images": 2,
-        "tables": 1,
-        "tablesAll": 1,
-        "codeBlocks": 0,
-        "links": 130,
-        "cards": 0,
-        "textLength": 2034
-      },
-      "ours": {
-        "headings": 2,
-        "images": 2,
-        "tables": 1,
-        "tablesAll": 1,
-        "codeBlocks": 0,
-        "links": 134,
-        "cards": 0,
-        "textLength": 2187
-      },
-      "differences": []
-    },
-    {
-      "file": "docs/cli-reference/iot/bluetooth/reset-counters.md",
-      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/reset-counters",
-      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/iot/bluetooth/reset-counters",
-      "officialStatus": 200,
-      "ourStatus": 200,
-      "official": {
-        "headings": 2,
-        "images": 2,
-        "tables": 0,
-        "tablesAll": 0,
         "codeBlocks": 0,
         "links": 103,
         "cards": 0,
-        "textLength": 1541
+        "textLength": 2831
+      },
+      "differences": []
+    },
+    {
+      "file": "docs/cli-reference/tool/apptraffic/stats/clear.md",
+      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/tool/apptraffic/stats/clear",
+      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/tool/apptraffic/stats/clear",
+      "officialStatus": 200,
+      "ourStatus": 200,
+      "official": {
+        "headings": 2,
+        "images": 2,
+        "tables": 0,
+        "tablesAll": 0,
+        "codeBlocks": 0,
+        "links": 121,
+        "cards": 0,
+        "textLength": 1535
       },
       "ours": {
         "headings": 2,
@@ -560,9 +448,121 @@
         "tables": 0,
         "tablesAll": 0,
         "codeBlocks": 0,
+        "links": 125,
+        "cards": 0,
+        "textLength": 1660
+      },
+      "differences": []
+    },
+    {
+      "file": "docs/cli-reference/cmr/push-button.md",
+      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/cmr/push-button",
+      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/cmr/push-button",
+      "officialStatus": 200,
+      "ourStatus": 200,
+      "official": {
+        "headings": 2,
+        "images": 2,
+        "tables": 2,
+        "tablesAll": 2,
+        "codeBlocks": 0,
+        "links": 97,
+        "cards": 0,
+        "textLength": 1764
+      },
+      "ours": {
+        "headings": 2,
+        "images": 2,
+        "tables": 2,
+        "tablesAll": 2,
+        "codeBlocks": 0,
+        "links": 101,
+        "cards": 0,
+        "textLength": 1837
+      },
+      "differences": []
+    },
+    {
+      "file": "docs/diagnostics-monitoring-and-troubleshooting/profiler.md",
+      "officialUrl": "https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/profiler",
+      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/diagnostics-monitoring-and-troubleshooting/profiler",
+      "officialStatus": 200,
+      "ourStatus": 200,
+      "official": {
+        "headings": 3,
+        "images": 2,
+        "tables": 1,
+        "tablesAll": 1,
+        "codeBlocks": 3,
+        "links": 75,
+        "cards": 0,
+        "textLength": 6297
+      },
+      "ours": {
+        "headings": 3,
+        "images": 2,
+        "tables": 1,
+        "tablesAll": 1,
+        "codeBlocks": 3,
+        "links": 79,
+        "cards": 0,
+        "textLength": 6449
+      },
+      "differences": []
+    },
+    {
+      "file": "docs/cli-reference/caps-man/interface/scan.md",
+      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/caps-man/interface/scan",
+      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/caps-man/interface/scan",
+      "officialStatus": 200,
+      "ourStatus": 200,
+      "official": {
+        "headings": 2,
+        "images": 2,
+        "tables": 3,
+        "tablesAll": 3,
+        "codeBlocks": 0,
         "links": 107,
         "cards": 0,
-        "textLength": 1667
+        "textLength": 1896
+      },
+      "ours": {
+        "headings": 2,
+        "images": 2,
+        "tables": 3,
+        "tablesAll": 3,
+        "codeBlocks": 0,
+        "links": 111,
+        "cards": 0,
+        "textLength": 2017
+      },
+      "differences": []
+    },
+    {
+      "file": "docs/cli-reference/tool/mac-server.md",
+      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/tool/mac-server",
+      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/tool/mac-server",
+      "officialStatus": 200,
+      "ourStatus": 200,
+      "official": {
+        "headings": 2,
+        "images": 2,
+        "tables": 1,
+        "tablesAll": 1,
+        "codeBlocks": 0,
+        "links": 123,
+        "cards": 0,
+        "textLength": 2325
+      },
+      "ours": {
+        "headings": 2,
+        "images": 2,
+        "tables": 1,
+        "tablesAll": 1,
+        "codeBlocks": 0,
+        "links": 127,
+        "cards": 0,
+        "textLength": 2438
       },
       "differences": []
     }
