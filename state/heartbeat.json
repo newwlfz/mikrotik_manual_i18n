@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "owner": null,
-  "owner_generation": 57,
-  "lease_until": 0,
-  "acquired_at": "2026-12-28T07:12:02.226Z",
-  "updated_at": "2026-12-28T11:42:49.523Z",
+  "owner": "52287736192",
+  "owner_generation": 58,
+  "lease_until": 1798460897951,
+  "acquired_at": "2026-12-28T11:43:17.951Z",
+  "updated_at": "2026-12-28T11:43:17.951Z",
   "resumed": false,
-  "handed_off_by": "52211225554",
+  "handed_off_by": "52245687317",
   "dispatches": {
     "newwlfz/mikrotik_manual_zh_hans": 1798458164605
   },
-  "rounds": 10,
+  "rounds": 0,
   "generation": 58,
   "last_run_id": "52245687317",
   "handed_off_at": "2026-12-28T11:42:49.523Z",
