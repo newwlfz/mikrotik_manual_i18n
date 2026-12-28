@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-21T07:41:43.449Z",
+  "generated_at": "2026-12-28T09:46:34.514Z",
   "thresholds": {
     "consecutiveStalls": 3,
     "quarantineFailures": 2,
@@ -12,16 +12,16 @@
   },
   "policy": {
     "authoritative": "templates/locale-repo/config",
-    "today": "2026-12-21",
+    "today": "2026-12-28",
     "files": [
       {
         "name": "english-only-blocks.yml",
         "source": "template",
         "path": "templates/locale-repo/config/english-only-blocks.yml",
         "exists": true,
-        "entries": 76,
+        "entries": 79,
         "counts": {
-          "prefixes": 50,
+          "prefixes": 53,
           "policy-words": 26
         },
         "entries_without_documented_reason": [],
@@ -109,9 +109,9 @@
         "source": "template",
         "path": "templates/locale-repo/config/translation-rules.yml",
         "exists": true,
-        "entries": 23,
+        "entries": 28,
         "counts": {
-          "rules": 23
+          "rules": 28
         },
         "entries_without_documented_reason": [],
         "parse_error": null
@@ -230,9 +230,9 @@
         "parse_error": null
       }
     ],
-    "template_total_entries": 676,
+    "template_total_entries": 684,
     "hub_total_entries": 122,
-    "total_entries": 676,
+    "total_entries": 684,
     "force_translate": {
       "count": 0,
       "file": "templates/locale-repo/config/force-translate.yml",
@@ -284,42 +284,42 @@
         "halted": false,
         "consecutive_stalls": 0,
         "consecutive_429": 0,
-        "last_outcome": "pass",
-        "next_attempt": null,
+        "last_outcome": "retryable",
+        "next_attempt": "2026-12-28T09:53:55.747Z",
         "llm_error": null,
-        "preflight_failure": null,
-        "updated_at": "2026-12-21T07:26:40.864Z",
+        "preflight_failure": "config_error",
+        "updated_at": "2026-12-28T09:43:55.747Z",
         "history": [
           {
-            "at": "2026-12-21T06:18:01.839Z",
+            "at": "2026-12-28T07:44:05.485Z",
             "pending": 0,
-            "outcome": "pass"
+            "outcome": "retryable"
           },
           {
-            "at": "2026-12-21T06:38:38.935Z",
+            "at": "2026-12-28T08:13:21.037Z",
             "pending": 0,
-            "outcome": "no_progress"
+            "outcome": "retryable"
           },
           {
-            "at": "2026-12-21T06:53:13.159Z",
+            "at": "2026-12-28T08:43:26.066Z",
             "pending": 0,
-            "outcome": "no_progress"
+            "outcome": "retryable"
           },
           {
-            "at": "2026-12-21T07:09:51.143Z",
+            "at": "2026-12-28T09:13:57.922Z",
             "pending": 0,
-            "outcome": "no_progress"
+            "outcome": "retryable"
           },
           {
-            "at": "2026-12-21T07:26:40.864Z",
+            "at": "2026-12-28T09:43:55.747Z",
             "pending": 0,
-            "outcome": "pass"
+            "outcome": "retryable"
           }
         ]
       },
       "run": {
-        "started_at": "2026-12-21T07:23:12.257Z",
-        "finished_at": "2026-12-21T07:25:33.248Z",
+        "started_at": "2026-12-28T01:11:28.809Z",
+        "finished_at": "2026-12-28T01:14:05.023Z",
         "stopped": "done",
         "limit": null,
         "budget_minutes": 30,
@@ -332,9 +332,9 @@
         "heading_untranslated": 0,
         "script_warnings": 0,
         "intentional_english": {
-          "blocks": 1978,
+          "blocks": 1989,
           "rules": {
-            "heading-exempt": 1945,
+            "heading-exempt": 1956,
             "policy-satisfied": 10,
             "tm-identity": 23
           },
@@ -344,9 +344,9 @@
       },
       "intentional_english": {
         "available": true,
-        "entries": 1978,
+        "entries": 1989,
         "by_rule": {
-          "heading-exempt": 1945,
+          "heading-exempt": 1956,
           "tm-identity": 23,
           "policy-satisfied": 10
         },
@@ -356,24 +356,26 @@
       },
       "quarantine": {
         "available": true,
-        "active": 0,
+        "active": 3,
         "failures_ge_2": 0,
-        "max_failures": 0,
-        "by_reason": {},
-        "fingerprint": "deepseek-v4.1-flash@https://opencode.ai/inference/go/v1/chat/completions|tool:9",
-        "updated_at": "2026-12-21T06:15:22.103Z"
+        "max_failures": 1,
+        "by_reason": {
+          "table-rows-untranslated:1": 3
+        },
+        "fingerprint": "iceman-contributor-free@https://opencode.ai/inference/go/v1/chat/completions|tool:13",
+        "updated_at": "2026-12-25T04:31:16.295Z"
       },
       "keep_english": {
         "available": true,
         "blocks": 4,
-        "titles": 368,
+        "titles": 370,
         "labels": 0
       }
     }
   },
   "previous": {
     "found": true,
-    "generated_at": "2026-12-21T06:55:52.262Z",
+    "generated_at": "2026-12-21T07:41:43.449Z",
     "policy_total_entries": 676,
     "locales": {
       "zh-Hans": {
@@ -385,15 +387,15 @@
   },
   "growth": {
     "available": true,
-    "since": "2026-12-21T06:55:52.262Z",
+    "since": "2026-12-21T07:41:43.449Z",
     "files": [
       {
         "path": "templates/locale-repo/config/english-only-blocks.yml",
         "source": "template",
         "previous": 76,
-        "current": 76,
-        "delta": 0,
-        "percent": 0,
+        "current": 79,
+        "delta": 3,
+        "percent": 0.039473684210526314,
         "from_zero": false
       },
       {
@@ -454,9 +456,9 @@
         "path": "templates/locale-repo/config/translation-rules.yml",
         "source": "template",
         "previous": 23,
-        "current": 23,
-        "delta": 0,
-        "percent": 0,
+        "current": 28,
+        "delta": 5,
+        "percent": 0.21739130434782608,
         "from_zero": false
       },
       {
@@ -553,9 +555,9 @@
     "totals": {
       "policy": {
         "previous": 676,
-        "current": 676,
-        "delta": 0,
-        "percent": 0,
+        "current": 684,
+        "delta": 8,
+        "percent": 0.011834319526627219,
         "from_zero": false
       }
     },
@@ -570,28 +572,53 @@
         },
         "intentional_english": {
           "previous": 1978,
-          "current": 1978,
-          "delta": 0,
-          "percent": 0,
+          "current": 1989,
+          "delta": 11,
+          "percent": 0.005561172901921132,
           "from_zero": false
         },
         "quarantine": {
           "previous": 0,
-          "current": 0,
-          "delta": 0,
-          "percent": 0,
-          "from_zero": false
+          "current": 3,
+          "delta": 3,
+          "percent": 1,
+          "from_zero": true
         },
         "keep_english": {
           "previous": 368,
-          "current": 368,
-          "delta": 0,
-          "percent": 0,
+          "current": 370,
+          "delta": 2,
+          "percent": 0.005434782608695652,
           "from_zero": false
         }
       }
     }
   },
-  "triggers": [],
-  "summary": "evolution-audit: no triggers (1 locale(s), policy 676 entries)"
+  "triggers": [
+    {
+      "id": "policy-growth",
+      "severity": "medium",
+      "message": "Policy data grew 8 entries since 2026-12-21T07:41:43.449Z (1 file(s) over 20% with at least 5 new entries, or >= 25 in one file; largest templates/locale-repo/config/translation-rules.yml +5). Repeated case-specific entries are candidates for a generic matcher (EVOLUTION.md §3.6 / §4.4).",
+      "why": "Policy data grew 8 entries since 2026-12-21T07:41:43.449Z (1 file(s) over 20% with at least 5 new entries, or >= 25 in one file; largest templates/locale-repo/config/translation-rules.yml +5). Repeated case-specific entries are candidates for a generic matcher (EVOLUTION.md §3.6 / §4.4).",
+      "evidence": {
+        "files": [
+          {
+            "path": "templates/locale-repo/config/translation-rules.yml",
+            "previous": 23,
+            "current": 28,
+            "delta": 5,
+            "percent": 0.21739130434782608
+          }
+        ],
+        "total": {
+          "previous": 676,
+          "current": 684,
+          "delta": 8,
+          "percent": 0.011834319526627219,
+          "from_zero": false
+        }
+      }
+    }
+  ],
+  "summary": "evolution-audit: 1 trigger(s) (policy-growth) across 1 locale(s), policy 684 entries"
 }
