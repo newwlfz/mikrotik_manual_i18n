@@ -52,8 +52,13 @@ Single source of truth for locale workflow logic: `templates/locale-repo/.github
 
 **State commit rule（有意区分）：**
 
-- `evolution-audit` / `fidelity` / `sync-locale-code` / `sync-llm-config`：写 `state/*.json` 时使用 git commit + fetch/rebase(`--autostash`) + push retry（backoff），带 `[skip ci]`；这是对并发 main 提交的普通重试。
-- `heartbeat`：使用 Contents API + lease CAS（`state/heartbeat.json`）做租约仲裁；这是有意与 git state-commit 不同的语义，不要把它“统一”成普通 git push 提交。
+- `evolution-audit` / `fidelity` / `sync-locale-code` / `sync-llm-config`：写 `state/*.json` 时使用 git commit + fetch/rebase(`--autostash`) + push retry（backoff），带 `[skip ci]`；这是对并发 main 提交的普通重试。四个 workflow 共用 `tools/ci/commit-state-file.mjs`（测试：`tools/ci/commit-state-file.test.mjs`）做参数化的 state-file commit/push helper。
+- `heartbeat`：使用 Contents API + lease CAS（`state/heartbeat.json`）做租约仲裁；这是有意与 git state-commit 不同的语义，不要把它“统一”成普通 git push 提交。纯决策逻辑抽在 `tools/ci/heartbeat-decisions.mjs`（测试：`tools/ci/heartbeat-decisions.test.mjs`）；当前 chain `decide()` 已接线，lease/CAS 仍在 workflow 内联。
+
+**Hub CI helpers / tests（补充）：**
+
+- `tools/ci/resolve-locale-targets.mjs`（测试：`tools/ci/resolve-locale-targets.test.mjs`）：从 `locales.json` 解析 locale 目标仓的共享 resolver，供 `sync-llm-config` / `sync-locale-code` 使用。
+- `package.json` scripts：`test:template-ci`（template locale CI 预检/chain-state/preflight-summary 测试）、`test:heartbeat-decisions`、`test:locale-targets`。
 
 The hub does **not build** any other language, and a language repository does
 **not build** the English site; the two sites' language dropdowns and hreflang
