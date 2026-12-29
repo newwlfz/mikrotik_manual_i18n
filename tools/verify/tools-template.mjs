@@ -228,6 +228,23 @@ const WHITELIST = [
     reason:
       'hub wrapper that delegates to templates/locale-repo/tools/ci/release-gate.mjs (single source of logic) while pinning the default --repo to the hub root; the template copy remains the source of truth used by locale repos',
   },
+  {
+    path: 'tools/ci/commit-state-file.mjs',
+    reason:
+      'hub-only state commit helper for hub workflows (heartbeat excluded); locale repositories do not use it',
+  },
+  {
+    path: 'tools/ci/commit-state-file.test.mjs',
+    reason: 'hub-only: tests the state commit helper',
+  },
+  {
+    path: 'tools/ci/sync-issues.mjs',
+    reason: 'hub-only stale sync-failure issue cleanup; locale repositories do not run it',
+  },
+  {
+    path: 'tools/ci/sync-issues.test.mjs',
+    reason: 'hub-only: tests the stale sync-failure issue cleanup',
+  },
 ];
 
 const matches = (rel, entry) =>
