@@ -24,6 +24,9 @@ import {
   parseHardwareStructure,
   structureDiff,
   hardwareStructureDiff,
+  HARDWARE_RENDER_LAYER,
+  expandCardIndexParagraphs,
+  canonicalHardwareOrder,
   INVENTORY_URL,
   BLOG_INDEX_URL,
   CHANGELOG_INDEX_URL,
@@ -297,4 +300,95 @@ test('frontMatterValue unwraps escaped YAML titles instead of re-quoting them', 
   assert.equal(frontMatterValue(['title: "Hardware Guides"'], 'title'), 'Hardware Guides');
   assert.equal(frontMatterValue(['title: "\\"Hardware Guides\\""'], 'title'), 'Hardware Guides');
   assert.equal(frontMatterValue(["title: 'Hardware Guides'"], 'title'), 'Hardware Guides');
+});
+
+// --- Render-layer separation: upstream content vs locally-owned rendering ----
+
+const UPSTREAM_CATEGORIES = [
+  {key: 'quick-guides', label: 'Quick Guides', position: 2},
+  {key: 'ghz-products', label: '60 GHz products', position: 3},
+];
+const UPSTREAM_MANIFEST = [
+  {slug: 'quick-guides', title: 'Quick Guides', category: 'quick-guides', description: 'One-page quick guides in 30 languages.'},
+  {slug: 'quick-guide-model-a', title: 'Quick Guide - Model A', category: 'quick-guides', description: 'First steps for model A.'},
+  {slug: 'quick-guide-model-b', title: 'Quick Guide - Model B', category: 'quick-guides', description: 'First steps for model B.'},
+  {slug: 'cube-60g', title: 'Cube 60G', category: 'ghz-products', description: '60 GHz wireless devices.'},
+];
+
+test('render layer canonicalises both explicit and opaque card lists to upstream prose', () => {
+  const intro = 'Hardware manuals for MikroTik products.\n\nNew to a product? Start with the Quick Guides.';
+  const explicit = `${intro}\n\n## Browse by category\n\n<SectionCardList items={${JSON.stringify([
+    {title: 'Quick Guides', description: 'One-page quick guides in 30 languages.'},
+    {title: '60 GHz products', description: '60 GHz wireless devices.'},
+  ])}} />`;
+  const opaque = `${intro}\n\n## Browse by category\n\n<QuickGuideCardList />`;
+  const expected = [
+    'Hardware manuals for MikroTik products.',
+    'New to a product? Start with the Quick Guides.',
+    'One-page quick guides in 30 languages.',
+    '60 GHz wireless devices.',
+  ];
+  assert.deepEqual(expandCardIndexParagraphs(explicit, UPSTREAM_CATEGORIES, UPSTREAM_MANIFEST), expected);
+  assert.deepEqual(expandCardIndexParagraphs(opaque, UPSTREAM_CATEGORIES, UPSTREAM_MANIFEST), expected);
+  // Unknown components never silently pretend to match.
+  assert.equal(expandCardIndexParagraphs('Intro.\n\n<UnknownCardList />', UPSTREAM_CATEGORIES, UPSTREAM_MANIFEST), null);
+  assert.ok(HARDWARE_RENDER_LAYER.opaqueCardLists.test('<DocCardList />'));
+});
+
+test('canonical order follows the upstream category plan, not sidebar syntax', () => {
+  assert.deepEqual(canonicalHardwareOrder(UPSTREAM_CATEGORIES, UPSTREAM_MANIFEST), [
+    'quick-guides', 'quick-guide-model-a', 'quick-guide-model-b', 'cube-60g',
+  ]);
+});
+
+test('structure comparison stays strict under a locale-owned component swap', () => {
+  const html = hardwareHtml({
+    categories: ['Quick Guides', '60 GHz products'],
+    paragraphs: [
+      'Hardware manuals for MikroTik products.',
+      'New to a product? Start with the Quick Guides.',
+      'One-page quick guides in 30 languages.',
+      '60 GHz wireless devices.',
+    ],
+    next: {label: 'Quick Guides', slug: 'quick-guides'},
+  });
+  const official = parseHardwareStructure(html);
+  const sampleOfficial = {
+    categories: official.categories,
+    paragraphs: null,
+    breadcrumb: ['Quick Guides', 'Quick Guide - Model A'],
+    pagination: {
+      prev: {label: 'Quick Guides', slug: 'quick-guides'},
+      next: {label: 'Quick Guide - Model B', slug: 'quick-guide-model-b'},
+    },
+  };
+  const intro = 'Hardware manuals for MikroTik products.\n\nNew to a product? Start with the Quick Guides.';
+  const local = (paragraphs) => ({
+    landing: {
+      categories: ['Quick Guides', '60 GHz products'],
+      paragraphs,
+      breadcrumb: ['Hardware Guides'],
+      pagination: {prev: null, next: {label: 'Quick Guides', slug: 'quick-guides'}},
+    },
+    sample: {
+      categories: ['Quick Guides', '60 GHz products'],
+      paragraphs: null,
+      breadcrumb: ['Quick Guides', 'Quick Guide - Model A'],
+      pagination: sampleOfficial.pagination,
+    },
+  });
+  const canonical = expandCardIndexParagraphs(
+    `${intro}\n\n<QuickGuideCardList />`, UPSTREAM_CATEGORIES, UPSTREAM_MANIFEST,
+  );
+  assert.equal(hardwareStructureDiff({landing: official, sample: sampleOfficial}, local(canonical)).changed, false);
+
+  // A genuine upstream content change still fails: new category description.
+  const changedOfficial = {...official, paragraphs: [...official.paragraphs, 'Brand new upstream category.']};
+  const changed = hardwareStructureDiff({landing: changedOfficial, sample: sampleOfficial}, local(canonical));
+  assert.equal(changed.changed, true);
+  assert.match(changed.reasons.join(' '), /paragraphs/);
+
+  // A genuine breadcrumb/parent change still fails.
+  const changedCrumb = {...sampleOfficial, breadcrumb: ['Hardware Guides', 'Quick Guides', 'Quick Guide - Model A']};
+  assert.equal(hardwareStructureDiff({landing: official, sample: changedCrumb}, local(canonical)).changed, true);
 });

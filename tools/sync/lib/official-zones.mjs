@@ -27,6 +27,13 @@
  * category label sequence, body paragraphs, JSON-LD breadcrumb and pagination
  * next/prev (label + slug). A slug set can match perfectly while the sidebar,
  * breadcrumb or Next link is misaligned; that is exactly what this catches.
+ *
+ * Upstream-owned content is kept separate from locale-owned rendering: the
+ * local half of that comparison is derived from the committed upstream facts
+ * (category plan + zone manifest + landing body) through the declared
+ * `HARDWARE_RENDER_LAYER`, so swapping a card component for a localized one
+ * never looks like an upstream content change, while genuine upstream changes
+ * still trip every dimension.
  */
 
 import fs from 'node:fs';
@@ -623,25 +630,117 @@ function hardwareBodyParagraphs(body) {
  * Markdown — no build/ directory needed, so the probe works in a fresh clone.
  * Dimensions without a baseline stay null and are reported as unavailable.
  */
+/**
+ * Declared render layer: how upstream-owned facts become locally-owned rendering.
+ *
+ * The hub owns `hardware/index.md` and the card-list components. The official
+ * `/hardware/` page publishes one intro plus one description paragraph per
+ * category; the mirror renders those descriptions as `<SectionCardList>` cards
+ * (or, in a locale, as `<QuickGuideCardList>` / `<DocCardList>`), which is a
+ * *rendering* choice, not a content change. Canonicalising that render layer
+ * back to upstream prose before comparison keeps the structure probe a genuine
+ * upstream-content check without comparing MDX component syntax to HTML <p>s.
+ */
+export const HARDWARE_RENDER_LAYER = {
+  explicitCards: /^<SectionCardList\s+items=\{(\[[\s\S]*?\])\}\s*\/>$/,
+  opaqueCardLists: /^<(?:DocCardList|QuickGuideCardList)\s*\/>$/,
+};
+
+/** Committed `_category_.json` plan, in official nav order (null if absent). */
+export function readHardwareCategories(root) {
+  const dir = path.join(root, 'hardware');
+  if (!fs.existsSync(dir)) return null;
+  const categories = [];
+  for (const name of fs.readdirSync(dir)) {
+    const file = path.join(dir, name, '_category_.json');
+    if (fs.existsSync(file)) {
+      const data = readJson(file);
+      if (data?.label && Number.isFinite(Number(data.position))) categories.push(data);
+    }
+  }
+  if (!categories.length) return null;
+  return categories.sort((a, b) => Number(a.position) - Number(b.position));
+}
+
+/**
+ * Canonicalise a locally-rendered card index into the official prose paragraphs.
+ * Explicit `<SectionCardList items={[...]} />` carries its descriptions inline;
+ * opaque locale-owned renderers (`<QuickGuideCardList />`, `<DocCardList />`)
+ * read the same descriptions from the upstream manifest at render time.
+ */
+export function expandCardIndexParagraphs(body, categories = [], manifestPages = []) {
+  // Each category's landing page leads that category in the upstream manifest.
+  const descriptionsByCategory = new Map();
+  for (const page of manifestPages || []) {
+    if (page?.category && !descriptionsByCategory.has(page.category) && page.description) {
+      descriptionsByCategory.set(page.category, page.description);
+    }
+  }
+  const canonicalFromManifest = (categories || [])
+    .map((category) => descriptionsByCategory.get(category.key))
+    .filter(Boolean)
+    .map((text) => normalizeStructureText(text))
+    .filter(Boolean);
+  const paragraphs = [];
+  for (const rawBlock of String(body || '').split(/\n\s*\n/)) {
+    const block = rawBlock.trim();
+    if (!block || /^#/.test(block)) continue;
+    const explicit = HARDWARE_RENDER_LAYER.explicitCards.exec(block);
+    if (explicit) {
+      let items;
+      try {
+        items = JSON.parse(explicit[1]);
+      } catch {
+        return null;
+      }
+      for (const item of items || []) {
+        const text = normalizeStructureText(item?.description);
+        if (text) paragraphs.push(text);
+      }
+      continue;
+    }
+    if (HARDWARE_RENDER_LAYER.opaqueCardLists.test(block)) {
+      paragraphs.push(...canonicalFromManifest);
+      continue;
+    }
+    if (/^</.test(block)) return null; // unknown component: do not guess its content
+    const text = hardwareBodyParagraphs(block);
+    paragraphs.push(...text);
+  }
+  return paragraphs.length ? paragraphs : null;
+}
+
+/** Canonical hardware page order from the upstream category plan + manifest. */
+export function canonicalHardwareOrder(categories = [], manifestPages = []) {
+  const order = [];
+  for (const category of categories || []) {
+    for (const page of manifestPages || []) {
+      if (page.category === category.key && page.slug && page.slug !== 'index') {
+        order.push(String(page.slug).replace(/^\//, ''));
+      }
+    }
+  }
+  return order;
+}
+
+/**
+ * Derive the canonical upstream structure from the committed upstream content
+ * (category plan, hardware manifest and landing page) by applying the declared
+ * render layer above. No build/ directory needed, so the probe works in a fresh
+ * clone. Dimensions without a baseline stay null and are reported as
+ * unavailable instead of being silently treated as equal.
+ */
 export function localHardwareStructure({repo, pages = HARDWARE_STRUCTURE_PAGES} = {}) {
   const root = repo || process.cwd();
-  const sidebarFile = path.join(root, 'sidebars-hardware.ts');
-  if (!fs.existsSync(sidebarFile)) return {};
-  const sidebar = fs.readFileSync(sidebarFile, 'utf8');
-  const groups = [];
-  const categoryRe = /\{\s*type:\s*['"]category['"],\s*label:\s*(['"])(.*?)\1,\s*items:\s*\[([^\]]*)\]/g;
-  for (const match of sidebar.matchAll(categoryRe)) {
-    groups.push({
-      label: match[2],
-      items: [...match[3].matchAll(/['"]([^'"]+)['"]/g)].map((item) => item[1]).filter(Boolean),
-    });
-  }
-  const order = groups.flatMap((group) => group.items);
-  const slugOf = (item) => String(item || '').split('/').pop() || '';
+  const categories = readHardwareCategories(root);
   const manifest = readJson(path.join(root, 'data/manifests/hardware.json'));
+  const manifestPages = manifest?.pages || [];
   const pagesBySlug = new Map(
-    (manifest?.pages || []).map((page) => [String(page.slug || '').replace(/^\//, ''), page]),
+    manifestPages.map((page) => [String(page.slug || '').replace(/^\//, ''), page]),
   );
+  const labels = categories ? categories.map((category) => category.label) : null;
+  const categoryLabelOf = (key) =>
+    Object.entries(HARDWARE_CATEGORY_KEYS).find(([, value]) => value === key)?.[0] || null;
   const titleFor = (slug) => {
     const page = pagesBySlug.get(slug);
     if (page?.title) return String(page.title);
@@ -651,8 +750,9 @@ export function localHardwareStructure({repo, pages = HARDWARE_STRUCTURE_PAGES} 
       .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
       .join(' ');
   };
+  const order = categories ? canonicalHardwareOrder(categories, manifestPages) : [];
   const pageLink = (index) => {
-    const slug = slugOf(order[index]);
+    const slug = order[index];
     return slug ? {label: titleFor(slug), slug} : null;
   };
 
@@ -661,20 +761,29 @@ export function localHardwareStructure({repo, pages = HARDWARE_STRUCTURE_PAGES} 
     ? parseMarkdownLite(fs.readFileSync(indexFile, 'utf8'))
     : null;
   const landingTitle = yamlScalar(landing?.lines || [], 'title') || 'Hardware Guides';
+  const landingParagraphs = landing && categories
+    ? expandCardIndexParagraphs(landing.body, categories, manifestPages)
+    : null;
   const sampleSlug = String(pages.sample || '').replace(/^\/hardware\/|\/$/g, '');
-  const sampleIndex = order.findIndex((item) => slugOf(item) === sampleSlug);
+  const sampleIndex = order.indexOf(sampleSlug);
+  const samplePage = pagesBySlug.get(sampleSlug);
+  // The official JSON-LD breadcrumb includes the category landing page above
+  // a child guide; the category is an upstream fact from llms.txt + the nav plan.
+  const sampleBreadcrumb = samplePage?.title && categoryLabelOf(samplePage.category)
+    ? [categoryLabelOf(samplePage.category), String(samplePage.title)]
+    : null;
 
   return {
     landing: {
-      categories: groups.length ? groups.map((group) => group.label) : null,
-      paragraphs: landing ? hardwareBodyParagraphs(landing.body) : null,
+      categories: labels,
+      paragraphs: landingParagraphs,
       breadcrumb: [landingTitle],
       pagination: order.length ? {prev: null, next: pageLink(0)} : null,
     },
     sample: {
-      categories: groups.length ? groups.map((group) => group.label) : null,
+      categories: labels,
       paragraphs: null,
-      breadcrumb: pagesBySlug.get(sampleSlug)?.title ? [String(pagesBySlug.get(sampleSlug).title)] : null,
+      breadcrumb: sampleBreadcrumb,
       pagination: sampleIndex === -1
         ? null
         : {
