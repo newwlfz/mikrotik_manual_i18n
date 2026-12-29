@@ -514,30 +514,6 @@ jobs:
             }
             // --- llm-config-sync: end ---
 
-            // ---------------- decision (pure, unit-testable) ----------------
-            // Returns {action: 'dispatch'|'wait'|'busy'|'dedupe', reason, next_attempt}
-            function decide(chainStatus, chain, lastDispatchMs, activeRun, nowMs) {
-              if (chainStatus === 'missing' || chainStatus === 'corrupt') {
-                return {action: 'dispatch', reason: 'state_' + chainStatus};
-              }
-              if (activeRun) return {action: 'busy', reason: 'run_' + (activeRun.status || 'active')};
-              // 已 halt 的链是有意的停止（内容类失败 / 致命鉴权），不是「到点就派」。
-              // 继续派发只会得到一次 skip=halted 的 run（还会跑 LLM 预检），绿色结论
-              // 掩盖 halt。语种仓会在 LLM 配置变更时自己解除 halt；否则由人 force。
-              if (chain && chain.halted === true) {
-                return {action: 'wait', reason: 'halted'};
-              }
-              const due = toMs(chain && chain.next_attempt);
-              if (due !== null && due > nowMs) {
-                return {action: 'wait', reason: 'not_due', next_attempt: due};
-              }
-              const last = toMs(lastDispatchMs);
-              if (last !== null && nowMs - last < DEDUPE_MS) {
-                return {action: 'dedupe', reason: 'dispatched_recently'};
-              }
-              return {action: 'dispatch', reason: 'due'};
-            }
-
             // ---------------- acquire the lease ----------------
             const current = await readOwnState();
             const state = current.value && current.value !== 'corrupt' ? current.value : {};
@@ -573,6 +549,13 @@ jobs:
                   'dispatched. The hub still keeps itself alive.',
               );
             }
+
+            // locale-chain decision: pure helper (see tools/ci/heartbeat-decisions.mjs)
+            const { pathToFileURL } = require('node:url');
+            const path = require('node:path');
+            const { decide } = await import(
+              pathToFileURL(path.join(require('node:process').cwd(), 'tools/ci/heartbeat-decisions.mjs')).href
+            );
 
             // ---------------- main loop ----------------
             const summary = [];
