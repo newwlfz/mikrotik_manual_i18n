@@ -45,6 +45,7 @@
     "sync:tools": "node tools/content/sync-tools.mjs",
     "test:asset-origin": "node --test tools/verify/asset-origin.test.mjs",
     "test:ensure-pages": "node --test tools/ci/ensure-pages.test.mjs",
+    "test:commit-state": "node --test tools/ci/commit-state-file.test.mjs",
     "test:evolution-audit": "node --test tools/ci/evolution-audit.test.mjs",
     "test:heartbeat": "node --test tools/ci/heartbeat-targets.test.mjs",
     "test:hub-imports": "node --test tools/verify/relative-imports.test.mjs",

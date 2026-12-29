@@ -227,27 +227,20 @@ jobs:
           NODE
           # `git diff --quiet` 对**未跟踪**文件永远是"无差异"（退出 0），所以第一次
           # 写出来的 state/locale-code.json 会被判成 "nothing to commit" 而永不入库
-          # （与 ddc33e4 修复的 sync-llm-config.yml 同类）。改看 porcelain 状态：新文件
-          # 是 `?? state/locale-code.json`，已跟踪但内容相同才是真正的空输出（真正的
-          # unchanged 已在上面 node 块里提前跳过）。只提交这一个路径，不 `git add -A`。
-          state_status=$(git status --porcelain -- state/locale-code.json 2>/dev/null || true)
-          if [ -z "$state_status" ]; then
-            echo '[code-sync] nothing to commit (state unchanged)'
-            exit 0
-          fi
-          echo "[code-sync] state diff: $state_status"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- state/locale-code.json
-          if git diff --cached --quiet; then echo '[code-sync] nothing staged'; exit 0; fi
-          git commit -q -m "chore(code): record sync state $(date -u +%FT%TZ) [skip ci]"
-          # 提交里只能有 state/locale-code.json：防止 runner 上任何别的改动被顺手带进去。
-          commit_paths=$(git diff-tree --no-commit-id --name-only -r HEAD)
-          if [ "$commit_paths" != 'state/locale-code.json' ]; then
-            echo "::error title=state commit contains unexpected paths::$commit_paths"
-            exit 1
-          fi
-          git fetch -q origin main || true
-          git rebase -q origin/main || { git rebase --abort || true; }
-          git push -q origin HEAD:main && echo '[code-sync] state pushed' || echo "::warning::state push failed"
-          exit 0
+          # （与 ddc33e4 修复的 sync-llm-config.yml 同类）。helper 用 porcelain 状态判断，
+          # 只提交 state/locale-code.json 这一个路径，不 `git add -A`，并严格校验提交路径。
+          node tools/ci/commit-state-file.mjs \
+            --file state/locale-code.json \
+            --message "chore(code): record sync state $(date -u +%FT%TZ) [skip ci]" \
+            --max-attempts 1 \
+            --quiet \
+            --fetch-fallback \
+            --rebase-failure abort-continue \
+            --check-commit-paths \
+            --allow-only state/locale-code.json \
+            --allow-only-mode error \
+            --allow-only-error-message "::error title=state commit contains unexpected paths::{paths}" \
+            --soft-push-failure \
+            --label code-sync \
+            --no-change-message "[code-sync] nothing to commit (state unchanged)" \
+            --push-failure-warning "::warning::state push failed"

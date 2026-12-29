@@ -267,26 +267,21 @@ jobs:
           NODE
           # `git diff --quiet` 对**未跟踪**文件永远是"无差异"（退出 0），所以第一次
           # 写出来的 state/llm-config.json 会被判成 "nothing to commit" —— 这正是
-          # 该文件在此前从未入库（hub main 404）的原因。改看 porcelain 状态：新文件
-          # 是 `?? state/llm-config.json`，已跟踪但内容相同才是真正的空输出。
+          # 该文件在此前从未入库（hub main 404）的原因。helper 用 porcelain 状态判断，
           # 只提交 state/llm-config.json 这一个路径，不 `git add -A`。
-          state_status=$(git status --porcelain -- state/llm-config.json 2>/dev/null || true)
-          if [ -z "$state_status" ]; then
-            echo "[llm-sync] nothing to commit (state unchanged)"
-            exit 0
-          fi
-          echo "[llm-sync] state diff: $state_status"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- state/llm-config.json
-          if git diff --cached --quiet; then echo "[llm-sync] nothing staged"; exit 0; fi
-          git commit -q -m "chore(llm): record config fingerprint $(date -u +%FT%TZ) [skip ci]"
-          # 提交里只能有 state/llm-config.json：防止 runner 上任何别的改动被顺手带进去。
-          if ! git diff-tree --no-commit-id --name-only -r HEAD | grep -qx 'state/llm-config.json'; then
-            echo "::warning::state commit does not contain state/llm-config.json"
-          fi
-          branch="${{ github.ref_name }}"
-          git fetch -q origin "$branch" || true
-          git rebase -q "origin/$branch" || { git rebase --abort || true; }
-          if git push -q origin "HEAD:$branch"; then echo "[llm-sync] state pushed"; else echo "::warning::state push failed"; fi
-          exit 0
+          node tools/ci/commit-state-file.mjs \
+            --file state/llm-config.json \
+            --message "chore(llm): record config fingerprint $(date -u +%FT%TZ) [skip ci]" \
+            --branch "${{ github.ref_name }}" \
+            --max-attempts 1 \
+            --quiet \
+            --fetch-fallback \
+            --rebase-failure abort-continue \
+            --check-commit-paths \
+            --allow-only state/llm-config.json \
+            --allow-only-mode warn \
+            --allow-only-warn-message "::warning::state commit does not contain state/llm-config.json" \
+            --soft-push-failure \
+            --label llm-sync \
+            --no-change-message "[llm-sync] nothing to commit (state unchanged)" \
+            --push-failure-warning "::warning::state push failed"
