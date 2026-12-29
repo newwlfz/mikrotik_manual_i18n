@@ -48,6 +48,7 @@
     "test:commit-state": "node --test tools/ci/commit-state-file.test.mjs",
     "test:evolution-audit": "node --test tools/ci/evolution-audit.test.mjs",
     "test:heartbeat": "node --test tools/ci/heartbeat-targets.test.mjs",
+    "test:heartbeat-decisions": "node --test tools/ci/heartbeat-decisions.test.mjs",
     "test:hub-imports": "node --test tools/verify/relative-imports.test.mjs",
     "test:dead-asset-refs": "node --test tools/verify/dead-asset-refs.test.mjs",
     "test:locale": "node tools/verify/locale-path.test.mjs",

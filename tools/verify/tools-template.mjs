@@ -171,6 +171,15 @@ const WHITELIST = [
       'hub-only: simulates the hub heartbeat workflow (locale registration mid-run, skips, dedupe); locale repositories have no heartbeat',
   },
   {
+    path: 'tools/ci/heartbeat-decisions.mjs',
+    reason:
+      'hub-only: pure decision/normalization helpers extracted from the hub heartbeat workflow for unit tests; locale repositories have no heartbeat',
+  },
+  {
+    path: 'tools/ci/heartbeat-decisions.test.mjs',
+    reason: 'hub-only: tests the extracted heartbeat decision helpers',
+  },
+  {
     path: 'tools/ci/ensure-pages.mjs',
     reason:
       'hub-only: shared Pages provisioning CLI used by bootstrap-locales.yml and sync-llm-config.yml; locale repositories never provision Pages',
