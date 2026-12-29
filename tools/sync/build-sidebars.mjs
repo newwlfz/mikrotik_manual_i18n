@@ -57,6 +57,7 @@ resolveTree(tree.docs);
 // link to the current page when the archived crawl has no entry to replace.
 // Never float or drown this item here — doing so contradicts the official order.
 const comparePage = `${docsDir}/cli-reference/compare-versions.md`;
+const declaredLinks = [];
 {
   const cli = findCategory(tree.docs, 'CLI Reference');
   if (!cli) throw new Error('CLI Reference category not found');
@@ -68,7 +69,10 @@ const comparePage = `${docsDir}/cli-reference/compare-versions.md`;
     ? {type: 'doc', id: 'cli-reference/compare-versions', label: 'Version comparison', key: 'cli-reference/compare-versions'}
     : {type: 'link', label: 'Version comparison', href: '/docs/cli-reference/compare-versions', key: 'version-comparison'};
   const index = cli.items.findIndex(isCompare);
-  if (index === -1) cli.items.push(entry);
+  if (index === -1) {
+    cli.items.push(entry);
+    if (entry.type === 'link') declaredLinks.push(entry.href);
+  }
   else cli.items[index] = entry;
 }
 
@@ -178,7 +182,7 @@ function readDocMeta(dir, prefix = '', out = new Map()) {
 }
 
 function mergeUnreachablePages(items, meta) {
-  if (!meta.size) return {added: 0, orphans: []};
+  if (!meta.size) return {added: 0, orphans: [], addedIds: []};
   const present = new Set();
   const categories = new Map();
   const stripIndex = (id) => String(id).replace(/\/index$/, '');
@@ -256,26 +260,41 @@ function mergeUnreachablePages(items, meta) {
   }
 
   candidates.sort((a, b) => a.position - b.position);
+  const addedIds = [];
   for (const candidate of candidates) {
     const list = candidate.parent.items;
     let index = list.findIndex((entry) => positionOf(entry) > candidate.position);
     if (index === -1) index = list.length;
     list.splice(index, 0, candidate.item);
+    addedIds.push(candidate.item.id);
   }
 
-  return {added: candidates.length, orphans, created: created.length};
+  return {added: candidates.length, orphans, created: created.length, addedIds};
 }
 
+let declaredDocs = [];
 {
   // Every version merges its own pages: the missing branches differ per release.
-  const {added, orphans, created} = mergeUnreachablePages(tree.docs, readDocMeta(docsDir));
+  const {added, orphans, created, addedIds} = mergeUnreachablePages(tree.docs, readDocMeta(docsDir));
   console.log(`merged ${added} page(s) and ${created} category/categories the crawl could not reach`);
   if (orphans.length) {
     console.warn(
       `warning: ${orphans.length} page(s) carry a sidebar_key without a matching category: ${orphans.slice(0, 5).join(', ')}`,
     );
   }
+  declaredDocs = addedIds;
 }
+
+// Declarative build ledger: the generator records every doc it added beyond
+// the crawled manifest (unreachable pages, local compare link). The verifier
+// consumes this ledger instead of treating the generator's own declared output
+// as an unexpected extra sidebar document, while still failing closed on any
+// undeclared difference. Deterministic: no timestamp, so repeated builds on an
+// unchanged tree produce no diff.
+fs.writeFileSync(
+  `data/manifests/sidebar-build-${version}.json`,
+  `${JSON.stringify({version, sidebar: sidebarFile, declared_docs: declaredDocs, declared_links: declaredLinks}, null, 2)}\n`,
+);
 
 if (version === current) {
   fs.writeFileSync(

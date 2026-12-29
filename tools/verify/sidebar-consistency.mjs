@@ -150,6 +150,15 @@ function offline(version) {
     ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')).docs
     : null;
   const manifestNorm = (manifest ? docIds(manifest) : []).map(normalized);
+  // The generator's declared additions (pages the official crawl could not
+  // reach, merged back from front matter; local compare link). Comparing the
+  // generated tree against the declared build plan instead of the raw crawl
+  // keeps the "extra sidebar document" check fail-closed on undeclared docs
+  // without false-positiving on the generator's own documented output.
+  const ledgerFile = path.join(REPO, `data/manifests/sidebar-build-${version}.json`);
+  const declared = fs.existsSync(ledgerFile)
+    ? (JSON.parse(fs.readFileSync(ledgerFile, 'utf8')).declared_docs || []).map(normalized)
+    : [];
 
   const categories = [];
   const walk = (items) => {
@@ -165,6 +174,7 @@ function offline(version) {
   const missingFiles = [...new Set([...manifestNorm, ...treeNorm])]
     .filter((id) => !docFileExists(version, id))
     .map((id) => `${id} (${docsDirFor(version)})`);
+  const allowed = [...manifestNorm, ...declared];
 
   return {
     manifestMissing: !manifest,
@@ -172,7 +182,8 @@ function offline(version) {
       `${manifestNorm.length} docs in manifest, ${treeNorm.length} in sidebar, ` +
       `${categories.length} categories`,
     dropped: manifestNorm.filter((id) => !treeNorm.includes(id)),
-    extra: treeNorm.filter((id) => !manifestNorm.includes(id)),
+    extra: treeNorm.filter((id) => !allowed.includes(id)),
+    staleDeclared: declared.filter((id) => !treeNorm.includes(id)),
     duplicated: [...new Set(duplicated)],
     comparePositionMismatch: comparePositionMismatch(tree, manifest),
     missingFiles,
@@ -312,6 +323,7 @@ for (const version of versions) {
         [
           ['documents missing from the sidebar', local.dropped],
           ['sidebar documents absent from the manifest', local.extra],
+          ['stale declared sidebar additions', local.staleDeclared],
           ['documents listed twice', local.duplicated],
           ['compare position mismatch', local.comparePositionMismatch],
           ['documents with no file', local.missingFiles],
