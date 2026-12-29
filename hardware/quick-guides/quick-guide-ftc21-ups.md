@@ -2,7 +2,7 @@
 title: "Quick Guide - FTC21-ups"
 slug: /quick-guide-ftc21-ups
 source: https://manual.mikrotik.com/hardware/quick-guide-ftc21-ups
-captured_at: '2026-12-29T09:59:58.201Z'
+captured_at: '2026-12-29T10:13:35.400Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-ftc21-ups-6401fdebd79b53cebbb28c056c94cd5b.pdf" target="_blank" rel="noopener">PDF file</a>.

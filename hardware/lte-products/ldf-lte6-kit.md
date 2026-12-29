@@ -2,7 +2,7 @@
 title: "LDF LTE6 kit"
 slug: /ldf-lte6-kit
 source: https://manual.mikrotik.com/hardware/ldf-lte6-kit
-captured_at: '2026-12-29T09:59:58.201Z'
+captured_at: '2026-12-29T10:13:35.400Z'
 ---
 
 ## [LDF LTE6 kit](https://mikrotik.com/product/ldf_lte6_kit) (RBLDFR&R11e-LTE6)

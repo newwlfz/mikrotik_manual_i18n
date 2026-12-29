@@ -2,7 +2,7 @@
 title: "DynaDish 6"
 slug: /dynadish-6
 source: https://manual.mikrotik.com/hardware/dynadish-6
-captured_at: '2026-12-29T09:59:58.201Z'
+captured_at: '2026-12-29T10:13:35.400Z'
 ---
 
 ![DynaDish 6](/img/b28805dc6f440e18.webp)

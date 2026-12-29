@@ -3545,21 +3545,6 @@
     "id": "cli-reference/ipv6/dhcp-client/index"
   },
   {
-    "href": "/docs/7.25/cli-reference/ipv6/dhcp-client/option/",
-    "label": "option",
-    "id": "cli-reference/ipv6/dhcp-client/option/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/ipv6/dhcp-client/release/",
-    "label": "release",
-    "id": "cli-reference/ipv6/dhcp-client/release/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/ipv6/dhcp-client/renew/",
-    "label": "renew",
-    "id": "cli-reference/ipv6/dhcp-client/renew/index"
-  },
-  {
     "href": "/docs/7.25/cli-reference/ipv6/dhcp-relay/",
     "label": "dhcp-relay",
     "id": "cli-reference/ipv6/dhcp-relay/index"
@@ -3593,6 +3578,21 @@
     "href": "/docs/7.25/cli-reference/ipv6/settings/",
     "label": "settings",
     "id": "cli-reference/ipv6/settings/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/ipv6/dhcp-client/option/",
+    "label": "option",
+    "id": "cli-reference/ipv6/dhcp-client/option/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/ipv6/dhcp-client/release/",
+    "label": "release",
+    "id": "cli-reference/ipv6/dhcp-client/release/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/ipv6/dhcp-client/renew/",
+    "label": "renew",
+    "id": "cli-reference/ipv6/dhcp-client/renew/index"
   },
   {
     "href": "/docs/7.25/cli-reference/ipv6/dhcp-relay/monitor/",

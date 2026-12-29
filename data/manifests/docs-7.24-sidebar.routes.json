@@ -3740,6 +3740,21 @@
     "id": "cli-reference/lcd/interface/index"
   },
   {
+    "href": "/docs/7.24/cli-reference/lcd/interface/default-wireless/",
+    "label": "default-wireless",
+    "id": "cli-reference/lcd/interface/default-wireless/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/lcd/interface/display/",
+    "label": "display",
+    "id": "cli-reference/lcd/interface/display/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/lcd/interface/pages/",
+    "label": "pages",
+    "id": "cli-reference/lcd/interface/pages/index"
+  },
+  {
     "href": "/docs/7.24/cli-reference/lcd/pin/",
     "label": "pin",
     "id": "cli-reference/lcd/pin/index"
@@ -3763,21 +3778,6 @@
     "href": "/docs/7.24/cli-reference/lcd/take-screenshot/",
     "label": "take-screenshot",
     "id": "cli-reference/lcd/take-screenshot/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/lcd/interface/default-wireless/",
-    "label": "default-wireless",
-    "id": "cli-reference/lcd/interface/default-wireless/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/lcd/interface/display/",
-    "label": "display",
-    "id": "cli-reference/lcd/interface/display/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/lcd/interface/pages/",
-    "label": "pages",
-    "id": "cli-reference/lcd/interface/pages/index"
   },
   {
     "href": "/docs/7.24/cli-reference/mpls/forwarding-table/",
@@ -5750,36 +5750,6 @@
     "id": "firewall-and-quality-of-service/firewall/index"
   },
   {
-    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/address-lists/",
-    "label": "Address-lists",
-    "id": "firewall-and-quality-of-service/firewall/address-lists/index"
-  },
-  {
-    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions/",
-    "label": "Common Firewall Matchers and Actions",
-    "id": "firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions/index"
-  },
-  {
-    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/filter/",
-    "label": "Filter",
-    "id": "firewall-and-quality-of-service/firewall/filter/index"
-  },
-  {
-    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/layer7/",
-    "label": "Layer7",
-    "id": "firewall-and-quality-of-service/firewall/layer7/index"
-  },
-  {
-    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/mangle/",
-    "label": "Mangle",
-    "id": "firewall-and-quality-of-service/firewall/mangle/index"
-  },
-  {
-    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/nat/",
-    "label": "NAT",
-    "id": "firewall-and-quality-of-service/firewall/nat/index"
-  },
-  {
     "href": "/docs/7.24/firewall-and-quality-of-service/packet-flow-in-routeros/",
     "label": "Packet Flow in RouterOS",
     "id": "firewall-and-quality-of-service/packet-flow-in-routeros/index"
@@ -5813,6 +5783,36 @@
     "href": "/docs/7.24/firewall-and-quality-of-service/user-guides/",
     "label": "User Guides",
     "id": "firewall-and-quality-of-service/user-guides/index"
+  },
+  {
+    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/address-lists/",
+    "label": "Address-lists",
+    "id": "firewall-and-quality-of-service/firewall/address-lists/index"
+  },
+  {
+    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions/",
+    "label": "Common Firewall Matchers and Actions",
+    "id": "firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions/index"
+  },
+  {
+    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/filter/",
+    "label": "Filter",
+    "id": "firewall-and-quality-of-service/firewall/filter/index"
+  },
+  {
+    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/layer7/",
+    "label": "Layer7",
+    "id": "firewall-and-quality-of-service/firewall/layer7/index"
+  },
+  {
+    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/mangle/",
+    "label": "Mangle",
+    "id": "firewall-and-quality-of-service/firewall/mangle/index"
+  },
+  {
+    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/nat/",
+    "label": "NAT",
+    "id": "firewall-and-quality-of-service/firewall/nat/index"
   },
   {
     "href": "/docs/7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/",
@@ -6770,6 +6770,26 @@
     "id": "user-guides/routing-and-networking-protocols/unicast/bgp/index"
   },
   {
+    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/",
+    "label": "Understanding BGP",
+    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/index"
+  },
+  {
+    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/",
+    "label": "Peering Sessions",
+    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/index"
+  },
+  {
+    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection/",
+    "label": "Nexthop Selection",
+    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection/index"
+  },
+  {
+    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/faq/",
+    "label": "FAQ",
+    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/faq/index"
+  },
+  {
     "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/evpn/",
     "label": "EVPN",
     "id": "user-guides/routing-and-networking-protocols/unicast/evpn/index"
@@ -6793,26 +6813,6 @@
     "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/rpki/",
     "label": "RPKI",
     "id": "user-guides/routing-and-networking-protocols/unicast/rpki/index"
-  },
-  {
-    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/",
-    "label": "Understanding BGP",
-    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/index"
-  },
-  {
-    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/",
-    "label": "Peering Sessions",
-    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/index"
-  },
-  {
-    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection/",
-    "label": "Nexthop Selection",
-    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection/index"
-  },
-  {
-    "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/faq/",
-    "label": "FAQ",
-    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/faq/index"
   },
   {
     "href": "/docs/7.24/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf/",

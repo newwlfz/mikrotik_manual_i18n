@@ -2,7 +2,7 @@
 title: "Quick Guide - G1 CSS106 series"
 slug: /quick-guide-g1-css106-series
 source: https://manual.mikrotik.com/hardware/quick-guide-g1-css106-series
-captured_at: '2026-12-29T09:59:58.201Z'
+captured_at: '2026-12-29T10:13:35.400Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g1-css106-series-317833422c63019641cf3978f9e94665.pdf" target="_blank" rel="noopener">PDF file</a>.
