@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/ptp/monitor"
 sidebar_position: 1
 title: "monitor"
 source: https://manual.mikrotik.com/docs/cli-reference/system/ptp/monitor
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------

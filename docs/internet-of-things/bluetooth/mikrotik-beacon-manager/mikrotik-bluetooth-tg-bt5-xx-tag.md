@@ -3,7 +3,7 @@ sidebar_key: "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-blue
 sidebar_position: 3
 title: "MikroTik Bluetooth TG-BT5-XX tag changelog"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-bluetooth-tg-bt5-xx-tag
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 ## 2.5.0

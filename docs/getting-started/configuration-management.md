@@ -7,7 +7,7 @@ tags:
   - 'system-backup'
   - 'safe-mode'
 source: https://manual.mikrotik.com/docs/getting-started/configuration-management
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 RouterOS records every configuration change, so you can undo it, and offers safe mode, which

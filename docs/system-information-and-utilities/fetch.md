@@ -6,10 +6,12 @@ description: 'Fetch transfers files over HTTP, HTTPS, FTP, TFTP and SFTP and mak
 tags:
   - 'fetch'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/fetch
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 Fetch downloads and uploads files over HTTP, HTTPS, FTP, TFTP and SFTP, and makes HTTP requests (GET, POST, PUT and others) to remote servers. It runs in the console and in scripts, prints a live status and either saves the result to a file or returns it to a script variable.
+
+Fetch is not available when the [device mode](/docs/system-information-and-utilities/device-mode) is `home`.
 
 In WinBox, select **New Terminal** in the left menu to run the commands on this page. The terminal displays the transfer status; open **Files** to find a downloaded file when the command saves its result to the router.
 

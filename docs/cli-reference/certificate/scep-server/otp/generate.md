@@ -3,13 +3,15 @@ sidebar_key: "cli-reference/certificate/scep-server/otp/generate"
 sidebar_position: 1
 title: "generate"
 source: https://manual.mikrotik.com/docs/cli-reference/certificate/scep-server/otp/generate
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------
 
 ## certificate/scep-server/otp/generate 
 **Type:** Command
+
+Generates a one-time password for a SCEP client.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="minutes-valid" typ="num">Time in minutes the password is valid.</ArgTableRow>

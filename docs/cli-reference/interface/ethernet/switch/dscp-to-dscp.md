@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/dscp-to-dscp"
 sidebar_position: 3
 title: "dscp-to-dscp"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/dscp-to-dscp
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------
@@ -15,7 +15,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 The global DSCP to DSCP mapping table is used for mapping from the packet's original DSCP to the new DSCP value configured in the table.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="I" typ="invalid"></ArgTableRow>
+<ArgTableRow arg="I" typ="invalid">Invalid: the entry is not used by the switch chip.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
@@ -23,6 +23,6 @@ The global DSCP to DSCP mapping table is used for mapping from the packet's orig
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="original-dscp" typ="num"></ArgTableRow>
-<ArgTableRow arg="hex" typ="num"></ArgTableRow>
+<ArgTableRow arg="original-dscp" typ="num">Original DSCP value of the packet.</ArgTableRow>
+<ArgTableRow arg="hex" typ="num">The same DSCP value in hexadecimal.</ArgTableRow>
 </ArgTable>

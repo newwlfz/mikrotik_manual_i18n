@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/sniffer"
 sidebar_position: 25
 title: "sniffer"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/sniffer
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------
@@ -25,11 +25,11 @@ Captures 802.11 frames on the channel of a Wi-Fi interface, shows them, saves th
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="num" typ="num"></ArgTableRow>
-<ArgTableRow arg="wlan.addr1" typ="macAddr"></ArgTableRow>
-<ArgTableRow arg="wlan.addr2" typ="macAddr"></ArgTableRow>
-<ArgTableRow arg="wlan.addr3" typ="macAddr"></ArgTableRow>
-<ArgTableRow arg="size" typ="num"></ArgTableRow>
-<ArgTableRow arg="type" typ="string"></ArgTableRow>
-<ArgTableRow arg="ssid" typ="string"></ArgTableRow>
-<ArgTableRow arg="raw" typ="string"></ArgTableRow>
+<ArgTableRow arg="wlan.addr1" typ="macAddr">First address of the 802.11 header.</ArgTableRow>
+<ArgTableRow arg="wlan.addr2" typ="macAddr">Second address of the 802.11 header.</ArgTableRow>
+<ArgTableRow arg="wlan.addr3" typ="macAddr">Third address of the 802.11 header.</ArgTableRow>
+<ArgTableRow arg="size" typ="num">Size of the frame in bytes.</ArgTableRow>
+<ArgTableRow arg="type" typ="string">Type of the 802.11 frame.</ArgTableRow>
+<ArgTableRow arg="ssid" typ="string">SSID in the frame.</ArgTableRow>
+<ArgTableRow arg="raw" typ="string">Raw content of the frame.</ArgTableRow>
 </ArgTable>

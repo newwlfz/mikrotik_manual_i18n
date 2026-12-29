@@ -4,8 +4,8 @@
   "local_path": "high-availability-solutions/load-balancing/failover-wan-backup.md",
   "source_url": "https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup.md",
   "html_url": "https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup",
-  "md_sha256": "2eb580c34b54e3aa08959b1f0d5f32e112f42414aaf424ca676f4b1fe8351e1f",
-  "html_sha256": "bd1a39c7ae7049b16567355552d70c67dbafcf68bcfb05de612c8d4e6ebb58d1",
+  "md_sha256": "e2cb9aa0bc068e7c8e8a98f0a8f4c122215b4a06f20b95eacf251f49eefb6597",
+  "html_sha256": "8811b55d037d81d6c864723afb2ea51f940f4e942971efbdaff6850e1a7859fc",
   "body": {
     "html": {
       "lists": 3,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 26,
+      "code": 36,
       "wideTables": 0
     },
     "md": {

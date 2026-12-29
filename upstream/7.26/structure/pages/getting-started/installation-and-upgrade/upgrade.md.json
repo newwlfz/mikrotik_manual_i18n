@@ -4,8 +4,8 @@
   "local_path": "getting-started/installation-and-upgrade/upgrade.md",
   "source_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/upgrade.md",
   "html_url": "https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/upgrade",
-  "md_sha256": "510d18cefe19d3f5f05c93f1b5cd135708883e0c885c7043053d52cf3d93b6d3",
-  "html_sha256": "863cab720971d833551ee600dcdbd3914dce10e74b98043137dd7ff8e62eb644",
+  "md_sha256": "c83fb162ac7c313d8109fa28663ec8c39870555b990c49daf8641c169648ef92",
+  "html_sha256": "5d479d30946422d5094bbfb9b5de114777d70bb89606a7a79955e2eb6920c8cb",
   "body": {
     "html": {
       "lists": 7,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 47,
+      "code": 48,
       "wideTables": 0
     },
     "md": {

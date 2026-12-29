@@ -4,8 +4,8 @@
   "local_path": "virtual-private-networks/ipsec/site-to-site.md",
   "source_url": "https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site.md",
   "html_url": "https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site",
-  "md_sha256": "f00b93dd119b740adf58f010cc4ea573b3b8a5973db7ea9eadfa49eaf1e1f649",
-  "html_sha256": "2c6cb061ec1710664285b4b1a1bde0ccd37e1114726d497b6c6ef9bee05178b4",
+  "md_sha256": "578d21ea2e340def7054dfa9394826b3d78bacc006d3c82964c989f5f4bfdf8e",
+  "html_sha256": "7d8dec1c4d62f7dfce1778233153ac3b1deaccbecae176ec399569a5bf220b04",
   "body": {
     "html": {
       "lists": 2,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 27,
+      "code": 28,
       "wideTables": 0
     },
     "md": {

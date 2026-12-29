@@ -2,7 +2,7 @@
 title: "PowerBox Pro"
 slug: /powerbox-pro
 source: https://manual.mikrotik.com/hardware/powerbox-pro
-captured_at: '2026-12-24T07:49:32.659Z'
+captured_at: '2026-12-29T08:34:12.101Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/powerbox-pro-f8099e0e5cd4fa2f6db25099bfe81051.pdf" target="_blank" rel="noopener">PDF file</a>.

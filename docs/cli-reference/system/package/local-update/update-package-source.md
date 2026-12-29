@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/package/local-update/update-package-source"
 sidebar_position: 5
 title: "update-package-source"
 source: https://manual.mikrotik.com/docs/cli-reference/system/package/local-update/update-package-source
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------

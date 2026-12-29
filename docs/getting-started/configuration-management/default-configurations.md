@@ -8,7 +8,7 @@ tags:
   - 'ap-router'
   - 'ltcpe'
 source: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 All MikroTik devices come with a default configuration. Each device uses one of these configuration types, depending on the board type:

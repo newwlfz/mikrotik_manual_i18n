@@ -4,8 +4,8 @@
   "local_path": "cli-reference/iot/lora/servers.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/lora/servers.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/iot/lora/servers",
-  "md_sha256": "078a0720d9ee712d2a537d59b0794e253309c8b8b5204bbdf845c2333eca1a0b",
-  "html_sha256": "7418658ce0646aa70827cf03dbc9b799040062fcab8b9090ad0ea13eb557d367",
+  "md_sha256": "6f639c9ab108083baf3f8d15e8c0105bcef241caf618a6bccefda93ff138c4c7",
+  "html_sha256": "3271a9ddab998c82823be0c0e2cf91987d3b31d62c09e772115ccd138bf2648b",
   "body": {
     "html": {
       "lists": 0,
@@ -18,8 +18,8 @@
       "wideTables": 0
     },
     "md": {
-      "lists": 0,
-      "listItems": 0,
+      "lists": 3,
+      "listItems": 3,
       "br": 0,
       "details": 0,
       "tables": 0,

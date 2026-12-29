@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/certificate/enable-ssl-certificate"
 sidebar_position: 9
 title: "enable-ssl-certificate"
 source: https://manual.mikrotik.com/docs/cli-reference/certificate/enable-ssl-certificate
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------
@@ -22,5 +22,5 @@ Obsolete. The command ends with an error that points to `/certificate/add-acme`.
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="progress" typ="string"></ArgTableRow>
+<ArgTableRow arg="progress" typ="string">Progress of the command.</ArgTableRow>
 </ArgTable>

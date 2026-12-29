@@ -2,13 +2,15 @@
 sidebar_key: "cli-reference/certificate/scep-server/otp"
 title: "otp"
 source: https://manual.mikrotik.com/docs/cli-reference/certificate/scep-server/otp
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------
 
 ## certificate/scep-server/otp 
 **Type:** Directory
+
+One-time passwords for SCEP clients.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="E" typ="expired">expired</ArgTableRow>

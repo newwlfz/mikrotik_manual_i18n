@@ -4,8 +4,8 @@
   "local_path": "network-management/socks.md",
   "source_url": "https://manual.mikrotik.com/docs/network-management/socks.md",
   "html_url": "https://manual.mikrotik.com/docs/network-management/socks",
-  "md_sha256": "ccd1294f10e3d3e88a342afc49acf045e741a658b398575fde78eb5b3da98ab7",
-  "html_sha256": "eb58e6b3fb97f127d3be4e753af7c984243044b440d14fce314c4018c2dab73b",
+  "md_sha256": "9c13dc37ffa6c7679ca4d1270911dc950f822f66cc7ec0916bd4496e239d4065",
+  "html_sha256": "5480681bac2dda29da8b0952ce50a6108cd289323534ad42c6a7b8e22e69e2c7",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 16,
+      "code": 18,
       "wideTables": 0
     },
     "md": {

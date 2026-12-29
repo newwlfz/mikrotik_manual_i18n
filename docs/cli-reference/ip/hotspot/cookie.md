@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/hotspot/cookie"
 sidebar_position: 2
 title: "cookie"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/cookie
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------

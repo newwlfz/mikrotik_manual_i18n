@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/shaper"
 sidebar_position: 23
 title: "shaper"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/shaper
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------
@@ -15,8 +15,8 @@ captured_at: '2026-12-23T17:12:36.472Z'
 Traffic shaping restricts the rate and burst size of the flow which is transmitted out from the interface. The shaper is implemented by a token bucket. If the packet exceeds the maximum rate or the burst size, which means not enough tokens for the packet, the packet is stored in the buffer until there are enough tokens to transmit it.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="disabled"></ArgTableRow>
-<ArgTableRow arg="I" typ="invalid"></ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">The entry is disabled.</ArgTableRow>
+<ArgTableRow arg="I" typ="invalid">Invalid: the entry is not used by the switch chip.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">

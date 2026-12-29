@@ -2,7 +2,7 @@
 title: "QRT 2"
 slug: /qrt-2
 source: https://manual.mikrotik.com/hardware/qrt-2
-captured_at: '2026-12-24T07:49:32.659Z'
+captured_at: '2026-12-29T08:34:12.101Z'
 ---
 
 The QRT is an outdoor CPE unit with the following hardware specifications:

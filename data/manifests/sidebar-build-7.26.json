@@ -1,0 +1,8 @@
+{
+  "version": "7.26",
+  "sidebar": "data/manifests/docs-7.26-sidebar.json",
+  "declared_docs": [
+    "diagnostics-monitoring-and-troubleshooting/internet-slow-or-down"
+  ],
+  "declared_links": []
+}

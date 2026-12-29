@@ -1,13 +1,13 @@
 {
   "schema": 2,
   "version": "7.26",
-  "generated_at": "2026-12-24T07:52:19.765Z",
+  "generated_at": "2026-12-29T08:37:46.375Z",
   "source_manifest": "upstream/7.26/manifest.json",
   "totals": {
-    "pages": 1511,
+    "pages": 1513,
     "tables": 437,
     "cells": 209,
-    "flagged": 56,
+    "flagged": 54,
     "failed": 0
   },
   "pages": [
@@ -307,22 +307,22 @@
     },
     {
       "local_path": "authentication-authorization-accounting/radius.md",
-      "md_sha256": "efaf5d84370609cca59f492b3f3f28a357c68976da1164f53a48c72db781d474",
-      "html_sha256": "9a78621446b8021cc2a2ea197db96682eedf2d8c5b6003ce5625064a714439c8",
+      "md_sha256": "810cacf1b856faf4189816b41f93279181b0aa09aeedbfac0ec707b10183bbb5",
+      "html_sha256": "c501f71c2cff7a0900829d0779405bcc9d29656c2566ebadf1d7b78f025ea692",
       "body": {
         "html": {
           "lists": 18,
-          "listItems": 145,
+          "listItems": 146,
           "br": 0,
           "details": 0,
           "tables": 3,
           "sup": 0,
-          "code": 179,
+          "code": 183,
           "wideTables": 0
         },
         "md": {
-          "lists": 145,
-          "listItems": 145,
+          "lists": 146,
+          "listItems": 146,
           "br": 0,
           "details": 0,
           "tables": 3,
@@ -340,7 +340,12 @@
           "code": 0,
           "wideTables": 0
         },
-        "flags": {}
+        "flags": {
+          "listItems": [
+            146,
+            145
+          ]
+        }
       },
       "tables": 3,
       "mdTables": 3,
@@ -351,13 +356,18 @@
         "local": 0
       },
       "unaligned": 0,
-      "flags": {},
+      "flags": {
+        "listItems": [
+          146,
+          145
+        ]
+      },
       "cache": "upstream/7.26/structure/pages/authentication-authorization-accounting/radius.md.json"
     },
     {
       "local_path": "authentication-authorization-accounting/user-manager.md",
-      "md_sha256": "f80b4d8537cfad5f9a7ea1a4ab23431fc0799d32d3b01047ea8f339fc9bd7ea7",
-      "html_sha256": "26a7aadb248cf25a196f2192dce067bbd802bf1d7c63d77d526398b4748fecf0",
+      "md_sha256": "257dd93ab00a88f1f4e427ef9599cd4bb44c5f648302cf98f7c1515eec226644",
+      "html_sha256": "d54daabcf579798be554a225bd755fff1631bef925484154eeb83472bfd87bb1",
       "body": {
         "html": {
           "lists": 18,
@@ -366,7 +376,7 @@
           "details": 0,
           "tables": 7,
           "sup": 0,
-          "code": 194,
+          "code": 196,
           "wideTables": 0
         },
         "md": {
@@ -513,8 +523,8 @@
     },
     {
       "local_path": "bridging-and-switching/l3-hardware-offloading.md",
-      "md_sha256": "75ff7b64445026415c36d6cf9eb3fb7e436ab0822845bda4bf560332ef6112f0",
-      "html_sha256": "d30f13ad6e89a07d2a644ece0ee63f604c4df306ae735bc51d23de5933411ca7",
+      "md_sha256": "18fe8dbc5969e4739e5df3e412ebeec0c318940fa74f095f1c9dccc2d2762837",
+      "html_sha256": "e26dfa967a2001f88343c2fd04bb3ada7e298460e76c041a97cf3e80bddcd97e",
       "body": {
         "html": {
           "lists": 10,
@@ -523,7 +533,7 @@
           "details": 0,
           "tables": 4,
           "sup": 11,
-          "code": 64,
+          "code": 65,
           "wideTables": 2
         },
         "md": {
@@ -784,8 +794,8 @@
     },
     {
       "local_path": "bridging-and-switching/switch-chip-features.md",
-      "md_sha256": "0234f3d87850f2fec3449bd19b5d460185facb657d7c65029e5565ea9d4931b5",
-      "html_sha256": "8140d84af6c9233ca7b8c28a25ba1f173ed8e0715b08b3dd3585ed4bdda41733",
+      "md_sha256": "366881dd5349eb805459f2a6225acc3adc9b6d3011a4a6484b87ebe9f46e988f",
+      "html_sha256": "eedc652700d0b479e8f43677cc5e49135b52644ca5f2cd561cee93dbb448436d",
       "body": {
         "html": {
           "lists": 9,
@@ -808,25 +818,16 @@
           "wideTables": 0
         },
         "local": {
-          "lists": 28,
-          "listItems": 28,
+          "lists": 35,
+          "listItems": 35,
           "br": 0,
           "details": 0,
-          "tables": 17,
+          "tables": 6,
           "sup": 0,
           "code": 0,
           "wideTables": 0
         },
-        "flags": {
-          "listItems": [
-            35,
-            28
-          ],
-          "tables": [
-            6,
-            17
-          ]
-        }
+        "flags": {}
       },
       "tables": 6,
       "mdTables": 6,
@@ -837,16 +838,7 @@
         "local": 0
       },
       "unaligned": 0,
-      "flags": {
-        "listItems": [
-          35,
-          28
-        ],
-        "tables": [
-          6,
-          17
-        ]
-      },
+      "flags": {},
       "cache": "upstream/7.26/structure/pages/bridging-and-switching/switch-chip-features.md.json"
     },
     {
@@ -1214,8 +1206,8 @@
     },
     {
       "local_path": "bridging-and-switching/user-guides/basic-vlan-switching.md",
-      "md_sha256": "c97a4fb170a4aea1a8fb9b9c1949aea7d7b7a0f18ffd8b843ec50d064d368712",
-      "html_sha256": "808fbd6069d150cb76259fe5d640f82bd3aaf1612b861c9dac92eeeb1f12073e",
+      "md_sha256": "6f121fc269b35d11f30405d1456f2048d245059ff7db1b052a787037e61838ae",
+      "html_sha256": "9e7f08a9d620b8538db11f91efc52c636ab39218584d40066bb29667ee5984a7",
       "body": {
         "html": {
           "lists": 1,
@@ -1224,7 +1216,7 @@
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 14,
+          "code": 16,
           "wideTables": 0
         },
         "md": {
@@ -3759,8 +3751,8 @@
     },
     {
       "local_path": "cli-reference/certificate.md",
-      "md_sha256": "f2add632a8ddb926cd699ec0c9e5279fefeacbce7881f43db50ffc3dfbe80e18",
-      "html_sha256": "b62401e628fb4053bf9ea40b62001da218eda06dad903f08b46aa7e2e27262e8",
+      "md_sha256": "d4093165415a8ae9da26a8a1a965b4f2384dfb282d6fa18943410fedf4c6eb85",
+      "html_sha256": "5accdff4dfedcae9ccbbf45871e232bdf39632d76ba1d605cd14ae9fa834e1e7",
       "body": {
         "html": {
           "lists": 0,
@@ -3857,8 +3849,8 @@
     },
     {
       "local_path": "cli-reference/certificate/add-acme.md",
-      "md_sha256": "0c1a9aa5b560e955245358ac6d83777844912408377d9cca764debcc583b0ada",
-      "html_sha256": "3b561a807d4b317c25a006df0086a6bc0a1d3a51e479252d64e97b380936e4cf",
+      "md_sha256": "1df40c308c2d26969f1b4e78841c60cfcc349757efcec988919bbe87afc6470c",
+      "html_sha256": "4698809c62f0e8deac8da18ff06d4ea4343584f2b5d110b1e273f07b25e136e1",
       "body": {
         "html": {
           "lists": 0,
@@ -3906,8 +3898,8 @@
     },
     {
       "local_path": "cli-reference/certificate/add-scep.md",
-      "md_sha256": "ed2ccf5658cc18a96832ec1e807351ac38140d2286516fb3cd85cd54732e6758",
-      "html_sha256": "6b28720cd0bfbd4f32fd6b26bcec9a610a8918cc32d20b9f4b83228261c8794d",
+      "md_sha256": "ffab1f381bf4dc4134ec34eb175ca6939c5339cc46f89584aa6f6959058d61f7",
+      "html_sha256": "5fd05f3418f33ffaafc5ce9d6490b6112332c1eea572d0ecc379785312bbf67c",
       "body": {
         "html": {
           "lists": 0,
@@ -3916,7 +3908,7 @@
           "details": 0,
           "tables": 1,
           "sup": 0,
-          "code": 0,
+          "code": 1,
           "wideTables": 0
         },
         "md": {
@@ -3955,8 +3947,8 @@
     },
     {
       "local_path": "cli-reference/certificate/builtin.md",
-      "md_sha256": "d4f1325cc9ff2c645aee4e62c439a99da4d963a00cc041e3e651152e91adb122",
-      "html_sha256": "63eb4369884e6e382a90eeadcf2852e97958d864e48fb2d6b59274a69419fab0",
+      "md_sha256": "185ce5feec3a8c57499a5c7e8ceaf8326aedd8b4a3f67dfb60e685367553cf01",
+      "html_sha256": "173023bd648560ed46fda1cd1bd283bce8b5eaa7b52af8e227f5187d96e099c3",
       "body": {
         "html": {
           "lists": 0,
@@ -3965,7 +3957,7 @@
           "details": 0,
           "tables": 2,
           "sup": 0,
-          "code": 0,
+          "code": 1,
           "wideTables": 0
         },
         "md": {
@@ -4004,8 +3996,8 @@
     },
     {
       "local_path": "cli-reference/certificate/card-reinstall.md",
-      "md_sha256": "ab69cda69dc5e798d1ac8d4f9259c7f721b198133e9d86849044cfffb7ad9d80",
-      "html_sha256": "46d5ff3e29159f3262e05404cb1a63dd44973637486145c160bf6853d9774cbc",
+      "md_sha256": "2e3691ea7635644620911ed01ba8d9661c9fae35a355373eccdf7dbca8deb055",
+      "html_sha256": "b6aaf4024eb1881fb50a1b7baec57b1355cf5ac22d9269999e5200a44a7e99f9",
       "body": {
         "html": {
           "lists": 0,
@@ -4053,8 +4045,8 @@
     },
     {
       "local_path": "cli-reference/certificate/card-verify.md",
-      "md_sha256": "926d899d83c5a8abe1746604be485ec11e1498c31dbd82c5679c70c16604d0b2",
-      "html_sha256": "9a103169488fad31e8af4e8d3564862e445b0dbd14b7f3182628ff6c43aef5d2",
+      "md_sha256": "a3c8838ed048328e28a3ef601801a5c82b81bc396deb2676184ca7fd182215f4",
+      "html_sha256": "e13e52a72e22f39bc686151977e8b26300e1855674a20ea1feebc82f7fc144f0",
       "body": {
         "html": {
           "lists": 0,
@@ -4102,8 +4094,8 @@
     },
     {
       "local_path": "cli-reference/certificate/create-certificate-request.md",
-      "md_sha256": "c48c8bea372c5ae644a81f57e5c0eed1624d932c0a9dac77995ad4f09974e0a0",
-      "html_sha256": "64907d734c6503f55b598ababbe29eb5e5420cc5dcad1abd825b2602088de7b9",
+      "md_sha256": "cd9b4d633ec39af33ff139a02ada95459b5417db8fa23f49c6d85e1d22040fa5",
+      "html_sha256": "d96153d34b4235ee88f276f3be5d4ece057d133d2c7fbb29efe58a916cb8acd3",
       "body": {
         "html": {
           "lists": 0,
@@ -4151,8 +4143,8 @@
     },
     {
       "local_path": "cli-reference/certificate/crl.md",
-      "md_sha256": "d4314aa767c3ddb429baa682f6d1037d1a2980238aa44e6a8ce293c25e8f04cb",
-      "html_sha256": "df0e5141f5c522d118d7dd6b17442019ead88be41f172da5de4707122cf87ab0",
+      "md_sha256": "f2f21365439565a3ed948e310b37f59259a99f69df46ef835300a509d67e73be",
+      "html_sha256": "8fef737a18e6f506a9d00364810301621c79e8f3a852eeb358d4dece197d6b3b",
       "body": {
         "html": {
           "lists": 0,
@@ -4161,7 +4153,7 @@
           "details": 0,
           "tables": 3,
           "sup": 0,
-          "code": 0,
+          "code": 3,
           "wideTables": 0
         },
         "md": {
@@ -4298,8 +4290,8 @@
     },
     {
       "local_path": "cli-reference/certificate/enable-ssl-certificate.md",
-      "md_sha256": "ce79e3d4b440bbead89780d90af4234c5419df6d6f16b173c2bbb082c6a56e02",
-      "html_sha256": "86133cd4eb006df5961afb0d807f3920b57ec564615f6bf6b88f6ae57006b386",
+      "md_sha256": "fa3e763643eaafa012ceea6c21499fcd2f84918ee48f93f170a62ac21e50ce5d",
+      "html_sha256": "bd0884b0cba78125e40714c6842d383730e8c72b8498c1ffe49373445b0c239c",
       "body": {
         "html": {
           "lists": 0,
@@ -4347,8 +4339,8 @@
     },
     {
       "local_path": "cli-reference/certificate/export-certificate.md",
-      "md_sha256": "954a85517032e141a9f2b46c65a40b84da94e961d30c7a01587ccd830a735b7f",
-      "html_sha256": "5f2684bf1f937840b552576364892ee1f215b486d02b6cef54c0f4495d76931a",
+      "md_sha256": "00804b110e3b0c960c9d516f0794ccd18484788af64a7f9fbc589cfdd1dbb62e",
+      "html_sha256": "b683c069bcd2802025e577c9c952d4861631ce7cbfccefd8f861aecbf73e36c5",
       "body": {
         "html": {
           "lists": 0,
@@ -4357,7 +4349,7 @@
           "details": 0,
           "tables": 1,
           "sup": 0,
-          "code": 0,
+          "code": 1,
           "wideTables": 0
         },
         "md": {
@@ -4396,8 +4388,8 @@
     },
     {
       "local_path": "cli-reference/certificate/import.md",
-      "md_sha256": "a398464578d861414f41d7a82e56ca2e641c565a402711430d48ce0c93d1842b",
-      "html_sha256": "6af2513775a7c63084c8efb257cc83601aced4ebfe91d88d994e1729ca0a8328",
+      "md_sha256": "6582262784d291eff06573fc4c27851c317779c4f62f1a0d2330381bd3e52e3e",
+      "html_sha256": "470315cada233c48b44f6282356bf84587976812ca698c7a222b375bea801b36",
       "body": {
         "html": {
           "lists": 0,
@@ -4543,8 +4535,8 @@
     },
     {
       "local_path": "cli-reference/certificate/scep-server.md",
-      "md_sha256": "7078bb5a1e396b6a57843f3cb6d158ff12c6d7bf6c44f0848c814c1dcbce314b",
-      "html_sha256": "6af08997d0e6d8e580b5fef046f355926b4e3143e970b9c71c5a0cddb76c52ad",
+      "md_sha256": "3f44ff2384d3b06c6c2692890c3fc59067ccfca13941f362311c67e5c2819d50",
+      "html_sha256": "28ef8def4191353831a43685618a3a2b2f525df4e725339e4ba83fea28f4f1c3",
       "body": {
         "html": {
           "lists": 0,
@@ -4553,7 +4545,7 @@
           "details": 0,
           "tables": 2,
           "sup": 0,
-          "code": 0,
+          "code": 3,
           "wideTables": 0
         },
         "md": {
@@ -4592,8 +4584,8 @@
     },
     {
       "local_path": "cli-reference/certificate/scep-server/otp.md",
-      "md_sha256": "2c8edebc29aecaa6d7e4bdc7577afc13050bf977e74dbeb53d31cd43ea8f60f1",
-      "html_sha256": "6062568a695c5964befcb5b71ed8f9259447504cc0eebd7e4e500bab768c79c8",
+      "md_sha256": "f020cd49f589be6641fc3d38e22b84ab5d530b2944645ae255eaf2c839459d35",
+      "html_sha256": "f2f91408ca67dc3d4329c7e601e85334ba8cfa5c447908ddd5750c3a6c2276c7",
       "body": {
         "html": {
           "lists": 0,
@@ -4641,8 +4633,8 @@
     },
     {
       "local_path": "cli-reference/certificate/scep-server/otp/generate.md",
-      "md_sha256": "17dbbc88127ec8f0ad2b83e4fc6391aeafad31432a15b7afa1a0a905b79bc423",
-      "html_sha256": "dcbec5cc945080ba63644bf94a8e1e9ee2442d9d5dfe69768ab7a0384a23a8e6",
+      "md_sha256": "42e70525b00bbcede2b0f6fa0ab0ff8d1df7274975cbccd5df9957bfa37e4119",
+      "html_sha256": "a26a5051404b2e9e87e9f2121e61e795a71118f6dd338e053ee23b0ea5553842",
       "body": {
         "html": {
           "lists": 0,
@@ -4690,8 +4682,8 @@
     },
     {
       "local_path": "cli-reference/certificate/scep-server/ra.md",
-      "md_sha256": "eb17e0fd0f8cf4a67c6d6a16fcdd49c297c9c0ffacad03d400ef4d0d03edf0eb",
-      "html_sha256": "3f7735aa6480236b4073218f4af39b1acff63fcf4b51e7d6e48351e22f0dda1e",
+      "md_sha256": "18110d7a17835cba10356fd67a32622c3026a8f7437be761baee9999f396e84e",
+      "html_sha256": "1a16b77358c55c9384521c5441834f8b44d370f6e19bd3e7fb6e2189af6d1e84",
       "body": {
         "html": {
           "lists": 0,
@@ -4788,8 +4780,8 @@
     },
     {
       "local_path": "cli-reference/certificate/scep-server/requests.md",
-      "md_sha256": "29a67adb1de604654ae511f3ec53a2c4a08f4f9f84fdd043c589bc185df0bcb5",
-      "html_sha256": "cae991508555af42d822dffaeac8b4f95dc681afa88c44fda59fa6f3d3ab0b97",
+      "md_sha256": "8db505945cd2ea63db35f56d182b96c51ede2840d58a7f464bb3b6fc8b5e3f37",
+      "html_sha256": "e2095907a8e654d35e444192cd1f4e69a6126ce01680b1f8033a18630b75d6e9",
       "body": {
         "html": {
           "lists": 0,
@@ -4798,12 +4790,12 @@
           "details": 0,
           "tables": 1,
           "sup": 0,
-          "code": 0,
+          "code": 2,
           "wideTables": 0
         },
         "md": {
-          "lists": 0,
-          "listItems": 0,
+          "lists": 4,
+          "listItems": 4,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -4886,8 +4878,8 @@
     },
     {
       "local_path": "cli-reference/certificate/settings.md",
-      "md_sha256": "63909d9747cf2bd7b40d91222eb4996f5499dd13b04dae42f197eed3e7dfc38a",
-      "html_sha256": "848893294555f1f26f6639e2e84e643f4be8041f6f2d30ec537b63b05a1dfd51",
+      "md_sha256": "cc407b1b2c3a6433fa60c5a47a28c637da0b44b5afe96a3513b0674155677260",
+      "html_sha256": "29e80c17b19ee9caa79a52675b67ab772361449d9882d02ce9207e946fe947ae",
       "body": {
         "html": {
           "lists": 0,
@@ -4935,8 +4927,8 @@
     },
     {
       "local_path": "cli-reference/certificate/sign-certificate-request.md",
-      "md_sha256": "0514306c28198dd8136e506db5063c03ed51a873a76d00080b7e0a12665abbe0",
-      "html_sha256": "9f04c5ddcf29b6fa9ca85a5611e8b5908acec513b2d065f2b143a08b673eb108",
+      "md_sha256": "af854170c9f57bd9c38b8dba81814ed677c3249829d4a443cdbd585870140258",
+      "html_sha256": "be9b451e5dc72b0e583e75434453ebacbbc3eb04e87b701a0bf1e13396b75a68",
       "body": {
         "html": {
           "lists": 0,
@@ -4984,8 +4976,8 @@
     },
     {
       "local_path": "cli-reference/certificate/sign.md",
-      "md_sha256": "4cb904ffc59d8bf0bf5cabca103cf7f914735c4b203eb42d1add6ba6e7c48f8f",
-      "html_sha256": "5f3c8b39c8adc0e452357c8207f3ff316b22ec34e6c3273ad1f8245bff0ba85a",
+      "md_sha256": "ca9eab3a34d1ea740bcd5726da189ff65567e4978447f220245898c337244258",
+      "html_sha256": "2e13853f810f22c33805795b52511eb828325c4c44763f11b96d741a8d01c1a3",
       "body": {
         "html": {
           "lists": 0,
@@ -4994,7 +4986,7 @@
           "details": 0,
           "tables": 2,
           "sup": 0,
-          "code": 0,
+          "code": 1,
           "wideTables": 0
         },
         "md": {
@@ -12334,8 +12326,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet.md",
-      "md_sha256": "44bdd54ddd91407f5863904d326031e2dc2ac92c5be130a176384e993d464de3",
-      "html_sha256": "735a76b23354c824a5edb892675ce127fe6b96242971cf17db851386ac0b88f3",
+      "md_sha256": "57136982feddf1a4e048fa1086e4eaa628abcd350060729934c449c3b77ce09d",
+      "html_sha256": "b8f97a159c7c1dae64f71ce4b1fe79fe62d52752d19f8c2405cff55fa79262a5",
       "body": {
         "html": {
           "lists": 0,
@@ -12432,8 +12424,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/cable-test.md",
-      "md_sha256": "004a6e8b5f0135a3cfe01187e558715b63780c65abf8027b314a499fc9c2ce07",
-      "html_sha256": "b6986d0c478f5779abf6319a31bd34e74511e86b19a84257e1c4a3bd56a966d6",
+      "md_sha256": "d58b10c0364cc580f31a02daa8c18c2b616ca29a501466f5f3e127294e87cd2c",
+      "html_sha256": "b98a66de8655df627f87f2cbb09786d055c9f6a5193117974deec200b115fd2e",
       "body": {
         "html": {
           "lists": 0,
@@ -12481,8 +12473,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/monitor.md",
-      "md_sha256": "c23251dd399172b359eecf0c913aaa7f9bef82e218f9d5281d142dc9a9401e33",
-      "html_sha256": "57fa6aad589b686d6e46af5912a2d5451825da712230af96cceab813c65d69e8",
+      "md_sha256": "412678b0ebd2271509e269b247a77d69121d8f043ee462544b400e27f344a05c",
+      "html_sha256": "600f92e9043c1ae78d7098c0194c6866ab7bc2c4e4502affd1368af380c56a44",
       "body": {
         "html": {
           "lists": 0,
@@ -12505,8 +12497,8 @@
           "wideTables": 0
         },
         "local": {
-          "lists": 0,
-          "listItems": 0,
+          "lists": 9,
+          "listItems": 9,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -12922,8 +12914,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch.md",
-      "md_sha256": "db170aff1981a9285552b5118a5f03fa322bb7cc697c3434ec56653c0799168d",
-      "html_sha256": "0a3816dc6346f851f40dd6d6dc0d86ac7ff722defa8d0f9458e354acd72b19a2",
+      "md_sha256": "f11fed325c8a04c6324a78d92384afc12e7ce0505e3df5a71d107618d8f10dc9",
+      "html_sha256": "ff307e328885c282edeecc4259a65a309cf280279102f1a48620a404cd800f96",
       "body": {
         "html": {
           "lists": 0,
@@ -12946,8 +12938,8 @@
           "wideTables": 0
         },
         "local": {
-          "lists": 14,
-          "listItems": 14,
+          "lists": 19,
+          "listItems": 19,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -12971,8 +12963,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/acl.md",
-      "md_sha256": "86aa001fa96a98ded2c8ca355cfd7ccf31bbab5f107e5af82a0ccbe7e56e1a9b",
-      "html_sha256": "a2fd4accf3605f854d127bd5f1657f860f5edfcc4c4d98b6c27a24ce97df2049",
+      "md_sha256": "6e3743f342a31b9ab7c72a2e54fa960e9ee05e706ceb920c9e6ab886bbe4fcc1",
+      "html_sha256": "c857cee27ab9f18abe07085469a7ff38d7ff275671f704c160dff1540845397d",
       "body": {
         "html": {
           "lists": 0,
@@ -13020,8 +13012,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/acl/policer.md",
-      "md_sha256": "ea98b1eb38bea7ac824fdc5000cbf32389fabba01f086ab70deb6d6f591a93de",
-      "html_sha256": "5e39acf1b209513d44bcab38b710e375653e1d0678e2610f04331378c542cd0b",
+      "md_sha256": "72be9c430868c4d238f6457413a3b4ba659cdfc3672fd27d57da464b33ffd090",
+      "html_sha256": "432a243219ec84de48ac2c5befac8ab81197ddaa9becb3dc56ce96782711f729",
       "body": {
         "html": {
           "lists": 0,
@@ -13069,8 +13061,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/dscp-qos-map.md",
-      "md_sha256": "2b7f36ce43958e79e76fc3df768150ab8d8b0af5d0e597278f955b34dfbc9a36",
-      "html_sha256": "7d234d911bf091571ef73c11ab0d72f7878626e4b516d5e4d37d8c7e79ee8669",
+      "md_sha256": "eed3394ea7edd66926d7a255005b6d39056f956c9314a94d9aeb1bac9fdb8b19",
+      "html_sha256": "30cc8522ca389dd97b67261320d3c2e8201d8a5ab8b4a2e26a6f9911b3421aa1",
       "body": {
         "html": {
           "lists": 0,
@@ -13118,8 +13110,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/dscp-to-dscp.md",
-      "md_sha256": "34206da54a61a705d005d1120f539e4f14b0f756529ee8d8d3472bbf04983fd2",
-      "html_sha256": "86babb0d20d1e5494ab6c347f1745946ddc373b04a8ad5fd3a8043c9e3374bb9",
+      "md_sha256": "4eb2f88e846d3158c4802755027b52b5b7d6f5c8784670d65e53c7c1816aa566",
+      "html_sha256": "0dd4e200ea3ce4033f9feee53205196ad753e087a0a0f98a37c07164a7bf4daf",
       "body": {
         "html": {
           "lists": 0,
@@ -13167,8 +13159,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/egress-vlan-tag.md",
-      "md_sha256": "1c4c3bd9e65d621188150a347ffe112e728ec0ea05d18c186400478d2c123d25",
-      "html_sha256": "5f2de1c1e89834ebdfa3377f2ad9e569e4af50f203c6f6a766cfd6c7f42c3560",
+      "md_sha256": "e26a402e76ab08edb229b512a4acef965d79596d6cfd0ef51385c70ea1bbebea",
+      "html_sha256": "62d2f4ad136ed9589a7e781a26ed7a2c598d3cb17406dad892f4dae9c0a75ca7",
       "body": {
         "html": {
           "lists": 1,
@@ -13216,8 +13208,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/egress-vlan-translation.md",
-      "md_sha256": "37991584e482482a0ce6bd274fb25cd45d691096cbef18ca926ee5ba1761e83b",
-      "html_sha256": "57f07ec8affc803048b288e0c009dcae71831e7d38e2ea665c7e03f0e30391c1",
+      "md_sha256": "bfa1551522cc19772633ed7a80bde300855f86bc90d136dc64759290b76f34f9",
+      "html_sha256": "b44263468f4754fefcadf8f320c2a606cfab7c0a0ef45baea0d3fd8cc90d27e3",
       "body": {
         "html": {
           "lists": 0,
@@ -13314,8 +13306,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/ingress-port-policer.md",
-      "md_sha256": "8e5dca248be89f63c04fe95ae324f53c87c9997cf2dd1845de7071023cda7fed",
-      "html_sha256": "b85e22238f49c21473553be824678ce7cf6b03774513dd3c174b2b3c5fe25750",
+      "md_sha256": "f576968ffcf2b0cffe813bb5c4d6399698719a9b6efccca905e15fd544d8aca0",
+      "html_sha256": "546224f9a7009ff527e3bb2c9bc1c4ddbc780cc3cc5fa95e56f8a9878b8821c8",
       "body": {
         "html": {
           "lists": 0,
@@ -13363,8 +13355,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
-      "md_sha256": "71265537d47129ec3e883468b5f4203570483cfd943632df6351b36e2114804a",
-      "html_sha256": "9c04e80656cc3df9e74d55db8bf6b7a51ccca60f9fe4aef347673c0db0c746e0",
+      "md_sha256": "08a3c35f96c246a2ab9355bb6394e86c4cfbb31ec6a741d4303f80b1444fa4cc",
+      "html_sha256": "6cd003ba9de191abe8ca06269d7e1ef37402fe00fbcaa424010db7d487e2108d",
       "body": {
         "html": {
           "lists": 0,
@@ -13608,8 +13600,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/mac-based-vlan.md",
-      "md_sha256": "b8086626984c0a68e52e94eb9b949730a1d56581531a026333059ce7ff9723bf",
-      "html_sha256": "10c685f06e91580ca02e51e1f0627a6d503153c087382ce1c4e5e9ef2c235403",
+      "md_sha256": "cb1aba7b112ee20a7b38529f7ddb1f2f7bced6561b6f9a8c5d5d7baab2a58883",
+      "html_sha256": "78b705e36bbbb6f7589f5c6e7441f0fa657ca69a0ae03330fcf40c02806ba77b",
       "body": {
         "html": {
           "lists": 0,
@@ -13657,8 +13649,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/multicast-fdb.md",
-      "md_sha256": "4a162304d15510f7b61acc3fedccf7ff8da9a73b19950a2327871cb1b2ab775f",
-      "html_sha256": "2987aa441e605f99b133fcd06ec332e5c527092cac1b25460eb283c9f9492a8d",
+      "md_sha256": "793e911e4562e437a727056fedb82b2ba9f5bc0042089a874d31417eb42825c2",
+      "html_sha256": "b3e7872f233ae51606352be513423b2aa0762bd7a73a9268a3c9f1c7e4d8c614",
       "body": {
         "html": {
           "lists": 0,
@@ -13706,8 +13698,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/one2one-vlan-switching.md",
-      "md_sha256": "f21cf0a35d134227701613dee98040a1e8949ca2efca853abf086e21aa8e0f13",
-      "html_sha256": "ca3dc90ecddfa33f90299484d754e335c62439d4b0abec2edcbb2419bce88b1c",
+      "md_sha256": "c7823010d916c5a7b727b4d7e475a8df3dc005604574f85a408eef3942499cc9",
+      "html_sha256": "86f1aa65ca0490f1849e800cb1e838d2e81a1434e71998f9997a061b64d93b21",
       "body": {
         "html": {
           "lists": 0,
@@ -13755,8 +13747,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/policer-qos-map.md",
-      "md_sha256": "5764234f6e0eacaf0928353a902000cf09add7b7612b525fd79521e67f1e9068",
-      "html_sha256": "a8fa6bc74ae88b09551e8645592aee99c899fb29658df37ff5fec4c78a7859f7",
+      "md_sha256": "a353b2406f1ead069011c7a71245e8ac56239454ac6dbb94b4a1ab792af46b18",
+      "html_sha256": "3f019dff696da119256a60d1592ecd314db180188c7259d65be589e0204bcc96",
       "body": {
         "html": {
           "lists": 0,
@@ -13804,8 +13796,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/port-isolation.md",
-      "md_sha256": "2c31caa46800bd4ccab1592dc4752edce749f776039542fe2e6e519c12d0625c",
-      "html_sha256": "81b65edc76a3c93b345a5175afa0fe6044ce81e35f72bcb606b378857d7d952e",
+      "md_sha256": "beac3ee8526ffac37e0e4ae7f55a33cd35a236e6f0277740f310c157bee8a3e3",
+      "html_sha256": "f2554b85708b9bc8219b6e2a0800447c4a8b8ea302880bccaae38320f4e480c9",
       "body": {
         "html": {
           "lists": 3,
@@ -13853,8 +13845,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/port-leakage.md",
-      "md_sha256": "16b33ddd92b86f800fb3d813b4b06b3fb768a3fdba2207a90fcf86fa9bc59d4e",
-      "html_sha256": "901a31a9ebe0c34e013944d72122d21331272d1a41f748c341b7421052e817f2",
+      "md_sha256": "0859405eebedc54b3f0da79a50217d5e842c0188f608534b164d78a55a4b8b9e",
+      "html_sha256": "5924e1cfe2d93ae6d2426b848728d992003a5c36b4c9c64477056a6cf6d1a558",
       "body": {
         "html": {
           "lists": 0,
@@ -13902,8 +13894,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/port.md",
-      "md_sha256": "e67d5743fc89fb6918f74fc3a506f4153d484fbb356d74653fc54414a9e44edf",
-      "html_sha256": "a413ba614329bab3ce8b9824f87722a3c625459d19c177b5e049f71b389d32d9",
+      "md_sha256": "7925a5339631c9a0f9fd7b659ea607abeebec4e4acc2808d494889a2ae628841",
+      "html_sha256": "ba9d49bba80b57e9a2810e71e6e6ea0bcefffad999e1f8208c92643b55bf9dcd",
       "body": {
         "html": {
           "lists": 0,
@@ -13926,8 +13918,8 @@
           "wideTables": 0
         },
         "local": {
-          "lists": 7,
-          "listItems": 7,
+          "lists": 14,
+          "listItems": 14,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -14000,8 +13992,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/protocol-based-vlan.md",
-      "md_sha256": "0aec547df33ceb66e19c6293ecd793dcdc07f1cbeeb6622e647a9d569fc4b924",
-      "html_sha256": "1661d6a5170288e655040c302efe8ab03f4875bf6d757bc0037b9cceecee2494",
+      "md_sha256": "f6222d1b0402b52f8997392de1b9770e6b02b625cf2f31ed39f432527fc7bfbf",
+      "html_sha256": "ba861562647d2f5783ffa92a6a7eb187a402778c3686b7f8e7381ca68b343b20",
       "body": {
         "html": {
           "lists": 0,
@@ -14049,8 +14041,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/qos-group.md",
-      "md_sha256": "62aba3f86b45660b715b5619fb637162d78f5bfc97a8ab134a58eb6237fbe3dc",
-      "html_sha256": "0572b7a2934a356b9af831c5cac22720e8c870d9d4ef437a48114658fd0b02e3",
+      "md_sha256": "a5912781ad2fc80f880d4041d4fb49bdeda3ca6e2557e40133f716578c6e4572",
+      "html_sha256": "d2307849f1917b824bf274f1aab3d856b5aee764d7b933966d30522929c0e9b9",
       "body": {
         "html": {
           "lists": 0,
@@ -14147,8 +14139,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/qos/map.md",
-      "md_sha256": "af4178ddb7c26e4deac40056dde77295eea842ffc62388ac1bbbb384f0fd6c8e",
-      "html_sha256": "a9e284144e2c16bff28ea22fcc846cf7bd163d6cd8dbea85a146487a6145da37",
+      "md_sha256": "b7286c0d12311469968c9930c82c711bd80b4fea7757e071d09e1687e219ba70",
+      "html_sha256": "9a6a6c42a5411624bc2ee2eedbd91d2c599b6f6dd3d65c4893f3f4072a96d447",
       "body": {
         "html": {
           "lists": 1,
@@ -14196,8 +14188,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/qos/map/ip.md",
-      "md_sha256": "2b9948f6f522ca632137dd5261483e15e08d1b9ce020f98cf92330645fb0e5f9",
-      "html_sha256": "703946e5a0b26a6b149f4ea507544db7ba32e0b0d63d606927633ec162fe3565",
+      "md_sha256": "2f8cc301ae1d22757c20e5e29afaa89df686aa9a438c2db4435606d629101307",
+      "html_sha256": "9290856ad7c42e44bbe35e5aa3bf78bcd6f4e34b5614137f712857b36de58540",
       "body": {
         "html": {
           "lists": 0,
@@ -14245,8 +14237,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/qos/map/vlan.md",
-      "md_sha256": "8a54dc5455feceece9c43daf9d927874e56d5a5b346c0a9c6445cea816741a60",
-      "html_sha256": "1d54ff34d921fd7f1f1c10c73a8faa869894b7634a28facc11803d24ee52c2a4",
+      "md_sha256": "13d9d292a4b289130e74ddba5ac88e2aabd225792556d4a349ac81cca236c48c",
+      "html_sha256": "f5675484529f4d86b845c72b3849fa0d3ca55e3be00aab8a0cd7d0f4260e2828",
       "body": {
         "html": {
           "lists": 0,
@@ -14343,8 +14335,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/qos/port.md",
-      "md_sha256": "89790334cda1853bc562b39bdc3b1a036bdb2195d1ad25f34173c93afe635008",
-      "html_sha256": "12028a9ee02f60c3d4489fbb8541452a98126ddb2d580c54289a4601ca2941e4",
+      "md_sha256": "fab16ba9c628816b80ad67202c1cdda82c213633b370efcb1a669d30f19058d7",
+      "html_sha256": "bcff1ae764522c968905cdf25edddf51c64f95bb8dab30418b3a7524682ae234",
       "body": {
         "html": {
           "lists": 0,
@@ -14441,8 +14433,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/qos/priority-flow-control.md",
-      "md_sha256": "b16c383c5176308bac914beeb639983a41c75f80a53bad9fd1955f9dcf43a24b",
-      "html_sha256": "8ac5210e57924bfdb4693af008b6e0f3bec59b404e501a1a02fb1860b69a34a8",
+      "md_sha256": "39e4c2bce84a11e2d20d860a09be40d54d410727bbf809d7b8c9f78fea1c003c",
+      "html_sha256": "8d86ed94e640f09d6dd7903d16164ed5eb543fc6fbc5e91fb6167365a8e0b5ff",
       "body": {
         "html": {
           "lists": 0,
@@ -14490,8 +14482,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/qos/profile.md",
-      "md_sha256": "03a4c8047a6c45a40c6d93ce00bb8d650dc347e6d7e04a2397ca98900033c223",
-      "html_sha256": "14be5b399e307b47586b2a44e5dc8ff6c4eadfc6b3f041d0f0379316a39f63a9",
+      "md_sha256": "ae96363f5eefa75ff1aec6e4d156e86448abd0abb529dca654375f54a5772a30",
+      "html_sha256": "7cb751c794a509a699eb32d84606c8b7658daf6dda77efa0a6623eec65d3d72a",
       "body": {
         "html": {
           "lists": 0,
@@ -14637,8 +14629,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/qos/tx-manager.md",
-      "md_sha256": "ababe3a24d24327e3ca3664cdb998ad2862fdd4719be192bab1fa1b0e46e6dbb",
-      "html_sha256": "bc5fd8bf11d057ccbb1e867dd4705ef91f64494ef9c72c4b0d908f81386b3149",
+      "md_sha256": "96d669aa74bff712e5955391e88f77a6698d2a70c0154bdcf8c8c9957ebf2a4a",
+      "html_sha256": "388587a6436620ae705971ad380a49ae6aa7c3cd2996ca197d481e3c4b696415",
       "body": {
         "html": {
           "lists": 0,
@@ -14686,8 +14678,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/qos/tx-manager/queue.md",
-      "md_sha256": "ad009a759ee3915ff32ec179588afc4d0051e1218806933f67e03bdb2c8499a2",
-      "html_sha256": "ab72a6abb2dd70337557726cf8ad5d49cae25fca4c1e3f84f6d5fa15a701a6e8",
+      "md_sha256": "9fa77ef3209e2adbdf98f2fc7c7fd0771575522aaa1763b40be818e17e9dbd8b",
+      "html_sha256": "7d475a67234367af7bcfb21c08a21012fb1ed497745f0fee5df44cc25cea183c",
       "body": {
         "html": {
           "lists": 0,
@@ -14735,8 +14727,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/reserved-fdb.md",
-      "md_sha256": "3f6ca6ad98e5f37df8bbb6e0588b028c68ef38e2066a363480010e1ca5499c12",
-      "html_sha256": "d47b5f7de681f5d98a1919e3cc49eb8470095c37d11a3694c21f2ad6036710a8",
+      "md_sha256": "0ebb36fe23c870613e56d8bbf29d43156b84d9dc675a56d3bf057d06181ea5fe",
+      "html_sha256": "3b9ee80c3159711d9a7f82373714d2d3957bbe01d8428b93ddbb1d9cd4cc7217",
       "body": {
         "html": {
           "lists": 0,
@@ -14980,8 +14972,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/shaper.md",
-      "md_sha256": "9d21ba6d2141b81114f2cbc4983d85e78cbd8bb4e46ffee1a6b2aff9f6fcbd4f",
-      "html_sha256": "5c089d86c13d20148d007111090f0801b5397b5c34d3c0c3e667bed70dbda5c2",
+      "md_sha256": "d493626b215d31554a653439599b18ee4569170b97f5423737e9ef9422ac7bde",
+      "html_sha256": "543043775226c66a3f8ff3d997946866eef1892d63ffc82a98d9e0e16f49a13c",
       "body": {
         "html": {
           "lists": 0,
@@ -15029,8 +15021,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/stats.md",
-      "md_sha256": "9f831bae515f945b30a3aae3ac0457d6edb47168f6fd3c0bc933c6006333f1d2",
-      "html_sha256": "24cabdb13c278248ca6e2aafa010d47bfd0a03a5ca64d07c6077f6858cc9bcb7",
+      "md_sha256": "68f4e0967bd913529068be78a62b1d93dc99a23b7cce8ed80a5f42daf8d2245c",
+      "html_sha256": "009808b3c4ef5ec0d5b6850a7e178d380ec183e8f0eb1cada800b18c90cc1ddf",
       "body": {
         "html": {
           "lists": 0,
@@ -15078,8 +15070,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/trunk.md",
-      "md_sha256": "781f3f1cfb746d4540976f87c955dd922c02fb686a178d496fa7d2616beefbaf",
-      "html_sha256": "1d2db6b96410ca5b11b03f1405cf0798bf16478265c89b4ce79e05d291e2454d",
+      "md_sha256": "8c7abc6601e24e7f58c8a4a27bbd48306af4d3e19bf9ca2b345d0ecf8ff4209f",
+      "html_sha256": "64794d13acd174e46b1a6d1f9992829f3281a1e2419c31f3f79ae3cffc4c0cef",
       "body": {
         "html": {
           "lists": 0,
@@ -15127,8 +15119,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/unicast-fdb.md",
-      "md_sha256": "e1913d181a7c5c62980895fa271c123475aa8894233c69e2d6a5bc57ea5432b9",
-      "html_sha256": "a210911172d346a9886c703c85aac0c55cbd7a6cbe8c13fda5b286964f1e8234",
+      "md_sha256": "2580f4ab8ccfa2cb34daed3e84d116b8279237b5af73fd89362788eb855055fc",
+      "html_sha256": "26d1b731e48e57ae691f8f331a0906528fd43d8ef5e1b6e819b359589985442c",
       "body": {
         "html": {
           "lists": 0,
@@ -15225,8 +15217,8 @@
     },
     {
       "local_path": "cli-reference/interface/ethernet/switch/vlan.md",
-      "md_sha256": "954820d48852326758e373d9307e2b2dc51e02572fd78aee3cfe8ac32d6e1da5",
-      "html_sha256": "30068be0b151600cb8c999e2ea78e167b8dffa70d2b180472df2dcfbac1c328c",
+      "md_sha256": "83621361922c3295c7d3a55f757443e0276f85eae75a65cbb80e1d6d2aceb8b4",
+      "html_sha256": "69b1170987c31c42287c4c98c2e38de6cb84f599b506f075adc9ca0983765d4e",
       "body": {
         "html": {
           "lists": 0,
@@ -17332,8 +17324,8 @@
     },
     {
       "local_path": "cli-reference/interface/ovpn-client.md",
-      "md_sha256": "f74d0fccdbac54013c413de4d8ee6ba20d384f21da17c79ce509d3f44222c5ec",
-      "html_sha256": "35191b00510c543560e77a135eebec597ac39fb0f46552717fac781ef298657c",
+      "md_sha256": "209d923bfc75f4162dfc16b8b402e5edd16960a7e4fc04a401528c2fee51fcf1",
+      "html_sha256": "d8eec0b577ecede4fe875422e7ac9979413f4ad517a0f4c5566a615ad40728da",
       "body": {
         "html": {
           "lists": 0,
@@ -18312,8 +18304,8 @@
     },
     {
       "local_path": "cli-reference/interface/pppoe-server/server.md",
-      "md_sha256": "4a76589695aa48cb0179ee1028727838bd973175ef2cbc32fc2c9fefed9ae06d",
-      "html_sha256": "e2c916a3f54119fbb29b5db318ce020a6286aeef5de434a9b481e11f04dbf348",
+      "md_sha256": "3c3ef20d5509ad7d782188cee00457fc4df743ea586ef2c8318cf3e19bcf33ee",
+      "html_sha256": "33a0f54f2a1697f98a679d43c229894a5df3b4167566bd150d4d6102e609d49d",
       "body": {
         "html": {
           "lists": 0,
@@ -20174,8 +20166,8 @@
     },
     {
       "local_path": "cli-reference/interface/wifi/access-list.md",
-      "md_sha256": "2e7f346bee7940f775ac274ffab3651080041284950a0822aec7e018b24e3de2",
-      "html_sha256": "bd1987a9cf7d2c077eabaf6135d3e1b09086f708d12fdb28596347afadb2b6c1",
+      "md_sha256": "bca13ca7e5bf028436aaf05b4a361780ec4d826b7d980da01634f98eb1c7face",
+      "html_sha256": "298ce4764cdd5d466c42a94e4d995d61ba663c950b2aa36e69623348e753499b",
       "body": {
         "html": {
           "lists": 0,
@@ -20664,8 +20656,8 @@
     },
     {
       "local_path": "cli-reference/interface/wifi/dashboard/show-clients.md",
-      "md_sha256": "03cd2d15f460629c4bc6713fe141297b02b538a2aa31f238aa476694e8ab4411",
-      "html_sha256": "e5ed9d192212747ff6908cb2959857dccb066f6d9969450f3fff150e0c9a7175",
+      "md_sha256": "e66d0307b9f71a27bb20fc050148ad8b6bbac1215ae3153ed238983b02d8c95a",
+      "html_sha256": "51d77c447c808886342a009b64f764d5c9ce325c153a78b5441d28f724129b92",
       "body": {
         "html": {
           "lists": 0,
@@ -20674,7 +20666,7 @@
           "details": 0,
           "tables": 3,
           "sup": 0,
-          "code": 0,
+          "code": 1,
           "wideTables": 0
         },
         "md": {
@@ -20713,8 +20705,8 @@
     },
     {
       "local_path": "cli-reference/interface/wifi/dashboard/show-logs.md",
-      "md_sha256": "c12cc1d80b20fb37dc587edf965124f7d1942c9f88b20062fae0420e5c4a3219",
-      "html_sha256": "296235cee9a872aefa4a909f1f8ac28683873973aa90f0617c5944e4f38a9fe8",
+      "md_sha256": "87668b9e0ff4e40e2f124e3767d92fbd8c53ba5f4d0f03a2fd510bc02995f92a",
+      "html_sha256": "cc05d2e362e0cffd11e95eeb5fd6084a9809d28e2b6e7c9ccaaaab4d21eb31fe",
       "body": {
         "html": {
           "lists": 0,
@@ -20762,8 +20754,8 @@
     },
     {
       "local_path": "cli-reference/interface/wifi/dashboard/show.md",
-      "md_sha256": "531325914fee197b4845dbbca334be631de2fb6f10db82f387cf536e3a812937",
-      "html_sha256": "ee987a8521cf8002bdef865abb7728b2af05b9d51ef2cf3f629d91be71d57be0",
+      "md_sha256": "a419090b0cb6f661e96f0b30af4d120939f4842a2de81788c482a64fe5c50e2d",
+      "html_sha256": "a1dddc961ac994b072dd281669bf1a4ffe234612be372630c3fa9a1a6b129561",
       "body": {
         "html": {
           "lists": 0,
@@ -20811,8 +20803,8 @@
     },
     {
       "local_path": "cli-reference/interface/wifi/datapath.md",
-      "md_sha256": "a584b5b45abacc06856e349eb500b81119db379a21b836c61a9723d9b11c7e78",
-      "html_sha256": "3b1c8071f8620d29a2e68f099ae7e8cf51d187c98871020e08858b38a62aff83",
+      "md_sha256": "fe3d0b672a962b4aa936b35616e34316eb50e2b380c029c8f4ba71350e52c942",
+      "html_sha256": "3d6baa35786aad27b1304fc0b95aebab4e3ea9432d78133083e9865a0fb37433",
       "body": {
         "html": {
           "lists": 0,
@@ -20909,8 +20901,8 @@
     },
     {
       "local_path": "cli-reference/interface/wifi/easymesh.md",
-      "md_sha256": "c021ea29305a977a93aee72f64b8deb99da8b264bceab2297f1c70e184e78862",
-      "html_sha256": "313d47273a13c54f4cb925521a17bdc44f18c021f27d3eece4105d572eff9295",
+      "md_sha256": "0ead6fa2931cabf38b7943d85e65eeddd0edb4f098266372f7638ced81e5272e",
+      "html_sha256": "1e5049ef5be8edbd3aa5eb0d37ef83fac8274ef02185292015f0abea641a1d2c",
       "body": {
         "html": {
           "lists": 0,
@@ -20923,8 +20915,8 @@
           "wideTables": 0
         },
         "md": {
-          "lists": 0,
-          "listItems": 0,
+          "lists": 3,
+          "listItems": 3,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -20958,8 +20950,8 @@
     },
     {
       "local_path": "cli-reference/interface/wifi/easymesh/bss.md",
-      "md_sha256": "791bf94c0c578d2c3fe540c6853e4e4090a510d4bbad45ae115bc0e96e487595",
-      "html_sha256": "e8902fcf6945374e3afa4f04e87a416b4fbba321f391543bacff68f87a9d9603",
+      "md_sha256": "6abc26bdcf7eda7e945a02ba9b1f950182bfce5f87b922e47741a4bc1f0c0359",
+      "html_sha256": "1e6a584019450300e750aee90c46499f8d53839c015c1a57530646191de11308",
       "body": {
         "html": {
           "lists": 0,
@@ -21056,8 +21048,8 @@
     },
     {
       "local_path": "cli-reference/interface/wifi/easymesh/sta.md",
-      "md_sha256": "2ea8211d1249315a1b901759d5ae84fec2d6785f83db15fb9ee308bbc99632b1",
-      "html_sha256": "a7c74a8a27eb6b0b49ab56e6576ff58924350ba4f1ce0246541820379e2598d0",
+      "md_sha256": "97c3a7f3bf85897bf9940691e08fe85e7176e7b683543809b0bdefa3719c41b5",
+      "html_sha256": "b62047d176a00827fc606806521ca6b688ae61bb1a2258ddc76f71c7f7208928",
       "body": {
         "html": {
           "lists": 0,
@@ -21105,8 +21097,8 @@
     },
     {
       "local_path": "cli-reference/interface/wifi/easymesh/topology.md",
-      "md_sha256": "1e558b6bf1962b6ad7b51cc89fa9a1ce6fb79c153e35502b6a5a7479bf40bd4e",
-      "html_sha256": "0e4c742d096c57b2aee8b087c2806829e5c647bdaa1286af3ac7d1bc02197a6c",
+      "md_sha256": "4a8680b0430cfaf9fe1cd2ab3896ec76e7c683b4d5d4aa9aacfdfa297654c0b3",
+      "html_sha256": "289ad87b58c00a96f3878500adf5810fb214c2ce34067cb315ffcfd0d674afdc",
       "body": {
         "html": {
           "lists": 0,
@@ -21203,8 +21195,8 @@
     },
     {
       "local_path": "cli-reference/interface/wifi/flat-snoop.md",
-      "md_sha256": "6de4bfb869ae5e5ed33b785d07e0a6a1d6527725df3c39ff7307008a8e26d7fd",
-      "html_sha256": "d1882a6d5eb2abaf01792a217b292523fa43ccac4f22946082d243fbbea02032",
+      "md_sha256": "389518eaf94a3fe99325e11b0f318b1bd7f3c1e516806b530697b3ecfb4b0b67",
+      "html_sha256": "10e6175b8f23bf991c1d88fb00584b5c5fc5dab5c8e3e9658a127b6cb2c038fd",
       "body": {
         "html": {
           "lists": 0,
@@ -21399,8 +21391,8 @@
     },
     {
       "local_path": "cli-reference/interface/wifi/meshpoint-paths.md",
-      "md_sha256": "222a73f3a408cca4c2dae6483b12d158793bcf31b6c8610cae6ae17120b0490a",
-      "html_sha256": "1da932b6771cbb937b5d695f2c0a8bc7b5febe696efce6188bebc22aff85c6a6",
+      "md_sha256": "79019ba205649b1cc231f5c81e5fa92ff5f22772d32e8c04c1caa44f2e46c3ed",
+      "html_sha256": "dd9e5df2f05f5763b501b57dab47424cc3ea79c79c1ced813328d3136967806d",
       "body": {
         "html": {
           "lists": 0,
@@ -21448,8 +21440,8 @@
     },
     {
       "local_path": "cli-reference/interface/wifi/monitor.md",
-      "md_sha256": "d1700ce712412e8ab4dcca00860bb945d531cddc44edb0e9da18f7c0c992e3dd",
-      "html_sha256": "3a4a9e8a8b6c4e3a112514067a1bfe7fec96d970335d3e154edcd88a65decca4",
+      "md_sha256": "b8002cb0a37128b35c470cb5b27a49afd09cba96c7340232b31dbb836f40c820",
+      "html_sha256": "04ea9696703b8c4c1fdc4fefec2e769cdd678acaabdd0421e8402a119f8e776b",
       "body": {
         "html": {
           "lists": 0,
@@ -21644,8 +21636,8 @@
     },
     {
       "local_path": "cli-reference/interface/wifi/radio.md",
-      "md_sha256": "abd5f3acf5ed68227b3c1b80ef2e04fc580225d9a4793fae308fe53e45d31f9f",
-      "html_sha256": "412922fdd85f545d099a7a405967ea9f03a2e37d299dab788e166207e10da426",
+      "md_sha256": "a09bf0dfeab9d8122dc24de807cc9f4c0641429474e7b646c6316c76a835eee8",
+      "html_sha256": "69a39823f70ca0dcb94e66c2ad8bb6bad196b6e3179e9539c888f955736acbab",
       "body": {
         "html": {
           "lists": 0,
@@ -21742,8 +21734,8 @@
     },
     {
       "local_path": "cli-reference/interface/wifi/radio/reg-info.md",
-      "md_sha256": "03ba9a553238ef55def77db52046da696be172329a8b0e98e1cce6555c0a318f",
-      "html_sha256": "d9d65d3d406ea0a66b87be15e1c04eb5a88ee12bc87f6033b8a67ac072f91af4",
+      "md_sha256": "da5e1dcacc4ef02afa2f7db220e7e23d6e6666531fddf2cf34cd3f15f2868d3a",
+      "html_sha256": "2b1ed98a63927b40c79b753d4165d4ea3d3a67ce9b64fca9db03bda1e0bd8898",
       "body": {
         "html": {
           "lists": 0,
@@ -21840,8 +21832,8 @@
     },
     {
       "local_path": "cli-reference/interface/wifi/registration-table.md",
-      "md_sha256": "2e622c0e19e8180a0689da9c5c8b0086e70e94b41147166a84bb7f5012366939",
-      "html_sha256": "ab867cecccb111c6a43421c939479b4cbf6f522654d6f4ed38427ed63ef5e208",
+      "md_sha256": "7a06415d6913201e8a602fa864992df3441ba7efe03ae69907241b8fdfe058b5",
+      "html_sha256": "cbf4a2487829e144124233bfc77e9fcdfc729489d0f53f4c812b671fc4fd23f9",
       "body": {
         "html": {
           "lists": 0,
@@ -21987,8 +21979,8 @@
     },
     {
       "local_path": "cli-reference/interface/wifi/scan.md",
-      "md_sha256": "0d40d7b2b6d0abf7d1eba93cd31a3c34e5f43e2cbb7fa4d9ceb9111846e1dbf1",
-      "html_sha256": "26a12734ed96bf2b648db89dac0c150d5c6faf586607f7172b84a83e2b22eadc",
+      "md_sha256": "c3367f950a714de252f898555b1c7b2a9fa38a928445fb11d5b21bb1fe8aaabe",
+      "html_sha256": "77de409580bb7b2a6affd45ae1eed43e8ec643169749235a8d90cb3307919a22",
       "body": {
         "html": {
           "lists": 0,
@@ -22134,8 +22126,8 @@
     },
     {
       "local_path": "cli-reference/interface/wifi/sniffer.md",
-      "md_sha256": "a2ad21def7bb7ef1c326644ae71fffc8fe57466d37303676f11bab709d63cc23",
-      "html_sha256": "838f95f0f2e2879bc320294b1fb0863d113d4dfdd1ede342aab6f64c984dfaea",
+      "md_sha256": "11beb814a6e3514c912b5342910bbaa2ef69bd1336243b284cceade2921555bc",
+      "html_sha256": "c598c049b4e90901a9d839800ab5b028045ddd4a796f1f0f2b3012fe86dd1494",
       "body": {
         "html": {
           "lists": 0,
@@ -22281,8 +22273,8 @@
     },
     {
       "local_path": "cli-reference/interface/wifi/steering/neighbor-group.md",
-      "md_sha256": "846267314d0c86f1529162b6ace2ff7e9e3874aaa9215be157a4f0babeb9c7b3",
-      "html_sha256": "22db16737482853fd2094a25f0c4be6b7a19e054ba4c41a924770284c0cb74ed",
+      "md_sha256": "ac0e490e20ab6b133cc77aae9acc7a4e90372df34791441ee4cdc9251b7e2917",
+      "html_sha256": "1326021f93c6e72a7326085ae7d794ca921252dde209afbe63e93be3484f5109",
       "body": {
         "html": {
           "lists": 0,
@@ -22379,8 +22371,8 @@
     },
     {
       "local_path": "cli-reference/interface/wifi/wps-client.md",
-      "md_sha256": "d0a4d3ad9c2883fa48cced2d3b4c246351faaf03ce1903f146e6c1ae8bbcc3df",
-      "html_sha256": "37e8f1fcc277440be16b99f646fc101f4f2795d1ee33774ed4c7a66a2791e425",
+      "md_sha256": "4308fe528f142d6637d65e49edccfb8e2843e01b9f697306d312ed2e7644b5c0",
+      "html_sha256": "38dbc01ea58a6f1ebef86f8ff972b2a5afbd69ac4a726f3a7d81184abde751b1",
       "body": {
         "html": {
           "lists": 0,
@@ -26005,8 +25997,8 @@
     },
     {
       "local_path": "cli-reference/iot/lora.md",
-      "md_sha256": "32a518c2ba55c4f7e10d3461bad1a71ef3f0cca5763f281f6ea05d0929803f9f",
-      "html_sha256": "d563d6fa96665ab38e0a742e407c7ff409be11c61041bf8a7002e00a88f00c42",
+      "md_sha256": "293840c77a96b067caaaef9359c6c58e675ce4470260dc8a090f2f5312496e21",
+      "html_sha256": "30b6e8c0bc8800aa102b716e9120724f21d3ba8dcdc6900cd9b3dfa79d73419c",
       "body": {
         "html": {
           "lists": 0,
@@ -26019,8 +26011,8 @@
           "wideTables": 0
         },
         "md": {
-          "lists": 0,
-          "listItems": 0,
+          "lists": 5,
+          "listItems": 5,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -26054,8 +26046,8 @@
     },
     {
       "local_path": "cli-reference/iot/lora/channels.md",
-      "md_sha256": "0b5b02f3a8ef01bd8eaecf0ec832f9917badf3f2234ea7cfc1934c545b5cf363",
-      "html_sha256": "745e4854c86edf23de12185b04f05a241bd38d356c250380d82a754e3acde92e",
+      "md_sha256": "b35e1b6c3c99de05db3946d4bd004b77c8132ee9051c859a0aeb422444e85870",
+      "html_sha256": "56af55950e5295129a8609c0dd4edacaeace02d262aae7d284cf0bc3e3ea0f3e",
       "body": {
         "html": {
           "lists": 0,
@@ -26064,12 +26056,12 @@
           "details": 0,
           "tables": 3,
           "sup": 0,
-          "code": 0,
+          "code": 1,
           "wideTables": 0
         },
         "md": {
-          "lists": 0,
-          "listItems": 0,
+          "lists": 3,
+          "listItems": 3,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -26103,8 +26095,8 @@
     },
     {
       "local_path": "cli-reference/iot/lora/joineui.md",
-      "md_sha256": "010b0e185ef00385ef9326f872f2e281917bce077ba6a9388c57d3d6a5c0d60e",
-      "html_sha256": "ec41705be618053f05848e739d65450d68790c13ffd0d89e230f7d0d7cc5472e",
+      "md_sha256": "15adb73425707e0e3b3046caa2fb2944e3133ba815cb2fc709cc98e5130aca91",
+      "html_sha256": "2b28363bb21bc718403a65dbda639949103afe6498a6069e8a9d50daff8a3384",
       "body": {
         "html": {
           "lists": 0,
@@ -26113,12 +26105,12 @@
           "details": 0,
           "tables": 1,
           "sup": 0,
-          "code": 0,
+          "code": 1,
           "wideTables": 0
         },
         "md": {
-          "lists": 0,
-          "listItems": 0,
+          "lists": 2,
+          "listItems": 2,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -26152,8 +26144,8 @@
     },
     {
       "local_path": "cli-reference/iot/lora/netid.md",
-      "md_sha256": "ad9ac49b120a1e06936e962e494154db33f77b3071f4f4f6b9476f4af67f6e03",
-      "html_sha256": "a45e42d2e3f2952e0b053cb24cb16f2f321f1871330e392148f713c67be9ed4a",
+      "md_sha256": "19a4ac676b55c83fc2abf26e6a4065b7463b44b4c6d64bce32df13a983cbd5e4",
+      "html_sha256": "9e528840e34b8242a7ae33323f352e1b93b5cc006c16e73cd9e039f0c431dc30",
       "body": {
         "html": {
           "lists": 0,
@@ -26162,12 +26154,12 @@
           "details": 0,
           "tables": 1,
           "sup": 0,
-          "code": 0,
+          "code": 1,
           "wideTables": 0
         },
         "md": {
-          "lists": 0,
-          "listItems": 0,
+          "lists": 2,
+          "listItems": 2,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -26201,8 +26193,8 @@
     },
     {
       "local_path": "cli-reference/iot/lora/radios.md",
-      "md_sha256": "b7c862f65899afcc11cd79752918ffb533677bbf3b66bfde05b612ccea75a535",
-      "html_sha256": "ce2f30677ce5acab7b643356325270517193039dda6948d2bcc908dc484a5422",
+      "md_sha256": "d7d8d4865da6c7c308a21c523b806cf3ac1214a222b6343f6c3041574796a8d2",
+      "html_sha256": "00b65bf6a9397dcbabf4666d10e9c8dc9ea021546650d20a2f8bb1503b2009b5",
       "body": {
         "html": {
           "lists": 0,
@@ -26299,8 +26291,8 @@
     },
     {
       "local_path": "cli-reference/iot/lora/servers.md",
-      "md_sha256": "078a0720d9ee712d2a537d59b0794e253309c8b8b5204bbdf845c2333eca1a0b",
-      "html_sha256": "7418658ce0646aa70827cf03dbc9b799040062fcab8b9090ad0ea13eb557d367",
+      "md_sha256": "6f639c9ab108083baf3f8d15e8c0105bcef241caf618a6bccefda93ff138c4c7",
+      "html_sha256": "3271a9ddab998c82823be0c0e2cf91987d3b31d62c09e772115ccd138bf2648b",
       "body": {
         "html": {
           "lists": 0,
@@ -26313,8 +26305,8 @@
           "wideTables": 0
         },
         "md": {
-          "lists": 0,
-          "listItems": 0,
+          "lists": 3,
+          "listItems": 3,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -26348,8 +26340,8 @@
     },
     {
       "local_path": "cli-reference/iot/lora/servers/reset-servers.md",
-      "md_sha256": "b907c0d4b05aebfa16adff4ed098bc8fb551424ef573b936b31aa2dc47cde2ae",
-      "html_sha256": "ac985a5f5630b79e7f4c5922724c7c4b1983f354eca35de4ab653c837fdd4994",
+      "md_sha256": "97b9657fb87eb558eb679d2fab93a0aa3ccf77b7b919a400ab37b8edcd8143d2",
+      "html_sha256": "19b56cc83fdccf551a48a75d39a6d220d98d672c3497450b6b593b61677dfd30",
       "body": {
         "html": {
           "lists": 0,
@@ -26397,8 +26389,8 @@
     },
     {
       "local_path": "cli-reference/iot/lora/traffic.md",
-      "md_sha256": "42c29a3378a77bc5d78f9cb765f83f0a6248089b2db062d8554ed8952a0e245a",
-      "html_sha256": "8b22e9ae0daf7353fbc6c13beb3cb361ca10af04f6ddaea17ae8b8ade30b191e",
+      "md_sha256": "9df13eb9d86de0e42ab499ab8efbf5363e43e98937278a0897dace566ef8d263",
+      "html_sha256": "2c6bc6407c1f4eb6309cdef4f0792530f2d1e541a5e950e227707343d70c3c89",
       "body": {
         "html": {
           "lists": 0,
@@ -26446,8 +26438,8 @@
     },
     {
       "local_path": "cli-reference/iot/lora/traffic/clear.md",
-      "md_sha256": "71f9d59d82f366da3e6ff42d11a34d4612351a84fcdec2aba888ecbe6e58f9af",
-      "html_sha256": "acbd2c78288f8a664398eeadb7c03bfa8b2f9b4b8977cdd845ced77577de6138",
+      "md_sha256": "ebec02d2c8a09f5b3689217d6f4cca71971698959addf3a59245419b1215d69b",
+      "html_sha256": "f2a5fec973fc3a71309cad4ea8696e23ee8751fe6f8be49d8a6ab21ad424e53e",
       "body": {
         "html": {
           "lists": 0,
@@ -32375,8 +32367,8 @@
     },
     {
       "local_path": "cli-reference/ip/ipsec/profile.md",
-      "md_sha256": "41425143bb7361cfee6efb199bea5582aba66d28f84ba3aed1a06275b19a01de",
-      "html_sha256": "6700135d0ddb8f10211815f896486484f44bbd85dd5731ab9b8f35b3f41905d5",
+      "md_sha256": "3d5dbe13274bdc942fce70cd2bffbff87bd70178e591e6dccd68b958b46044b9",
+      "html_sha256": "46a6afec8f9e2ad59366ca3dffd77226768a1ee9525306aa1693d0cc77aeb1d4",
       "body": {
         "html": {
           "lists": 0,
@@ -40509,8 +40501,8 @@
     },
     {
       "local_path": "cli-reference/radius/incoming.md",
-      "md_sha256": "04a4f929e4d0248c580d3a26929e3bfe649e1e1ee8702193c05ac8d0541651ab",
-      "html_sha256": "133aa6e354e3af0a2fd33fbb48975f8d7184e6613fe9ca35fb549702b8dcbf9e",
+      "md_sha256": "efa337d858c8cf12c88f958e14b8ad1a4f37c4529fe273d7658c41a399973e1c",
+      "html_sha256": "4208f224df1a729ef4ecc5c8a028b30ed7e1b536754450e45fd82be50a557e65",
       "body": {
         "html": {
           "lists": 0,
@@ -41097,8 +41089,8 @@
     },
     {
       "local_path": "cli-reference/routing/bgp/connection.md",
-      "md_sha256": "e8781cc0e36db238894fd08b12191450d7e0bc99715ddb8d4c728b877f7aaa3f",
-      "html_sha256": "feee15f9a71d14bd026dc8fa6781b5448ac88f7b90f6ee72382bcf3c55e1a21f",
+      "md_sha256": "89675731e6968dbf2778c9d9d07d7ed8837d5bae0652097bea5fc2b9f488d349",
+      "html_sha256": "7cd7fc52736a8395afe0f93b1bb87a44e3f08576c4a9da66da7c4038464be01d",
       "body": {
         "html": {
           "lists": 0,
@@ -57522,8 +57514,8 @@
     },
     {
       "local_path": "developer-guides/scripting/scripting-examples.md",
-      "md_sha256": "d49929e98f0a540364f5cac127632d17eb7ae7737f28806bd7ce095ae1c5611b",
-      "html_sha256": "1fde9ad290eba71e8b2b98f43a6e93ef8a789878846d7f2ebff696259fc42160",
+      "md_sha256": "c0a56e524c361a4db2d7ae6cc89df727adf154cf87e3c9e891adacdb3bdea194",
+      "html_sha256": "8f250ed07b6a0c9f2d7c8bc2231a2a3b0505415b4d1d89e1613ee10c96e1ec02",
       "body": {
         "html": {
           "lists": 0,
@@ -57532,7 +57524,7 @@
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 14,
+          "code": 19,
           "wideTables": 0
         },
         "md": {
@@ -57571,8 +57563,8 @@
     },
     {
       "local_path": "developer-guides/scripting/scripting-tips-and-tricks.md",
-      "md_sha256": "98a024c3c9827436fd1aa0e7f7dc06877a8485188f6f446171c629ad7b9191e5",
-      "html_sha256": "ca11859b9a26afe2eb64de84bbf5380fccc698e5a3cb77ed6738f7fed6276f42",
+      "md_sha256": "666f250283e1b3aaedca6de31da60b1ddd6ecbef974478be84f92fd1decad5f3",
+      "html_sha256": "64dd860fcf35ce39dc078c4f3030925dfcd1f0cbf70686ce027bac0d6aa0e73a",
       "body": {
         "html": {
           "lists": 1,
@@ -57620,8 +57612,8 @@
     },
     {
       "local_path": "diagnostics-monitoring-and-troubleshooting.md",
-      "md_sha256": "d6ad09981e832930108c226046d94e040968b7555572d9462f83d4f57e445138",
-      "html_sha256": "9b481a0fa3cba793683351e17320ec224dbb97bf1cb587a5b85a806a227b8fc0",
+      "md_sha256": "06d2809fe3e8ce88986a0312d28b155897b6ceece232178d1417feb232cc12f4",
+      "html_sha256": "94d5e1c1ec59ea836e371a6dfc706654317cdd66ef8a6db885d219ac26b94904",
       "body": {
         "html": {
           "lists": 0,
@@ -58060,6 +58052,55 @@
       "cache": "upstream/7.26/structure/pages/diagnostics-monitoring-and-troubleshooting/interface-stats-and-monitor-traffic.md.json"
     },
     {
+      "local_path": "diagnostics-monitoring-and-troubleshooting/internet-slow-or-down.md",
+      "md_sha256": "12fcf1994a624f021e638b5871427082f29dad9197d346ab846757bcb74168fb",
+      "html_sha256": "e56b92a0c5008bcbab5579f91eb4509172bb37da307f5c5d40bea61a9385cee5",
+      "body": {
+        "html": {
+          "lists": 2,
+          "listItems": 5,
+          "br": 0,
+          "details": 0,
+          "tables": 1,
+          "sup": 0,
+          "code": 37,
+          "wideTables": 0
+        },
+        "md": {
+          "lists": 5,
+          "listItems": 5,
+          "br": 0,
+          "details": 0,
+          "tables": 1,
+          "sup": 0,
+          "code": 0,
+          "wideTables": 0
+        },
+        "local": {
+          "lists": 5,
+          "listItems": 5,
+          "br": 0,
+          "details": 0,
+          "tables": 1,
+          "sup": 0,
+          "code": 0,
+          "wideTables": 0
+        },
+        "flags": {}
+      },
+      "tables": 1,
+      "mdTables": 1,
+      "htmlTables": 1,
+      "wide": {
+        "md": 0,
+        "html": 0,
+        "local": 0
+      },
+      "unaligned": 0,
+      "flags": {},
+      "cache": "upstream/7.26/structure/pages/diagnostics-monitoring-and-troubleshooting/internet-slow-or-down.md.json"
+    },
+    {
       "local_path": "diagnostics-monitoring-and-troubleshooting/ip-scan.md",
       "md_sha256": "29bafdc904651f498ba279193b9ce92466c4f66444e00caf209e8569b7d1b058",
       "html_sha256": "d9511e264b2199fafb80b29c32560ab662e5b92f0d320cc728eec39d1233b961",
@@ -58326,8 +58367,8 @@
     },
     {
       "local_path": "diagnostics-monitoring-and-troubleshooting/packet-sniffer.md",
-      "md_sha256": "86c353171b8ffc09916ec384a21f99cea4c918537663589efb6cf55a7b58bacd",
-      "html_sha256": "011f6c8533feeaf6ea7330209609e6699fe254dad5f9a32f269b66ec4b86b62e",
+      "md_sha256": "a1c8008fab78c6600dd986736e8afd199d894b47e90f495d6cc8d0abef863299",
+      "html_sha256": "0e494a3d9a603632af063e5e026c844b2f006063926d1d0de82bdcb7bc97ab1a",
       "body": {
         "html": {
           "lists": 3,
@@ -58336,7 +58377,7 @@
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 75,
+          "code": 76,
           "wideTables": 0
         },
         "md": {
@@ -60590,8 +60631,8 @@
     },
     {
       "local_path": "getting-started.md",
-      "md_sha256": "ce17a6d3e89f7f7d92a74c5f08b04ea6467d3848ff873f5c0e53eb17a42c98f1",
-      "html_sha256": "33d0be6dbf4d71420ea0a66b55a03efa0fff5d62fd3191d72a4a4aa9b860bea2",
+      "md_sha256": "647a0b1ba414ad75edf4a610e807f560394a7c5f4dd7a50c3a502500f0c06fe6",
+      "html_sha256": "857c51a450b021e22d10e86349fae6e7857acb6e84c3634f5b921512593f2362",
       "body": {
         "html": {
           "lists": 0,
@@ -60933,8 +60974,8 @@
     },
     {
       "local_path": "getting-started/first-time-configuration.md",
-      "md_sha256": "d8e4aebf2bb651c900c36fc56fd9b3269b8a454e2126f993c72584290d9d4323",
-      "html_sha256": "7dd63a1f8a58d9f2ac1ad648c468ed72dd5135a6e4089adb29182c960418cc3c",
+      "md_sha256": "434e9c8114e883a317c39d90a62bb15ee4598acc6c8f97564c58bb381b262ec4",
+      "html_sha256": "bf5a70c2a9db2c4789363dedc9e5c99def2970c0b37af093a874a6a47bbc9b85",
       "body": {
         "html": {
           "lists": 21,
@@ -60943,7 +60984,7 @@
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 93,
+          "code": 106,
           "wideTables": 0
         },
         "md": {
@@ -61825,8 +61866,8 @@
     },
     {
       "local_path": "getting-started/installation-and-upgrade/upgrade.md",
-      "md_sha256": "510d18cefe19d3f5f05c93f1b5cd135708883e0c885c7043053d52cf3d93b6d3",
-      "html_sha256": "863cab720971d833551ee600dcdbd3914dce10e74b98043137dd7ff8e62eb644",
+      "md_sha256": "c83fb162ac7c313d8109fa28663ec8c39870555b990c49daf8641c169648ef92",
+      "html_sha256": "5d479d30946422d5094bbfb9b5de114777d70bb89606a7a79955e2eb6920c8cb",
       "body": {
         "html": {
           "lists": 7,
@@ -61835,7 +61876,7 @@
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 47,
+          "code": 48,
           "wideTables": 0
         },
         "md": {
@@ -62325,8 +62366,8 @@
     },
     {
       "local_path": "getting-started/securing-your-router.md",
-      "md_sha256": "181eeb1b624f6ce691aee726d62085d5883987b0faa54ef5c0b351f9db34dcda",
-      "html_sha256": "7f81b79458af7b1e07abd901550a47db8360d0b661cde3837257df2824480f06",
+      "md_sha256": "7b4cb4f392896206598d20ccd353fd16106c369b0988cbb5e140ae410280f51b",
+      "html_sha256": "72d4fc0e2699074c0dd12dea4521ed26481d6fcb811057ff54f840e6acad1261",
       "body": {
         "html": {
           "lists": 3,
@@ -62335,7 +62376,7 @@
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 53,
+          "code": 60,
           "wideTables": 0
         },
         "md": {
@@ -62629,8 +62670,8 @@
     },
     {
       "local_path": "hardware/disks.md",
-      "md_sha256": "0350aa8366ca5362cf9fb29b495f5a67d7548cd3e0f9e3b7375d7ae7cab0e7a4",
-      "html_sha256": "a8cbcff7fc84feff0da8f7f90b9e6d6ca68a3db2b5a2d0b496234f71fe9e0f03",
+      "md_sha256": "6f22480ade6064535e5f110324712d71793d9ad998ddf31add069d613ccec8ba",
+      "html_sha256": "e3a4b114d5a0c6d5ca5a2ffd57ab07563dba89fc6579e7ea9abc8ac831c71e8a",
       "body": {
         "html": {
           "lists": 6,
@@ -63541,8 +63582,8 @@
     },
     {
       "local_path": "high-availability-solutions/load-balancing.md",
-      "md_sha256": "7fc3d27300e1c6805c81ba78390c3e65c794f2655f12bcaa89f6289b16e59a2a",
-      "html_sha256": "3028fe4c5d8e9283eb7a269daae6a7afa7ed8a714fea02e5806e36c784a9bfe8",
+      "md_sha256": "5420a4d80697cdcf46145f7b091be64f6dde8926339c10a2781f8cfc370c2133",
+      "html_sha256": "845bb1b2751e9c46dd60928a765847ad250e6a27f4dc649d2b1db11b835a3f3a",
       "body": {
         "html": {
           "lists": 1,
@@ -63590,8 +63631,8 @@
     },
     {
       "local_path": "high-availability-solutions/load-balancing/failover-wan-backup.md",
-      "md_sha256": "2eb580c34b54e3aa08959b1f0d5f32e112f42414aaf424ca676f4b1fe8351e1f",
-      "html_sha256": "bd1a39c7ae7049b16567355552d70c67dbafcf68bcfb05de612c8d4e6ebb58d1",
+      "md_sha256": "e2cb9aa0bc068e7c8e8a98f0a8f4c122215b4a06f20b95eacf251f49eefb6597",
+      "html_sha256": "8811b55d037d81d6c864723afb2ea51f940f4e942971efbdaff6850e1a7859fc",
       "body": {
         "html": {
           "lists": 3,
@@ -63600,7 +63641,7 @@
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 26,
+          "code": 36,
           "wideTables": 0
         },
         "md": {
@@ -63845,8 +63886,8 @@
     },
     {
       "local_path": "high-availability-solutions/vrrp.md",
-      "md_sha256": "281b6af4ed6585d1f065b409e330195f99fad3a52eb2e487bd3330edc73a478d",
-      "html_sha256": "c82f25cb231e8f770751e3b58f71db6684f9fe79d5f3c323f5fba7b092c55c53",
+      "md_sha256": "3ade5668d5778c7a62cd3d29555043b54255d5a6ecc161ed4af9f537d3b6da71",
+      "html_sha256": "a99dc3960482b0455b90ba4787370ea22e0c6d18e587b070b12f730fe1262b8b",
       "body": {
         "html": {
           "lists": 6,
@@ -63855,7 +63896,7 @@
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 62,
+          "code": 66,
           "wideTables": 0
         },
         "md": {
@@ -64371,8 +64412,8 @@
     },
     {
       "local_path": "internet-of-things/bluetooth/user-guides/https-post-and-azure-configuration.md",
-      "md_sha256": "e11d2658c161014947ad532fe17ea8423eeedad005b080cca11d35a0be27cfea",
-      "html_sha256": "d49532f5a4d405906eff92fce89b880bf6aba811e6653cbc9eea689de4a73e85",
+      "md_sha256": "a626b481cbedcaa0bf50a4d0ab1cdaa82b71232ddf4b426de0c8a7e0afb04666",
+      "html_sha256": "7f82db7f3fa16707d93ee71800eb5139ce4e8c02580c7da8c459d464d154f20f",
       "body": {
         "html": {
           "lists": 0,
@@ -64479,8 +64520,8 @@
     },
     {
       "local_path": "internet-of-things/bluetooth/user-guides/mqtt-and-azure-configuration.md",
-      "md_sha256": "dc78bd5ed8a805f2f45925ab55c0bbe9699d676bf62a41e5db4ba1a57c27e0fe",
-      "html_sha256": "2a69b4cc42a61ddc554af90c4e7f330f6d82b5f9c4f662db92596958016b906b",
+      "md_sha256": "fdc4fbdb7d9bb75eb3760800fd04b7f47c1900c06cae2a6610291853bcb5620b",
+      "html_sha256": "912e11fe5aa85d4a457e3eab29af29409ca471c411497970fad5de49eb3de1bf",
       "body": {
         "html": {
           "lists": 2,
@@ -64528,8 +64569,8 @@
     },
     {
       "local_path": "internet-of-things/bluetooth/user-guides/mqtt-https-and-aws-configuration.md",
-      "md_sha256": "45faac87a98ba797cabcfee7e002329c43ea773c4136d7545813fd2a4efd5f46",
-      "html_sha256": "3bcf48c938a62d33d2deb08e8d3c1c78cfcb4736ee23443d6a0a4fa5aa18bbc1",
+      "md_sha256": "1e6fbefcb19fa0c72bbb655615c24213c8f58448dfeab2effa94b324082ca383",
+      "html_sha256": "c8f750cf13ed4268bcb9f2d503889c2f4adeb6f7c299592cb98328b185c68e14",
       "body": {
         "html": {
           "lists": 0,
@@ -65077,8 +65118,8 @@
     },
     {
       "local_path": "internet-of-things/modbus.md",
-      "md_sha256": "f50d44f24811655967428bfc208855074020ec48a8aef61b5d87866ffd26a5c7",
-      "html_sha256": "faef1939f85fbd104547e0736cd11abe3d6131a420667178ac99c759c7ff823d",
+      "md_sha256": "93f78eb7b65dee3f0f477dfe9fe1561986d9792e4cae599f69718925b2d74870",
+      "html_sha256": "c881be5c8cda48ec9e12a7ade21e15b199ffb8fdbe36e0b742c58fe53b0b68ea",
       "body": {
         "html": {
           "lists": 2,
@@ -65087,7 +65128,7 @@
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 24,
+          "code": 25,
           "wideTables": 0
         },
         "md": {
@@ -65105,17 +65146,12 @@
           "listItems": 8,
           "br": 0,
           "details": 0,
-          "tables": 3,
+          "tables": 0,
           "sup": 0,
           "code": 0,
           "wideTables": 0
         },
-        "flags": {
-          "tables": [
-            0,
-            3
-          ]
-        }
+        "flags": {}
       },
       "tables": 0,
       "mdTables": 0,
@@ -65126,12 +65162,7 @@
         "local": 0
       },
       "unaligned": 0,
-      "flags": {
-        "tables": [
-          0,
-          3
-        ]
-      },
+      "flags": {},
       "cache": "upstream/7.26/structure/pages/internet-of-things/modbus.md.json"
     },
     {
@@ -65203,8 +65234,8 @@
     },
     {
       "local_path": "internet-of-things/mqtt/kaa-iot-setup.md",
-      "md_sha256": "95d122b4b894250838d5bb3b844a5d96d206d6877ea001afd7d1c2a90a662656",
-      "html_sha256": "55dc7f0881dd441862209a1c7aab00f2eb0d85b8d6404a8496dcaca24d0afd04",
+      "md_sha256": "6f93fa2cbb416be95dd2fae9ac18f2fffe1779a8e8b9c180c023090b867b73c2",
+      "html_sha256": "9440c15e330daba9d3401d256ec2f05a71cd57637ccdd23c99f6bac6da5cb1a8",
       "body": {
         "html": {
           "lists": 0,
@@ -65870,8 +65901,8 @@
     },
     {
       "local_path": "management-tools/quick-set.md",
-      "md_sha256": "6d548c9dc0e58fd47562c4374b2cc715f7ebaf00d4b8bfca91d4be7ca54e1f0c",
-      "html_sha256": "2dd2f824a6855f76948da64c7ccad532cbabcdff1ad18df4ad9b275cd8a58403",
+      "md_sha256": "a5b42336942b333841729ee4145eb417e15fe6c8606709cd635331ca1e9a239e",
+      "html_sha256": "1c7d8212ba48bc64e3e101074a04497d7c35446fa57fb42d5bf7b0a30326b29b",
       "body": {
         "html": {
           "lists": 9,
@@ -65880,7 +65911,7 @@
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 10,
+          "code": 11,
           "wideTables": 0
         },
         "md": {
@@ -65894,8 +65925,8 @@
           "wideTables": 0
         },
         "local": {
-          "lists": 42,
-          "listItems": 42,
+          "lists": 49,
+          "listItems": 49,
           "br": 0,
           "details": 0,
           "tables": 0,
@@ -65903,12 +65934,7 @@
           "code": 0,
           "wideTables": 0
         },
-        "flags": {
-          "listItems": [
-            49,
-            42
-          ]
-        }
+        "flags": {}
       },
       "tables": 0,
       "mdTables": 0,
@@ -65919,18 +65945,13 @@
         "local": 0
       },
       "unaligned": 0,
-      "flags": {
-        "listItems": [
-          49,
-          42
-        ]
-      },
+      "flags": {},
       "cache": "upstream/7.26/structure/pages/management-tools/quick-set.md.json"
     },
     {
       "local_path": "management-tools/romon.md",
-      "md_sha256": "58cbdbc79ac5fd192c7a1e546d9d1fb0fec856f9b2260e02bd452a6e282dbc56",
-      "html_sha256": "747d24eb85b5cf9581fe7a16439798ac7156e376f2736777cc34375341d27086",
+      "md_sha256": "bfd3d37bcf3e767ee5706e7909156f7cfe24db6a7bcc6a237c52e0eba0ef5d2c",
+      "html_sha256": "38d55ebb4432a7370ca0b94138eff865b9684c3590492509975add8829594eec",
       "body": {
         "html": {
           "lists": 1,
@@ -65939,7 +65960,7 @@
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 32,
+          "code": 33,
           "wideTables": 0
         },
         "md": {
@@ -67682,8 +67703,8 @@
     },
     {
       "local_path": "network-management/socks.md",
-      "md_sha256": "ccd1294f10e3d3e88a342afc49acf045e741a658b398575fde78eb5b3da98ab7",
-      "html_sha256": "eb58e6b3fb97f127d3be4e753af7c984243044b440d14fce314c4018c2dab73b",
+      "md_sha256": "9c13dc37ffa6c7679ca4d1270911dc950f822f66cc7ec0916bd4496e239d4065",
+      "html_sha256": "5480681bac2dda29da8b0952ce50a6108cd289323534ad42c6a7b8e22e69e2c7",
       "body": {
         "html": {
           "lists": 0,
@@ -67692,7 +67713,7 @@
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 16,
+          "code": 18,
           "wideTables": 0
         },
         "md": {
@@ -68839,8 +68860,8 @@
     },
     {
       "local_path": "system-information-and-utilities/device-mode.md",
-      "md_sha256": "fe8594bf477b9f646643b3bbd2508b05801854a97b525f91f079e9360094b0e5",
-      "html_sha256": "f5929a2f55488402ea3ff975aef4e0d765b9e7f64ec825aa3b4bc9f299546a44",
+      "md_sha256": "cffa7e6e633aad4bcfc5220b25748a3a628f83f55256dc3ae961ce028d559e60",
+      "html_sha256": "3550eefc3ab7a25ebb0034056ef7675abaae879a36837552c15028473855187e",
       "body": {
         "html": {
           "lists": 3,
@@ -68888,8 +68909,8 @@
     },
     {
       "local_path": "system-information-and-utilities/e-mail.md",
-      "md_sha256": "d7f711b71526d2ebb92c096470a39c0fbce47515f71a6e5eaf170bceb22402a7",
-      "html_sha256": "aaf8c21285cda5e5f09876990e6a759944f0b32c2330c059e59502d4a1d0c040",
+      "md_sha256": "828aa7e19f7dbe903bea5b675b54ce6f319b052e2d25a13de68c1540102da7a3",
+      "html_sha256": "3e6674c55cb2530bc07200df77b26dff545d08dc0c8eefcdfc9db68bf743039f",
       "body": {
         "html": {
           "lists": 4,
@@ -68898,7 +68919,7 @@
           "details": 0,
           "tables": 2,
           "sup": 0,
-          "code": 49,
+          "code": 50,
           "wideTables": 0
         },
         "md": {
@@ -68937,8 +68958,8 @@
     },
     {
       "local_path": "system-information-and-utilities/fetch.md",
-      "md_sha256": "555b23fd0d3de89f12c8feec63ec8c509b9cbeea308851d162f0e46a4e9ec7b6",
-      "html_sha256": "f34c33a527259b2ca517418ad8296a57d0438c0aca585c77b752fa57ee3eb85a",
+      "md_sha256": "9b867d1c097b63980f9e1346796bcb8438b8463570a211351e6188b6639589f8",
+      "html_sha256": "801ea89563b0f18a80e3e4a9474a741af51e33495932f6869d6624e1ca9b15bb",
       "body": {
         "html": {
           "lists": 2,
@@ -68947,7 +68968,7 @@
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 98,
+          "code": 99,
           "wideTables": 0
         },
         "md": {
@@ -69347,8 +69368,8 @@
     },
     {
       "local_path": "system-information-and-utilities/precision-time-protocol.md",
-      "md_sha256": "b1eca52369f0d60d001a3bbf5376453d21858d0427be6a2584ac1e99daa88d22",
-      "html_sha256": "96fd792fa417a124527b9423099962a0859a16268a47cc00b98203c52df89bcc",
+      "md_sha256": "4bdea9d0c53055860ae92b72fabb9b686a6568820c1cdbc9848f602e50d282fe",
+      "html_sha256": "c812d3783c40d1001fc2f712e23b193bd92e9b7a6c491b711c8992804d08bdcd",
       "body": {
         "html": {
           "lists": 7,
@@ -69357,7 +69378,7 @@
           "details": 0,
           "tables": 7,
           "sup": 0,
-          "code": 97,
+          "code": 104,
           "wideTables": 0
         },
         "md": {
@@ -69375,17 +69396,12 @@
           "listItems": 35,
           "br": 0,
           "details": 0,
-          "tables": 6,
+          "tables": 7,
           "sup": 0,
           "code": 0,
           "wideTables": 0
         },
-        "flags": {
-          "tables": [
-            7,
-            6
-          ]
-        }
+        "flags": {}
       },
       "tables": 7,
       "mdTables": 7,
@@ -69396,12 +69412,7 @@
         "local": 0
       },
       "unaligned": 0,
-      "flags": {
-        "tables": [
-          7,
-          6
-        ]
-      },
+      "flags": {},
       "cache": "upstream/7.26/structure/pages/system-information-and-utilities/precision-time-protocol.md.json"
     },
     {
@@ -69455,8 +69466,8 @@
     },
     {
       "local_path": "system-information-and-utilities/services.md",
-      "md_sha256": "fa8fa0f41921769ee4648eaa501b849457b879c32c819d21fb474a8dc433ec68",
-      "html_sha256": "d391351442d1c32683a0635d2538ac111b1f0b77a1cfd958c6371b2f5dccd87a",
+      "md_sha256": "0762d414382b86255f3e6b2432643ad14f0cc4c7b7c9a05121053fe9c7b0c9ae",
+      "html_sha256": "5c98590f5adaf97e578a4aa2abf6a98d7cf377ac3f5215d551c4b4e0a18608ea",
       "body": {
         "html": {
           "lists": 2,
@@ -69465,7 +69476,7 @@
           "details": 0,
           "tables": 4,
           "sup": 0,
-          "code": 41,
+          "code": 43,
           "wideTables": 0
         },
         "md": {
@@ -70416,8 +70427,8 @@
     },
     {
       "local_path": "user-guides/routing-and-networking-protocols/route-selection-and-filtering.md",
-      "md_sha256": "e1b597a46771a76267c1ecd306ed956902bd79decf9b1183f63679233bc4ea86",
-      "html_sha256": "b21bf52a12733d9cda4186a517811b99e586b2951f13316abc7f2f4690d58cbc",
+      "md_sha256": "0ccf4582eed43902c52cee43b78a10ba9792cf8fbd1c0b338b9c8fb0188ad663",
+      "html_sha256": "f19c09e23b9ef93f9c75716af136e26f2f72de4d1ab9b89f9a2ea46964ff4c9c",
       "body": {
         "html": {
           "lists": 6,
@@ -70426,7 +70437,7 @@
           "details": 0,
           "tables": 15,
           "sup": 0,
-          "code": 163,
+          "code": 167,
           "wideTables": 0
         },
         "md": {
@@ -70671,8 +70682,8 @@
     },
     {
       "local_path": "user-guides/routing-and-networking-protocols/unicast/bgp.md",
-      "md_sha256": "1b57c5f8dd4023ef73796c2c3b67b8551152e62b58e25942f0b432c8775097bb",
-      "html_sha256": "b69e6a212c4a7e299c0afdd39ffed4d27eca07dbe6f56ff26449ffe3da3dc094",
+      "md_sha256": "cdb534183373fca278a35e886daa6aee1a6c40a3d5469a43035c0eb60f2e0707",
+      "html_sha256": "0ad99192ef1e610e14ddb126c7d4feb597cf2f1ad61854098cac0840b7223a44",
       "body": {
         "html": {
           "lists": 0,
@@ -70818,8 +70829,8 @@
     },
     {
       "local_path": "user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions.md",
-      "md_sha256": "b1f0ee8c14e841ecb6049b627bb49c4f6c8ec0f00fed2c419cbcbcbbc4760cc6",
-      "html_sha256": "3af03fbd02f20581e89b3cceea812a2a72bf55391af1d89d55c27b48c0ff30bf",
+      "md_sha256": "350814612318c39fcb3c6eb6a07c2174e7a6d4f09938a750b8f94b63c32fdf20",
+      "html_sha256": "b37a7d30fc8da6780a6789e180cdca112d95a67b30d5419b808ecc571e7d1fad",
       "body": {
         "html": {
           "lists": 5,
@@ -70913,6 +70924,55 @@
       "unaligned": 0,
       "flags": {},
       "cache": "upstream/7.26/structure/pages/user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention.md.json"
+    },
+    {
+      "local_path": "user-guides/routing-and-networking-protocols/unicast/bgp/two-providers.md",
+      "md_sha256": "ac636f59ad98ff0fdf484d53b6ee442c4124e7dd7d689b13a5ec06ea3e380591",
+      "html_sha256": "aabcc9a1a93a955cc4ed3f96bfbace35ccb5e8c27e6f0d65d689216a3735e5b6",
+      "body": {
+        "html": {
+          "lists": 2,
+          "listItems": 8,
+          "br": 0,
+          "details": 0,
+          "tables": 0,
+          "sup": 0,
+          "code": 17,
+          "wideTables": 0
+        },
+        "md": {
+          "lists": 8,
+          "listItems": 8,
+          "br": 0,
+          "details": 0,
+          "tables": 0,
+          "sup": 0,
+          "code": 0,
+          "wideTables": 0
+        },
+        "local": {
+          "lists": 8,
+          "listItems": 8,
+          "br": 0,
+          "details": 0,
+          "tables": 0,
+          "sup": 0,
+          "code": 0,
+          "wideTables": 0
+        },
+        "flags": {}
+      },
+      "tables": 0,
+      "mdTables": 0,
+      "htmlTables": 0,
+      "wide": {
+        "md": 0,
+        "html": 0,
+        "local": 0
+      },
+      "unaligned": 0,
+      "flags": {},
+      "cache": "upstream/7.26/structure/pages/user-guides/routing-and-networking-protocols/unicast/bgp/two-providers.md.json"
     },
     {
       "local_path": "user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp.md",
@@ -71220,8 +71280,8 @@
     },
     {
       "local_path": "user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship.md",
-      "md_sha256": "bc3402c32d6dc18287cda2a05d3cc4a342cbc13ebae62bdef6a2661aea0aae7c",
-      "html_sha256": "69d61751b5c2ffc5e9a72a4d90de794f99b70101dea8d8f436d87c9c9f56c616",
+      "md_sha256": "dd107cda14096d88a7093ca6bb596d453a8138aa6e8dffb22da058925a9c54ab",
+      "html_sha256": "64d518d9e660a8a94fef91428f1cedea50f706ac8b3d7a5811f6375faf76f1d4",
       "body": {
         "html": {
           "lists": 5,
@@ -71906,25 +71966,25 @@
     },
     {
       "local_path": "virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
-      "md_sha256": "63f7b7f7a11cd4a5d586a0ca670d89683ca399f676e0264a5a58dc5206a57870",
-      "html_sha256": "abab539b9d98570ac4ec9feb04aacbe8d9ebaff93e58f90c1e88765f8d856374",
+      "md_sha256": "f8d4c2d02fa2c4fb5309c4c4d42b3d1ec9d40e7f9f197c45932f40f2809e917e",
+      "html_sha256": "56b81cf76070c2782f1b725dad9b1c35495a2e02dd002450918568e5f0372ad6",
       "body": {
         "html": {
-          "lists": 14,
-          "listItems": 36,
+          "lists": 15,
+          "listItems": 40,
           "br": 0,
           "details": 0,
-          "tables": 4,
+          "tables": 3,
           "sup": 0,
-          "code": 9,
+          "code": 25,
           "wideTables": 0
         },
         "md": {
-          "lists": 36,
-          "listItems": 36,
+          "lists": 40,
+          "listItems": 40,
           "br": 0,
           "details": 0,
-          "tables": 4,
+          "tables": 3,
           "sup": 0,
           "code": 0,
           "wideTables": 0
@@ -71939,18 +71999,36 @@
           "code": 0,
           "wideTables": 0
         },
-        "flags": {}
+        "flags": {
+          "listItems": [
+            40,
+            36
+          ],
+          "tables": [
+            3,
+            4
+          ]
+        }
       },
-      "tables": 4,
-      "mdTables": 4,
-      "htmlTables": 4,
+      "tables": 3,
+      "mdTables": 3,
+      "htmlTables": 3,
       "wide": {
         "md": 0,
         "html": 0,
         "local": 0
       },
       "unaligned": 0,
-      "flags": {},
+      "flags": {
+        "listItems": [
+          40,
+          36
+        ],
+        "tables": [
+          3,
+          4
+        ]
+      },
       "cache": "upstream/7.26/structure/pages/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md.json"
     },
     {
@@ -72102,8 +72180,8 @@
     },
     {
       "local_path": "virtual-private-networks/ipsec/site-to-site.md",
-      "md_sha256": "f00b93dd119b740adf58f010cc4ea573b3b8a5973db7ea9eadfa49eaf1e1f649",
-      "html_sha256": "2c6cb061ec1710664285b4b1a1bde0ccd37e1114726d497b6c6ef9bee05178b4",
+      "md_sha256": "578d21ea2e340def7054dfa9394826b3d78bacc006d3c82964c989f5f4bfdf8e",
+      "html_sha256": "7d8dec1c4d62f7dfce1778233153ac3b1deaccbecae176ec399569a5bf220b04",
       "body": {
         "html": {
           "lists": 2,
@@ -72112,7 +72190,7 @@
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 27,
+          "code": 28,
           "wideTables": 0
         },
         "md": {
@@ -74102,8 +74180,8 @@
     },
     {
       "local_path": "wireless/wifi.md",
-      "md_sha256": "a5fa15c3e8e0e176484f22340b2fe0b2e67255acca5339fee8d4b55e7510e258",
-      "html_sha256": "d4577532ca897925d7f23a496a10f3f7e9fe0f897e43a819037dc0238f5e3a64",
+      "md_sha256": "f841dbe5043149b0132eea0796ea9f4b73fab23dafa803fe0b6027d810f6d02a",
+      "html_sha256": "a29f03c57e352974b60737e21000d813a27f158d5dce562fa34069751f54191e",
       "body": {
         "html": {
           "lists": 7,
@@ -74112,7 +74190,7 @@
           "details": 0,
           "tables": 3,
           "sup": 0,
-          "code": 141,
+          "code": 144,
           "wideTables": 0
         },
         "md": {
@@ -74543,8 +74621,8 @@
     },
     {
       "local_path": "wireless/wifi/configuring-standalone-access-point.md",
-      "md_sha256": "1c534c6aa744d2ae2654882e039b17e5efa3f03fd4a910e5a39f81c49a5defb5",
-      "html_sha256": "a930090514bd597d63ae6c233bd67bd99b471da0bb6f0a2f16621ff25a08de09",
+      "md_sha256": "5ad4441888c47e6093edb27e40f42a7804bd6e6ae59a34b8dd4b4f3e13cfc2c8",
+      "html_sha256": "86225b8557efc5b624d414ca0dc3d4740a9e8e2dc98ba76efab0764255fe8e59",
       "body": {
         "html": {
           "lists": 2,
@@ -74553,7 +74631,7 @@
           "details": 0,
           "tables": 0,
           "sup": 0,
-          "code": 35,
+          "code": 37,
           "wideTables": 0
         },
         "md": {

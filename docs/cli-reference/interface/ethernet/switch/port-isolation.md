@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/port-isolation"
 sidebar_position: 15
 title: "port-isolation"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/port-isolation
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------
@@ -32,9 +32,9 @@ applied to the ingress packets.
 is applied to the egress packets.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="disabled"></ArgTableRow>
-<ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
-<ArgTableRow arg="I" typ="invalid"></ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">The entry is disabled.</ArgTableRow>
+<ArgTableRow arg="D" typ="dynamic">The entry was created automatically.</ArgTableRow>
+<ArgTableRow arg="I" typ="invalid">Invalid: the entry is not used by the switch chip.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">

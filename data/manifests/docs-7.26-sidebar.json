@@ -1346,6 +1346,11 @@
                   "type": "doc",
                   "id": "user-guides/routing-and-networking-protocols/unicast/bgp/faq/index",
                   "label": "FAQ"
+                },
+                {
+                  "type": "doc",
+                  "id": "user-guides/routing-and-networking-protocols/unicast/bgp/two-providers/index",
+                  "label": "Connect to two providers with BGP"
                 }
               ]
             },

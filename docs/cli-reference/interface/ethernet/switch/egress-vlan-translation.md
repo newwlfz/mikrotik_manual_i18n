@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/egress-vlan-translation"
 sidebar_position: 5
 title: "egress-vlan-translation"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/egress-vlan-translation
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------
@@ -13,9 +13,9 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **Type:** Directory
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="disabled"></ArgTableRow>
-<ArgTableRow arg="I" typ="invalid"></ArgTableRow>
-<ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">The entry is disabled.</ArgTableRow>
+<ArgTableRow arg="I" typ="invalid">Invalid: the entry is not used by the switch chip.</ArgTableRow>
+<ArgTableRow arg="D" typ="dynamic">The entry was created automatically.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">

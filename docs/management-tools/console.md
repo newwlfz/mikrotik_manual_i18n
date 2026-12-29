@@ -10,7 +10,7 @@ tags:
   - 'menu-hierarchy'
   - 'terminal'
 source: https://manual.mikrotik.com/docs/management-tools/console
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 ## Overview

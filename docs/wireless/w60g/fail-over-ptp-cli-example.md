@@ -8,7 +8,7 @@ tags:
   - 'bridging'
   - 'wireless'
 source: https://manual.mikrotik.com/docs/wireless/w60g/fail-over-ptp-cli-example
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 In this example, two devices with 60 GHz and 5 GHz interfaces form a point-to-point link. Traffic uses the 60 GHz link. When it is lost, active-backup bonding moves the traffic to the 5 GHz link, and moves it back when the 60 GHz link returns.

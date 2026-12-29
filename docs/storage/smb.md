@@ -2,11 +2,11 @@
 sidebar_key: "storage/smb"
 sidebar_position: 11
 title: "SMB"
-description: 'RouterOS includes a built-in SMB server for file sharing over SMB/CIFS protocols, supporting SMB2.1, 3.0, and 3.1.1. Users can configure server settings, shares, and user permissions through /ip/smb, /ip/smb/shares, and /ip/smb/users. The Storage package also adds an SMB client for mounting remote shares as disks.'
+description: 'RouterOS includes a built-in SMB server for file sharing over SMB/CIFS protocols, supporting SMB2.1, 3.0, and 3.1.1. Users can configure server settings, shares, and user permissions through /ip/smb, /ip/smb/shares, and /ip/smb/users. An SMB client mounts remote shares as disks.'
 tags:
   - 'smb'
 source: https://manual.mikrotik.com/docs/storage/smb
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 RouterOS includes an **SMB server** for sharing folders of the router with network clients, and an **SMB client** that mounts remote SMB shares as disks. Both are part of the base system; the [Storage package](/docs/storage) is not needed.

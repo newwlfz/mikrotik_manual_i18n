@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/ipsec/profile"
 sidebar_position: 8
 title: "profile"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/ipsec/profile
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------
@@ -33,7 +33,7 @@ Phase 2 lifetime check logic:
 - `strict` - if the proposed lifetime is longer than the default then reject the proposal otherwise accept a proposed lifetime.
 </ArgTableRow>
 <ArgTableRow arg="nat-traversal" typ="bool">Use Linux NAT-T mechanism to solve IPsec incompatibility with NAT routers between IPsec peers. This can only be used with the ESP protocol (AH is not supported by design, as it signs the complete packet, including the IP header, which is changed by NAT, rendering the AH signature invalid). The method encapsulates IPsec ESP traffic into UDP streams in order to overcome some minor issues that make ESP incompatible with NAT.</ArgTableRow>
-<ArgTableRow arg="ppk" typ="enum (no | psk | qkd | psk-ike-initial)">Post-quantum preshared key (IKEv2 only).</ArgTableRow>
+<ArgTableRow arg="ppk" typ="enum (no | psk | qkd | psk-ike-initial)">Post-quantum preshared key (IKEv2 only). Also accepts the name of an entry in `/system/keymat-provider`, which then supplies the keys.</ArgTableRow>
 <ArgTableRow arg="dpd-interval" typ="alt { special: enum (disable-dpd) { disable-dpd:0 }
 , num: time [ .. 3600]
  }">Dead peer detection interval.</ArgTableRow>

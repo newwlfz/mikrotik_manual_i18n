@@ -8,7 +8,7 @@ tags:
   - 'configuration-management'
   - 'firmware-upgrade'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/routerboot
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 RouterBOOT is the boot loader of MikroTik hardware (routers, switches, access points and other

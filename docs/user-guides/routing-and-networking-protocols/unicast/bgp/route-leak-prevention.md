@@ -8,7 +8,7 @@ tags:
   - 'bgp'
   - 'rfc-9234'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 A route leak happens when a BGP speaker advertises routes to a peer that, by the business relationship between

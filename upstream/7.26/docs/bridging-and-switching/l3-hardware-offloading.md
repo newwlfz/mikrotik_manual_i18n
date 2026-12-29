@@ -417,13 +417,25 @@ add address=10.0.0.17/24 interface=sfp-sfpplus16
 add gateway=10.0.0.1
 
 /ip/firewall/filter
-add action=fasttrack-connection chain=forward \
+add chain=input action=accept connection-state=established,related
+add chain=input action=accept protocol=icmp
+add chain=input action=drop in-interface-list=WAN \
+    comment="drop access to the router from WAN"
+add chain=forward action=fasttrack-connection \
     connection-state=established,related hw-offload=yes
-add action=accept chain=forward connection-state=established,related
+add chain=forward action=accept connection-state=established,related
+add chain=forward action=drop connection-state=invalid
+add chain=forward action=drop connection-state=new \
+    connection-nat-state=!dstnat in-interface-list=WAN \
+    comment="drop new connections from WAN"
+add chain=forward action=drop connection-state=new \
+    out-interface-list=MGMT comment="drop access to the management port"
 
 /ip/firewall/nat
 add action=masquerade chain=srcnat out-interface-list=WAN
 ```
+
+The last filter rule keeps the VLANs away from the network of the management port. The VLANs can still open connections to the router itself: add `input` rules if they must not.
 
 At this point, the CPU still does all routing. Enable hardware routing on the switch chip:
 
@@ -450,7 +462,7 @@ Results:
 - Within the same VLAN (for example, sfp1-sfp4), the hardware forwards traffic on Layer 2 *(L2HW)*.
 - Between VLANs (for example, sfp1-sfp5), the hardware routes traffic on Layer 3 *(L3HW)*.
 - The CPU and firewall process traffic from and to the WAN port first. Then FastTrack connections are offloaded to the hardware *(hardware-accelerated L4 stateful firewall)*. NAT applies to both CPU-processed and hardware-processed packets.
-- The firewall protects the traffic to the management port.
+- The firewall drops new connections from the WAN port to the router and to the VLANs, and new connections from the VLANs to the network of the management port. It does not see the inter-VLAN traffic that the hardware routes.
 
 ## Typical misconfiguration
 

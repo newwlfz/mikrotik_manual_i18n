@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/filter/community-list"
 sidebar_position: 4
 title: "community-list"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/filter/community-list
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------

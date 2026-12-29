@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/ethernet/switch/qos/port"
 title: "port"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/port
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------
@@ -17,7 +17,7 @@ By default, all ports are untrusted and receive the default QoS profile (Best-Ef
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
-<ArgTableRow arg="R" typ="running"></ArgTableRow>
+<ArgTableRow arg="R" typ="running">The interface is running.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">

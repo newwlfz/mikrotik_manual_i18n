@@ -7,7 +7,7 @@ tags:
   - 'licensing'
   - 'chr'
 source: https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 A Cloud Hosted Router (CHR) runs at the free license level after installation. The paid levels raise

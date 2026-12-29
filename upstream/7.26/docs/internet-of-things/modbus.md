@@ -114,15 +114,16 @@ Modbus security feature allows you to set up specific rules, that can restrict o
 To enable the feature, input the command:
 
 ```ros
-/iot modbus set disable-security-rules=no
+/iot/modbus/set disable-security-rules=no
 ```
 
 After you enable the feature, add the rules themselves. For example:
 
 ```ros
-/iot modbus security-rules add ip-range=0.0.0.0/0 allowed-function-codes=3,6
+/iot/modbus/security-rules/add ip-range=192.168.88.10 \
+    allowed-function-codes=3
 ```
 
-The rule above will allow any possible IP address to send function code 3 and 6 commands to the Modbus-connected device. Everything else is restricted.
+The rule lets only the address `192.168.88.10` read holding registers (function code 3). Everything else is restricted. Allow codes that write to the device, such as 6 (write a single register), only for the addresses that need them.
 
 `ip-range` holds the addresses or networks of the rule, and `allowed-function-codes` the function codes that they can send. See the [`/iot/modbus/security-rules`](./docs/cli-reference/iot/modbus/security-rules/) reference.

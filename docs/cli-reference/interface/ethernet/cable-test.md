@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/cable-test"
 sidebar_position: 2
 title: "cable-test"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/cable-test
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------
@@ -15,7 +15,7 @@ Detects broken and short-circuited cable pairs and the distance to the problem. 
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string">Name of the interface.</ArgTableRow>
-<ArgTableRow arg="status" typ="enum (unknown | link-ok | no-link | initializing | auto-init-failed)"></ArgTableRow>
+<ArgTableRow arg="status" typ="enum (unknown | link-ok | no-link | initializing | auto-init-failed)">Link status of the interface, for example `link-ok` or `no-link`.</ArgTableRow>
 <ArgTableRow arg="cable-pairs" typ="multi { array-id, array-id, mac-mask: composite { status: enum (normal | shorted | open | unknown | line-driver | mismatch)
 , cable-length: enum (?) { ?:0xffffffff }
  }

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/qos/map/vlan"
 sidebar_position: 2
 title: "vlan"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/map/vlan
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------
@@ -15,11 +15,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 Matches VLAN priorities (802.1p PCP/DEI fields) to QoS profiles. By default, all values are matched to the default QoS profile. A profile with `automap=yes` adds a dynamic entry (`D` flag) for its PCP value; a static entry for the same value replaces it.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="*" typ="default"></ArgTableRow>
-<ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
-<ArgTableRow arg="X" typ="disabled"></ArgTableRow>
-<ArgTableRow arg="I" typ="inactive"></ArgTableRow>
-<ArgTableRow arg="H" typ="hw-offloaded"></ArgTableRow>
+<ArgTableRow arg="*" typ="default">Built-in default entry.</ArgTableRow>
+<ArgTableRow arg="D" typ="dynamic">The entry was created automatically.</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">The entry is disabled.</ArgTableRow>
+<ArgTableRow arg="I" typ="inactive">The entry is inactive.</ArgTableRow>
+<ArgTableRow arg="H" typ="hw-offloaded">The entry is offloaded to the switch chip.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">

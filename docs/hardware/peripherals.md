@@ -8,7 +8,7 @@ tags:
   - 'peripherals'
   - 'usb'
 source: https://manual.mikrotik.com/docs/hardware/peripherals
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 This page lists the supported add-on peripherals for RouterBOARD devices.

@@ -6,7 +6,7 @@ description: 'PPP in RouterOS enables point-to-point protocol communication for 
 tags:
   - 'ppp'
 source: https://manual.mikrotik.com/docs/mobile-networking/ppp
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 ## Overview

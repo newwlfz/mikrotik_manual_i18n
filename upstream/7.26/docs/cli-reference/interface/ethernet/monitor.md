@@ -46,17 +46,17 @@ Default cable length setting. Only for NS DP83815/6 network cards.
 <ArgTableRow arg="sfp-cmis-revision" typ="composite { major: num
 , minor: num
  }">CMIS revision number of the module.</ArgTableRow>
-<ArgTableRow arg="sfp-cmis-module-state" typ="enum (low-power | power-up | ready | power-down | fault)"></ArgTableRow>
+<ArgTableRow arg="sfp-cmis-module-state" typ="enum (low-power | power-up | ready | power-down | fault)">Module state that a CMIS module reports.</ArgTableRow>
 <ArgTableRow arg="sfp-connector-type" typ="enum (unknown | SC | LC | optical-pigtail | multifiber-parallel-optic-1x12 | multifiber-parallel-optic-1x16 | copper-pigtail | no-separable-connector | RJ45)">Connector type of the module.</ArgTableRow>
-<ArgTableRow arg="sfp-encoding" typ="enum (unspecified | 8B/10B | 4B/5B | nrz | manchester | sonet | 64B/66B | 256B/257B | pam4)"></ArgTableRow>
+<ArgTableRow arg="sfp-encoding" typ="enum (unspecified | 8B/10B | 4B/5B | nrz | manchester | sonet | 64B/66B | 256B/257B | pam4)">Line encoding that the module reports in its EEPROM.</ArgTableRow>
 <ArgTableRow arg="sfp-link-length-sm" typ="num">Link length that the module supports on single-mode fiber, in kilometers.</ArgTableRow>
 <ArgTableRow arg="sfp-link-length-om1" typ="num">Link length that the module supports on 62.5/125 µm multi-mode fiber (OM1), in meters.</ArgTableRow>
 <ArgTableRow arg="sfp-link-length-om2" typ="num">Link length that the module supports on 50/125 µm multi-mode fiber (OM2), in meters.</ArgTableRow>
 <ArgTableRow arg="sfp-link-length-om3" typ="num">Link length that the module supports on multi-mode fiber (OM3), in meters.</ArgTableRow>
 <ArgTableRow arg="sfp-link-length-om4" typ="num">Link length that the module supports on multi-mode fiber (OM4), in meters.</ArgTableRow>
 <ArgTableRow arg="sfp-link-length-om5" typ="num">Link length that the module supports on multi-mode fiber (OM5), in meters.</ArgTableRow>
-<ArgTableRow arg="sfp-link-length-cable-assembly" typ="num"></ArgTableRow>
-<ArgTableRow arg="sfp-link-length-copper-active-om4" typ="num"></ArgTableRow>
+<ArgTableRow arg="sfp-link-length-cable-assembly" typ="num">Length of the cable assembly that the module reports.</ArgTableRow>
+<ArgTableRow arg="sfp-link-length-copper-active-om4" typ="num">Length of the copper or active cable, or the supported link length over OM4 fiber, as reported by the module. For example, `1m` for a direct attach cable of 1 meter.</ArgTableRow>
 <ArgTableRow arg="sfp-vendor-name" typ="string">Manufacturer of the module.</ArgTableRow>
 <ArgTableRow arg="sfp-vendor-part-number" typ="string">Part number of the module.</ArgTableRow>
 <ArgTableRow arg="sfp-vendor-revision" typ="string">Revision number of the module.</ArgTableRow>

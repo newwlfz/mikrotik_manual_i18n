@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/qos/profile"
 sidebar_position: 5
 title: "profile"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/profile
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------
@@ -15,11 +15,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 QoS profiles determine priority field values (PCP, DSCP) for the forwarded/routed packets. Congestion avoidance/resolution is based on QoS profiles. Each packet gets a QoS profile assigned based on the ingress switch port QoS settings (see `/in/eth/sw/port`).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="*" typ="default"></ArgTableRow>
-<ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
-<ArgTableRow arg="X" typ="disabled"></ArgTableRow>
-<ArgTableRow arg="I" typ="inactive"></ArgTableRow>
-<ArgTableRow arg="H" typ="hw-offloaded"></ArgTableRow>
+<ArgTableRow arg="*" typ="default">Built-in default entry.</ArgTableRow>
+<ArgTableRow arg="D" typ="dynamic">The entry was created automatically.</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">The entry is disabled.</ArgTableRow>
+<ArgTableRow arg="I" typ="inactive">The entry is inactive.</ArgTableRow>
+<ArgTableRow arg="H" typ="hw-offloaded">The entry is offloaded to the switch chip.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
@@ -31,5 +31,5 @@ QoS profiles determine priority field values (PCP, DSCP) for the forwarded/route
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="hw-id" typ="num"></ArgTableRow>
+<ArgTableRow arg="hw-id" typ="num">ID of the entry in the switch chip.</ArgTableRow>
 </ArgTable>

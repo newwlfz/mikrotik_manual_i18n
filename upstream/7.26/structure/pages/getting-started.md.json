@@ -4,8 +4,8 @@
   "local_path": "getting-started.md",
   "source_url": "https://manual.mikrotik.com/docs/getting-started.md",
   "html_url": "https://manual.mikrotik.com/docs/getting-started",
-  "md_sha256": "ce17a6d3e89f7f7d92a74c5f08b04ea6467d3848ff873f5c0e53eb17a42c98f1",
-  "html_sha256": "33d0be6dbf4d71420ea0a66b55a03efa0fff5d62fd3191d72a4a4aa9b860bea2",
+  "md_sha256": "647a0b1ba414ad75edf4a610e807f560394a7c5f4dd7a50c3a502500f0c06fe6",
+  "html_sha256": "857c51a450b021e22d10e86349fae6e7857acb6e84c3634f5b921512593f2362",
   "body": {
     "html": {
       "lists": 0,
@@ -43,7 +43,7 @@
   "tables": [
     {
       "index": 0,
-      "rows": 11,
+      "rows": 12,
       "cols": 3,
       "official_wide": false,
       "md_wide": false,

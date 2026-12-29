@@ -8,7 +8,7 @@ tags:
   - 'route-selection'
   - 'bgp'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 Routing filters accept, reject and change the routes that a routing protocol receives or sends. Filter rules are grouped in named chains in the [`/routing/filter/rule`](/docs/cli-reference/routing/filter/rule) menu. A protocol uses a chain by its name, for example `input.filter` and `output.filter-chain` of a [BGP connection](/docs/cli-reference/routing/bgp/connection), or `in-filter-chain` and `out-filter-chain` of an [OSPF instance](/docs/cli-reference/routing/ospf/instance). Select rules in [`/routing/filter/select-rule`](/docs/cli-reference/routing/filter/select-rule) choose which of the candidate routes BGP sends to a peer.
@@ -293,13 +293,15 @@ The `delete` command removes communities from a route. Besides community values 
   - `regexp "<pattern>"` - Remove the large communities that match the regexp.
   - `<community-large-list name>` - Remove the large communities of the list, including the ones that match `regexp` entries of the list.
 
-You can give several values separated by commas. For example, delete all site of origin values, the other types of extended communities, and the route targets from a `community-ext-list`:
+Each `delete` command takes one kind of argument: community values, a list name, a `regexp`, or keywords. You can give several keywords separated by commas, but you cannot combine keywords with a list name. Use a separate `delete` command for each kind. The `filter` command does not support the keywords.
+
+For example, delete all site of origin values, the other types of extended communities, and the route targets from a `community-ext-list`:
 
 ```ros
 /routing/filter/community-ext-list
 add list=myRTList communities="rt:1.1.1.1:222"
 /routing/filter/rule
-add chain=myChain rule="delete bgp-ext-communities soo,other,myRTList;"
+add chain=myChain rule="delete bgp-ext-communities soo,other; delete bgp-ext-communities myRTList;"
 ```
 
 Delete all large communities of the administrative domain 65551, whatever the other two parts are:

@@ -4,8 +4,8 @@
   "local_path": "internet-of-things/modbus.md",
   "source_url": "https://manual.mikrotik.com/docs/internet-of-things/modbus.md",
   "html_url": "https://manual.mikrotik.com/docs/internet-of-things/modbus",
-  "md_sha256": "f50d44f24811655967428bfc208855074020ec48a8aef61b5d87866ffd26a5c7",
-  "html_sha256": "faef1939f85fbd104547e0736cd11abe3d6131a420667178ac99c759c7ff823d",
+  "md_sha256": "93f78eb7b65dee3f0f477dfe9fe1561986d9792e4cae599f69718925b2d74870",
+  "html_sha256": "c881be5c8cda48ec9e12a7ade21e15b199ffb8fdbe36e0b742c58fe53b0b68ea",
   "body": {
     "html": {
       "lists": 2,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 24,
+      "code": 25,
       "wideTables": 0
     },
     "md": {
@@ -32,17 +32,12 @@
       "listItems": 8,
       "br": 0,
       "details": 0,
-      "tables": 3,
+      "tables": 0,
       "sup": 0,
       "code": 0,
       "wideTables": 0
     },
-    "flags": {
-      "tables": [
-        0,
-        3
-      ]
-    }
+    "flags": {}
   },
   "kind": "page",
   "tables": [],

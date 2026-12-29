@@ -8,7 +8,7 @@ tags:
   - 'firewall'
   - 'fasttrack'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 Connection tracking records the logical connections that pass through the router or end at it, and relates each packet to its connection. The stateful firewall and NAT are built on it:

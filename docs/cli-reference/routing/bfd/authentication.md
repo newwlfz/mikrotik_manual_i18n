@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/bfd/authentication"
 sidebar_position: 1
 title: "authentication"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/bfd/authentication
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------

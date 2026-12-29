@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/ethernet"
 title: "ethernet"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------
@@ -34,6 +34,8 @@ Whether the port sends pause frames to the other end to stop its transmission fo
 - `auto` - The same as `on`, except when `auto-negotiation=yes`: then flow control is resolved by taking into account what the other end advertises.
 
 Ignored on a switch port assigned a PFC profile (except the builtin `disabled` profile), see [Priority-based Flow Control (PFC)](/docs/bridging-and-switching/quality-of-service#priority-based-flow-control-pfc).
+
+Does not work on 1 Gbps Ethernet interfaces of the Marvell-98DX3257 switch chip (for example, the CRS354 series).
 </ArgTableRow>
 <ArgTableRow arg="rx-flow-control" typ="enum (off | on | auto) { off:0, on:1, auto:2 }">
 Whether the port processes received pause frames and suspends its transmission when required.
@@ -42,6 +44,8 @@ Whether the port processes received pause frames and suspends its transmission w
 - `auto` - The same as `on`, except when `auto-negotiation=yes`: then flow control is resolved by taking into account what the other end advertises.
 
 Ignored on a switch port assigned a PFC profile (except the builtin `disabled` profile), see [Priority-based Flow Control (PFC)](/docs/bridging-and-switching/quality-of-service#priority-based-flow-control-pfc).
+
+Does not work on 1 Gbps Ethernet interfaces of the Marvell-98DX3257 switch chip (for example, the CRS354 series).
 </ArgTableRow>
 <ArgTableRow arg="cable-settings" typ="enum (short | standard | default) { short:0, standard:1, default:2 }">Cable length setting. Only for NS DP83815/6 network cards. Default: `default`.</ArgTableRow>
 <ArgTableRow arg="mdix-enable" typ="bool">Whether the automatic MDI/MDI-X crossover cable correction is enabled on the port. It can be changed only on some hardware, for example ether1 on RB500; on other hardware it is fixed to `yes`. Default: `yes`.</ArgTableRow>
@@ -66,7 +70,7 @@ PoE out state of the port, see [PoE-Out](/docs/hardware/poe-out). Short-circuit 
 , time-interval: time
  }" syscap="poe">Power-cycles the PoE out port periodically: the power is switched off for 5 seconds and on again every interval. Not related to `power-cycle-ping-enabled`. Default: `none`.</ArgTableRow>
 <ArgTableRow arg="sfp-rate-select" typ="enum (low | high)">Controls the rate select pin of the SFP module. Default: `high`.</ArgTableRow>
-<ArgTableRow arg="sfp-ignore-rx-los" typ="bool"></ArgTableRow>
+<ArgTableRow arg="sfp-ignore-rx-los" typ="bool">Whether to ignore the loss of signal (RX LOS) that the SFP module reports. Default: `no`.</ArgTableRow>
 <ArgTableRow arg="combo-mode" typ="enum (auto | copper | sfp) { auto:0, copper:1, sfp:2 }">
 Which port of a combo interface is used.
 - `auto` (default) - The port that was connected first establishes the link. If this link fails, the other port tries to establish a new link. After a reboot, either port can be running: the one that establishes a link first.
@@ -129,7 +133,7 @@ Loop protect state of the interface.
 <ArgTableRow arg="rx-bytes" typ="multi { counter: num
  }">Total count of received bytes.</ArgTableRow>
 <ArgTableRow arg="rx-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">Total count of received packets.</ArgTableRow>
 <ArgTableRow arg="rx-too-short" typ="multi { counter: num
  }">Total count of received frames shorter than the minimum 64 bytes.</ArgTableRow>
 <ArgTableRow arg="rx-64" typ="multi { counter: num
@@ -175,7 +179,7 @@ Loop protect state of the interface.
 <ArgTableRow arg="rx-jabber" typ="multi { counter: num
  }">Total count of received jabber frames: frames transmitted longer than the maximum frame length.</ArgTableRow>
 <ArgTableRow arg="rx-drop" typ="multi { counter: num
- }"></ArgTableRow>
+ }">Total count of received packets that were dropped.</ArgTableRow>
 <ArgTableRow arg="rx-ip-header-checksum-error" typ="multi { counter: num
  }">Total count of received frames with an IP header checksum error.</ArgTableRow>
 <ArgTableRow arg="rx-tcp-checksum-error" typ="multi { counter: num
@@ -185,7 +189,7 @@ Loop protect state of the interface.
 <ArgTableRow arg="tx-bytes" typ="multi { counter: num
  }">Total count of transmitted bytes.</ArgTableRow>
 <ArgTableRow arg="tx-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">Total count of transmitted packets.</ArgTableRow>
 <ArgTableRow arg="tx-too-short" typ="multi { counter: num
  }">Total count of transmitted frames shorter than the minimum 64 bytes.</ArgTableRow>
 <ArgTableRow arg="tx-64" typ="multi { counter: num
@@ -227,7 +231,7 @@ Loop protect state of the interface.
 <ArgTableRow arg="tx-late-collision" typ="multi { counter: num
  }">Total count of transmitted frames that made a collision after being already halfway transmitted.</ArgTableRow>
 <ArgTableRow arg="tx-total-collision" typ="multi { counter: num
- }"></ArgTableRow>
+ }">Total count of collisions.</ArgTableRow>
 <ArgTableRow arg="tx-pause-honored" typ="multi { counter: num
  }"></ArgTableRow>
 <ArgTableRow arg="tx-drop" typ="multi { counter: num
@@ -257,15 +261,15 @@ Loop protect state of the interface.
 <ArgTableRow arg="tx-rx-1519-max" typ="multi { counter: num
  }">Total count of transmitted and received frames of 1519 bytes or larger.</ArgTableRow>
 <ArgTableRow arg="tx-queue-custom0-drop-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">Count of dropped packets, selected with `queue-custom-drop-counter0-includes` of the [switch port](/docs/cli-reference/interface/docs/cli-reference/interface/ethernet/switch/port).</ArgTableRow>
 <ArgTableRow arg="tx-queue-custom0-drop-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">Count of dropped bytes, selected with `queue-custom-drop-counter0-includes` of the [switch port](/docs/cli-reference/interface/docs/cli-reference/interface/ethernet/switch/port).</ArgTableRow>
 <ArgTableRow arg="tx-queue-custom1-drop-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">Count of dropped packets, selected with `queue-custom-drop-counter1-includes` of the [switch port](/docs/cli-reference/interface/docs/cli-reference/interface/ethernet/switch/port).</ArgTableRow>
 <ArgTableRow arg="tx-queue-custom1-drop-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">Count of dropped bytes, selected with `queue-custom-drop-counter1-includes` of the [switch port](/docs/cli-reference/interface/docs/cli-reference/interface/ethernet/switch/port).</ArgTableRow>
 <ArgTableRow arg="policy-drop-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">Count of dropped packets, selected with `policy-drop-counter-includes` of the [switch port](/docs/cli-reference/interface/docs/cli-reference/interface/ethernet/switch/port).</ArgTableRow>
 <ArgTableRow arg="custom-drop-packet" typ="multi { counter: num
  }"></ArgTableRow>
 <ArgTableRow arg="current-learned" typ="multi { counter: num
@@ -331,39 +335,39 @@ Loop protect state of the interface.
 <ArgTableRow arg="tx-queue7-byte" typ="multi { counter: num
  }">Total count of bytes transmitted on queue 7.</ArgTableRow>
 <ArgTableRow arg="tx-drop-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">Total count of packets dropped on transmission.</ArgTableRow>
 <ArgTableRow arg="tx-drop-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">Total count of bytes dropped on transmission.</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue0-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">Total count of packets dropped on transmit queue 0.</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue0-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">Total count of bytes dropped on transmit queue 0.</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue1-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">Total count of packets dropped on transmit queue 1.</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue1-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">Total count of bytes dropped on transmit queue 1.</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue2-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">Total count of packets dropped on transmit queue 2.</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue2-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">Total count of bytes dropped on transmit queue 2.</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue3-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">Total count of packets dropped on transmit queue 3.</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue3-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">Total count of bytes dropped on transmit queue 3.</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue4-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">Total count of packets dropped on transmit queue 4.</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue4-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">Total count of bytes dropped on transmit queue 4.</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue5-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">Total count of packets dropped on transmit queue 5.</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue5-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">Total count of bytes dropped on transmit queue 5.</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue6-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">Total count of packets dropped on transmit queue 6.</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue6-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">Total count of bytes dropped on transmit queue 6.</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue7-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">Total count of packets dropped on transmit queue 7.</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue7-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">Total count of bytes dropped on transmit queue 7.</ArgTableRow>
 </ArgTable>

@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/openflow"
 title: "openflow"
 source: https://manual.mikrotik.com/docs/cli-reference/openflow
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------

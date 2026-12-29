@@ -692,6 +692,12 @@ const sidebars: SidebarsConfig = {
             }
           ],
           "key": "diagnostics-monitoring-and-troubleshooting/traffic-flow"
+        },
+        {
+          "type": "doc",
+          "id": "diagnostics-monitoring-and-troubleshooting/internet-slow-or-down",
+          "label": "Internet is slow or down",
+          "key": "diagnostics-monitoring-and-troubleshooting/internet-slow-or-down"
         }
       ],
       "key": "diagnostics-monitoring-and-troubleshooting"
@@ -1574,6 +1580,12 @@ const sidebars: SidebarsConfig = {
                   "id": "user-guides/routing-and-networking-protocols/unicast/bgp/faq",
                   "label": "FAQ",
                   "key": "user-guides/routing-and-networking-protocols/unicast/bgp/faq"
+                },
+                {
+                  "type": "doc",
+                  "id": "user-guides/routing-and-networking-protocols/unicast/bgp/two-providers",
+                  "label": "Connect to two providers with BGP",
+                  "key": "user-guides/routing-and-networking-protocols/unicast/bgp/two-providers"
                 }
               ],
               "key": "user-guides/routing-and-networking-protocols/unicast/bgp"

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/ups/monitor"
 sidebar_position: 2
 title: "monitor"
 source: https://manual.mikrotik.com/docs/cli-reference/system/ups/monitor
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------

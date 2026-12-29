@@ -4,8 +4,8 @@
   "local_path": "system-information-and-utilities/e-mail.md",
   "source_url": "https://manual.mikrotik.com/docs/system-information-and-utilities/e-mail.md",
   "html_url": "https://manual.mikrotik.com/docs/system-information-and-utilities/e-mail",
-  "md_sha256": "d7f711b71526d2ebb92c096470a39c0fbce47515f71a6e5eaf170bceb22402a7",
-  "html_sha256": "aaf8c21285cda5e5f09876990e6a759944f0b32c2330c059e59502d4a1d0c040",
+  "md_sha256": "828aa7e19f7dbe903bea5b675b54ce6f319b052e2d25a13de68c1540102da7a3",
+  "html_sha256": "3e6674c55cb2530bc07200df77b26dff545d08dc0c8eefcdfc9db68bf743039f",
   "body": {
     "html": {
       "lists": 4,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 2,
       "sup": 0,
-      "code": 49,
+      "code": 50,
       "wideTables": 0
     },
     "md": {

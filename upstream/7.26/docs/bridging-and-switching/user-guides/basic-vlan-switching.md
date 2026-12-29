@@ -10,7 +10,13 @@ Many MikroTik devices have a built-in switch chip that switches VLANs in hardwar
 
 In all examples, **ether1** is the trunk port with VLAN 20, VLAN 30 and the management VLAN 99 tagged, **ether2** is the access port for VLAN 20, **ether3** is the access port for VLAN 30, and the device has the management address 192.168.99.1 in VLAN 99.
 
-## MikroTik devices with Marvell Prestera switch and RTL8367, 88E6393X, 88E6191X, 88E6190, MT7621, MT7531 and EN7523 switch chips
+After the last command of an example, the device accepts management connections only in VLAN 99 through the trunk port.
+
+:::warning
+You can lose access to the device. Make sure that the router on the trunk port has VLAN 99, or connect through the serial port. Use [Safe Mode](./docs/getting-started/configuration-management/#work-safely-with-safe-mode) while you make the changes.
+:::
+
+## MikroTik devices with Marvell Prestera switch and RTL8367, 88E6393X, 88E6191X, 88E6190, MT7621, MT7531, EN7523 and QCA8386 switch chips
 
 ```ros
 /interface/bridge
@@ -38,7 +44,7 @@ The access ports do not need a static VLAN entry: RouterOS adds each of them as 
 More detailed examples are in [Bridge VLAN Filtering](./docs/bridging-and-switching/#bridge-vlan-filtering) and the [Bridge VLAN table](./docs/bridging-and-switching/user-guides/bridge-vlan-table/) guide.
 
 :::info
-The RTL8367, 88E6393X, 88E6191X, 88E6190, MT7621, MT7531 and EN7523 switch chips support hardware-offloaded VLAN filtering.
+The RTL8367, 88E6393X, 88E6191X, 88E6190, MT7621, MT7531, EN7523 and QCA8386 switch chips support hardware-offloaded VLAN filtering.
 :::
 
 :::warning
@@ -111,7 +117,7 @@ Not all devices with a switch chip support VLAN switching in hardware. A device 
 :::warning Hardware limitations and configuration rules
 
 - **Several switch chips:** On devices with several switch chips (for example, RB2011, RB3011 and RB1100), VLAN traffic is switched in hardware only between ports of the *same* chip. When a bridge has ports on different chips, VLANs are not filtered in hardware. To bypass this, either connect a physical cable between the chips, or use bridge VLAN filtering (which disables hardware offloading).
-- **QCA8337 and Atheros8327 chips:** Keep the default `vlan-header=leave-as-is`. The switch chip uses the `default-vlan-id` property (set it only on access and hybrid ports) to assign untagged ingress traffic to a VLAN.
+- **QCA8337 and Atheros8327 chips:** With `vlan-mode=secure`, these chips ignore `vlan-header`, so the example works on them, and you can leave `vlan-header` out. The switch chip uses the `default-vlan-id` property (set it only on access and hybrid ports) to assign untagged ingress traffic to a VLAN.
 - **RSTP conflict:** By default, bridge interfaces use `protocol-mode=rstp`. On some devices, this disables hardware offloading. See the [Bridge Hardware Offloading](./docs/bridging-and-switching/#bridge-hardware-offloading) section for the supported features.
 :::
 

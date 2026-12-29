@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/wifi/dashboard/show-clients.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/dashboard/show-clients.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/dashboard/show-clients",
-  "md_sha256": "03cd2d15f460629c4bc6713fe141297b02b538a2aa31f238aa476694e8ab4411",
-  "html_sha256": "e5ed9d192212747ff6908cb2959857dccb066f6d9969450f3fff150e0c9a7175",
+  "md_sha256": "e66d0307b9f71a27bb20fc050148ad8b6bbac1215ae3153ed238983b02d8c95a",
+  "html_sha256": "51d77c447c808886342a009b64f764d5c9ce325c153a78b5441d28f724129b92",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 3,
       "sup": 0,
-      "code": 0,
+      "code": 1,
       "wideTables": 0
     },
     "md": {

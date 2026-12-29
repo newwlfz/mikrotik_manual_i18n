@@ -3545,6 +3545,21 @@
     "id": "cli-reference/ipv6/dhcp-client/index"
   },
   {
+    "href": "/docs/7.25/cli-reference/ipv6/dhcp-client/option/",
+    "label": "option",
+    "id": "cli-reference/ipv6/dhcp-client/option/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/ipv6/dhcp-client/release/",
+    "label": "release",
+    "id": "cli-reference/ipv6/dhcp-client/release/index"
+  },
+  {
+    "href": "/docs/7.25/cli-reference/ipv6/dhcp-client/renew/",
+    "label": "renew",
+    "id": "cli-reference/ipv6/dhcp-client/renew/index"
+  },
+  {
     "href": "/docs/7.25/cli-reference/ipv6/dhcp-relay/",
     "label": "dhcp-relay",
     "id": "cli-reference/ipv6/dhcp-relay/index"
@@ -3578,21 +3593,6 @@
     "href": "/docs/7.25/cli-reference/ipv6/settings/",
     "label": "settings",
     "id": "cli-reference/ipv6/settings/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/ipv6/dhcp-client/option/",
-    "label": "option",
-    "id": "cli-reference/ipv6/dhcp-client/option/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/ipv6/dhcp-client/release/",
-    "label": "release",
-    "id": "cli-reference/ipv6/dhcp-client/release/index"
-  },
-  {
-    "href": "/docs/7.25/cli-reference/ipv6/dhcp-client/renew/",
-    "label": "renew",
-    "id": "cli-reference/ipv6/dhcp-client/renew/index"
   },
   {
     "href": "/docs/7.25/cli-reference/ipv6/dhcp-relay/monitor/",
@@ -6425,14 +6425,14 @@
     "id": "mobile-networking/bg77-modem-at-commands/index"
   },
   {
-    "href": "/docs/7.25/mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization/",
-    "label": "WWAN and GNSS priority automatization",
-    "id": "mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization/index"
-  },
-  {
     "href": "/docs/7.25/mobile-networking/dual-sim-application/",
     "label": "Dual SIM Application",
     "id": "mobile-networking/dual-sim-application/index"
+  },
+  {
+    "href": "/docs/7.25/mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization/",
+    "label": "WWAN and GNSS priority automatization",
+    "id": "mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization/index"
   },
   {
     "href": "/docs/7.25/mobile-networking/gps/gps-tracking-using-http-post/",

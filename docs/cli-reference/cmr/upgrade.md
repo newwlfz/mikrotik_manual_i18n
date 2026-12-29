@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/cmr/upgrade"
 title: "upgrade"
 source: https://manual.mikrotik.com/docs/cli-reference/cmr/upgrade
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------

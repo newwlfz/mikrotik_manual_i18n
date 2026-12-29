@@ -10,7 +10,7 @@ tags:
   - 'crs8xx'
   - 'prestera'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/marvell-prestera-switch-chip-features
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 Some MikroTik devices use high-performance, feature-rich Marvell Prestera Ethernet switch chips. These devices fit many Ethernet applications: unmanaged switch, Layer 2 managed switch, carrier switch, inter-VLAN router and wired unified packet processor.

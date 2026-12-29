@@ -4,8 +4,8 @@
   "local_path": "wireless/wifi.md",
   "source_url": "https://manual.mikrotik.com/docs/wireless/wifi.md",
   "html_url": "https://manual.mikrotik.com/docs/wireless/wifi",
-  "md_sha256": "a5fa15c3e8e0e176484f22340b2fe0b2e67255acca5339fee8d4b55e7510e258",
-  "html_sha256": "d4577532ca897925d7f23a496a10f3f7e9fe0f897e43a819037dc0238f5e3a64",
+  "md_sha256": "f841dbe5043149b0132eea0796ea9f4b73fab23dafa803fe0b6027d810f6d02a",
+  "html_sha256": "a29f03c57e352974b60737e21000d813a27f158d5dce562fa34069751f54191e",
   "body": {
     "html": {
       "lists": 7,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 3,
       "sup": 0,
-      "code": 141,
+      "code": 144,
       "wideTables": 0
     },
     "md": {

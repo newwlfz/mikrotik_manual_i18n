@@ -4,8 +4,8 @@
   "local_path": "user-guides/routing-and-networking-protocols/route-selection-and-filtering.md",
   "source_url": "https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering.md",
   "html_url": "https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering",
-  "md_sha256": "e1b597a46771a76267c1ecd306ed956902bd79decf9b1183f63679233bc4ea86",
-  "html_sha256": "b21bf52a12733d9cda4186a517811b99e586b2951f13316abc7f2f4690d58cbc",
+  "md_sha256": "0ccf4582eed43902c52cee43b78a10ba9792cf8fbd1c0b338b9c8fb0188ad663",
+  "html_sha256": "f19c09e23b9ef93f9c75716af136e26f2f72de4d1ab9b89f9a2ea46964ff4c9c",
   "body": {
     "html": {
       "lists": 6,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 15,
       "sup": 0,
-      "code": 163,
+      "code": 167,
       "wideTables": 0
     },
     "md": {

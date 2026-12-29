@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/acl/policer"
 sidebar_position: 1
 title: "policer"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/acl/policer
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------
@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **Type:** Directory
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="I" typ="invalid"></ArgTableRow>
+<ArgTableRow arg="I" typ="invalid">Invalid: the entry is not used by the switch chip.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
@@ -57,7 +57,7 @@ Packet classification which sets the packet byte length for metering.
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="green-counter" typ="num"></ArgTableRow>
-<ArgTableRow arg="yellow-counter" typ="num"></ArgTableRow>
-<ArgTableRow arg="red-counter" typ="num"></ArgTableRow>
+<ArgTableRow arg="green-counter" typ="num">Counter of the traffic classified as green.</ArgTableRow>
+<ArgTableRow arg="yellow-counter" typ="num">Counter of the traffic classified as yellow.</ArgTableRow>
+<ArgTableRow arg="red-counter" typ="num">Counter of the traffic classified as red.</ArgTableRow>
 </ArgTable>

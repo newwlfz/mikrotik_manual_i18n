@@ -4,8 +4,8 @@
   "local_path": "bridging-and-switching/switch-chip-features.md",
   "source_url": "https://manual.mikrotik.com/docs/bridging-and-switching/switch-chip-features.md",
   "html_url": "https://manual.mikrotik.com/docs/bridging-and-switching/switch-chip-features",
-  "md_sha256": "0234f3d87850f2fec3449bd19b5d460185facb657d7c65029e5565ea9d4931b5",
-  "html_sha256": "8140d84af6c9233ca7b8c28a25ba1f173ed8e0715b08b3dd3585ed4bdda41733",
+  "md_sha256": "366881dd5349eb805459f2a6225acc3adc9b6d3011a4a6484b87ebe9f46e988f",
+  "html_sha256": "eedc652700d0b479e8f43677cc5e49135b52644ca5f2cd561cee93dbb448436d",
   "body": {
     "html": {
       "lists": 9,
@@ -28,25 +28,16 @@
       "wideTables": 0
     },
     "local": {
-      "lists": 28,
-      "listItems": 28,
+      "lists": 35,
+      "listItems": 35,
       "br": 0,
       "details": 0,
-      "tables": 17,
+      "tables": 6,
       "sup": 0,
       "code": 0,
       "wideTables": 0
     },
-    "flags": {
-      "listItems": [
-        35,
-        28
-      ],
-      "tables": [
-        6,
-        17
-      ]
-    }
+    "flags": {}
   },
   "kind": "page",
   "tables": [

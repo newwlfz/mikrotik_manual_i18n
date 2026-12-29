@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/dscp-qos-map"
 sidebar_position: 2
 title: "dscp-qos-map"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/dscp-qos-map
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------
@@ -15,7 +15,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 The global DSCP to QOS mapping table is used for mapping from the DSCP of the packet to new QoS attributes configured in the table.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="I" typ="invalid"></ArgTableRow>
+<ArgTableRow arg="I" typ="invalid">Invalid: the entry is not used by the switch chip.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
@@ -26,6 +26,6 @@ The global DSCP to QOS mapping table is used for mapping from the DSCP of the pa
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="dscp" typ="num"></ArgTableRow>
-<ArgTableRow arg="hex" typ="num"></ArgTableRow>
+<ArgTableRow arg="dscp" typ="num">DSCP value of the packet that the entry applies to.</ArgTableRow>
+<ArgTableRow arg="hex" typ="num">The same DSCP value in hexadecimal.</ArgTableRow>
 </ArgTable>

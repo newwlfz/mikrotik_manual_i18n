@@ -4,8 +4,8 @@
   "local_path": "user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions.md",
   "source_url": "https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions.md",
   "html_url": "https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions",
-  "md_sha256": "b1f0ee8c14e841ecb6049b627bb49c4f6c8ec0f00fed2c419cbcbcbbc4760cc6",
-  "html_sha256": "3af03fbd02f20581e89b3cceea812a2a72bf55391af1d89d55c27b48c0ff30bf",
+  "md_sha256": "350814612318c39fcb3c6eb6a07c2174e7a6d4f09938a750b8f94b63c32fdf20",
+  "html_sha256": "b37a7d30fc8da6780a6789e180cdca112d95a67b30d5419b808ecc571e7d1fad",
   "body": {
     "html": {
       "lists": 5,

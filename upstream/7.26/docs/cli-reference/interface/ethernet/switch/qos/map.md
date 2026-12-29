@@ -14,10 +14,10 @@ Priority-to-profile mapping tables for trusted packets. All switch chips have on
 - Devices based on the **Marvell Prestera 98DX8xxx** and **98DX4xxx** switch chips, and **98DX325x** devices, support up to 12 maps (the default and 11 user-defined).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="*" typ="default"></ArgTableRow>
-<ArgTableRow arg="X" typ="disabled"></ArgTableRow>
-<ArgTableRow arg="H" typ="hw-offloaded"></ArgTableRow>
-<ArgTableRow arg="I" typ="inactive"></ArgTableRow>
+<ArgTableRow arg="*" typ="default">Built-in default entry.</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">The entry is disabled.</ArgTableRow>
+<ArgTableRow arg="H" typ="hw-offloaded">The entry is offloaded to the switch chip.</ArgTableRow>
+<ArgTableRow arg="I" typ="inactive">The entry is inactive.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
@@ -25,5 +25,5 @@ Priority-to-profile mapping tables for trusted packets. All switch chips have on
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="hw-id" typ="num"></ArgTableRow>
+<ArgTableRow arg="hw-id" typ="num">ID of the entry in the switch chip.</ArgTableRow>
 </ArgTable>

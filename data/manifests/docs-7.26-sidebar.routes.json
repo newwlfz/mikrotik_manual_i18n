@@ -7220,6 +7220,11 @@
     "id": "user-guides/routing-and-networking-protocols/unicast/bgp/faq/index"
   },
   {
+    "href": "/docs/user-guides/routing-and-networking-protocols/unicast/bgp/two-providers/",
+    "label": "Connect to two providers with BGP",
+    "id": "user-guides/routing-and-networking-protocols/unicast/bgp/two-providers/index"
+  },
+  {
     "href": "/docs/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf/",
     "label": "Understanding OSPF",
     "id": "user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf/index"

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/pppoe-server/server"
 sidebar_position: 2
 title: "server"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/pppoe-server/server
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------
@@ -19,8 +19,8 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="service-name" typ="string">The PPPoE service name. Server accepts clients that send a PADI message with service-names that match this setting, or if the service-name field in the PADI message is not set.</ArgTableRow>
 <ArgTableRow arg="interface" typ="iface_enum { <l2tp>:0xfffffffe }" mandatory="1">Interface that the clients are connected to.</ArgTableRow>
-<ArgTableRow arg="max-mtu" typ="num">Maximum Transmission Unit. The optimal value is the MTU of the interface the tunnel is working over reduced by 20 (so, for 1500-byte Ethernet link, set the MTU to 1480 to avoid fragmentation of packets).</ArgTableRow>
-<ArgTableRow arg="max-mru" typ="num">Maximum Receive Unit. The optimal value is the MTU of the interface the tunnel is working over reduced by 20 (so, for 1500-byte Ethernet link, set the MTU to 1480 to avoid fragmentation of packets).</ArgTableRow>
+<ArgTableRow arg="max-mtu" typ="num">Maximum Transmission Unit. The optimal value is the MTU of the interface the tunnel is working over reduced by 8 (so, for 1500-byte Ethernet link, set the MTU to 1492 to avoid fragmentation of packets).</ArgTableRow>
+<ArgTableRow arg="max-mru" typ="num">Maximum Receive Unit. The optimal value is the MTU of the interface the tunnel is working over reduced by 8 (so, for 1500-byte Ethernet link, set the MRU to 1492 to avoid fragmentation of packets).</ArgTableRow>
 <ArgTableRow arg="mrru" typ="num">Maximum packet size that can be received on the link. If a packet is bigger than tunnel MTU, it is split into multiple packets, allowing full-size IP or Ethernet packets to be sent over the tunnel.</ArgTableRow>
 <ArgTableRow arg="authentication" typ="ubit (pap, chap, mschap1, mschap2)">Authentication methods that the server accepts.</ArgTableRow>
 <ArgTableRow arg="keepalive-timeout" typ="enum (disabled) { disabled:0 }">Defines the time period (in seconds) after which the router starts sending keepalive packets every second. If no traffic and no keepalive responses arrive for twice the `keepalive-timeout`, the non-responding client is disconnected. Set to `disabled` to turn off echo packets.</ArgTableRow>

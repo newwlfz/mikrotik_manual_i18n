@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/ingress-vlan-translation",
-  "md_sha256": "71265537d47129ec3e883468b5f4203570483cfd943632df6351b36e2114804a",
-  "html_sha256": "9c04e80656cc3df9e74d55db8bf6b7a51ccca60f9fe4aef347673c0db0c746e0",
+  "md_sha256": "08a3c35f96c246a2ab9355bb6394e86c4cfbb31ec6a741d4303f80b1444fa4cc",
+  "html_sha256": "6cd003ba9de191abe8ca06269d7e1ef37402fe00fbcaa424010db7d487e2108d",
   "body": {
     "html": {
       "lists": 0,

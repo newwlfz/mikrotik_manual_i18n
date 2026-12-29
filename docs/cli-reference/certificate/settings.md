@@ -3,13 +3,15 @@ sidebar_key: "cli-reference/certificate/settings"
 sidebar_position: 15
 title: "settings"
 source: https://manual.mikrotik.com/docs/cli-reference/certificate/settings
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------
 
 ## certificate/settings 
 **Type:** Settings Directory
+
+Settings for the built-in authorities and for certificate revocation lists (CRL).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="builtin-trust-store" typ="alt { all-none: enum (default | all | untrusted)

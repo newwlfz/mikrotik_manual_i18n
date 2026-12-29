@@ -14,7 +14,7 @@ By default, all ports are untrusted and receive the default QoS profile (Best-Ef
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
-<ArgTableRow arg="R" typ="running"></ArgTableRow>
+<ArgTableRow arg="R" typ="running">The interface is running.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">

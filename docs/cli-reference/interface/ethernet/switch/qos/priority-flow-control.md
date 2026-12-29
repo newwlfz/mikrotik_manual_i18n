@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/qos/priority-flow-control"
 sidebar_position: 4
 title: "priority-flow-control"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/priority-flow-control
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------
@@ -15,10 +15,10 @@ captured_at: '2026-12-23T17:12:36.472Z'
 [PFC](/docs/bridging-and-switching/quality-of-service#priority-based-flow-control-pfc) configuration is organized in profiles. Different switch ports can be assigned to different PFC profiles. The maximum number of hardware Tx managers depends on the switch chip model. The builtin profile named "**disabled**" cannot be changed.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="*" typ="default"></ArgTableRow>
-<ArgTableRow arg="X" typ="disabled"></ArgTableRow>
-<ArgTableRow arg="I" typ="inactive"></ArgTableRow>
-<ArgTableRow arg="H" typ="hw-offloaded"></ArgTableRow>
+<ArgTableRow arg="*" typ="default">Built-in default entry.</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">The entry is disabled.</ArgTableRow>
+<ArgTableRow arg="I" typ="inactive">The entry is inactive.</ArgTableRow>
+<ArgTableRow arg="H" typ="hw-offloaded">The entry is offloaded to the switch chip.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
@@ -36,5 +36,5 @@ captured_at: '2026-12-23T17:12:36.472Z'
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="hw-id" typ="num"></ArgTableRow>
+<ArgTableRow arg="hw-id" typ="num">ID of the entry in the switch chip.</ArgTableRow>
 </ArgTable>

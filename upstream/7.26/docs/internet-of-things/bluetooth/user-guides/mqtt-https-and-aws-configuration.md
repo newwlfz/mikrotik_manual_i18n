@@ -424,7 +424,7 @@ Every line that begins with a symbol `#` is instructional and it describes the p
     }"
 :log info "$message";
 :put ("[*] Total message size: $[:len $message] bytes")
-/tool fetch certificate=f79dda4ec5-certificate.pem.crt.txt_0 http-method=post output=user http-header-field="Content-Type:application/json" http-data=$message url="https://xxxxx.iot.us-east-2.amazonaws.com:8443/topics/my/test/topic"
+/tool fetch check-certificate=yes certificate=f79dda4ec5-certificate.pem.crt.txt_0 http-method=post output=user http-header-field="Content-Type:application/json" http-data=$message url="https://xxxxx.iot.us-east-2.amazonaws.com:8443/topics/my/test/topic"
 
 :put ("[*] Done")
 ```
@@ -432,7 +432,7 @@ Every line that begins with a symbol `#` is instructional and it describes the p
 1 script line should be taken into account:
 
 ```ros
-/tool fetch certificate=f79dda4ec5-certificate.pem.crt.txt_0 http-method=post output=user http-header-field="Content-Type:application/json" http-data=$message url="https://xxxxxx.iot.us-east-2.amazonaws.com:8443/topics/my/test/topic"
+/tool fetch check-certificate=yes certificate=f79dda4ec5-certificate.pem.crt.txt_0 http-method=post output=user http-header-field="Content-Type:application/json" http-data=$message url="https://xxxxxx.iot.us-east-2.amazonaws.com:8443/topics/my/test/topic"
 ```
 
 Change the certificate name and the URL accordingly to your specific case:

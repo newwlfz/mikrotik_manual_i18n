@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/ethernet/switch/egress-vlan-translation.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/egress-vlan-translation.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/egress-vlan-translation",
-  "md_sha256": "37991584e482482a0ce6bd274fb25cd45d691096cbef18ca926ee5ba1761e83b",
-  "html_sha256": "57f07ec8affc803048b288e0c009dcae71831e7d38e2ea665c7e03f0e30391c1",
+  "md_sha256": "bfa1551522cc19772633ed7a80bde300855f86bc90d136dc64759290b76f34f9",
+  "html_sha256": "b44263468f4754fefcadf8f320c2a606cfab7c0a0ef45baea0d3fd8cc90d27e3",
   "body": {
     "html": {
       "lists": 0,

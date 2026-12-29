@@ -3,7 +3,7 @@ sidebar_key: "internet-of-things/bluetooth/user-guides/https-post-and-azure-conf
 sidebar_position: 3
 title: "HTTPS post and Azure configuration"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/https-post-and-azure-configuration
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 ## Introduction
@@ -202,7 +202,7 @@ Every line that begins with a symbol `#` is instructional and it describes the p
     }"
 :log info "$message";
 :put ("[*] Total message size: $[:len $message] bytes")
-/tool fetch http-method=post output=user http-header-field="authorization:{sas_token}" http-data=$message url="https://{iot_hub_name}.azure-devices.net/devices/{device_id}/messages/events\?api-version=2020-03-13"
+/tool fetch check-certificate=yes http-method=post output=user http-header-field="authorization:{sas_token}" http-data=$message url="https://{iot_hub_name}.azure-devices.net/devices/{device_id}/messages/events\?api-version=2020-03-13"
 
 :put ("[*] Done")
 ```
@@ -210,7 +210,7 @@ Every line that begins with a symbol `#` is instructional and it describes the p
 1 script line should be taken into account:
 
 ```ros
-/tool fetch http-method=post output=user http-header-field="authorization:{sas_token}" http-data=$message url="https://{iot_hub_name}.azure-devices.net/devices/{device_id}/messages/events\?api-version=2020-03-13"
+/tool fetch check-certificate=yes http-method=post output=user http-header-field="authorization:{sas_token}" http-data=$message url="https://{iot_hub_name}.azure-devices.net/devices/{device_id}/messages/events\?api-version=2020-03-13"
 ```
 
 Change the `{sas_token}` in the HTTP header to the token that was generated in the SAS Token section.

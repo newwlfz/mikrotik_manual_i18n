@@ -4,8 +4,8 @@
   "local_path": "cli-reference/iot/lora/joineui.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/lora/joineui.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/iot/lora/joineui",
-  "md_sha256": "010b0e185ef00385ef9326f872f2e281917bce077ba6a9388c57d3d6a5c0d60e",
-  "html_sha256": "ec41705be618053f05848e739d65450d68790c13ffd0d89e230f7d0d7cc5472e",
+  "md_sha256": "15adb73425707e0e3b3046caa2fb2944e3133ba815cb2fc709cc98e5130aca91",
+  "html_sha256": "2b28363bb21bc718403a65dbda639949103afe6498a6069e8a9d50daff8a3384",
   "body": {
     "html": {
       "lists": 0,
@@ -14,12 +14,12 @@
       "details": 0,
       "tables": 1,
       "sup": 0,
-      "code": 0,
+      "code": 1,
       "wideTables": 0
     },
     "md": {
-      "lists": 0,
-      "listItems": 0,
+      "lists": 2,
+      "listItems": 2,
       "br": 0,
       "details": 0,
       "tables": 0,

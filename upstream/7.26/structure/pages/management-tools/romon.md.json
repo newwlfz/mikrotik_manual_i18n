@@ -4,8 +4,8 @@
   "local_path": "management-tools/romon.md",
   "source_url": "https://manual.mikrotik.com/docs/management-tools/romon.md",
   "html_url": "https://manual.mikrotik.com/docs/management-tools/romon",
-  "md_sha256": "58cbdbc79ac5fd192c7a1e546d9d1fb0fec856f9b2260e02bd452a6e282dbc56",
-  "html_sha256": "747d24eb85b5cf9581fe7a16439798ac7156e376f2736777cc34375341d27086",
+  "md_sha256": "bfd3d37bcf3e767ee5706e7909156f7cfe24db6a7bcc6a237c52e0eba0ef5d2c",
+  "html_sha256": "38d55ebb4432a7370ca0b94138eff865b9684c3590492509975add8829594eec",
   "body": {
     "html": {
       "lists": 1,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 32,
+      "code": 33,
       "wideTables": 0
     },
     "md": {

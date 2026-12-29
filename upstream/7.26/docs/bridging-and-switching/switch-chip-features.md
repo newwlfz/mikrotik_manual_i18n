@@ -150,7 +150,7 @@ Packets without a VLAN tag are handled as if they had a VLAN tag with the `defau
 The [`/interface/ethernet/switch/vlan`](./docs/cli-reference/interface/ethernet/switch/vlan/) menu describes the properties of the entries.
 
 :::warning
-Devices with **MT7621**, **MT7531**, **EN7523**, **RTL8367**, **88E6393X**, **88E6191X** and **88E6190** switch chips support [hardware-offloaded VLAN filtering](./docs/bridging-and-switching/#bridge-vlan-filtering). VLAN-related configuration in the `/interface/ethernet/switch` menu is not available on them.
+Devices with **MT7621**, **MT7531**, **EN7523**, **RTL8367**, **88E6393X**, **88E6191X**, **88E6190** and **QCA8386** switch chips support [hardware-offloaded VLAN filtering](./docs/bridging-and-switching/#bridge-vlan-filtering). VLAN-related configuration in the `/interface/ethernet/switch` menu is not available on them.
 :::
 
 #### VLAN forwarding
@@ -478,7 +478,7 @@ Allowing access to the CPU from a port gives that port access to the router or s
 :::
 
 :::warning
-Devices with **MT7621**, **MT7531**, **EN7523**, **RTL8367**, **88E6393X**, **88E6191X** and **88E6190** switch chips support [hardware-offloaded VLAN filtering](./docs/bridging-and-switching/#bridge-vlan-filtering). VLAN-related configuration in the `/interface/ethernet/switch` menu is not available on them.
+Devices with **MT7621**, **MT7531**, **EN7523**, **RTL8367**, **88E6393X**, **88E6191X**, **88E6190** and **QCA8386** switch chips support [hardware-offloaded VLAN filtering](./docs/bridging-and-switching/#bridge-vlan-filtering). VLAN-related configuration in the `/interface/ethernet/switch` menu is not available on them.
 :::
 
 :::warning

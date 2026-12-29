@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/user-manager/database"
 title: "database"
 source: https://manual.mikrotik.com/docs/cli-reference/user-manager/database
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------

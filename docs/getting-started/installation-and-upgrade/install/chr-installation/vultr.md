@@ -7,7 +7,7 @@ tags:
   - 'chr'
   - 'vultr'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/vultr
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 Vultr has more than [two dozen data center locations](https://www.vultr.com/features/datacenter-locations/)

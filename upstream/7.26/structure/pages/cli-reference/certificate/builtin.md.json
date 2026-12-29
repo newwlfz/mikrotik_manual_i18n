@@ -4,8 +4,8 @@
   "local_path": "cli-reference/certificate/builtin.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/certificate/builtin.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/certificate/builtin",
-  "md_sha256": "d4f1325cc9ff2c645aee4e62c439a99da4d963a00cc041e3e651152e91adb122",
-  "html_sha256": "63eb4369884e6e382a90eeadcf2852e97958d864e48fb2d6b59274a69419fab0",
+  "md_sha256": "185ce5feec3a8c57499a5c7e8ceaf8326aedd8b4a3f67dfb60e685367553cf01",
+  "html_sha256": "173023bd648560ed46fda1cd1bd283bce8b5eaa7b52af8e227f5187d96e099c3",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 2,
       "sup": 0,
-      "code": 0,
+      "code": 1,
       "wideTables": 0
     },
     "md": {

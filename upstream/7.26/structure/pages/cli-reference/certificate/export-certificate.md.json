@@ -4,8 +4,8 @@
   "local_path": "cli-reference/certificate/export-certificate.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/certificate/export-certificate.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/certificate/export-certificate",
-  "md_sha256": "954a85517032e141a9f2b46c65a40b84da94e961d30c7a01587ccd830a735b7f",
-  "html_sha256": "5f2684bf1f937840b552576364892ee1f215b486d02b6cef54c0f4495d76931a",
+  "md_sha256": "00804b110e3b0c960c9d516f0794ccd18484788af64a7f9fbc589cfdd1dbb62e",
+  "html_sha256": "b683c069bcd2802025e577c9c952d4861631ce7cbfccefd8f861aecbf73e36c5",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 1,
       "sup": 0,
-      "code": 0,
+      "code": 1,
       "wideTables": 0
     },
     "md": {

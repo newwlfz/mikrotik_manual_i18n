@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/ethernet/switch/dscp-qos-map.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/dscp-qos-map.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/dscp-qos-map",
-  "md_sha256": "2b7f36ce43958e79e76fc3df768150ab8d8b0af5d0e597278f955b34dfbc9a36",
-  "html_sha256": "7d234d911bf091571ef73c11ab0d72f7878626e4b516d5e4d37d8c7e79ee8669",
+  "md_sha256": "eed3394ea7edd66926d7a255005b6d39056f956c9314a94d9aeb1bac9fdb8b19",
+  "html_sha256": "30cc8522ca389dd97b67261320d3c2e8201d8a5ab8b4a2e26a6f9911b3421aa1",
   "body": {
     "html": {
       "lists": 0,

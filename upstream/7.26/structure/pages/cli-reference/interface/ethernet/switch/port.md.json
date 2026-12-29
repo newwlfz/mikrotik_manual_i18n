@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/ethernet/switch/port.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/port.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/port",
-  "md_sha256": "e67d5743fc89fb6918f74fc3a506f4153d484fbb356d74653fc54414a9e44edf",
-  "html_sha256": "a413ba614329bab3ce8b9824f87722a3c625459d19c177b5e049f71b389d32d9",
+  "md_sha256": "7925a5339631c9a0f9fd7b659ea607abeebec4e4acc2808d494889a2ae628841",
+  "html_sha256": "ba9d49bba80b57e9a2810e71e6e6ea0bcefffad999e1f8208c92643b55bf9dcd",
   "body": {
     "html": {
       "lists": 0,
@@ -28,8 +28,8 @@
       "wideTables": 0
     },
     "local": {
-      "lists": 7,
-      "listItems": 7,
+      "lists": 14,
+      "listItems": 14,
       "br": 0,
       "details": 0,
       "tables": 0,

@@ -8,7 +8,7 @@ tags:
   - 'precision-time-protocol'
   - 'ieee-1588'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/precision-time-protocol
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 The Precision Time Protocol (PTP, IEEE 1588-2008, also known as PTPv2) synchronizes clocks across a local network, which matters in telecommunications, broadcast, audio production and industrial automation. MikroTik's implementation features:
@@ -185,6 +185,8 @@ A static role keeps the master/slave hierarchy fixed. Use it where the clock hie
 | `master` | The port is always master. It sends Announce, Sync and Follow_Up messages and answers Delay_Req, and stays master even when it receives Announce messages from a better clock. BMCA is not used on that port. |
 | `slave` | The port is always slave. It synchronizes to the master on the link, sends Delay_Req and sends no Announce messages, even when its own clock is better than the master's. |
 
+Static roles work with every profile. With `802.1as`, static roles require RouterOS 7.27 or newer. With `802.1as` (P2P delay), both ends of the link exchange Pdelay messages instead of Delay_Req and Delay_Resp, whichever role the port has.
+
 To synchronize RouterOS as a slave to a grandmaster that does not run BMCA, on ether1:
 
 ```ros
@@ -318,6 +320,18 @@ Port states:
 | `disabled` | The port has no link. |
 
 A disabled port, or a port of an inactive instance, is not listed in `/system/ptp/status/print`.
+
+The `as-capable` column shows `yes` when this port and the clock at the other end of the link can run IEEE 802.1AS with each other, and a port carries time only while it is `yes`. The `neigh-freq-drift` column shows the measured frequency difference of the clock at the other end of the link against this clock, in ppb.
+
+With `802.1as`, on the middle clock of a chain:
+
+```text
+0  interface=sfp28-1 state="slave" delay=0 ns port-nr=1 as-capable=yes
+   neigh-freq-drift=9326 ppb
+
+1  interface=sfp28-2 state="master" delay=1 ns port-nr=2 as-capable=yes
+   neigh-freq-drift=4499 ppb
+```
 
 Then monitor the profile instance (by number or name) with [`/system/ptp/monitor`](/docs/cli-reference/system/ptp/monitor):
 

@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/ethernet/monitor.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/monitor.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/monitor",
-  "md_sha256": "c23251dd399172b359eecf0c913aaa7f9bef82e218f9d5281d142dc9a9401e33",
-  "html_sha256": "57fa6aad589b686d6e46af5912a2d5451825da712230af96cceab813c65d69e8",
+  "md_sha256": "412678b0ebd2271509e269b247a77d69121d8f043ee462544b400e27f344a05c",
+  "html_sha256": "600f92e9043c1ae78d7098c0194c6866ab7bc2c4e4502affd1368af380c56a44",
   "body": {
     "html": {
       "lists": 0,
@@ -28,8 +28,8 @@
       "wideTables": 0
     },
     "local": {
-      "lists": 0,
-      "listItems": 0,
+      "lists": 9,
+      "listItems": 9,
       "br": 0,
       "details": 0,
       "tables": 0,

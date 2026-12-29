@@ -4,8 +4,8 @@
   "local_path": "system-information-and-utilities/services.md",
   "source_url": "https://manual.mikrotik.com/docs/system-information-and-utilities/services.md",
   "html_url": "https://manual.mikrotik.com/docs/system-information-and-utilities/services",
-  "md_sha256": "fa8fa0f41921769ee4648eaa501b849457b879c32c819d21fb474a8dc433ec68",
-  "html_sha256": "d391351442d1c32683a0635d2538ac111b1f0b77a1cfd958c6371b2f5dccd87a",
+  "md_sha256": "0762d414382b86255f3e6b2432643ad14f0cc4c7b7c9a05121053fe9c7b0c9ae",
+  "html_sha256": "5c98590f5adaf97e578a4aa2abf6a98d7cf377ac3f5215d551c4b4e0a18608ea",
   "body": {
     "html": {
       "lists": 2,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 4,
       "sup": 0,
-      "code": 41,
+      "code": 43,
       "wideTables": 0
     },
     "md": {
@@ -59,7 +59,7 @@
     },
     {
       "index": 2,
-      "rows": 25,
+      "rows": 26,
       "cols": 2,
       "official_wide": false,
       "md_wide": false,
@@ -67,7 +67,7 @@
     },
     {
       "index": 3,
-      "rows": 13,
+      "rows": 14,
       "cols": 2,
       "official_wide": false,
       "md_wide": false,

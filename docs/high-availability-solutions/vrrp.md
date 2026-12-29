@@ -7,7 +7,7 @@ tags:
   - 'vrrp'
   - 'routing-redundancy'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 VRRP (Virtual Router Redundancy Protocol) gives a LAN a redundant default gateway. Two or more
@@ -103,9 +103,29 @@ Only the `interface` argument is required. The other settings take their default
 `priority=100`, `interval=1s` and `authentication=none`. Name the interface explicitly, because
 RouterOS does not reuse automatically assigned names after an interface is deleted.
 
-The real address on the parent interface is required; without it, the VRRP interface stays invalid
-with the status comment `No IPv4 address!`. The virtual address needs a `/32` netmask when it belongs
-to the same subnet as an address on another interface of the router.
+The real address on the parent interface is required. Without it, the VRRP interface stays invalid
+with the status comment `No IPv4 address!`.
+
+The virtual address needs a `/32` netmask when it belongs to the same subnet as an address on
+another interface of the router. RouterOS adds a connected route for every active address in
+`/ip/address`, including the address on the VRRP interface. On the master, a virtual address with
+the subnet netmask, for example `/24`, adds a second connected route to the same subnet next to the
+route created by the real address on the parent interface:
+
+```ros
+[admin@R1] > /ip/route/print where dst-address=192.168.1.0/24
+Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT; + - ECMP
+Columns: DST-ADDRESS, GATEWAY, ROUTING-TABLE, DISTANCE
+#      DST-ADDRESS    GATEWAY  ROUTING-TABLE  DISTANCE
+0 DAc+ 192.168.1.0/24 ether5   main                  0
+1 DAc+ 192.168.1.0/24 vrrp1    main                  0
+```
+
+Both routes have distance 0, so RouterOS marks them as equal-cost (`+`) and distributes locally
+generated traffic, such as pings or DNS queries, between the two interfaces. The source address then
+alternates between the virtual address and the real address. With a `/32` netmask, the virtual
+address adds only a route to that individual address, and the subnet keeps a single connected route
+through the parent interface. The virtual address stays reachable as a local address on the master.
 
 :::note
 With strict reverse path filtering (`rp-filter=strict`), traffic sent to the virtual address can be
@@ -169,7 +189,7 @@ the routers, allow this port in the input chain on both of them.
 
 The log shows the synchronization state, for example on the master:
 
-```text
+```ros
 2026-11-13 14:52:10 vrrp,info vrrp1 now MASTER, master down timer
 2026-11-13 14:52:10 vrrp,info vrrp1 stop CTSYNC
 2026-11-13 14:52:10 vrrp,info vrrp1 starting CTSYNC MASTER

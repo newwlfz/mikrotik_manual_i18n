@@ -4,8 +4,8 @@
   "local_path": "cli-reference/certificate/add-scep.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/certificate/add-scep.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/certificate/add-scep",
-  "md_sha256": "ed2ccf5658cc18a96832ec1e807351ac38140d2286516fb3cd85cd54732e6758",
-  "html_sha256": "6b28720cd0bfbd4f32fd6b26bcec9a610a8918cc32d20b9f4b83228261c8794d",
+  "md_sha256": "ffab1f381bf4dc4134ec34eb175ca6939c5339cc46f89584aa6f6959058d61f7",
+  "html_sha256": "5fd05f3418f33ffaafc5ce9d6490b6112332c1eea572d0ecc379785312bbf67c",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 1,
       "sup": 0,
-      "code": 0,
+      "code": 1,
       "wideTables": 0
     },
     "md": {

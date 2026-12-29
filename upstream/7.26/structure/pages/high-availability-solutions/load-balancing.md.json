@@ -4,8 +4,8 @@
   "local_path": "high-availability-solutions/load-balancing.md",
   "source_url": "https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing.md",
   "html_url": "https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing",
-  "md_sha256": "7fc3d27300e1c6805c81ba78390c3e65c794f2655f12bcaa89f6289b16e59a2a",
-  "html_sha256": "3028fe4c5d8e9283eb7a269daae6a7afa7ed8a714fea02e5806e36c784a9bfe8",
+  "md_sha256": "5420a4d80697cdcf46145f7b091be64f6dde8926339c10a2781f8cfc370c2133",
+  "html_sha256": "845bb1b2751e9c46dd60928a765847ad250e6a27f4dc649d2b1db11b835a3f3a",
   "body": {
     "html": {
       "lists": 1,
@@ -57,7 +57,7 @@
     },
     {
       "index": 1,
-      "rows": 7,
+      "rows": 8,
       "cols": 2,
       "official_wide": false,
       "md_wide": false,

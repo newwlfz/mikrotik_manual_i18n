@@ -7,7 +7,7 @@ tags:
   - 'upgrade'
   - 'release-chains'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/upgrade
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 MikroTik devices are preinstalled with RouterOS, so installation is usually not needed, except in the case of installing RouterOS on a bare metal x86 PC or a virtual machine with CHR images. The upgrade procedure on already installed devices is straightforward.
@@ -85,6 +85,8 @@ waits 10 seconds for the server's answer:
 /system/scheduler/add name=auto-upgrade interval=7d \
     start-time=03:00:00 on-event=auto-upgrade
 ```
+
+The scheduler does not work when the [device mode](/docs/system-information-and-utilities/device-mode) is `home`, which is the factory setting of home routers.
 
 The script installs whatever the channel offers. With the `long-term` channel on a router that
 runs a newer stable release, it installs the older long-term release.

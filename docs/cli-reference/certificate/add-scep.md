@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/certificate/add-scep"
 sidebar_position: 3
 title: "add-scep"
 source: https://manual.mikrotik.com/docs/cli-reference/certificate/add-scep
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------
@@ -11,9 +11,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## certificate/add-scep 
 **Type:** Command
 
+Gets a certificate from a SCEP server. Without a valid `challenge-password`, the request waits on the server until the administrator grants it.
+
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string"></ArgTableRow>
-<ArgTableRow arg="ca-identity" typ="string"></ArgTableRow>
+<ArgTableRow arg="name" typ="string">Name of the certificate. Without it, the certificate has the name of the template.</ArgTableRow>
+<ArgTableRow arg="ca-identity" typ="string">Name of the authority to ask for, when the SCEP server has more than one.</ArgTableRow>
 <ArgTableRow arg="template" typ="enum">Template to enrol.</ArgTableRow>
 <ArgTableRow arg="scep-url" typ="string">URL of the SCEP server.</ArgTableRow>
 <ArgTableRow arg="challenge-password" typ="string">One-time password generated on the SCEP server.</ArgTableRow>

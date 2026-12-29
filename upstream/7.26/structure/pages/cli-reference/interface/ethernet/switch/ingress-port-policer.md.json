@@ -4,8 +4,8 @@
   "local_path": "cli-reference/interface/ethernet/switch/ingress-port-policer.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/ingress-port-policer.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/ingress-port-policer",
-  "md_sha256": "8e5dca248be89f63c04fe95ae324f53c87c9997cf2dd1845de7071023cda7fed",
-  "html_sha256": "b85e22238f49c21473553be824678ce7cf6b03774513dd3c174b2b3c5fe25750",
+  "md_sha256": "f576968ffcf2b0cffe813bb5c4d6399698719a9b6efccca905e15fd544d8aca0",
+  "html_sha256": "546224f9a7009ff527e3bb2c9bc1c4ddbc780cc3cc5fa95e56f8a9878b8821c8",
   "body": {
     "html": {
       "lists": 0,

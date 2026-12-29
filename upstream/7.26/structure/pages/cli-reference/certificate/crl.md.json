@@ -4,8 +4,8 @@
   "local_path": "cli-reference/certificate/crl.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/certificate/crl.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/certificate/crl",
-  "md_sha256": "d4314aa767c3ddb429baa682f6d1037d1a2980238aa44e6a8ce293c25e8f04cb",
-  "html_sha256": "df0e5141f5c522d118d7dd6b17442019ead88be41f172da5de4707122cf87ab0",
+  "md_sha256": "f2f21365439565a3ed948e310b37f59259a99f69df46ef835300a509d67e73be",
+  "html_sha256": "8fef737a18e6f506a9d00364810301621c79e8f3a852eeb358d4dece197d6b3b",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 3,
       "sup": 0,
-      "code": 0,
+      "code": 3,
       "wideTables": 0
     },
     "md": {

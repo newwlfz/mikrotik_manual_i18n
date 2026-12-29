@@ -4,8 +4,8 @@
   "local_path": "cli-reference/certificate/sign.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/certificate/sign.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/certificate/sign",
-  "md_sha256": "4cb904ffc59d8bf0bf5cabca103cf7f914735c4b203eb42d1add6ba6e7c48f8f",
-  "html_sha256": "5f3c8b39c8adc0e452357c8207f3ff316b22ec34e6c3273ad1f8245bff0ba85a",
+  "md_sha256": "ca9eab3a34d1ea740bcd5726da189ff65567e4978447f220245898c337244258",
+  "html_sha256": "2e13853f810f22c33805795b52511eb828325c4c44763f11b96d741a8d01c1a3",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 2,
       "sup": 0,
-      "code": 0,
+      "code": 1,
       "wideTables": 0
     },
     "md": {

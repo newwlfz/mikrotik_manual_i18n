@@ -85,7 +85,7 @@ The second egress mirroring analyzer port or trunk and mirroring format.
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="type" typ="enum"></ArgTableRow>
+<ArgTableRow arg="type" typ="enum">Model of the switch chip.</ArgTableRow>
 </ArgTable>
 
 ## interface/ethernet/switch 

@@ -99,7 +99,7 @@ The screenshot has **Automatic** selected, so the internet IP address, netmask, 
 
 ### VPN
 
-If you want to access your local network (and your router) from the internet, use a secure VPN tunnel. This option gives you a domain name to connect to, and enables [PPTP](./docs/virtual-private-networks/pptp/) and [L2TP/IPsec](./docs/virtual-private-networks/l2tp/) (the second one is recommended). The username is 'vpn' and you can specify your own password. All you need to do is enable it here, and then provide the address, username and password on your laptop or phone, and when connected to the VPN, you have a securely encrypted connection to your home network. It is also useful when travelling - you can browse the internet through a secure line, as if connecting from your home. This also helps to avoid geographical restrictions that are set up in some countries.
+If you want to access your local network (and your router) from the internet, use a VPN tunnel. This option gives you a domain name to connect to, and enables [PPTP](./docs/virtual-private-networks/pptp/) and [L2TP/IPsec](./docs/virtual-private-networks/l2tp/). Use L2TP/IPsec: PPTP is not secure. You can turn the PPTP server off with `/interface/pptp-server/server/set enabled=no`. The username is 'vpn' and you can specify your own password. All you need to do is enable it here, and then provide the address, username and password on your laptop or phone, and when connected with L2TP/IPsec, you have an encrypted connection to your home network. It is also useful when travelling - you can browse the internet through a secure line, as if connecting from your home. This also helps to avoid geographical restrictions that are set up in some countries.
 
 ### System
 

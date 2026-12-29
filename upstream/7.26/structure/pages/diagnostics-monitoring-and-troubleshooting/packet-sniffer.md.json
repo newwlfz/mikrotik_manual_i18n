@@ -4,8 +4,8 @@
   "local_path": "diagnostics-monitoring-and-troubleshooting/packet-sniffer.md",
   "source_url": "https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer.md",
   "html_url": "https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer",
-  "md_sha256": "86c353171b8ffc09916ec384a21f99cea4c918537663589efb6cf55a7b58bacd",
-  "html_sha256": "011f6c8533feeaf6ea7330209609e6699fe254dad5f9a32f269b66ec4b86b62e",
+  "md_sha256": "a1c8008fab78c6600dd986736e8afd199d894b47e90f495d6cc8d0abef863299",
+  "html_sha256": "0e494a3d9a603632af063e5e026c844b2f006063926d1d0de82bdcb7bc97ab1a",
   "body": {
     "html": {
       "lists": 3,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 75,
+      "code": 76,
       "wideTables": 0
     },
     "md": {

@@ -5,7 +5,7 @@ description: 'Getting Started: connect to a new MikroTik router, set up internet
 tags:
   - 'first-time-configuration'
 source: https://manual.mikrotik.com/docs/getting-started
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 These pages bring a new router into service and keep the base system maintained. If you have a new MikroTik router, start with [First Time Configuration](/docs/getting-started/first-time-configuration): it shows how to connect to the router and log in, then how to set up internet access.
@@ -21,6 +21,7 @@ These pages bring a new router into service and keep the base system maintained.
 | Find out how RouterOS is licensed on MikroTik hardware, CHR and x86 | [RouterOS Licensing](/docs/getting-started/routeros-licensing) | `/system/license` |
 | Check which features each architecture supports | [Software Specifications](/docs/getting-started/software-specifications) | |
 | Upgrade a router from RouterOS v6 to v7 | [Upgrading to v7](/docs/getting-started/upgrading-to-v7) | `/system/package/update` |
+| Find out why the internet is slow or down | [Internet is slow or down](/docs/diagnostics-monitoring-and-troubleshooting/internet-slow-or-down) | `/ping`, `/tool/torch` |
 | Create a diagnostic file for MikroTik support | [Supout.rif](/docs/getting-started/supout-rif) | `/system/sup-output` |
 
 <DocCardList />

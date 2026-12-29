@@ -6,7 +6,7 @@ description: 'This page provides scripting tips for MikroTik RouterOS, emphasizi
 tags:
   - 'scripting'
 source: https://manual.mikrotik.com/docs/developer-guides/scripting/scripting-tips-and-tricks
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 Let's start with the basics. When you work from the terminal, you are used to the following syntax for accessing parameters:
@@ -400,7 +400,7 @@ B - blackhole, U - unreachable, P - prohibit
 
 ## Get values from looped interactive commands like "monitor"
 
-A frequently asked question is how to fetch values returned by interactive commands such as `monitor` in a script. The first problem is that these commands run indefinitely until a user intervenes, which a script cannot do. Instead run them with the `once` parameter, which executes the command a single time and then stops. Another issue is retrieving the returned variables: there is no `as-value` and no `get`, but there is `do`. It allows you to access variables returned by the command. For example:
+A frequently asked question is how to fetch values returned by interactive commands such as `monitor` in a script. The first problem is that these commands run indefinitely until a user intervenes, which a script cannot do. Instead run them with the `once` parameter, which executes the command a single time and then stops. Another issue is retrieving the returned variables. `once as-value` returns them as an array, for example `([/interface/monitor-traffic ether1 once as-value]->"rx-bits-per-second")`. With `do`, you can access the variables directly:
 
 ```ros
 [admin@1p_DUT_wAP ac] /interface> monitor-traffic ether1 once do={:global myBps $"rx-bits-per-second" }

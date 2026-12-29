@@ -6,7 +6,7 @@ description: 'Device-mode restricts RouterOS features to protect the router from
 tags:
   - 'device-mode'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 The **device-mode** limits access to specific configuration options. It protects the router and the network from attackers who gain unauthorized access and use the device as a gateway to attack other networks.
@@ -181,7 +181,7 @@ See the [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall) 
 
 ## Available device-mode modes
 
-Four modes are available (`advanced` is the default); each disables a subset of features. No mode has all features enabled — some features must be enabled explicitly even in `advanced` mode. `rose` is similar to `advanced`, intended for RDS and similar devices with broad disk use and factory container support. The table lists what each feature controls. **traffic-gen**, **container**, **partitions** and **routerboard** are disabled in every mode unless enabled explicitly.
+Four modes are available, and the mode that a new device has depends on the model. Each mode disables a subset of features. No mode has all features enabled — some features must be enabled explicitly even in `advanced` mode. `rose` is similar to `advanced`, intended for RDS and similar devices with broad disk use and factory container support. The table lists what each feature controls. **traffic-gen**, **partitions** and **routerboard** are disabled in every mode unless enabled explicitly. **container** is enabled only in `rose`.
 
 | Feature / Property | Actions/unavailable menus | Home | Basic | Advanced | ROSE |
 | :-- | :-- | :-- | :-- | :-- | :-- |

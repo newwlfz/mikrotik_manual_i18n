@@ -7,7 +7,7 @@ tags:
   - 'iot'
   - 'packet-structure'
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 Bluetooth is a short-range wireless technology that allows broadcasting data over specific Bluetooth channels. A router with a Bluetooth Low Energy chip, such as the [KNOT](https://mikrotik.com/product/knot), uses it in three ways:

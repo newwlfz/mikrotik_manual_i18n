@@ -1,0 +1,8 @@
+{
+  "version": "7.24",
+  "sidebar": "data/manifests/docs-7.24-sidebar.json",
+  "declared_docs": [],
+  "declared_links": [
+    "/docs/cli-reference/compare-versions"
+  ]
+}

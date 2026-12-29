@@ -1,6 +1,6 @@
 {
   "version": "7.26",
-  "generation": "7.26\u001f804a5e1590eaf1c1",
+  "generation": "7.26\u001f9085021a124d0db1",
   "pagination": {
     "authentication-authorization-accounting/certificates": {
       "previous": "authentication-authorization-accounting/index",
@@ -5712,7 +5712,7 @@
     },
     "user-guides/routing-and-networking-protocols/unicast/bgp/faq": {
       "previous": "user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention/index",
-      "next": "user-guides/routing-and-networking-protocols/unicast/evpn/index"
+      "next": "user-guides/routing-and-networking-protocols/unicast/bgp/two-providers/index"
     },
     "user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection": {
       "previous": "user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/index",
@@ -5735,7 +5735,7 @@
       "next": "user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp/index"
     },
     "user-guides/routing-and-networking-protocols/unicast/evpn": {
-      "previous": "user-guides/routing-and-networking-protocols/unicast/bgp/faq/index",
+      "previous": "user-guides/routing-and-networking-protocols/unicast/bgp/two-providers/index",
       "next": "user-guides/routing-and-networking-protocols/unicast/is-is/index"
     },
     "user-guides/routing-and-networking-protocols/unicast/is-is": {
@@ -6041,6 +6041,10 @@
     "wireless": {
       "previous": "wired-connections/pwr-line/index",
       "next": "wireless/wifi/index"
+    },
+    "user-guides/routing-and-networking-protocols/unicast/bgp/two-providers": {
+      "previous": "user-guides/routing-and-networking-protocols/unicast/bgp/faq/index",
+      "next": "user-guides/routing-and-networking-protocols/unicast/evpn/index"
     }
   },
   "labels": {
@@ -7488,6 +7492,7 @@
     "user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection/index": "Nexthop selection",
     "user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention/index": "Route leak prevention",
     "user-guides/routing-and-networking-protocols/unicast/bgp/faq/index": "FAQ",
+    "user-guides/routing-and-networking-protocols/unicast/bgp/two-providers/index": "Connect to two providers with BGP",
     "user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf/index": "Understanding OSPF",
     "user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship/index": "Neighbor Relationship",
     "user-guides/routing-and-networking-protocols/unicast/ospf/routing-calculation/index": "Routing Table Calculation",
@@ -7556,8 +7561,8 @@
     "wireless/wifi/multi-link-operation/index": "Multi-Link Operation (MLO)"
   },
   "totals": {
-    "pages": 1511,
-    "fetched": 0,
+    "pages": 1513,
+    "fetched": 2,
     "cached": 1511,
     "stale": 0,
     "failed": 0,

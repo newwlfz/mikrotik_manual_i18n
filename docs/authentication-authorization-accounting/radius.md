@@ -8,7 +8,7 @@ tags:
   - 'authentication'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/radius
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 RADIUS (Remote Authentication Dial-In User Service) keeps user accounts on a central server. The RouterOS RADIUS client asks the server whether a user is allowed to connect, applies the settings that the server returns for the user (an address, a rate limit, a session time), and reports the session to the server for accounting. One server can manage the users of many routers.
@@ -227,7 +227,7 @@ The router uses the entries in the order of the list. This example adds a second
 
 ## Change or disconnect a session from the server
 
-The server can end a session with a Disconnect-Request and change a running session with a Change of Authorization (CoA) request (RFC 5176, earlier RFC 3576). The router ignores these requests until you allow them:
+The server can end a session with a Disconnect-Request and change a running session with a Change of Authorization (CoA) request (RFC 5176, earlier RFC 3576). Over UDP, the router ignores these requests until you open the port for them:
 
 ```ros
 /radius/incoming/set accept=yes
@@ -292,7 +292,7 @@ Received Disconnect-ACK Id 18 from 192.0.2.1:3799 to 192.0.2.10:34758 length 38
 
 Some vendors call the Disconnect-Request a Packet of Disconnect (PoD).
 
-With RadSec, the requests come inside the TLS connection to the server, not to `port` of `/radius/incoming`.
+With RadSec, the server sends these requests through the TLS connection that the router opened, and `port` of `/radius/incoming` is not used. The router accepts them also with `accept=no`, because `accept` only opens the UDP port.
 
 [User Manager](/docs/authentication-authorization-accounting/user-manager) sends these requests itself, for example when the plan of a connected user changes.
 
@@ -416,6 +416,7 @@ After the first request, `status` shows the state of the TLS connection:
 ```
 
 - With RadSec, the router connects to TCP port 2083. `authentication-port` and `accounting-port` are not used.
+- The server can change and disconnect sessions through this connection, also with `accept=no` in `/radius/incoming`.
 - `secret` is not used. RFC 6614 sets the shared secret of RadSec to `radsec`: configure this secret on a server that asks for one.
 
 When the server is [User Manager](/docs/authentication-authorization-accounting/user-manager) on another router, set the server certificate and mark the router entry as a RadSec client:

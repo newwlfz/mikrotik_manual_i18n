@@ -7,7 +7,7 @@ tags:
   - 'routing'
   - 'bgp'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 A BGP session in RouterOS is built from three menus:
@@ -82,6 +82,10 @@ What the parameters do:
 
 On a router with the default firewall, accept TCP port 179 from the peer, see
 [Allow routing protocols](/docs/firewall-and-quality-of-service/firewall/filter#allow-routing-protocols).
+
+:::warning
+Do not add a second provider with this configuration alone. A router with eBGP sessions to two providers passes the routes of one provider to the other, and can then carry traffic between them. [Connect to two providers with BGP](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/two-providers) shows a configuration with the necessary filters.
+:::
 
 ### Check the session
 

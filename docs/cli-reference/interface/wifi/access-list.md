@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/access-list"
 sidebar_position: 2
 title: "access-list"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/access-list
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------
@@ -48,5 +48,5 @@ Whether the client may connect.
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="last-logged-in" typ="date" unset="1"></ArgTableRow>
 <ArgTableRow arg="last-logged-out" typ="date" unset="1"></ArgTableRow>
-<ArgTableRow arg="match-count" typ="num" unset="1"></ArgTableRow>
+<ArgTableRow arg="match-count" typ="num" unset="1">Number of times the rule matched a client.</ArgTableRow>
 </ArgTable>

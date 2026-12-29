@@ -4,8 +4,8 @@
   "local_path": "system-information-and-utilities/fetch.md",
   "source_url": "https://manual.mikrotik.com/docs/system-information-and-utilities/fetch.md",
   "html_url": "https://manual.mikrotik.com/docs/system-information-and-utilities/fetch",
-  "md_sha256": "555b23fd0d3de89f12c8feec63ec8c509b9cbeea308851d162f0e46a4e9ec7b6",
-  "html_sha256": "f34c33a527259b2ca517418ad8296a57d0438c0aca585c77b752fa57ee3eb85a",
+  "md_sha256": "9b867d1c097b63980f9e1346796bcb8438b8463570a211351e6188b6639589f8",
+  "html_sha256": "801ea89563b0f18a80e3e4a9474a741af51e33495932f6869d6624e1ca9b15bb",
   "body": {
     "html": {
       "lists": 2,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 98,
+      "code": 99,
       "wideTables": 0
     },
     "md": {

@@ -4,22 +4,22 @@
   "local_path": "authentication-authorization-accounting/radius.md",
   "source_url": "https://manual.mikrotik.com/docs/authentication-authorization-accounting/radius.md",
   "html_url": "https://manual.mikrotik.com/docs/authentication-authorization-accounting/radius",
-  "md_sha256": "efaf5d84370609cca59f492b3f3f28a357c68976da1164f53a48c72db781d474",
-  "html_sha256": "9a78621446b8021cc2a2ea197db96682eedf2d8c5b6003ce5625064a714439c8",
+  "md_sha256": "810cacf1b856faf4189816b41f93279181b0aa09aeedbfac0ec707b10183bbb5",
+  "html_sha256": "c501f71c2cff7a0900829d0779405bcc9d29656c2566ebadf1d7b78f025ea692",
   "body": {
     "html": {
       "lists": 18,
-      "listItems": 145,
+      "listItems": 146,
       "br": 0,
       "details": 0,
       "tables": 3,
       "sup": 0,
-      "code": 179,
+      "code": 183,
       "wideTables": 0
     },
     "md": {
-      "lists": 145,
-      "listItems": 145,
+      "lists": 146,
+      "listItems": 146,
       "br": 0,
       "details": 0,
       "tables": 3,
@@ -37,7 +37,12 @@
       "code": 0,
       "wideTables": 0
     },
-    "flags": {}
+    "flags": {
+      "listItems": [
+        146,
+        145
+      ]
+    }
   },
   "kind": "page",
   "tables": [

@@ -7,7 +7,7 @@ tags:
   - 'firewall-mangle'
   - 'bonding'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 Load balancing spreads traffic over two or more links. A router with two internet links can use both at the same time, and keep working when one of them fails.
@@ -31,6 +31,7 @@ There are two kinds of balancing:
 | You want to | See |
 | :-- | :-- |
 | Use the second internet link only when the first fails | [Failover (WAN Backup)](/docs/high-availability-solutions/load-balancing/failover-wan-backup) |
+| Connect your own IP prefix to two providers | [Connect to two providers with BGP](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/two-providers) |
 | Use two internet links at the same time | [Per connection classifier](/docs/high-availability-solutions/load-balancing/per-connection-classifier) |
 | Join several links between two of your own devices | [Bonding](/docs/high-availability-solutions/bonding) |
 | Check how a recursive route picks its next hop | [Routing decision](/docs/user-guides/routing-and-networking-protocols/routing-decision) |

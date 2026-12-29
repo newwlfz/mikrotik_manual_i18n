@@ -4,8 +4,8 @@
   "local_path": "developer-guides/scripting/scripting-examples.md",
   "source_url": "https://manual.mikrotik.com/docs/developer-guides/scripting/scripting-examples.md",
   "html_url": "https://manual.mikrotik.com/docs/developer-guides/scripting/scripting-examples",
-  "md_sha256": "d49929e98f0a540364f5cac127632d17eb7ae7737f28806bd7ce095ae1c5611b",
-  "html_sha256": "1fde9ad290eba71e8b2b98f43a6e93ef8a789878846d7f2ebff696259fc42160",
+  "md_sha256": "c0a56e524c361a4db2d7ae6cc89df727adf154cf87e3c9e891adacdb3bdea194",
+  "html_sha256": "8f250ed07b6a0c9f2d7c8bc2231a2a3b0505415b4d1d89e1613ee10c96e1ec02",
   "body": {
     "html": {
       "lists": 0,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 14,
+      "code": 19,
       "wideTables": 0
     },
     "md": {

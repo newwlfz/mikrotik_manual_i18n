@@ -4,8 +4,8 @@
   "local_path": "getting-started/first-time-configuration.md",
   "source_url": "https://manual.mikrotik.com/docs/getting-started/first-time-configuration.md",
   "html_url": "https://manual.mikrotik.com/docs/getting-started/first-time-configuration",
-  "md_sha256": "d8e4aebf2bb651c900c36fc56fd9b3269b8a454e2126f993c72584290d9d4323",
-  "html_sha256": "7dd63a1f8a58d9f2ac1ad648c468ed72dd5135a6e4089adb29182c960418cc3c",
+  "md_sha256": "434e9c8114e883a317c39d90a62bb15ee4598acc6c8f97564c58bb381b262ec4",
+  "html_sha256": "bf5a70c2a9db2c4789363dedc9e5c99def2970c0b37af093a874a6a47bbc9b85",
   "body": {
     "html": {
       "lists": 21,
@@ -14,7 +14,7 @@
       "details": 0,
       "tables": 0,
       "sup": 0,
-      "code": 93,
+      "code": 106,
       "wideTables": 0
     },
     "md": {

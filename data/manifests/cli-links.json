@@ -3606,6 +3606,10 @@
         "command": "/ip/ipsec/key/psk"
       },
       {
+        "href": "/docs/cli-reference/system/keymat-provider/",
+        "command": "/system/keymat-provider"
+      },
+      {
         "href": "/docs/cli-reference/ip/ipsec/proposal/",
         "command": "/ip/ipsec/proposal"
       },

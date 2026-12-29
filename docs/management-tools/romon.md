@@ -8,7 +8,7 @@ tags:
   - 'mac-layer'
   - 'management'
 source: https://manual.mikrotik.com/docs/management-tools/romon
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 RoMON (Router Management Overlay Network) builds an independent MAC-layer peer discovery and data forwarding network between routers. RoMON packets use EtherType 0x88bf and destination multicast MAC 01:80:c2:00:88:bf and are handled independently of L2 or L3 configuration: a router stays reachable through RoMON even when its IP configuration, routing or firewall is broken. That makes RoMON a recovery path into misconfigured routers, one overlay hop at a time.
@@ -16,6 +16,8 @@ RoMON (Router Management Overlay Network) builds an independent MAC-layer peer d
 Each router on the RoMON network has a RoMON ID, either selected automatically from a port MAC address or configured with `id`.
 
 The RoMON protocol does not encrypt messages. Encryption comes from the application running on top of it, for example SSH or a secure WinBox connection.
+
+RoMON is not available when the [device mode](/docs/system-information-and-utilities/device-mode) is `home`.
 
 :::info
 RoMON packets can be forwarded through network switches or bridges, unless there are specific restrictions on multicast traffic. When using a MikroTik bridge with hardware offloading, these packets are treated like regular multicast packets and are flooded across the network.

@@ -3,13 +3,15 @@ sidebar_key: "cli-reference/certificate/export-certificate"
 sidebar_position: 10
 title: "export-certificate"
 source: https://manual.mikrotik.com/docs/cli-reference/certificate/export-certificate
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 -----------
 
 ## certificate/export-certificate 
 **Type:** Command
+
+Exports a certificate, and its private key if `export-passphrase` is set, to files on the router.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="export-passphrase" typ="string">Passphrase that encrypts the exported private key. Without it, only the certificate is exported.</ArgTableRow>

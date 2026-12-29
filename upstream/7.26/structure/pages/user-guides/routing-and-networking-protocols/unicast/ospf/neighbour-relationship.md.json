@@ -4,8 +4,8 @@
   "local_path": "user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship.md",
   "source_url": "https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship.md",
   "html_url": "https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship",
-  "md_sha256": "bc3402c32d6dc18287cda2a05d3cc4a342cbc13ebae62bdef6a2661aea0aae7c",
-  "html_sha256": "69d61751b5c2ffc5e9a72a4d90de794f99b70101dea8d8f436d87c9c9f56c616",
+  "md_sha256": "dd107cda14096d88a7093ca6bb596d453a8138aa6e8dffb22da058925a9c54ab",
+  "html_sha256": "64d518d9e660a8a94fef91428f1cedea50f706ac8b3d7a5811f6375faf76f1d4",
   "body": {
     "html": {
       "lists": 5,

@@ -8,7 +8,7 @@ tags:
   - 'webfig'
   - 'customization'
 source: https://manual.mikrotik.com/docs/management-tools/branding
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 RouterOS allows slight system customization with the help of a branding package (modify default configuration, LCD logo, WebFig homepage, etc.).

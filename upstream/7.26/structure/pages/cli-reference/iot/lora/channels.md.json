@@ -4,8 +4,8 @@
   "local_path": "cli-reference/iot/lora/channels.md",
   "source_url": "https://manual.mikrotik.com/docs/cli-reference/iot/lora/channels.md",
   "html_url": "https://manual.mikrotik.com/docs/cli-reference/iot/lora/channels",
-  "md_sha256": "0b5b02f3a8ef01bd8eaecf0ec832f9917badf3f2234ea7cfc1934c545b5cf363",
-  "html_sha256": "745e4854c86edf23de12185b04f05a241bd38d356c250380d82a754e3acde92e",
+  "md_sha256": "b35e1b6c3c99de05db3946d4bd004b77c8132ee9051c859a0aeb422444e85870",
+  "html_sha256": "56af55950e5295129a8609c0dd4edacaeace02d262aae7d284cf0bc3e3ea0f3e",
   "body": {
     "html": {
       "lists": 0,
@@ -14,12 +14,12 @@
       "details": 0,
       "tables": 3,
       "sup": 0,
-      "code": 0,
+      "code": 1,
       "wideTables": 0
     },
     "md": {
-      "lists": 0,
-      "listItems": 0,
+      "lists": 3,
+      "listItems": 3,
       "br": 0,
       "details": 0,
       "tables": 0,
