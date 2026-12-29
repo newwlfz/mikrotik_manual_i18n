@@ -223,6 +223,11 @@ const WHITELIST = [
     reason:
       'the hub no longer ships the one-shot provenance backfill script, so its footer check no longer names it; the template and the locale repositories still carry the script and keep the pointer',
   },
+  {
+    path: 'tools/ci/release-gate.mjs',
+    reason:
+      'hub wrapper that delegates to templates/locale-repo/tools/ci/release-gate.mjs (single source of logic) while pinning the default --repo to the hub root; the template copy remains the source of truth used by locale repos',
+  },
 ];
 
 const matches = (rel, entry) =>
