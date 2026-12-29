@@ -3,17 +3,17 @@
  "section": "docs",
  "version": "7.26",
  "route_version": "7.26",
- "generated_at": "2026-12-29T08:34:11.736Z",
+ "generated_at": "2026-12-29T09:59:57.775Z",
  "source": "https://manual.mikrotik.com/llms.txt",
- "corpus_etag": "W/\"6b32202d-1fe9116\"",
+ "corpus_etag": "W/\"6b3371bf-1fe9116\"",
  "docs_dir": "docs",
  "upstream_dir": "upstream/7.26",
  "totals": {
   "official": 1513,
   "local": 0,
   "pages": 1513,
-  "written": 127,
-  "unchanged": 1386,
+  "written": 0,
+  "unchanged": 1513,
   "failed": 0,
   "skipped": 0,
   "deleted": 0
@@ -24950,7 +24950,7 @@
   {
    "route": "diagnostics-monitoring-and-troubleshooting/internet-slow-or-down",
    "origin": "official",
-   "mapping": "route-new",
+   "mapping": "route-heuristic",
    "local_path": "diagnostics-monitoring-and-troubleshooting/internet-slow-or-down.md",
    "source_url": "https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/internet-slow-or-down.md",
    "sha256": "12fcf1994a624f021e638b5871427082f29dad9197d346ab846757bcb74168fb",
@@ -24959,10 +24959,16 @@
    "official_summary": "Find out why the internet is slow or down on a MikroTik router: check the link, the address, the default route, DNS and the firewall in order, then find a full link, a busy router, Wi-Fi or cable problems.",
    "frontmatter": {
     "official": {
+     "description": "Find out why the internet is slow or down on a MikroTik router: check the link, the address, the default route, DNS and the firewall in order, then find a full link, a busy router, Wi-Fi or cable problems.",
      "title": "Internet is slow or down"
     },
     "mirror": {
      "source": "https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/internet-slow-or-down",
+     "tags": [
+      "troubleshooting",
+      "internet",
+      "slow internet"
+     ],
      "sidebar_key": "diagnostics-monitoring-and-troubleshooting/internet-slow-or-down"
     }
    }
@@ -31525,7 +31531,7 @@
   {
    "route": "user-guides/routing-and-networking-protocols/unicast/bgp/two-providers",
    "origin": "official",
-   "mapping": "route-new",
+   "mapping": "route-heuristic",
    "local_path": "user-guides/routing-and-networking-protocols/unicast/bgp/two-providers.md",
    "source_url": "https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/two-providers.md",
    "sha256": "ac636f59ad98ff0fdf484d53b6ee442c4124e7dd7d689b13a5ec06ea3e380591",
@@ -31534,10 +31540,16 @@
    "official_summary": "Connect a network with its own AS number and IPv4 prefix to two internet providers with BGP: filters that keep the router from passing traffic between the providers, a main and a backup link, and what happens when a...",
    "frontmatter": {
     "official": {
+     "description": "Connect a network with its own AS number and IPv4 prefix to two internet providers with BGP: filters that keep the router from passing traffic between the providers, a main and a backup link, and what happens when a link fails.",
      "title": "Connect to two providers with BGP"
     },
     "mirror": {
      "source": "https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/two-providers",
+     "tags": [
+      "bgp",
+      "failover",
+      "multihoming"
+     ],
      "sidebar_key": "user-guides/routing-and-networking-protocols/unicast/bgp/two-providers",
      "sidebar_position": 6
     }

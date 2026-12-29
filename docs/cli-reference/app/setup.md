@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/app/setup"
 sidebar_position: 7
 title: "setup"
 source: https://manual.mikrotik.com/docs/cli-reference/app/setup
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

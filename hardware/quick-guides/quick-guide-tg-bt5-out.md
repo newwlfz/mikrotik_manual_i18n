@@ -2,7 +2,7 @@
 title: "Quick Guide - TG-BT5-OUT"
 slug: /quick-guide-tg-bt5-out
 source: https://manual.mikrotik.com/hardware/quick-guide-tg-bt5-out
-captured_at: '2026-12-29T08:34:12.101Z'
+captured_at: '2026-12-29T09:59:58.201Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-tg-bt5-out-fe777918e8ae00772341129933ee2252.pdf" target="_blank" rel="noopener">PDF file</a>.

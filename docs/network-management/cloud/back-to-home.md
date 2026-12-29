@@ -8,7 +8,7 @@ tags:
   - 'back-to-home'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/network-management/cloud/back-to-home
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 :::info

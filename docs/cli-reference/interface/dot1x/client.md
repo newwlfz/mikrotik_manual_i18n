@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/dot1x/client"
 sidebar_position: 1
 title: "client"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/dot1x/client
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

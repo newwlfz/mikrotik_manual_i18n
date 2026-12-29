@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/script/environment"
 sidebar_position: 1
 title: "environment"
 source: https://manual.mikrotik.com/docs/cli-reference/system/script/environment
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

@@ -8,7 +8,7 @@ tags:
   - 'port-mirroring'
   - 'vlan'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/switch-chip-features
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 MikroTik devices use several types of switch chips, and each type has a different set of features. This page covers the switch chips of devices without a Marvell Prestera switch.

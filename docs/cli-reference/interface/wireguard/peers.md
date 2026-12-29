@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/wireguard/peers"
 title: "peers"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireguard/peers
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

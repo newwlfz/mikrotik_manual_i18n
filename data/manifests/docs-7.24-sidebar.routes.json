@@ -1730,6 +1730,11 @@
     "id": "cli-reference/interface/l2tp-server/server/index"
   },
   {
+    "href": "/docs/7.24/cli-reference/interface/list/member/",
+    "label": "member",
+    "id": "cli-reference/interface/list/member/index"
+  },
+  {
     "href": "/docs/7.24/cli-reference/interface/lte/apn/",
     "label": "apn",
     "id": "cli-reference/interface/lte/apn/index"
@@ -1773,11 +1778,6 @@
     "href": "/docs/7.24/cli-reference/interface/lte/show-capabilities/",
     "label": "show-capabilities",
     "id": "cli-reference/interface/lte/show-capabilities/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/interface/list/member/",
-    "label": "member",
-    "id": "cli-reference/interface/list/member/index"
   },
   {
     "href": "/docs/7.24/cli-reference/interface/lte/esim/activate/",
@@ -3540,21 +3540,6 @@
     "id": "cli-reference/ipv6/dhcp-client/index"
   },
   {
-    "href": "/docs/7.24/cli-reference/ipv6/dhcp-client/option/",
-    "label": "option",
-    "id": "cli-reference/ipv6/dhcp-client/option/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/ipv6/dhcp-client/release/",
-    "label": "release",
-    "id": "cli-reference/ipv6/dhcp-client/release/index"
-  },
-  {
-    "href": "/docs/7.24/cli-reference/ipv6/dhcp-client/renew/",
-    "label": "renew",
-    "id": "cli-reference/ipv6/dhcp-client/renew/index"
-  },
-  {
     "href": "/docs/7.24/cli-reference/ipv6/dhcp-relay/",
     "label": "dhcp-relay",
     "id": "cli-reference/ipv6/dhcp-relay/index"
@@ -3588,6 +3573,21 @@
     "href": "/docs/7.24/cli-reference/ipv6/settings/",
     "label": "settings",
     "id": "cli-reference/ipv6/settings/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/ipv6/dhcp-client/option/",
+    "label": "option",
+    "id": "cli-reference/ipv6/dhcp-client/option/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/ipv6/dhcp-client/release/",
+    "label": "release",
+    "id": "cli-reference/ipv6/dhcp-client/release/index"
+  },
+  {
+    "href": "/docs/7.24/cli-reference/ipv6/dhcp-client/renew/",
+    "label": "renew",
+    "id": "cli-reference/ipv6/dhcp-client/renew/index"
   },
   {
     "href": "/docs/7.24/cli-reference/ipv6/dhcp-relay/monitor/",
@@ -5750,6 +5750,36 @@
     "id": "firewall-and-quality-of-service/firewall/index"
   },
   {
+    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/address-lists/",
+    "label": "Address-lists",
+    "id": "firewall-and-quality-of-service/firewall/address-lists/index"
+  },
+  {
+    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions/",
+    "label": "Common Firewall Matchers and Actions",
+    "id": "firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions/index"
+  },
+  {
+    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/filter/",
+    "label": "Filter",
+    "id": "firewall-and-quality-of-service/firewall/filter/index"
+  },
+  {
+    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/layer7/",
+    "label": "Layer7",
+    "id": "firewall-and-quality-of-service/firewall/layer7/index"
+  },
+  {
+    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/mangle/",
+    "label": "Mangle",
+    "id": "firewall-and-quality-of-service/firewall/mangle/index"
+  },
+  {
+    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/nat/",
+    "label": "NAT",
+    "id": "firewall-and-quality-of-service/firewall/nat/index"
+  },
+  {
     "href": "/docs/7.24/firewall-and-quality-of-service/packet-flow-in-routeros/",
     "label": "Packet Flow in RouterOS",
     "id": "firewall-and-quality-of-service/packet-flow-in-routeros/index"
@@ -5783,36 +5813,6 @@
     "href": "/docs/7.24/firewall-and-quality-of-service/user-guides/",
     "label": "User Guides",
     "id": "firewall-and-quality-of-service/user-guides/index"
-  },
-  {
-    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/address-lists/",
-    "label": "Address-lists",
-    "id": "firewall-and-quality-of-service/firewall/address-lists/index"
-  },
-  {
-    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions/",
-    "label": "Common Firewall Matchers and Actions",
-    "id": "firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions/index"
-  },
-  {
-    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/filter/",
-    "label": "Filter",
-    "id": "firewall-and-quality-of-service/firewall/filter/index"
-  },
-  {
-    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/layer7/",
-    "label": "Layer7",
-    "id": "firewall-and-quality-of-service/firewall/layer7/index"
-  },
-  {
-    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/mangle/",
-    "label": "Mangle",
-    "id": "firewall-and-quality-of-service/firewall/mangle/index"
-  },
-  {
-    "href": "/docs/7.24/firewall-and-quality-of-service/firewall/nat/",
-    "label": "NAT",
-    "id": "firewall-and-quality-of-service/firewall/nat/index"
   },
   {
     "href": "/docs/7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket/",

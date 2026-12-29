@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/dude/notification"
 sidebar_position: 6
 title: "notification"
 source: https://manual.mikrotik.com/docs/cli-reference/dude/notification
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

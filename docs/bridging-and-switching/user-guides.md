@@ -7,7 +7,7 @@ tags:
   - 'switching'
   - 'vlan'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 These case studies show common RouterOS bridging and switching designs. Use them as practical examples for Layer 2 deployments and troubleshooting:

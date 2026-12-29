@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tr069-client"
 sidebar_position: 39
 title: "tr069-client"
 source: https://manual.mikrotik.com/docs/cli-reference/tr069-client
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

@@ -7,7 +7,7 @@ tags:
   - 'cloud'
   - 'backup'
 source: https://manual.mikrotik.com/docs/network-management/cloud/communication-mikrotik-cloud-servers
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 RouterOS connects to MikroTik servers only for the services in the following table. By default, the router asks the cloud server for the time and time zone when it starts, and a Cloud Hosted Router (CHR) checks its license. Everything else runs only after you enable it or run the command.

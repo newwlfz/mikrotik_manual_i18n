@@ -3,7 +3,7 @@ title: "Newsletter December 2025"
 date: 2025-12-04T00:00:00.000Z
 slug: /news130
 source: https://manual.mikrotik.com/blog/news130
-captured_at: '2026-12-29T08:34:57.993Z'
+captured_at: '2026-12-29T10:00:40.741Z'
 tags:
   - label: "Newsletter"
     permalink: newsletter

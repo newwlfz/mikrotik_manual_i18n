@@ -8,7 +8,7 @@ tags:
   - 'ieee-802-1q'
   - 'arp'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/vlan
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 **Standards:** IEEE 802.1Q, IEEE 802.1ad

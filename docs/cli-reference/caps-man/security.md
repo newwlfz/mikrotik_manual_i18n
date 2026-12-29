@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/caps-man/security"
 sidebar_position: 14
 title: "security"
 source: https://manual.mikrotik.com/docs/cli-reference/caps-man/security
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

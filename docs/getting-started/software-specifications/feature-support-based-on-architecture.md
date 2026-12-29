@@ -8,7 +8,7 @@ tags:
   - 'mips'
   - 'x86'
 source: https://manual.mikrotik.com/docs/getting-started/software-specifications/feature-support-based-on-architecture
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 ## Feature Support by Architecture

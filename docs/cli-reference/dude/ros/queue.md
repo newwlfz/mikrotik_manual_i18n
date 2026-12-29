@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/dude/ros/queue"
 sidebar_position: 7
 title: "queue"
 source: https://manual.mikrotik.com/docs/cli-reference/dude/ros/queue
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

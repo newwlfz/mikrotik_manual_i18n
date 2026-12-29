@@ -2,7 +2,7 @@
 title: "ATLGM&EG18-EA"
 slug: /atlgm-and-eg18-ea
 source: https://manual.mikrotik.com/hardware/atlgm-and-eg18-ea
-captured_at: '2026-12-29T08:34:12.101Z'
+captured_at: '2026-12-29T09:59:58.201Z'
 ---
 
 ![ATLGM&EG18-EA](/img/f01d893fcf663533.jpg)

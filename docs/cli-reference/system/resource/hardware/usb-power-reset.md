@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/resource/hardware/usb-power-reset"
 sidebar_position: 5
 title: "usb-power-reset"
 source: https://manual.mikrotik.com/docs/cli-reference/system/resource/hardware/usb-power-reset
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

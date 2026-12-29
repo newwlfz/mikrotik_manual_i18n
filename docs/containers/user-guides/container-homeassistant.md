@@ -7,7 +7,7 @@ tags:
   - 'container'
   - 'homeassistant'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-homeassistant
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 ## Introduction

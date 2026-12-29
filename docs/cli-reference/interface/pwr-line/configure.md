@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/pwr-line/configure"
 sidebar_position: 2
 title: "configure"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/pwr-line/configure
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/backup/cloud/upload-file"
 sidebar_position: 3
 title: "upload-file"
 source: https://manual.mikrotik.com/docs/cli-reference/system/backup/cloud/upload-file
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

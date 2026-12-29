@@ -7,7 +7,7 @@ tags:
   - 'caps-man'
   - 'capsman'
 source: https://manual.mikrotik.com/docs/wireless/wifi/capsman
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 **Package:** `wifi-qcom`, `wifi-qcom-ac`

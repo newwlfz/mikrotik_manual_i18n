@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/caps-man/channel"
 sidebar_position: 4
 title: "channel"
 source: https://manual.mikrotik.com/docs/cli-reference/caps-man/channel
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

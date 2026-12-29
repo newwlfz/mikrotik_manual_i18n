@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/password"
 sidebar_position: 24
 title: "password"
 source: https://manual.mikrotik.com/docs/cli-reference/password
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

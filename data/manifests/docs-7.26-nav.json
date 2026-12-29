@@ -1,6 +1,6 @@
 {
   "version": "7.26",
-  "generation": "7.26\u001f9085021a124d0db1",
+  "generation": "7.26\u001fbd5824435a9cda6b",
   "pagination": {
     "authentication-authorization-accounting/certificates": {
       "previous": "authentication-authorization-accounting/index",
@@ -5726,6 +5726,10 @@
       "previous": "user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection/index",
       "next": "user-guides/routing-and-networking-protocols/unicast/bgp/faq/index"
     },
+    "user-guides/routing-and-networking-protocols/unicast/bgp/two-providers": {
+      "previous": "user-guides/routing-and-networking-protocols/unicast/bgp/faq/index",
+      "next": "user-guides/routing-and-networking-protocols/unicast/evpn/index"
+    },
     "user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp": {
       "previous": "user-guides/routing-and-networking-protocols/unicast/bgp/index",
       "next": "user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions/index"
@@ -6041,10 +6045,6 @@
     "wireless": {
       "previous": "wired-connections/pwr-line/index",
       "next": "wireless/wifi/index"
-    },
-    "user-guides/routing-and-networking-protocols/unicast/bgp/two-providers": {
-      "previous": "user-guides/routing-and-networking-protocols/unicast/bgp/faq/index",
-      "next": "user-guides/routing-and-networking-protocols/unicast/evpn/index"
     }
   },
   "labels": {
@@ -7562,8 +7562,8 @@
   },
   "totals": {
     "pages": 1513,
-    "fetched": 2,
-    "cached": 1511,
+    "fetched": 0,
+    "cached": 1513,
     "stale": 0,
     "failed": 0,
     "categoryConflicts": 0

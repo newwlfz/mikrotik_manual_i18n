@@ -6,7 +6,7 @@ description: 'Configure MACsec on RouterOS with manual CAK/CKN keys, direct and 
 tags:
   - 'macsec'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/macsec
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 Media Access Control Security (MACsec), defined by IEEE 802.1AE, protects Ethernet traffic with confidentiality, integrity and authenticity. After negotiation, MACsec protects Layer 2 payloads, including ARP, DHCP, LLDP and higher-layer protocols.

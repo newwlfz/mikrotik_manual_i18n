@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/file/read"
 sidebar_position: 3
 title: "read"
 source: https://manual.mikrotik.com/docs/cli-reference/file/read
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

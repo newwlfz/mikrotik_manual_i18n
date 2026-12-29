@@ -7,7 +7,7 @@ tags:
   - 'lorawan'
   - 'mqtt'
 source: https://manual.mikrotik.com/docs/internet-of-things/lora
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 This section covers LoRa and LoRaWAN features in RouterOS. Use it to configure LoRa gateways, general properties, and integrations with supported LoRaWAN networks.

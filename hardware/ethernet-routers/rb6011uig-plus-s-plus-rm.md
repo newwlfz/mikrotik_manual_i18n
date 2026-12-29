@@ -2,7 +2,7 @@
 title: "RB6011UiG+S+RM"
 slug: /rb6011uig-plus-s-plus-rm
 source: https://manual.mikrotik.com/hardware/rb6011uig-plus-s-plus-rm
-captured_at: '2026-12-29T08:34:12.101Z'
+captured_at: '2026-12-29T09:59:58.201Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/rb6011uig-plus-s-plus-rm-e84aea82b52b3a34bf0c9d52dcc46a72.pdf" target="_blank" rel="noopener">PDF file</a>.

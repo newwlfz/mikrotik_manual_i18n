@@ -2,7 +2,7 @@
 title: "wAP ac"
 slug: /wap-ac
 source: https://manual.mikrotik.com/hardware/wap-ac
-captured_at: '2026-12-29T08:34:12.101Z'
+captured_at: '2026-12-29T09:59:58.201Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/wap-ac-14ea03c0c0ee0589e4e519c13d3aafff.pdf" target="_blank" rel="noopener">PDF file</a>.

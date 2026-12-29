@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/firewall/connection"
 title: "connection"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/firewall/connection
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

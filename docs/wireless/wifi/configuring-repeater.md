@@ -8,7 +8,7 @@ tags:
   - 'repeater'
   - 'station-mode'
 source: https://manual.mikrotik.com/docs/wireless/wifi/configuring-repeater
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 **Package:** `wifi-qcom`

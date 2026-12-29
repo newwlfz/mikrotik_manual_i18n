@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/swos/load-config"
 sidebar_position: 1
 title: "load-config"
 source: https://manual.mikrotik.com/docs/cli-reference/system/swos/load-config
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

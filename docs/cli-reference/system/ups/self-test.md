@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/ups/self-test"
 sidebar_position: 4
 title: "self-test"
 source: https://manual.mikrotik.com/docs/cli-reference/system/ups/self-test
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

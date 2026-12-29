@@ -3,7 +3,7 @@ sidebar_key: "internet-of-things/modbus"
 sidebar_position: 4
 title: "Modbus"
 source: https://manual.mikrotik.com/docs/internet-of-things/modbus
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 ## Introduction

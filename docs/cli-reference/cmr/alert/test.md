@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/cmr/alert/test"
 sidebar_position: 2
 title: "test"
 source: https://manual.mikrotik.com/docs/cli-reference/cmr/alert/test
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

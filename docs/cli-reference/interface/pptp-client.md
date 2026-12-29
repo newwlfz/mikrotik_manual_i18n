@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/pptp-client"
 title: "pptp-client"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/pptp-client
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

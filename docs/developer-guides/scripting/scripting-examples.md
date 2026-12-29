@@ -6,7 +6,7 @@ description: 'This page provides scripting examples for MikroTik RouterOS, demon
 tags:
   - 'scripting'
 source: https://manual.mikrotik.com/docs/developer-guides/scripting/scripting-examples
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 ## Create a file

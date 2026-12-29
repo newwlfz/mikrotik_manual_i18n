@@ -8,7 +8,7 @@ tags:
   - 'queues'
   - 'queue-types'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/red
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 Random Early Drop (RED) is one queue for all traffic, like a FIFO queue. The difference is in how it drops packets. RED follows the average queue size:

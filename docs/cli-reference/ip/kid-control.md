@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/kid-control"
 title: "kid-control"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/kid-control
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/proxy/reset-html"
 sidebar_position: 11
 title: "reset-html"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/proxy/reset-html
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ipv6/firewall/address-list"
 sidebar_position: 1
 title: "address-list"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/firewall/address-list
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

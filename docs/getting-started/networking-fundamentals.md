@@ -9,7 +9,7 @@ tags:
   - 'ip'
   - 'ipv4'
 source: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 pagination_prev: null
 ---
 

@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/detect-internet"
 title: "detect-internet"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/detect-internet
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/reset-configuration"
 sidebar_position: 23
 title: "reset-configuration"
 source: https://manual.mikrotik.com/docs/cli-reference/system/reset-configuration
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

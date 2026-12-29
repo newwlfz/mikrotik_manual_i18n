@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/iot/mqtt/connect"
 sidebar_position: 2
 title: "connect"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/connect
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

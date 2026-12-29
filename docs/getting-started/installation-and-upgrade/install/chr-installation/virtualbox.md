@@ -8,7 +8,7 @@ tags:
   - 'routeros-configuration'
   - 'network-adapters'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/virtualbox
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 The MikroTik video "CHR: installing on VirtualBox" shows the installation:

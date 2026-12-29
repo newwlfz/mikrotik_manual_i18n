@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/stats/step"
 sidebar_position: 5
 title: "step"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/stats/step
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

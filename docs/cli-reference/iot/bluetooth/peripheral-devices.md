@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/iot/bluetooth/peripheral-devices"
 sidebar_position: 4
 title: "peripheral-devices"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/peripheral-devices
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

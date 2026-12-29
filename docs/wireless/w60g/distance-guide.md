@@ -8,7 +8,7 @@ tags:
   - 'ap'
   - 'licensing'
 source: https://manual.mikrotik.com/docs/wireless/w60g/distance-guide
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 ![Chart of recommended distances between 60 GHz LHG, nRAY, Cube and wAP series: 1500 m plus, 800 m, 500 m and 200 m](/img/83498e51a1577268.webp)

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/arp"
 sidebar_position: 2
 title: "arp"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/arp
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

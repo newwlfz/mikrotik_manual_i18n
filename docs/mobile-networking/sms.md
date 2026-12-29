@@ -8,7 +8,7 @@ tags:
   - 'at-commands'
   - 'modem'
 source: https://manual.mikrotik.com/docs/mobile-networking/sms
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 ## Summary

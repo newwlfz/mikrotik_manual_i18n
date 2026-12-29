@@ -1,8 +1,13 @@
 ---
 sidebar_key: "diagnostics-monitoring-and-troubleshooting/internet-slow-or-down"
 title: "Internet is slow or down"
+description: 'Find out why the internet is slow or down on a MikroTik router: check the link, the address, the default route, DNS and the firewall in order, then find a full link, a busy router, Wi-Fi or cable problems.'
+tags:
+  - 'troubleshooting'
+  - 'internet'
+  - 'slow internet'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/internet-slow-or-down
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 This page helps to find where the problem is: in the provider's network, on the router, or between the router and one device. The commands are for a home or office router with the default configuration, where `ether1` is the internet port and `bridge` is the local network. Run them in a terminal, for example **New Terminal** in WinBox.

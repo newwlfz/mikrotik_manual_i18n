@@ -2,7 +2,7 @@
 title: "hAP lite TC"
 slug: /hap-lite-tc
 source: https://manual.mikrotik.com/hardware/hap-lite-tc
-captured_at: '2026-12-29T08:34:12.101Z'
+captured_at: '2026-12-29T09:59:58.201Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/hap-lite-tc-b85748c1a4df75217b1913049f329293.pdf" target="_blank" rel="noopener">PDF file</a>.

@@ -8,7 +8,7 @@ tags:
   - 'stp'
   - 'rstp'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 The Spanning Tree Protocol (STP) keeps a Layer 2 network with redundant links free of loops. Bridges connected in a ring, or two bridges cross-connected with more than one cable, form loops that flood the network with copies of the same frames. STP solves this by electing one root bridge. All bridges in the same Layer 2 domain exchange Bridge Protocol Data Units (BPDUs) with information about their path to the root bridge, and each bridge then decides which of its ports to use to reach it. Ports that would create a loop stop forwarding, and all bridges can still reach each other. IEEE 802.1D (STP and RSTP) and IEEE 802.1Q (MSTP) describe the protocols in detail.

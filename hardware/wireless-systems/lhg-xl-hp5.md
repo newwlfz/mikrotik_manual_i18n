@@ -2,7 +2,7 @@
 title: "LHG XL HP5"
 slug: /lhg-xl-hp5
 source: https://manual.mikrotik.com/hardware/lhg-xl-hp5
-captured_at: '2026-12-29T08:34:12.101Z'
+captured_at: '2026-12-29T09:59:58.201Z'
 ---
 
 ![LHG XL HP5](/img/1907cf7e6bbe76a0.jpg)

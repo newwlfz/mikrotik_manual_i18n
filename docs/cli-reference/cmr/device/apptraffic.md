@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/cmr/device/apptraffic"
 sidebar_position: 1
 title: "apptraffic"
 source: https://manual.mikrotik.com/docs/cli-reference/cmr/device/apptraffic
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

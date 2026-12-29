@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/queue/monitor"
 sidebar_position: 2
 title: "monitor"
 source: https://manual.mikrotik.com/docs/cli-reference/queue/monitor
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

@@ -2,8 +2,13 @@
 sidebar_key: "user-guides/routing-and-networking-protocols/unicast/bgp/two-providers"
 sidebar_position: 6
 title: "Connect to two providers with BGP"
+description: 'Connect a network with its own AS number and IPv4 prefix to two internet providers with BGP: filters that keep the router from passing traffic between the providers, a main and a backup link, and what happens when a link fails.'
+tags:
+  - 'bgp'
+  - 'failover'
+  - 'multihoming'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/two-providers
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 A network that has its own AS number and its own IP prefix can connect to two internet providers and stay reachable at the same addresses when one of them fails. This page sets up provider A as the main link and provider B as the backup.
@@ -14,10 +19,10 @@ In the example, the network has AS 64500 and the prefix 192.0.2.0/24:
 
 ```mermaid
 graph LR
-    lan["Network192.0.2.0/24"] --- r["RouterAS 64500"]
-    r ---|"ether110.0.12.0/30"| a["Provider AAS 64501, 10.0.12.1"]
-    r ---|"ether210.0.14.0/30"| b["Provider BAS 64502, 10.0.14.1"]
-    a --- net["Internet203.0.113.0/24"]
+    lan["Network<br />192.0.2.0/24"] --- r["<b>Router</b><br />AS 64500"]
+    r ---|"ether1<br />10.0.12.0/30"| a["<b>Provider A</b><br />AS 64501, 10.0.12.1"]
+    r ---|"ether2<br />10.0.14.0/30"| b["<b>Provider B</b><br />AS 64502, 10.0.14.1"]
+    a --- net["Internet<br />203.0.113.0/24"]
     b --- net
 ```
 

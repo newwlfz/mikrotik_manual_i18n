@@ -7,7 +7,7 @@ tags:
   - 'usb'
   - 'power-management'
 source: https://manual.mikrotik.com/docs/hardware/usb-features
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 The `/system/routerboard/usb` menu holds the USB features of RouterBOARD devices: USB power reset, and on some boards the USB port type and the USB port mode. The settings appear only on boards that have the matching hardware; on a hAP ac³ or a CCR2116, for example, `/system/routerboard/usb/print` shows no settings, and only the power reset command is available.

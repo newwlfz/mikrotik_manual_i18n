@@ -2,7 +2,7 @@
 title: "hAP mini"
 slug: /hap-mini
 source: https://manual.mikrotik.com/hardware/hap-mini
-captured_at: '2026-12-29T08:34:12.101Z'
+captured_at: '2026-12-29T09:59:58.201Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/hap-mini-443ea785f1aaffd818ba6c4e4a43f2cd.pdf" target="_blank" rel="noopener">PDF file</a>.

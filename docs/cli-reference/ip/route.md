@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/route"
 title: "route"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/route
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

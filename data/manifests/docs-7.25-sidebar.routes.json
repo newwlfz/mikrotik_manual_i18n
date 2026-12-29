@@ -90,6 +90,11 @@
     "id": "authentication-authorization-accounting/hotspot-captive-portal/index"
   },
   {
+    "href": "/docs/7.25/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/",
+    "label": "Hotspot customisation",
+    "id": "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/index"
+  },
+  {
     "href": "/docs/7.25/authentication-authorization-accounting/ppp-aaa/",
     "label": "PPP AAA",
     "id": "authentication-authorization-accounting/ppp-aaa/index"
@@ -138,11 +143,6 @@
     "href": "/docs/7.25/cli-reference/",
     "label": "CLI Reference",
     "id": "cli-reference/index"
-  },
-  {
-    "href": "/docs/7.25/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/",
-    "label": "Hotspot customisation",
-    "id": "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation/index"
   },
   {
     "href": "/docs/7.25/bridging-and-switching/marvell-prestera-switch-chip-features/",
@@ -6425,14 +6425,14 @@
     "id": "mobile-networking/bg77-modem-at-commands/index"
   },
   {
-    "href": "/docs/7.25/mobile-networking/dual-sim-application/",
-    "label": "Dual SIM Application",
-    "id": "mobile-networking/dual-sim-application/index"
-  },
-  {
     "href": "/docs/7.25/mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization/",
     "label": "WWAN and GNSS priority automatization",
     "id": "mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization/index"
+  },
+  {
+    "href": "/docs/7.25/mobile-networking/dual-sim-application/",
+    "label": "Dual SIM Application",
+    "id": "mobile-networking/dual-sim-application/index"
   },
   {
     "href": "/docs/7.25/mobile-networking/gps/gps-tracking-using-http-post/",

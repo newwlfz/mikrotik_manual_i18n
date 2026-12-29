@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/iot/bluetooth/reset-counters"
 sidebar_position: 5
 title: "reset-counters"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/reset-counters
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

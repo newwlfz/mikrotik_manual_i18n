@@ -7,7 +7,7 @@ tags:
   - 'aws'
   - 'iot'
 source: https://manual.mikrotik.com/docs/internet-of-things/lora/user-guides
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 This section covers LoRa user guides and setup examples. Use it to connect RouterOS LoRa gateways to AWS LoRaWAN, The Things Stack, and related deployments, or to set up MikroTik LoRa sensor devices.

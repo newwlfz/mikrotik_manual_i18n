@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/ingress-vlan-translation"
 sidebar_position: 8
 title: "ingress-vlan-translation"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/ingress-vlan-translation
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

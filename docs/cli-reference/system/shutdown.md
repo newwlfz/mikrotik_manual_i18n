@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/shutdown"
 sidebar_position: 30
 title: "shutdown"
 source: https://manual.mikrotik.com/docs/cli-reference/system/shutdown
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/ntp/client/reset-freq-drift"
 sidebar_position: 1
 title: "reset-freq-drift"
 source: https://manual.mikrotik.com/docs/cli-reference/system/ntp/client/reset-freq-drift
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

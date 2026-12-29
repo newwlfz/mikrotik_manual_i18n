@@ -6,7 +6,7 @@ description: 'The netinstall package makes a RouterOS router the Netinstall serv
 tags:
   - 'netinstall'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/netinstall/netinstall-package
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 The `netinstall` package is an extra RouterOS package that makes a router a

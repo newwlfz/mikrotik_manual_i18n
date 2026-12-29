@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/ssh"
 sidebar_position: 32
 title: "ssh"
 source: https://manual.mikrotik.com/docs/cli-reference/system/ssh
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

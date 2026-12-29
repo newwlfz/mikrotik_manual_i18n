@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wireless/wps-push-button"
 sidebar_position: 24
 title: "wps-push-button"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/wps-push-button
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

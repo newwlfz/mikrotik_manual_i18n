@@ -940,6 +940,28 @@
         "command": "/interface/monitor-traffic"
       }
     ],
+    "diagnostics-monitoring-and-troubleshooting/internet-slow-or-down": [
+      {
+        "href": "/docs/cli-reference/ip/dhcp-client/",
+        "command": "/ip/dhcp-client"
+      },
+      {
+        "href": "/docs/cli-reference/ip/route/",
+        "command": "/ip/route"
+      },
+      {
+        "href": "/docs/cli-reference/ip/dns/",
+        "command": "/ip/dns"
+      },
+      {
+        "href": "/docs/cli-reference/tool/torch/",
+        "command": "/tool/torch"
+      },
+      {
+        "href": "/docs/cli-reference/tool/profile/",
+        "command": "/tool/profile"
+      }
+    ],
     "diagnostics-monitoring-and-troubleshooting/ip-scan": [
       {
         "href": "/docs/cli-reference/tool/ip-scan/",
@@ -3348,6 +3370,20 @@
       {
         "href": "/docs/cli-reference/routing/bgp/advertisements/",
         "command": "/routing/bgp/advertisements"
+      }
+    ],
+    "user-guides/routing-and-networking-protocols/unicast/bgp/two-providers": [
+      {
+        "href": "/docs/cli-reference/routing/bgp/connection/",
+        "command": "/routing/bgp/connection"
+      },
+      {
+        "href": "/docs/cli-reference/routing/filter/rule/",
+        "command": "/routing/filter/rule"
+      },
+      {
+        "href": "/docs/cli-reference/routing/bgp/session/",
+        "command": "/routing/bgp/session"
       }
     ],
     "user-guides/routing-and-networking-protocols/unicast/evpn": [

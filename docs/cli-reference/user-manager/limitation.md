@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/user-manager/limitation"
 sidebar_position: 5
 title: "limitation"
 source: https://manual.mikrotik.com/docs/cli-reference/user-manager/limitation
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/system/package/local-update"
 title: "local-update"
 source: https://manual.mikrotik.com/docs/cli-reference/system/package/local-update
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

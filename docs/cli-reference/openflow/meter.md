@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/openflow/meter"
 sidebar_position: 3
 title: "meter"
 source: https://manual.mikrotik.com/docs/cli-reference/openflow/meter
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/mac-server/sessions"
 sidebar_position: 3
 title: "sessions"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/mac-server/sessions
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

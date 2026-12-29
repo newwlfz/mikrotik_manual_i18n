@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/proxy/monitor"
 sidebar_position: 9
 title: "monitor"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/proxy/monitor
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

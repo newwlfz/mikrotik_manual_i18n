@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/certificate/sign"
 sidebar_position: 17
 title: "sign"
 source: https://manual.mikrotik.com/docs/cli-reference/certificate/sign
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

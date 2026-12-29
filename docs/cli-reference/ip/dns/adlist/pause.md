@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/dns/adlist/pause"
 sidebar_position: 1
 title: "pause"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dns/adlist/pause
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------

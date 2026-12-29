@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/disk/btrfs/filesystem/balance-start"
 sidebar_position: 3
 title: "balance-start"
 source: https://manual.mikrotik.com/docs/cli-reference/disk/btrfs/filesystem/balance-start
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------
