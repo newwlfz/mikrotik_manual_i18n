@@ -20,6 +20,41 @@ responsibilities:
 | hub `mikrotik_manual_i18n` | `pages.yml` | push to `main` / manual / dispatch from `sync.yml` | `build` builds the English site; `deploy` publishes after the deployment gate; `publish-content` pushes the ten content roots in `CONTENT_ROOTS` plus `locales.json` to each language repository |
 | language repository (e.g. `mikrotik_manual_zh_hans`) | `pages.yml` | push to `main` / manual | `translate` (reads the pushed English prose + this repository's `i18n/` overlays) → `build` → gate → `deploy` |
 
+## Workflow / CI map
+
+Single source of truth for locale workflow logic: `templates/locale-repo/.github/workflows/pages.yml` (rendered into locale repos; do not fork logic in locale copies).
+
+**Hub workflows (`.github/workflows/`):**
+
+| Workflow | Role |
+| --- | --- |
+| `pages.yml` | 英文站构建 + 部署 + 内容 fanout（publish-content 推送内容根与 `locales.json` 到各语种仓） |
+| `sync.yml` | 上游同步（ETag 探测 → `sync --update`）+ 失败 issue + 成功清理 |
+| `heartbeat.yml` | 租约调度器 / dispatch / LLM+locale-code 自愈；`schedule` 仅备份（cron 不可靠，handoff 链为主时钟） |
+| `bootstrap-locales.yml` | 从 skeleton Release 引导/初始化语种仓（在线新增语种） |
+| `sync-llm-config.yml` | 将 hub 的 LLM vars/secret 同步到语种仓（hub 为单一真源） |
+| `sync-locale-code.yml` | 将 `templates/locale-repo/` + `tools/**` 渲染/同步到语种仓代码面 |
+| `evolution-audit.yml` | 周期审计策略/账本/链路健康，写 `state/evolution-report.json`，必要时更新跟踪 issue |
+| `fidelity.yml` | 抽样比对官方与本站结构指标，写 `state/fidelity.json` |
+| `release-skeleton.yml` | 构建/发布 locale skeleton Release 资产 |
+
+**Template workflows (`templates/locale-repo/.github/workflows/`):**
+
+| Workflow | Role |
+| --- | --- |
+| `pages.yml` | locale 翻译 / 构建 / 部署（SOURCE OF TRUTH；由 hub 渲染下发） |
+| `kick.yml` | 低频 kick，幂等触发 locale `pages.yml`（不翻译、不双花额度） |
+
+**Alert / issue models（不要合并）：**
+
+- **Sync** = per-run failure issue + success cleanup（`tools/ci/sync-issues.mjs`；每次 sync 失败建/更新 issue，成功后清理）。
+- **Evolution** = single tracking issue updated in place（`tools/ci/evolution-issue.mjs`；同一个跟踪 issue 原地更新/关闭，不按 run 新建）。
+
+**State commit rule（有意区分）：**
+
+- `evolution-audit` / `fidelity` / `sync-locale-code` / `sync-llm-config`：写 `state/*.json` 时使用 git commit + fetch/rebase(`--autostash`) + push retry（backoff），带 `[skip ci]`；这是对并发 main 提交的普通重试。
+- `heartbeat`：使用 Contents API + lease CAS（`state/heartbeat.json`）做租约仲裁；这是有意与 git state-commit 不同的语义，不要把它“统一”成普通 git push 提交。
+
 The hub does **not build** any other language, and a language repository does
 **not build** the English site; the two sites' language dropdowns and hreflang
 tags point at each other through the absolute addresses in `locales.json` (see
