@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-29T01:16:47.815Z",
+  "checked_at": "2026-12-29T13:58:31.450Z",
   "seed": "2026-12-29",
   "origin": "https://newwlfz.github.io/mikrotik_manual_i18n",
   "sampled": 20,
@@ -203,30 +203,30 @@
       "differences": []
     },
     {
-      "file": "hardware/ghz-products/lhg-60g.md",
-      "officialUrl": "https://manual.mikrotik.com/hardware/lhg-60g",
-      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/hardware/lhg-60g",
+      "file": "hardware/ghz-products/cube-lite60.md",
+      "officialUrl": "https://manual.mikrotik.com/hardware/cube-lite60",
+      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/hardware/cube-lite60",
       "officialStatus": 200,
       "ourStatus": 200,
       "official": {
-        "headings": 21,
-        "images": 10,
+        "headings": 23,
+        "images": 11,
         "tables": 3,
         "tablesAll": 3,
         "codeBlocks": 0,
-        "links": 96,
+        "links": 99,
         "cards": 0,
-        "textLength": 14740
+        "textLength": 17301
       },
       "ours": {
-        "headings": 21,
-        "images": 10,
+        "headings": 23,
+        "images": 11,
         "tables": 3,
         "tablesAll": 3,
         "codeBlocks": 0,
-        "links": 100,
+        "links": 103,
         "cards": 0,
-        "textLength": 14929
+        "textLength": 17545
       },
       "differences": []
     },
@@ -315,9 +315,9 @@
       "differences": []
     },
     {
-      "file": "docs/cli-reference/ip/ssh/export-host-key.md",
-      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/ip/ssh/export-host-key",
-      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/ip/ssh/export-host-key",
+      "file": "docs/cli-reference/ip/ssh/import-host-key.md",
+      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/ip/ssh/import-host-key",
+      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/ip/ssh/import-host-key",
       "officialStatus": 200,
       "ourStatus": 200,
       "official": {
@@ -328,7 +328,7 @@
         "codeBlocks": 0,
         "links": 122,
         "cards": 0,
-        "textLength": 2038
+        "textLength": 1863
       },
       "ours": {
         "headings": 2,
@@ -338,7 +338,7 @@
         "codeBlocks": 0,
         "links": 126,
         "cards": 0,
-        "textLength": 2168
+        "textLength": 1983
       },
       "differences": []
     },
@@ -371,9 +371,9 @@
       "differences": []
     },
     {
-      "file": "docs/cli-reference/routing/bgp/session/refresh.md",
-      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/routing/bgp/session/refresh",
-      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/routing/bgp/session/refresh",
+      "file": "docs/cli-reference/routing/bgp/session/resend.md",
+      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/routing/bgp/session/resend",
+      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/routing/bgp/session/resend",
       "officialStatus": 200,
       "ourStatus": 200,
       "official": {
@@ -384,7 +384,7 @@
         "codeBlocks": 0,
         "links": 122,
         "cards": 0,
-        "textLength": 1704
+        "textLength": 1608
       },
       "ours": {
         "headings": 2,
@@ -394,35 +394,35 @@
         "codeBlocks": 0,
         "links": 126,
         "cards": 0,
-        "textLength": 1829
+        "textLength": 1732
       },
       "differences": []
     },
     {
-      "file": "docs/cli-reference/interface/wifi/scan.md",
-      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/scan",
-      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/interface/wifi/scan",
+      "file": "docs/cli-reference/interface/wifi/security/multi-passphrase.md",
+      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/interface/wifi/security/multi-passphrase",
+      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/interface/wifi/security/multi-passphrase",
       "officialStatus": 200,
       "ourStatus": 200,
       "official": {
         "headings": 2,
         "images": 2,
-        "tables": 3,
-        "tablesAll": 3,
+        "tables": 2,
+        "tablesAll": 2,
         "codeBlocks": 0,
-        "links": 166,
+        "links": 168,
         "cards": 0,
-        "textLength": 3153
+        "textLength": 3703
       },
       "ours": {
         "headings": 2,
         "images": 2,
-        "tables": 3,
-        "tablesAll": 3,
+        "tables": 2,
+        "tablesAll": 2,
         "codeBlocks": 0,
-        "links": 170,
+        "links": 172,
         "cards": 0,
-        "textLength": 3230
+        "textLength": 3811
       },
       "differences": []
     },
@@ -511,9 +511,9 @@
       "differences": []
     },
     {
-      "file": "docs/cli-reference/system/routerboard/usb/power-reset.md",
-      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/system/routerboard/usb/power-reset",
-      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/system/routerboard/usb/power-reset",
+      "file": "docs/cli-reference/system/routerboard/wps-button.md",
+      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/system/routerboard/wps-button",
+      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/system/routerboard/wps-button",
       "officialStatus": 200,
       "ourStatus": 200,
       "official": {
@@ -522,9 +522,9 @@
         "tables": 1,
         "tablesAll": 1,
         "codeBlocks": 0,
-        "links": 135,
+        "links": 134,
         "cards": 0,
-        "textLength": 2082
+        "textLength": 2327
       },
       "ours": {
         "headings": 2,
@@ -532,37 +532,37 @@
         "tables": 1,
         "tablesAll": 1,
         "codeBlocks": 0,
-        "links": 139,
+        "links": 138,
         "cards": 0,
-        "textLength": 2214
+        "textLength": 2454
       },
       "differences": []
     },
     {
-      "file": "docs/cli-reference/interface/w60g/monitor.md",
-      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/interface/w60g/monitor",
-      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/interface/w60g/monitor",
+      "file": "docs/cli-reference/interface/w60g/reset-configuration.md",
+      "officialUrl": "https://manual.mikrotik.com/docs/cli-reference/interface/w60g/reset-configuration",
+      "ourUrl": "https://newwlfz.github.io/mikrotik_manual_i18n/docs/cli-reference/interface/w60g/reset-configuration",
       "officialStatus": 200,
       "ourStatus": 200,
       "official": {
         "headings": 2,
         "images": 2,
-        "tables": 1,
-        "tablesAll": 1,
+        "tables": 0,
+        "tablesAll": 0,
         "codeBlocks": 0,
         "links": 139,
         "cards": 0,
-        "textLength": 2931
+        "textLength": 1785
       },
       "ours": {
         "headings": 2,
         "images": 2,
-        "tables": 1,
-        "tablesAll": 1,
+        "tables": 0,
+        "tablesAll": 0,
         "codeBlocks": 0,
         "links": 143,
         "cards": 0,
-        "textLength": 3051
+        "textLength": 1917
       },
       "differences": []
     }
