@@ -55,6 +55,7 @@
     "test:remark-root-refs": "node --test tools/build/remark-prefix-root-refs.test.mjs",
     "test:sync-assets": "node --test tools/sync/lib/rendered-images.test.mjs",
     "test:sync-orphans": "node --test tools/sync/orphan-regression.test.mjs",
+    "test:template-ci": "node --test templates/locale-repo/tools/ci/chain-preflight.test.mjs templates/locale-repo/tools/ci/chain-state.test.mjs templates/locale-repo/tools/ci/preflight-summary.test.mjs",
     "upstream:fetch": "node tools/sync/fetch-upstream.mjs",
     "upstream:verify": "node tools/sync/verify-upstream.mjs",
     "verify": "node tools/pipeline/verify.mjs",
