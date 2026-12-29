@@ -203,6 +203,27 @@ jobs:
             core.info(`dispatched pages.yml on ${process.env.GITHUB_REF_NAME}`);
             core.summary.addRaw('- pages.yml: dispatched').write();
 
+      - name: Close stale sync-failure issues after success
+        if: success()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SERVER_URL: ${{ github.server_url }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+        run: |
+          node tools/ci/sync-issues.mjs \
+            --run-id="$GITHUB_RUN_ID" \
+            --run-url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
+            --sha="$GITHUB_SHA" \
+            --workflow=sync.yml \
+            --branch="$GITHUB_REF_NAME" \
+            --assume-current-run-success || {
+            echo "::warning::stale sync-issue cleanup failed (non-blocking)"
+            exit 0
+          }
+
       - name: Write the run summary
         if: always()
         run: |

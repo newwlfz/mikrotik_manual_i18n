@@ -96,7 +96,8 @@
     "version:sidebars": "node tools/sync/build-sidebars.mjs --compare",
     "version:sidebars:all": "node tools/sync/sync-sidebars.mjs",
     "version:sidebars:rebuild": "node tools/sync/sync-sidebars.mjs --no-crawl",
-    "version:snapshot": "node tools/sync/snapshot-version.mjs"
+    "version:snapshot": "node tools/sync/snapshot-version.mjs",
+    "test:sync-issues": "node --test tools/ci/sync-issues.test.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",
