@@ -180,6 +180,15 @@ const WHITELIST = [
     reason: 'hub-only: tests the extracted heartbeat decision helpers',
   },
   {
+    path: 'tools/ci/resolve-locale-targets.mjs',
+    reason:
+      'hub-only: resolves locale target repositories from locales.json for hub sync workflows (filter + github-output/tsv/json formats); locale repositories do not run these hub workflows',
+  },
+  {
+    path: 'tools/ci/resolve-locale-targets.test.mjs',
+    reason: 'hub-only: tests the locale target resolver',
+  },
+  {
     path: 'tools/ci/ensure-pages.mjs',
     reason:
       'hub-only: shared Pages provisioning CLI used by bootstrap-locales.yml and sync-llm-config.yml; locale repositories never provision Pages',

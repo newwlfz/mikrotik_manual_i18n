@@ -69,23 +69,11 @@ jobs:
           LOCALES_FILTER: ${{ inputs.locales }}
         run: |
           set -euo pipefail
-          node - <<'NODE'
-          const fs = require('fs');
-          const registry = JSON.parse(fs.readFileSync('locales.json', 'utf8'));
-          const filter = String(process.env.LOCALES_FILTER || '').split(',').map((s) => s.trim()).filter(Boolean);
-          const defaultLocale = registry.default || 'en';
-          const targets = Object.entries(registry.locales)
-            .filter(([slug, entry]) => slug !== defaultLocale && entry.available !== false && entry.repo)
-            .filter(([slug]) => !filter.length || filter.includes(slug))
-            .map(([slug, entry]) => ({locale: slug, repo: entry.repo}));
-          if (filter.length && targets.length !== filter.length) {
-            const known = targets.map((t) => t.locale);
-            const missing = filter.filter((f) => !known.includes(f));
-            if (missing.length) console.error(`::warning title=未知或未上线语种::${missing.join(', ')}`);
-          }
-          fs.writeFileSync(process.env.GITHUB_OUTPUT, `targets=${JSON.stringify(targets)}\n`, {flag: 'a'});
-          console.log('[code-sync] targets: ' + (targets.map((t) => `${t.locale}=${t.repo}`).join(', ') || '(none)'));
-          NODE
+          node tools/ci/resolve-locale-targets.mjs \
+            --format github-output \
+            --registry locales.json \
+            --filter "${LOCALES_FILTER:-}" \
+            --label code-sync
 
       - name: Render and push per locale (best effort)
         id: sync
@@ -109,11 +97,9 @@ jobs:
             exit 1
           fi
 
-          echo "$TARGETS" | node -e '
-            let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{
-              const list=JSON.parse(s||"[]");
-              process.stdout.write(list.map(t=>t.locale+" "+t.repo).join("\n") + (list.length ? "\n" : ""));
-            })' > "$RUNNER_TEMP/code-targets.txt"
+          node tools/ci/resolve-locale-targets.mjs \
+            --format tsv \
+            --targets-json "$TARGETS" > "$RUNNER_TEMP/code-targets.txt"
 
           while read -r locale repo; do
             [ -z "${locale:-}" ] && continue

@@ -65,17 +65,10 @@ jobs:
         id: targets
         run: |
           set -euo pipefail
-          node - <<'NODE'
-          const fs = require('fs');
-          const registry = JSON.parse(fs.readFileSync('locales.json', 'utf8'));
-          const defaultLocale = registry.default || 'en';
-          const targets = Object.entries(registry.locales || {})
-            .filter(([slug, entry]) => slug !== defaultLocale && entry.available !== false)
-            .map(([slug, entry]) => ({locale: slug, repo: entry.repo}))
-            .filter((item) => item.repo);
-          fs.writeFileSync(process.env.GITHUB_OUTPUT, `targets=${JSON.stringify(targets)}\n`, {flag: 'a'});
-          console.log('[llm-sync] targets: ' + (targets.map((t) => `${t.locale}=${t.repo}`).join(', ') || '(none)'));
-          NODE
+          node tools/ci/resolve-locale-targets.mjs \
+            --format github-output \
+            --registry locales.json \
+            --label llm-sync
 
       - name: Propagate configuration (best effort)
         id: propagate
@@ -137,13 +130,11 @@ jobs:
             return 1
           }
 
-          echo "$TARGETS" | node -e '
-            let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{
-              const list=JSON.parse(s||"[]");
-              // 末尾必须有换行：`while read` 读到没有换行的最后一行会直接退出，
-              // 那个仓就被静默跳过了。
-              process.stdout.write(list.map(t=>t.locale+" "+t.repo).join("\n") + "\n");
-            })' > "$RUNNER_TEMP/llm-targets.txt"
+          # 末尾必须有换行：`while read` 读到没有换行的最后一行会直接退出，
+          # 那个仓就被静默跳过了（helper 的 tsv 格式保证总是输出尾随换行）。
+          node tools/ci/resolve-locale-targets.mjs \
+            --format tsv \
+            --targets-json "$TARGETS" > "$RUNNER_TEMP/llm-targets.txt"
 
           while read -r locale repo; do
             [ -z "${locale:-}" ] && continue

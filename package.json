@@ -52,6 +52,7 @@
     "test:hub-imports": "node --test tools/verify/relative-imports.test.mjs",
     "test:dead-asset-refs": "node --test tools/verify/dead-asset-refs.test.mjs",
     "test:locale": "node tools/verify/locale-path.test.mjs",
+    "test:locale-targets": "node --test tools/ci/resolve-locale-targets.test.mjs",
     "test:redirect": "node --test tools/verify/zh-redirect.test.mjs",
     "test:remark-root-refs": "node --test tools/build/remark-prefix-root-refs.test.mjs",
     "test:sync-assets": "node --test tools/sync/lib/rendered-images.test.mjs",
