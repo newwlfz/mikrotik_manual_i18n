@@ -94,7 +94,6 @@ jobs:
             // 45 min > one 30-min round + API/commit jitter, so a healthy run can
             // always renew first, while a dead generation is still taken over in ~45 min.
             const LEASE_MS = 45 * 60 * 1000;
-            const DEDUPE_MS = 10 * 60 * 1000;
             const SLICE_MS = 6 * 60 * 1000;
             const ROUNDS = Math.max(1, Number(process.env.ROUNDS || 10));
             const ROUND_MS = Math.max(0, Number(process.env.ROUND_MS || 1800000));

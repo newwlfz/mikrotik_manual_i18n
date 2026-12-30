@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import {pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
 
 import {
@@ -194,4 +195,37 @@ test('CLI smoke: resolves from registry and emits github-output', () => {
   assert.equal(res.status, 0, res.stderr || res.stdout);
   assert.match(res.stdout, /\[llm-sync\] targets: zh-Hans=org\/zh-hans-repo, ko=org\/ko-repo/);
   assert.match(fs.readFileSync(outPath, 'utf8'), /targets=\[/);
+});
+
+test('CLI smoke works when the script path contains spaces', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'locale targets with space '));
+  const script = path.join(dir, 'resolve locale targets.mjs');
+  const registryPath = path.join(dir, 'locales.json');
+  const outPath = path.join(dir, 'gh output.txt');
+  fs.copyFileSync(path.resolve('tools/ci/resolve-locale-targets.mjs'), script);
+  fs.writeFileSync(registryPath, JSON.stringify(makeRegistry()), 'utf8');
+
+  const res = spawnSync(process.execPath, [
+    script,
+    '--format', 'github-output',
+    '--registry', registryPath,
+    '--github-output', outPath,
+    '--label', 'llm-sync',
+  ], {
+    cwd: dir,
+    encoding: 'utf8',
+  });
+
+  assert.equal(res.status, 0, res.stderr || res.stdout);
+  assert.match(res.stdout, /\[llm-sync\] targets: zh-Hans=org\/zh-hans-repo, ko=org\/ko-repo/);
+  assert.match(fs.readFileSync(outPath, 'utf8'), /targets=\[/);
+
+  // Importing the module (rather than executing it directly) must not trigger main().
+  const imported = spawnSync(process.execPath, [
+    '-e',
+    'import(process.argv[1]).then(() => console.log("IMPORT_OK"))',
+    pathToFileURL(script).href,
+  ], {cwd: dir, encoding: 'utf8'});
+  assert.equal(imported.status, 0, imported.stderr || imported.stdout);
+  assert.equal(imported.stdout.trim(), 'IMPORT_OK');
 });

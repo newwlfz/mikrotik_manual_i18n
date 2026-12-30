@@ -338,3 +338,35 @@ test('rebase conflict in abort-exit-soft mode warns once and exits soft (fidelit
   assert.equal(warnings.length, 1);
   assert.ok(warnings[0].includes('基线样本 rebase 冲突'));
 });
+
+test('non-diff failure from git diff --cached --quiet fails instead of proceeding to commit', async () => {
+  const calls = [];
+  const logs = [];
+  const io = createIO({
+    run: (cmd, args) => {
+      calls.push([cmd, ...args].join(' '));
+      if (cmd === 'git' && args[0] === 'status') {
+        return {status: 0, stdout: ' M state/fidelity.json\n', stderr: ''};
+      }
+      if (cmd === 'git' && args[0] === 'diff' && args[1] === '--cached' && args.includes('--quiet')) {
+        return {status: 128, stdout: '', stderr: 'fatal: not a git repository'};
+      }
+      return {status: 0, stdout: '', stderr: ''};
+    },
+    sleep: async () => { throw new Error('should not sleep'); },
+    log: (m) => logs.push(m),
+    warn: (m) => logs.push(`WARN:${m}`),
+    error: (m) => logs.push(`ERR:${m}`),
+  });
+
+  const result = await execute(parseArgs([
+    '--file', 'state/fidelity.json',
+    '--message', 'chore(fidelity): sample 2026-01-01 [skip ci]',
+    '--label', 'fidelity',
+  ]), io);
+
+  assert.equal(result.ok, false);
+  assert.equal(result.reason, 'staged-diff-check-failed');
+  assert.ok(!calls.some((c) => c.startsWith('git commit')));
+  assert.match(logs.join('\n'), /git diff --cached failed \(exit 128\)/);
+});

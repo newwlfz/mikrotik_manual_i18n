@@ -158,10 +158,6 @@ export function validateConfig(out) {
   if (out.allowOnly.some((f) => !f || typeof f !== 'string')) throw new Error('--allow-only must be a non-empty string');
 }
 
-function q(args, quiet) {
-  return quiet ? args : args;
-}
-
 function gitArgs(base, quiet) {
   // Insert -q in a position that is valid for the subcommand.
   if (!quiet) return base;
@@ -276,13 +272,18 @@ export async function execute(config, io) {
   // 4) Nothing staged guard.
   record('check-staged');
   if (!config.dryRun) {
-    const {ok} = runOk(io, ['git', 'diff', '--cached', '--quiet', '--', ...files]);
-    if (ok) {
+    const {res} = runOk(io, ['git', 'diff', '--cached', '--quiet', '--', ...files]);
+    if (res.status === 0) {
       // exit 0 from --quiet means no diff (nothing staged)
       io.log(messages.nothingStaged);
       return {ok: true, noOp: true, reason: 'nothing-staged', plan};
     }
-    // exit != 0 means there is a diff (something staged) - proceed.
+    if (res.status !== 1) {
+      // Only exit 1 means there is a diff; anything else (e.g. 128) is an error.
+      io.error(`[${config.label}] git diff --cached failed (exit ${res.status})`);
+      return {ok: false, reason: 'staged-diff-check-failed', plan};
+    }
+    // exit 1 means there is a diff (something staged) - proceed.
   }
 
   // 5) Commit.
