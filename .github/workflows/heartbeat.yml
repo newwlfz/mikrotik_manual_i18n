@@ -253,28 +253,6 @@ jobs:
             // 回退到任何硬编码列表 —— 否则"注册表里没有别的语种"又会变回每轮
             // dispatch 失败。
             const REGISTRY_PATH = 'locales.json';
-            const REPO_FULL_PATTERN = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
-
-            /** 纯函数：注册表对象 -> 去重后的 `{locale, repo}` 数组（保持声明顺序）。 */
-            function deriveTargetsFromRegistry(registry) {
-              const locales = registry && typeof registry === 'object' && registry.locales;
-              const table = locales && typeof locales === 'object' && !Array.isArray(locales) ? locales : {};
-              const def = registry && typeof registry.default === 'string' ? registry.default : null;
-              const list = [];
-              const seen = new Set();
-              for (const [key, entry] of Object.entries(table)) {
-                if (key === def) continue;
-                if (!entry || typeof entry !== 'object') continue;
-                if (entry.available === false) continue;
-                const repoFull = typeof entry.repo === 'string' ? entry.repo.trim() : '';
-                if (!REPO_FULL_PATTERN.test(repoFull)) continue;
-                const dedupeKey = repoFull.toLowerCase();
-                if (seen.has(dedupeKey)) continue;
-                seen.add(dedupeKey);
-                list.push({locale: key, repo: repoFull});
-              }
-              return list;
-            }
 
             /** 用 GitHub API 读 `locales.json` 并推导目标；失败 -> [] + warning。 */
             async function deriveTargets() {
@@ -299,20 +277,6 @@ jobs:
                 );
                 return [];
               }
-            }
-
-            /**
-             * 目标清单变化 -> 一行日志文本；首次推导（previous === null）总是返回
-             * 当前清单。没有变化返回 null，调用方据此跳过日志，避免每轮刷屏。
-             */
-            function describeTargetChange(previous, next) {
-              const names = (list) => list.map((target) => target.locale).join(', ');
-              if (previous === null) return next.length ? names(next) : 'none';
-              const before = new Set(previous.map((target) => target.locale));
-              const after = new Set(next.map((target) => target.locale));
-              const added = next.filter((target) => !before.has(target.locale)).map((target) => '+' + target.locale);
-              const removed = previous.filter((target) => !after.has(target.locale)).map((target) => '-' + target.locale);
-              return added.concat(removed).join(' ') || null;
             }
 
             // 当前轮的目标清单。注册表在运行中会变（例如新语种刚注册），所以每轮
@@ -553,7 +517,7 @@ jobs:
             // locale-chain decision: pure helper (see tools/ci/heartbeat-decisions.mjs)
             const { pathToFileURL } = require('node:url');
             const path = require('node:path');
-            const { decide } = await import(
+            const { decide, deriveTargetsFromRegistry, describeTargetChange, REPO_FULL_PATTERN } = await import(
               pathToFileURL(path.join(require('node:process').cwd(), 'tools/ci/heartbeat-decisions.mjs')).href
             );
 
