@@ -517,7 +517,7 @@ jobs:
             // locale-chain decision: pure helper (see tools/ci/heartbeat-decisions.mjs)
             const { pathToFileURL } = require('node:url');
             const path = require('node:path');
-            const { decide, deriveTargetsFromRegistry, describeTargetChange } = await import(
+            const { decide, decideFidelity, decideUpstreamSync, deriveTargetsFromRegistry, describeTargetChange } = await import(
               pathToFileURL(path.join(require('node:process').cwd(), 'tools/ci/heartbeat-decisions.mjs')).href
             );
 
@@ -623,10 +623,14 @@ jobs:
                   const run = recent.data.workflow_runs[0];
                   if (run.status === 'completed' && run.conclusion !== 'success') lastFailureMs = toMs(run.created_at);
                 }
-                const backoffMs = 2 * 60 * 60 * 1000;
-                if (lastFailureMs !== null && roundNow - lastFailureMs < backoffMs) {
+                const fidelityDecision = decideFidelity({
+                  nowMs: roundNow,
+                  lastCheckedMs: lastMs,
+                  lastFailureMs,
+                });
+                if (fidelityDecision.action === 'wait' && fidelityDecision.reason === 'backoff') {
                   lines.push('fidelity: backoff (last run failed)');
-                } else if (lastMs === null || roundNow - lastMs >= 24 * 60 * 60 * 1000) {
+                } else if (fidelityDecision.action === 'dispatch') {
                   const ok = await dispatchWorkflow(SELF, 'fidelity.yml', {count: '20', strict: 'false'});
                   lines.push('fidelity: ' + (ok ? 'dispatched (daily)' : 'dispatch FAILED'));
                   if (!ok) core.warning('[heartbeat] fidelity dispatch failed');
@@ -642,7 +646,6 @@ jobs:
               // 心跳是唯一稳定的日程。`force: false` 让 ETag 探测决定要不要真跑
               // —— 官方没变时探测 304 直接跳过，成本可忽略；只有内容变了才走完整流程。
               try {
-                const DAY_MS = 24 * 60 * 60 * 1000;
                 let lastSyncMs = toMs(next.last_upstream_sync);
                 if (lastSyncMs === null) {
                   // 没有记录时回退到"sync.yml 最近一次 run 的创建时间"。
@@ -651,7 +654,11 @@ jobs:
                     lastSyncMs = toMs(runs.data.workflow_runs[0].created_at);
                   }
                 }
-                if (lastSyncMs === null || roundNow - lastSyncMs >= DAY_MS) {
+                const upstreamSyncDecision = decideUpstreamSync({
+                  nowMs: roundNow,
+                  lastSyncMs,
+                });
+                if (upstreamSyncDecision.action === 'dispatch') {
                   const ok = await dispatchWorkflow(SELF, 'sync.yml', {force: 'false'});
                   if (ok) {
                     next.last_upstream_sync = roundNow;
