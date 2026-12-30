@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-29T10:22:17.500Z",
+ "generated_at": "2026-12-30T10:24:27.275Z",
  "pages": {
   "https://manual.mikrotik.com/hardware/apa-1": {
    "apa-1.pdf": "https://manual.mikrotik.com/assets/files/apa-1-46b4045123399ec6545e14f1fd6ce9a0.pdf"
@@ -518,7 +518,7 @@
    "quick-guide-g1-m-series.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g1-m-series-74f39c1db494f1b934bbf56840f0e399.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g10a": {
-   "quick-guide-g10a.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g10a-45608bfec47be541f8f58694be6a68d9.pdf"
+   "quick-guide-g10a.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g10a-d26f4641d3d9528b207cd4b5b4cfd482.pdf"
   },
   "https://manual.mikrotik.com/hardware/quick-guide-g10b": {
    "quick-guide-g10b.pdf": "https://manual.mikrotik.com/assets/files/quick-guide-g10b-c995211ea10f0f421688961ef6f6e826.pdf"

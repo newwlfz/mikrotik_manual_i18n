@@ -7,7 +7,7 @@ tags:
   - 'discovery-phase'
   - 'mtu'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 Point-to-Point Protocol over Ethernet (PPPoE, [RFC 2516](https://tools.ietf.org/html/rfc2516)) carries PPP links over an Ethernet network. Internet providers use it to give each subscriber a connection with a user name and a password, in place of a static address or DHCP. RouterOS has both sides:

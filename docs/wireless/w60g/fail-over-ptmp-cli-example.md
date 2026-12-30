@@ -7,7 +7,7 @@ tags:
   - 'bridging'
   - 'bonding'
 source: https://manual.mikrotik.com/docs/wireless/w60g/fail-over-ptmp-cli-example
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 In this example, one access point connects two stations over 60 GHz, with a 5 GHz link as a backup for each station. You can connect up to 8 stations to one access point.

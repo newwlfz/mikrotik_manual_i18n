@@ -7,7 +7,7 @@ tags:
   - 'firewall'
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 A HotSpot asks the users of a network to log in before they get network access. A device that connects to the HotSpot network gets an IP address and can resolve DNS names, but every web page that it opens over HTTP is replaced by the login page of the router, and all other traffic is rejected. After the user logs in, the device has network access until the user logs out or a limit is reached.

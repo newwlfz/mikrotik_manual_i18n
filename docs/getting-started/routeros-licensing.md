@@ -7,7 +7,7 @@ tags:
   - 'mikrotik-hardware'
   - 'chr'
 source: https://manual.mikrotik.com/docs/getting-started/routeros-licensing
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 Every RouterOS installation runs at a license level, which sets a few limits: on MikroTik hardware

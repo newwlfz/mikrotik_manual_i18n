@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ipv6/dhcp-relay/routes"
 sidebar_position: 4
 title: "routes"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-relay/routes
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 -----------

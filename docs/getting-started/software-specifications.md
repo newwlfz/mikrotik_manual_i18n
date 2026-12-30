@@ -6,7 +6,7 @@ tags:
   - 'firewall'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/getting-started/software-specifications
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 This page lists what RouterOS supports: the hardware it runs on, how to install and configure it, and

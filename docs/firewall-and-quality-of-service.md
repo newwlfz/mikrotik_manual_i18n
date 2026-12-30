@@ -7,7 +7,7 @@ tags:
   - 'qos'
   - 'nat'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 This section covers the firewall of RouterOS and its quality of service features. Use it to secure the router and the networks behind it, to translate addresses, and to classify traffic and control its bandwidth.

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/sup-output"
 sidebar_position: 33
 title: "sup-output"
 source: https://manual.mikrotik.com/docs/cli-reference/system/sup-output
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 -----------

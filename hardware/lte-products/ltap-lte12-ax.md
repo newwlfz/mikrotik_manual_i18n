@@ -2,7 +2,7 @@
 title: "LtAP LTE12 ax"
 slug: /ltap-lte12-ax
 source: https://manual.mikrotik.com/hardware/ltap-lte12-ax
-captured_at: '2026-12-29T10:13:35.400Z'
+captured_at: '2026-12-30T10:17:39.019Z'
 ---
 
 ![LtAP LTE12 ax black outdoor case, front view](/img/1a1314d7c7747634.webp)

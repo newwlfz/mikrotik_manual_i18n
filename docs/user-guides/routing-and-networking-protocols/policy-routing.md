@@ -7,7 +7,7 @@ tags:
   - 'routing'
   - 'policy-routing'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/policy-routing
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 Policy routing steers traffic that matches criteria to a specific gateway. Use it to force selected customers or protocols, such as HTTP traffic, to always use a particular gateway. It can also route local and overseas traffic through different gateways.

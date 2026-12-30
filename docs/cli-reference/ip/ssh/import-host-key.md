@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/ssh/import-host-key"
 sidebar_position: 2
 title: "import-host-key"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/ssh/import-host-key
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 -----------

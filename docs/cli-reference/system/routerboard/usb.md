@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/system/routerboard/usb"
 title: "usb"
 source: https://manual.mikrotik.com/docs/cli-reference/system/routerboard/usb
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 -----------

@@ -2,7 +2,7 @@
 title: "CSS318-16G-2S+IN"
 slug: /css318-16g-2s-plus-in
 source: https://manual.mikrotik.com/hardware/css318-16g-2s-plus-in
-captured_at: '2026-12-29T10:13:35.400Z'
+captured_at: '2026-12-30T10:17:39.019Z'
 ---
 
 ![CSS318-16G-2S+IN](/img/d7b7272e9046ba20.jpg)

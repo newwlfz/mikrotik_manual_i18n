@@ -8,7 +8,7 @@ tags:
   - 'marvell-prestera'
   - 'active-queue-management'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/quality-of-service
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 This page describes the switch chip **Quality of Service (QoS)** in RouterOS for devices with **[Marvell Prestera switch chips](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)**. The switch chip applies it to the packets it forwards between switch ports; packets sent to the CPU use separate queues (see To CPU QoS).

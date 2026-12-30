@@ -8,7 +8,7 @@ tags:
   - 'failover'
   - 'multihoming'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/two-providers
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 A network that has its own AS number and its own IP prefix can connect to two internet providers and stay reachable at the same addresses when one of them fails. This page sets up provider A as the main link and provider B as the backup.

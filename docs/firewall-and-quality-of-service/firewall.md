@@ -6,7 +6,7 @@ tags:
   - 'firewall'
   - 'packet-flow'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 ![A local network behind a router with a firewall: authorized access to and from the internet passes, unauthorized access from the internet is stopped](/img/f4625aee0e2b1d17.webp)

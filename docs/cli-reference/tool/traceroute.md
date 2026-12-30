@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/traceroute"
 sidebar_position: 25
 title: "traceroute"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/traceroute
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 -----------

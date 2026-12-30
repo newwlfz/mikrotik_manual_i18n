@@ -2,7 +2,7 @@
 title: "Quick Guide - Chateau LTE6 ax"
 slug: /quick-guide-chateau-lte6-ax
 source: https://manual.mikrotik.com/hardware/quick-guide-chateau-lte6-ax
-captured_at: '2026-12-29T10:13:35.400Z'
+captured_at: '2026-12-30T10:17:39.019Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-chateau-lte6-ax-918fbf6888da0e0695966f174610e984.pdf" target="_blank" rel="noopener">PDF file</a>.

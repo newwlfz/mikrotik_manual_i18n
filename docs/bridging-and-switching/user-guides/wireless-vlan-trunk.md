@@ -8,7 +8,7 @@ tags:
   - 'vlan'
   - 'wireless'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/wireless-vlan-trunk
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 A common task is to forward only a certain set of VLANs over a wireless point-to-point (PtP) link. Use bridge VLAN filtering for it, instead of other methods such as bridging VLAN interfaces.

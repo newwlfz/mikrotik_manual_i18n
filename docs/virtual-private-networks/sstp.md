@@ -8,7 +8,7 @@ tags:
   - 'vpn'
   - 'tls'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/sstp
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 The Secure Socket Tunneling Protocol (SSTP) carries a PPP link inside a TLS session. It uses TCP port 443, the port of HTTPS, so it passes most firewalls, NAT devices and web proxies. Use SSTP where networks block other VPN protocols.

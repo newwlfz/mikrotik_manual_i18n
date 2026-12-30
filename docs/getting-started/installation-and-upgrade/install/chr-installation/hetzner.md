@@ -7,7 +7,7 @@ tags:
   - 'chr'
   - 'hetzner'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/hetzner
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 To run CHR on [Hetzner Cloud](https://www.hetzner.com/cloud), start a cloud server in the rescue

@@ -7,7 +7,7 @@ tags:
   - 'bridge-vlan-filtering'
   - 'vlan'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 A bridge can filter VLANs in your network with the [bridge VLAN filtering](/docs/bridging-and-switching#bridge-vlan-filtering) feature. Use it instead of the known VLAN misconfigurations that cause performance or connectivity issues, such as the popular [VLAN in a bridge with a physical interface](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#vlan-in-a-bridge-with-a-physical-interface). The most important part of bridge VLAN filtering is the bridge VLAN table, which specifies which VLANs are allowed on each port. For a generic setup, follow the [Trunk and Access Ports](/docs/bridging-and-switching#vlan-example-trunk-and-access-ports) example. This guide explains the bridge VLAN table in depth and points out the behaviour to be aware of when you use bridge VLAN filtering.

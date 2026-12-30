@@ -2,7 +2,7 @@
 title: "RB2011UiAS-IN"
 slug: /rb2011uias-in
 source: https://manual.mikrotik.com/hardware/rb2011uias-in
-captured_at: '2026-12-29T10:13:35.400Z'
+captured_at: '2026-12-30T10:17:39.019Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/rb2011uias-in-d970b19c179e2c9fa4aee3593ac8d188.pdf" target="_blank" rel="noopener">PDF file</a>.

@@ -8,7 +8,7 @@ tags:
   - 'clock'
   - 'ntp'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/clock
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 The RouterOS system clock provides the local date and time for log entries, the [scheduler](/docs/system-information-and-utilities/scheduler), file creation times, certificate validity checks and other time-dependent functions. RouterOS keeps the time in UTC and applies the configured GMT offset, including daylight saving time (DST), when the time is displayed.

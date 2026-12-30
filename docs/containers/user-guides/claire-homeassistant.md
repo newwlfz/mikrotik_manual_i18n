@@ -9,7 +9,7 @@ tags:
   - 'matter'
   - 'thread'
 source: https://manual.mikrotik.com/docs/containers/user-guides/claire-homeassistant
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 Pair your Claire or Claire Lite air quality sensor with Home Assistant on **hAP be³ Media** to view sensor readings on your phone or in a web browser, and use them in automations and alerts.

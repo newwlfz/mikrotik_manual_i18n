@@ -2,7 +2,7 @@
 title: "hEX PoE lite"
 slug: /hex-poe-lite
 source: https://manual.mikrotik.com/hardware/hex-poe-lite
-captured_at: '2026-12-29T10:13:35.400Z'
+captured_at: '2026-12-30T10:17:39.019Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/hex-poe-lite-a525a9215b01e949faac10f3072e1c89.pdf" target="_blank" rel="noopener">PDF file</a>.

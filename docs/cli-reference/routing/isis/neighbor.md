@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/isis/neighbor"
 sidebar_position: 5
 title: "neighbor"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/isis/neighbor
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 -----------

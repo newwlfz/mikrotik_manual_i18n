@@ -8,7 +8,7 @@ tags:
   - 'smart'
   - 'cli'
 source: https://manual.mikrotik.com/docs/hardware/disks/smart
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 [*S.M.A.R.T. info CLI Reference*](/docs/cli-reference/disk/smart-info)

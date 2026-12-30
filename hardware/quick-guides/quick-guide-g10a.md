@@ -2,10 +2,10 @@
 title: "Quick Guide G10a"
 slug: /quick-guide-g10a
 source: https://manual.mikrotik.com/hardware/quick-guide-g10a
-captured_at: '2026-12-29T10:13:35.400Z'
+captured_at: '2026-12-30T10:17:39.019Z'
 ---
 
-This guide can be downloaded as a <a href="/assets/files/quick-guide-g10a-45608bfec47be541f8f58694be6a68d9.pdf" target="_blank" rel="noopener">PDF file</a>.
+This guide can be downloaded as a <a href="/assets/files/quick-guide-g10a-d26f4641d3d9528b207cd4b5b4cfd482.pdf" target="_blank" rel="noopener">PDF file</a>.
 
 **Models: RB911G-5HPacD-QRT (QRT 5 ac), RBDynaDishG-5HacD (DynaDish 5), RB911G-5HPnD-QRT (QRT 5), RBSXTG-5HPacD-SA (SXT SA5 ac), RBSXTG-5HPnD-SA (SXT SA5)**
 
@@ -1624,4 +1624,4 @@ RBSXTG-5HPacD-SA PoE In Ethernet Port (12-57 V DC) RBSXTG-5HPnD-SA PoE In Ethern
 IP54
 -40°..+70°C
 
-\#92951
+\#92951 \#93334

@@ -2,7 +2,7 @@
 title: "FTC11XG"
 slug: /ftc11xg
 source: https://manual.mikrotik.com/hardware/ftc11xg
-captured_at: '2026-12-29T10:13:35.400Z'
+captured_at: '2026-12-30T10:17:39.019Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/ftc11xg-de8584eb880ce167de60c83b18469725.pdf" target="_blank" rel="noopener">PDF file</a>.

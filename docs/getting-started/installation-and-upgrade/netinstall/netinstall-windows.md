@@ -6,7 +6,7 @@ description: 'Install or reinstall RouterOS with Netinstall on Windows: prepare 
 tags:
   - 'netinstall'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/netinstall/netinstall-windows
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 This guide explains how to install RouterOS on a MikroTik device with [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall) on a Windows computer.

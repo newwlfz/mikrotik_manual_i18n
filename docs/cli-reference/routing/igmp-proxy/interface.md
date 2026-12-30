@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/igmp-proxy/interface"
 sidebar_position: 1
 title: "interface"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/igmp-proxy/interface
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 -----------

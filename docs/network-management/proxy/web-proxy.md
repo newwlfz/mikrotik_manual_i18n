@@ -8,7 +8,7 @@ tags:
   - 'firewall'
   - 'caching'
 source: https://manual.mikrotik.com/docs/network-management/proxy/web-proxy
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 **Sub-menu:** `/ip/proxy`

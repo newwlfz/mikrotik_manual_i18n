@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ipv6/dhcp-relay/option"
 sidebar_position: 2
 title: "option"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-relay/option
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 -----------

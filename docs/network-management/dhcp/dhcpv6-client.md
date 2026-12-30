@@ -7,7 +7,7 @@ tags:
   - 'dhcpv6'
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-client
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 **Sub-menu:** `/ipv6/dhcp-client`

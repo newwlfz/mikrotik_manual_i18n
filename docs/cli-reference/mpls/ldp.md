@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/mpls/ldp"
 title: "ldp"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/ldp
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 -----------

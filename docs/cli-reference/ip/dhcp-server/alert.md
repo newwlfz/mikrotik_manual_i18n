@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/dhcp-server/alert"
 title: "alert"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/alert
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 -----------

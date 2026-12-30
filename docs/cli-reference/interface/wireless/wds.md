@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/wireless/wds"
 title: "wds"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/wds
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 -----------

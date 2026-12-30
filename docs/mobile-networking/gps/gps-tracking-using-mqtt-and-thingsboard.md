@@ -8,7 +8,7 @@ tags:
   - 'thingsboard'
   - 'gps'
 source: https://manual.mikrotik.com/docs/mobile-networking/gps/gps-tracking-using-mqtt-and-thingsboard
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 Many RouterOS devices have [GPS](/docs/mobile-networking/gps/docs/mobile-networking/gps) support. It allows RouterOS to determine the precise location of its GPS receiver. GPS coordinates will indicate the latitude and the longitude values (among other parameters) of the current position.
