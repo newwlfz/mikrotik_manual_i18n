@@ -517,7 +517,7 @@ jobs:
             // locale-chain decision: pure helper (see tools/ci/heartbeat-decisions.mjs)
             const { pathToFileURL } = require('node:url');
             const path = require('node:path');
-            const { decide, deriveTargetsFromRegistry, describeTargetChange, REPO_FULL_PATTERN } = await import(
+            const { decide, deriveTargetsFromRegistry, describeTargetChange } = await import(
               pathToFileURL(path.join(require('node:process').cwd(), 'tools/ci/heartbeat-decisions.mjs')).href
             );
 
