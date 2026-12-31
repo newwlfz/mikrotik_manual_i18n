@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/user-manager/profile-limitation"
 sidebar_position: 8
 title: "profile-limitation"
 source: https://manual.mikrotik.com/docs/cli-reference/user-manager/profile-limitation
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 -----------

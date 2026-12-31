@@ -2,7 +2,7 @@
 title: "QRT 5 ac"
 slug: /qrt-5-ac
 source: https://manual.mikrotik.com/hardware/qrt-5-ac
-captured_at: '2026-12-30T10:17:39.019Z'
+captured_at: '2026-12-31T10:10:59.399Z'
 ---
 
 ## Safety Warnings

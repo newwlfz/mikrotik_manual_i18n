@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/sniffer"
 sidebar_position: 25
 title: "sniffer"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/sniffer
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 -----------

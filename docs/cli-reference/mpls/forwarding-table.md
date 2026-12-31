@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/mpls/forwarding-table"
 sidebar_position: 1
 title: "forwarding-table"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/forwarding-table
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 -----------

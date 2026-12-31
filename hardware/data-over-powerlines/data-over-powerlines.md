@@ -2,7 +2,7 @@
 title: "Data over Powerlines"
 slug: /data-over-powerlines
 source: https://manual.mikrotik.com/hardware/data-over-powerlines
-captured_at: '2026-12-30T10:17:39.019Z'
+captured_at: '2026-12-31T10:10:59.399Z'
 ---
 
 PWR-LINE devices carry Ethernet over the existing electrical wiring. Pages cover the AP, PRO and base models, including pairing and network setup.

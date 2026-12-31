@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/caps-man/interface/reselect-channel"
 sidebar_position: 3
 title: "reselect-channel"
 source: https://manual.mikrotik.com/docs/cli-reference/caps-man/interface/reselect-channel
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 -----------

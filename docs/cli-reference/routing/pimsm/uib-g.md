@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/pimsm/uib-g"
 sidebar_position: 8
 title: "uib-g"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/pimsm/uib-g
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 -----------

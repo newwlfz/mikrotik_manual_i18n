@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/user-manager/generate-report"
 sidebar_position: 4
 title: "generate-report"
 source: https://manual.mikrotik.com/docs/cli-reference/user-manager/generate-report
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 -----------

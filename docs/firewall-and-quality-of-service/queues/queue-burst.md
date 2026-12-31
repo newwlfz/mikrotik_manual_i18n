@@ -8,7 +8,7 @@ tags:
   - 'qos'
   - 'traffic-management'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-burst
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 Burst is a feature that allows satisfying queue requirements for additional bandwidth even if the required rate is bigger than **MIR** (**max-limit**) for a limited period of time.

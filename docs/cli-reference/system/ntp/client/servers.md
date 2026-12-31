@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/ntp/client/servers"
 sidebar_position: 2
 title: "servers"
 source: https://manual.mikrotik.com/docs/cli-reference/system/ntp/client/servers
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 -----------

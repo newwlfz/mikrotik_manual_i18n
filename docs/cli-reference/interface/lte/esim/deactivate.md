@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/lte/esim/deactivate"
 sidebar_position: 2
 title: "deactivate"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/lte/esim/deactivate
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 -----------

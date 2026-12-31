@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/ethernet/switch/l3hw-settings"
 title: "l3hw-settings"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/l3hw-settings
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 -----------

@@ -3,7 +3,7 @@ sidebar_key: "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beac
 sidebar_position: 1
 title: "MikroTik Beacon Manager for Android devices"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 ##

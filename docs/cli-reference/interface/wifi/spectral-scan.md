@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/spectral-scan"
 sidebar_position: 26
 title: "spectral-scan"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/spectral-scan
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 -----------

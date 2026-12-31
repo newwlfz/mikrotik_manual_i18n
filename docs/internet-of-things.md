@@ -7,7 +7,7 @@ tags:
   - 'gpio'
   - 'lora'
 source: https://manual.mikrotik.com/docs/internet-of-things
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 Internet of Things documentation covers RouterOS IoT features such as Bluetooth, GPIO, LoRa, MQTT, and Wiliot. Use this section to connect RouterOS devices to sensors, gateways, and IoT platforms.

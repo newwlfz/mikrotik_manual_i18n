@@ -3,9 +3,9 @@
  "section": "docs",
  "version": "7.26",
  "route_version": "7.26",
- "generated_at": "2026-12-30T10:17:38.650Z",
+ "generated_at": "2026-12-31T10:10:58.990Z",
  "source": "https://manual.mikrotik.com/llms.txt",
- "corpus_etag": "W/\"6b34c331-1fe911e\"",
+ "corpus_etag": "W/\"6b3614b5-1fe911e\"",
  "docs_dir": "docs",
  "upstream_dir": "upstream/7.26",
  "totals": {

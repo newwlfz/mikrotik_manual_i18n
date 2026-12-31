@@ -7,7 +7,7 @@ tags:
   - 'queue-types'
   - 'qos'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 A queue type is a named set of settings for one queuing algorithm. The algorithm is the `kind` of the queue type. It decides which packet a queue sends next, how many packets the queue holds and which packets it drops.

@@ -8,7 +8,7 @@ tags:
   - 'storage'
   - 'backup'
 source: https://manual.mikrotik.com/docs/storage/raid/hot-spare
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 A hot spare is a disk that waits in the array for a member to fail. When a member fails, the rebuild starts on the spare at once. The spare is a member of the array with `raid-role=spare`.

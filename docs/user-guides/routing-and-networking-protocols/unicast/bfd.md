@@ -7,7 +7,7 @@ tags:
   - 'routing'
   - 'bfd'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bfd
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 Bidirectional Forwarding Detection (BFD) checks that the path to a neighbor router forwards packets in

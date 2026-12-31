@@ -6,7 +6,7 @@ description: 'How the MikroTik RouterOS manual is organized, how to find informa
 tags:
   - 'cli-reference'
 source: https://manual.mikrotik.com/docs/introduction
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 pagination_prev: null
 ---
 

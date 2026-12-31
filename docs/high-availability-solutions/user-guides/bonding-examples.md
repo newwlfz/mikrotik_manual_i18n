@@ -7,7 +7,7 @@ tags:
   - 'bonding'
   - 'eoip'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/user-guides/bonding-examples
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 ## Bond two EoIP tunnels over two links

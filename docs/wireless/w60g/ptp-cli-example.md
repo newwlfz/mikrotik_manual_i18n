@@ -8,7 +8,7 @@ tags:
   - 'wireless'
   - 'ptp'
 source: https://manual.mikrotik.com/docs/wireless/w60g/ptp-cli-example
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 This example connects two Ethernet networks with a transparent 60 GHz bridge. Replace the SSID and the password with your own values, and set `region` to the region where you use the devices.

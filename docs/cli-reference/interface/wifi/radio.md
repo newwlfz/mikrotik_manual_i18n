@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/wifi/radio"
 title: "radio"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/radio
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 -----------

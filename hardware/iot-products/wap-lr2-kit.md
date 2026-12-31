@@ -2,7 +2,7 @@
 title: "wAP LR2 kit"
 slug: /wap-lr2-kit
 source: https://manual.mikrotik.com/hardware/wap-lr2-kit
-captured_at: '2026-12-30T10:17:39.019Z'
+captured_at: '2026-12-31T10:10:59.399Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/wap-lr2-kit-fa62f79311e938de232ecbc315ce427d.pdf" target="_blank" rel="noopener">PDF file</a>.

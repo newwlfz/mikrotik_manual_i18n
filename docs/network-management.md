@@ -6,7 +6,7 @@ tags:
   - 'dhcp'
   - 'dns'
 source: https://manual.mikrotik.com/docs/network-management
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 This section covers the services a router provides to the hosts on its networks and the services it uses itself:

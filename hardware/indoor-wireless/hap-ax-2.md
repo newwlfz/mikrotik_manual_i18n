@@ -2,7 +2,7 @@
 title: "hAP ax²"
 slug: /hap-ax-2
 source: https://manual.mikrotik.com/hardware/hap-ax-2
-captured_at: '2026-12-30T10:17:39.019Z'
+captured_at: '2026-12-31T10:10:59.399Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/hap-ax-2-081181928e81c70efdbe1b420d477b7f.pdf" target="_blank" rel="noopener">PDF file</a>.

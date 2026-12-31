@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/zerotier/peer/hint"
 sidebar_position: 1
 title: "hint"
 source: https://manual.mikrotik.com/docs/cli-reference/zerotier/peer/hint
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 -----------

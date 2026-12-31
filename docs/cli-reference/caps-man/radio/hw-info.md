@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/caps-man/radio/hw-info"
 sidebar_position: 1
 title: "hw-info"
 source: https://manual.mikrotik.com/docs/cli-reference/caps-man/radio/hw-info
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 -----------

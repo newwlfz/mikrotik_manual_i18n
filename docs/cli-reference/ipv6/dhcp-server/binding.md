@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ipv6/dhcp-server/binding"
 title: "binding"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-server/binding
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 -----------

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/lte/esim/esim-id"
 sidebar_position: 4
 title: "esim-id"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/lte/esim/esim-id
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 -----------

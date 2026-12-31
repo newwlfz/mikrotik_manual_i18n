@@ -2,7 +2,7 @@
 title: "LHG XL 52 ac"
 slug: /lhg-xl-52-ac
 source: https://manual.mikrotik.com/hardware/lhg-xl-52-ac
-captured_at: '2026-12-30T10:17:39.019Z'
+captured_at: '2026-12-31T10:10:59.399Z'
 ---
 
 ![LHG XL 52 ac](/img/d0a3ba8554b1fc5b.webp)

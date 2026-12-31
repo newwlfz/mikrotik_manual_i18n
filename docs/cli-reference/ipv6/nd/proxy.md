@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ipv6/nd/proxy"
 sidebar_position: 2
 title: "proxy"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/nd/proxy
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 -----------

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/pool/used"
 sidebar_position: 1
 title: "used"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/pool/used
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 -----------

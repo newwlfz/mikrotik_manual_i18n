@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/ip/cloud/back-to-home-user"
 title: "back-to-home-user"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/cloud/back-to-home-user
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 -----------

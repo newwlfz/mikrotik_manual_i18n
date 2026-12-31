@@ -7,7 +7,7 @@ tags:
   - 'routing'
   - 'rip'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/rip
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 RIP (Routing Information Protocol) is a distance-vector routing protocol. Each router sends its routes to

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/pimsm/bsr/rp-set"
 sidebar_position: 3
 title: "rp-set"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/pimsm/bsr/rp-set
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 -----------

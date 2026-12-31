@@ -8,7 +8,7 @@ tags:
   - 'product-naming'
   - 'board-features'
 source: https://manual.mikrotik.com/docs/hardware/product-naming
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 MikroTik product codes can look confusing at first, but they all follow a logical naming convention. With it, you can identify the key features and specifications of a product from its code. This page explains each segment of MikroTik product codes and decodes some model numbers as examples.

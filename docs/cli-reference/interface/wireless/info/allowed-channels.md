@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wireless/info/allowed-channels"
 sidebar_position: 1
 title: "allowed-channels"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/info/allowed-channels
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 -----------

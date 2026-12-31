@@ -2,7 +2,7 @@
 title: "Safety and Regulatory information - NetBox 5 ax Lite"
 slug: /safety-regulatory-information-netbox-5
 source: https://manual.mikrotik.com/hardware/safety-regulatory-information-netbox-5
-captured_at: '2026-12-30T10:17:39.019Z'
+captured_at: '2026-12-31T10:10:59.399Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/safety-regulatory-information-netbox-5-d90f38f63d17302d653daa08b5e17061.pdf" target="_blank" rel="noopener">PDF file</a>.

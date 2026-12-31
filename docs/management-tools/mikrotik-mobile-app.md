@@ -6,7 +6,7 @@ description: 'The MikroTik mobile app provides both basic and advanced configura
 tags:
   - 'management'
 source: https://manual.mikrotik.com/docs/management-tools/mikrotik-mobile-app
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 The MikroTik mobile app is available for Android and iOS. It is a convenient way to configure a new device: a simple setup screen covers the most basic settings of your new router, and an advanced menu serves more experienced users.

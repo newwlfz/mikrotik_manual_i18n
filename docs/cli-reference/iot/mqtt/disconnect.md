@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/iot/mqtt/disconnect"
 sidebar_position: 3
 title: "disconnect"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/disconnect
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 -----------

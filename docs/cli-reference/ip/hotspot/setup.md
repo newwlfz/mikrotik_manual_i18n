@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/hotspot/setup"
 sidebar_position: 8
 title: "setup"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/setup
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 -----------
