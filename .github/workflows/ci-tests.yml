@@ -1,0 +1,61 @@
+name: CI tests
+
+# Offline unit tests for the hub toolchain and the shared CI helpers.
+# No secrets, no network calls to external services, no deploy or push side effects.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Keep npm's cache on the runner temp dir: .npmrc points it at ../work/npm-cache,
+      # which is shared with setup-node's cache only when both use the same path.
+      - name: Prepare npm cache directory
+        env:
+          NPM_CONFIG_CACHE: ${{ runner.temp }}/npm-cache
+        run: mkdir -p "$NPM_CONFIG_CACHE"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        env:
+          NPM_CONFIG_CACHE: ${{ runner.temp }}/npm-cache
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+        env:
+          NPM_CONFIG_CACHE: ${{ runner.temp }}/npm-cache
+
+      - name: Run offline tests
+        run: |
+          set -eu
+          npm run test:template-ci
+          npm run test:commit-state
+          npm run test:heartbeat-decisions
+          npm run test:locale-targets
+          npm run test:heartbeat
+          npm run test:asset-origin
+          npm run test:ensure-pages
+          npm run test:evolution-audit
+          npm run test:hub-imports
+          npm run test:dead-asset-refs
+          npm run test:locale
+          npm run test:redirect
+          npm run test:remark-root-refs
+          npm run test:sync-assets
+          npm run test:sync-orphans
+          npm run test:sync-issues
