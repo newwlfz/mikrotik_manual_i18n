@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/routing/stats/process"
 title: "process"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/stats/process
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 -----------

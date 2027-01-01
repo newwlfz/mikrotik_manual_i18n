@@ -2,7 +2,7 @@
 title: "CCR1009-7G-1C-1S+"
 slug: /ccr1009-7g-1c-1s-plus
 source: https://manual.mikrotik.com/hardware/ccr1009-7g-1c-1s-plus
-captured_at: '2026-12-31T10:10:59.399Z'
+captured_at: '2027-01-01T10:41:17.414Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/ccr1009-7g-1c-1s-plus-3bf1aecfa3a87edff1392ee44ed0b07d.pdf" target="_blank" rel="noopener">PDF file</a>.

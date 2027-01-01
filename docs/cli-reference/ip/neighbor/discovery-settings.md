@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/neighbor/discovery-settings"
 sidebar_position: 1
 title: "discovery-settings"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/neighbor/discovery-settings
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 -----------

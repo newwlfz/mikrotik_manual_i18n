@@ -2,7 +2,7 @@
 title: "SXT R"
 slug: /sxt-r
 source: https://manual.mikrotik.com/hardware/sxt-r
-captured_at: '2026-12-31T10:10:59.399Z'
+captured_at: '2027-01-01T10:41:17.414Z'
 ---
 
 ![SXT R](/img/c940bb43baa154ad.webp)

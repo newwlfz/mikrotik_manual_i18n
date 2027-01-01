@@ -2,7 +2,7 @@
 title: "CRS504-4XQ-OUT"
 slug: /crs504-4xq-out
 source: https://manual.mikrotik.com/hardware/crs504-4xq-out
-captured_at: '2026-12-31T10:10:59.399Z'
+captured_at: '2027-01-01T10:41:17.414Z'
 ---
 
 ![CRS504-4XQ-OUT](/img/88498ad0f5a4d896.jpg)

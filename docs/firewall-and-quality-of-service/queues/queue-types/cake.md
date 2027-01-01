@@ -8,7 +8,7 @@ tags:
   - 'diffserv'
   - 'flow-isolation'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/cake
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 CAKE (Common Applications Kept Enhanced) is a shaping-capable queue discipline that combines COBALT active queue management, a deficit-mode shaper, DRR++ flow isolation, simplified DiffServ handling, and link-layer overhead compensation.

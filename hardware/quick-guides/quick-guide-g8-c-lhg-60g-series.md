@@ -2,7 +2,7 @@
 title: "Quick Guide G8-c - LHG 60G series"
 slug: /quick-guide-g8-c-lhg-60g-series
 source: https://manual.mikrotik.com/hardware/quick-guide-g8-c-lhg-60g-series
-captured_at: '2026-12-31T10:10:59.399Z'
+captured_at: '2027-01-01T10:41:17.414Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/quick-guide-g8-c-lhg-60g-series-f95a3bdebe3fed80aa4bb3266db83d72.pdf" target="_blank" rel="noopener">PDF file</a>.

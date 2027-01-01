@@ -2,7 +2,7 @@
 title: "MTP250 series"
 slug: /mtp250-series
 source: https://manual.mikrotik.com/hardware/mtp250-series
-captured_at: '2026-12-31T10:10:59.399Z'
+captured_at: '2027-01-01T10:41:17.414Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/mtp250-series-4ca4134f44535a47cb68803a93922e88.pdf" target="_blank" rel="noopener">PDF file</a>.

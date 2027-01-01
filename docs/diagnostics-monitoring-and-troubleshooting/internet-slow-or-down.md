@@ -7,7 +7,7 @@ tags:
   - 'internet'
   - 'slow internet'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/internet-slow-or-down
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 This page helps to find where the problem is: in the provider's network, on the router, or between the router and one device. The commands are for a home or office router with the default configuration, where `ether1` is the internet port and `bridge` is the local network. Run them in a terminal, for example **New Terminal** in WinBox.

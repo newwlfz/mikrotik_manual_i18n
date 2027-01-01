@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/tool/traffic-generator/inject-pcap"
 sidebar_position: 1
 title: "inject-pcap"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/traffic-generator/inject-pcap
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 -----------

@@ -2,7 +2,7 @@
 sidebar_key: "cli-reference/interface/ppp-client"
 title: "ppp-client"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ppp-client
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 -----------

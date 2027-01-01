@@ -5,7 +5,7 @@ description: 'Cloud Hosted Router (CHR) is RouterOS for virtual machines and clo
 tags:
   - 'licensing'
 source: https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 Cloud Hosted Router (CHR) is the edition of RouterOS that runs as a virtual machine or a cloud

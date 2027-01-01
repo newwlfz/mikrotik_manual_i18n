@@ -7,7 +7,7 @@ tags:
   - 'lora'
   - 'iot'
 source: https://manual.mikrotik.com/docs/internet-of-things/lora/user-guides/chirpstack
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 [ChirpStack](https://www.chirpstack.io/) is an open-source LoRaWAN server, which you can install locally.

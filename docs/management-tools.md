@@ -7,7 +7,7 @@ tags:
   - 'ssh'
   - 'winbox'
 source: https://manual.mikrotik.com/docs/management-tools
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 This section covers the interfaces and utilities you use to reach, configure and manage RouterOS devices:

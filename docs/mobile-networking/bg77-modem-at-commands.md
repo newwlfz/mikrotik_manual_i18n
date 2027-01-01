@@ -2,7 +2,7 @@
 sidebar_key: "mobile-networking/bg77-modem-at-commands"
 title: "BG77 modem AT commands"
 source: https://manual.mikrotik.com/docs/mobile-networking/bg77-modem-at-commands
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 ## Overview

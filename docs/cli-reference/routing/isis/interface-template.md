@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/isis/interface-template"
 sidebar_position: 2
 title: "interface-template"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/isis/interface-template
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 -----------

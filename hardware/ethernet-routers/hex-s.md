@@ -2,7 +2,7 @@
 title: "hEX S"
 slug: /hex-s
 source: https://manual.mikrotik.com/hardware/hex-s
-captured_at: '2026-12-31T10:10:59.399Z'
+captured_at: '2027-01-01T10:41:17.414Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/hex-s-dba12f5dc574053224161edaf266f7f9.pdf" target="_blank" rel="noopener">PDF file</a>.

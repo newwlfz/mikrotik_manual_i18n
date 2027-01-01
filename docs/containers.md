@@ -6,7 +6,7 @@ tags:
   - 'container'
   - 'security'
 source: https://manual.mikrotik.com/docs/containers
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 This section covers RouterOS container support, including container configuration, virtual Ethernet interfaces, storage, and application examples. Use it to run supported containerized services on RouterOS devices.

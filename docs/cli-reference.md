@@ -3,7 +3,7 @@ sidebar_key: "cli-reference"
 title: "CLI Reference"
 description: 'The CLI reference documents RouterOS command menus and properties by console path. Use this section to look up command syntax, configuration objects, and operational commands for RouterOS features.'
 source: https://manual.mikrotik.com/docs/cli-reference
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 The CLI reference documents RouterOS command menus and properties by console path. Use this section to look up command syntax, configuration objects, and operational commands for RouterOS features.

@@ -8,7 +8,7 @@ tags:
   - 'mtu'
   - 'jumbo-frames'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/esxi
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 Create the virtual machine as described in [CHR: Installation](/docs/getting-started/installation-and-upgrade/install/chr-installation), with the VMDK image or the OVA

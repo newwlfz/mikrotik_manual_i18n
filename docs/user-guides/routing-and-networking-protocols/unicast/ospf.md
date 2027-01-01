@@ -6,7 +6,7 @@ tags:
   - 'routing'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 OSPF (Open Shortest Path First) is a link-state Interior Gateway Protocol (IGP). RouterOS runs OSPF

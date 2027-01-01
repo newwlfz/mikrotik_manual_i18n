@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/user-manager/database/migrate-legacy-db"
 sidebar_position: 2
 title: "migrate-legacy-db"
 source: https://manual.mikrotik.com/docs/cli-reference/user-manager/database/migrate-legacy-db
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 -----------

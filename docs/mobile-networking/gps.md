@@ -5,7 +5,7 @@ description: 'This page documents GPS configuration and monitoring in MikroTik R
 tags:
   - 'gps'
 source: https://manual.mikrotik.com/docs/mobile-networking/gps
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 This section covers GPS tracking examples. Use it to send RouterOS GPS data to HTTP endpoints, MQTT brokers, and IoT platforms.

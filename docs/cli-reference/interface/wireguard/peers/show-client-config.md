@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/wireguard/peers/show-client-config"
 sidebar_position: 1
 title: "show-client-config"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireguard/peers/show-client-config
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 -----------

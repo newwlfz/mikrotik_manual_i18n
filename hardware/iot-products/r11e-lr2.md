@@ -2,7 +2,7 @@
 title: "R11e-LR2"
 slug: /r11e-lr2
 source: https://manual.mikrotik.com/hardware/r11e-lr2
-captured_at: '2026-12-31T10:10:59.399Z'
+captured_at: '2027-01-01T10:41:17.414Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/r11e-lr2-31679419e5e4a56e1f4d2b5566cb004f.pdf" target="_blank" rel="noopener">PDF file</a>.

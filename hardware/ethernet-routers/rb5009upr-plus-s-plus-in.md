@@ -2,7 +2,7 @@
 title: "RB5009UPr+S+IN"
 slug: /rb5009upr-plus-s-plus-in
 source: https://manual.mikrotik.com/hardware/rb5009upr-plus-s-plus-in
-captured_at: '2026-12-31T10:10:59.399Z'
+captured_at: '2027-01-01T10:41:17.414Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/rb5009upr-plus-s-plus-in-2913317389d1fc5ef2e476a22d3b52b3.pdf" target="_blank" rel="noopener">PDF file</a>.

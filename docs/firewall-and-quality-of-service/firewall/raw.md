@@ -7,7 +7,7 @@ tags:
   - 'firewall'
   - 'raw'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/raw
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 The firewall RAW table processes packets before [connection tracking](/docs/firewall-and-quality-of-service/connection-tracking). It has two uses:

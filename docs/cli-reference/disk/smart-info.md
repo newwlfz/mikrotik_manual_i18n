@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/disk/smart-info"
 sidebar_position: 15
 title: "smart-info"
 source: https://manual.mikrotik.com/docs/cli-reference/disk/smart-info
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 -----------

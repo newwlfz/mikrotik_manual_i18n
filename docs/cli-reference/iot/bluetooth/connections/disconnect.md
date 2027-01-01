@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/iot/bluetooth/connections/disconnect"
 sidebar_position: 4
 title: "disconnect"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/disconnect
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 -----------

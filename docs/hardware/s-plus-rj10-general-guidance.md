@@ -7,7 +7,7 @@ tags:
   - 's-rj10'
   - 'transceiver-cooling'
 source: https://manual.mikrotik.com/docs/hardware/s-plus-rj10-general-guidance
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 ## Summary

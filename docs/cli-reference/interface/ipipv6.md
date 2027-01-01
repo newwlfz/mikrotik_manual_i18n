@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ipipv6"
 sidebar_position: 13
 title: "ipipv6"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ipipv6
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 -----------

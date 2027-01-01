@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/cmr/layout/rebuild-links"
 sidebar_position: 4
 title: "rebuild-links"
 source: https://manual.mikrotik.com/docs/cli-reference/cmr/layout/rebuild-links
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 -----------

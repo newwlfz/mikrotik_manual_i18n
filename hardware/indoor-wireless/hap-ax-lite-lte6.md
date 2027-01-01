@@ -2,7 +2,7 @@
 title: "hAP ax lite LTE6"
 slug: /hap-ax-lite-lte6
 source: https://manual.mikrotik.com/hardware/hap-ax-lite-lte6
-captured_at: '2026-12-31T10:10:59.399Z'
+captured_at: '2027-01-01T10:41:17.414Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/hap-ax-lite-lte6-2c5cde83318044bd649590491fd3c598.pdf" target="_blank" rel="noopener">PDF file</a>.

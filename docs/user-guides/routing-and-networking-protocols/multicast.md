@@ -7,7 +7,7 @@ tags:
   - 'igmp'
   - 'pim'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/multicast
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 RouterOS forwards IP multicast between networks in two ways, and it can act as a multicast receiver for tests:

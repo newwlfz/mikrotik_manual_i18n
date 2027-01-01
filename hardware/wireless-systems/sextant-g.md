@@ -2,7 +2,7 @@
 title: "SEXTANT G"
 slug: /sextant-g
 source: https://manual.mikrotik.com/hardware/sextant-g
-captured_at: '2026-12-31T10:10:59.399Z'
+captured_at: '2027-01-01T10:41:17.414Z'
 ---
 
 ![SEXTANT G](/img/69bc768aa04e219f.webp)

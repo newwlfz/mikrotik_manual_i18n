@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/ipsec/key/rsa/generate-key"
 sidebar_position: 2
 title: "generate-key"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/ipsec/key/rsa/generate-key
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 -----------

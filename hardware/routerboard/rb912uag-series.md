@@ -2,7 +2,7 @@
 title: "RB912UAG-series"
 slug: /rb912uag-series
 source: https://manual.mikrotik.com/hardware/rb912uag-series
-captured_at: '2026-12-31T10:10:59.399Z'
+captured_at: '2027-01-01T10:41:17.414Z'
 ---
 
 ![RB912UAG-series](/img/0a33cf47745dd39e.jpg)

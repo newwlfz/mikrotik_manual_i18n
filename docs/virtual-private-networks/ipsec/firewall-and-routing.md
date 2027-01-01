@@ -8,7 +8,7 @@ tags:
   - 'firewall'
   - 'routing'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/firewall-and-routing
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 This page has the firewall rules that IPsec needs, the ways to accept only encrypted traffic, and what to do when a router has several WAN links or several public addresses.

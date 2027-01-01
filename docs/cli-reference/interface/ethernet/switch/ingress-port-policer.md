@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/ingress-port-policer"
 sidebar_position: 7
 title: "ingress-port-policer"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/ingress-port-policer
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 -----------

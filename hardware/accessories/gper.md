@@ -2,7 +2,7 @@
 title: "GPeR"
 slug: /gper
 source: https://manual.mikrotik.com/hardware/gper
-captured_at: '2026-12-31T10:10:59.399Z'
+captured_at: '2027-01-01T10:41:17.414Z'
 ---
 
 This guide can be downloaded as a <a href="/assets/files/gper-65963f0b650b7c470090a801ba100088.pdf" target="_blank" rel="noopener">PDF file</a>.

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ipv6/dhcp-server/option/sets"
 sidebar_position: 1
 title: "sets"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-server/option/sets
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 -----------

@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/partitions/copy-to"
 sidebar_position: 2
 title: "copy-to"
 source: https://manual.mikrotik.com/docs/cli-reference/partitions/copy-to
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 -----------

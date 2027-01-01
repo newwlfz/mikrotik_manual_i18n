@@ -7,7 +7,7 @@ tags:
   - 'bonding'
   - 'vrrp'
 source: https://manual.mikrotik.com/docs/high-availability-solutions
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 This section is about keeping the network working when a link or a device fails, and about using several links at the same time.

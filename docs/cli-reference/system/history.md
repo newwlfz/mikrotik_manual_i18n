@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/system/history"
 sidebar_position: 11
 title: "history"
 source: https://manual.mikrotik.com/docs/cli-reference/system/history
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 -----------

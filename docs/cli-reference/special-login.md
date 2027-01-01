@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/special-login"
 sidebar_position: 35
 title: "special-login"
 source: https://manual.mikrotik.com/docs/cli-reference/special-login
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 -----------

@@ -7,7 +7,7 @@ tags:
   - 'leds'
   - 'system-configuration'
 source: https://manual.mikrotik.com/docs/hardware/leds
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 The `/system/leds` menu sets what each LED of the device shows: interface traffic or link speed, wireless signal strength, modem signal, PoE out state, CAPsMAN connection, or a fixed on or off state that a script can switch.

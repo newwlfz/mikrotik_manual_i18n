@@ -8,7 +8,7 @@ tags:
   - 'packet-scheduling'
   - 'traffic-shaping'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-size
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 The maximum permissible queue size could be specified as a maximum memory limit, but a lot of algorithms simplify it to a maximum number of packets, so the actual memory used varies depending on the size of the packets.

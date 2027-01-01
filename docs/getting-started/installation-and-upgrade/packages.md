@@ -7,7 +7,7 @@ tags:
   - 'packages'
   - 'system-packages'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 RouterOS features come in packages, files with the `.npk` extension. Most features are in the

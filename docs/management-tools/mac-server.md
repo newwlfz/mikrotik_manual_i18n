@@ -8,7 +8,7 @@ tags:
   - 'mac-telnet'
   - 'mac-winbox'
 source: https://manual.mikrotik.com/docs/management-tools/mac-server
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 The MAC server lets you reach a router by its MAC address from a device on the same layer-2 segment, without any IP configuration on either side. It serves three things:

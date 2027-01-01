@@ -4,7 +4,7 @@ sidebar_position: 2
 title: "Moving your RAID array to a different device"
 description: 'This page explains how to move a RAID 5 array from an old device to a new one by creating the RAID on the new device, ejecting disks from the old device, and transferring them to the new device where RouterOS automatically recognises and mounts the array.'
 source: https://manual.mikrotik.com/docs/storage/raid/moving-array
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 It is possible to move your RAID array from one device to another.

@@ -8,7 +8,7 @@ tags:
   - 'auto-negotiation'
   - 'link-modes'
 source: https://manual.mikrotik.com/docs/wired-connections/ethernet
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 MikroTik RouterOS supports various types of Ethernet interfaces - ranging from 10Mbps to 10Gbps Ethernet over copper twisted pair, 1Gbps, 10Gbps, 25Gbps SFP/SFP+/SFP28 interfaces and 40Gbps, 100Gbps, 200Gbps, 400Gbps QSFP+/QSFP28/QSFP56/QSFP56-DD interfaces. Certain RouterBoard devices are equipped with a combo interface that simultaneously contains two interface types (for example, Ethernet over twisted pair and an SFP/SFP+ interface), allowing selection of the most suitable option or creation of a physical link failover. RouterOS controls Ethernet properties such as link speed, auto-negotiation and duplex mode, shows transceiver diagnostic information and a wide range of Ethernet statistics.

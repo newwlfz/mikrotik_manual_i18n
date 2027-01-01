@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/routing/filter/select-rule"
 sidebar_position: 8
 title: "select-rule"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/filter/select-rule
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 -----------

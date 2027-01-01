@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/interface/monitor-traffic"
 sidebar_position: 22
 title: "monitor-traffic"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/monitor-traffic
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 -----------

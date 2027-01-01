@@ -3,7 +3,7 @@ sidebar_key: "internet-of-things/bluetooth/user-guides/sending-temperature-readi
 sidebar_position: 7
 title: "Sending temperature readings from the TG-BT5-OUT tag to ThingsBoard"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 ## Introduction

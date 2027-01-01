@@ -3,7 +3,7 @@ sidebar_key: "cli-reference/ip/dns/cache/flush"
 sidebar_position: 2
 title: "flush"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dns/cache/flush
-captured_at: '2026-12-31T10:10:58.990Z'
+captured_at: '2027-01-01T10:41:17.099Z'
 ---
 
 -----------
