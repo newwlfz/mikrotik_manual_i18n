@@ -49,6 +49,7 @@
     "test:evolution-audit": "node --test tools/ci/evolution-audit.test.mjs",
     "test:heartbeat": "node --test tools/ci/heartbeat-targets.test.mjs",
     "test:heartbeat-decisions": "node --test tools/ci/heartbeat-decisions.test.mjs",
+    "test:heartbeat-constants": "node --test tools/ci/heartbeat-constants.test.mjs",
     "test:hub-imports": "node --test tools/verify/relative-imports.test.mjs",
     "test:dead-asset-refs": "node --test tools/verify/dead-asset-refs.test.mjs",
     "test:locale": "node tools/verify/locale-path.test.mjs",

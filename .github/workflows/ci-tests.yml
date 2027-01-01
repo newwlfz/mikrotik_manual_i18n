@@ -46,6 +46,7 @@ jobs:
           npm run test:template-ci
           npm run test:commit-state
           npm run test:heartbeat-decisions
+          npm run test:heartbeat-constants
           npm run test:locale-targets
           npm run test:heartbeat
           npm run test:asset-origin

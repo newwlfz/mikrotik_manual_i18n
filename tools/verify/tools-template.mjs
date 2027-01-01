@@ -180,6 +180,11 @@ const WHITELIST = [
     reason: 'hub-only: tests the extracted heartbeat decision helpers',
   },
   {
+    path: 'tools/ci/heartbeat-constants.test.mjs',
+    reason:
+      'hub-only: offline consistency guard for constants duplicated between the hub heartbeat workflow and heartbeat-decisions.mjs; locale repositories have no heartbeat',
+  },
+  {
     path: 'tools/ci/resolve-locale-targets.mjs',
     reason:
       'hub-only: resolves locale target repositories from locales.json for hub sync workflows (filter + github-output/tsv/json formats); locale repositories do not run these hub workflows',
