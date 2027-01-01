@@ -40,23 +40,53 @@ jobs:
         env:
           NPM_CONFIG_CACHE: ${{ runner.temp }}/npm-cache
 
-      - name: Run offline tests
-        run: |
-          set -eu
-          npm run test:template-ci
-          npm run test:commit-state
-          npm run test:heartbeat-decisions
-          npm run test:heartbeat-constants
-          npm run test:locale-targets
-          npm run test:heartbeat
-          npm run test:asset-origin
-          npm run test:ensure-pages
-          npm run test:evolution-audit
-          npm run test:hub-imports
-          npm run test:dead-asset-refs
-          npm run test:locale
-          npm run test:redirect
-          npm run test:remark-root-refs
-          npm run test:sync-assets
-          npm run test:sync-orphans
-          npm run test:sync-issues
+      - name: Test template-ci
+        run: npm run test:template-ci
+
+      - name: Test commit-state
+        run: npm run test:commit-state
+
+      - name: Test heartbeat-decisions
+        run: npm run test:heartbeat-decisions
+
+      - name: Test heartbeat-constants
+        run: npm run test:heartbeat-constants
+
+      - name: Test locale-targets
+        run: npm run test:locale-targets
+
+      - name: Test heartbeat
+        run: npm run test:heartbeat
+
+      - name: Test asset-origin
+        run: npm run test:asset-origin
+
+      - name: Test ensure-pages
+        run: npm run test:ensure-pages
+
+      - name: Test evolution-audit
+        run: npm run test:evolution-audit
+
+      - name: Test hub-imports
+        run: npm run test:hub-imports
+
+      - name: Test dead-asset-refs
+        run: npm run test:dead-asset-refs
+
+      - name: Test locale
+        run: npm run test:locale
+
+      - name: Test redirect
+        run: npm run test:redirect
+
+      - name: Test remark-root-refs
+        run: npm run test:remark-root-refs
+
+      - name: Test sync-assets
+        run: npm run test:sync-assets
+
+      - name: Test sync-orphans
+        run: npm run test:sync-orphans
+
+      - name: Test sync-issues
+        run: npm run test:sync-issues
