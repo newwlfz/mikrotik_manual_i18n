@@ -166,7 +166,10 @@ test('run json prints JSON array', () => {
 test('run rejects bad args / missing registry / bad format', () => {
   assert.throws(() => run({format: 'nope'}), /--format must be one of/);
   assert.throws(() => run({format: 'github-output', registry: '/nope/missing.json'}), /registry not found/);
-  assert.throws(() => run({format: 'github-output', targetsJson: '[]'}), /requires --github-output or GITHUB_OUTPUT/);
+  assert.throws(
+    () => run({format: 'github-output', targetsJson: '[]'}, {env: {}}),
+    /requires --github-output or GITHUB_OUTPUT/,
+  );
 });
 
 test('parseArgs rejects unknown arg and missing value', () => {
